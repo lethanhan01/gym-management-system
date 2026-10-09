@@ -1,31 +1,30 @@
-# Kế Hoạch Triển Khai: Bộ Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (RoGym Frontend Conventions Suite)
+# Kế Hoạch Triển Khai: Bộ Quy Chuẩn Lập Trình Frontend Doanh Nghiệp & Chuẩn Hóa Mã Nguồn (RoGym Frontend Conventions & Foundation Suite)
 
 > **Dự án:** RoGym Management System  
 > **Phạm vi kỹ thuật:** Frontend `client/` (React 18.3, TypeScript 5.4, Vite 5.2, Tailwind CSS 3.4, TanStack Query 5.35, Zustand 4.5, Radix UI, Vitest 2.1)  
-> **Phiên bản tài liệu:** 5.1 — Bộ 16 Tiêu Chuẩn Doanh Nghiệp Chuẩn Hóa Theo OWASP, TkDodo, React.dev & Bulletproof React (Airtight Industry-Standard Specification)  
+> **Phiên bản tài liệu:** 6.0 — Bộ 16 Tiêu Chuẩn Doanh Nghiệp Chuẩn Hóa Theo Thẩm Định `/grill-me` (Semantic Primitive Hierarchy, 100% CSS HEX Tokens & Actionable Production Refactor)  
 > **Ngày cập nhật:** 10/10/2026  
-> **Trạng thái:** Đã qua kiểm chứng thực tế và đối chiếu tiêu chuẩn quốc tế (/grill-me) — Sẵn sàng thực thi
+> **Trạng thái:** Đã qua phỏng vấn kỹ thuật chuyên sâu (/grill-me) — Thống nhất 100% quyết định thiết kế — Sẵn sàng thực thi 4 Batches
 
 ---
 
 ## MỤC LỤC
-1. [Tổng quan, Bối cảnh & Phạm vi Dự án](#1-tổng-quan-bối-cảnh--phạm-vi-dự-án)
-2. [Kiến trúc Bộ Tài liệu Quy chuẩn (Hub & Spoke Model)](#2-kiến-trúc-bộ-tài-liệu-quy-chuẩn-hub--spoke-model)
-3. [Lộ trình Triển khai Chi tiết theo 6 Phase (Kèm Dàn ý & Code mẫu)](#3-lộ-trình-triển-khai-chi-tiết-theo-6-phase)
-   - [Phase 1: Thiết lập Cấu trúc Thư mục & Master Portals](#phase-1-thiết-lập-cấu-trúc-thư-mục--master-portals)
-   - [Phase 2: Chuyên đề Nền tảng — Kiến trúc Thư mục & Phân tầng State](#phase-2-chuyên-đề-nền-tảng--kiến-trúc-thư-mục--phân-tầng-state)
-   - [Phase 3: Chuyên đề Trọng tâm — 16 Tiêu chuẩn Coding Standards Chuyên sâu](#phase-3-chuyên-đề-trọng-tâm--16-tiêu-chuẩn-coding-standards-chuyên-sâu)
-   - [Phase 4: Chuyên đề Nâng cao — Design Patterns & Kiến trúc Form State](#phase-4-chuyên-đề-nâng-cao--design-patterns--kiến-trúc-form-state)
-   - [Phase 5: Chuyên đề Giao diện, Đảm bảo Chất lượng & Script Kiểm tra Mã nguồn](#phase-5-chuyên-đề-giao-diện-đảm-bảo-chất-lượng--script-kiểm-tra-mã-nguồn)
-   - [Phase 6: Đồng bộ Toàn diện Hệ thống Tài liệu Hiện hữu & Nghiệm thu Chéo](#phase-6-đồng-bộ-toàn-diện-hệ-thống-tài-liệu-hiện-hữu--nghiệm-thu-chéo)
-4. [Kịch bản Thực thi Chia 3 Batches Độc lập (Execution Playbook)](#4-kịch-bản-thực-thi-chia-3-batches-độc-lập-execution-playbook)
-5. [Ma trận Sản phẩm Đầu ra (Deliverables Matrix)](#5-ma-trận-sản-phẩm-đầu-ra-deliverables-matrix)
-6. [Quy chuẩn Nghiệm thu Toàn diện (Final Acceptance Gates)](#6-quy-chuẩn-nghiệm-thu-toàn-diện-final-acceptance-gates)
-7. [Chiến lược Quản trị Rủi ro & Chuyển giao Kỹ thuật](#7-chiến-lược-quản-trị-rủi-ro--chuyển-giao-kỹ-thuật)
+1. [Tổng quan, Bối cảnh & 4 Quyết Định Thiết Kế Cốt Lõi (/grill-me)](#1-tổng-quan-bối-cảnh--4-quyết-định-thiết-kế-cốt-lõi-grill-me)
+2. [Kiến trúc Bộ Tài liệu Quy chuẩn & Tầng Mã nguồn Nền tảng](#2-kiến-trúc-bộ-tài-liệu-quy-chuẩn--tầng-mã-nguồn-nền-tảng)
+3. [Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic Elements sang Primitives & Semantic Tags](#3-bảng-ánh-xạ-toàn-diện-1-1-native--nonsemantic-elements-sang-primitives--semantic-tags)
+4. [Lộ trình Triển khai Chi tiết theo 4 Batches Tuần tự](#4-lộ-trình-triển-khai-chi-tiết-theo-4-batches-tuần-tự)
+   - [Batch 1: Mã Nguồn Nền Tảng — Primitive Form & Refactor 100% CSS sang HEX](#batch-1-mã-nguồn-nền-tảng--primitive-form--refactor-100-css-sang-hex)
+   - [Batch 2: Tài Liệu Cốt Lõi — Hub Portals, Kiến Trúc & 16 Tiêu Chuẩn Doanh Nghiệp](#batch-2-tài-liệu-cốt-lõi--hub-portals-kiến-trúc--16-tiêu-chuẩn-doanh-nghiệp)
+   - [Batch 3: Tài Liệu Nâng Cao, Form State & Script Audit Tĩnh 13 Rules](#batch-3-tài-liệu-nâng-cao-form-state--script-audit-tĩnh-13-rules)
+   - [Batch 4: Đồng Bộ Toàn Diện Hệ Thống Tài Liệu Hiện Hữu & Nghiệm Thu Chéo](#batch-4-đồng-bộ-toàn-diện-hệ-thống-tài-liệu-hiện-hữu--nghiệm-thu-chéo)
+5. [Kịch bản Thực thi 4 Batches Kèm Checkpoint Gates (Execution Playbook)](#5-kịch-bản-thực-thi-4-batches-kèm-checkpoint-gates-execution-playbook)
+6. [Ma trận Sản phẩm Đầu ra (Deliverables Matrix - 19 Sản phẩm)](#6-ma-trận-sản-phẩm-đầu-ra-deliverables-matrix---19-sản-phẩm)
+7. [Quy chuẩn Nghiệm thu Toàn diện (Final Acceptance Gates)](#7-quy-chuẩn-nghiệm-thu-toàn-diện-final-acceptance-gates)
+8. [Chiến lược Quản trị Rủi ro & Chuyển giao Kỹ thuật](#8-chiến-lược-quản-trị-rủi-ro--chuyển-giao-kỹ-thuật)
 
 ---
 
-## 1. TỔNG QUAN, BỐI CẢNH & PHẠM VI DỰ ÁN
+## 1. TỔNG QUAN, BỐI CẢNH & 4 QUYẾT ĐỊNH THIẾT KẾ CỐT LÕI (/GRILL-ME)
 
 ### 1.1. Bối cảnh kỹ thuật hiện tại
 Hệ thống Frontend `client/` của RoGym là một SPA quy mô lớn phục vụ 5 nhóm đối tượng (Admin, Owner, Staff, Trainer, Member) với:
@@ -33,550 +32,604 @@ Hệ thống Frontend `client/` của RoGym là một SPA quy mô lớn phục v
 - Thư viện UI phong phú: **hơn 40 core components** (`src/components/ui/`, bao gồm cả bộ unit test tương ứng `*.test.tsx`), 10 shell/guard components (`src/components/shared/`), và 4 facade module (`*UI.tsx`).
 - Hệ thống Design Token và CSS 3 lớp cấu trúc tại `src/styles/` với 13 stylesheet component chuyên biệt.
 - Quản trị State hỗn hợp: Zustand (Auth, Session, Subscription), TanStack Query v5 (Data fetching & Caching), và React State nội bộ.
-- Kiểm thử: Đã cấu hình runner Vitest 2.1 + React Testing Library trong `client/` và tích hợp CI GitHub Actions + SonarQube Cloud scan.
+- Kiểm thử: Runner Vitest 2.1 + React Testing Library trong `client/` và tích hợp CI GitHub Actions + SonarQube Cloud scan.
 
-### 1.2. Vấn đề cần giải quyết & Đối chiếu Chuẩn mực Quốc tế
-Đối chiếu với các tiêu chuẩn công nghiệp hiện đại (**React.dev**, **OWASP Frontend Security Cheat Sheet**, **TkDodo TanStack Query Guidelines**, và **Bulletproof React Architecture**), dự án cần chuẩn hóa các vấn đề sau:
-- **Thiếu tài liệu quy chuẩn tập trung**: Lập trình viên mới dễ mắc các lỗi kinh điển: Lạm dụng `useEffect` thay vì event handlers/TanStack Query, desync state do nhân bản server state vào local state, dùng `index` làm JSX key, ép kiểu `as any`, lạm dụng premature memoization (`useCallback`/`useMemo` bừa bãi), hoặc vi phạm tính bất biến (immutability).
-- **Lỗ hổng bảo mật Frontend (OWASP)**: Chưa có quy chuẩn cấm/kiểm soát `dangerouslySetInnerHTML`, nguy cơ bị chèn script qua `javascript:` URI trong các thuộc tính dynamic `href`/`src`, hoặc mở tab ngoài `target="_blank"` thiếu `rel="noopener noreferrer"`.
-- **Thực hành Server State chưa tối ưu (TkDodo v5)**: Chưa áp dụng Query Key Factories tập trung; dễ nhầm lẫn giữa `isPending` và `isFetching`; chưa tận dụng tính năng chuyển đổi dữ liệu thông minh qua option `select`.
-- **Xử lý lỗi thiếu đàn hồi (Error Resilience - Bulletproof React)**: Chưa quy định phân tầng Error Boundaries (Widget-level vs Route-level) dẫn đến nguy cơ một lỗi render nhỏ ở component con làm sập trắng toàn bộ màn hình dashboard (White Screen of Death).
-- **Tài liệu hiện hữu có liên kết hỏng và thông tin lỗi thời**:
-  - `client/design.md` trỏ tới `reusable-ui.md` và `COMPONENT_CONVENTIONS.md` (cả hai file đều không tồn tại).
-  - `CLAUDE.md` chứa thông tin lỗi thời ("No test framework is configured in either project" dù client đã cấu hình Vitest).
-  - `client/src/styles/CONVENTIONS.md` đứng độc lập, chưa liên kết với hệ thống tài liệu chung.
-- **Trợ lý AI chưa có bộ quy tắc chi tiết**: File `.claude/rules/ui.md` hiện tại chỉ có 2 dòng tiêu đề, chưa có luật cụ thể để enforce chuẩn code khi sinh mã.
-- **Thiếu công cụ kiểm tra tĩnh tự động**: Chưa có script quét nhanh mã nguồn TS/TSX để phát hiện các đoạn code vi phạm quy chuẩn.
+### 1.2. Bốn quyết định thiết kế then chốt đạt được qua thẩm định `/grill-me`
+Qua phiên phỏng vấn kỹ thuật chuyên sâu (`/grill-me`), 4 điểm bất hợp lý, xung đột và thiếu cụ thể trong kế hoạch trước đây đã được xác định và tái thiết kế triệt để:
 
-### 1.3. Phạm vi triển khai giai đoạn này (Scope Boundary)
+1. **Phân tầng Tháp Ngữ Nghĩa Semantic HTML & Primitive Boundary**:
+   - **Tầng Primitive (`client/src/components/ui/` & `client/src/components/shared/`)**: Là nơi DUY NHẤT trong toàn bộ dự án được phép chứa các thẻ native tương tác (`<button>`, `<a>`, `<form>`).
+   - **Tầng Page & High-level UI Components**: **TUYỆT ĐỐI CẤM** sử dụng trực tiếp các raw native element (`<button>`, `<a>`, `<form>`). Bắt buộc 100% phải sử dụng các primitive component có sẵn (`Button`, `ButtonLink`, `ButtonAnchor`, `SubmitButton`, `BackButton`, và component mới `Form`).
+   - **Quy tắc cấm Nonsemantic HTML (`<div>`, `<span>`, `<b>`, `<i>`, `<u>`)**: Bị nghiêm cấm trên toàn bộ các component cấp cao và trang. Thay thế 100% bằng thẻ HTML5 semantic (`<header>`, `<main>`, `<nav>`, `<aside>`, `<section>`, `<article>`, `<footer>`, `<figure>`, `<p>`, `<h1-h6>`, `<ul>`, `<ol>`, `<li>`...) hoặc UI primitives (`Card`, `Page`, `Badge`, `Separator`).
+   - **Cơ chế Ngoại lệ Bắt buộc**: Chỉ được phép dùng `<div>` hoặc `<span>` khi gặp rào cản kỹ thuật bắt buộc từ thư viện thứ ba (Recharts container, Radix portal slot) hoặc layout flex/grid đa trục không có thẻ ngữ nghĩa tương đương; **ĐỒNG THỜI BẮT BUỘC** phải có comment định dạng: `{/* exception-nonsemantic: [lý do kỹ thuật cụ thể] */}` ngay cạnh hoặc ngay trên thẻ.
+2. **Bổ sung Primitive Component `Form.tsx` vào Codebase**:
+   - Hiện tại `@/components/ui` chỉ có `FormField` và `SubmitButton`, thiếu component bao bọc thẻ `<form>`. Kế hoạch bổ sung việc tạo mới [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) (bọc `<form>` native, chuyển tiếp `ref`, xử lý `onSubmit`, tích hợp ARIA attributes và `noValidate`) để các page có primitive chuẩn mực thay thế hoàn toàn thẻ `<form>` raw.
+3. **Chuẩn hóa 100% Định nghĩa Màu sắc trong CSS sang Mã HEX**:
+   - **Quy tắc tuyệt đối**: Toàn bộ thuộc tính màu sắc (color, background, border, shadow, gradient stops) trong TẤT CẢ các file CSS tại `client/src/styles/` bắt buộc phải sử dụng mã HEX.
+   - **Định dạng cho phép**: 6-digit HEX (`#06c384`) cho màu đặc, và 8-digit HEX (`#42e09e66`, `#ffffff12`) cho màu có độ trong suốt (alpha channel). Cho phép từ khóa `transparent` và `currentColor`.
+   - **Cấm tuyệt đối**: `rgb()`, `rgba()`, `hsl()`, `hsla()`, `color-mix()`.
+   - **Hành động mã nguồn thực tế**: Batch 1 sẽ tiến hành refactor sạch sẽ toàn bộ các file CSS hiện hữu (`tokens.css`, `utilities.css`, `reset.css`, `third-party.css`, `generated.css`, và 13 file `components/*.css`) chuyển đổi toàn bộ `rgba(...)` sang 8-digit HEX và loại bỏ `color-mix()`.
+4. **Sửa đổi Toàn bộ Ví dụ Minh họa & Cụ thể hóa Quy chuẩn**:
+   - Loại bỏ toàn bộ các anti-pattern trong tài liệu: Không còn ví dụ dùng thẻ `<div>` bừa bãi, không dùng `useMemo` sớm cho các biểu thức format chuỗi đơn giản, chuẩn hóa 100% ví dụ Query Key theo đúng file [`client/src/lib/query-keys.ts`](../../client/src/lib/query-keys.ts) thực tế của dự án (`packages`, `trainers`, `subscription`).
+   - Mở rộng script kiểm tra tĩnh [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) lên **13 Rules**, bao gồm kiểm tra vi phạm thẻ native ngoài thư mục quy định, thẻ nonsemantic thiếu chú thích ngoại lệ, và mã màu không phải HEX trong file CSS.
+
+### 1.3. Phạm vi triển khai toàn diện (Scope Boundary)
 > [!IMPORTANT]
-> - **Tài liệu quy chuẩn (Documentation Core)**: Biên soạn Master Portal [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) và 7 chuyên đề chuyên sâu trong thư mục [`client/docs/`](../../client/docs/) chuẩn hóa toàn diện **Bộ 16 Tiêu Chuẩn Lập Trình Frontend Doanh Nghiệp**.
-> - **Đồng bộ hóa 6 tài liệu hiện hữu**: Cập nhật [`client/UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md), sửa 2 link hỏng trong [`client/design.md`](../../client/design.md), cập nhật [`client/QUICK_START.md`](../../client/QUICK_START.md), sửa đính chính [`CLAUDE.md`](../../CLAUDE.md), đồng bộ [`.claude/rules/ui.md`](../../.claude/rules/ui.md), và liên kết [`client/src/styles/CONVENTIONS.md`](../../client/src/styles/CONVENTIONS.md).
-> - **Công cụ kiểm tra tuân thủ mã nguồn (Compliance Tooling)**: Xây dựng script kiểm tra tĩnh [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) bằng Node.js thuần (quét phát hiện inline styles, key index, as any, div onClick, hex hardcode, forwardRef thiếu displayName, dangerouslySetInnerHTML, unsafe target="_blank"...).
-> - **Đóng băng mã nguồn ứng dụng sản xuất (Zero Production Code Impact)**: Tuyệt đối không can thiệp, sửa đổi mã nguồn nghiệp vụ trong `client/src/` và không tự ý thêm dependency vào `client/package.json`. Việc refactor mã nguồn theo quy chuẩn sẽ được thực hiện tại các phiên làm việc kế tiếp dựa trên báo cáo từ audit script.
+> - **Batch 1 (Mã nguồn nền tảng - Production Code Foundation)**:
+>   - Tạo mới primitive component [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) và re-export tại `client/src/components/ui/index.ts`.
+>   - Refactor toàn bộ các file CSS tại `client/src/styles/` sang 100% mã HEX (loại bỏ toàn bộ `rgba` và `color-mix`).
+> - **Batch 2 (Tài liệu cốt lõi & 16 Tiêu chuẩn Doanh nghiệp)**:
+>   - Master Portal [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) và [`client/docs/README.md`](../../client/docs/README.md).
+>   - [`client/docs/01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md) & [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md).
+>   - [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (16 Tiêu chuẩn kèm Bảng ánh xạ 1-1 Semantic và ví dụ Do/Don't chuẩn mực).
+> - **Batch 3 (Chuyên đề nâng cao & Tooling Automation)**:
+>   - [`client/docs/04-component-patterns.md`](../../client/docs/04-component-patterns.md) & [`client/docs/05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md).
+>   - [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) & [`client/docs/07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md).
+>   - Script kiểm tra tĩnh [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) (13 Rules tự động).
+> - **Batch 4 (Đồng bộ hệ thống & Nghiệm thu chéo)**:
+>   - Cập nhật [`client/UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md), sửa 2 link hỏng trong [`client/design.md`](../../client/design.md), cập nhật [`client/QUICK_START.md`](../../client/QUICK_START.md), đính chính [`CLAUDE.md`](../../CLAUDE.md), đồng bộ [`.claude/rules/ui.md`](../../.claude/rules/ui.md), liên kết [`client/src/styles/CONVENTIONS.md`](../../client/src/styles/CONVENTIONS.md).
 
 ---
 
-## 2. KIẾN TRÚC BỘ TÀI LIỆU QUY CHUẨN (HUB & SPOKE MODEL)
+## 2. KIẾN TRÚC BỘ TÀI LIỆU QUY CHUẨN & TẦNG MÃ NGUỒN NỀN TẢNG
 
-Hệ thống tài liệu và công cụ được cấu trúc theo mô hình **Hub & Spoke**:
+Hệ thống tài liệu và mã nguồn nền tảng kết hợp chặt chẽ theo mô hình **Foundation Code + Hub & Spoke**:
 
 ```
 client/
-├── FRONTEND_CONVENTIONS.md                 ← [HUB] Cổng vào chính & Ma trận 16 Tiêu chuẩn Doanh nghiệp
-├── docs/                                   ← [SPOKES] Thư mục chuyên đề sâu chuyên sâu
+├── FRONTEND_CONVENTIONS.md                 ← [HUB] Cổng vào chính, Ma trận 16 Tiêu chuẩn & Tháp Semantic
+├── docs/                                   ← [SPOKES] 7 Chuyên đề chuyên sâu
 │   ├── README.md                           ← Sitemaps, Mục lục & 3 Lộ trình đọc theo vai trò
 │   ├── 01-architecture-and-structure.md    ← Chuyên đề 1: Kiến trúc thư mục, Co-location & Component Anatomy
 │   ├── 02-state-management.md              ← Chuyên đề 2: Phân tầng State 4 lớp (Server, Global, URL, Local)
-│   ├── 03-coding-standards.md              ← Chuyên đề 3: Chi tiết 16 Tiêu chuẩn Lập trình Cốt lõi (Khung 4 phần Do / Don't)
-│   ├── 04-component-patterns.md            ← Chuyên đề 4: Các Mẫu Thiết Kế Component React Nâng Cao
-│   ├── 05-forms-and-validation.md          ← Chuyên đề 5: Xử lý Form Tầng 1 (Bắt buộc hiện tại) & Tầng 2 (Định hướng RFC)
-│   ├── 06-styling-and-design-tokens.md     ← Chuyên đề 6: Styling, Tokens --rogym-*, BEM & Mobile-First
+│   ├── 03-coding-standards.md              ← Chuyên đề 3: 16 Tiêu chuẩn Coding Standards & Bảng Ánh Xạ 1-1 Semantic
+│   ├── 04-component-patterns.md            ← Chuyên đề 4: React Design Patterns (Compound, Container/Presentational, Error Boundary)
+│   ├── 05-forms-and-validation.md          ← Chuyên đề 5: Form Architecture với primitive <Form> & <FormField>
+│   ├── 06-styling-and-design-tokens.md     ← Chuyên đề 6: Styling 100% HEX, Tokens --rogym-*, BEM & Mobile-First
 │   └── 07-testing-and-quality-assurance.md ← Chuyên đề 7: Kiểm thử Vitest, Code Review & Definition of Done
-└── scripts/
-    └── audit-conventions.mjs               ← [TOOL] Script kiểm tra tĩnh tuân thủ quy chuẩn trên toàn bộ client/src/
+├── scripts/
+│   └── audit-conventions.mjs               ← [TOOL] Script kiểm tra tĩnh 13 Rules trên client/src/
+└── src/
+    ├── components/
+    │   └── ui/
+    │       ├── Form.tsx                    ← [PRODUCTION CODE] Primitive Form wrapper mới
+    │       └── index.ts                    ← [PRODUCTION CODE] Re-export primitive Form
+    └── styles/                             ← [PRODUCTION CODE] 100% CSS chuẩn hóa mã HEX (6-digit & 8-digit)
+        ├── tokens.css
+        ├── utilities.css
+        ├── reset.css
+        ├── third-party.css
+        ├── generated.css
+        └── components/*.css
 ```
 
 ---
 
-## 3. LỘ TRÌNH TRIỂN KHAI CHI TIẾT THEO 6 PHASE
+## 3. BẢNG ÁNH XẠ TOÀN DIỆN 1-1: NATIVE & NONSEMANTIC ELEMENTS SANG PRIMITIVES & SEMANTIC TAGS
+
+Để loại bỏ hoàn toàn tính "chung chung", bảng dưới đây quy định bắt buộc cho toàn bộ lập trình viên và reviewer khi xây dựng UI tại `client/src/pages/` và các component ngoài thư mục `ui/`/`shared/`:
+
+| Thẻ Bị Cấm trên Page / High-Level | Nhóm Phân Loại | Thành Phần / Thẻ Bắt Buộc Dùng Thay Thế | Ghi Chú & Cách Dùng Chuẩn |
+| :--- | :--- | :--- | :--- |
+| `<button>` | Native Interactive | `<Button>`, `<SubmitButton>`, `<BackButton>` | Import từ `@/components/ui`. Chọn đúng variant (`primary`, `secondary`, `danger`, `outline-white`...) và size. |
+| `<a href="...">` (Internal) | Native Interactive | `<ButtonLink to="...">`, `<BreadcrumbLink to="...">` | Dùng cho liên kết nội bộ `react-router-dom`. Đồng bộ giao diện Button. |
+| `<a href="...">` (External) | Native Interactive | `<ButtonAnchor href="..." target="_blank" rel="noopener noreferrer">` | Dùng cho liên kết ngoài. Tự động kiểm soát an toàn rel noopener. |
+| `<form>` | Native Interactive | `<Form onSubmit={handleSubmit} noValidate>` | Import từ `@/components/ui`. Bọc toàn bộ form nghiệp vụ. |
+| `<div>` (Container chính của Page) | Nonsemantic Layout | `<Page>`, `<PageHeader>` | Import từ `@/components/ui`. Chuẩn hóa layout container 1280px. |
+| `<div>` (Khối nội dung độc lập) | Nonsemantic Layout | `<Card as="article">`, `<Card as="section">` | Import từ `@/components/ui`. Chọn variant (`default`, `compact`, `glass`...). |
+| `<div>` (Section phân vùng nội dung) | Nonsemantic Layout | `<section aria-labelledby="...">` | Thẻ HTML5 Semantic bắt buộc có heading liên kết. |
+| `<div>` (Khối bài viết / item danh sách) | Nonsemantic Layout | `<article>` hoặc `<Card as="article">` | Đại diện cho một đơn vị dữ liệu hoàn chỉnh (StudentCard, PackageCard). |
+| `<div>` (Header / Footer của card/vùng) | Nonsemantic Layout | `<header>`, `<footer>` hoặc `<CardHeader>`, `<CardFooter>` | Cấu trúc phân cấp ngữ nghĩa chuẩn W3C. |
+| `<div>` (Thanh điều hướng / tabs bar) | Nonsemantic Layout | `<nav aria-label="...">` hoặc `<Tabs>`, `<Breadcrumb>` | Đảm bảo khả năng điều hướng bằng phím và screen reader. |
+| `<div>` (Sidebar / Cột thông tin phụ) | Nonsemantic Layout | `<aside>` hoặc `<Sidebar>` | Phân tách nội dung phụ trợ khỏi luồng chính. |
+| `<div>` (Đường kẻ phân cách) | Nonsemantic Layout | `<Separator>` hoặc `<hr>` | Import từ `@/components/ui`. Hỗ trợ label chữ ở giữa. |
+| `<div>` (Chỉ để flexbox/grid layout) | Nonsemantic Layout | Bọc trực tiếp bằng thẻ ngữ nghĩa (`<section>`, `<fieldset>`, `<ul/ol>`) | **Nếu bắt buộc dùng div**: `{/* exception-nonsemantic: Multi-axis grid layout wrapper */}`. |
+| `<span>` (Nhãn trạng thái / tag) | Nonsemantic Text | `<Badge>`, `<StatusBadge>`, `<Chip>` | Import từ `@/components/ui`. Chuẩn hóa tone màu brand. |
+| `<span>` (Đoạn văn / text mô tả) | Nonsemantic Text | `<p>`, `<small>`, `<time>`, `<data>` | Dùng đúng thẻ ngữ nghĩa văn bản theo chuẩn HTML5. |
+| `<span>` (Nhãn tiêu đề trường nhập) | Nonsemantic Text | `<FormField label="...">` hoặc `<label htmlFor="...">` | Đảm bảo liên kết trực tiếp với id của input field. |
+| `<span>` (Chỉ để đổi màu/font inline) | Nonsemantic Text | `<strong className="...">`, `<em className="...">` | **Nếu bắt buộc dùng span**: `{/* exception-nonsemantic: Text truncation wrapper */}`. |
+| `<b>` | Nonsemantic Formatting | `<strong>` | Nhấn mạnh tầm quan trọng của nội dung văn bản. |
+| `<i>` | Nonsemantic Formatting | `<em>` (nhấn mạnh ngữ nghĩa) hoặc SVG icons từ `lucide-react` | Cấm dùng `<i>` làm icon class hoặc text in nghiêng. |
+| `<u>` | Nonsemantic Formatting | `<ins>` (chỉnh sửa), `<abbr>` (viết tắt), hoặc `<span className="underline">` | Bắt buộc chú thích nếu dùng để gạch chân trang trí. |
+
+> [!CAUTION]
+> **Quy định Cú Pháp Chú Thích Ngoại Lệ (Exception Comment Specification)**:  
+> Mọi thẻ `<div>` hoặc `<span>` xuất hiện trên component cấp cao bắt buộc phải có chú thích ngay phía trên hoặc cùng dòng theo đúng cú pháp:  
+> `{/* exception-nonsemantic: [Lý do kỹ thuật cụ thể] */}`  
+> Ví dụ hợp lệ:  
+> ```tsx
+> {/* exception-nonsemantic: Recharts ResponsiveContainer yêu cầu div wrapper có kích thước cụ thể */}
+> <div className="h-64 w-full">
+>   <ResponsiveContainer>...</ResponsiveContainer>
+> </div>
+> ```
+> Script `audit-conventions.mjs` sẽ quét kiểm tra và báo lỗi nghiêm trọng đối với bất kỳ thẻ `<div>` hay `<span>` nào thiếu comment này.
+
+---
+
+## 4. LỘ TRÌNH TRIỂN KHAI CHI TIẾT THEO 4 BATCHES TUẦN TỰ
 
 ```mermaid
 flowchart TD
-    subgraph Batch1 ["BATCH 1: Core Foundations (Phases 1-3)"]
-        P1["Phase 1: Setup & Master Portals<br>(FRONTEND_CONVENTIONS.md & docs/README.md)"]
-        P2["Phase 2: Core Foundations<br>(01-Architecture & 02-State Management)"]
-        P3["Phase 3: Core Coding Standards<br>(03-Coding Standards: 16 Enterprise Principles)"]
+    subgraph B1 ["BATCH 1: Mã Nguồn Nền Tảng (Production Code)"]
+        T1["Task 1.1: Tạo primitive Form.tsx & re-export trong index.ts"]
+        T2["Task 1.2: Refactor 100% CSS sang mã HEX (6 & 8-digit)"]
+        T1 --> T2
+    end
+
+    subgraph B2 ["BATCH 2: Tài Liệu Cốt Lõi (Core Foundations)"]
+        P1["Phase 1: Master Portals (FRONTEND_CONVENTIONS.md & README.md)"]
+        P2["Phase 2: Kiến trúc 01 & Phân tầng State 02"]
+        P3["Phase 3: 16 Tiêu chuẩn Coding Standards 03 & Bảng ánh xạ 1-1"]
         P1 --> P2 --> P3
     end
 
-    subgraph Batch2 ["BATCH 2: Advanced, Forms & QA Tooling (Phases 4-5)"]
-        P4["Phase 4: Advanced Patterns & Forms<br>(04-Component Patterns & 05-Forms Validation)"]
-        P5["Phase 5: Styling, QA & Compliance Script<br>(06-Styling, 07-Testing QA & audit-conventions.mjs)"]
+    subgraph B3 ["BATCH 3: Chuyên Đề Nâng Cao & Tooling (Advanced & QA Tooling)"]
+        P4["Phase 4: Component Patterns 04 & Form State Architecture 05"]
+        P5["Phase 5: Styling 06, Vitest QA 07 & Script audit-conventions.mjs (13 Rules)"]
         P4 --> P5
     end
 
-    subgraph Batch3 ["BATCH 3: System Sync & Verification (Phase 6)"]
-        P6["Phase 6: System Sync & Verification<br>(UI_COMPONENTS, design, QUICK_START, CLAUDE, rules, styles)"]
+    subgraph B4 ["BATCH 4: Đồng Bộ Hệ Thống & Nghiệm Thu (Sync & Final Acceptance)"]
+        P6["Phase 6: Đồng bộ UI_COMPONENTS, design, QUICK_START, CLAUDE, rules, CONVENTIONS"]
     end
 
-    Batch1 --> Batch2 --> Batch3
+    B1 --> B2 --> B3 --> B4
 ```
 
 ---
 
-### PHASE 1: THIẾT LẬP CẤU TRÚC THƯ MỤC & MASTER PORTALS
+### BATCH 1: MÃ NGUỒN NỀN TẢNG — PRIMITIVE FORM & REFACTOR 100% CSS SANG HEX
 
-#### 1. 🎯 Mục tiêu Phase
-Khởi tạo cấu trúc thư mục trung tâm `client/docs/`, xây dựng cổng thông tin điều hướng chính [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) và file mục lục `client/docs/README.md`. Thiết lập khung triết lý và hệ thống liên kết sitemap làm nền tảng cho toàn bộ các chuyên đề con.
+#### 1. 🎯 Mục tiêu Batch
+Thiết lập đầy đủ nền tảng mã nguồn phục vụ quy chuẩn: Cung cấp primitive component `Form` chuẩn doanh nghiệp cho toàn bộ ứng dụng; đồng thời làm sạch 100% các file CSS trong `client/src/styles/`, chuyển đổi triệt để toàn bộ các hàm `rgba(...)` và `color-mix(...)` sang mã HEX (6-digit hoặc 8-digit HEX), đảm bảo tính nhất quán tuyệt đối về mặt phong cách thiết kế.
 
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung
-- **Task 1.1: Khởi tạo thư mục & Cổng vào `client/FRONTEND_CONVENTIONS.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Tuyên ngôn & Triết lý Kỹ thuật RoGym**: 4 trụ cột Clean Frontend (Predictability, Modularity, Accessibility, Testability).
-    2. **Bảng Ma Trận 16 Nguyên Tắc Coding Standards**: Bảng tổng hợp số hiệu, tên nguyên tắc, tóm tắt, chuẩn mực tham chiếu quốc tế (OWASP, TkDodo, React.dev, Bulletproof) và mức độ bắt buộc.
-    3. **Quick Checklist 10 Điều Ghi Nhớ**: Checklist rút gọn dùng trước khi bắt đầu code một tính năng mới.
-    4. **Sơ đồ Điều Hướng Hub & Spoke**: Liên kết trực tiếp sang 7 tài liệu chuyên đề chi tiết trong `client/docs/`.
-- **Task 1.2: Biên soạn `client/docs/README.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Giới thiệu Thư mục `client/docs/`**: Vai trò là Single Source of Truth cho lập trình Frontend.
-    2. **3 Lộ trình Đọc Tài liệu theo Vai trò**:
-       - *Lộ trình Onboarding (Dev mới)*: 01-Architecture ➔ 03-Coding-Standards ➔ 06-Styling.
-       - *Lộ trình Phát triển Tính năng (Feature Dev)*: 02-State ➔ 04-Patterns ➔ 05-Forms.
-       - *Lộ trình Review & QA (Reviewer / Lead)*: 03-Coding-Standards ➔ 07-Testing ➔ Scripts Audit.
-    3. **Bảng Tra cứu Chéo theo Chủ đề**: Ma trận tìm kiếm nhanh tài liệu theo keyword (State, a11y, Form, Vitest, Token, Security, TkDodo, Tooling).
+#### 2. 📋 Chi tiết các Task
 
-#### 3. 💻 Code Snippets Mẫu Dự kiến Đưa vào Tài liệu
-```markdown
-<!-- Trích đoạn Ma trận 16 Nguyên tắc trong FRONTEND_CONVENTIONS.md -->
-| # | Nguyên Tắc | Chuẩn Quốc Tế | Trọng Tâm Yêu Cầu | Tài Liệu Chuyên Đề |
-|---|---|---|---|---|
-| 1 | **Semantic HTML** | W3C HTML5 | Dùng thẻ native (<button>, <a>, <form>). Cấm <div onClick>. | [03-coding-standards.md](./docs/03-coding-standards.md#1-semantic-html) |
-| 2 | **Accessibility (a11y)** | WCAG 2.1 AA | aria-label, heading hierarchy, keyboard focus, touch target >= 44px. | [03-coding-standards.md](./docs/03-coding-standards.md#2-accessibility-a11y) |
-...
-| 8 | **Server State & Data Fetching** | TkDodo v5 | Query Key Factory, isPending vs isFetching, select transformer, no state mirroring. | [03-coding-standards.md](./docs/03-coding-standards.md#8-server-state-data-fetching) |
-...
-| 14 | **Frontend Security & XSS** | OWASP Frontend | Cấm dangerouslySetInnerHTML, chặn javascript: URI, rel=noopener. | [03-coding-standards.md](./docs/03-coding-standards.md#14-frontend-security-xss) |
-```
+- **Task 1.1: Xây dựng Primitive Component `client/src/components/ui/Form.tsx` & Cập nhật `index.ts`**:
+  - *Mục tiêu*: Cung cấp primitive component đại diện cho `<form>` native.
+  - *Đặc tả kỹ thuật của `Form.tsx`*:
+    - Bọc thẻ `<form>` native, chuyển tiếp `ref` (`forwardRef<HTMLFormElement, FormProps>`).
+    - Props: Kế thừa đầy đủ `FormHTMLAttributes<HTMLFormElement>`.
+    - Hỗ trợ prop `preventEnterSubmit?: boolean` để chặn submit form vô ý khi người dùng nhấn Enter trên ô input đơn lẻ.
+    - Tự động bổ sung `noValidate` (mặc định `true` để kiểm soát validation bằng logic ứng dụng, có thể override).
+    - Tự động tích hợp ARIA attributes (`role="form"` nếu có `aria-label`).
+    - Gán `Form.displayName = 'Form'`.
+  - *Cập nhật `client/src/components/ui/index.ts`*:
+    - Re-export `Form` và `type FormProps` trong nhóm `Form Controls & Inputs`.
 
-#### 4. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) (File mới, ~200-250 dòng).
-- [`client/docs/README.md`](../../client/docs/README.md) (File mới, ~120-150 dòng).
+- **Task 1.2: Refactor 100% Thuộc tính Màu sắc trong Tất cả File CSS sang Mã HEX**:
+  - *Phạm vi file*:
+    - `client/src/styles/tokens.css`
+    - `client/src/styles/utilities.css`
+    - `client/src/styles/reset.css`
+    - `client/src/styles/third-party.css`
+    - `client/src/styles/generated.css`
+    - 13 file stylesheet trong `client/src/styles/components/*.css`
+  - *Quy tắc chuyển đổi `rgba(r, g, b, alpha)` sang 8-digit HEX `#RRGGBBAA`*:
+    - Alpha 0.04 ➔ `0a`
+    - Alpha 0.05 ➔ `0d`
+    - Alpha 0.07 ➔ `12`
+    - Alpha 0.08 ➔ `14`
+    - Alpha 0.10 ➔ `1a`
+    - Alpha 0.12 ➔ `1f`
+    - Alpha 0.15 ➔ `26`
+    - Alpha 0.18 ➔ `2e`
+    - Alpha 0.20 ➔ `33`
+    - Alpha 0.25 ➔ `40`
+    - Alpha 0.30 ➔ `4d`
+    - Alpha 0.35 ➔ `59`
+    - Alpha 0.40 ➔ `66`
+    - Alpha 0.45 ➔ `73`
+    - Alpha 0.50 ➔ `80`
+    - Alpha 0.55 ➔ `8c`
+    - Alpha 0.60 ➔ `99`
+    - Alpha 0.82 ➔ `d1`
+    - Alpha 0.97 ➔ `f7`
+  - *Ví dụ chuyển đổi thực tế trong `tokens.css`*:
+    - `rgba(12, 22, 17, 0.82)` ➔ `#0c1611d1`
+    - `rgba(255, 255, 255, 0.45)` ➔ `#ffffff73`
+    - `rgba(255, 255, 255, 0.07)` ➔ `#ffffff12`
+    - `rgba(66, 224, 158, 0.1)` ➔ `#42e09e1a`
+    - `rgba(6, 195, 132, 0.3)` ➔ `#06c3844d`
+  - *Loại bỏ `color-mix()` trong `third-party.css`*:
+    - Thay thế bằng các mã token 8-digit HEX cụ thể (ví dụ `#42e09e57` thay cho `color-mix(in srgb, ... 34%)`).
 
-#### 5. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Cổng vào trung tâm phản ánh đầy đủ 16 nguyên tắc và có liên kết markdown hợp lệ sang toàn bộ 7 file chuyên đề.
-- [ ] `docs/README.md` cung cấp 3 lộ trình đọc rõ ràng, văn phong Tiếng Việt chuyên nghiệp, chuẩn mực.
+#### 3. 📦 Sản phẩm đầu ra Batch 1
+- [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) (File mới, ~50 dòng).
+- [`client/src/components/ui/index.ts`](../../client/src/components/ui/index.ts) (Cập nhật export `Form`).
+- Toàn bộ các file CSS tại `client/src/styles/` (Chuẩn hóa 100% mã HEX).
 
-#### 6. 🔍 Kiểm tra xác thực (Verification Gate)
-- Kiểm tra tính hợp lệ của tất cả các đường dẫn tương đối từ `client/` vào `client/docs/`.
+#### 4. 🔍 Kiểm tra xác thực (Checkpoint Gate 1)
+- Chạy `npm run build` hoặc `npm run test` trong `client/` để xác nhận không có lỗi cú pháp CSS hay TypeScript sau khi tạo `Form.tsx` và refactor CSS.
+- Chạy tìm kiếm regex `rgba?\(|hsla?\(|color-mix\(` trong toàn bộ `client/src/styles/` để bảo đảm 0 kết quả.
 
 ---
 
-### PHASE 2: CHUYÊN ĐỀ NỀN TẢNG — KIẾN TRÚC THƯ MỤC & PHÂN TẦNG STATE
+### BATCH 2: TÀI LIỆU CỐT LÕI — HUB PORTALS, KIẾN TRÚC & 16 TIÊU CHUẨN DOANH NGHIỆP
 
-#### 1. 🎯 Mục tiêu Phase
-Xây dựng nền móng kiến trúc vững chắc cho ứng dụng: Chuẩn hóa cấu trúc thư mục, quy tắc đặt code cục bộ (Co-location theo Bulletproof React), giải phẫu chuẩn của một file component (Component Anatomy), và thiết lập mô hình 4 tầng State phân định rạch ròi nguồn sự thật (Single Source of Truth).
+#### 1. 🎯 Mục tiêu Batch
+Xây dựng Master Portal [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md), bản đồ thư mục [`client/docs/README.md`](../../client/docs/README.md), và 3 chuyên đề nền tảng: Kiến trúc thư mục (01), Phân tầng State (02), và 16 Tiêu chuẩn Coding Standards (03) tích hợp đầy đủ Bảng ánh xạ 1-1 Semantic và các ví dụ Do/Don't chuẩn mực.
 
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung
-- **Task 2.1: Biên soạn `client/docs/01-architecture-and-structure.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Bản đồ Thư mục `client/src/`**: Nhiệm vụ & quy tắc của từng thư mục.
-    2. **Quy tắc Co-location**: Hướng dẫn tổ chức thư mục trang:
-       ```
-       pages/trainer/students/
-       ├── components/          ← Component cục bộ của trang
-       │   ├── StudentCard.tsx
-       │   └── StudentFilterModal.tsx
-       ├── hooks/               ← Hook cục bộ
-       │   └── useStudentFilter.ts
-       ├── types.ts             ← Interface cục bộ
-       └── TrainerStudentsPage.tsx
-       ```
-    3. **Quy tắc Thăng cấp (Rule of Three)**: Khi nào chuyển code từ trang ra `components/ui/` hoặc `components/shared/`.
-    4. **Component Anatomy Chuẩn Mực**: Thứ tự Imports ➔ Types ➔ Helpers ➔ Hook declarations ➔ Derived State ➔ Handlers ➔ Guard Clauses ➔ JSX.
-- **Task 2.2: Biên soạn `client/docs/02-state-management.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Mô hình Phân tầng State 4 Lớp**:
-       - *Lớp 1: Server State* — TanStack Query v5 (`useQuery`, `useMutation`, `queryKeys` factory). Cấm triệt để State Mirroring.
-       - *Lớp 2: Global Client State* — Zustand (`authStore`, `subscriptionStore`). Selective selectors để tối ưu re-render.
-       - *Lớp 3: URL State* — `useSearchParams` (pagination, filter, query search, active tabs).
-       - *Lớp 4: Local UI State* — `useState`/`useReducer` (modal toggle, dropdown, draft inputs).
-    2. **Derived State ("Compute, Don't Duplicate")**: Kỹ thuật suy diễn dữ liệu từ props/state, loại bỏ `useEffect` thừa.
+#### 2. 📋 Chi tiết các Task
 
-#### 3. 💻 Code Snippets Mẫu Dự kiến Đưa vào Tài liệu
+- **Task 2.1: Biên soạn Master Portal `client/FRONTEND_CONVENTIONS.md` & `client/docs/README.md`**:
+  - Tuyên ngôn 4 trụ cột kỹ thuật: Predictability, Modularity, Accessibility, Testability.
+  - Ma trận 16 Tiêu chuẩn Doanh nghiệp có phân loại mức độ bắt buộc (Strict Mandatory vs Guideline).
+  - Tháp phân tầng Ngữ nghĩa: Primitive Boundary vs High-level / Page Component.
+  - Quick Checklist 10 điều ghi nhớ trước khi tạo component / trang mới.
+  - 3 Lộ trình đọc tài liệu theo vai trò tại `docs/README.md`.
+
+- **Task 2.2: Biên soạn Chuyên đề 1: `client/docs/01-architecture-and-structure.md`**:
+  - Bản đồ thư mục `client/src/`.
+  - Quy tắc Co-location theo Bulletproof React: `pages/{feature}/components`, `pages/{feature}/hooks`.
+  - Quy tắc Thăng cấp (Rule of Three).
+  - **Component Anatomy Chuẩn Mực (Đã sửa lỗi ví dụ)**:
+
 ```tsx
-// Ví dụ Component Anatomy chuẩn mực trong 01-architecture-and-structure.md
-import { forwardRef, useMemo, useState } from 'react'
-import { Plus } from 'lucide-react'
-import { Button, FormField, Input } from '@/components/ui'
-import { useStudentsQuery } from './hooks/useStudentsQuery'
-import type { StudentCardProps } from './types'
+// Ví dụ chuẩn mực trong 01-architecture-and-structure.md
+import { forwardRef, useState } from 'react'
+import { Card, Button, Badge } from '@/components/ui'
+import { useAvailableTrainersQuery } from '@/hooks/queries/useAvailableTrainersQuery'
+import type { TrainerSummary } from '@/services/member.service'
 
-// Pure helper function nằm ngoài component
-function formatStudentCode(code: string) {
-  return code.toUpperCase().trim()
+export interface TrainerItemProps {
+  trainer: TrainerSummary
+  onSelect: (trainerId: number) => void
+  className?: string
 }
 
-export const StudentCard = forwardRef<HTMLDivElement, StudentCardProps>(
-  ({ student, onSelect, className }, ref) => {
+export const TrainerItemCard = forwardRef<HTMLElement, TrainerItemProps>(
+  ({ trainer, onSelect, className }, ref) => {
     // 1. Hooks
     const [isExpanded, setIsExpanded] = useState(false)
-    // 2. Derived state
-    const formattedCode = useMemo(() => formatStudentCode(student.code), [student.code])
-    // 3. Handlers
-    const handleToggle = () => setIsExpanded(prev => !prev)
 
-    // 4. JSX Return
+    // 2. Derived State (Tính toán thuần túy, KHÔNG dùng useMemo cho phép tính đơn giản)
+    const formattedSpecialty = trainer.specialties.join(' • ')
+    const isTopRated = trainer.rating >= 4.8
+
+    // 3. Handlers
+    const handleToggle = () => setIsExpanded((prev) => !prev)
+    const handleChoose = () => onSelect(trainer.id)
+
+    // 4. JSX Return (Tuân thủ 100% Semantic: dùng Card as="article", KHÔNG dùng thẻ div bừa bãi)
     return (
-      <div ref={ref} className={className}>
-        <h3>{student.name} ({formattedCode})</h3>
-        <Button size="compact" onClick={handleToggle}>Chi tiết</Button>
-      </div>
+      <Card
+        ref={ref}
+        as="article"
+        variant="compact"
+        className={className}
+        aria-labelledby={`trainer-name-${trainer.id}`}
+      >
+        <header className="flex items-center justify-between gap-3">
+          <h3 id={`trainer-name-${trainer.id}`} className="text-base font-semibold text-white">
+            {trainer.fullName}
+          </h3>
+          {isTopRated && <Badge tone="accent">Top Rated</Badge>}
+        </header>
+
+        <p className="mt-1 text-sm text-[var(--rogym-text-secondary)]">
+          {formattedSpecialty}
+        </p>
+
+        <footer className="mt-4 flex items-center gap-2">
+          <Button variant="outline-white" size="compact" onClick={handleToggle}>
+            {isExpanded ? 'Thu gọn' : 'Xem thêm'}
+          </Button>
+          <Button variant="primary" size="compact" onClick={handleChoose}>
+            Chọn huấn luyện viên
+          </Button>
+        </footer>
+      </Card>
     )
   }
 )
-StudentCard.displayName = 'StudentCard'
+TrainerItemCard.displayName = 'TrainerItemCard'
 ```
 
-#### 4. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/docs/01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md) (File mới, ~350-450 dòng kèm code mẫu).
-- [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) (File mới, ~350-450 dòng kèm code mẫu).
+- **Task 2.3: Biên soạn Chuyên đề 2: `client/docs/02-state-management.md`**:
+  - Mô hình Phân tầng State 4 Lớp:
+    - Lớp 1: Server State — TanStack Query v5 (`useQuery`, `useMutation`, `queryKeys` factory từ `@/lib/query-keys`).
+    - Lớp 2: Global Client State — Zustand (`authStore`, `subscriptionStore`).
+    - Lớp 3: URL State — `useSearchParams` (pagination, filter, tab).
+    - Lớp 4: Local UI State — `useState`/`useReducer`.
+  - Derived State: "Compute, Don't Duplicate" — Loại bỏ toàn bộ `useEffect` đồng bộ state phụ.
 
-#### 5. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Chuyên đề 1 định nghĩa rõ ràng cấu trúc co-location với ví dụ thực tế từ domain RoGym (`TrainerStudentsPage`, `PaymentPage`).
-- [ ] Chuyên đề 2 có bảng so sánh 4 lớp state, giải thích chi tiết cơ chế cache TanStack Query và cấm triệt để state mirroring.
+- **Task 2.4: Biên soạn Chuyên đề 3: `client/docs/03-coding-standards.md`**:
+  - Chi tiết 16 Tiêu chuẩn Coding Standards (Mục tiêu ➔ ❌ Don't ➔ ✅ Do ➔ 🔍 Checklist).
+  - Tích hợp **Bảng Ánh Xạ Toàn Diện 1-1** (Mục 3 của plan này).
+  - Quy định cú pháp comment ngoại lệ `{/* exception-nonsemantic: ... */}`.
+  - **Sửa đổi 100% ví dụ Query Key** theo đúng `@/lib/query-keys.ts` thực tế:
 
-#### 6. 🔍 Kiểm tra xác thực (Verification Gate)
-- Rà soát các ví dụ code trong tài liệu bảo đảm khớp 100% với các store và query thực tế (`authStore`, `subscriptionStore`, `useActivePackagesQuery`).
-
----
-
-### PHASE 3: CHUYÊN ĐỀ TRỌNG TÂM — 16 TIÊU CHUẨN CODING STANDARDS CHUYÊN SÂU
-
-#### 1. 🎯 Mục tiêu Phase
-Soạn thảo tài liệu trung tâm quan trọng nhất: [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md). Phân tích chi tiết và sâu sắc toàn bộ 16 nguyên tắc Coding Standards theo chuẩn mực doanh nghiệp quốc tế. **Tất cả 16 nguyên tắc đều phải tuân thủ khung chuẩn hóa 4 phần bắt buộc**:
-1. **Mục tiêu & Rationale**: Tại sao nguyên tắc này quan trọng với RoGym (dẫn chiếu chuẩn OWASP, TkDodo, React.dev, Bulletproof)?
-2. **❌ Don't**: Đoạn code phản mẫu (Anti-pattern) thực tế trong dự án.
-3. **✅ Do**: Đoạn code chuẩn mực viết bằng 100% domain thực tế của RoGym và dùng đúng các UI components có sẵn.
-4. **🔍 Checklist kiểm tra**: 3-5 tiêu chí cụ thể để reviewer kiểm tra nhanh.
-
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung (16 Nguyên Tắc)
-- **1. Semantic HTML & Clean Markup**: Dùng thẻ native (`<button>`, `<a>`, `<form>`), cấm `<div onClick>`. Đúng ngữ nghĩa bảng dữ liệu và form controls.
-- **2. Accessibility (a11y) WCAG 2.1 AA**: `aria-label` cho icon-only button, heading hierarchy (`h1 -> h2 -> h3`), keyboard focus outline rõ ràng, touch target >= 44px (`min-h-[44px]`).
-- **3. Single Responsibility & Co-location**: Tách Container (quản lý data/URL) vs Presentational (UI thuần), giới hạn file < 250 dòng, tổ chức file cục bộ theo feature.
-- **4. Component Render Purity & Memoization Discipline (React.dev)**: Pure render function, immutability, functional setters `setCount(c => c + 1)`. **Kỷ luật Memoization**: Không lạm dụng premature memoization; chỉ dùng `useMemo` cho tính toán thực sự nặng hoặc làm dependency cho hook khác/memoized child; chỉ dùng `useCallback` khi truyền xuống component bọc `React.memo`; ưu tiên tối ưu re-render bằng **Children Prop Pattern**.
-- **5. Derived State ("Compute, Don't Duplicate")**: Tính toán trực tiếp từ props/state, triệt tiêu lỗi desynchronization state, cấm dùng `useEffect` để đồng bộ state phụ.
-- **6. Appropriate useEffect & State Resetting via Keys (React.dev)**: Chỉ dùng `useEffect` để đồng bộ hệ thống ngoại vi (WebSocket, Timer, Native Event Listener) và luôn có cleanup function. Cấm dùng `useEffect` cho data fetching, user interactions hoặc sync state. **Bắt buộc dùng `key={id}` prop** để reset form/component khi ID thay đổi thay vì dùng effect.
-- **7. Stable JSX Keys**: Dùng ID bất biến của domain (`member.id`, `package.id`), cấm array index cho dynamic list, dùng `<Fragment key={...}>` khi render danh sách nhiều phần tử con.
-- **8. Server State & Data Fetching (TanStack Query v5 / TkDodo)**:
-  - Bắt buộc dùng **Query Key Factories** tập trung (`studentKeys.list(filters)`).
-  - Phân biệt chuẩn **`isPending`** (lần đầu chưa có cache) vs **`isFetching`** (refresh ngầm).
-  - Tách và biến đổi dữ liệu thông qua option **`select: (data) => transform(data)`** để tránh re-render thừa.
-  - Đóng gói queries và mutations vào custom hooks chuyên trách kèm tự động query invalidation trong `onSuccess`.
-  - Cấm triệt để State Mirroring (sao chép data từ query vào `useState`).
-- **9. Naming Conventions & Code Expressiveness**: PascalCase cho Component/Types, camelCase cho variables/hooks, `handle*` cho hàm nội bộ vs `on*` cho callback props, `is*`/`has*`/`should*` cho boolean flags, SCREAMING_SNAKE_CASE cho hằng số.
-- **10. Separation of Concerns & Clean JSX**: Cấm nested ternary operators (`? : ? :`), áp dụng early returns cho các điều kiện guard, trích xuất nhánh điều kiện phức tạp ra helper component.
-- **11. DRY vs Premature Abstraction**: Áp dụng Rule of Three trước khi trừu tượng hóa, Component Composition over over-parameterization props.
-- **12. Strict TypeScript & Type Safety**: `strict: true`, cấm `any`, cấm `as any`, dùng `unknown` kèm Type Narrowing/Type Guards, Discriminated Unions cho các trạng thái nghiệp vụ.
-- **13. Comprehensive UI State Machine & Error Resilience (Bulletproof React)**:
-  - Xử lý đủ 5 trạng thái UI: Idle, Loading (`PageSkeleton`/`Skeleton`), Success, Empty (`EmptyState`), Error (`Alert` kèm Retry).
-  - **Error Boundaries Đa Tầng**: Bọc ErrorBoundary ở cấp độ Widget/Card để lỗi cục bộ không làm sập toàn bộ dashboard; kết hợp Route-level ErrorBoundary.
-  - Phân định rõ Render Error (bắt bằng Error Boundary) vs API/Form Error (bắt bằng Query error & FormField message).
-- **14. Frontend Security & XSS Defense (OWASP Standard)**:
-  - Cấm tuyệt đối `dangerouslySetInnerHTML` trong các component thông thường (nếu bắt buộc render HTML phong phú phải sanitize qua `DOMPurify`).
-  - Kiểm tra và chặn giao thức `javascript:` trong các thuộc tính dynamic `href` và `src`.
-  - Mọi liên kết ngoài `target="_blank"` bắt buộc phải có `rel="noopener noreferrer"`.
-  - Tuyệt đối không lưu trữ sensitive secrets hoặc mật khẩu thô trong client state/localStorage.
-- **15. Consistent CSS, Design Tokens & BEM Architecture**: 100% token `--rogym-*`, class `.rogym-*`, BEM + `.is-*` state, cấm arbitrary hex (`bg-[#06c384]`) hoặc inline style `style={{}}`, hover bọc trong `@media (hover: hover) and (pointer: fine)`.
-- **16. Pre-Merge Quality Gates & Tooling Automation**: 4 cổng kiểm soát bắt buộc: Type-check (`tsc --noEmit`), Lint (`npm run lint`), Unit Test (`vitest run`), và Kiểm tra quy chuẩn tĩnh (`node client/scripts/audit-conventions.mjs`).
-
-#### 3. 💻 Code Snippets Mẫu Dự kiến Đưa vào Tài liệu
 ```tsx
-// Ví dụ minh họa Nguyên tắc 8 (Server State theo TkDodo v5) trong 03-coding-standards.md
-// ✅ DO: Quản lý Query Key qua Factory & Dùng select để biến đổi dữ liệu
-export const studentKeys = {
-  all: ['students'] as const,
-  lists: () => [...studentKeys.all, 'list'] as const,
-  list: (filter: StudentFilter) => [...studentKeys.lists(), filter] as const,
-  details: () => [...studentKeys.all, 'detail'] as const,
-  detail: (id: string) => [...studentKeys.details(), id] as const,
-}
+// Ví dụ minh họa Server State chuẩn TanStack Query v5 trong 03-coding-standards.md
+// ✅ DO: Sử dụng đúng Query Key Factory thực tế tại @/lib/query-keys.ts
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
+import packageService, { type Package } from '@/services/package.service'
 
-export function useActiveStudentsQuery(filter: StudentFilter) {
+export function useActivePackagesQuery() {
   return useQuery({
-    queryKey: studentKeys.list(filter),
-    queryFn: () => fetchStudentsApi(filter),
-    select: (data) => data.filter(s => s.status === 'active'), // Memoized by TanStack Query
+    queryKey: queryKeys.packages.active(),
+    queryFn: async () => {
+      const res = await packageService.list({ status: 'active' })
+      return res.data
+    },
+    // Chuyển đổi dữ liệu tối ưu qua select (TkDodo guideline)
+    select: (packages: Package[]) => packages.filter((pkg) => pkg.price > 0),
     staleTime: 5 * 60 * 1000,
   })
 }
 ```
 
-#### 4. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (File mới, ~700-900 dòng, tài liệu cốt lõi chi tiết nhất).
+#### 3. 📦 Sản phẩm đầu ra Batch 2
+- [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) (~250 dòng).
+- [`client/docs/README.md`](../../client/docs/README.md) (~150 dòng).
+- [`client/docs/01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md) (~450 dòng).
+- [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) (~450 dòng).
+- [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (~900 dòng).
 
-#### 5. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Tất cả 16 nguyên tắc đều có đầy đủ 4 phần: Rationale, ❌ Don't code, ✅ Do code, và 🔍 Checklist.
-- [ ] 100% các đoạn code ví dụ ✅ Do được viết bằng đúng stack và components thực tế của RoGym (`Button`, `FormField`, `ResponsiveTable`, `EmptyState`, `Alert`, `Skeleton`, `useAuthStore`).
-- [ ] Bổ sung bảng tra cứu nhanh 16 nguyên tắc ở đầu file.
-
-#### 6. 🔍 Kiểm tra xác thực (Verification Gate)
-- Rà soát cú pháp TypeScript và JSX của toàn bộ các đoạn code minh họa trong file để đảm bảo không có lỗi cú pháp.
+#### 4. 🔍 Kiểm tra xác thực (Checkpoint Gate 2)
+- Kiểm tra tính đầy đủ của 16 nguyên tắc theo khung 4 phần.
+- Rà soát 100% các đoạn code ví dụ không chứa `<div>` hay `<span>` bừa bãi, không có premature `useMemo`.
 
 ---
 
-### PHASE 4: CHUYÊN ĐỀ NÂNG CAO — DESIGN PATTERNS & KIẾN TRÚC FORM STATE
+### BATCH 3: TÀI LIỆU NÂNG CAO, FORM STATE & SCRIPT AUDIT TĨNH 13 RULES
 
-#### 1. 🎯 Mục tiêu Phase
-Nâng cao năng lực kỹ thuật và giải quyết các bài toán phức tạp trong dự án: Chuẩn hóa các React Design Patterns hiện đại (Compound Components, Container/Presentational, Custom Hooks, Error Boundaries) và quy chuẩn hóa kiến trúc xử lý Form & Xác thực dữ liệu.
+#### 1. 🎯 Mục tiêu Batch
+Biên soạn các chuyên đề kỹ thuật nâng cao: React Design Patterns (04), Form Architecture chuẩn mực với primitive `Form` (05), Styling 100% HEX & Design Tokens (06), Vitest Testing & DoD (07); đồng thời phát triển script kiểm tra tĩnh [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) hỗ trợ **13 Rules** tự động quét toàn diện codebase.
 
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung
-- **Task 4.1: Biên soạn `client/docs/04-component-patterns.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Compound Components Pattern**: Phân tích `Card` suite (`Card`, `CardHeader`, `CardTitle`, `CardContent`) và `Tabs` suite trong `src/components/ui/`. Quản lý state ngầm bằng React Context.
-    2. **Container / Presentational Pattern**: Smart Page Containers (gọi API, quản lý URL state) vs Dumb Presentational Components (UI thuần túy, nhận props).
-    3. **Custom Hook Extraction**: Cách trích xuất business logic phức tạp ra hook chuyên trách (`useStudentFilter`, `useSubscriptionExpiry`).
-    4. **Polymorphic Component Pattern**: Thuộc tính `as` chuẩn Semantic HTML (`as="div" | "article" | "section" | "a" | "Link"`).
-    5. **Multi-level Error Boundaries Pattern**: Chiến lược bọc `ErrorBoundary` đa tầng (Widget-level fallback kèm Retry action và App-level boundary) chống sập trắng giao diện.
-- **Task 4.2: Biên soạn `client/docs/05-forms-and-validation.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Kiến trúc Form Tầng 1 (Chuẩn bắt buộc hiện tại — Current Mandatory Standard)**:
-       - Quản lý form state bằng React thuần: `values`, `errors`, `touched`, `isSubmitting`.
-       - Dùng `FormField` chuẩn của RoGym: Label, dấu `*` bắt buộc, hint text, error message, tự động gán `htmlFor` và `aria-describedby`.
-       - Validator function thuần túy: `validateForm<T>(data: T): Partial<Record<keyof T, string>>`.
-       - Xử lý trạng thái Submit: Vô hiệu hóa nút, loading spinner (`SubmitButton` hoặc `Button loading`), auto-focus vào ô lỗi đầu tiên.
-       - Validate upload file: Dung lượng <= 5MB, định dạng MIME ảnh (`image/jpeg, image/png, image/webp`) hoặc hợp đồng PDF.
-    2. **Kiến trúc Form Tầng 2 (Định hướng tương lai — Future Evolution / RFC)**:
-       - *Disclaimer nổi bật*: Cảnh báo rõ ràng `react-hook-form` và `zod` chưa được cài đặt trong `package.json` hiện tại; đây là tài liệu định hướng kiến trúc.
-       - Hướng dẫn Migration Path: Cách chuyển đổi dần từ Form Tầng 1 sang React Hook Form + Zod Schema Validation khi dự án quyết định cài đặt package cho các luồng nghiệp vụ phức tạp.
+#### 2. 📋 Chi tiết các Task
 
-#### 3. 💻 Code Snippets Mẫu Dự kiến Đưa vào Tài liệu
+- **Task 3.1: Biên soạn Chuyên đề 4: `client/docs/04-component-patterns.md`**:
+  - Compound Components Pattern (`Card`, `Tabs`).
+  - Container / Presentational Pattern.
+  - Multi-level Error Boundaries Pattern (Widget-level vs Route-level).
+  - Polymorphic Component Pattern (`as="article" | "section" | "form"`).
+
+- **Task 3.2: Biên soạn Chuyên đề 5: `client/docs/05-forms-and-validation.md`**:
+  - Chuẩn Form Tầng 1 (Bắt buộc hiện tại): Sử dụng primitive `<Form>` kết hợp `<FormField>` và `<SubmitButton>`, loại bỏ triệt để việc dùng `<div>` trong layout form:
+
 ```tsx
-// Ví dụ Form Architecture Tầng 1 chuẩn trong 05-forms-and-validation.md
-interface MemberFormValues {
+// Ví dụ Form chuẩn mực trong 05-forms-and-validation.md
+import { useState, type FormEvent } from 'react'
+import { Form, FormField, Input, SubmitButton, Card } from '@/components/ui'
+
+interface MemberRegisterValues {
   fullName: string
   phone: string
-  birthDate: string
 }
 
-function validateMemberForm(values: MemberFormValues) {
-  const errors: Partial<Record<keyof MemberFormValues, string>> = {}
-  if (!values.fullName.trim()) errors.fullName = 'Vui lòng nhập họ và tên'
-  if (!/^0\d{9}$/.test(values.phone)) errors.phone = 'Số điện thoại không hợp lệ'
-  return errors
+export function MemberRegisterForm({ onSuccess }: { onSuccess: () => void }) {
+  const [values, setValues] = useState<MemberRegisterValues>({ fullName: '', phone: '' })
+  const [errors, setErrors] = useState<Partial<Record<keyof MemberRegisterValues, string>>>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    // Form component đã hỗ trợ noValidate và e.preventDefault()
+    if (!values.fullName.trim()) {
+      setErrors({ fullName: 'Vui lòng nhập họ và tên' })
+      return
+    }
+    setIsSubmitting(true)
+    try {
+      // Gọi service API...
+      onSuccess()
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <Card as="section" variant="compact" aria-label="Đăng ký hội viên mới">
+      <Form onSubmit={handleSubmit} className="space-y-4">
+        <FormField label="Họ và tên" required error={errors.fullName}>
+          <Input
+            value={values.fullName}
+            onChange={(e) => setValues((v) => ({ ...v, fullName: e.target.value }))}
+            placeholder="Nguyễn Văn A"
+          />
+        </FormField>
+
+        <FormField label="Số điện thoại" required error={errors.phone}>
+          <Input
+            value={values.phone}
+            onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
+            placeholder="0912345678"
+          />
+        </FormField>
+
+        <footer className="pt-2">
+          <SubmitButton loading={isSubmitting} fullWidth>
+            Đăng ký hội viên
+          </SubmitButton>
+        </footer>
+      </Form>
+    </Card>
+  )
 }
 ```
 
-#### 4. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/docs/04-component-patterns.md`](../../client/docs/04-component-patterns.md) (File mới, ~350-450 dòng kèm code mẫu).
-- [`client/docs/05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md) (File mới, ~350-450 dòng kèm code mẫu).
+  - Định hướng Form Tầng 2 (RFC tương lai với `react-hook-form` & `zod` kèm disclaimer rõ ràng).
 
-#### 5. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Chuyên đề 4 làm rõ cách vận hành của Compound Components trên chính mã nguồn `Card.tsx` và `Tabs.tsx`.
-- [ ] Chuyên đề 5 phân định rõ ràng giữa Tầng 1 (áp dụng ngay) và Tầng 2 (định hướng tương lai kèm cảnh báo disclaimer rõ ràng).
+- **Task 3.3: Biên soạn Chuyên đề 6: `client/docs/06-styling-and-design-tokens.md`**:
+  - Quy chuẩn 100% HEX: 6-digit cho màu đặc và 8-digit cho màu trong suốt.
+  - Bảng tra cứu toàn bộ `--rogym-*` tokens.
+  - Kiến trúc BEM: `.rogym-{block}__{element}--{modifier}` và trạng thái JS `.is-*`.
 
-#### 6. 🔍 Kiểm tra xác thực (Verification Gate)
-- Đối chiếu các ví dụ form với các component thực tế trong `src/components/ui/` (`FormField.tsx`, `Input.tsx`, `Select.tsx`) để bảo đảm tính tương thích.
+- **Task 3.4: Biên soạn Chuyên đề 7: `client/docs/07-testing-and-quality-assurance.md`**:
+  - Kim tự tháp kiểm thử Vitest 2.1 + React Testing Library.
+  - Accessibility-Driven Queries (`getByRole`, `getByLabelText`).
+  - PR Definition of Done (DoD).
 
----
+- **Task 3.5: Xây dựng Script Kiểm tra Tĩnh `client/scripts/audit-conventions.mjs` (13 Rules)**:
+  - *Môi trường*: Node.js thuần (ESM `.mjs`), không cài thêm thư viện phụ thuộc.
+  - *Bộ 13 Rules toàn diện*:
+    1. `NO_RAW_INTERACTIVE_ELEMENTS`: Báo lỗi nếu phát hiện `<button>`, `<a `, `<form>` trong các file `.tsx` ngoài `src/components/ui/` và `src/components/shared/`.
+    2. `NO_NONSEMANTIC_TAGS`: Báo lỗi nếu phát hiện `<div>`, `<span>`, `<b>`, `<i>`, `<u>` trong các component ngoài `ui/` và `shared/` mà KHÔNG có comment `{/* exception-nonsemantic:` hoặc `// exception-nonsemantic:` liền kề.
+    3. `HEX_COLOR_ONLY_IN_CSS`: Báo lỗi nếu phát hiện `rgb(`, `rgba(`, `hsl(`, `hsla(`, `color-mix(` trong bất kỳ file `.css` nào thuộc `client/src/styles/`.
+    4. `NO_INLINE_STYLE`: Báo lỗi `style={{...}}` trong JSX (trừ hook `--rogym-tone`).
+    5. `NO_UNSTABLE_KEY`: Báo lỗi `key={index}` trong vòng lặp JSX.
+    6. `SEMANTIC_CLICK`: Báo lỗi thẻ non-button có `onClick` mà không có ARIA role tương ứng.
+    7. `NO_TS_ANY`: Báo lỗi `: any`, `as any`, `<any>`.
+    8. `NO_HARDCODED_HEX_IN_JSX`: Báo lỗi mã màu hex tùy ý hardcode trong class Tailwind JSX (`bg-[#...]`).
+    9. `NO_EFFECT_FETCH`: Báo lỗi gọi API trực tiếp (`fetch(`, `axios.`) trong `useEffect`.
+    10. `FORWARD_REF_NAME`: Báo lỗi `forwardRef` thiếu `displayName`.
+    11. `NO_CONSOLE_LOG`: Báo lỗi `console.log` còn sót lại.
+    12. `NO_DANGEROUS_HTML`: Báo lỗi `dangerouslySetInnerHTML` chưa sanitize.
+    13. `NO_UNSAFE_TARGET_BLANK`: Báo lỗi `target="_blank"` thiếu `rel="noopener noreferrer"`.
+  - Hỗ trợ cờ `--strict` (Exit code 1 nếu có vi phạm) và bảng tổng kết trực quan bằng ký tự UTF-8.
 
-### PHASE 5: CHUYÊN ĐỀ GIAO DIỆN, ĐẢM BẢO CHẤT LƯỢNG & SCRIPT KIỂM TRA MÃ NGUỒN
+#### 3. 📦 Sản phẩm đầu ra Batch 3
+- [`client/docs/04-component-patterns.md`](../../client/docs/04-component-patterns.md) (~450 dòng).
+- [`client/docs/05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md) (~450 dòng).
+- [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) (~450 dòng).
+- [`client/docs/07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md) (~450 dòng).
+- [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) (~300 dòng Node.js thuần).
 
-#### 1. 🎯 Mục tiêu Phase
-Hoàn thiện 2 chuyên đề bảo vệ tính thẩm mỹ và chất lượng mã nguồn (Styling & Design Tokens, Vitest & QA); đồng thời xây dựng công cụ kiểm tra tĩnh [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) để tự động quét kiểm tra sự tuân thủ các quy chuẩn (bao gồm cả các luật bảo mật OWASP) trên toàn bộ mã nguồn TS/TSX.
-
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung
-- **Task 5.1: Biên soạn `client/docs/06-styling-and-design-tokens.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Design Tokens RoGym Dark Cyber-Gym**: `--rogym-bg-base` (`#080e0b`), `--rogym-bg-card` (`#0f1c16`), `--rogym-primary` (`#06c384`), `--rogym-teal` (`#42e09e`).
-    2. **Kiến trúc CSS 3 Tầng**: `@layer base` ➔ `@layer components` ➔ `@layer utilities`.
-    3. **Quy chuẩn BEM & State Modifiers**:
-       - Cấu trúc: `.rogym-{block}__{element}--{modifier}`.
-       - JS dynamic state: `.is-active`, `.is-open`, `.is-expanded`.
-       - Domain data state: `[data-tone="success"]`, `[data-status="active"]`.
-       - Radix state: `[data-state="open"]`.
-    4. **Mobile-First & Touch Target**: Diện tích chạm >= 44px (`min-h-[44px]`), padding responsive, hover bọc trong `@media (hover: hover) and (pointer: fine)`.
-- **Task 5.2: Biên soạn `client/docs/07-testing-and-quality-assurance.md`**:
-  - *Dàn ý cấu trúc file*:
-    1. **Chiến lược Kim tự tháp Kiểm thử**: Unit test utils ➔ Store integration (`authStore.test.ts`) ➔ Query hooks integration ➔ Component interaction tests (`*.test.tsx`).
-    2. **Nguyên tắc Viết Test Chuẩn (AAA Pattern)**: Arrange - Act - Assert.
-    3. **Accessibility-Driven Queries**: Ưu tiên `getByRole`, `getByLabelText`. Cấm dùng `querySelector`.
-    4. **Chiến lược Mocking**: `vi.spyOn`, `vi.mock`, test asynchronous flows với `waitFor`.
-    5. **Self-Review Checklist**: 10 câu hỏi tự rà soát của developer trước khi commit.
-    6. **PR Definition of Done (DoD)**: 4 tiêu chí bắt buộc trước khi merge.
-- **Task 5.3: Xây dựng Script Kiểm tra Tĩnh `client/scripts/audit-conventions.mjs`**:
-  - *Mục tiêu*: Viết script Node.js thuần (không cần cài thêm dependency npm) quét toàn bộ thư mục `client/src/**/*.{ts,tsx}` để phát hiện nhanh các vi phạm quy chuẩn.
-  - *Các quy tắc kiểm tra (10 Rules)*:
-    1. `NO_INLINE_STYLE`: Phát hiện `style={{...}}` trong TSX.
-    2. `NO_UNSTABLE_KEY`: Phát hiện `key={index}`, `key={i}`, `key={idx}` trong vòng lặp JSX.
-    3. `SEMANTIC_CLICK`: Phát hiện `<div onClick` hoặc `<span onClick` không có role phù hợp.
-    4. `NO_TS_ANY`: Phát hiện `: any`, `as any`, `<any>`.
-    5. `NO_HARDCODED_HEX`: Phát hiện mã màu hex tùy ý (ví dụ `#06c384` hoặc class Tailwind `bg-[#...]`, `text-[#...]`) thay vì dùng token `--rogym-*`.
-    6. `NO_EFFECT_FETCH`: Phát hiện gọi API trực tiếp (`fetch(`, `axios.`) bên trong `useEffect`.
-    7. `FORWARD_REF_NAME`: Phát hiện `forwardRef` thiếu thuộc tính `displayName`.
-    8. `NO_CONSOLE_LOG`: Phát hiện `console.log` còn sót lại trong mã nguồn.
-    9. `NO_DANGEROUS_HTML`: Phát hiện `dangerouslySetInnerHTML` trong các component thông thường (chuẩn OWASP).
-    10. `NO_UNSAFE_TARGET_BLANK`: Phát hiện `target="_blank"` thiếu `rel="noopener noreferrer"` (chuẩn OWASP).
-  - *Cơ chế báo cáo & Exit code*:
-    - In báo cáo chi tiết theo từng file: Tên file, số dòng, mã vi phạm và hướng dẫn khắc phục.
-    - In bảng tổng kết thống kê số lượng vi phạm theo từng quy tắc.
-    - Mặc định chạy ở chế độ kiểm toán cảnh báo (Exit code 0).
-    - Hỗ trợ tham số `--strict`: Trả về Exit code 1 nếu có bất kỳ vi phạm nào, sẵn sàng tích hợp vào CI/CD hoặc pre-commit hook khi hoàn tất refactor.
-
-#### 3. 💻 Code Snippets Mẫu Dự kiến Đưa vào Tài liệu
-```tsx
-// Ví dụ Component Interaction Test chuẩn Vitest trong 07-testing-and-quality-assurance.md
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { describe, it, expect, vi } from 'vitest'
-import { Button } from '@/components/ui'
-
-describe('Button Component', () => {
-  it('kích hoạt onClick khi người dùng bấm chuột', async () => {
-    const user = userEvent.setup()
-    const handleClick = vi.fn()
-    render(<Button onClick={handleClick}>Lưu thông tin</Button>)
-
-    const button = screen.getByRole('button', { name: /lưu thông tin/i })
-    await user.click(button)
-
-    expect(handleClick).toHaveBeenCalledTimes(1)
-  })
-})
-```
-
-#### 4. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) (File mới, ~350-450 dòng kèm bảng tokens).
-- [`client/docs/07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md) (File mới, ~350-450 dòng kèm code mẫu test).
-- [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) (File script mới, ~200-280 dòng Node.js thuần).
-
-#### 5. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Chuyên đề 6 tích hợp đầy đủ các quy tắc từ `src/styles/CONVENTIONS.md` và `client/design.md`.
-- [ ] Chuyên đề 7 có ví dụ test component cụ thể sử dụng `render`, `screen.getByRole`, và `userEvent.click` trên đúng stack Vitest của dự án.
-- [ ] Script `audit-conventions.mjs` chạy thành công bằng lệnh `node client/scripts/audit-conventions.mjs`, quét kiểm tra toàn bộ `client/src` và in bảng tổng kết rõ ràng.
-
-#### 6. 🔍 Kiểm tra xác thực (Verification Gate)
-- Chạy thử nghiệm thực tế script `node client/scripts/audit-conventions.mjs` và kiểm tra tính chính xác của output.
+#### 4. 🔍 Kiểm tra xác thực (Checkpoint Gate 3)
+- Chạy thử nghiệm script: `node client/scripts/audit-conventions.mjs`.
+- Xác nhận script quét thành công toàn bộ thư mục `client/src/` và in ra danh sách phân loại 13 rules chuẩn xác.
 
 ---
 
-### PHASE 6: ĐỒNG BỘ TOÀN DIỆN HỆ THỐNG TÀI LIỆU HIỆN HỮU & NGHIỆM THU CHÉO
+### BATCH 4: ĐỒNG BỘ TOÀN DIỆN HỆ THỐNG TÀI LIỆU HIỆN HỮU & NGHIỆM THU CHÉO
 
-#### 1. 🎯 Mục tiêu Phase
-Đồng bộ hóa toàn bộ 6 tài liệu hiện hữu trong repository để tạo ra một hệ thống tri thức nhất quán, liền mạch: Sửa toàn bộ các broken links, đính chính thông tin kiểm thử, cập nhật quy tắc cho AI theo Bộ 16 Tiêu chuẩn, và liên kết chéo stylesheet conventions.
+#### 1. 🎯 Mục tiêu Batch
+Đồng bộ hóa toàn bộ 6 tài liệu hiện hữu trong repository, sửa dứt điểm các liên kết hỏng, cập nhật quy chuẩn cho AI Assistant theo Tháp Ngữ Nghĩa và 100% mã HEX, đảm bảo hệ sinh thái tài liệu của RoGym hoàn toàn liền mạch và thống nhất.
 
-#### 2. 📋 Chi tiết các Task & Dàn ý Nội dung
-- **Task 6.1: Cập nhật `client/UI_COMPONENTS.md`**:
-  - Bổ sung **Mục VI. Tiêu Chuẩn Lập Trình Frontend (Frontend Coding Standards)** vào cuối tài liệu.
-  - Bảng tra cứu tóm tắt 16 nguyên tắc kèm liên kết sang `client/FRONTEND_CONVENTIONS.md`.
-  - Banner dẫn link nổi bật sang thư mục chuyên đề `client/docs/`.
-- **Task 6.2: Cập nhật `client/design.md`**:
-  - Sửa đổi dòng 8-9: Thay thế đường dẫn hỏng `reusable-ui.md` bằng liên kết chính xác tới [`UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md).
-  - Sửa đổi dòng 10-11: Thay thế đường dẫn chưa tồn tại `COMPONENT_CONVENTIONS.md` bằng liên kết chính xác tới [`FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) và [`docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md).
-- **Task 6.3: Cập nhật `client/QUICK_START.md`**:
-  - Bổ sung ghi chú và đường dẫn tham chiếu bộ quy chuẩn tại phần mở đầu và trong checklist hoàn thành trang mới.
-- **Task 6.4: Cập nhật `CLAUDE.md` (Root)**:
-  - Đính chính dòng 37: Ghi nhận sự tồn tại của Vitest 2.1 và React Testing Library trong `client/` (thay vì "No test framework is configured in either project").
-  - Cập nhật phần Conventions: Bổ sung liên kết tham chiếu tới `client/FRONTEND_CONVENTIONS.md`.
-- **Task 6.5: Cập nhật `.claude/rules/ui.md`**:
-  - Thay thế nội dung sơ sài hiện tại bằng bản cô đọng toàn diện của 16 nguyên tắc Coding Standards và mô hình phân tầng State 4 lớp để các AI Assistant tự động tuân thủ khi viết mã trong repo.
-- **Task 6.6: Cập nhật `client/src/styles/CONVENTIONS.md`**:
-  - Bổ sung banner liên kết chéo dẫn tới [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) để đồng nhất nguồn sự thật.
-- **Task 6.7: Kiểm toán Toàn bộ Liên kết Markdown & Nghiệm thu Tổng thể**:
-  - Rà soát 100% các markdown links tương đối giữa các file để đảm bảo không có link nào bị gãy hoặc trỏ sai đường dẫn.
+#### 2. 📋 Chi tiết các Task
+- **Task 4.1: Cập nhật `client/UI_COMPONENTS.md`**:
+  - Bổ sung tài liệu về primitive component mới `Form` trong Mục II.
+  - Bổ sung **Mục VI. Tiêu Chuẩn Lập Trình Frontend & Tháp Ngữ Nghĩa** dẫn link sang `FRONTEND_CONVENTIONS.md`.
+- **Task 4.2: Sửa 2 liên kết hỏng trong `client/design.md`**:
+  - Dòng 8-9: Sửa `reusable-ui.md` ➔ [`UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md).
+  - Dòng 10-11: Sửa `COMPONENT_CONVENTIONS.md` ➔ [`FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md).
+- **Task 4.3: Cập nhật `client/QUICK_START.md`**:
+  - Bổ sung quy định kiểm tra tuân thủ quy chuẩn trước khi mở PR.
+- **Task 4.4: Đính chính `CLAUDE.md` (Root)**:
+  - Đính chính dòng 37: Cập nhật thông tin runner Vitest 2.1 & React Testing Library.
+  - Bổ sung liên kết tham chiếu tới `client/FRONTEND_CONVENTIONS.md`.
+- **Task 4.5: Cập nhật `.claude/rules/ui.md`**:
+  - Đưa toàn bộ Tháp Ngữ Nghĩa (cấm native tag trên page, cấm nonsemantic tag thiếu chú thích, chuẩn hóa 100% CSS HEX) vào bộ luật cho AI.
+- **Task 4.6: Cập nhật `client/src/styles/CONVENTIONS.md`**:
+  - Bổ sung quy định 100% HEX và liên kết sang `docs/06-styling-and-design-tokens.md`.
+- **Task 4.7: Kiểm toán Toàn bộ Markdown Links**:
+  - Quét kiểm tra 100% relative links đảm bảo không có đường dẫn nào bị gãy.
 
-#### 3. 📦 Sản phẩm đầu ra (Deliverables)
-- [`client/UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md) (Cập nhật Mục VI).
-- [`client/design.md`](../../client/design.md) (Sửa 2 link hỏng).
-- [`client/QUICK_START.md`](../../client/QUICK_START.md) (Cập nhật link tham chiếu).
-- [`CLAUDE.md`](../../CLAUDE.md) (Đính chính thông tin Vitest & tham chiếu quy chuẩn).
-- [`.claude/rules/ui.md`](../../.claude/rules/ui.md) (Đồng bộ toàn bộ 16 quy tắc cho AI).
-- [`client/src/styles/CONVENTIONS.md`](../../client/src/styles/CONVENTIONS.md) (Bổ sung banner trỏ về docs 06).
+#### 3. 📦 Sản phẩm đầu ra Batch 4
+- 6 file tài liệu hiện hữu được cập nhật đồng bộ.
 
-#### 4. ✅ Tiêu chí nghiệm thu (Phase Acceptance Criteria)
-- [ ] Toàn bộ 6 tài liệu hiện có được cập nhật chuẩn xác, không làm xáo trộn các nội dung cũ hợp lệ.
-- [ ] 100% các liên kết chéo hoạt động chính xác.
-
-#### 5. 🔍 Kiểm tra xác thực (Verification Gate)
-- Rà soát tính tồn tại của tất cả các file được liên kết trong 6 file trên.
+#### 4. 🔍 Kiểm tra xác thực (Checkpoint Gate 4)
+- Kiểm tra tính tồn tại của tất cả các file liên kết chéo.
 
 ---
 
-## 4. KỊCH BẢN THỰC THI CHIA 3 BATCHES ĐỘC LẬP (EXECUTION PLAYBOOK)
-
-Để đảm bảo chất lượng tài liệu đạt độ sâu tối đa, tránh rủi ro cạn context window và cho phép kiểm soát chất lượng ở từng chặng, quy trình thực thi được cấu trúc thành **3 Batches độc lập kèm Checkpoint Gates**:
+## 5. KỊCH BẢN THỰC THI 4 BATCHES KÈM CHECKPOINT GATES (EXECUTION PLAYBOOK)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│ BATCH 1: CORE FOUNDATIONS (PHASES 1, 2, 3)                             │
-│ 1. Khởi tạo thư mục client/docs/                                       │
-│ 2. Viết client/FRONTEND_CONVENTIONS.md (Ma trận 16 Tiêu chuẩn)         │
-│ 3. Viết client/docs/README.md                                          │
-│ 4. Viết client/docs/01-architecture-and-structure.md                   │
-│ 5. Viết client/docs/02-state-management.md                             │
-│ 6. Viết client/docs/03-coding-standards.md (16 nguyên tắc, 4 phần)     │
-│ ➔ CHECKPOINT GATE 1: Đếm đủ 16 nguyên tắc, kiểm tra cú pháp ví dụ code  │
+│ BATCH 1: MÃ NGUỒN NỀN TẢNG (PRODUCTION CODE FOUNDATION)                │
+│ 1. Tạo client/src/components/ui/Form.tsx (Primitive wrapper)           │
+│ 2. Cập nhật client/src/components/ui/index.ts (Re-export Form)         │
+│ 3. Refactor 100% file CSS tại client/src/styles/ sang mã HEX (6 & 8-digit│
+│ ➔ CHECKPOINT GATE 1: Build & Test pass, 0 rgba()/color-mix() trong CSS │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ BATCH 2: ADVANCED PATTERNS, FORMS & QA TOOLING (PHASES 4, 5)           │
-│ 1. Viết client/docs/04-component-patterns.md (Multi-level ErrorBoundary│
-│ 2. Viết client/docs/05-forms-and-validation.md (Tầng 1 + RFC Tầng 2)   │
-│ 3. Viết client/docs/06-styling-and-design-tokens.md                    │
-│ 4. Viết client/docs/07-testing-and-quality-assurance.md                │
-│ 5. Tạo script client/scripts/audit-conventions.mjs (10 Rules)          │
-│ ➔ CHECKPOINT GATE 2: Chạy node client/scripts/audit-conventions.mjs   │
+│ BATCH 2: TÀI LIỆU CỐT LÕI (CORE FOUNDATIONS)                           │
+│ 1. Tạo client/FRONTEND_CONVENTIONS.md (Master Portal & Tháp Ngữ Nghĩa) │
+│ 2. Tạo client/docs/README.md (Sitemaps & 3 Lộ trình)                   │
+│ 3. Tạo client/docs/01-architecture-and-structure.md                    │
+│ 4. Tạo client/docs/02-state-management.md                              │
+│ 5. Tạo client/docs/03-coding-standards.md (16 Tiêu chuẩn & Bảng 1-1)  │
+│ ➔ CHECKPOINT GATE 2: Rà soát 100% code mẫu Do/Don't không vi phạm      │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ BATCH 3: SYSTEM SYNC & FINAL ACCEPTANCE (PHASE 6)                      │
-│ 1. Cập nhật client/UI_COMPONENTS.md (Mục VI)                           │
+│ BATCH 3: CHUYÊN ĐỀ NÂNG CAO, FORMS & AUDIT TOOLING                     │
+│ 1. Tạo client/docs/04-component-patterns.md (Error Boundaries)         │
+│ 2. Tạo client/docs/05-forms-and-validation.md (Primitive Form + Tầng 2)│
+│ 3. Tạo client/docs/06-styling-and-design-tokens.md (100% HEX Tokens)   │
+│ 4. Tạo client/docs/07-testing-and-quality-assurance.md (Vitest 2.1)    │
+│ 5. Tạo script client/scripts/audit-conventions.mjs (13 Rules)          │
+│ ➔ CHECKPOINT GATE 3: Chạy node client/scripts/audit-conventions.mjs   │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ BATCH 4: ĐỒNG BỘ TOÀN DIỆN HỆ THỐNG & NGHIỆM THU TỔNG THỂ              │
+│ 1. Cập nhật client/UI_COMPONENTS.md (Mục II Form & Mục VI Quy chuẩn)   │
 │ 2. Sửa 2 link hỏng trong client/design.md                              │
 │ 3. Cập nhật client/QUICK_START.md                                      │
-│ 4. Cập nhật CLAUDE.md (đính chính Vitest)                              │
-│ 5. Cập nhật .claude/rules/ui.md (16 nguyên tắc cho AI)                 │
-│ 6. Cập nhật client/src/styles/CONVENTIONS.md                           │
-│ ➔ CHECKPOINT GATE 3: Xác thực 100% relative links & nghiệm thu đóng gói│
+│ 4. Cập nhật CLAUDE.md (Vitest & link quy chuẩn)                        │
+│ 5. Cập nhật .claude/rules/ui.md (13 luật cô đọng cho AI)               │
+│ 6. Cập nhật client/src/styles/CONVENTIONS.md (Banner 100% HEX)         │
+│ ➔ CHECKPOINT GATE 4: 100% relative links hợp lệ, nghiệm thu hoàn tất   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 5. MA TRẬN SẢN PHẨM ĐẦU RA (DELIVERABLES MATRIX)
+## 6. MA TRẬN SẢN PHẨM ĐẦU RA (DELIVERABLES MATRIX - 19 SẢN PHẨM)
 
-| STT | Tác vụ | Đường dẫn File (Tương đối) | Loại tài liệu / Công cụ | Batch | Mô tả sản phẩm |
+| STT | Trạng thái | Đường dẫn File (Tương đối) | Loại sản phẩm | Batch | Mô tả sản phẩm |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| **1** | **[NEW]** | [`docs/VI/frontend-conventions-implementation-plan.md`](./frontend-conventions-implementation-plan.md) | Quản trị dự án | - | Bản kế hoạch tổng thể đã qua rà soát đa chiều v5.1 |
-| **2** | **[NEW]** | [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) | Master Portal | **Batch 1** | Cổng vào chính & Ma trận 16 nguyên tắc cốt lõi |
-| **3** | **[NEW]** | [`client/docs/README.md`](../../client/docs/README.md) | Điều hướng | **Batch 1** | Sitemaps & 3 Lộ trình đọc theo vai trò |
-| **4** | **[NEW]** | [`client/docs/01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md) | Chuyên đề 1 | **Batch 1** | Kiến trúc thư mục, Co-location & Component Anatomy |
-| **5** | **[NEW]** | [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) | Chuyên đề 2 | **Batch 1** | Phân tầng State 4 lớp & Derived State |
-| **6** | **[NEW]** | [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) | Chuyên đề 3 | **Batch 1** | Chi tiết 16 Nguyên tắc Coding Standards (Khung 4 phần) |
-| **7** | **[NEW]** | [`client/docs/04-component-patterns.md`](../../client/docs/04-component-patterns.md) | Chuyên đề 4 | **Batch 2** | React Design Patterns nâng cao (Error Boundary) |
-| **8** | **[NEW]** | [`client/docs/05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md) | Chuyên đề 5 | **Batch 2** | Xử lý Form Tầng 1 (Bắt buộc) & Tầng 2 (Định hướng RFC) |
-| **9** | **[NEW]** | [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) | Chuyên đề 6 | **Batch 2** | Styling, Tokens `--rogym-*`, BEM & Mobile-first |
-| **10** | **[NEW]** | [`client/docs/07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md) | Chuyên đề 7 | **Batch 2** | Kiểm thử Vitest, Code Review & Definition of Done |
-| **11** | **[NEW]** | [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) | Tooling Script | **Batch 2** | Script Node.js kiểm tra tĩnh vi phạm quy chuẩn (10 Rules) |
-| **12** | **[MODIFY]** | [`client/UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md) | Tài liệu UI | **Batch 3** | Bổ sung Mục VI tóm lược & Link liên kết |
-| **13** | **[MODIFY]** | [`client/design.md`](../../client/design.md) | Tài liệu Design | **Batch 3** | Sửa 2 link hỏng (`reusable-ui.md` & `COMPONENT_CONVENTIONS.md`) |
-| **14** | **[MODIFY]** | [`client/QUICK_START.md`](../../client/QUICK_START.md) | Onboarding | **Batch 3** | Thêm tham chiếu bộ quy chuẩn cho dev mới |
-| **15** | **[MODIFY]** | [`CLAUDE.md`](../../CLAUDE.md) | Hướng dẫn AI Root | **Batch 3** | Đính chính Vitest cho client & tham chiếu quy chuẩn |
-| **16** | **[MODIFY]** | [`.claude/rules/ui.md`](../../.claude/rules/ui.md) | Quy tắc AI | **Batch 3** | Bổ sung 16 nguyên tắc cô đọng cho AI assistant |
-| **17** | **[MODIFY]** | [`client/src/styles/CONVENTIONS.md`](../../client/src/styles/CONVENTIONS.md) | Styling Docs | **Batch 3** | Bổ sung banner liên kết sang docs 06 |
+| **1** | **[NEW]** | [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) | Mã nguồn UI | **Batch 1** | Primitive Form bọc `<form>`, chuyển tiếp ref, a11y, noValidate |
+| **2** | **[MODIFY]** | [`client/src/components/ui/index.ts`](../../client/src/components/ui/index.ts) | Mã nguồn UI | **Batch 1** | Re-export primitive `Form` và `type FormProps` |
+| **3** | **[MODIFY]** | [`client/src/styles/*.css`](../../client/src/styles/) (Toàn bộ) | Stylesheet | **Batch 1** | Chuẩn hóa 100% thuộc tính màu sắc sang mã HEX (6-digit & 8-digit) |
+| **4** | **[NEW]** | [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) | Master Portal | **Batch 2** | Cổng vào chính, Tháp Ngữ Nghĩa & Ma trận 16 Tiêu chuẩn |
+| **5** | **[NEW]** | [`client/docs/README.md`](../../client/docs/README.md) | Điều hướng | **Batch 2** | Sitemaps & 3 Lộ trình đọc theo vai trò |
+| **6** | **[NEW]** | [`client/docs/01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md) | Chuyên đề 1 | **Batch 2** | Kiến trúc thư mục, Co-location & Component Anatomy |
+| **7** | **[NEW]** | [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) | Chuyên đề 2 | **Batch 2** | Phân tầng State 4 lớp & Derived State |
+| **8** | **[NEW]** | [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) | Chuyên đề 3 | **Batch 2** | 16 Tiêu chuẩn, Bảng ánh xạ 1-1 & Cú pháp chú thích ngoại lệ |
+| **9** | **[NEW]** | [`client/docs/04-component-patterns.md`](../../client/docs/04-component-patterns.md) | Chuyên đề 4 | **Batch 3** | React Design Patterns nâng cao (Multi-level ErrorBoundary) |
+| **10** | **[NEW]** | [`client/docs/05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md) | Chuyên đề 5 | **Batch 3** | Form Architecture Tầng 1 (Primitive Form) & Định hướng Tầng 2 |
+| **11** | **[NEW]** | [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) | Chuyên đề 6 | **Batch 3** | Styling 100% HEX, Tokens `--rogym-*`, BEM & Mobile-first |
+| **12** | **[NEW]** | [`client/docs/07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md) | Chuyên đề 7 | **Batch 3** | Kiểm thử Vitest 2.1, Code Review & Definition of Done |
+| **13** | **[NEW]** | [`client/scripts/audit-conventions.mjs`](../../client/scripts/audit-conventions.mjs) | Tooling Script | **Batch 3** | Script Node.js kiểm tra tĩnh 13 Rules trên `client/src/` |
+| **14** | **[MODIFY]** | [`client/UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md) | Tài liệu UI | **Batch 4** | Bổ sung primitive `Form` và Mục VI Tiêu chuẩn Coding |
+| **15** | **[MODIFY]** | [`client/design.md`](../../client/design.md) | Tài liệu Design | **Batch 4** | Sửa dứt điểm 2 link hỏng (`reusable-ui.md` & `COMPONENT_CONVENTIONS.md`) |
+| **16** | **[MODIFY]** | [`client/QUICK_START.md`](../../client/QUICK_START.md) | Onboarding | **Batch 4** | Thêm tham chiếu bộ quy chuẩn cho dev mới |
+| **17** | **[MODIFY]** | [`CLAUDE.md`](../../CLAUDE.md) | Hướng dẫn AI Root | **Batch 4** | Đính chính Vitest cho client & tham chiếu quy chuẩn |
+| **18** | **[MODIFY]** | [`.claude/rules/ui.md`](../../.claude/rules/ui.md) | Quy tắc AI | **Batch 4** | Bổ sung 13 quy tắc cô đọng (Tháp Semantic & 100% HEX) cho AI |
+| **19** | **[MODIFY]** | [`client/src/styles/CONVENTIONS.md`](../../client/src/styles/CONVENTIONS.md) | Styling Docs | **Batch 4** | Bổ sung banner chuẩn 100% HEX liên kết sang docs 06 |
 
 ---
 
-## 6. QUY CHUẨN NGHIỆM THU TOÀN DIỆN (FINAL ACCEPTANCE GATES)
+## 7. QUY CHUẨN NGHIỆM THU TOÀN DIỆN (FINAL ACCEPTANCE GATES)
 
-Hệ thống tài liệu và công cụ phải vượt qua 5 cổng nghiệm thu:
+Hệ thống sản phẩm đầu ra phải vượt qua 6 cổng nghiệm thu khắt khe:
 
-- **Gate 1: Tính Đầy Đủ & Khung Chuẩn Hóa (Completeness & Framework)**:
-  - Toàn bộ 16 nguyên tắc Coding Standards được phân tích đầy đủ không bỏ sót bất kỳ nguyên tắc nào.
-  - Mỗi nguyên tắc đều có đầy đủ 4 phần: Rationale (dẫn chiếu chuẩn OWASP, TkDodo, React.dev, Bulletproof), ❌ Don't code, ✅ Do code (100% domain gym RoGym), và 🔍 Checklist kiểm tra.
-- **Gate 2: Tính Chính Xác Kỹ Thuật (Technical Accuracy)**:
-  - Tất cả ví dụ code minh họa phải phản ánh đúng API hiện tại của dự án (React 18 hooks, TanStack Query v5 syntax, Zustand 4 selective selectors, Tailwind CSS, RoGym UI components).
-  - Không có syntax error hoặc type error trong các đoạn code minh họa.
-  - Phân định rõ ràng Form Tầng 1 (áp dụng ngay) và Form Tầng 2 (định hướng tương lai kèm cảnh báo disclaimer rõ ràng).
-- **Gate 3: Tính Khả Thi Của Công Cụ Kiểm Tra (Tooling Feasibility)**:
-  - Script `client/scripts/audit-conventions.mjs` chạy độc lập bằng Node.js thuần thành công, quét được toàn bộ `client/src/`, kiểm tra đầy đủ 10 rules (bao gồm cả OWASP security rules), in báo cáo chi tiết và bảng thống kê tổng hợp.
-- **Gate 4: Tính Toàn Vẹn Liên Kết Hệ Thống (Link Integrity)**:
+- **Gate 1: Tính Khả Thi Của Mã Nguồn Nền Tảng (Production Code Quality)**:
+  - Component `Form.tsx` hoạt động hoàn hảo, TypeScript biên dịch không lỗi (`npm run build` thành công).
+  - 100% các file CSS trong `client/src/styles/` chỉ chứa mã màu định dạng HEX (6-digit hoặc 8-digit), không còn bất kỳ hàm `rgba()` hay `color-mix()` nào.
+- **Gate 2: Tính Đầy Đủ & Khung Chuẩn Hóa Tài Liệu (Completeness & Framework)**:
+  - 16 Tiêu chuẩn Coding Standards được biên soạn đầy đủ theo khung 4 phần: Rationale, ❌ Don't code, ✅ Do code, 🔍 Checklist.
+  - Tích hợp đầy đủ Bảng ánh xạ 1-1 và quy định cú pháp chú thích ngoại lệ `{/* exception-nonsemantic: ... */}`.
+- **Gate 3: Tính Chính Xác Kỹ Thuật Tuyệt Đối (Technical Accuracy)**:
+  - 100% các đoạn code ví dụ minh họa phản ánh đúng domain và API thực tế của RoGym: Dùng `Card as="article"`, không dùng `useMemo` bừa bãi, dùng đúng query keys trong `@/lib/query-keys.ts`, dùng đúng primitive `Form`.
+  - Phân định rõ ràng Form Tầng 1 (áp dụng ngay) và Form Tầng 2 (định hướng tương lai kèm disclaimer).
+- **Gate 4: Hiệu Năng & Độ Bao Phủ Của Script Audit (Tooling Automation)**:
+  - Script `client/scripts/audit-conventions.mjs` chạy độc lập bằng Node.js thuần, kiểm tra đầy đủ 13 Rules, quét được toàn bộ thư mục `client/src/`.
+- **Gate 5: Tính Toàn Vẹn Liên Kết Hệ Thống (Link Integrity)**:
   - 100% markdown relative links giữa các tài liệu hoạt động chính xác.
-  - Đã khắc phục triệt để các link hỏng trong `client/design.md` và đồng bộ `CLAUDE.md`, `.claude/rules/ui.md`, `CONVENTIONS.md`.
-- **Gate 5: An Toàn Mã Nguồn Sản Xuất (Zero Production Code Impact)**:
-  - Không có bất kỳ dòng code logic nào trong `client/src/` hoặc `client/package.json` bị chỉnh sửa trong đợt triển khai này.
+  - Đã khắc phục triệt để 2 link hỏng trong `client/design.md` và đồng bộ `CLAUDE.md`, `.claude/rules/ui.md`, `CONVENTIONS.md`.
+- **Gate 6: Kiểm Soát Rủi Ro & Ổn Định Ứng Dụng (Application Stability)**:
+  - Ngoại trừ việc tạo mới `Form.tsx` và refactor CSS sang HEX trong Batch 1, không có bất kỳ logic nghiệp vụ nào trong các file trang (`pages/`) bị xáo trộn ngoài ý muốn.
 
 ---
 
-## 7. CHIẾN LƯỢC QUẢN TRỊ RỦI RO & CHUYỂN GIAO KỸ THUẬT
+## 8. CHIẾN LƯỢC QUẢN TRỊ RỦI RO & CHUYỂN GIAO KỸ THUẬT
 
 | Rủi ro tiềm ẩn | Mức độ | Biện pháp phòng ngừa & Giảm thiểu |
 | :--- | :---: | :--- |
-| **Tài liệu quá lý thuyết, xa rời codebase thực tế** | Cao | Toàn bộ ví dụ Do/Don't được trích xuất trực tiếp từ các entity thực tế trong `client/src/` (`PaymentPage`, `TrainerStudentsPage`, `authStore`, `Button.tsx`). |
-| **Nhầm lẫn sử dụng thư viện chưa cài đặt (Zod, React Hook Form)** | Trung bình | Gắn disclaimer cảnh báo nổi bật ở đầu Mục Form Tầng 2, quy định rõ Form Tầng 1 là chuẩn bắt buộc duy nhất cho codebase hiện tại. |
-| **Bỏ sót lỗ hổng bảo mật Frontend** | Cao | Đưa tiêu chuẩn Frontend Security (OWASP) thành Tiêu chuẩn 14 độc lập, kèm quy tắc quét `dangerouslySetInnerHTML` và `target="_blank"` trong script audit. |
-| **Lạm dụng premature memoization gây hại hiệu năng** | Trung bình | Quy định rõ ranh giới khi nào dùng/cấm dùng `useMemo`/`useCallback` theo chỉ dẫn chính thức từ react.dev trong Tiêu chuẩn 4. |
-| **Phân mảnh tài liệu và đứt gãy liên kết cũ** | Trung bình | Kiểm toán toàn diện 6 tài liệu hiện hữu, sửa sạch 2 link hỏng trong `design.md` và đính chính thông tin Vitest trong `CLAUDE.md`. |
-| **Quá tải context window khi thực thi** | Trung bình | Cơ cấu kịch bản thực thi thành 3 Batches độc lập có Checkpoint Gates rõ ràng, cho phép dừng/nghỉ hoặc bàn giao mượt mà giữa các phiên làm việc. |
-| **Quy chuẩn ban hành nhưng không ai kiểm tra** | Trung bình | Cung cấp sẵn script kiểm tra tĩnh `client/scripts/audit-conventions.mjs` để dev và reviewer chạy kiểm tra mã nguồn tự động ngay lập tức. |
+| **Chuyển đổi CSS sang HEX gây lệch màu hoặc mất độ trong suốt** | Cao | Sử dụng bảng quy đổi alpha chuẩn xác sang 8-digit HEX (`0.1` ➔ `1a`, `0.45` ➔ `73`), chạy test Vitest và kiểm tra trực quan giao diện sau Batch 1. |
+| **Trang web vỡ layout do ép buộc thẻ Semantic quá cứng nhắc** | Trung bình | Cho phép cơ chế ngoại lệ kèm comment bắt buộc `{/* exception-nonsemantic: ... */}` để lập trình viên giải quyết các bài toán layout CSS phức tạp. |
+| **Nhầm lẫn sử dụng thư viện chưa cài đặt (Zod, React Hook Form)** | Trung bình | Gắn disclaimer cảnh báo nổi bật ở đầu Mục Form Tầng 2, quy định rõ Form Tầng 1 (với primitive `Form`) là chuẩn bắt buộc duy nhất hiện tại. |
+| **Lạm dụng premature memoization gây hại hiệu năng** | Trung bình | Cấm triệt để `useMemo` cho các hàm tính toán chuỗi đơn giản trong Component Anatomy (Chuyên đề 01) và Tiêu chuẩn 4. |
+| **Quá tải context window khi thực thi** | Trung bình | Chia nhỏ quy trình thành 4 Batches độc lập kèm Checkpoint Gates, cho phép dừng/nghỉ hoặc kiểm tra chất lượng ở từng chặng. |
+| **Quy chuẩn ban hành nhưng lập trình viên không tuân thủ** | Cao | Cung cấp sẵn script kiểm tra tĩnh `audit-conventions.mjs` với 13 Rules và đồng bộ trực tiếp vào `.claude/rules/ui.md` để AI Assistant tự động tuân thủ khi viết mã. |
