@@ -181,7 +181,7 @@
     border: 1px solid #ffffff1f;
     border-radius: 50%;
     background: transparent;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-body);
     font-size: 13px;
     cursor: pointer;
@@ -230,7 +230,7 @@
   .rogym-danger-button {
     border: 0;
     background: #dc2626;
-    color: #fff;
+    color: #ffffff;
     cursor: pointer;
   }
 
@@ -240,11 +240,11 @@
   }
 
   .rogym-tone-text {
-    color: var(--rogym-tone, #fff);
+    color: var(--rogym-tone, #ffffff);
   }
 
   .rogym-tone-text[data-tone='default'] {
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-list-row:not(:last-child) {
@@ -274,7 +274,7 @@
   .rogym-payment-method-option:hover:not(.is-active) {
     border-color: #ffffff33;
     background: #141d18;
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-payment-method-option.is-active {

@@ -127,9 +127,9 @@ const RULES = {
     filter: (rel) => rel.endsWith('.css') && rel.startsWith('src/styles/'),
     checkLine: (line) => {
       if (line.includes('❌') || line.includes("Don't") || line.includes('CẤM')) return false
-      return /rgba?\(|hsla?\(|color-mix\(/.test(line)
+      return /rgba?\(|hsla?\(|color-mix\(|#[0-9a-fA-F]{3}(?![0-9a-fA-F])/.test(line)
     },
-    message: 'Chứa hàm màu non-HEX trong CSS (cấm rgb/rgba/hsl/hsla/color-mix)',
+    message: 'Chứa màu không đúng chuẩn 6 hoặc 8 ký tự HEX trong CSS (cấm rgb/rgba/hsl/hsla/color-mix và shorthand 3-digit)',
   },
   NO_RAW_INTERACTIVE_ELEMENTS: {
     severity: 'ERROR',

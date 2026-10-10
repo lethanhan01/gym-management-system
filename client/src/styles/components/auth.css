@@ -66,7 +66,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-body);
     font-size: 13px;
     font-weight: 600;
@@ -97,7 +97,7 @@
     appearance: none;
     -webkit-appearance: none;
     background: #151f1a;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-body);
     line-height: 1.25rem;
   }
@@ -128,9 +128,9 @@
   .rogym-auth-field__input:-webkit-autofill:hover,
   .rogym-auth-field__input:-webkit-autofill:focus {
     border-color: #42e09e52;
-    -webkit-text-fill-color: #fff;
+    -webkit-text-fill-color: #ffffff;
     box-shadow: 0 0 0 1000px #ffffff0f inset;
-    caret-color: #fff;
+    caret-color: #ffffff;
     transition: background-color 9999s ease-in-out 0s;
   }
 
@@ -138,7 +138,7 @@
     min-height: 44px;
     border-color: #ffffff1a;
     background: #151f1a;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-body);
     line-height: 1.25rem;
     transition:
@@ -224,7 +224,7 @@
   }
 
   .rogym-quick-role:hover .rogym-quick-role__label {
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-otp-input {
@@ -232,7 +232,7 @@
     height: 52px;
     border: 1.5px solid #ffffff1f;
     background: #151f1a;
-    color: #fff;
+    color: #ffffff;
     caret-color: var(--rogym-teal);
     font-family: var(--rogym-font-body);
   }

@@ -40,12 +40,24 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(
       if (preventEnterSubmit && e.key === 'Enter') {
         const target = e.target as HTMLElement
         const tagName = target?.tagName?.toUpperCase()
-        const isTextarea = tagName === 'TEXTAREA'
-        const isSubmitButton =
-          tagName === 'BUTTON' && (target as HTMLButtonElement).type === 'submit'
 
-        if (!isTextarea && !isSubmitButton && !e.defaultPrevented) {
-          e.preventDefault()
+        // Chỉ ngăn chặn hành vi submit ngầm ngoài ý muốn trên các ô input văn bản đơn lẻ
+        // Bảo toàn hành vi phím Enter tiêu chuẩn cho <textarea>, <button> (mọi loại), checkbox, radio và custom controls
+        if (tagName === 'INPUT') {
+          const inputType = (target as HTMLInputElement).type?.toLowerCase()
+          const isNonSubmittingInput = [
+            'button',
+            'submit',
+            'reset',
+            'checkbox',
+            'radio',
+            'file',
+            'image',
+          ].includes(inputType)
+
+          if (!isNonSubmittingInput && !e.defaultPrevented) {
+            e.preventDefault()
+          }
         }
       }
     }

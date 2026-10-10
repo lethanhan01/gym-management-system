@@ -113,4 +113,27 @@ describe('Form Primitive Component', () => {
     expect(event).toBe(true) // Event is not preventDefaulted
     expect(handleKeyDown).toHaveBeenCalledTimes(1)
   })
+
+  it('TC-FORM-10: preserves normal Enter behavior on button type="button" and checkbox when preventEnterSubmit is true', () => {
+    const handleButtonClick = vi.fn()
+    const handleFormKeyDown = vi.fn()
+
+    render(
+      <Form preventEnterSubmit onKeyDown={handleFormKeyDown}>
+        <button type="button" onClick={handleButtonClick} data-testid="action-button">
+          Action
+        </button>
+        <input type="checkbox" data-testid="test-checkbox" />
+      </Form>
+    )
+
+    const actionBtn = screen.getByTestId('action-button')
+    const checkbox = screen.getByTestId('test-checkbox')
+
+    const buttonEvent = fireEvent.keyDown(actionBtn, { key: 'Enter', code: 'Enter' })
+    expect(buttonEvent).toBe(true) // Not preventDefaulted
+
+    const checkboxEvent = fireEvent.keyDown(checkbox, { key: 'Enter', code: 'Enter' })
+    expect(checkboxEvent).toBe(true) // Not preventDefaulted
+  })
 })

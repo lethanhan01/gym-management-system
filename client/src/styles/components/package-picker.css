@@ -79,7 +79,7 @@
     place-items: center;
     border-radius: 999px;
     background: #080e0bc2;
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-package-gallery__select {
@@ -115,7 +115,7 @@
   .rogym-package-gallery__name {
     display: block;
     overflow: hidden;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-display);
     font-size: 15px;
     text-overflow: ellipsis;
@@ -232,7 +232,7 @@
     border: 1px solid #ffffff2e;
     border-radius: 999px;
     background: #080e0bc7;
-    color: #fff;
+    color: #ffffff;
     cursor: pointer;
   }
 

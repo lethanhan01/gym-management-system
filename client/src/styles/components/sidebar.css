@@ -64,7 +64,7 @@
   }
 
   .rogym-sidebar__brand {
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-display);
     font-size: 18px;
     letter-spacing: 0.12em;
@@ -109,7 +109,7 @@
   }
 
   .rogym-topbar__title {
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-display);
     font-size: 16px;
     letter-spacing: 0.04em;
@@ -176,7 +176,7 @@
   }
 
   .rogym-dropdown-item:hover {
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-dropdown-item.is-danger {

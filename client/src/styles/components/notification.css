@@ -35,7 +35,7 @@
   }
 
   .rogym-notification-panel__title {
-    color: #fff;
+    color: #ffffff;
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -61,7 +61,7 @@
 
   .rogym-notification-panel__mark-all:hover {
     background: #141d18;
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-notification-panel__mark-all:disabled {
@@ -142,7 +142,7 @@
   .rogym-notification-panel__item-title {
     display: block;
     overflow: hidden;
-    color: #fff;
+    color: #ffffff;
     font-size: 0.875rem;
     font-weight: 600;
     text-overflow: ellipsis;
@@ -241,7 +241,7 @@
 
   .rogym-notification-alert__title {
     margin-bottom: 0.125rem;
-    color: #fff;
+    color: #ffffff;
     font-weight: 700;
   }
 

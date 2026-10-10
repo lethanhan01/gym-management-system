@@ -8,6 +8,8 @@ const clientRoot = path.resolve(__dirname, '..')
 const stylesDir = path.join(clientRoot, 'src', 'styles')
 
 const TARGET_CSS_FILES = [
+  'globals.css',
+  'typography.css',
   'tokens.css',
   'utilities.css',
   'reset.css',
@@ -29,9 +31,10 @@ const TARGET_CSS_FILES = [
 ]
 
 const NON_HEX_PATTERN = /rgba?\(|hsla?\(|color-mix\(/g
+const SHORT_HEX_PATTERN = /#[0-9a-fA-F]{3}(?![0-9a-fA-F])/g
 
 console.log('='.repeat(70))
-console.log('RoGym Conventions Suite - Batch 1 Automated Verification')
+console.log('RoGym Conventions Suite - Batch 1 Automated Verification (6 & 8-digit HEX)')
 console.log('='.repeat(70))
 
 let totalViolations = 0
@@ -50,9 +53,13 @@ for (const relFile of TARGET_CSS_FILES) {
   let fileViolations = 0
 
   lines.forEach((line) => {
-    const matches = line.match(NON_HEX_PATTERN)
-    if (matches) {
-      fileViolations += matches.length
+    const nonHexMatches = line.match(NON_HEX_PATTERN)
+    if (nonHexMatches) {
+      fileViolations += nonHexMatches.length
+    }
+    const shortHexMatches = line.match(SHORT_HEX_PATTERN)
+    if (shortHexMatches) {
+      fileViolations += shortHexMatches.length
     }
   })
 

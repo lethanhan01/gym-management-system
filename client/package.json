@@ -17,6 +17,7 @@
     "audit": "node scripts/audit-conventions.mjs",
     "audit:summary": "node scripts/audit-conventions.mjs --summary",
     "audit:strict": "node scripts/audit-conventions.mjs --strict",
+    "verify:batch-1": "node scripts/verify-batch-1.mjs",
     "verify:batch-3": "node scripts/verify-batch-3.mjs --all"
   },
   "dependencies": {

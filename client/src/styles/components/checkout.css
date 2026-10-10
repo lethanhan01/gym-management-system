@@ -13,7 +13,7 @@
   }
 
   .rogym-island-option:hover {
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-island-option.is-active {
@@ -33,11 +33,11 @@
 
   .rogym-history-tab.is-active {
     border-bottom-color: var(--rogym-green);
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-sort-toggle:hover {
-    color: #fff;
+    color: #ffffff;
   }
 
   .rogym-checkout-method {
@@ -84,7 +84,7 @@
     border-radius: 10px;
     outline: none;
     background: #141d18;
-    color: #fff;
+    color: #ffffff;
     font-family: var(--rogym-font-body);
     font-size: 14px;
     transition: border-color 150ms, background 150ms;
