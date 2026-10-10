@@ -2318,8 +2318,8 @@ export function MemberSessionList({
             onClick={() => onSelectSession(session.id)}
             className="flex items-center justify-between p-3 rounded-lg bg-[var(--rogym-bg-card)] hover:bg-[var(--rogym-bg-card-hover)] cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)]"
           >
-            <span className="text-sm font-medium text-white">{session.title}</span>
-            <span className="text-xs text-[var(--rogym-text-secondary)]">{session.startTime}</span>
+            <p className="text-sm font-medium text-white">{session.title}</p>
+            <time className="text-xs text-[var(--rogym-text-secondary)]">{session.startTime}</time>
           </li>
         ))}
       </ul>

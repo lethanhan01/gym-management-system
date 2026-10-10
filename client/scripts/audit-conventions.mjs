@@ -128,7 +128,7 @@ function isInsideUseEffect(lines, idx) {
   const lastEffectIdx = before.lastIndexOf('useEffect')
   if (lastEffectIdx === -1) return false
   const effectBody = before.slice(lastEffectIdx)
-  const isClosed = effectBody.includes('},') || effectBody.includes('})') || /\}[ \t]*(?:\[|\))/.test(effectBody)
+  const isClosed = effectBody.includes('},') || effectBody.includes('})') || /\}[ \t]*[[)]/.test(effectBody)
   return !isClosed
 }
 
@@ -142,6 +142,16 @@ function maskFileContent(content) {
   })
 }
 
+function recordExemptionRules(exemptions, lineNum, rulesList) {
+  if (!exemptions.has(lineNum)) {
+    exemptions.set(lineNum, new Set())
+  }
+  const ruleSet = exemptions.get(lineNum)
+  for (const rule of rulesList) {
+    ruleSet.add(rule)
+  }
+}
+
 /**
  * Phân tích các comment ngoại lệ có cấu trúc:
  * {/* rogym-convention-exempt: RULE_1, RULE_2 [Lý do kỹ thuật] *} hoặc // rogym-convention-exempt: ...
@@ -149,33 +159,24 @@ function maskFileContent(content) {
  */
 function parseExemptions(rawLines) {
   const exemptions = new Map()
-  const exemptionRegex = /(?:\{\/\*|\/\/)\s*rogym-convention-exempt:\s*([A-Za-z0-9_, ]+)\s*\[([^\]]+)\]/
+  const exemptionRegex = /(?:\{\/\*|\/\/)\s*rogym-convention-exempt:\s*(\w+(?:\s*,\s*\w+)*)\s*\[([^\]]+)\]/
 
   for (let idx = 0; idx < rawLines.length; idx++) {
-    const line = rawLines[idx]
-    const match = exemptionRegex.exec(line)
-    if (match) {
-      const rulesList = match[1]
-        .split(',')
-        .map((r) => r.trim().toUpperCase())
-        .filter(Boolean)
-      const reason = match[2].trim()
+    const match = exemptionRegex.exec(rawLines[idx])
+    if (!match) continue
 
-      if (rulesList.length > 0 && reason.length > 0) {
-        const currentLineNum = idx + 1
-        const nextLineNum = idx + 2
+    const reason = match[2].trim()
+    if (!reason) continue
 
-        for (const lineNum of [currentLineNum, nextLineNum]) {
-          if (!exemptions.has(lineNum)) {
-            exemptions.set(lineNum, new Set())
-          }
-          const ruleSet = exemptions.get(lineNum)
-          for (const rule of rulesList) {
-            ruleSet.add(rule)
-          }
-        }
-      }
-    }
+    const rulesList = match[1]
+      .split(',')
+      .map((r) => r.trim().toUpperCase())
+      .filter(Boolean)
+
+    if (rulesList.length === 0) continue
+
+    recordExemptionRules(exemptions, idx + 1, rulesList)
+    recordExemptionRules(exemptions, idx + 2, rulesList)
   }
   return exemptions
 }
@@ -370,15 +371,15 @@ const RULES = {
     checkLine: (line, idx, lines, isExempt) => {
       if (isExempt('NO_RAW_COLORS_IN_JSX')) return false
       // 1. Tailwind arbitrary classes with raw colors: bg-[#...], text-[rgb(...)], border-[rgba(...)]
-      if (/(?:bg|text|border|fill|stroke|ring|shadow|from|to|via|accent|outline)-\[(?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()[^\]]*\]/i.test(line)) {
+      if (/\b[a-z]+-\[(?:#[0-9a-f]{3,8}|(?:rgb|hsl)a?\()[^\]]*\]/i.test(line)) {
         return true
       }
       // 2. Inline style with raw color: color: '#...', backgroundColor: 'rgb(...)'
-      if (/style=\{\{[^}]*(?:color|background|border|fill|stroke):\s*['"`](?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/i.test(line)) {
+      if (/style=\{\{[^}]*(?:color|background|border|fill|stroke):\s*['"`](?:#[0-9a-f]{3,8}|(?:rgb|hsl)a?\()/i.test(line)) {
         return true
       }
       // 3. Raw color props on elements: fill="#...", stroke="rgba(...)" (trừ token imports)
-      if (/(?:fill|stroke|color)=["'](?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()["']/i.test(line)) {
+      if (/(?:fill|stroke|color)=["'](?:#[0-9a-f]{3,8}|(?:rgb|hsl)a?\()["']/i.test(line)) {
         return true
       }
       return false
@@ -391,7 +392,7 @@ const RULES = {
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line, idx, lines, isExempt) => {
       if (isExempt('NO_MAGIC_Z_INDEX')) return false
-      return /z-\[(?:9999|999|1000|[0-9]{3,})\]/.test(line)
+      return /z-\[(?:9999|999|1000|\d{3,})\]/.test(line)
     },
     message: 'Sử dụng Magic Z-Index tùy tiện. Bắt buộc dùng thang 5 tầng z-index chuẩn (z-0, z-10, z-20, z-50, z-100).',
   },
@@ -456,7 +457,7 @@ const RULES = {
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line, idx, lines, isExempt) => {
       if (isExempt('NO_MAGIC_DIMENSIONS')) return false
-      return /(?:^|\s)(?:-)?(?:w|h|min-w|min-h|max-w|max-h|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|top|bottom|left|right)-\[\d+px\]/.test(line)
+      return /(?:^|\s)-?(?:(?:min-|max-)?[wh]|[pm][xytblr]?|gap|top|bottom|left|right)-\[\d+px\]/.test(line)
     },
     message: 'Sử dụng arbitrary pixel dimensions thay vì thang kích thước chuẩn của Tailwind hoặc design tokens',
   },
@@ -550,17 +551,24 @@ if (isErrorsOnly) {
   }
 }
 
+function getExecutionModeLabel({ isStrict, isGenerateBaseline, isUpdateBaseline }) {
+  if (isStrict) {
+    return `${c.red}[STRICT (Baseline Snapshot Ratchet)]${c.reset}`
+  }
+  if (isGenerateBaseline) {
+    return `${c.cyan}[GENERATE BASELINE]${c.reset}`
+  }
+  if (isUpdateBaseline) {
+    return `${c.yellow}[UPDATE BASELINE]${c.reset}`
+  }
+  return `${c.green}[REPORTING / SUMMARY]${c.reset}`
+}
+
 if (!isJsonFormat) {
   console.log('='.repeat(78))
   console.log(`${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (19 Rules Enterprise)${c.reset}`)
   console.log(`Scan Target: ${targetPathFilter || 'client/src/'}`)
-  const modeLabel = isStrict
-    ? `${c.red}[STRICT (Baseline Snapshot Ratchet)]${c.reset}`
-    : isGenerateBaseline
-      ? `${c.cyan}[GENERATE BASELINE]${c.reset}`
-      : isUpdateBaseline
-        ? `${c.yellow}[UPDATE BASELINE]${c.reset}`
-        : `${c.green}[REPORTING / SUMMARY]${c.reset}`
+  const modeLabel = getExecutionModeLabel({ isStrict, isGenerateBaseline, isUpdateBaseline })
   const errorsOnlyTag = isErrorsOnly ? ` ${c.red}[ERRORS ONLY]${c.reset}` : ''
   console.log(`Execution Mode: ${modeLabel}${errorsOnlyTag}`)
   if (targetRuleFilter) {
@@ -668,13 +676,13 @@ if (isGenerateBaseline || isUpdateBaseline) {
   }
 
   const sortedBaseline = {}
-  const sortedFiles = Object.keys(baselineData).sort()
+  const sortedFiles = Object.keys(baselineData).sort((a, b) => a.localeCompare(b))
   let baselineTotalErrors = 0
   let baselineTotalWarnings = 0
 
   for (const f of sortedFiles) {
     sortedBaseline[f] = {}
-    const sortedRules = Object.keys(baselineData[f]).sort()
+    const sortedRules = Object.keys(baselineData[f]).sort((a, b) => a.localeCompare(b))
     for (const r of sortedRules) {
       const count = baselineData[f][r]
       sortedBaseline[f][r] = count
@@ -862,10 +870,12 @@ if (isStrict) {
 
   const errorDelta = totalErrors - baselineTotalErrors
   const warningDelta = totalWarnings - baselineTotalWarnings
+  const formattedErrorDelta = (errorDelta >= 0 ? '+' : '') + errorDelta
+  const formattedWarningDelta = (warningDelta >= 0 ? '+' : '') + warningDelta
 
   console.log(`\n${c.bold}ĐỐI SOÁT VỚI BASELINE SNAPSHOT:${c.reset}`)
-  console.log(`- Lỗi [ERROR]    : Hiện tại ${totalErrors} | Baseline ${baselineTotalErrors} (Delta: ${errorDelta >= 0 ? `+${errorDelta}` : errorDelta})`)
-  console.log(`- Cảnh báo [WARN]: Hiện tại ${totalWarnings} | Baseline ${baselineTotalWarnings} (Delta: ${warningDelta >= 0 ? `+${warningDelta}` : warningDelta})`)
+  console.log(`- Lỗi [ERROR]    : Hiện tại ${totalErrors} | Baseline ${baselineTotalErrors} (Delta: ${formattedErrorDelta})`)
+  console.log(`- Cảnh báo [WARN]: Hiện tại ${totalWarnings} | Baseline ${baselineTotalWarnings} (Delta: ${formattedWarningDelta})`)
 
   if (regressions.length > 0) {
     console.error(`\n${c.red}${c.bold}[FAIL] Phát hiện ${regressions.length} điểm thoái lui (Boy Scout Rule Regressions) so với baseline snapshot:${c.reset}`)

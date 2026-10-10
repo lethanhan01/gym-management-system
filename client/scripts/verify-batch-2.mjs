@@ -26,7 +26,7 @@ const FILES_CONFIG = {
       '# Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (RoGym Frontend Conventions)',
       'Tuyên Ngôn 4 Trụ Cột Kỹ Thuật',
       'Tháp Phân Tầng Ngữ Nghĩa (Semantic Hierarchy & Boundaries)',
-      'Ma Trận 16 Tiêu Chuẩn Doanh Nghiệp',
+      /(?:Ma Trận 16|Ma Trận 19) Tiêu Chuẩn Doanh Nghiệp/,
       'Quick Checklist 10 Điều Cần Nhớ Trước Khi Mở PR',
     ],
   },
@@ -72,7 +72,7 @@ const FILES_CONFIG = {
     minLines: 400,
     steps: ['2.4a'],
     requiredHeadings: [
-      '# Chuyên Đề 03: 16 Tiêu Chuẩn Coding Standards Doanh Nghiệp',
+      /# Chuyên Đề 03: (?:16|19) Tiêu Chuẩn Coding Standards Doanh Nghiệp/,
       'Tiêu chuẩn 1',
       'Tiêu chuẩn 2',
       'Tiêu chuẩn 3',
@@ -89,7 +89,7 @@ const FILES_CONFIG = {
     minLines: 850,
     steps: ['2.4b', 'all'],
     requiredHeadings: [
-      '# Chuyên Đề 03: 16 Tiêu Chuẩn Coding Standards Doanh Nghiệp',
+      /# Chuyên Đề 03: (?:16|19) Tiêu Chuẩn Coding Standards Doanh Nghiệp/,
       'Tiêu chuẩn 1',
       'Tiêu chuẩn 8',
       'Tiêu chuẩn 9',
@@ -152,7 +152,8 @@ for (const key of targetKeys) {
 
   // Kiểm tra các đề mục bắt buộc
   for (const h of cfg.requiredHeadings) {
-    if (!content.includes(h)) {
+    const isMatched = h instanceof RegExp ? h.test(content) : content.includes(h)
+    if (!isMatched) {
       fileStatus = 'FAIL'
       fileIssues.push(`Thiếu đề mục bắt buộc: "${h}"`)
       totalErrors++
@@ -261,8 +262,15 @@ for (const key of targetKeys) {
   let qkMatch
   const knownQueryKeys = {
     packages: ['all', 'active', 'list', 'detail'],
-    trainers: ['all', 'available'],
-    subscription: ['all', 'member'],
+    trainers: ['all', 'available', 'detail'],
+    subscription: ['all', 'member', 'current'],
+    members: ['all', 'profile', 'list'],
+    analytics: ['all', 'revenue', 'attendance'],
+    classes: ['all', 'schedule', 'detail'],
+    attendance: ['all', 'today', 'history'],
+    notifications: ['all', 'unread', 'list'],
+    feedback: ['all', 'list', 'detail'],
+    ptBookings: ['all', 'upcoming', 'history', 'detail'],
   }
 
   while ((qkMatch = qkRegex.exec(content)) !== null) {

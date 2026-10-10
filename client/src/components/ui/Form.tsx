@@ -1,5 +1,8 @@
 import {
   forwardRef,
+  useCallback,
+  useEffect,
+  useRef,
   type FormEvent,
   type FormHTMLAttributes,
   type KeyboardEvent,
@@ -34,33 +37,62 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(
     const hasAccessibleName = Boolean(props['aria-label'] || props['aria-labelledby'])
     const resolvedRole = role ?? (hasAccessibleName ? 'form' : undefined)
 
-    const handleKeyDown = (e: KeyboardEvent<HTMLFormElement>) => {
-      onKeyDown?.(e)
+    const innerRef = useRef<HTMLFormElement | null>(null)
+    const onKeyDownRef = useRef(onKeyDown)
+    onKeyDownRef.current = onKeyDown
 
-      if (preventEnterSubmit && e.key === 'Enter') {
-        const target = e.target as HTMLElement
-        const tagName = target?.tagName?.toUpperCase()
+    const preventEnterSubmitRef = useRef(preventEnterSubmit)
+    preventEnterSubmitRef.current = preventEnterSubmit
 
-        // Chỉ ngăn chặn hành vi submit ngầm ngoài ý muốn trên các ô input văn bản đơn lẻ
-        // Bảo toàn hành vi phím Enter tiêu chuẩn cho <textarea>, <button> (mọi loại), checkbox, radio và custom controls
-        if (tagName === 'INPUT') {
-          const inputType = (target as HTMLInputElement).type?.toLowerCase()
-          const isNonSubmittingInput = [
-            'button',
-            'submit',
-            'reset',
-            'checkbox',
-            'radio',
-            'file',
-            'image',
-          ].includes(inputType)
+    const setFormRef = useCallback(
+      (node: HTMLFormElement | null) => {
+        innerRef.current = node
+        if (typeof ref === 'function') {
+          ref(node)
+        } else if (ref) {
+          ref.current = node
+        }
+      },
+      [ref]
+    )
 
-          if (!isNonSubmittingInput && !e.defaultPrevented) {
-            e.preventDefault()
+    useEffect(() => {
+      const formElement = innerRef.current
+      if (!formElement) return
+
+      const handleNativeKeyDown = (e: globalThis.KeyboardEvent) => {
+        onKeyDownRef.current?.(e as unknown as KeyboardEvent<HTMLFormElement>)
+
+        if (preventEnterSubmitRef.current && e.key === 'Enter') {
+          const target = e.target as HTMLElement | null
+          const tagName = target?.tagName?.toUpperCase()
+
+          // Chỉ ngăn chặn hành vi submit ngầm ngoài ý muốn trên các ô input văn bản đơn lẻ
+          // Bảo toàn hành vi phím Enter tiêu chuẩn cho <textarea>, <button> (mọi loại), checkbox, radio và custom controls
+          if (tagName === 'INPUT') {
+            const inputType = (target as HTMLInputElement).type?.toLowerCase()
+            const isNonSubmittingInput = [
+              'button',
+              'submit',
+              'reset',
+              'checkbox',
+              'radio',
+              'file',
+              'image',
+            ].includes(inputType)
+
+            if (!isNonSubmittingInput && !e.defaultPrevented) {
+              e.preventDefault()
+            }
           }
         }
       }
-    }
+
+      formElement.addEventListener('keydown', handleNativeKeyDown)
+      return () => {
+        formElement.removeEventListener('keydown', handleNativeKeyDown)
+      }
+    }, [])
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
       onSubmit?.(e)
@@ -68,11 +100,10 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(
 
     return (
       <form
-        ref={ref}
+        ref={setFormRef}
         className={cn(className)}
         noValidate={noValidate}
         role={resolvedRole}
-        onKeyDown={handleKeyDown}
         onSubmit={handleSubmit}
         {...props}
       >
