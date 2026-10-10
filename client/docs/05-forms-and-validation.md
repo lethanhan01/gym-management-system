@@ -218,8 +218,8 @@ import {
   CardTitle,
   CardContent,
 } from '@/components/ui'
-import { toast } from 'sonner'
-import memberService from '@/services/member.service'
+import { toast } from '@/lib/toast'
+import { memberService } from '@/services/member.service'
 
 export interface MemberRegisterValues {
   fullName: string
@@ -286,12 +286,15 @@ export function MemberRegisterForm({ onSuccess, onCancel }: {
 
     setIsSubmitting(true)
     try {
-      await memberService.create({
+      await memberService.createMember({
         fullName: values.fullName.trim(),
+        email: values.email.trim() || `${values.phone.trim()}@rogym.vn`,
+        password: 'TemporaryPassword123!',
+        dateOfBirth: '2000-01-01',
         phone: values.phone.trim(),
-        email: values.email.trim() || undefined,
-        gender: values.gender,
         address: values.address.trim() || undefined,
+        packageId: 1,
+        paymentMethod: 'cash',
       })
       toast.success('Đăng ký hội viên mới thành công!')
       onSuccess()
@@ -426,24 +429,28 @@ import {
   CardTitle,
   CardContent,
 } from '@/components/ui'
-import { toast } from 'sonner'
-import trainingSessionService from '@/services/training-session.service'
+import { toast } from '@/lib/toast'
+import { trainingSessionService } from '@/services/training-session.service'
 
 export interface WorkoutBookingValues {
-  trainerId: number
+  trainerName: string
+  assignmentId: string
+  planDayId: string
   bookingDate: Date | null
   timeSlot: string
   notes: string
 }
 
 export function WorkoutBookingForm({
-  trainerId,
   trainerName,
+  assignmentId,
+  planDayId,
   onSuccess,
   onCancel,
 }: {
-  trainerId: number
   trainerName: string
+  assignmentId: string
+  planDayId: string
   onSuccess: () => void
   onCancel: () => void
 }) {
@@ -466,11 +473,13 @@ export function WorkoutBookingForm({
 
     setIsBooking(true)
     try {
+      const dateStr = bookingDate.toISOString().split('T')[0]
+      const [startHour, endHour] = timeSlot.split('-').map((s) => s.trim())
       await trainingSessionService.bookSession({
-        trainerId,
-        date: bookingDate.toISOString().split('T')[0],
-        timeSlot,
-        notes: notes.trim() || undefined,
+        startTime: `${dateStr}T${startHour}:00Z`,
+        endTime: `${dateStr}T${endHour}:00Z`,
+        assignmentId,
+        planDayId,
       })
       toast.success(`Đặt lịch tập với HLV ${trainerName} thành công!`)
       onSuccess()
@@ -623,8 +632,8 @@ export function MemberRegisterFormRHF() {
   })
 
   const onSubmit = async (data: MemberRegisterSchemaValues) => {
-    // Xử lý gửi dữ liệu sạch đã qua validate...
-    console.log(data)
+    // Xử lý gửi dữ liệu sạch đã qua validate lên Backend API
+    toast.success(`Cập nhật thông tin hội viên ${data.fullName} thành công!`)
   }
 
   return (

@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import path from 'node:path'
+import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
+
+const startTime = performance.now()
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -25,6 +28,9 @@ const getArgValue = (prefix) => {
 const showHelp = hasFlag('--help') || hasFlag('-h')
 const isStrict = hasFlag('--strict')
 const isSummaryOnly = hasFlag('--summary')
+const isErrorsOnly = hasFlag('--errors-only')
+const formatArg = getArgValue('--format') || 'text'
+const isJsonFormat = formatArg === 'json'
 const targetPathFilter = getArgValue('--path')
 const targetRuleFilter = getArgValue('--rule')
 
@@ -51,6 +57,8 @@ Usage:
 Options:
   ${c.yellow}--help, -h${c.reset}          Hiển thị tài liệu hướng dẫn và danh sách 13 rules.
   ${c.yellow}--strict${c.reset}            Thoát với Exit Code 1 nếu phát hiện vi phạm [ERROR].
+  ${c.yellow}--errors-only${c.reset}       Chỉ quét và báo cáo 5 rules nghiêm trọng cấp [ERROR], bỏ qua [WARN].
+  ${c.yellow}--format=<text|json>${c.reset} Định dạng xuất kết quả: 'text' (mặc định) hoặc 'json' (cho CI/CD).
   ${c.yellow}--path=<dir|file>${c.reset}   Chỉ quét các file nằm trong đường dẫn chỉ định (vd: --path=src/components/ui).
   ${c.yellow}--rule=<rule_name>${c.reset}  Chỉ quét kiểm tra 1 rule duy nhất (vd: --rule=HEX_COLOR_ONLY_IN_CSS).
   ${c.yellow}--summary${c.reset}           Chỉ hiển thị bảng tổng kết số lượng vi phạm, không in chi tiết từng dòng.
@@ -65,12 +73,48 @@ Danh sách 13 Rules Enterprise:
   7. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_INLINE_STYLE${c.reset}             : Cấm style={{...}} inline (trừ CSS variables tone).
   8. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_UNSTABLE_KEY${c.reset}              : Cấm dùng key={index} hoặc key={i} trong JSX.
   9. ${c.yellow}[WARN]${c.reset}    ${c.bold}SEMANTIC_CLICK${c.reset}               : Thẻ non-interactive có onClick bắt buộc có ARIA role.
-  10. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_TS_ANY${c.reset}                    : Cấm : any, as any, <any> lỏng lẻo.
-  11. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_HARDCODED_HEX_IN_JSX${c.reset}      : Cấm hardcode mã hex tự do trong class Tailwind (bg-[#...]).
-  12. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_EFFECT_FETCH${c.reset}              : Cấm gọi fetch/axios/Service trực tiếp trong useEffect.
+  10. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_TS_ANY${c.reset}                    : Cấm : any, as any, <any>, Record<..., any>, Promise<any>.
+  11. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_HARDCODED_HEX_IN_JSX${c.reset}      : Cấm hardcode mã hex tự do trong class Tailwind (bg-[#...], ring-[#...]).
+  12. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_EFFECT_FETCH${c.reset}              : Cấm gọi fetch/axios/api/Service trực tiếp trong useEffect.
   13. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_CONSOLE_LOG${c.reset}               : Cấm console.log còn sót lại trong mã nguồn.
 `)
   process.exit(0)
+}
+
+// ============================================================================
+// SCANNING HELPERS
+// ============================================================================
+const ALLOWED_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.css'])
+
+function isTestFile(rel) {
+  return (
+    rel.includes('.test.') ||
+    rel.includes('.spec.') ||
+    rel.startsWith('src/test/') ||
+    rel.startsWith('tests/')
+  )
+}
+
+function getTagBlock(lines, idx, maxLines = 8) {
+  const endIdx = Math.min(lines.length, idx + maxLines)
+  let block = ''
+  for (let i = idx; i < endIdx; i++) {
+    const current = lines[i]
+    block += ` ${current}`
+    if (current.includes('>')) {
+      break
+    }
+  }
+  return block
+}
+
+function isInsideUseEffect(lines, idx) {
+  const before = lines.slice(Math.max(0, idx - 30), idx).join('\n')
+  const lastEffectIdx = before.lastIndexOf('useEffect')
+  if (lastEffectIdx === -1) return false
+  const effectBody = before.slice(lastEffectIdx)
+  const isClosed = effectBody.includes('},') || effectBody.includes('})') || /\}[ \t]*(?:\[|\))/.test(effectBody)
+  return !isClosed
 }
 
 // ============================================================================
@@ -95,13 +139,18 @@ const RULES = {
       !rel.startsWith('src/components/ui/') &&
       !rel.startsWith('src/components/shared/') &&
       !isTestFile(rel),
-    checkLine: (line, _idx, _lines) => {
+    checkLine: (line, idx, lines) => {
       const trimmed = line.trim()
-      if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      if (/<button[\s>]/.test(line)) return 'Dùng thẻ <button> trần thay vì primitive <Button>'
-      if (/<a\s+[^>]*href=/i.test(line)) return 'Dùng thẻ <a href> trần thay vì <ButtonLink> hoặc <ButtonAnchor>'
-      if (/<form[\s>]/.test(line)) return 'Dùng thẻ <form> trần thay vì primitive <Form>'
-      return false
+      if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return null
+      if (/<button(?:\s|>|$)/.test(line)) return 'Dùng thẻ <button> trần thay vì primitive <Button>'
+      if (/<form(?:\s|>|$)/.test(line)) return 'Dùng thẻ <form> trần thay vì primitive <Form>'
+      if (/<a(?:\s|>|$)/i.test(line)) {
+        const tagBlock = getTagBlock(lines, idx)
+        if (/href=/i.test(tagBlock)) {
+          return 'Dùng thẻ <a href> trần thay vì <ButtonLink> hoặc <ButtonAnchor>'
+        }
+      }
+      return null
     },
   },
   NO_DANGEROUS_HTML: {
@@ -121,7 +170,6 @@ const RULES = {
     checkLine: (line, idx, lines) => {
       if (line.trim().startsWith('//') || line.trim().startsWith('{/*')) return false
       if (/target=["']_blank["']/.test(line)) {
-        // Kiểm tra trong phạm vi thẻ (3 dòng quanh dòng hiện tại)
         const context = lines.slice(Math.max(0, idx - 2), Math.min(lines.length, idx + 3)).join(' ')
         if (!/rel=["'][^"']*(?:noopener|noreferrer)[^"']*["']/.test(context)) {
           return true
@@ -139,12 +187,34 @@ const RULES = {
       rel.startsWith('src/components/') &&
       !isTestFile(rel),
     checkFile: (content, rel) => {
-      if (content.includes('forwardRef<') || content.includes('forwardRef(')) {
-        if (!content.includes('.displayName =')) {
-          return [{ line: 1, text: `${path.basename(rel)} dùng forwardRef nhưng thiếu displayName` }]
+      const violations = []
+      const lines = content.split('\n')
+      const namedMatches = [...content.matchAll(/(?:const|let|var)\s+([A-Z]\w*)\s*=\s*(?:React\.)?forwardRef/g)]
+      const checkedNames = new Set()
+
+      for (const match of namedMatches) {
+        const compName = match[1]
+        checkedNames.add(compName)
+        const hasDisplayName = new RegExp(String.raw`\b${compName}\.displayName\s*=`).test(content)
+        if (!hasDisplayName) {
+          const lineIdx = lines.findIndex((l) => l.includes(match[0]))
+          violations.push({
+            line: lineIdx !== -1 ? lineIdx + 1 : 1,
+            text: `Component "${compName}" trong ${path.basename(rel)} dùng forwardRef nhưng thiếu ${compName}.displayName`,
+          })
         }
       }
-      return []
+
+      if (checkedNames.size === 0 && (content.includes('forwardRef<') || content.includes('forwardRef('))) {
+        if (!content.includes('.displayName =') && !content.includes('.displayName=')) {
+          violations.push({
+            line: 1,
+            text: `${path.basename(rel)} dùng forwardRef nhưng thiếu displayName`,
+          })
+        }
+      }
+
+      return violations
     },
   },
   NO_NONSEMANTIC_TAGS: {
@@ -176,12 +246,19 @@ const RULES = {
     severity: 'WARNING',
     description: 'Cấm style={{...}} inline trong JSX (ngoại trừ CSS variable tone hoặc exception).',
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
-    checkLine: (line) => {
+    checkLine: (line, idx, lines) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      if (/style=\{\{/.test(line)) {
-        if (line.includes('--rogym-tone') || line.includes('exception-style')) return false
+      if (line.includes('--rogym-tone') || line.includes('exception-style')) return false
+
+      if (/style=\{\s*\{/.test(line)) {
         return true
+      }
+      if (trimmed.endsWith('style={')) {
+        const nextLine = idx + 1 < lines.length ? lines[idx + 1].trim() : ''
+        if (nextLine.startsWith('{') && !nextLine.includes('--rogym-tone') && !nextLine.includes('exception-style')) {
+          return true
+        }
       }
       return false
     },
@@ -189,14 +266,14 @@ const RULES = {
   },
   NO_UNSTABLE_KEY: {
     severity: 'WARNING',
-    description: 'Cấm dùng key={index} hoặc key={i} trong vòng lặp JSX map.',
+    description: 'Cấm dùng key={index} hoặc key={i} hoặc key={`${index}`} không ổn định trong JSX.',
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      return /key=\{(?:index|idx|i)\}/.test(line)
+      return /key=\{[^}]*(?<![\w.])(?:index|idx|\bi\b|itemIndex)[^}]*\}/.test(line)
     },
-    message: 'Sử dụng key={index} không ổn định trong danh sách động JSX',
+    message: 'Sử dụng key không ổn định (chứa index/idx/i) trong danh sách động JSX',
   },
   SEMANTIC_CLICK: {
     severity: 'WARNING',
@@ -209,9 +286,9 @@ const RULES = {
     checkLine: (line, idx, lines) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      if (/<(?:div|span|p|article|section|li)[\s][^>]*onClick=/i.test(line)) {
-        const context = lines.slice(Math.max(0, idx - 1), Math.min(lines.length, idx + 2)).join(' ')
-        if (!/role=["'][a-z]+["']/i.test(context)) {
+      if (/<(?:div|span|p|article|section|li)(?:\s|>|$)/i.test(line)) {
+        const tagBlock = getTagBlock(lines, idx, 10)
+        if (/onClick=/i.test(tagBlock) && !/role=["'][a-z]+["']/i.test(tagBlock)) {
           return true
         }
       }
@@ -221,39 +298,44 @@ const RULES = {
   },
   NO_TS_ANY: {
     severity: 'WARNING',
-    description: 'Cấm khai báo kiểu lỏng lẻo : any, as any, <any> trong TypeScript.',
+    description: 'Cấm khai báo kiểu lỏng lẻo : any, as any, <any>, Record<..., any>, Promise<any> trong TypeScript.',
     filter: (rel) => (rel.endsWith('.ts') || rel.endsWith('.tsx')) && !isTestFile(rel),
     checkLine: (line) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) return false
-      return /:\s*any\b|as\s+any\b|<any>/.test(line)
+      let codeOnly = line
+      const commentIdx = codeOnly.indexOf('//')
+      if (commentIdx !== -1) {
+        codeOnly = codeOnly.slice(0, commentIdx)
+      }
+      codeOnly = codeOnly.replaceAll(/\{\/\*[^*]*\*\/\}/g, '')
+      const hasDirectAny = /:\s*any(?:\[\]|\b)|as\s+any(?:\[\]|\b)|<any>/.test(codeOnly)
+      const hasGenericAny = /(?:Promise|Array)<any>|(?:Record|Map)<[^>]*,\s*any>/.test(codeOnly)
+      return hasDirectAny || hasGenericAny
     },
-    message: 'Sử dụng kiểu TypeScript lỏng lẻo (any / as any / <any>)',
+    message: 'Sử dụng kiểu TypeScript lỏng lẻo (any / as any / <any> / Promise<any> / Record<..., any>)',
   },
   NO_HARDCODED_HEX_IN_JSX: {
     severity: 'WARNING',
-    description: 'Cấm hardcode mã hex tự do trong Tailwind classes (bg-[#...], text-[#...]).',
+    description: 'Cấm hardcode mã hex tự do trong Tailwind classes (bg-[#...], text-[#...], ring-[#...]).',
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      return /(?:bg|text|border|fill|stroke)-\[#[0-9a-fA-F]{3,8}\]/.test(line)
+      return /(?:bg|text|border|fill|stroke|ring|shadow|from|to|via|accent|outline)-\[#[0-9a-fA-F]{3,8}\]/.test(line)
     },
     message: 'Hardcode mã màu hex tự do trong Tailwind JSX thay vì dùng semantic token (bg-card, text-primary)',
   },
   NO_EFFECT_FETCH: {
     severity: 'WARNING',
-    description: 'Cấm gọi API (fetch, axios, Service) trực tiếp trong useEffect thay vì dùng TanStack Query.',
+    description: 'Cấm gọi API (fetch, axios, api, Service) trực tiếp trong useEffect thay vì dùng TanStack Query.',
     filter: (rel) => (rel.endsWith('.tsx') || rel.endsWith('.ts')) && !isTestFile(rel),
     checkLine: (line, idx, lines) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      if (/(?:fetch\(|axios\.(?:get|post|put|delete)|Service\.[a-zA-Z0-9_]+\()/.test(line)) {
-        // Kiểm tra xem có đang nằm trong thân useEffect không
-        const before = lines.slice(Math.max(0, idx - 15), idx).join('\n')
-        if (/useEffect\(\s*\(\)\s*=>/.test(before)) {
-          return true
-        }
+      const isApiCall = /(?:fetch\(|axios\.(?:get|post|put|patch|delete)\(|api\.(?:get|post|put|patch|delete)\(|Service\.\w+\()/.test(line)
+      if (isApiCall) {
+        return isInsideUseEffect(lines, idx)
       }
       return false
     },
@@ -276,17 +358,8 @@ const RULES = {
 }
 
 // ============================================================================
-// HELPER FUNCTIONS
+// FILE DISCOVERY & I/O OPTIMIZATION
 // ============================================================================
-function isTestFile(rel) {
-  return (
-    rel.includes('.test.') ||
-    rel.includes('.spec.') ||
-    rel.startsWith('src/test/') ||
-    rel.startsWith('tests/')
-  )
-}
-
 function getAllFiles(dirPath, arrayOfFiles = []) {
   if (!fs.existsSync(dirPath)) return arrayOfFiles
   const entries = fs.readdirSync(dirPath, { withFileTypes: true })
@@ -304,7 +377,10 @@ function getAllFiles(dirPath, arrayOfFiles = []) {
       }
       getAllFiles(fullPath, arrayOfFiles)
     } else {
-      arrayOfFiles.push(fullPath)
+      const ext = path.extname(entry.name)
+      if (ALLOWED_EXTS.has(ext)) {
+        arrayOfFiles.push(fullPath)
+      }
     }
   }
 
@@ -314,24 +390,16 @@ function getAllFiles(dirPath, arrayOfFiles = []) {
 // ============================================================================
 // SCANNING EXECUTION
 // ============================================================================
-console.log('='.repeat(78))
-console.log(`${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (13 Rules)${c.reset}`)
-console.log(`Scan Target: ${targetPathFilter ? targetPathFilter : 'client/src/'}`)
-console.log(`Execution Mode: ${isStrict ? `${c.red}[STRICT (Exit 1 on Errors)]${c.reset}` : `${c.green}[REPORTING / SUMMARY]${c.reset}`}`)
-if (targetRuleFilter) {
-  console.log(`Active Rule Filter: ${c.yellow}${targetRuleFilter}${c.reset}`)
-}
-console.log('='.repeat(78))
-
 const scanDir = targetPathFilter
   ? path.resolve(clientRoot, targetPathFilter)
   : srcRoot
 
-const allFilePaths = fs.existsSync(scanDir)
-  ? (fs.statSync(scanDir).isDirectory() ? getAllFiles(scanDir) : [scanDir])
-  : []
+let allFilePaths = []
+if (fs.existsSync(scanDir)) {
+  allFilePaths = fs.statSync(scanDir).isDirectory() ? getAllFiles(scanDir) : [scanDir]
+}
 
-const ruleKeys = targetRuleFilter ? [targetRuleFilter] : Object.keys(RULES)
+let ruleKeys = targetRuleFilter ? [targetRuleFilter] : Object.keys(RULES)
 
 // Kiểm tra rule hợp lệ nếu có filter
 for (const rk of ruleKeys) {
@@ -339,6 +407,30 @@ for (const rk of ruleKeys) {
     console.error(`[ERROR] Rule không hợp lệ: "${rk}". Dùng --help để xem danh sách 13 rules.`)
     process.exit(1)
   }
+}
+
+// Lọc chỉ các rule cấp ERROR nếu có cờ --errors-only
+if (isErrorsOnly) {
+  ruleKeys = ruleKeys.filter((rk) => RULES[rk].severity === 'ERROR')
+  if (ruleKeys.length === 0) {
+    console.error(`[ERROR] Không có rule [ERROR] nào phù hợp với bộ lọc hiện tại.`)
+    process.exit(1)
+  }
+}
+
+if (!isJsonFormat) {
+  console.log('='.repeat(78))
+  console.log(`${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (13 Rules Enterprise)${c.reset}`)
+  console.log(`Scan Target: ${targetPathFilter || 'client/src/'}`)
+  const modeLabel = isStrict
+    ? `${c.red}[STRICT (Exit 1 on Errors)]${c.reset}`
+    : `${c.green}[REPORTING / SUMMARY]${c.reset}`
+  const errorsOnlyTag = isErrorsOnly ? ` ${c.red}[ERRORS ONLY]${c.reset}` : ''
+  console.log(`Execution Mode: ${modeLabel}${errorsOnlyTag}`)
+  if (targetRuleFilter) {
+    console.log(`Active Rule Filter: ${c.yellow}${targetRuleFilter}${c.reset}`)
+  }
+  console.log('='.repeat(78))
 }
 
 const ruleStats = {}
@@ -350,14 +442,23 @@ for (const rk of ruleKeys) {
   }
 }
 
+let scannedFilesCount = 0
+
 for (const filePath of allFilePaths) {
-  const relPath = path.relative(clientRoot, filePath).replace(/\\/g, '/')
+  const relPath = path.relative(clientRoot, filePath).replaceAll('\\', '/')
+
+  // Tối ưu hóa I/O đĩa: Chỉ đọc nội dung file nếu có ít nhất 1 rule áp dụng
+  const matchingRules = ruleKeys.filter((rk) => RULES[rk].filter(relPath))
+  if (matchingRules.length === 0) {
+    continue
+  }
+
+  scannedFilesCount++
   const content = fs.readFileSync(filePath, 'utf-8')
   const lines = content.split('\n')
 
-  for (const rk of ruleKeys) {
+  for (const rk of matchingRules) {
     const rule = RULES[rk]
-    if (!rule.filter(relPath)) continue
 
     // Rule kiểm tra theo file nguyên khối
     if (rule.checkFile) {
@@ -394,6 +495,9 @@ for (const filePath of allFilePaths) {
 // ============================================================================
 // REPORTING
 // ============================================================================
+const durationMs = performance.now() - startTime
+const scanRate = durationMs > 0 ? allFilePaths.length / (durationMs / 1000) : 0
+
 let totalErrors = 0
 let totalWarnings = 0
 
@@ -405,15 +509,69 @@ for (const rk of ruleKeys) {
   totalErrors += stats.errors
   totalWarnings += stats.warnings
 
+  let statusText = `${c.green}PASS${c.reset}`
+  if (stats.errors + stats.warnings > 0) {
+    statusText = rule.severity === 'ERROR' ? `${c.red}FAIL${c.reset}` : `${c.yellow}FLAGGED${c.reset}`
+  }
+
   summaryTable.push({
     'Rule ID': rk,
     Severity: rule.severity === 'ERROR' ? `${c.red}ERROR${c.reset}` : `${c.yellow}WARN${c.reset}`,
     Violations: stats.errors + stats.warnings,
-    Status: stats.errors + stats.warnings === 0 ? `${c.green}PASS${c.reset}` : (rule.severity === 'ERROR' ? `${c.red}FAIL${c.reset}` : `${c.yellow}FLAGGED${c.reset}`),
+    Status: statusText,
   })
 }
 
-console.log(`\n${c.bold}BẢNG TỔNG KẾT TUÂN THỦ 13 RULES CONVENTIONS:${c.reset}`)
+// Định dạng JSON cho CI/CD
+if (isJsonFormat) {
+  const jsonReport = {
+    timestamp: new Date().toISOString(),
+    targetPath: targetPathFilter || 'client/src/',
+    executionMode: isStrict ? 'strict' : 'reporting',
+    stats: {
+      durationMs: Number(durationMs.toFixed(2)),
+      scanRateFilesPerSec: Number(scanRate.toFixed(1)),
+      totalFilesEvaluated: allFilePaths.length,
+      totalFilesRead: scannedFilesCount,
+      totalErrors,
+      totalWarnings,
+    },
+    summary: ruleKeys.map((rk) => {
+      const stats = ruleStats[rk]
+      const rule = RULES[rk]
+      const count = stats.errors + stats.warnings
+      let status = 'PASS'
+      if (count > 0) {
+        status = rule.severity === 'ERROR' ? 'FAIL' : 'FLAGGED'
+      }
+      return {
+        ruleId: rk,
+        severity: rule.severity,
+        violationsCount: count,
+        status,
+      }
+    }),
+    violations: ruleKeys.flatMap((rk) =>
+      ruleStats[rk].violations.map((v) => ({
+        ruleId: rk,
+        severity: RULES[rk].severity,
+        file: v.file,
+        line: v.line,
+        message: v.text,
+      }))
+    ),
+  }
+
+  console.log(JSON.stringify(jsonReport, null, 2))
+
+  if (isStrict && totalErrors > 0) {
+    process.exit(1)
+  }
+  process.exit(0)
+}
+
+// Báo cáo giao diện Console thông thường
+console.log(`\n${c.bold}BẢNG TỔNG KẾT TUÂN THỦ ${ruleKeys.length} RULES CONVENTIONS:${c.reset}`)
 console.table(summaryTable)
 
 // In chi tiết vi phạm nếu không có cờ --summary
@@ -440,6 +598,7 @@ if (!isSummaryOnly) {
 
 console.log('\n' + '-'.repeat(78))
 console.log(`TỔNG KẾT: ${c.red}${totalErrors} ERRORS${c.reset} | ${c.yellow}${totalWarnings} WARNINGS${c.reset} trên toàn bộ phạm vi quét.`)
+console.log(`Hiệu năng: ${c.cyan}${durationMs.toFixed(2)} ms${c.reset} | Tốc độ quét: ${c.cyan}${scanRate.toFixed(1)} files/sec${c.reset} (${allFilePaths.length} files tìm thấy, ${scannedFilesCount} files đọc đĩa)`)
 
 if (isStrict) {
   if (totalErrors > 0) {

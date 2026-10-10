@@ -237,6 +237,30 @@ for (const key of targetKeys) {
                 totalErrors++
               }
             }
+            // Cấm unstable key: key={index}, key={idx}, key={i}
+            if (/key=\{(?:index|idx|i)\}/.test(cline)) {
+              antiPatternCount++
+              fileIssues.push(`Dòng ${idx + 1}: Dùng unstable key (key={index/idx/i}) trong code block ví dụ`)
+              totalErrors++
+            }
+            // Cấm console.log
+            if (/console\.log\(/.test(cline)) {
+              antiPatternCount++
+              fileIssues.push(`Dòng ${idx + 1}: Chứa console.log trong code block ví dụ`)
+              totalErrors++
+            }
+            // Cấm as any lỏng lẻo
+            if (/\bas\s+any\b/.test(cline)) {
+              antiPatternCount++
+              fileIssues.push(`Dòng ${idx + 1}: Ép kiểu "as any" lỏng lẻo trong code block ví dụ`)
+              totalErrors++
+            }
+            // Cấm import default đối với các service chỉ xuất named export
+            if (/(?:import\s+memberService\s+from|import\s+trainingSessionService\s+from)/.test(cline)) {
+              antiPatternCount++
+              fileIssues.push(`Dòng ${idx + 1}: Import default sai quy cách cho service chỉ có named export`)
+              totalErrors++
+            }
           })
         }
       }

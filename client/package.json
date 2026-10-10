@@ -13,7 +13,11 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src --ext .ts,.tsx",
-    "format": "prettier --write \"src/**/*.{ts,tsx,js,json,css}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,json,css}\"",
+    "audit": "node scripts/audit-conventions.mjs",
+    "audit:summary": "node scripts/audit-conventions.mjs --summary",
+    "audit:strict": "node scripts/audit-conventions.mjs --strict",
+    "verify:batch-3": "node scripts/verify-batch-3.mjs --all"
   },
   "dependencies": {
     "@line/liff": "^2.29.0",

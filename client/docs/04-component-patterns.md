@@ -89,7 +89,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(
     return (
       <CardContext.Provider value={{ variant }}>
         <Component
-          ref={ref as any}
+          ref={ref as React.ForwardedRef<HTMLElement>}
           className={cn(
             'rounded-2xl border transition-all duration-200',
             variant === 'default' && 'bg-[var(--rogym-bg-card)] border-[var(--rogym-border-subtle)] p-6 shadow-lg',
@@ -178,8 +178,8 @@ export function MembershipPackageCard({ title, price, features, onSelect }: {
       <CardContent>
         <p className="text-2xl font-black text-[var(--rogym-teal)] mb-3">{price}</p>
         <ul className="space-y-2">
-          {features.map((item, idx) => (
-            <li key={idx} className="flex items-center gap-2 text-sm">
+          {features.map((item) => (
+            <li key={item} className="flex items-center gap-2 text-sm">
               <strong className="text-[var(--rogym-teal)] font-bold">✓</strong>
               {item}
             </li>
@@ -243,12 +243,12 @@ sequenceDiagram
 // ✅ DO: Dumb View chỉ nhận props, không phụ thuộc vào Query hooks hay Stores
 import { forwardRef } from 'react'
 import { Card, Button, Badge, Skeleton } from '@/components/ui'
-import type { StudentSummary } from '@/services/trainer.service'
+import type { TrainerStudentSummary } from '@/services/member.service'
 
 export interface StudentsViewProps {
-  students: StudentSummary[]
+  students: TrainerStudentSummary[]
   isLoading: boolean
-  onSelectStudent: (studentId: number) => void
+  onSelectStudent: (memberId: string) => void
   onRefresh: () => void
   className?: string
 }
@@ -286,21 +286,21 @@ export const StudentsView = forwardRef<HTMLElement, StudentsViewProps>(
         ) : (
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
             {students.map((student) => (
-              <li key={student.id}>
-                <Card as="article" variant="compact" aria-labelledby={`st-name-${student.id}`}>
+              <li key={student.memberId}>
+                <Card as="article" variant="compact" aria-labelledby={`st-name-${student.memberId}`}>
                   <header className="flex items-center justify-between">
-                    <h3 id={`st-name-${student.id}`} className="font-semibold text-white">
+                    <h3 id={`st-name-${student.memberId}`} className="font-semibold text-white">
                       {student.fullName}
                     </h3>
-                    <Badge tone={student.isActive ? 'accent' : 'neutral'}>
-                      {student.isActive ? 'Đang tập' : 'Tạm dừng'}
+                    <Badge tone={student.status === 'active' ? 'accent' : 'neutral'}>
+                      {student.status === 'active' ? 'Đang tập' : 'Tạm dừng'}
                     </Badge>
                   </header>
                   <p className="mt-1 text-xs text-[var(--rogym-text-secondary)]">
-                    Gói tập: {student.packageName} • Hạn: {student.expiredAt}
+                    Gói tập: {student.activeSubscription?.packageName ?? 'Chưa đăng ký'} • Hạn: {student.activeSubscription?.endDate ?? 'Chưa có'}
                   </p>
                   <footer className="mt-4 flex justify-end">
-                    <Button variant="primary" size="compact" onClick={() => onSelectStudent(student.id)}>
+                    <Button variant="primary" size="compact" onClick={() => onSelectStudent(student.memberId)}>
                       Xem hồ sơ
                     </Button>
                   </footer>
@@ -321,28 +321,27 @@ StudentsView.displayName = 'StudentsView'
 // ✅ DO: Smart Container quản lý Data Fetching, Router navigation và Handlers
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { queryKeys } from '@/lib/query-keys'
 import { useAuthStore } from '@/stores/authStore'
-import { trainerService } from '@/services/trainer.service'
+import { memberService } from '@/services/member.service'
 import { StudentsView } from './StudentsView'
 
 export function StudentsContainer() {
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
-  const trainerId = user?.id ?? 0
+  const staffId = user?.staffId ?? ''
 
   const { data: students = [], isLoading, refetch } = useQuery({
-    queryKey: ['trainers', 'students', trainerId],
+    queryKey: ['members', 'trainer-students', staffId],
     queryFn: async () => {
-      const res = await trainerService.getAssignedStudents(trainerId)
+      const res = await memberService.list({ page: 1, pageSize: 50 })
       return res.data
     },
-    enabled: trainerId > 0,
+    enabled: Boolean(staffId),
     staleTime: 5 * 60 * 1000,
   })
 
-  const handleSelectStudent = (studentId: number) => {
-    navigate(`/trainer/students/${studentId}`)
+  const handleSelectStudent = (memberId: string) => {
+    navigate(`/trainer/students/${memberId}`)
   }
 
   const handleRefresh = () => {

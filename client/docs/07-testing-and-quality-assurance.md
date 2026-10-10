@@ -194,13 +194,37 @@ import packageService, { type Package } from '@/services/package.service'
 import { vi } from 'vitest'
 
 const mockPackages: Package[] = [
-  { id: 'pkg-1', name: 'Gói Tập VIP 1 Tháng', price: 500000, status: 'active' },
-  { id: 'pkg-2', name: 'Gói Tập Tiêu Chuẩn', price: 300000, status: 'active' },
+  {
+    packageId: 'pkg-1',
+    packageCode: 'VIP1M',
+    name: 'Gói Tập VIP 1 Tháng',
+    price: '500000',
+    durationDays: 30,
+    benefits: 'Full dịch vụ',
+    includesPt: true,
+    status: 'active',
+    stats: null,
+    createdAt: '2026-01-01T00:00:00Z',
+    deletedAt: null,
+  },
+  {
+    packageId: 'pkg-2',
+    packageCode: 'STD1M',
+    name: 'Gói Tập Tiêu Chuẩn',
+    price: '300000',
+    durationDays: 30,
+    benefits: 'Tập tự do',
+    includesPt: false,
+    status: 'active',
+    stats: null,
+    createdAt: '2026-01-01T00:00:00Z',
+    deletedAt: null,
+  },
 ]
 
 vi.spyOn(packageService, 'list').mockResolvedValue({
-  success: true,
   data: mockPackages,
+  meta: { page: 1, pageSize: 10, total: 2 },
 })
 ```
 
@@ -416,13 +440,13 @@ function ActivePackagesView({ onSelect }: { onSelect: (pkgId: string) => void })
       </header>
       <ul className="mt-4 space-y-3">
         {packages?.map((pkg) => (
-          <li key={pkg.id}>
+          <li key={pkg.packageId}>
             <Card as="article" variant="compact" className="p-3 flex items-center justify-between">
               <header>
                 <h3 className="font-semibold text-white">{pkg.name}</h3>
-                <p className="text-sm text-[var(--rogym-text-secondary)]">{pkg.price.toLocaleString()} đ</p>
+                <p className="text-sm text-[var(--rogym-text-secondary)]">{Number(pkg.price).toLocaleString()} đ</p>
               </header>
-              <Button variant="primary" size="compact" onClick={() => onSelect(pkg.id)}>
+              <Button variant="primary" size="compact" onClick={() => onSelect(pkg.packageId)}>
                 Chọn gói này
               </Button>
             </Card>
@@ -439,12 +463,39 @@ describe('ActivePackagesView Integration Flow', () => {
   })
 
   it('TC-PKG-VIEW-01: displays loading status initially then renders packages from API', async () => {
-    // 1. Arrange Mock Data
+    // 1. Arrange Mock Data Chuẩn Interface Package
     const mockData: Package[] = [
-      { id: 'pkg-1', name: 'Gói Hội Viên Tháng', price: 600000, status: 'active' },
-      { id: 'pkg-2', name: 'Gói PT 12 Buổi', price: 3600000, status: 'active' },
+      {
+        packageId: 'pkg-1',
+        packageCode: 'HV1M',
+        name: 'Gói Hội Viên Tháng',
+        price: '600000',
+        durationDays: 30,
+        benefits: 'Gym + Yoga',
+        includesPt: false,
+        status: 'active',
+        stats: null,
+        createdAt: '2026-01-01T00:00:00Z',
+        deletedAt: null,
+      },
+      {
+        packageId: 'pkg-2',
+        packageCode: 'PT12B',
+        name: 'Gói PT 12 Buổi',
+        price: '3600000',
+        durationDays: 60,
+        benefits: '12 buổi kèm 1-1',
+        includesPt: true,
+        status: 'active',
+        stats: null,
+        createdAt: '2026-01-01T00:00:00Z',
+        deletedAt: null,
+      },
     ]
-    vi.spyOn(packageService, 'list').mockResolvedValue({ success: true, data: mockData })
+    vi.spyOn(packageService, 'list').mockResolvedValue({
+      data: mockData,
+      meta: { page: 1, pageSize: 10, total: 2 },
+    })
 
     const handleSelect = vi.fn()
     const queryClient = createTestQueryClient()
