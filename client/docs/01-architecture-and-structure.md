@@ -2,23 +2,524 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth)  
-> **Trạng thái:** Sẽ được hoàn thiện chi tiết trong Sub-phase 2.2 của Batch 2.
+> **Cơ sở tham chiếu quốc tế:**  
+> - [Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth)  
+> - [React.dev - Thinking in React](https://react.dev/learn/thinking-in-react)  
+> - [React.dev - Code-Splitting with lazy](https://react.dev/reference/react/lazy)  
+> **Phiên bản:** 6.0 (Enterprise Quality Standard)  
+> **Áp dụng cho:** Toàn bộ cấu trúc mã nguồn trong thư mục `client/src/`  
 
 ---
 
-## 1. Bản Đồ Thư Mục Toàn Diện `client/src/`
+## MỤC LỤC
+1. [Triết Lý Kiến Trúc & Bối Cảnh Hệ Thống](#1-triết-lý-kiến-trúc--bối-cảnh-hệ-thống)
+2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế: Bulletproof React](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế-bulletproof-react)
+3. [Bản Đồ Thư Mục Toàn Diện `client/src/`](#3-bản-đồ-thư-mục-toàn-diện-clientsrc)
+4. [Ranh Giới Quyền Hạn Tuyệt Đối Giữa `layouts/`, `components/shared/` và `pages/`](#4-ranh-giới-quyền-hạn-tuyệt-đối-giữa-layouts-componentsshared-và-pages)
+5. [Quy Tắc Co-location Theo Bulletproof React](#5-quy-tắc-co-location-theo-bulletproof-react)
+6. [Case Study Co-location Chuyên Sâu: Màn Hình Lịch Tập Phức Tạp](#6-case-study-co-location-chuyên-sâu-màn-hình-lịch-tập-phức-tạp)
+7. [Quy Tắc Thăng Cấp (Rule of Three)](#7-quy-tắc-thăng-cấp-rule-of-three)
+8. [Quy Ước Đặt Tên & Nhập Khẩu (Naming & Import Disciplines)](#8-quy-ước-đặt-tên--nhập-khẩu-naming--import-disciplines)
+9. [Kỷ Luật Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)](#9-kỷ-luật-quản-lý-css-trong-cấu-trúc-co-location-tailwind-vs-bem)
+10. [Component Anatomy Chuẩn Mực](#10-component-anatomy-chuẩn-mực)
+11. [Phân Tích So Sánh: Anti-Pattern vs Chuẩn Mực RoGym](#11-phân-tích-so-sánh-anti-pattern-vs-chuẩn-mực-rogym)
+12. [Kiểm Soát Vòng Lặp Phụ Thuộc (Circular Dependencies Guard)](#12-kiểm-soát-vòng-lặp-phụ-thuộc-circular-dependencies-guard)
+13. [Tích Hợp Router & Cơ Chế Code-Splitting với React.lazy](#13-tích-hợp-router--cơ-chế-code-splitting-với-reactlazy)
+14. [Checklist Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR](#14-checklist-tự-kiểm-tra-cấu-trúc-trước-khi-mở-pr)
 
-*(Nội dung chi tiết sẽ được biên soạn trong Sub-phase 2.2)*
+---
 
-## 2. Quy Tắc Co-location Theo Bulletproof React
+## 1. Triết Lý Kiến Trúc & Bối Cảnh Hệ Thống
 
-*(Nội dung chi tiết sẽ được biên soạn trong Sub-phase 2.2)*
+Ứng dụng RoGym Frontend là một SPA quy mô lớn phục vụ 5 phân hệ người dùng (Admin, Owner, Staff, Trainer, Member) với hơn 30 màn hình nghiệp vụ phức tạp. Nếu cấu trúc mã nguồn chỉ phân chia theo loại file kỹ thuật thuần túy (Technical Separation of Concerns - gom toàn bộ components vào một thư mục, toàn bộ hooks vào một thư mục):
+- Thư mục dùng chung sẽ nhanh chóng biến thành "bãi rác" (dumping ground) không thể quản lý.
+- Khi một tính năng nghiệp vụ thay đổi hoặc bị gỡ bỏ, kỹ sư phải tìm kiếm và xóa file rải rác ở hàng chục thư mục khác nhau, dẫn đến nguy cơ sót dead-code hoặc vô tình xóa nhầm dependency của module khác (high blast radius).
 
-## 3. Quy Tắc Thăng Cấp (Rule of Three)
+Để giải quyết triệt để vấn đề này, RoGym áp dụng kiến trúc **Feature-Driven Architecture** kết hợp triết lý **Co-location** lấy cảm hứng trực tiếp từ chuẩn mực mã nguồn mở hàng đầu thế giới: **Bulletproof React**.
 
-*(Nội dung chi tiết sẽ được biên soạn trong Sub-phase 2.2)*
+---
 
-## 4. Component Anatomy Chuẩn Mực
+## 2. Cơ Sở Tham Chiếu Chuẩn Quốc Tế: Bulletproof React
 
-*(Nội dung chi tiết sẽ được biên soạn trong Sub-phase 2.2)*
+[Bulletproof React](https://github.com/alan2207/bulletproof-react) (tác giả Alan Eicker) là một trong những kiến trúc React mở rộng được đánh giá cao nhất trong cộng đồng công nghệ doanh nghiệp. Kiến trúc này dựa trên 3 nguyên lý bất biến:
+
+1. **Co-location (Đặt gần nhau):** Đặt mã nguồn càng gần nơi nó được tiêu thụ càng tốt. Nếu một component, hook hay type chỉ phục vụ duy nhất một trang, nó bắt buộc phải nằm bên trong thư mục của trang đó.
+2. **Strict Public API (`index.ts`):** Mỗi feature đóng vai trò như một mini-package độc lập. Bên ngoài chỉ được phép import những thành phần được export công khai qua `index.ts` của feature đó. Mọi chi tiết cài đặt nội bộ đều được ẩn giấu (encapsulation).
+3. **Low Coupling, High Cohesion:** Hạn chế tối đa việc các feature import chéo nhau. Nếu Feature A và Feature B cùng cần một thành phần, thành phần đó phải được thăng cấp lên tầng Shared thông qua quy trình đánh giá nghiêm ngặt.
+
+---
+
+## 3. Bản Đồ Thư Mục Toàn Diện `client/src/`
+
+Dưới đây là bản đồ chi tiết 12 thư mục chức năng trong `client/src/` kèm theo ranh giới trách nhiệm và quyền hạn truy cập:
+
+```
+client/src/
+├── @types/          ← Định nghĩa TypeScript toàn cục (vite-env, global declarations)
+├── assets/          ← Tài nguyên tĩnh nhúng mã nguồn (SVG logos, minh họa)
+├── components/      ← Thư viện UI tái sử dụng toàn hệ thống
+│   ├── ui/          ← [LEAF NODES] Primitive Components (Button, Form, Card, Input...)
+│   └── shared/      ← [COMPOSITES] Shared Composites & Shells (Sidebar, Header, Modal)
+├── hooks/           ← Generic Utilities Hooks dùng chung (useDebounce, useMediaQuery)
+├── layouts/         ← Master Layout Shells (AuthLayout, DashboardLayout, MemberLayout)
+├── lib/             ← Cấu hình & wrapper thư viện thứ ba (axios, queryClient, query-keys)
+├── locales/         ← Tệp từ điển đa ngôn ngữ i18n (vi, en, ja)
+├── pages/           ← Màn hình nghiệp vụ tổ chức theo vai trò người dùng
+│   ├── admin/       ← Phân hệ Quản trị viên
+│   ├── member/      ← Phân hệ Hội viên
+│   ├── owner/       ← Phân hệ Chủ phòng tập
+│   ├── staff/       ← Phân hệ Nhân viên lễ tân
+│   └── trainer/     ← Phân hệ Huấn luyện viên
+├── services/        ← Tầng giao tiếp HTTP API tách biệt (package.service, auth.service)
+├── stores/          ← Tầng Global Client State bằng Zustand (authStore, subscriptionStore)
+├── styles/          ← CSS Tokens, Reset, Utilities & Stylesheets 100% HEX
+└── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
+```
+
+---
+
+## 4. Ranh Giới Quyền Hạn Tuyệt Đối Giữa `layouts/`, `components/shared/` và `pages/`
+
+Trong một ứng dụng phức tạp như RoGym, sự nhầm lẫn giữa **Layouts**, **Shared Components** và **Pages** là nguyên nhân phổ biến nhất gây ra tình trạng spaghetti code, re-render diện rộng và vi phạm tính đóng gói. Dưới đây là phân định ranh giới tuyệt đối:
+
+```mermaid
+flowchart TD
+    subgraph L ["TẦNG 1: layouts/ (Master Route Shells)"]
+        L1["Cung cấp khung bao ngoài: Header, Sidebar, Footer"]
+        L2["Chứa thẻ chính: main role=main với Outlet"]
+        L3["Hoàn toàn KHÔNG BIẾT trang nào đang nằm trong Outlet"]
+    end
+
+    subgraph S ["TẦNG 2: components/shared/ (Cross-Feature Composites)"]
+        S1["Shell UI: Sidebar, Header, UserMenu"]
+        S2["Route Guards: AuthGuard, RoleGuard"]
+        S3["Widgets phức hợp: NotificationDropdown, Modal"]
+    end
+
+    subgraph P ["TẦNG 3: pages/ (Business Feature Containers)"]
+        P1["Smart Container gắn với từng URL Route"]
+        P2["Quản lý queries, mutations, URL params"]
+        P3["Render sub-components nội bộ và UI Primitives"]
+    end
+
+    L --> S
+    L -. "renders via Outlet" .-> P
+    P --> S
+    P --> UI["components/ui/ (Primitives)"]
+    S --> UI
+```
+
+### Bảng Đối Sánh 5 Tiêu Chí Phân Định
+
+| Tiêu chí | `layouts/` | `components/shared/` | `pages/` |
+| :--- | :--- | :--- | :--- |
+| **1. Mục đích tồn tại** | Định hình khung sườn không gian màn hình (Outer Frame) cho một nhóm URL routes. | Cung cấp các khối UI phức hợp hoặc bảo vệ quyền truy cập dùng chung cho nhiều tính năng. | Hiện thực hóa màn hình nghiệp vụ chuyên biệt gắn liền với một URL cụ thể. |
+| **2. Quyền hạn Import** | Được import `components/shared/`, `components/ui/`, `stores/`, `hooks/`. | Được import `components/ui/`, `stores/`, `services/` (shared widget), `hooks/`. | Được import `components/ui/`, `components/shared/`, `services/`, `stores/`, và file nội bộ feature. |
+| **3. Trách nhiệm Render** | Render thanh điều hướng toàn cục và vùng `<Outlet />` bên trong thẻ `<main>`. | Render các widget phức hợp (Dropdown, Modal, Guard check). | Render nội dung nghiệp vụ, bảng biểu, danh sách, form nhập liệu. |
+| **4. Điều CẤM ĐOÁN** | **CẤM** import logic nghiệp vụ từ `pages/`. **CẤM** query API dữ liệu riêng của một trang. | **CẤM** import bất kỳ file nào từ `pages/` hoặc `layouts/`. | **CẤM** render lại Navbar/Sidebar của Layout. **CẤM** import chéo feature khác. |
+| **5. Ví dụ Điển hình** | `DashboardLayout.tsx`, `AuthLayout.tsx`, `MemberLayout.tsx`. | `Sidebar.tsx`, `AuthGuard.tsx`, `NotificationDropdown.tsx`. | `PackagesPage.tsx`, `TrainerSchedulePage.tsx`, `UsersPage.tsx`. |
+
+---
+
+## 5. Quy Tắc Co-location Theo Bulletproof React
+
+Theo quy chuẩn Bulletproof React, thư mục `client/src/pages/` được chia theo vai trò người dùng và từng phân hệ tính năng cụ thể. Cấu trúc nội bộ của một thư mục tính năng tuân thủ triệt để nguyên tắc **Co-location**:
+
+```
+client/src/pages/member/packages/
+├── components/                       ← Component chỉ dùng riêng cho trang Packages
+│   ├── PackageCard.tsx               ← Đơn vị hiển thị gói tập
+│   ├── PackageFilterBar.tsx          ← Thanh lọc gói tập theo thời hạn
+│   └── PackageDetailModal.tsx        ← Hộp thoại chi tiết gói tập
+├── hooks/                            ← Custom Hooks chỉ dùng riêng cho trang Packages
+│   ├── usePackageSelection.ts        ← Logic tính toán gói đang chọn
+│   └── usePackageFilterParams.ts     ← Logic đồng bộ bộ lọc vào URL
+├── types/                            ← TypeScript types nội bộ của trang
+│   └── package-view.types.ts
+├── PackagesPage.tsx                  ← Route Component chính
+└── index.ts                          ← Public API: Chỉ export PackagesPage
+```
+
+### 3 Điều Cấm Kỵ Trong Tổ Chức Co-location
+1. **CẤM tạo "thư mục mồ côi" ở cấp cao:** Tuyệt đối không tạo `src/components/PackageCard.tsx` nếu component này chỉ xuất hiện duy nhất trên màn hình `PackagesPage`.
+2. **CẤM import xuyên tính năng (Cross-feature Imports):** Tuyệt đối không cho phép trang `TrainerSchedulePage` import trực tiếp một component nằm trong thư mục con `pages/member/packages/components/PackageCard.tsx`.
+3. **CẤM rò rỉ chi tiết cài đặt:** File `index.ts` tại thư mục gốc của trang chỉ export duy nhất Page Component chính. Các component con, hooks con phải được đóng gói riêng bên trong.
+
+### Case Study: Tổ Chức Public API Chuẩn Mực Qua `index.ts`
+```tsx
+// File: client/src/pages/member/packages/index.ts
+// ✅ DO: Chỉ export Page Component chính ra ngoài router
+export { PackagesPage as default } from './PackagesPage'
+export type { PackageViewFilter } from './types/package-view.types'
+
+// ❌ DON'T: Cấm export các component con nội bộ ra ngoài
+// export * from './components/PackageCard' // SAI: Rò rỉ cấu trúc nội bộ!
+```
+
+---
+
+## 6. Case Study Co-location Chuyên Sâu: Màn Hình Lịch Tập Phức Tạp
+
+Để minh họa khả năng áp dụng Co-location vào một màn hình có độ phức tạp cao, hãy cùng khảo sát module Lịch làm việc & Huấn luyện của Huấn luyện viên tại `client/src/pages/trainer/schedule/`:
+
+```
+client/src/pages/trainer/schedule/
+├── components/                       ← Khối giao diện phân rã chuyên biệt
+│   ├── CalendarGrid.tsx              ← Khung lưới lịch 7 ngày (Header & Columns)
+│   ├── SessionEventCard.tsx          ← Thẻ sự kiện ca tập (Presentational)
+│   ├── ScheduleFilterControl.tsx     ← Bộ lọc trạng thái (Đã xác nhận, Chờ duyệt)
+│   └── BookingDetailModal.tsx        ← Modal chi tiết buổi tập
+├── hooks/                            ← Custom Hooks cô lập logic nghiệp vụ
+│   ├── useScheduleFilterParams.ts    ← Đồng bộ trạng thái tuần/bộ lọc vào URL
+│   └── useSessionEventActions.ts     ← Xử lý xác nhận/hủy buổi tập (Mutation)
+├── types/                            ← Định nghĩa kiểu hiển thị riêng cho Calendar
+│   └── schedule-view.types.ts
+├── TrainerSchedulePage.tsx           ← Smart Container đóng vai trò kết nối
+└── index.ts                          ← Điểm xuất khẩu duy nhất
+```
+
+### Sơ Đồ Luồng Dữ Liệu Co-location (Data Flow Diagram)
+
+```mermaid
+flowchart TD
+    URL["URL Search Params (?week=41&status=active)"] --> H1["useScheduleFilterParams()"]
+    H1 --> Page["TrainerSchedulePage (Smart Container)"]
+    API["Schedule API Service"] --> HookQ["useTrainerScheduleQuery()"]
+    HookQ --> Page
+    
+    Page --> Sub1["ScheduleFilterControl (Presentational)"]
+    Page --> Sub2["CalendarGrid (Semantic Section)"]
+    Sub2 --> Sub3["SessionEventCard (Card as article)"]
+    Sub3 -. "onSelect(sessionId)" .-> Page
+    Page --> Sub4["BookingDetailModal (Radix Dialog)"]
+```
+
+**Lợi ích đạt được:**
+- Khi có yêu cầu thay đổi cách hiển thị sự kiện trên lịch, kỹ sư chỉ làm việc trong thư mục `pages/trainer/schedule/components/SessionEventCard.tsx` mà không có bất kỳ nguy cơ nào làm ảnh hưởng đến các màn hình khác trong hệ thống.
+- Toàn bộ các types và hooks hỗ trợ đều nằm gọn gàng bên trong feature, việc gỡ bỏ hoặc kiểm thử tính năng hoàn toàn độc lập và an toàn tuyệt đối.
+
+---
+
+## 7. Quy Tắc Thăng Cấp (Rule of Three)
+
+Một trong những sai lầm phổ biến nhất của lập trình viên là **"Trừu tượng hóa quá sớm" (Premature Abstraction)**: Ngay khi vừa viết xong một component, lập tức chuyển nó vào `src/components/ui/` với giả định "sau này sẽ dùng lại". Điều này làm phình to thư mục dùng chung và tăng chi phí bảo trì.
+
+RoGym áp dụng nghiêm ngặt **Quy Tắc Thăng Cấp (Rule of Three)**:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                      QUY TẮC THĂNG CẤP (RULE OF THREE)                 │
+├────────────────────────────────────────────────────────────────────────┤
+│ 1. Lần đầu tiên viết:                                                  │
+│    ➔ Đặt component/hook ngay tại pages/{feature}/components/           │
+│                                                                        │
+│ 2. Lần thứ hai cần dùng ở tính năng khác:                              │
+│    ➔ Chấp nhận copy hoặc tách nhỏ, CHƯA thăng cấp lên global.          │
+│    ➔ Tránh tạo ra các abstraction trừu tượng sai lầm khi chưa đủ use-case.│
+│                                                                        │
+│ 3. Khi tính năng THỨ BA xuất hiện và cùng cần logic/giao diện đó:      │
+│    ➔ Tiến hành thảo luận Refactor: Thăng cấp lên src/components/ui/     │
+│       hoặc src/hooks/.                                                 │
+│    ➔ Chuẩn hóa props, bọc forwardRef, viết Unit Test Vitest kèm theo.  │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Quy Trình 5 Bước Thăng Cấp Component Lên Tầng Dùng Chung
+1. **Bước 1 - Nhận diện điểm tương đồng:** Xác định rõ ít nhất 3 màn hình nghiệp vụ đang có nhu cầu tái sử dụng UI/Logic.
+2. **Bước 2 - Trừu tượng hóa Props:** Loại bỏ toàn bộ các trường dữ liệu mang tính nghiệp vụ riêng biệt (ví dụ: thay `trainerId` bằng `id`, thay `trainerName` bằng `title`).
+3. **Bước 3 - Di chuyển file:** Đưa component vào `src/components/ui/` (nếu là primitive nguyên tử) hoặc `src/components/shared/` (nếu là khối phức hợp).
+4. **Bước 4 - Kiểm thử toàn diện:** Bắt buộc viết bộ Unit Test Vitest `ComponentName.test.tsx` với độ bao phủ các trạng thái (loading, empty, error, disabled).
+5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại `src/components/ui/index.ts` và cập nhật tài liệu trong [`UI_COMPONENTS.md`](../UI_COMPONENTS.md).
+
+---
+
+## 8. Quy Ước Đặt Tên & Nhập Khẩu (Naming & Import Disciplines)
+
+### 8.1. Quy ước Đặt Tên Tập Tin (File Naming)
+- **React Components:** Sử dụng `PascalCase.tsx` (ví dụ: `TrainerItemCard.tsx`, `FormField.tsx`, `DashboardLayout.tsx`).
+- **React Hooks:** Sử dụng `camelCase.ts` với tiền tố `use` (ví dụ: `useAuth.ts`, `useDebounce.ts`, `useTrainerSelection.ts`).
+- **Zustand Stores:** Sử dụng `camelCase.ts` với hậu tố `Store` (ví dụ: `authStore.ts`, `subscriptionStore.ts`).
+- **API Services:** Sử dụng `kebab-case.service.ts` (ví dụ: `package.service.ts`, `member.service.ts`).
+- **Kiểm thử Unit Tests:** Đặt cùng thư mục với file được test, kèm hậu tố `.test.tsx` hoặc `.test.ts` (ví dụ: `Form.test.tsx`, `authStore.test.ts`).
+
+### 8.2. Kỷ Luật Tổ Chức Khối Import (Import Ordering)
+Để giữ mã nguồn sạch sẽ và tránh lộn xộn, mọi file code trong dự án bắt buộc sắp xếp các câu lệnh `import` theo thứ tự 5 nhóm phân cách bởi một dòng trống:
+
+```tsx
+// Nhóm 1: React & Thư viện lõi
+import { forwardRef, useState, type FormEvent } from 'react'
+
+// Nhóm 2: Thư viện bên thứ ba (Third-party Packages)
+import { useQuery } from '@tanstack/react-query'
+import { LucideDumbbell, LucideCheck } from 'lucide-react'
+
+// Nhóm 3: Module nội bộ dùng chung (UI Primitives, Libs, Stores)
+import { Card, Button, Badge } from '@/components/ui'
+import { queryKeys } from '@/lib/query-keys'
+import { useAuthStore } from '@/stores/authStore'
+
+// Nhóm 4: Module nghiệp vụ tính năng (Services, Hooks cục bộ, Components cục bộ)
+import packageService from '@/services/package.service'
+import { usePackageFilterParams } from './hooks/usePackageFilterParams'
+
+// Nhóm 5: TypeScript Types & Stylesheets
+import type { TrainerSummary } from '@/services/member.service'
+import type { PackageCardProps } from './types'
+```
+
+---
+
+## 9. Kỷ Luật Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)
+
+Trong hệ thống RoGym, giao diện được xây dựng bằng sự phối hợp nhịp nhàng giữa **Tailwind CSS Utility Classes** và **Kiến trúc BEM Stylesheet thuần 100% mã HEX**:
+
+| Tình huống sử dụng | Phương thức Styling chuẩn | Quy tắc áp dụng |
+| :--- | :--- | :--- |
+| **Bố cục màn hình thông thường** | Tailwind CSS Utilities | Dùng trực tiếp các class: `flex`, `grid`, `gap-4`, `p-6`, `text-white`. Giữ danh sách class dưới 6 tiện ích. |
+| **Component Primitives cấp cao** | Stylesheet chuyên biệt (`src/styles/components/*.css`) | Bắt buộc đặt tên class theo chuẩn BEM: `.rogym-{block}__{element}--{modifier}`. 100% sử dụng mã màu HEX hoặc biến token `--rogym-*`. |
+| **Animations / Keyframes phức tạp** | CSS Stylesheet (`tokens.css` hoặc component css) | Khai báo `@keyframes` tập trung, không viết inline trong JSX. |
+| **Trạng thái động từ Javascript** | BEM State Classes | Sử dụng các class trạng thái ngữ nghĩa: `.is-active`, `.is-loading`, `.is-expanded`. |
+
+### Ví Dụ Định Danh BEM Chuẩn Mực
+```css
+/* Trong client/src/styles/components/cards.css */
+.rogym-card {
+  background-color: var(--rogym-surface);
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+
+.rogym-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rogym-card--compact {
+  padding: 12px 16px;
+}
+
+.rogym-card.is-active {
+  border-color: #06c384;
+}
+```
+
+---
+
+## 10. Component Anatomy Chuẩn Mực
+
+Mọi React Component trong RoGym bắt buộc phải tuân theo cấu trúc 4 khối mã tuần tự. Thứ tự này giúp bất kỳ kỹ sư nào trong nhóm cũng có thể đọc hiểu luồng hoạt động của component trong vòng 30 giây:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                   CẤU TRÚC 4 KHỐI COMPONENT ANATOMY                    │
+├────────────────────────────────────────────────────────────────────────┤
+│ 1. HOOKS & STORES      ➔ TanStack Queries, Zustand, URL, useState      │
+│ 2. DERIVED STATE       ➔ Tính toán thuần túy (CẤM premature useMemo)   │
+│ 3. EVENT HANDLERS      ➔ Hàm điều khiển sự kiện (handleToggle, onClick)│
+│ 4. JSX RETURN (SEMANTIC)➔ 100% Thẻ ngữ nghĩa chuẩn W3C, Primitives     │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Ví Dụ Minh Họa Chuẩn Mực: `TrainerItemCard.tsx`
+Dưới đây là một component mẫu mực phản ánh đúng domain của RoGym, tuân thủ 100% Tháp Ngữ Nghĩa và không mắc bất kỳ anti-pattern nào:
+
+```tsx
+import { forwardRef, useState } from 'react'
+import { Card, Button, Badge } from '@/components/ui'
+import type { TrainerSummary } from '@/services/member.service'
+
+export interface TrainerItemProps {
+  trainer: TrainerSummary
+  onSelect: (trainerId: number) => void
+  className?: string
+}
+
+export const TrainerItemCard = forwardRef<HTMLElement, TrainerItemProps>(
+  ({ trainer, onSelect, className }, ref) => {
+    // -------------------------------------------------------------------------
+    // 1. KHỐI HOOKS & STORES
+    // -------------------------------------------------------------------------
+    const [isExpanded, setIsExpanded] = useState(false)
+
+    // -------------------------------------------------------------------------
+    // 2. KHỐI DERIVED STATE (Tính toán thuần túy trong render, CẤM useMemo sớm)
+    // -------------------------------------------------------------------------
+    const formattedSpecialty = trainer.specialties.join(' • ')
+    const isTopRated = trainer.rating >= 4.8
+
+    // -------------------------------------------------------------------------
+    // 3. KHỐI EVENT HANDLERS
+    // -------------------------------------------------------------------------
+    const handleToggle = () => setIsExpanded((prev) => !prev)
+    const handleChoose = () => onSelect(trainer.id)
+
+    // -------------------------------------------------------------------------
+    // 4. KHỐI JSX RETURN (100% Semantic HTML, Card as="article", KHÔNG div soup)
+    // -------------------------------------------------------------------------
+    return (
+      <Card
+        ref={ref}
+        as="article"
+        variant="compact"
+        className={className}
+        aria-labelledby={`trainer-name-${trainer.id}`}
+      >
+        <header className="flex items-center justify-between gap-3">
+          <h3 id={`trainer-name-${trainer.id}`} className="text-base font-semibold text-white">
+            {trainer.fullName}
+          </h3>
+          {isTopRated && <Badge tone="accent">Top Rated</Badge>}
+        </header>
+
+        <p className="mt-1 text-sm text-[var(--rogym-text-secondary)]">
+          {formattedSpecialty}
+        </p>
+
+        <footer className="mt-4 flex items-center gap-2">
+          <Button variant="outline-white" size="compact" onClick={handleToggle}>
+            {isExpanded ? 'Thu gọn' : 'Xem thêm'}
+          </Button>
+          <Button variant="primary" size="compact" onClick={handleChoose}>
+            Chọn huấn luyện viên
+          </Button>
+        </footer>
+      </Card>
+    )
+  }
+)
+
+TrainerItemCard.displayName = 'TrainerItemCard'
+```
+
+---
+
+## 11. Phân Tích So Sánh: Anti-Pattern vs Chuẩn Mực RoGym
+
+Để thấy rõ sự khác biệt giữa phong cách lập trình lộn xộn và chuẩn mực doanh nghiệp, hãy cùng xem xét hai đoạn mã dưới đây:
+
+### ❌ Anti-Pattern: Component Lộn Xộn, Vi Phạm Semantic & State
+```tsx
+// ❌ CẤM ANTI-PATTERN: Vi phạm Semantic (div soup), lạm dụng premature useMemo, thiếu thứ tự
+export function BadTrainerCard({ trainer }: any) {
+  // Sai: useMemo cho phép nối chuỗi cực kỳ đơn giản
+  const specialty = useMemo(() => trainer.specialties.join(','), [trainer])
+  
+  // Sai: Handler đặt lộn xộn trước hooks
+  const doClick = () => alert(trainer.id)
+  
+  const [open, setOpen] = useState(false)
+  
+  // Sai: Toàn bộ cấu trúc bọc bằng <div> trần, nút dùng thẻ <button> trần
+  return (
+    <div className="card">
+      <div className="title">{trainer.name}</div>
+      <span>{specialty}</span>
+      <button onClick={doClick}>Chọn</button>
+    </div>
+  )
+}
+```
+
+### ✅ Chuẩn Mực RoGym: Rõ Ràng, Tối Ưu, 100% Trợ Năng
+- Cấu trúc 4 khối phân minh rõ ràng.
+- Bọc bằng `Card as="article"`, thẻ tiêu đề `<h3>`, nút bấm `<Button>` chuẩn mực.
+- Tính toán trực tiếp trong render body, không gây tốn bộ nhớ cache cho `useMemo` thừa.
+- Khả năng tiếp cận hoàn hảo với `aria-labelledby` liên kết trực tiếp tên huấn luyện viên.
+
+---
+
+## 12. Kiểm Soát Vòng Lặp Phụ Thuộc (Circular Dependencies Guard)
+
+Vòng lặp phụ thuộc (A imports B, B imports A) là nguyên nhân hàng đầu dẫn đến lỗi `undefined is not a function` hoặc `Cannot access before initialization` rất khó phát hiện khi ứng dụng chạy trên môi trường Production Vite.
+
+### Các Quy Tắc Ngăn Chặn Vòng Lặp
+1. **Luồng Phụ Thuộc Một Chiều (Unidirectional Dependency Flow):**
+   ```
+   layouts/ ➔ pages/ ➔ components/shared/ ➔ components/ui/ ➔ lib/ & styles/
+   ```
+   Các tầng phía dưới tuyệt đối không bao giờ được import ngược lên tầng phía trên.
+2. **Không Dùng Barrel Export Ở Cấp Con:**
+   Không tạo các file `index.ts` trung gian gom nhóm bừa bãi trong các thư mục con của `pages/`. Hãy import trực tiếp từ đường dẫn file cụ thể.
+3. **Tách Biệt Types:**
+   Khi hai component cần chia sẻ kiểu dữ liệu, hãy trích xuất kiểu dữ liệu đó ra file `types.ts` riêng biệt để cả hai cùng import, thay vì component này import interface từ component kia.
+
+---
+
+## 13. Tích Hợp Router & Cơ Chế Code-Splitting với React.lazy
+
+Hệ thống phân luồng của RoGym được cấu hình tập trung tại `client/src/App.tsx`, chia tách rõ rệt thành 3 cấp độ:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                   CẤU TRÚC PHÂN LUỒNG TUYẾN ROGYM                      │
+├────────────────────────────────────────────────────────────────────────┤
+│ 1. PUBLIC ROUTES      ➔ /login, /register, /forgot-password            │
+│ 2. PROTECTED SHELL    ➔ AuthGuard (Kiểm tra token, expiry, session)   │
+│ 3. ROLE-BASED OUTLET  ➔ RoleGuard (Admin, Owner, Staff, Trainer, Member)│
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### 13.1. Chuẩn Mực Lazy Loading và Accessible Suspense Wrapper
+100% các trang nghiệp vụ tại `pages/` bắt buộc được nạp động qua `React.lazy()` kết hợp `Suspense`. Thành phần fallback phải hỗ trợ W3C ARIA Live Region để người dùng khiếm thị nhận biết trạng thái đang tải:
+
+```tsx
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+
+// ✅ DO: Nạp động trang theo từng route để chia nhỏ chunk tải ban đầu
+const PackagesPage = lazy(() => import('@/pages/member/packages'))
+const TrainerSchedulePage = lazy(() => import('@/pages/trainer/schedule'))
+
+// Accessible Loading Fallback Component
+export function RouteLoadingFallback() {
+  return (
+    {/* exception-nonsemantic: ARIA live region wrapper cho trạng thái tải tuyến đường */}
+    <div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      className="flex h-64 w-full items-center justify-center"
+    >
+      <p className="text-sm text-[var(--rogym-text-secondary)]">
+        Đang tải dữ liệu trang...
+      </p>
+    </div>
+  )
+}
+
+export function AppRoutes() {
+  return (
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Routes>
+        <Route path="/member/packages" element={<PackagesPage />} />
+        <Route path="/trainer/schedule" element={<TrainerSchedulePage />} />
+      </Routes>
+    </Suspense>
+  )
+}
+```
+
+### 13.2. Chiến Lược Phân Đoạn Chunk Trong Vite
+Nhằm tối ưu hóa bộ nhớ đệm (caching) của trình duyệt, file cấu hình `vite.config.ts` phân tách các vendor chunks độc lập:
+- `vendor-react`: `react`, `react-dom`, `react-router-dom`.
+- `vendor-query`: `@tanstack/react-query`.
+- `vendor-ui`: `@radix-ui/*`, `lucide-react`.
+- `vendor-charts`: `recharts`.
+
+---
+
+## 14. Checklist Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR
+
+Trước khi tạo commit hoặc mở PR, hãy tự đối soát component của bạn với checklist sau:
+
+- [ ] **1. Vị trí file:** Component của tôi có nằm đúng thư mục feature hay chưa? (Nếu chỉ 1 trang dùng ➔ nằm trong thư mục của trang đó).
+- [ ] **2. Ranh giới Layout vs Shared vs Page:** Component có tuân thủ đúng quyền hạn import của Mục 4 không? (Layout không import page, Shared không import page).
+- [ ] **3. Rule of Three:** Component trong `src/components/ui/` đã thực sự được từ 3 trang khác nhau sử dụng hay chưa?
+- [ ] **4. Thứ tự Component Anatomy:** Component có tuân theo đúng thứ tự 4 khối mã: Hooks ➔ Derived State ➔ Handlers ➔ JSX Return?
+- [ ] **5. Khử Premature useMemo:** Các phép tính chuỗi hay boolean đơn giản có đang bị lạm dụng `useMemo` không?
+- [ ] **6. ForwardRef & DisplayName:** Nếu là reusable component, đã bọc `forwardRef` và gán `displayName` tường minh chưa?
+- [ ] **7. Semantic HTML:** JSX Return có sử dụng `Card as="article"`, `<header>`, `<footer>` thay vì thẻ `<div>` bừa bãi không?
+- [ ] **8. Luồng phụ thuộc:** Component có đang import ngược từ tầng cao hơn hay gây circular dependency không?
+- [ ] **9. Router Lazy Loading:** Trang mới đã được cấu hình nạp qua `React.lazy()` và bọc trong Route Guard phù hợp chưa?
+- [ ] **10. Kỷ luật CSS:** Các tiện ích Tailwind không vượt quá 6 classes; các style phức hợp được đặt tên theo chuẩn BEM?

@@ -216,6 +216,12 @@ for (const key of targetKeys) {
       const isHighLevelExample = code.includes('Page') || code.includes('Card') || code.includes('Form') || code.includes('Table')
 
       if (isHighLevelExample) {
+        // Nếu toàn bộ block là ví dụ Anti-pattern / Don't được chú thích rõ ràng
+        const isNegativeBlock = code.includes('❌') || code.includes("DON'T") || code.includes('Anti-Pattern') || code.includes('Anti-pattern')
+        if (isNegativeBlock) {
+          continue
+        }
+
         // Cấm thẻ <button>, <a> native trần ngoài comment Don't
         codeLines.forEach((cline, idx) => {
           const isComment = cline.trim().startsWith('//') || cline.trim().startsWith('{/*')
