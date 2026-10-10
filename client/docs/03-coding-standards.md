@@ -502,7 +502,7 @@ export function useActivePackagesQuery(): UseQueryResult<Package[], Error> {
       return res.data
     },
     // 3. Chuyển đổi dữ liệu tối ưu qua select (TkDodo Guideline)
-    select: (packages: Package[]) => packages.filter((pkg) => pkg.price > 0),
+    select: (packages: Package[]) => packages.filter((pkg) => Number(pkg.price) > 0),
     // 4. Cấu hình staleTime hợp lý cho dữ liệu danh mục
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
@@ -2059,12 +2059,23 @@ describe('PackageForm Flow Integration', () => {
 
 ### 3.3. Ba Mini Code Snippets Xử Lý Tình Huống Phức Tạp
 
-#### Mini Snippet 1: Chuyển Đổi Bảng Dữ Liệu Từ "Div Soup" Sang Cấu Trúc W3C / Primitive Table
-Thay vì sử dụng các hàng loạt thẻ `div` lồng nhau tạo bảng giả (phá vỡ hoàn toàn khả năng đọc của Screen Reader), kỹ sư bắt buộc sử dụng cấu trúc Semantic Table:
+#### Mini Snippet 1: Bảng Dữ Liệu Chuẩn Mực Bằng RoGym Primitive Table (`@/components/ui`)
+Thay vì nhồi nhét hàng loạt thẻ `div` lồng nhau tạo bảng giả ("Div Soup") hoặc tự viết thẻ HTML thô và gắn class thủ công, kỹ sư **bắt buộc ưu tiên sử dụng bộ Primitive Table** được cung cấp sẵn tại `@/components/ui` để đảm bảo 100% ngữ nghĩa W3C, khả năng tiếp cận và style đồng bộ:
 
 ```tsx
-// ✅ MINISNIPPET 1: Bảng dữ liệu chuẩn HTML5 Semantic kết hợp RoGym Primitives
-import { Card, Badge, Button } from '@/components/ui'
+// ✅ MINISNIPPET 1: Bảng dữ liệu chuẩn HTML5 Semantic kết hợp RoGym Table Primitives
+import {
+  Card,
+  Badge,
+  Button,
+  TableContainer,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui'
 
 export interface MemberRowData {
   id: string
@@ -2076,39 +2087,48 @@ export interface MemberRowData {
 export function SemanticMemberTable({ members }: { members: MemberRowData[] }) {
   return (
     <Card as="section" variant="compact" aria-label="Bảng quản lý hội viên">
-      <table className="w-full text-left border-collapse">
-        <caption className="sr-only">Danh sách hội viên đang hoạt động trong hệ thống</caption>
-        <thead>
-          <tr className="border-b border-neutral-800 text-xs font-semibold uppercase tracking-wider text-neutral-400">
-            <th scope="col" className="p-3">Mã Hội Viên</th>
-            <th scope="col" className="p-3">Họ và Tên</th>
-            <th scope="col" className="p-3">Trạng Thái</th>
-            <th scope="col" className="p-3 text-right">Thao Tác</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-neutral-800/60 text-sm">
-          {members.map((m) => (
-            <tr key={m.id} className="hover:bg-neutral-900/40 transition-colors">
-              <td className="p-3 font-mono text-neutral-300">{m.code}</td>
-              <td className="p-3 font-medium text-white">{m.fullName}</td>
-              <td className="p-3">
-                <Badge tone={m.status === 'active' ? 'accent' : 'warning'}>
-                  {m.status === 'active' ? 'Đang hoạt động' : 'Hết hạn'}
-                </Badge>
-              </td>
-              <td className="p-3 text-right">
-                <Button variant="outline-white" size="compact" aria-label={`Xem chi tiết hội viên ${m.fullName}`}>
-                  Chi tiết
-                </Button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <TableContainer bordered={false}>
+        <Table aria-label="Danh sách hội viên đang hoạt động">
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">Mã Hội Viên</TableHead>
+              <TableHead scope="col">Họ và Tên</TableHead>
+              <TableHead scope="col">Trạng Thái</TableHead>
+              <TableHead scope="col" className="text-right">Thao Tác</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {members.map((m) => (
+              <TableRow key={m.id}>
+                <TableCell className="font-mono text-neutral-300">{m.code}</TableCell>
+                <TableCell className="font-medium text-white">{m.fullName}</TableCell>
+                <TableCell>
+                  <Badge tone={m.status === 'active' ? 'accent' : 'warning'}>
+                    {m.status === 'active' ? 'Đang hoạt động' : 'Hết hạn'}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button
+                    variant="outline-white"
+                    size="compact"
+                    aria-label={`Xem chi tiết hội viên ${m.fullName}`}
+                  >
+                    Chi tiết
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </Card>
   )
 }
 ```
+
+> [!NOTE]
+> **Quy định sử dụng thẻ `<table>` native:**  
+> Trong 99% trường hợp phát triển màn hình nghiệp vụ, bạn bắt buộc dùng bộ Primitive `<Table>` từ `@/components/ui`. Chỉ cho phép dùng thẻ native `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>` khi bạn xây dựng báo cáo in ấn (`window.print()`), template email hoặc tích hợp thư viện render bảng đặc thù từ bên thứ ba. Lúc đó, thẻ `<table>` phải có `<caption className="sr-only">...</caption>` để phục vụ trợ năng.
 
 ---
 

@@ -331,7 +331,7 @@ import type { TrainerSummary } from '@/services/member.service'
 
 export interface TrainerItemProps {
   trainer: TrainerSummary
-  onSelect: (trainerId: number) => void
+  onSelect: (trainerId: string) => void
   className?: string
 }
 
@@ -345,14 +345,15 @@ export const TrainerItemCard = forwardRef<HTMLElement, TrainerItemProps>(
     // -------------------------------------------------------------------------
     // 2. KHỐI DERIVED STATE (Tính toán thuần túy trong render, CẤM useMemo sớm)
     // -------------------------------------------------------------------------
-    const formattedSpecialty = trainer.specialties.join(' • ')
-    const isTopRated = trainer.rating >= 4.8
+    const formattedSpecialty =
+      trainer.specialty || trainer.topTags?.join(' • ') || 'Huấn luyện viên thể hình'
+    const isTopRated = (trainer.ratingAverage ?? 0) >= 4.8
 
     // -------------------------------------------------------------------------
     // 3. KHỐI EVENT HANDLERS
     // -------------------------------------------------------------------------
     const handleToggle = () => setIsExpanded((prev) => !prev)
-    const handleChoose = () => onSelect(trainer.id)
+    const handleChoose = () => onSelect(trainer.staffId)
 
     // -------------------------------------------------------------------------
     // 4. KHỐI JSX RETURN (100% Semantic HTML, Card as="article", KHÔNG div soup)
@@ -363,10 +364,10 @@ export const TrainerItemCard = forwardRef<HTMLElement, TrainerItemProps>(
         as="article"
         variant="compact"
         className={className}
-        aria-labelledby={`trainer-name-${trainer.id}`}
+        aria-labelledby={`trainer-name-${trainer.staffId}`}
       >
         <header className="flex items-center justify-between gap-3">
-          <h3 id={`trainer-name-${trainer.id}`} className="text-base font-semibold text-white">
+          <h3 id={`trainer-name-${trainer.staffId}`} className="text-base font-semibold text-white">
             {trainer.fullName}
           </h3>
           {isTopRated && <Badge tone="accent">Top Rated</Badge>}

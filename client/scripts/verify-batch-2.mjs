@@ -213,7 +213,7 @@ for (const key of targetKeys) {
     if (lang === 'tsx' || lang === 'jsx') {
       const codeLines = code.split('\n')
       // Kiểm tra xem đây có phải là ví dụ High-level/Page hay không
-      const isHighLevelExample = code.includes('Page') || code.includes('Card') || code.includes('Form') || code.includes('Table')
+      const isHighLevelExample = /(?:Page|Card|Form|Table|Modal|Drawer|Filter|Toolbar|List|Widget)/i.test(code)
 
       if (isHighLevelExample) {
         // Nếu toàn bộ block là ví dụ Anti-pattern / Don't được chú thích rõ ràng

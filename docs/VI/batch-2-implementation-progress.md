@@ -30,8 +30,8 @@
 | **2.1** | `client/FRONTEND_CONVENTIONS.md`<br>`client/docs/README.md`<br>`client/scripts/verify-batch-2.mjs` | **ĐÃ HOÀN THÀNH**<br>(225 dòng portal, 177 dòng index) | **GATE 2.1 PASS**<br>(Xác nhận qua modal) | Commit `ff80c89`: *docs: complete sub-phase 2.1 master portal and docs index* |
 | **2.2** | `client/docs/01-architecture-and-structure.md` | **ĐÃ HOÀN THÀNH**<br>(526 dòng, 14 mục chi tiết) | **GATE 2.2 PASS**<br>(Xác nhận qua modal) | Commit `22a9f5c`: *docs: complete sub-phase 2.2 and save batch 2 progress* |
 | **2.3** | `client/docs/02-state-management.md` | **ĐÃ HOÀN THÀNH**<br>(830 dòng, 9 mục chuyên sâu) | **GATE 2.3 PASS**<br>(Xác nhận qua modal) | Commit `d6059c0`: *docs: complete sub-phase 2.3 4-layer state management conventions* |
-| **2.4a**| `client/docs/03-coding-standards.md` (Part 1)| **ĐÃ HOÀN THÀNH**<br>(871 dòng, Tiêu chuẩn 1 đến 8) | **GATE 2.4a PASS**<br>(Xác nhận qua modal) | Commit `5005ca4`: *docs: complete sub-phase 2.4a coding standards part 1 (standards 1-8)* |
-| **2.4b**| `client/docs/03-coding-standards.md` (Part 2)| **ĐÃ HOÀN THÀNH**<br>(2.275 dòng toàn văn, Tiêu chuẩn 9-16 + Bảng 1-1) | **FINAL GATE 2 PASS**<br>(Nghiệm thu toàn diện Batch 2) | Sub-phase 2.4b hoàn tất 100% |
+| **2.4a**| `client/docs/03-coding-standards.md` (Part 1)| **ĐÃ HOÀN THÀNH**<br>(871 dòng, Tiêu chuẩn 1 đến 8) | **GATE 2.4a PASS**<br>(Xác nhận qua modal) | Commit `f199a9e`: *docs: complete sub-phase 2.4a coding standards part 1 (standards 1-8)* |
+| **2.4b**| `client/docs/03-coding-standards.md` (Part 2)| **ĐÃ HOÀN THÀNH**<br>(2.275 dòng toàn văn, Tiêu chuẩn 9-16 + Bảng 1-1) | **FINAL GATE 2 PASS**<br>(Nghiệm thu toàn diện Batch 2) | Commit `17b8295`: *done batch 2 (sub-phase 2.4b hoàn tất 100%)* |
 
 ---
 
@@ -170,5 +170,6 @@ node client/scripts/verify-batch-2.mjs --all
 - [x] 4. Đã nâng cấp Tiêu chuẩn 13: Ma trận Hard Error vs Soft Error, phối hợp QueryErrorResetBoundary + ErrorBoundary và Toast Notification.
 - [x] 5. Đã hoàn thiện Mục 3: Bảng 19 cặp ánh xạ 1-1 và 3 Mini Code Snippets thực chiến.
 - [x] 6. Nghiệm thu toàn diện Batch 2 (5/5 files PASS 100%, npm run build PASS).
+- [x] 7. Đã hoàn tất thẩm định khách quan qua /grill-me và khắc phục triệt để 4 rủi ro kỹ thuật (đồng bộ TypeScript types TrainerSummary, Package.price, chuẩn hóa Primitive Table snippet và mở rộng regex scanner verify-batch-2.mjs).
 ```
 

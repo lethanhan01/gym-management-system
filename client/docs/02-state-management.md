@@ -378,7 +378,7 @@ export function useActivePackagesQuery(): UseQueryResult<Package[], Error> {
       return res.data
     },
     // 3. Chuyển đổi dữ liệu tối ưu qua select (TkDodo Guideline)
-    select: (packages: Package[]) => packages.filter((pkg) => pkg.price > 0),
+    select: (packages: Package[]) => packages.filter((pkg) => Number(pkg.price) > 0),
     // 4. Cấu hình staleTime hợp lý (5 phút)
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
