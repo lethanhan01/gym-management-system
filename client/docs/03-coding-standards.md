@@ -24,9 +24,18 @@
    - [Tiêu chuẩn 6: Global Client State Tối Giản qua Zustand & Atomic Selectors](#tiêu-chuẩn-6-global-client-state-tối-giản-qua-zustand--atomic-selectors)
    - [Tiêu chuẩn 7: URL State First Cho Phân Trang, Lọc & Điều Hướng](#tiêu-chuẩn-7-url-state-first-cho-phân-trang-lọc--điều-hướng)
    - [Tiêu chuẩn 8: Design Tokens & 100% Mã Màu HEX Trong CSS](#tiêu-chuẩn-8-design-tokens--100-mã-màu-hex-trong-css)
-   - *(Tiêu chuẩn 9 đến 16 sẽ được hoàn thiện trong Sub-phase 2.4b)*
+   - [Tiêu chuẩn 9: Kỷ Luật Sử Dụng Tailwind CSS Utility Classes & BEM Stylesheet Boundaries](#tiêu-chuẩn-9-kỷ-luật-sử-dụng-tailwind-css-utility-classes--bem-stylesheet-boundaries)
+   - [Tiêu chuẩn 10: Form Architecture Chuẩn Mực Tầng 1 & Tầng 2](#tiêu-chuẩn-10-form-architecture-chuẩn-mực-tầng-1--tầng-2)
+   - [Tiêu chuẩn 11: Type Safety & Kỷ Luật TypeScript Tuyệt Đối (Cấm any)](#tiêu-chuẩn-11-type-safety--kỷ-luật-typescript-tuyệt-đối-cấm-any)
+   - [Tiêu chuẩn 12: Khả Năng Tiếp Cận Tự Nhiên (Accessibility First - a11y)](#tiêu-chuẩn-12-khả-năng-tiếp-cận-tự-nhiên-accessibility-first---a11y)
+   - [Tiêu chuẩn 13: Xử Lý Lỗi Tập Trung & Error Boundaries Phân Cấp](#tiêu-chuẩn-13-xử-lý-lỗi-tập-trung--error-boundaries-phân-cấp)
+   - [Tiêu chuẩn 14: Clean Code & Khử Rác Debugging](#tiêu-chuẩn-14-clean-code--khử-rác-debugging)
+   - [Tiêu chuẩn 15: Bắt Buộc ForwardRef & DisplayName Trên UI Primitives](#tiêu-chuẩn-15-bắt-buộc-forwardref--displayname-trên-ui-primitives)
+   - [Tiêu chuẩn 16: Kiểm Thử Khả Dụng & Test-Driven Accessibility với Vitest 2.1 + RTL](#tiêu-chuẩn-16-kiểm-thử-khả-dụng--test-driven-accessibility-với-vitest-21--rtl)
 3. [Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags](#3-bảng-ánh-xạ-toàn-diện-1-1-native--nonsemantic-sang-primitives--semantic-tags)
-   - *(Sẽ được tích hợp trong Sub-phase 2.4b)*
+   - [3.1. Bảng Ma Trận Ánh Xạ 19 Cặp Chuẩn Mực](#31-bảng-ma-trận-ánh-xạ-19-cặp-chuẩn-mực)
+   - [3.2. Cú Pháp Chú Thích Ngoại Lệ Bắt Buộc](#32-cú-pháp-chú-thích-ngoại-lệ-bắt-buộc)
+   - [3.3. Ba Mini Code Snippets Xử Lý Tình Huống Phức Tạp](#33-ba-mini-code-snippets-xử-lý-tình-huống-phức-tạp)
 
 ---
 
@@ -864,7 +873,1402 @@ export function StatusIndicatorBadge({ isActive }: { isActive: boolean }) {
 
 ---
 
+### Tiêu chuẩn 9: Kỷ Luật Sử Dụng Tailwind CSS Utility Classes & BEM Stylesheet Boundaries
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Tailwind CSS cung cấp sự linh hoạt và tốc độ phát triển giao diện vượt trội. Tuy nhiên, nếu thiếu kỷ luật kiến trúc, mã nguồn giao diện sẽ nhanh chóng biến thành **"Class Soup"** (chuỗi class dài vô tận hàng chục tokens), gây khó khăn cho việc review, phá vỡ khả năng bảo trì và làm xói mòn hệ thống Design Token.
+
+Để đảm bảo mã nguồn đạt chuẩn doanh nghiệp, RoGym thiết lập hệ thống ranh giới nghiêm ngặt giữa **Tailwind Utility Classes** và **BEM Stylesheets chuyên biệt**:
+
+---
+
+#### 1. Ma Trận Quyết Định Phân Định (Tailwind Utility vs. BEM Stylesheet Matrix)
+
+Kỹ sư bắt buộc dựa vào bảng quyết định dưới đây trước khi lựa chọn phương thức định kiểu:
+
+| Tiêu Chí Phân Định | Sử Dụng Tailwind Utility Classes | Bắt Buộc Tách BEM Stylesheet (`styles/components/*.css`) |
+| :--- | :--- | :--- |
+| **Quy mô số lượng classes** | Tối đa $\le 6$ utility classes trên một phần tử. | Vượt quá **6 classes** trên một phần tử. |
+| **Mục đích định kiểu** | Tinh chỉnh vị trí một chiều (`flex`, `grid-cols-2`), khoảng cách (`mt-4`, `p-3`), căn lề, hiển thị text cơ bản. | Định hình cấu trúc hình khối nền tảng của Component, hệ thống viền, bo góc và bóng đổ nhiều lớp. |
+| **Trạng thái & Tương tác** | Trạng thái hover/focus đơn giản (1 class thay đổi màu text/bg). | Tương tác đa trạng thái (`hover`, `active`, `focus-visible`, `disabled`) kèm CSS Transitions, `@keyframes` hoặc Animations. |
+| **Pseudo-elements** | Không có hoặc chỉ là decorator đơn giản. | Sử dụng pseudo-elements (`::before`, `::after`), thanh cuộn tùy biến (`::-webkit-scrollbar`). |
+| **Phạm vi tái sử dụng** | Các thẻ phụ trợ cục bộ bên trong một Page cụ thể. | Các UI Primitives cốt lõi (`components/ui/`, `components/shared/`) hoặc các Entity Card lặp lại trên nhiều trang. |
+| **Quản lý UI State** | Logic ternary đơn giản (`isActive ? 'text-white' : 'text-neutral-400'`). | Quản lý state theo 3 pattern chuyên biệt (`.is-*`, `[data-state]`, `[data-*]`). |
+
+---
+
+#### 2. Quy Tắc Đặt Tên BEM Chuẩn Mực & Phân Định Rạch Ròi Modifier vs. State
+
+Hệ thống CSS của RoGym (tại `client/src/styles/components/*.css`) tuân thủ nghiêm ngặt quy ước **BEM + State Architecture** (tham chiếu [`client/src/styles/CONVENTIONS.md`](../src/styles/CONVENTIONS.md)):
+
+```
+.rogym-{block}                      ← Khối gốc (Block)
+.rogym-{block}__{element}           ← Phần tử cấu thành (Element)
+.rogym-{block}--{modifier}          ← Biến thể thiết kế tĩnh (Static Modifier)
+.rogym-{block}__{element}--{modifier}
+.rogym-{block}.is-{state}           ← Trạng thái động từ JavaScript (Dynamic State)
+```
+
+##### ⚠️ Nguyên Tắc Vàng: Không Trộn Lẫn Modifier và State
+- **Static Modifier (`--modifier`):** Đại diện cho **biến thể thiết kế tĩnh** được xác định qua React Props (ví dụ: `variant="danger"`, `size="compact"`, `tone="accent"`). Thuộc tính này không tự động biến đổi trong vòng đời hiển thị trừ khi prop thay đổi.
+  - *Ví dụ chuẩn:* `.rogym-btn--danger`, `.rogym-card--glass`, `.rogym-badge--accent`.
+- **Dynamic State (`.is-{state}`):** Đại diện cho **trạng thái giao diện động** được điều khiển qua JavaScript state, tương tác người dùng hoặc luồng nạp dữ liệu.
+  - *Ví dụ chuẩn:* `.rogym-btn.is-active`, `.rogym-sidebar.is-expanded`, `.rogym-modal.is-open`.
+- **Cấm Tuyệt Đối:**
+  - ❌ **CẤM:** `.rogym-btn--is-active` (Đặt tiền tố state vào modifier).
+  - ❌ **CẤM:** `.rogym-card--loading` (Dùng modifier thay cho dynamic state).
+  - ✅ **CHUẨN MỰC:** `.rogym-btn--danger.is-active` (Kết hợp modifier và state độc lập).
+
+---
+
+#### 3. Mô Hình 3 Nguồn Gốc State Trong CSS
+
+Khi định nghĩa trạng thái giao diện trong stylesheet, kỹ sư bắt buộc chọn đúng pattern dựa trên **nguồn gốc phát sinh state**:
+
+| State Đến Từ Đâu | Pattern Bắt Buộc | Ví Dụ Cụ Thể Trong RoGym |
+| :--- | :--- | :--- |
+| **JavaScript Class Toggle** | `.is-{state}` | `.rogym-sidebar.is-expanded`, `.rogym-filter-chip.is-active` |
+| **Radix UI / Headless UI Slots** | `[data-state="{value}"]` | `.rogym-select[data-state="open"]`, `.rogym-dropdown__item[data-highlighted]` |
+| **Dữ Liệu Nghiệp Vụ / API Domain** | `[data-{field}="{value}"]` | `[data-tone="success"]` (từ prop `tone`), `[data-status="active"]` (từ API field) |
+
+---
+
+#### 4. Kỷ Luật Arbitrary Values & Hợp Nhất Class Bằng `cn()`
+
+1. **Tuyệt Đối Cấm Hardcode Màu Arbitrary Tự Do:**
+   - ❌ **CẤM:** `className="bg-[#03150d] text-[#77ffaa] border-[#222222]"`
+   - ✅ **BẮT BUỘC:** Sử dụng Tailwind tokens (`bg-primary`, `text-white`) hoặc biến CSS Design Token ngữ nghĩa (`bg-[var(--rogym-bg-surface)]`, `border-[var(--rogym-border-subtle)]`).
+2. **Hợp Nhất Class Có Điều Kiện Qua Helper `cn()`:**
+   - Luôn sử dụng hàm `cn()` từ `@/lib/utils` (tích hợp `clsx` và `twMerge`).
+   - Cấm phép cộng chuỗi thô (`'classA ' + (cond ? 'classB' : '')`).
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN 1: "Class Soup" nhồi nhét hơn 15 classes, cộng chuỗi thủ công và hardcode hex tùy tiện
+export function BadTrainerBadge({ isOnline, customColor }: { isOnline: boolean; customColor: string }) {
+  return (
+    <div className={'p-2 rounded-lg text-sm ' + (isOnline ? 'bg-[#00ff88] text-[#003311]' : 'bg-[#333333] text-[#888888]') + ' flex items-center justify-between border border-[#222222] shadow-lg hover:scale-105 transition-all duration-300'}>
+      <span>Trạng thái</span>
+    </div>
+  )
+}
+
+// ❌ ANTI-PATTERN 2: Đặt tên class BEM vi phạm (trộn lẫn modifier và state)
+// .rogym-btn--is-active  <-- SAI! Cấm gộp tiền tố is- vào modifier
+// .rogym-card--is-loading <-- SAI!
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+
+##### Ví Dụ 1: Component Đơn Giản Dưới Ngưỡng 6 Classes Dùng Tailwind Utility + `cn()`
+```tsx
+// ✅ CHUẨN MỰC 1: Dưới ngưỡng 6 classes, kết hợp class động sạch sẽ bằng cn()
+import { Badge } from '@/components/ui'
+import { cn } from '@/lib/utils'
+
+export interface TrainerStatusBadgeProps {
+  isOnline: boolean
+  className?: string
+}
+
+export function TrainerStatusBadge({ isOnline, className }: TrainerStatusBadgeProps) {
+  return (
+    <Badge
+      tone={isOnline ? 'accent' : 'neutral'}
+      className={cn(
+        'font-medium tracking-wide transition-colors',
+        isOnline ? 'text-emerald-300' : 'text-neutral-400',
+        className
+      )}
+    >
+      {isOnline ? 'Đang trực tuyến' : 'Ngoại tuyến'}
+    </Badge>
+  )
+}
+```
+
+##### Ví Dụ 2: Component Phức Tạp Vượt Ngưỡng Tách BEM Stylesheet & Quản Lý State Động
+```css
+/* ✅ CHUẨN MỰC 2 (CSS): client/src/styles/components/trainer.css */
+/* Block */
+.rogym-trainer-card {
+  position: relative;
+  border-radius: var(--rogym-radius-lg);
+  border: 1px solid #ffffff12;
+  background-color: var(--rogym-bg-surface);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Static Modifier: Biến thể thiết kế tĩnh */
+.rogym-trainer-card--featured {
+  border-color: #42e09e66;
+  background-color: #0c1611d1;
+}
+
+/* Dynamic State: Trạng thái tương tác động từ JavaScript */
+.rogym-trainer-card.is-selected {
+  border-color: #06c384;
+  box-shadow: 0 0 0 2px #06c3844d, 0 8px 24px #06c38426;
+}
+
+/* Hover effect */
+.rogym-trainer-card:hover:not(.is-disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #06c38426;
+}
+```
+
+```tsx
+// ✅ CHUẨN MỰC 3 (TSX Component): Tận dụng BEM Block, Static Modifier, Dynamic State và Semantic HTML
+import { forwardRef } from 'react'
+import { Card, Button, Badge } from '@/components/ui'
+import { cn } from '@/lib/utils'
+
+export interface TrainerFeaturedCardProps {
+  name: string
+  rating: number
+  isFeatured?: boolean
+  isSelected?: boolean
+  onSelect?: () => void
+  className?: string
+}
+
+export const TrainerFeaturedCard = forwardRef<HTMLElement, TrainerFeaturedCardProps>(
+  ({ name, rating, isFeatured = false, isSelected = false, onSelect, className }, ref) => {
+    return (
+      <Card
+        ref={ref}
+        as="article"
+        className={cn(
+          'rogym-trainer-card p-5',
+          isFeatured && 'rogym-trainer-card--featured',
+          isSelected && 'is-selected',
+          className
+        )}
+        aria-label={`Thông tin huấn luyện viên ${name}`}
+      >
+        <header className="flex items-center justify-between">
+          <h3 className="text-base font-semibold text-white">{name}</h3>
+          <Badge tone={isFeatured ? 'accent' : 'neutral'}>
+            Rating: {rating.toFixed(1)}
+          </Badge>
+        </header>
+
+        <p className="mt-2 text-sm text-[var(--rogym-text-secondary)]">
+          Huấn luyện viên thể hình chuyên nghiệp với chứng chỉ quốc tế và lộ trình cá nhân hóa.
+        </p>
+
+        <footer className="mt-4 flex items-center justify-end">
+          <Button
+            variant={isSelected ? 'outline-white' : 'primary'}
+            size="compact"
+            onClick={onSelect}
+          >
+            {isSelected ? 'Đã chọn' : 'Chọn huấn luyện viên'}
+          </Button>
+        </footer>
+      </Card>
+    )
+  }
+)
+TrainerFeaturedCard.displayName = 'TrainerFeaturedCard'
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Phần tử giao diện có vượt quá ngưỡng 6 utility classes trực tiếp không? (Nếu vượt quá 6 classes, đã tách sang BEM stylesheet chưa?).
+- [ ] Tên class BEM có tuân thủ đúng chuẩn `.rogym-{block}__{element}--{modifier}` không?
+- [ ] Trạng thái động từ JavaScript có sử dụng lớp `.is-{state}` thay vì gán trực tiếp vào modifier không?
+- [ ] Các trạng thái domain nghiệp vụ có sử dụng đúng attribute `[data-*]` không?
+- [ ] Có xuất hiện bất kỳ mã màu arbitrary tự do ngoài bảng Design Token (`bg-[#...]`, `text-[#...]`) không?
+- [ ] Logic kết hợp class có điều kiện đã sử dụng helper `cn()` thay vì cộng chuỗi thủ công chưa?
+
+---
+
+### Tiêu chuẩn 10: Form Architecture Chuẩn Mực Tầng 1 & Tầng 2
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Form là trung tâm của các tương tác nghiệp vụ phòng tập (đăng ký hội viên, tạo gói tập, chấm công, thanh toán). Đây cũng là nơi phát sinh nhiều lỗi nhất về tính tiếp cận (a11y), mất dữ liệu hoặc gửi request trùng lặp (double submit).
+
+RoGym chuẩn hóa kiến trúc Form thành **2 Tầng chặt chẽ**:
+1. **Tầng 1 (Chuẩn hiện hành bắt buộc 100% trên toàn bộ Codebase):**
+   - **Tuyệt đối cấm** sử dụng thẻ raw native `<form>` trên tầng Page hoặc Feature component. Mọi form bắt buộc bọc trong primitive component `<Form>` từ `@/components/ui`.
+   - Component `<Form>` tự động tích hợp:
+     - `noValidate` (mặc định `true` để vô hiệu hóa tooltip thô của trình duyệt, trao toàn quyền kiểm soát thông báo lỗi cho ứng dụng).
+     - `role="form"` tự động kích hoạt khi có `aria-label` hoặc `aria-labelledby`.
+     - `preventEnterSubmit` ngăn người dùng vô tình gửi form khi nhấn phím Enter trên ô nhập liệu đơn lẻ.
+   - Mọi ô nhập liệu bắt buộc bọc trong `<FormField label="..." required error={...}>`: Tự động đồng bộ liên kết 2 chiều giữa `<label htmlFor="id">` và `<input id="...">`, tự động gắn `aria-invalid="true"` và liên kết `aria-describedby` với thông báo lỗi.
+   - Nút gửi form bắt buộc sử dụng primitive `<SubmitButton loading={isSubmitting}>`: Tự động khóa phím trong lúc gửi request và hiển thị hiệu ứng spinner chuyên nghiệp.
+2. **Tầng 2 (Chuẩn mở rộng nâng cao — React Hook Form + Zod):**
+   - Tích hợp `useForm` kết hợp bộ chuyển đổi `zodResolver(schema)`.
+   - Tuyên bố Validation Schema thông qua Zod và suy diễn kiểu dữ liệu tự động (`type FormInput = z.infer<typeof schema>`), bảo đảm 100% Type-Safe từ Client Validation đến Service Payload.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Dùng thẻ raw form, div soup bọc input, raw button thiếu visual loading indicator
+export function BadPackageForm() {
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); console.log('submitted') }}>
+      <div className="input-group">
+        <label>Tên gói tập</label>
+        <input type="text" placeholder="Nhập tên" />
+      </div>
+      <button type="submit">Lưu gói tập</button>
+    </form>
+  )
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC 1 (Form Tầng 1): Controlled State + RoGym Primitives (<Form>, <FormField>, <SubmitButton>)
+import { useState, type FormEvent } from 'react'
+import { Card, Form, FormField, Input, SubmitButton } from '@/components/ui'
+
+export interface CreatePackageFormValues {
+  packageName: string
+  price: string
+}
+
+export function CreatePackageForm({ onSuccess }: { onSuccess: () => void }) {
+  const [values, setValues] = useState<CreatePackageFormValues>({ packageName: '', price: '' })
+  const [errors, setErrors] = useState<Partial<Record<keyof CreatePackageFormValues, string>>>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    // Component <Form> đã bật noValidate mặc định
+    const nextErrors: Partial<Record<keyof CreatePackageFormValues, string>> = {}
+    if (!values.packageName.trim()) {
+      nextErrors.packageName = 'Vui lòng nhập tên gói tập'
+    }
+    if (!values.price.trim() || Number(values.price) <= 0) {
+      nextErrors.price = 'Giá gói tập phải lớn hơn 0'
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      return
+    }
+
+    setErrors({})
+    setIsSubmitting(true)
+    try {
+      // Giả lập gọi Service API...
+      await new Promise((resolve) => setTimeout(resolve, 800))
+      onSuccess()
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <Card as="section" variant="compact" aria-label="Tạo mới gói tập thể hình">
+      <Form
+        onSubmit={handleSubmit}
+        aria-label="Biểu mẫu tạo gói tập"
+        preventEnterSubmit
+        className="space-y-4"
+      >
+        <FormField label="Tên gói tập" required error={errors.packageName}>
+          <Input
+            value={values.packageName}
+            onChange={(e) => setValues((prev) => ({ ...prev, packageName: e.target.value }))}
+            placeholder="Ví dụ: Gói Platinum 3 Tháng"
+          />
+        </FormField>
+
+        <FormField label="Giá gói (VND)" required error={errors.price}>
+          <Input
+            type="number"
+            value={values.price}
+            onChange={(e) => setValues((prev) => ({ ...prev, price: e.target.value }))}
+            placeholder="Ví dụ: 1500000"
+          />
+        </FormField>
+
+        <footer className="pt-2">
+          <SubmitButton loading={isSubmitting} fullWidth>
+            Xác nhận tạo gói tập
+          </SubmitButton>
+        </footer>
+      </Form>
+    </Card>
+  )
+}
+```
+
+```tsx
+// ✅ CHUẨN MỰC 2 (Form Tầng 2): React Hook Form + Zod Schema + RoGym Primitives
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Card, Form, FormField, Input, SubmitButton } from '@/components/ui'
+
+// 1. Khai báo Zod Schema chặt chẽ
+export const memberRegisterSchema = z.object({
+  fullName: z.string().min(2, 'Họ và tên phải có ít nhất 2 ký tự').max(50, 'Tối đa 50 ký tự'),
+  phoneNumber: z.string().regex(/^(0|\+84)[3|5|7|8|9][0-9]{8}$/, 'Số điện thoại không hợp lệ'),
+})
+
+// 2. Tự động suy diễn kiểu dữ liệu Type an toàn
+export type MemberRegisterInput = z.infer<typeof memberRegisterSchema>
+
+export function MemberRegisterWizardForm({ onSuccess }: { onSuccess: () => void }) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<MemberRegisterInput>({
+    resolver: zodResolver(memberRegisterSchema),
+    defaultValues: {
+      fullName: '',
+      phoneNumber: '',
+    },
+  })
+
+  const onSubmit = async (data: MemberRegisterInput) => {
+    // Dữ liệu data đã được Zod xác thực 100% Type-safe
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    onSuccess()
+  }
+
+  return (
+    <Card as="section" variant="compact" aria-label="Đăng ký tài khoản hội viên">
+      <Form
+        onSubmit={handleSubmit(onSubmit)}
+        aria-label="Biểu mẫu đăng ký hội viên mới"
+        className="space-y-4"
+      >
+        <FormField label="Họ và tên hội viên" required error={errors.fullName?.message}>
+          <Input
+            {...register('fullName')}
+            placeholder="Nguyễn Văn A"
+            aria-invalid={!!errors.fullName}
+          />
+        </FormField>
+
+        <FormField label="Số điện thoại liên hệ" required error={errors.phoneNumber?.message}>
+          <Input
+            {...register('phoneNumber')}
+            placeholder="0912345678"
+            aria-invalid={!!errors.phoneNumber}
+          />
+        </FormField>
+
+        <footer className="pt-2">
+          <SubmitButton loading={isSubmitting} fullWidth>
+            Hoàn tất đăng ký
+          </SubmitButton>
+        </footer>
+      </Form>
+    </Card>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Đã thay thế 100% thẻ native `<form>` bằng primitive `<Form>` chưa?
+- [ ] Biểu mẫu có được cung cấp thuộc tính `aria-label` hoặc `aria-labelledby` để định danh ngữ nghĩa không?
+- [ ] Tất cả các trường nhập liệu có được bao bọc bằng `<FormField>` với nhãn `label` và lỗi `error` tương ứng không?
+- [ ] Nút gửi form có sử dụng `<SubmitButton>` và được truyền prop `loading` đầy đủ không?
+- [ ] Trong các form phức tạp, schema Zod có đồng bộ kiểu dữ liệu chặt chẽ qua `z.infer` không?
+
+---
+
+### Tiêu chuẩn 11: Type Safety & Kỷ Luật TypeScript Tuyệt Đối (Cấm any)
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+TypeScript là công cụ cốt lõi đảm bảo độ tin cậy của RoGym. Việc sử dụng `any` vô hiệu hóa hoàn toàn cơ chế kiểm tra kiểu tĩnh (Static Type Checking), biến mã nguồn thành JavaScript không được kiểm soát và ẩn chứa nguy cơ gây sập ứng dụng (Runtime TypeErrors).
+
+RoGym thực thi kỷ luật Type Safety tuyệt đối:
+1. **Cấm Triệt Để `any`:**
+   - Nghiêm cấm hoàn toàn `: any`, `as any`, `<any>`, `Record<string, any>`.
+   - CI và static scanner sẽ từ chối mọi PR chứa từ khóa `any`.
+2. **Sử Dụng `unknown` Kết Hợp Type Narrowing:**
+   - Dữ liệu nhận từ bên ngoài (API response body, `localStorage`, `JSON.parse()`, hoặc mệnh đề `catch (error)`) bắt buộc phải được khai báo là `unknown`.
+   - Chỉ được phép truy cập thuộc tính sau khi đã thu hẹp kiểu dữ liệu an toàn thông qua Type Guards (`typeof`, `instanceof`) hoặc Custom Type Guard Functions (`function isApiError(err: unknown): err is AppApiError`).
+3. **Mô Hình Hóa Trạng Thái Bằng Discriminated Unions:**
+   - Các quy trình đa trạng thái (trạng thái thanh toán, tiến trình onboarding, trạng thái nạp dữ liệu) bắt buộc sử dụng Discriminated Unions có trường phân biệt (Discriminant property như `status: 'idle' | 'pending' | 'success' | 'error'`) thay vì đặt nhiều cờ boolean rời rạc (`isLoading`, `isSuccess`, `isError`).
+4. **Toán Tử `satisfies`:**
+   - Sử dụng toán tử `satisfies` khi định nghĩa các bảng hằng số hoặc cấu hình để kiểm tra tính hợp lệ về mặt cấu trúc mà vẫn giữ nguyên tính cụ thể của kiểu dữ liệu gốc.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Dùng any vô tội vạ, ép kiểu liều lĩnh, phá vỡ Type Safety
+export function BadApiHandler() {
+  const handleFetch = async () => {
+    try {
+      const response: any = await fetch('/api/packages')
+      const data: any = await response.json()
+      console.log(data.nonExistentField.name) // Crash runtime!
+    } catch (err: any) {
+      alert(err.message)
+    }
+  }
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC 1: Xử lý ngoại lệ an toàn với unknown và Custom Type Guard
+export interface AppApiError {
+  code: string
+  message: string
+  statusCode: number
+}
+
+// Custom Type Guard kiểm tra cấu trúc lỗi
+export function isAppApiError(error: unknown): error is AppApiError {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    'message' in error &&
+    'statusCode' in error &&
+    typeof (error as Record<string, unknown>).message === 'string'
+  )
+}
+
+export function parseErrorMessage(error: unknown): string {
+  if (isAppApiError(error)) {
+    return `[${error.code}] ${error.message}`
+  }
+  if (error instanceof Error) {
+    return error.message
+  }
+  return 'Đã xảy ra lỗi không xác định, vui lòng thử lại sau.'
+}
+```
+
+```tsx
+// ✅ CHUẨN MỰC 2: Discriminated Unions quản lý trạng thái thanh toán gói tập Type-Safe
+import { Card, Badge, Button } from '@/components/ui'
+
+export type PaymentTransactionState =
+  | { status: 'idle' }
+  | { status: 'pending'; transactionCode: string }
+  | { status: 'success'; transactionCode: string; amount: number; invoiceUrl: string }
+  | { status: 'failed'; transactionCode: string; errorCode: string; retryable: boolean }
+
+export function PaymentStatusBanner({
+  state,
+  onRetry,
+}: {
+  state: PaymentTransactionState
+  onRetry: () => void
+}) {
+  return (
+    <Card as="article" variant="compact" aria-label="Trạng thái giao dịch">
+      {state.status === 'idle' && (
+        <p className="text-sm text-neutral-400">Sẵn sàng khởi tạo thanh toán.</p>
+      )}
+
+      {state.status === 'pending' && (
+        <header className="flex items-center justify-between">
+          <p className="text-sm text-amber-400">Đang xử lý giao dịch: {state.transactionCode}</p>
+          <Badge tone="warning">Đang chờ</Badge>
+        </header>
+      )}
+
+      {state.status === 'success' && (
+        <header className="flex items-center justify-between">
+          <p className="text-sm text-emerald-400">
+            Thanh toán thành công ({state.amount.toLocaleString('vi-VN')} VND)
+          </p>
+          <Badge tone="accent">Thành công</Badge>
+        </header>
+      )}
+
+      {state.status === 'failed' && (
+        <footer className="flex items-center justify-between gap-3">
+          <p className="text-sm text-rose-400">Giao dịch thất bại: Mã {state.errorCode}</p>
+          {state.retryable && (
+            <Button variant="outline-white" size="compact" onClick={onRetry}>
+              Thử lại
+            </Button>
+          )}
+        </footer>
+      )}
+    </Card>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Trong toàn bộ file có xuất hiện bất kỳ từ khóa `: any`, `as any`, `<any>` nào không?
+- [ ] Mọi khối `catch (error)` có được gán kiểu `unknown` và kiểm tra qua Type Guard trước khi sử dụng không?
+- [ ] Các đối tượng phản hồi từ API có interface/type cụ thể rõ ràng không?
+- [ ] Các quy trình nghiệp vụ nhiều nhánh trạng thái có được mô hình hóa bằng Discriminated Unions không?
+
+---
+
+### Tiêu chuẩn 12: Khả Năng Tiếp Cận Tự Nhiên (Accessibility First - a11y)
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Khả năng tiếp cận (Accessibility - a11y) là tiêu chuẩn chất lượng nền tảng của RoGym, đảm bảo mọi người dùng — bao gồm người dùng sử dụng bàn phím thuần túy (Keyboard Navigation) hoặc trình đọc màn hình (Screen Readers) — đều có trải nghiệm mượt mà theo chuẩn **W3C WCAG 2.2 Level AA**.
+
+Các nguyên tắc a11y cốt lõi:
+1. **Quy Tắc Tên Tiếp Cận (Accessible Name):**
+   - Mọi nút bấm và liên kết tương tác bắt buộc phải có nhãn tiếp cận rõ ràng:
+     - Button có chữ: Trình đọc màn hình tự động đọc nội dung text bên trong (`<Button>Thêm hội viên</Button>`).
+     - Button chỉ chứa Icon (Icon-only Button): **BẮT BUỘC PHẢI CÓ** thuộc tính `aria-label` mô tả rõ hành động và đối tượng (`<Button variant="ghost" size="compact" aria-label="Chỉnh sửa thông tin hội viên Nguyễn Văn A">`).
+2. **Form Accessibility & Field Association:**
+   - Mọi ô nhập liệu bắt buộc phải có nhãn `<label>` liên kết trực tiếp qua `htmlFor` và `id`.
+   - Khi có lỗi, trường nhập liệu phải có `aria-invalid="true"` và trỏ đến thông báo lỗi qua `aria-describedby` (Đã được primitive `<FormField>` tự động xử lý).
+3. **Phân Cấp Heading Mạch Lạc (Heading Hierarchy):**
+   - Mỗi trang chỉ có DUY NHẤT một thẻ `<h1>` (được render từ `<PageHeader>`).
+   - Các phân vùng nội dung lớn dùng `<h2>`.
+   - Các thẻ card thực thể hoặc widget con dùng `<h3>`.
+   - Tuyệt đối không nhảy cóc cấp độ heading (ví dụ từ `h1` nhảy trực tiếp xuống `h4`).
+4. **Hiển Thị Trạng Thái Bàn Phím (Keyboard Focus Visible):**
+   - Không bao giờ thiết lập CSS `outline: none` mà không có lớp thay thế rõ ràng cho trạng thái `:focus-visible`. Người dùng duyệt phím qua phím `Tab` phải luôn thấy rõ phần tử đang được focus.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Nút Icon trần không có accessible name, nhảy cấp heading h1 sang h4
+export function BadAccessibleCard() {
+  return (
+    <div className="card">
+      <h4>Tiêu đề bị nhảy cấp</h4>
+      <button onClick={() => {}}>
+        <svg>{/* icon không có nhãn tiếp cận */}</svg>
+      </button>
+    </div>
+  )
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC: Phân cấp Heading mạch lạc, Accessible Name cho Icon Button và FormField
+import { forwardRef } from 'react'
+import { Trash2, Edit3 } from 'lucide-react'
+import { Card, Button, Badge } from '@/components/ui'
+
+export interface MemberListItemProps {
+  id: string
+  fullName: string
+  status: 'active' | 'suspended'
+  onEdit: (id: string) => void
+  onDelete: (id: string) => void
+}
+
+export const MemberListItem = forwardRef<HTMLElement, MemberListItemProps>(
+  ({ id, fullName, status, onEdit, onDelete }, ref) => {
+    return (
+      <Card
+        ref={ref}
+        as="article"
+        variant="compact"
+        aria-labelledby={`member-name-${id}`}
+        className="flex items-center justify-between p-4"
+      >
+        <header className="flex items-center gap-3">
+          {/* Phân cấp heading h3 chuẩn mực cho đơn vị thực thể */}
+          <h3 id={`member-name-${id}`} className="text-sm font-semibold text-white">
+            {fullName}
+          </h3>
+          <Badge tone={status === 'active' ? 'accent' : 'neutral'}>
+            {status === 'active' ? 'Hoạt động' : 'Tạm khóa'}
+          </Badge>
+        </header>
+
+        {/* Nút bấm chỉ có Icon BẮT BUỘC có aria-label mô tả cụ thể kèm ngữ cảnh */}
+        <footer className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="compact"
+            aria-label={`Chỉnh sửa thông tin hội viên ${fullName}`}
+            onClick={() => onEdit(id)}
+          >
+            <Edit3 className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+          </Button>
+
+          <Button
+            variant="danger"
+            size="compact"
+            aria-label={`Xóa tài khoản hội viên ${fullName}`}
+            onClick={() => onDelete(id)}
+          >
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </footer>
+      </Card>
+    )
+  }
+)
+MemberListItem.displayName = 'MemberListItem'
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Tất cả các nút bấm chỉ có Icon (Icon-only buttons) đã được gán thuộc tính `aria-label` đầy đủ chưa?
+- [ ] Phân cấp tiêu đề trên trang có liên tục (`h1` ➔ `h2` ➔ `h3`) và không bị nhảy cóc không?
+- [ ] Các trường form nhập liệu có liên kết nhãn label qua `htmlFor` và `id` không?
+- [ ] Trạng thái `:focus-visible` có hiển thị viền tương phản rõ nét khi duyệt bằng bàn phím (phím Tab) không?
+- [ ] Các icon trang trí đi kèm chữ có được gắn `aria-hidden="true"` để tránh đọc lặp từ trên Screen Reader không?
+
+---
+
+### Tiêu chuẩn 13: Xử Lý Lỗi Tập Trung & Error Boundaries Phân Cấp
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Trong một Single Page Application quy mô lớn như RoGym, sự cố cục bộ tại một thành phần đơn lẻ (ví dụ: máy chủ trả về lỗi 500 cho widget lịch tập, hoặc lỗi kết nối mạng chập chờn) **tuyệt đối không được phép làm sập trắng toàn bộ ứng dụng (White Screen of Death)**.
+
+Đồng thời, hệ thống phải phân định rõ ràng giữa **Hard Error** (lỗi nghiêm trọng làm hỏng cấu trúc render) và **Soft Error** (lỗi nghiệp vụ validation hoặc xung đột dữ liệu).
+
+---
+
+#### 1. Ma Trận Phân Định Xử Lý Lỗi: Hard Error vs. Soft Error
+
+| Tiêu Chí | Hard Error (Lỗi Nghiêm Trọng / Crash) | Soft Error (Lỗi Mềm Nghiệp Vụ) |
+| :--- | :--- | :--- |
+| **Bản chất lỗi** | Lỗi 500 Internal Server, rớt mạng toàn phần (Network failure), lỗi cú pháp rendering trong React. | Lỗi 400 Bad Request, 401 Hết phiên, 404 Not Found, 409 Conflict, lỗi xác thực Form Validation. |
+| **Cơ chế bắt lỗi** | Ném lỗi lên `<QueryErrorResetBoundary>` và `<ErrorBoundary>` gần nhất. | Bắt tại callback `onError` của Mutation hoặc Global QueryCache. |
+| **Hành vi giao diện** | Thay thế phân vùng bị lỗi bằng Giao diện Phục hồi (Fallback Card) có tiêu đề và thông báo rõ ràng. | **Giữ nguyên 100% giao diện hiện tại**, không làm mất dữ liệu người dùng đang nhập dở. |
+| **Thông báo người dùng** | Fallback UI chứa nút bấm **"Thử lại"** hoặc **"Quay về trang chủ"**. | Hiển thị Notification Toast (`toast.error(...)`) nổi ở góc màn hình. |
+| **Cơ chế phục hồi** | Gọi `reset()` từ TanStack Query để xóa Query error cache và tự động nạp lại dữ liệu. | Người dùng chỉnh sửa lại dữ liệu trên ô input và nhấn Submit lại. |
+
+---
+
+#### 2. Kiến Trúc 3 Tầng Phối Hợp Giữa TanStack Query v5, Error Boundary & Toast
+
+1. **Tầng 1 — Route-Level Error Boundary (Lỗi Cấp Trang):**
+   - Bọc toàn bộ các Route tại `AppRoutes.tsx`.
+   - Bắt các lỗi crash diện rộng không thể phục hồi tại cấp độ trang, cung cấp nút điều hướng quay về trang chủ (`onNavigateHome`).
+2. **Tầng 2 — Widget-Level TanStack Query Error Boundary (Hard Error Cục Bộ):**
+   - Phối hợp giữa component `<QueryErrorResetBoundary>` của TanStack Query v5 và primitive `<ErrorBoundary>` của RoGym.
+   - Khai báo `throwOnError: true` (hoặc predicate function `(err) => err.statusCode >= 500`) trên các hook `useQuery`.
+   - Truyền hàm `reset` từ `<QueryErrorResetBoundary>` vào prop `onReset={reset}` của `<ErrorBoundary>`. Khi người dùng click nút "Thử lại", toàn bộ query cache trong ranh giới đó sẽ được reset và tự động refetch dữ liệu.
+   - Bắt buộc truyền prop `resetKeys={[filterId, selectedDate]}` để tự động xóa lỗi khi người dùng đổi tham số lọc.
+3. **Tầng 3 — Mutation & Toast Notification (Soft Error Nghiệp Vụ):**
+   - Áp dụng cho các thao tác gửi dữ liệu (`useMutation`).
+   - Sử dụng hàm chuẩn hóa lỗi `parseErrorMessage(error)` từ `@/lib/api-error` kết hợp `toast.error(message)` từ `@/lib/toast`.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN 1: Nuốt lỗi bằng try/catch rỗng, không hiển thị bất kỳ phản hồi nào
+export function BadScheduleWidget() {
+  try {
+    // Gọi API...
+  } catch {
+    // Im lặng nuốt lỗi, UI chết đứng không phản hồi
+  }
+}
+
+// ❌ ANTI-PATTERN 2: Ném lỗi validation làm crash vỡ cả trang của người dùng
+// useMutation({
+//   onError: (err) => { throw err } // SAI! Biến soft error thành hard crash
+// })
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+
+##### Ví Dụ 1: Phối Hợp `<QueryErrorResetBoundary>` + `<ErrorBoundary>` cho Widget Dữ Liệu
+```tsx
+// ✅ CHUẨN MỰC 1: Phối hợp TanStack Query v5 QueryErrorResetBoundary và RoGym ErrorBoundary
+import { useState } from 'react'
+import { useQuery, QueryErrorResetBoundary } from '@tanstack/react-query'
+import { Card, Button, Badge } from '@/components/ui'
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
+import { queryKeys } from '@/lib/query-keys'
+import trainerService from '@/services/trainer.service'
+
+function AvailableTrainersList() {
+  // Bật throwOnError để lỗi 5xx được ném lên Error Boundary bọc ngoài
+  const { data: trainers } = useQuery({
+    queryKey: queryKeys.trainers.available(),
+    queryFn: () => trainerService.getAvailableTrainers(),
+    throwOnError: true,
+  })
+
+  return (
+    <Card as="article" variant="compact" aria-label="Danh sách huấn luyện viên">
+      <header className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-white">Huấn Luyện Viên Đang Rảnh</h3>
+        <Badge tone="accent">{trainers?.length ?? 0} HLV Sẵn Sàng</Badge>
+      </header>
+      <p className="mt-2 text-sm text-[var(--rogym-text-secondary)]">
+        Chọn huấn luyện viên phù hợp để đặt lịch tập cá nhân.
+      </p>
+    </Card>
+  )
+}
+
+export function TrainerScheduleSection() {
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  return (
+    <section aria-labelledby="trainer-widget-heading" className="space-y-4">
+      <header className="flex items-center justify-between">
+        <h2 id="trainer-widget-heading" className="text-lg font-bold text-white">
+          Lịch Làm Việc & Huấn Luyện Viên
+        </h2>
+        <Button
+          variant="outline-white"
+          size="compact"
+          onClick={() => setRefreshKey((k) => k + 1)}
+        >
+          Làm mới
+        </Button>
+      </header>
+
+      {/* QueryErrorResetBoundary kết nối với ErrorBoundary */}
+      <QueryErrorResetBoundary>
+        {({ reset }) => (
+          <ErrorBoundary
+            onReset={reset}
+            resetKeys={[refreshKey]}
+            fallbackTitle="Không thể tải danh sách huấn luyện viên"
+            fallbackMessage="Đã xảy ra sự cố khi kết nối máy chủ. Vui lòng bấm Thử lại để tải lại dữ liệu."
+          >
+            <AvailableTrainersList />
+          </ErrorBoundary>
+        )}
+      </QueryErrorResetBoundary>
+    </section>
+  )
+}
+```
+
+##### Ví Dụ 2: Xử Lý Lỗi Nghiệp Vụ Mềm Qua Toast Notification & Form Validation
+```tsx
+// ✅ CHUẨN MỰC 2: Xử lý Mutation Soft Error an toàn qua Toast và parseErrorMessage
+import { useState, type FormEvent } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Card, Form, FormField, Input, SubmitButton } from '@/components/ui'
+import { toast } from '@/lib/toast'
+import { parseErrorMessage } from '@/lib/api-error'
+import { queryKeys } from '@/lib/query-keys'
+import packageService from '@/services/package.service'
+
+export function CreatePackageFormSection({ onSuccess }: { onSuccess: () => void }) {
+  const [packageName, setPackageName] = useState('')
+  const queryClient = useQueryClient()
+
+  const createMutation = useMutation({
+    mutationFn: (name: string) => packageService.create({ name }),
+    onSuccess: () => {
+      // Thông báo thành công và làm mới query cache
+      toast.success('Khởi tạo gói tập thành công!')
+      queryClient.invalidateQueries({ queryKey: queryKeys.packages.all })
+      onSuccess()
+    },
+    onError: (error: unknown) => {
+      // Soft Error: Tuyệt đối KHÔNG làm crash UI, giữ nguyên form state và báo toast
+      const message = parseErrorMessage(error)
+      toast.error(message)
+    },
+  })
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    if (!packageName.trim()) {
+      toast.warning('Vui lòng nhập tên gói tập')
+      return
+    }
+    createMutation.mutate(packageName)
+  }
+
+  return (
+    <Card as="section" variant="compact" aria-label="Biểu mẫu tạo gói tập">
+      <Form onSubmit={handleSubmit} className="space-y-4">
+        <FormField label="Tên gói tập mới" required>
+          <Input
+            value={packageName}
+            onChange={(e) => setPackageName(e.target.value)}
+            placeholder="Nhập tên gói tập..."
+          />
+        </FormField>
+        <footer className="pt-2">
+          <SubmitButton loading={createMutation.isPending} fullWidth>
+            Lưu gói tập
+          </SubmitButton>
+        </footer>
+      </Form>
+    </Card>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Các widget nạp dữ liệu độc lập có được bọc trong bộ đôi `<QueryErrorResetBoundary>` và `<ErrorBoundary>` không?
+- [ ] Prop `onReset` của Error Boundary có được truyền hàm `reset` từ QueryErrorResetBoundary không?
+- [ ] Prop `resetKeys` có chứa đầy đủ các dependency state điều khiển widget không?
+- [ ] Lỗi mutation nghiệp vụ có được xử lý bằng `toast.error(parseErrorMessage(err))` thay vì để ném unhandled error không?
+- [ ] Form input có được giữ nguyên trạng thái khi gặp Soft Error từ API không?
+
+---
+
+### Tiêu chuẩn 14: Clean Code & Khử Rác Debugging
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Mã nguồn commit vào repository RoGym phản ánh trực tiếp chất lượng kỹ thuật của đội ngũ kỹ sư. Các đoạn mã debug còn sót lại không chỉ làm giảm tính chuyên nghiệp của sản phẩm mà còn ẩn chứa nguy cơ rò rỉ dữ liệu nhạy cảm (doanh thu phòng tập, thông tin thẻ hội viên) ra cửa sổ Console của trình duyệt.
+
+Quy tắc bắt buộc:
+1. **Cấm Tuyệt Đối Rác Debugging:**
+   - **Cấm hoàn toàn:** `console.log`, `console.info`, `console.dir`, `console.table`, `debugger`.
+   - CI Pipeline và linter sẽ tự động reject bất kỳ commit nào còn chứa `console.log`.
+   - Chỉ cho phép `console.error` hoặc `console.warn` trong các module bắt lỗi tập trung (`ErrorBoundary.componentDidCatch` hoặc `axios` error interceptor).
+2. **Cấm Dead Code & Comment Code Cũ:**
+   - Không để lại các đoạn mã cũ bị vô hiệu hóa bằng comment (`// const oldPrice = ...`). Mọi lịch sử phiên bản phải được quản lý hoàn toàn bằng Git.
+   - Loại bỏ sạch sẽ các biến và hàm không còn được sử dụng (Unused variables/functions).
+3. **Quy Chuẩn Thứ Tự Import 6 Nhóm (Import Organization Hierarchy):**
+   Mọi file mã nguồn bắt buộc sắp xếp các câu lệnh `import` theo thứ tự 6 nhóm, ngăn cách nhau bằng 1 dòng trống:
+   - **Nhóm 1:** React và hệ sinh thái cốt lõi (`react`, `react-router-dom`).
+   - **Nhóm 2:** Thư viện bên thứ ba (`@tanstack/react-query`, `lucide-react`, `zod`).
+   - **Nhóm 3:** UI Primitives & Shared Components (`@/components/ui`, `@/components/shared`).
+   - **Nhóm 4:** Custom Hooks & State Stores (`@/hooks`, `@/stores`).
+   - **Nhóm 5:** Types, Services & Utilities (`@/types`, `@/services`, `@/lib`).
+   - **Nhóm 6:** Stylesheets (`@/styles/...`).
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Để lại console.log rác, debugger và dead code cũ bị comment
+export function BadComponent() {
+  // const oldPrice = 500000;
+  // console.log("debug test:", oldPrice);
+  debugger
+  return null
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC: 6 Nhóm Import phân tầng rõ ràng, Clean Code 100% không chứa rác debug
+// 1. React & Ecosystem
+import { useState, useId } from 'react'
+
+// 2. Third-party Packages
+import { CheckCircle2 } from 'lucide-react'
+
+// 3. UI Primitives & Shared Components
+import { Card, Button, Badge } from '@/components/ui'
+
+// 4. Custom Hooks & Stores
+import { useAuthStore } from '@/stores/auth.store'
+
+// 5. Types & Utils
+import type { UserProfile } from '@/types/user.types'
+import { cn } from '@/lib/utils'
+
+export interface ProfileCardProps {
+  user: UserProfile
+  onUpgrade?: () => void
+  className?: string
+}
+
+export function CleanProfileCard({ user, onUpgrade, className }: ProfileCardProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const headingId = useId()
+  const currentUser = useAuthStore((state) => state.user)
+
+  const isOwner = currentUser?.id === user.id
+
+  return (
+    <Card
+      as="article"
+      variant="compact"
+      aria-labelledby={headingId}
+      className={cn('p-5 transition-colors', className)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <header className="flex items-center justify-between">
+        <h3 id={headingId} className="text-base font-semibold text-white">
+          {user.fullName}
+        </h3>
+        {user.isVip && (
+          <Badge tone="accent" className="flex items-center gap-1">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            VIP Member
+          </Badge>
+        )}
+      </header>
+
+      <p className="mt-2 text-sm text-[var(--rogym-text-secondary)]">
+        Gói tập hiện tại: {user.packageName ?? 'Chưa đăng ký'}
+      </p>
+
+      {isOwner && onUpgrade && (
+        <footer className="mt-4 flex justify-end">
+          <Button variant="primary" size="compact" onClick={onUpgrade}>
+            Nâng cấp gói tập
+          </Button>
+        </footer>
+      )}
+    </Card>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Trong toàn bộ file có còn bất kỳ câu lệnh `console.log` hay `debugger` nào không?
+- [ ] Toàn bộ các đoạn code cũ bị comment đã được xóa bỏ sạch sẽ chưa?
+- [ ] Thứ tự các câu lệnh `import` có tuân thủ đúng 6 tầng phân nhóm không?
+- [ ] Trình biên dịch TypeScript hoặc ESLint có cảnh báo unused variables/imports nào không?
+
+---
+
+### Tiêu chuẩn 15: Bắt Buộc ForwardRef & DisplayName Trên UI Primitives
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Các thành phần giao diện nền tảng trong `client/src/components/ui/` và `client/src/components/shared/` là các khối gạch nền tảng (UI Primitives) được tái sử dụng trên toàn hệ thống. Việc áp dụng bắt buộc `forwardRef` và `displayName` là yêu cầu kỹ thuật nền tảng:
+1. **Khả Năng Chuyển Tiếp DOM Ref (Ref Forwarding):** Cho phép các component cấp cao hoặc thư viện bên thứ ba (Radix UI Slot, Tooltip trigger, Form field focus management) gắn trực tiếp DOM `ref` vào phần tử gốc mà không phát sinh lỗi hoặc cảnh báo của React.
+2. **Khả Năng Định Danh Trong Debugging:** Giúp React DevTools hiển thị tên component rõ ràng trong cây Virtual DOM (ví dụ hiển thị `Button` thay vì `Anonymous` hoặc `ForwardRef`), hỗ trợ kiểm tra DOM và đo lường hiệu năng re-render chính xác.
+
+Quy định:
+- 100% component trong `client/src/components/ui/` và `client/src/components/shared/` bắt buộc bọc `forwardRef<HTMLElement, Props>`.
+- Khai báo thuộc tính tĩnh tường minh ngay sau component: `Component.displayName = 'ComponentName'`.
+- Props Interface bắt buộc kế thừa các HTML attributes chuẩn (`HTMLAttributes<HTMLElement>` hoặc `ButtonHTMLAttributes<HTMLButtonElement>`).
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: UI Primitive không bọc forwardRef, thiếu displayName khiến DevTools hiển thị Anonymous
+export function BadTagChip({ label }: { label: string }) {
+  return <span>{label}</span>
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC: Bắt buộc forwardRef, kế thừa HTML Attributes đầy đủ và khai báo displayName tường minh
+import { forwardRef, type HTMLAttributes } from 'react'
+import { cn } from '@/lib/utils'
+
+export interface TagChipProps extends HTMLAttributes<HTMLSpanElement> {
+  label: string
+  tone?: 'default' | 'accent' | 'warning'
+}
+
+export const TagChip = forwardRef<HTMLSpanElement, TagChipProps>(
+  ({ label, tone = 'default', className, ...props }, ref) => {
+    return (
+      {/* exception-nonsemantic: TagChip primitive sử dụng span làm inline-block badge container */}
+      <span
+        ref={ref}
+        role="status"
+        className={cn(
+          'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium',
+          tone === 'default' && 'bg-neutral-800 text-neutral-300 border border-neutral-700',
+          tone === 'accent' && 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30',
+          tone === 'warning' && 'bg-amber-950/60 text-amber-400 border border-amber-500/30',
+          className
+        )}
+        {...props}
+      >
+        {label}
+      </span>
+    )
+  }
+)
+TagChip.displayName = 'TagChip'
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Component UI Primitive có được bọc trong `forwardRef` với kiểu DOM Element và Props đầy đủ không?
+- [ ] Thuộc tính `Component.displayName` có được khai báo rõ ràng và khớp với tên component không?
+- [ ] Tham số `ref` có được chuyển tiếp trực tiếp xuống phần tử DOM gốc không?
+- [ ] Props interface có kế thừa các thuộc tính HTML tiêu chuẩn (`HTMLAttributes`) và hỗ trợ `className` không?
+
+---
+
+### Tiêu chuẩn 16: Kiểm Thử Khả Dụng & Test-Driven Accessibility với Vitest 2.1 + RTL
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Kiểm thử trong RoGym sử dụng **Vitest 2.1** kết hợp **React Testing Library (RTL)**. Chúng tôi tuân thủ triết lý cốt lõi: *"Kiểm thử cách người dùng tương tác, không kiểm thử chi tiết cài đặt nội bộ (Test user behavior, not implementation details)"*.
+
+Các nguyên tắc kiểm thử bắt buộc:
+1. **Thứ Tự Ưu Tiên Query Chuẩn W3C / RTL (Priority of Queries):**
+   - **Ưu tiên 1 (Accessible to Everyone):** `getByRole('button', { name: '...' })`, `getByRole('heading', { level: 2 })`, `getByRole('form', { name: '...' })`. Luôn luôn truy vấn theo vai trò ngữ nghĩa và tên tiếp cận.
+   - **Ưu tiên 2 (Form Inputs):** `getByLabelText('Họ và tên')`.
+   - **Ưu tiên 3 (Placeholder fallback):** `getByPlaceholderText('Nhập số điện thoại')` khi không có nhãn hiển thị.
+   - **Ưu tiên 4 (Non-interactive content):** `getByText('Thanh toán thành công')`.
+   - **Tuyệt đối hạn chế (Last Resort):** `getByTestId(...)` chỉ được phép dùng khi phần tử hoàn toàn không có thuộc tính ngữ nghĩa nào (như Recharts canvas hoặc DOM portal bên thứ ba).
+2. **Quy Ước Đặt Tên Test Case:**
+   - Mọi test case bắt buộc tuân theo định dạng: `TC-[COMPONENT]-[INDEX]: [mô tả hành vi mong đợi]`.
+   - Ví dụ: `TC-FORM-01: renders form with accessible name`, `TC-BTN-02: shows loading spinner and disables click when loading is true`.
+3. **Mô Phỏng Tương Tác Người Dùng:**
+   - Sử dụng `@testing-library/user-event` để mô phỏng tương tác bàn phím (`userEvent.type`, `userEvent.click`, `userEvent.tab`) thay cho `fireEvent` thô.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Lạm dụng data-testid cho mọi thẻ, test implementation details thay vì user behavior
+test('bad test implementation', () => {
+  render(<MyComponent />)
+  expect(screen.getByTestId('submit-btn')).toBeInTheDocument()
+})
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC: Kiểm thử Vitest 2.1 + RTL theo thứ tự ưu tiên Role & Accessible Name (TC-[COMPONENT]-[INDEX])
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import { Form, FormField, Input, SubmitButton } from '@/components/ui'
+
+describe('PackageForm Flow Integration', () => {
+  it('TC-FORM-01: renders form with accessible name and handles valid submission', async () => {
+    const user = userEvent.setup()
+    const handleSubmit = vi.fn((e) => e.preventDefault())
+
+    render(
+      <Form aria-label="Biểu mẫu đăng ký" onSubmit={handleSubmit}>
+        <FormField label="Tên hội viên" required>
+          <Input placeholder="Nhập tên" />
+        </FormField>
+        <SubmitButton>Đăng ký ngay</SubmitButton>
+      </Form>
+    )
+
+    // 1. Query bằng Accessible Role & Name theo W3C APG chuẩn mực
+    const formElement = screen.getByRole('form', { name: 'Biểu mẫu đăng ký' })
+    expect(formElement).toBeInTheDocument()
+
+    // 2. Query form input qua nhãn Label
+    const inputElement = screen.getByLabelText('Tên hội viên')
+    await user.type(inputElement, 'Trần Văn B')
+    expect(inputElement).toHaveValue('Trần Văn B')
+
+    // 3. Query nút submit qua Role Button & Name
+    const submitBtn = screen.getByRole('button', { name: 'Đăng ký ngay' })
+    await user.click(submitBtn)
+
+    expect(handleSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  it('TC-FORM-02: disables submit button and shows loading state when pending', () => {
+    render(
+      <Form aria-label="Biểu mẫu cập nhật">
+        <SubmitButton loading>Đang cập nhật</SubmitButton>
+      </Form>
+    )
+
+    const submitBtn = screen.getByRole('button', { name: 'Đang cập nhật' })
+    expect(submitBtn).toBeDisabled()
+    expect(submitBtn).toHaveAttribute('aria-busy', 'true')
+  })
+})
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Các câu lệnh query có ưu tiên `getByRole` và `getByLabelText` trước khi dùng `getByTestId` không?
+- [ ] Tên các ca kiểm thử có tuân thủ đúng định dạng chuẩn `TC-[COMPONENT]-[INDEX]` không?
+- [ ] Kiểm thử có mô phỏng hành vi người dùng (`@testing-library/user-event`) thay vì can thiệp state nội bộ không?
+- [ ] Các trạng thái tiếp cận (`aria-busy`, `aria-invalid`, `disabled`) có được assert kiểm tra cụ thể không?
+
+---
+
 ## 3. Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags
 
-*(Sẽ được tích hợp đầy đủ 19 cặp ánh xạ chuẩn trong Sub-phase 2.4b)*
+Để loại bỏ hoàn toàn tính "chung chung" và bảo đảm không có bất kỳ sự mơ hồ nào khi lập trình giao diện, bảng quy chuẩn dưới đây là **nguyên tắc bắt buộc 100%** cho toàn bộ kỹ sư và reviewer khi phát triển mã nguồn tại `client/src/pages/` và các component ngoài thư mục `ui/`/`shared/`.
+
+---
+
+### 3.1. Bảng Ma Trận Ánh Xạ 19 Cặp Chuẩn Mực
+
+| STT | Thẻ Bị Cấm trên Page / High-Level | Nhóm Phân Loại | Thành Phần / Thẻ Bắt Buộc Dùng Thay Thế | Ghi Chú & Cách Dùng Chuẩn |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | `<button>` | Native Interactive | `<Button>`, `<SubmitButton>`, `<BackButton>` | Import từ `@/components/ui`. Chọn đúng variant (`primary`, `secondary`, `danger`, `outline-white`...) và size. |
+| **02** | `<a href="...">` (Nội bộ) | Native Interactive | `<ButtonLink to="...">`, `<BreadcrumbLink to="...">` | Dùng cho liên kết nội bộ `react-router-dom`. Đồng bộ giao diện Button. |
+| **03** | `<a href="...">` (Ngoài) | Native Interactive | `<ButtonAnchor href="..." target="_blank" rel="noopener noreferrer">` | Dùng cho liên kết ngoài. Tự động kiểm soát an toàn rel noopener. |
+| **04** | `<form>` | Native Interactive | `<Form onSubmit={handleSubmit} noValidate>` | Import từ `@/components/ui`. Bọc toàn bộ form nghiệp vụ. |
+| **05** | `<div>` (Container chính của Page) | Nonsemantic Layout | `<Page>`, `<PageHeader>` | Import từ `@/components/ui`. Chuẩn hóa layout container 1280px. |
+| **06** | `<div>` (Khối nội dung độc lập) | Nonsemantic Layout | `<Card as="article">`, `<Card as="section">` | Import từ `@/components/ui`. Chọn variant (`default`, `compact`, `glass`...). |
+| **07** | `<div>` (Section phân vùng nội dung) | Nonsemantic Layout | `<section aria-labelledby="...">` | Thẻ HTML5 Semantic bắt buộc có heading liên kết. |
+| **08** | `<div>` (Khối bài viết / item danh sách) | Nonsemantic Layout | `<article>` hoặc `<Card as="article">` | Đại diện cho một đơn vị dữ liệu hoàn chỉnh (StudentCard, PackageCard). |
+| **09** | `<div>` (Header / Footer của card/vùng) | Nonsemantic Layout | `<header>`, `<footer>` hoặc `<CardHeader>`, `<CardFooter>` | Cấu trúc phân cấp ngữ nghĩa chuẩn W3C. |
+| **10** | `<div>` (Thanh điều hướng / tabs bar) | Nonsemantic Layout | `<nav aria-label="...">` hoặc `<Tabs>`, `<Breadcrumb>` | Đảm bảo khả năng điều hướng bằng phím và screen reader. |
+| **11** | `<div>` (Sidebar / Cột thông tin phụ) | Nonsemantic Layout | `<aside>` hoặc `<Sidebar>` | Phân tách nội dung phụ trợ khỏi luồng chính. |
+| **12** | `<div>` (Đường kẻ phân cách) | Nonsemantic Layout | `<Separator>` hoặc `<hr>` | Import từ `@/components/ui`. Hỗ trợ label chữ ở giữa. |
+| **13** | `<div>` (Chỉ để flexbox/grid layout) | Nonsemantic Layout | Bọc trực tiếp bằng thẻ ngữ nghĩa (`<section>`, `<fieldset>`, `<ul/ol>`) | **Nếu bắt buộc dùng div**: `{/* exception-nonsemantic: Multi-axis grid layout wrapper */}`. |
+| **14** | `<span>` (Nhãn trạng thái / tag) | Nonsemantic Text | `<Badge>`, `<StatusBadge>`, `<Chip>` | Import từ `@/components/ui`. Chuẩn hóa tone màu brand. |
+| **15** | `<span>` (Đoạn văn / text mô tả) | Nonsemantic Text | `<p>`, `<small>`, `<time>`, `<data>` | Dùng đúng thẻ ngữ nghĩa văn bản theo chuẩn HTML5. |
+| **16** | `<span>` (Nhãn tiêu đề trường nhập) | Nonsemantic Text | `<FormField label="...">` hoặc `<label htmlFor="...">` | Đảm bảo liên kết trực tiếp với id của input field. |
+| **17** | `<span>` (Chỉ để đổi màu/font inline) | Nonsemantic Text | `<strong className="...">`, `<em className="...">` | **Nếu bắt buộc dùng span**: `{/* exception-nonsemantic: Text truncation wrapper */}`. |
+| **18** | `<b>` | Nonsemantic Formatting | `<strong>` | Nhấn mạnh tầm quan trọng của nội dung văn bản. |
+| **19** | `<i>` | Nonsemantic Formatting | `<em>` (nhấn mạnh ngữ nghĩa) hoặc SVG icons từ `lucide-react` | Cấm dùng `<i>` làm icon class hoặc text in nghiêng. |
+
+---
+
+### 3.2. Cú Pháp Chú Thích Ngoại Lệ Bắt Buộc (Exception Comment Specification)
+
+> [!CAUTION]
+> **Quy định Bắt Buộc:**  
+> Mọi thẻ `<div>` hoặc `<span>` xuất hiện trên Tầng High-level / Page **bắt buộc phải có comment giải trình kỹ thuật** ngay phía trên hoặc cùng dòng theo đúng cú pháp:  
+> `{/* exception-nonsemantic: [Lý do kỹ thuật cụ thể] */}`  
+> 
+> Ví dụ hợp lệ:  
+> ```tsx
+> {/* exception-nonsemantic: Recharts ResponsiveContainer yêu cầu div wrapper có kích thước pixel cố định */}
+> <div className="h-64 w-full">
+>   <ResponsiveContainer width="100%" height="100%">
+>     {/* biểu đồ */}
+>   </ResponsiveContainer>
+> </div>
+> ```
+> Script tự động `verify-batch-2.mjs` và CI scanner sẽ tự động đánh fail bất kỳ pull request nào chứa `<div>` hoặc `<span>` trần thiếu comment này.
+
+---
+
+### 3.3. Ba Mini Code Snippets Xử Lý Tình Huống Phức Tạp
+
+#### Mini Snippet 1: Chuyển Đổi Bảng Dữ Liệu Từ "Div Soup" Sang Cấu Trúc W3C / Primitive Table
+Thay vì sử dụng các hàng loạt thẻ `div` lồng nhau tạo bảng giả (phá vỡ hoàn toàn khả năng đọc của Screen Reader), kỹ sư bắt buộc sử dụng cấu trúc Semantic Table:
+
+```tsx
+// ✅ MINISNIPPET 1: Bảng dữ liệu chuẩn HTML5 Semantic kết hợp RoGym Primitives
+import { Card, Badge, Button } from '@/components/ui'
+
+export interface MemberRowData {
+  id: string
+  code: string
+  fullName: string
+  status: 'active' | 'expired'
+}
+
+export function SemanticMemberTable({ members }: { members: MemberRowData[] }) {
+  return (
+    <Card as="section" variant="compact" aria-label="Bảng quản lý hội viên">
+      <table className="w-full text-left border-collapse">
+        <caption className="sr-only">Danh sách hội viên đang hoạt động trong hệ thống</caption>
+        <thead>
+          <tr className="border-b border-neutral-800 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+            <th scope="col" className="p-3">Mã Hội Viên</th>
+            <th scope="col" className="p-3">Họ và Tên</th>
+            <th scope="col" className="p-3">Trạng Thái</th>
+            <th scope="col" className="p-3 text-right">Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-neutral-800/60 text-sm">
+          {members.map((m) => (
+            <tr key={m.id} className="hover:bg-neutral-900/40 transition-colors">
+              <td className="p-3 font-mono text-neutral-300">{m.code}</td>
+              <td className="p-3 font-medium text-white">{m.fullName}</td>
+              <td className="p-3">
+                <Badge tone={m.status === 'active' ? 'accent' : 'warning'}>
+                  {m.status === 'active' ? 'Đang hoạt động' : 'Hết hạn'}
+                </Badge>
+              </td>
+              <td className="p-3 text-right">
+                <Button variant="outline-white" size="compact" aria-label={`Xem chi tiết hội viên ${m.fullName}`}>
+                  Chi tiết
+                </Button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  )
+}
+```
+
+---
+
+#### Mini Snippet 2: Multi-Step Wizard Form Container Đa Tầng Semantic
+Khi xây dựng form đăng ký chia bước (Multi-step Wizard), thay vì nhồi nhét thẻ `div`, toàn bộ cấu trúc được phân tầng ngữ nghĩa rõ ràng:
+
+```tsx
+// ✅ MINISNIPPET 2: Multi-Step Wizard Form Container chuẩn ngữ nghĩa
+import { useState, type FormEvent } from 'react'
+import { Card, Form, FormField, Input, Button, SubmitButton } from '@/components/ui'
+
+export function MultiStepRegistrationWizard() {
+  const [currentStep, setCurrentStep] = useState(1)
+  const [formData, setFormData] = useState({ fullName: '', branch: '' })
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    // Xử lý gửi form hoàn tất
+  }
+
+  return (
+    <Card as="section" variant="compact" aria-labelledby="wizard-title" className="space-y-6">
+      <header className="space-y-3">
+        <h2 id="wizard-title" className="text-lg font-bold text-white">
+          Quy Trình Đăng Ký Hội Viên Mới
+        </h2>
+        {/* Stepper danh sách có thứ tự ngữ nghĩa */}
+        <ol className="flex items-center gap-4 text-xs font-medium text-neutral-400" aria-label="Các bước đăng ký">
+          <li className={currentStep === 1 ? 'text-emerald-400 font-semibold' : ''}>
+            Bước 1: Thông tin cá nhân
+          </li>
+          <li className={currentStep === 2 ? 'text-emerald-400 font-semibold' : ''}>
+            Bước 2: Chọn chi nhánh phòng tập
+          </li>
+        </ol>
+      </header>
+
+      <Form onSubmit={handleSubmit} className="space-y-4">
+        {currentStep === 1 && (
+          <fieldset className="space-y-4 border-0 p-0 m-0">
+            <legend className="sr-only">Thông tin cá nhân hội viên</legend>
+            <FormField label="Họ và tên hội viên" required>
+              <Input
+                value={formData.fullName}
+                onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
+                placeholder="Nguyễn Văn A"
+              />
+            </FormField>
+          </fieldset>
+        )}
+
+        {currentStep === 2 && (
+          <fieldset className="space-y-4 border-0 p-0 m-0">
+            <legend className="sr-only">Chi nhánh đăng ký</legend>
+            <FormField label="Chi nhánh phòng tập" required>
+              <Input
+                value={formData.branch}
+                onChange={(e) => setFormData((prev) => ({ ...prev, branch: e.target.value }))}
+                placeholder="Cơ sở 1 - Quận Hoàn Kiếm"
+              />
+            </FormField>
+          </fieldset>
+        )}
+
+        <footer className="flex items-center justify-between pt-4 border-t border-neutral-800">
+          {currentStep > 1 ? (
+            <Button variant="outline-white" size="compact" onClick={() => setCurrentStep((s) => s - 1)}>
+              Quay lại
+            </Button>
+          ) : (
+            {/* exception-nonsemantic: Placeholder spacer giữ căn lề justify-between của footer */}
+            <span aria-hidden="true" />
+          )}
+
+          {currentStep < 2 ? (
+            <Button variant="primary" size="compact" onClick={() => setCurrentStep((s) => s + 1)}>
+              Tiếp tục
+            </Button>
+          ) : (
+            <SubmitButton size="compact">
+              Hoàn tất đăng ký
+            </SubmitButton>
+          )}
+        </footer>
+      </Form>
+    </Card>
+  )
+}
+```
+
+---
+
+#### Mini Snippet 3: Icon-Only Action Buttons Trên Card Thực Thể
+Thay thế thói quen click trên `div` hoặc icon trần bằng bộ nút bấm thao tác chuẩn Accessible Name:
+
+```tsx
+// ✅ MINISNIPPET 3: Icon-Only Action Buttons chuẩn W3C APG Accessible Name
+import { forwardRef } from 'react'
+import { Eye, Edit, Trash2 } from 'lucide-react'
+import { Card, Button, Badge } from '@/components/ui'
+
+export interface ActionCardProps {
+  id: string
+  title: string
+  onView: (id: string) => void
+  onEdit: (id: string) => void
+  onDelete: (id: string) => void
+}
+
+export const EntityActionCard = forwardRef<HTMLElement, ActionCardProps>(
+  ({ id, title, onView, onEdit, onDelete }, ref) => {
+    return (
+      <Card
+        ref={ref}
+        as="article"
+        variant="compact"
+        className="flex items-center justify-between p-4"
+        aria-labelledby={`entity-title-${id}`}
+      >
+        <header className="flex items-center gap-3">
+          <h3 id={`entity-title-${id}`} className="text-sm font-semibold text-white">
+            {title}
+          </h3>
+          <Badge tone="neutral">Hoạt động</Badge>
+        </header>
+
+        <footer className="flex items-center gap-1.5">
+          <Button
+            variant="ghost"
+            size="compact"
+            aria-label={`Xem chi tiết ${title}`}
+            onClick={() => onView(id)}
+          >
+            <Eye className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="compact"
+            aria-label={`Chỉnh sửa ${title}`}
+            onClick={() => onEdit(id)}
+          >
+            <Edit className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+          </Button>
+
+          <Button
+            variant="danger"
+            size="compact"
+            aria-label={`Xóa mục ${title}`}
+            onClick={() => onDelete(id)}
+          >
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </footer>
+      </Card>
+    )
+  }
+)
+EntityActionCard.displayName = 'EntityActionCard'
+```
+
+
+
 
