@@ -51,7 +51,7 @@
    */
   .app-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(66, 224, 158, 0.55) var(--rogym-bg-base);
+    scrollbar-color: #42e09e8c var(--rogym-bg-base);
   }
 
   .app-scrollbar::-webkit-scrollbar {
@@ -67,7 +67,7 @@
   .app-scrollbar::-webkit-scrollbar-thumb {
     border: 0;
     border-radius: 9999px;
-    background: rgba(66, 224, 158, 0.45);
+    background: #42e09e73;
   }
 
   .app-scrollbar::-webkit-scrollbar-thumb:hover {

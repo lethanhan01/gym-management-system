@@ -16,6 +16,7 @@ export { SubmitButton, type SubmitButtonProps } from './SubmitButton'
 export { BackButton, type BackButtonProps } from './BackButton'
 
 // Form Controls & Inputs
+export { Form, type FormProps } from './Form'
 export {
   Input,
   type InputSize,

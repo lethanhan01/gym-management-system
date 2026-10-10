@@ -36,7 +36,7 @@
     background:
       radial-gradient(
         ellipse 70% 70% at 50% 50%,
-        rgba(6, 195, 132, 0.07) 0%,
+        #06c38412 0%,
         transparent 70%
       );
   }
@@ -44,7 +44,7 @@
   .rogym-auth-background::after {
     content: "";
     z-index: 2;
-    background: rgba(8, 14, 11, 0.5);
+    background: #080e0b80;
   }
 
   .rogym-auth-frame {
@@ -57,7 +57,7 @@
     background:
       radial-gradient(
         ellipse 55% 50% at 50% 50%,
-        rgba(6, 195, 132, 0.08) 0%,
+        #06c38414 0%,
         transparent 70%
       );
   }
@@ -75,12 +75,12 @@
   }
 
   .rogym-auth-text-link.is-muted {
-    color: rgba(255, 255, 255, 0.4);
+    color: #ffffff66;
     font-weight: 500;
   }
 
   .rogym-auth-field__icon {
-    color: rgba(255, 255, 255, 0.25);
+    color: #ffffff40;
     transition: color 200ms ease;
   }
 
@@ -93,7 +93,7 @@
     min-height: 44px;
     padding-right: 14px;
     padding-left: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #ffffff1a;
     appearance: none;
     -webkit-appearance: none;
     background: #151f1a;
@@ -121,22 +121,22 @@
 
   .rogym-auth-field__input:focus {
     border-color: var(--rogym-teal);
-    background: rgba(66, 224, 158, 0.05);
+    background: #42e09e0d;
   }
 
   .rogym-auth-field__input:-webkit-autofill,
   .rogym-auth-field__input:-webkit-autofill:hover,
   .rogym-auth-field__input:-webkit-autofill:focus {
-    border-color: rgba(66, 224, 158, 0.32);
+    border-color: #42e09e52;
     -webkit-text-fill-color: #fff;
-    box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.06) inset;
+    box-shadow: 0 0 0 1000px #ffffff0f inset;
     caret-color: #fff;
     transition: background-color 9999s ease-in-out 0s;
   }
 
   .rogym-auth-date-field .rogym-input {
     min-height: 44px;
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff1a;
     background: #151f1a;
     color: #fff;
     font-family: var(--rogym-font-body);
@@ -149,7 +149,7 @@
 
   .rogym-auth-date-field .rogym-input:focus {
     border-color: var(--rogym-teal);
-    background: rgba(66, 224, 158, 0.05);
+    background: #42e09e0d;
     box-shadow: none;
   }
 
@@ -170,38 +170,38 @@
 
   .rogym-quick-role {
     --rogym-role-color: var(--rogym-green);
-    --rogym-role-soft: rgba(6, 195, 132, 0.13);
+    --rogym-role-soft: #06c38421;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     padding: 14px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid #ffffff14;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.04);
+    background: #ffffff0a;
     cursor: pointer;
     transition: all 180ms ease;
   }
 
   .rogym-quick-role--member {
     --rogym-role-color: #3b82f6;
-    --rogym-role-soft: rgba(59, 130, 246, 0.13);
+    --rogym-role-soft: #3b82f621;
   }
 
   .rogym-quick-role--trainer {
     --rogym-role-color: #8b5cf6;
-    --rogym-role-soft: rgba(139, 92, 246, 0.13);
+    --rogym-role-soft: #8b5cf621;
   }
 
   .rogym-quick-role--staff {
     --rogym-role-color: #f59e0b;
-    --rogym-role-soft: rgba(245, 158, 11, 0.13);
+    --rogym-role-soft: #f59e0b21;
   }
 
   .rogym-quick-role:hover {
     border-color: var(--rogym-role-color);
-    background: rgba(255, 255, 255, 0.07);
+    background: #ffffff12;
   }
 
   .rogym-quick-role__icon {
@@ -216,7 +216,7 @@
   }
 
   .rogym-quick-role__label {
-    color: rgba(255, 255, 255, 0.55);
+    color: #ffffff8c;
     font-family: var(--rogym-font-body);
     font-size: 12px;
     font-weight: 600;
@@ -230,7 +230,7 @@
   .rogym-otp-input {
     width: 44px;
     height: 52px;
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border: 1.5px solid #ffffff1f;
     background: #151f1a;
     color: #fff;
     caret-color: var(--rogym-teal);
@@ -238,12 +238,12 @@
   }
 
   .rogym-otp-input.has-value {
-    border-color: rgba(66, 224, 158, 0.4);
+    border-color: #42e09e66;
   }
 
   .rogym-otp-input:focus {
     border-color: var(--rogym-teal);
-    background: rgba(66, 224, 158, 0.06);
+    background: #42e09e0f;
   }
 
   .rogym-auth-highlight,

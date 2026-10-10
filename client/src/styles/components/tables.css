@@ -1,11 +1,11 @@
 @layer components {
   .rogym-icon-wrap {
-    background: color-mix(in srgb, var(--rogym-teal) 12%, transparent);
+    background: #42e09e1f;
   }
 
   .rogym-avatar-ring {
-    background: color-mix(in srgb, var(--rogym-green) 10%, transparent);
-    border: 2px solid color-mix(in srgb, var(--rogym-green) 27%, transparent);
+    background: #06c3841a;
+    border: 2px solid #06c38445;
   }
 
   .rogym-report-filter {
@@ -23,7 +23,7 @@
     overflow-x: auto;
     border: 1px solid var(--rogym-border-subtle);
     border-radius: 1rem;
-    background: color-mix(in srgb, var(--rogym-bg-card) 80%, transparent);
+    background: #0f1c16cc;
   }
 
   .rogym-owner-table {
@@ -58,7 +58,7 @@
   }
 
   .rogym-owner-table tbody tr:hover {
-    background: color-mix(in srgb, var(--rogym-bg-card-hover) 52%, transparent);
+    background: #13221885;
   }
 
   .rogym-owner-table .is-right {
@@ -110,7 +110,7 @@
     border-radius: 999px;
     padding: 0.25rem 0.625rem;
     color: var(--rogym-text-secondary);
-    background: color-mix(in srgb, var(--rogym-bg-elevated) 60%, transparent);
+    background: #1a252099;
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
@@ -126,7 +126,7 @@
     border: 1px solid var(--rogym-border-subtle);
     border-radius: 0.75rem;
     padding: 0.875rem 1rem;
-    background: color-mix(in srgb, var(--rogym-bg-elevated) 52%, transparent);
+    background: #1a252085;
   }
 
   .rogym-detail-item__label,

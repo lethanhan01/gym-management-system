@@ -13,10 +13,10 @@
     max-height: 420px;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #ffffff1a;
     border-radius: 8px;
     background: #101712;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.46);
+    box-shadow: 0 24px 70px #00000075;
   }
 
   .rogym-notification-panel__header {
@@ -25,7 +25,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid #ffffff1a;
     background: #101712;
     padding: 0.75rem 1rem;
   }
@@ -95,7 +95,7 @@
     width: 100%;
     min-height: 56px;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid #ffffff0d;
     background: transparent;
     color: inherit;
     padding: 0.75rem 1rem;
@@ -109,11 +109,11 @@
   }
 
   .rogym-notification-panel__item:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff0d;
   }
 
   .rogym-notification-panel__item.is-unread {
-    background: rgba(6, 195, 132, 0.1);
+    background: #06c3841a;
   }
 
   .rogym-notification-panel__item-layout {
@@ -128,7 +128,7 @@
     flex-shrink: 0;
     margin-top: 0.25rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.15);
+    background: #ffffff26;
   }
 
   .rogym-notification-panel__dot.is-unread {
@@ -173,12 +173,12 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: start;
     gap: 0.625rem;
-    border: 1px solid color-mix(in srgb, var(--rogym-tone) 34%, transparent);
+    border: 1px solid var(--rogym-tone-border, #42e09e57);
     border-radius: 8px;
-    background: color-mix(in srgb, var(--rogym-tone) 15%, #101712);
+    background: var(--rogym-tone-bg, #173527);
     color: #f5fff9;
     padding: 0.75rem 1rem;
-    box-shadow: 0 16px 46px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 16px 46px #0000006b;
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -218,7 +218,7 @@
   }
 
   .rogym-notification-toast__close:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: #ffffff14;
     opacity: 1;
   }
 
@@ -227,10 +227,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    border: 1px solid color-mix(in srgb, var(--rogym-tone) 30%, transparent);
+    border: 1px solid var(--rogym-tone-alert-border, #42e09e4d);
     border-radius: 8px;
-    background: color-mix(in srgb, var(--rogym-tone) 10%, transparent);
-    color: color-mix(in srgb, var(--rogym-tone) 72%, white);
+    background: var(--rogym-tone-alert-bg, #42e09e1a);
+    color: var(--rogym-tone-text, #b6f4d7);
     padding: 0.75rem 1rem;
     font-size: 0.875rem;
   }
@@ -256,21 +256,41 @@
   .rogym-notification-toast[data-tone='success'],
   .rogym-notification-alert[data-tone='success'] {
     --rogym-tone: #42e09e;
+    --rogym-tone-border: #42e09e57;
+    --rogym-tone-bg: #173527;
+    --rogym-tone-alert-border: #42e09e4d;
+    --rogym-tone-alert-bg: #42e09e1a;
+    --rogym-tone-text: #b6f4d7;
   }
 
   .rogym-notification-toast[data-tone='error'],
   .rogym-notification-alert[data-tone='error'] {
     --rogym-tone: #ef4444;
+    --rogym-tone-border: #ef444457;
+    --rogym-tone-bg: #321616;
+    --rogym-tone-alert-border: #ef44444d;
+    --rogym-tone-alert-bg: #ef44441a;
+    --rogym-tone-text: #fca5a5;
   }
 
   .rogym-notification-toast[data-tone='warning'],
   .rogym-notification-alert[data-tone='warning'] {
     --rogym-tone: #f59e0b;
+    --rogym-tone-border: #f59e0b57;
+    --rogym-tone-bg: #332412;
+    --rogym-tone-alert-border: #f59e0b4d;
+    --rogym-tone-alert-bg: #f59e0b1a;
+    --rogym-tone-text: #fcd34d;
   }
 
   .rogym-notification-toast[data-tone='info'],
   .rogym-notification-alert[data-tone='info'] {
     --rogym-tone: #3b82f6;
+    --rogym-tone-border: #3b82f657;
+    --rogym-tone-bg: #132238;
+    --rogym-tone-alert-border: #3b82f64d;
+    --rogym-tone-alert-bg: #3b82f61a;
+    --rogym-tone-text: #93c5fd;
   }
 
   @media (max-width: 767px) {

@@ -29,8 +29,8 @@
   border-radius: 0.875rem;
   background: var(--rogym-bg-elevated);
   box-shadow:
-    0 18px 48px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 18px 48px #00000073,
+    inset 0 1px 0 #ffffff0d;
 }
 
 .rogym-date-picker__popover--compact {
@@ -167,12 +167,12 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 0.625rem;
-  border: 1px solid color-mix(in srgb, var(--rogym-tone, var(--rogym-teal)) 34%, transparent);
+  border: 1px solid var(--rogym-tone-border, #42e09e57);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--rogym-tone, var(--rogym-teal)) 15%, #101712);
+  background: var(--rogym-tone-bg, #173527);
   color: #f5fff9;
   padding: 0.75rem 1rem;
-  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 16px 46px #0000006b;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -208,22 +208,30 @@
 }
 
 .rogym-notification-toast__close:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #ffffff14;
   opacity: 1;
 }
 
 .rogym-notification-toast[data-tone='success'] {
   --rogym-tone: #42e09e;
+  --rogym-tone-border: #42e09e57;
+  --rogym-tone-bg: #173527;
 }
 
 .rogym-notification-toast[data-tone='error'] {
   --rogym-tone: #ef4444;
+  --rogym-tone-border: #ef444457;
+  --rogym-tone-bg: #321616;
 }
 
 .rogym-notification-toast[data-tone='warning'] {
   --rogym-tone: #f59e0b;
+  --rogym-tone-border: #f59e0b57;
+  --rogym-tone-bg: #332412;
 }
 
 .rogym-notification-toast[data-tone='info'] {
   --rogym-tone: #3b82f6;
+  --rogym-tone-border: #3b82f657;
+  --rogym-tone-bg: #132238;
 }

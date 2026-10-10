@@ -1,7 +1,7 @@
 @layer components {
   .rogym-session-tooltip {
     left: 0;
-    border: 1px solid rgba(6, 195, 132, 0.2);
+    border: 1px solid #06c38433;
     background: #0a1f17;
     opacity: 0;
     visibility: hidden;
@@ -25,25 +25,28 @@
   .rogym-calendar-session,
   .rogym-session-legend {
     --rogym-session-color: var(--rogym-green);
-    --rogym-session-bg: rgba(6, 195, 132, 0.13);
+    --rogym-session-bg: #06c38421;
+    --rogym-session-border: #06c38445;
   }
 
   [data-status='completed'] {
-    --rogym-session-color: rgba(255, 255, 255, 0.45);
-    --rogym-session-bg: rgba(255, 255, 255, 0.07);
+    --rogym-session-color: #ffffff73;
+    --rogym-session-bg: #ffffff12;
+    --rogym-session-border: #ffffff45;
   }
 
   [data-status='cancelled'] {
     --rogym-session-color: #f59e0b;
-    --rogym-session-bg: rgba(245, 158, 11, 0.1);
+    --rogym-session-bg: #f59e0b1a;
+    --rogym-session-border: #f59e0b45;
   }
 
   .rogym-session-status {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
-    border: 1px solid color-mix(in srgb, var(--rogym-session-color) 27%, transparent);
-    background: color-mix(in srgb, var(--rogym-session-color) 13%, transparent);
+    border: 1px solid var(--rogym-session-border, #06c38445);
+    background: var(--rogym-session-bg, #06c38421);
     color: var(--rogym-session-color);
   }
 
@@ -65,9 +68,9 @@
   }
 
   .rogym-calendar-cell {
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    border: 1px solid #ffffff0a;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.015);
+    background: #ffffff04;
     transition: all 150ms ease;
   }
 
@@ -82,19 +85,19 @@
   }
 
   .rogym-calendar-cell.is-interactive:hover {
-    border-color: rgba(66, 224, 158, 0.3);
-    background: rgba(66, 224, 158, 0.04);
+    border-color: #42e09e4d;
+    background: #42e09e0a;
   }
 
   .rogym-calendar-cell.is-today {
-    border-color: rgba(66, 224, 158, 0.45);
-    background: rgba(66, 224, 158, 0.05);
+    border-color: #42e09e73;
+    background: #42e09e0d;
   }
 
   .rogym-calendar-cell.is-selected {
     border-color: var(--rogym-teal);
-    background: rgba(66, 224, 158, 0.12);
-    box-shadow: 0 0 12px rgba(6, 195, 132, 0.2);
+    background: #42e09e1f;
+    box-shadow: 0 0 12px #06c38433;
   }
 
   .rogym-calendar-dot {
@@ -106,7 +109,7 @@
   }
 
   .rogym-calendar-dot[data-status='completed'] {
-    background: rgba(255, 255, 255, 0.4);
+    background: #ffffff66;
   }
 
   .rogym-calendar-dot[data-status='cancelled'] {
@@ -124,12 +127,12 @@
   }
 
   .rogym-upcoming-session {
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #ffffff0d;
+    background: #ffffff05;
   }
 
   .rogym-upcoming-session:hover {
-    background: rgba(66, 224, 158, 0.04);
+    background: #42e09e0a;
   }
 
   /* --- Trainer calendar: today column highlight --- */
@@ -167,11 +170,11 @@
   /* Session card that belongs to today */
   .rogym-calendar-session.is-today {
     border: 1px solid var(--rogym-border-teal-dim);
-    background: rgba(66, 224, 158, 0.06);
+    background: #42e09e0f;
   }
 
   .rogym-calendar-session.is-today:hover {
-    background: rgba(66, 224, 158, 0.1);
+    background: #42e09e1a;
   }
 
   /* --- Trainer dashboard: today's schedule row --- */
@@ -184,13 +187,13 @@
     border: 1px solid var(--rogym-border-subtle);
     border-radius: 0.75rem;
     padding: 1rem;
-    background: rgba(255, 255, 255, 0.025);
+    background: #ffffff06;
     transition: background 200ms ease;
   }
 
   .rogym-session-row.is-today {
     border-color: var(--rogym-border-teal-dim);
-    background: rgba(66, 224, 158, 0.04);
+    background: #42e09e0a;
   }
 
   /* Small action buttons inside session rows (Start / Complete) */
@@ -215,32 +218,32 @@
   }
 
   .rogym-inline-action--start {
-    border-color: rgba(242, 202, 80, 0.35);
+    border-color: #f2ca5059;
     background: #1c190d;
     color: #f2ca50;
   }
 
   .rogym-inline-action--start:not(:disabled):hover {
-    background: rgba(242, 202, 80, 0.16);
+    background: #f2ca5029;
   }
 
   .rogym-inline-action--complete {
     border-color: var(--rogym-border-teal-dim);
-    background: rgba(6, 195, 132, 0.1);
+    background: #06c3841a;
     color: var(--rogym-teal);
   }
 
   .rogym-inline-action--complete:not(:disabled):hover {
-    background: rgba(6, 195, 132, 0.2);
+    background: #06c38433;
   }
 
   .rogym-inline-action--danger {
-    border-color: rgba(239, 68, 68, 0.35);
+    border-color: #ef444459;
     background: #1c0f12;
     color: #fca5a5;
   }
 
   .rogym-inline-action--danger:not(:disabled):hover {
-    background: rgba(239, 68, 68, 0.16);
+    background: #ef444429;
   }
 }

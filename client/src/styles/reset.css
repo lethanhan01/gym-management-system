@@ -55,7 +55,7 @@
   }
 
   ::selection {
-    background: rgba(66, 224, 158, 0.3);
+    background: #42e09e4d;
     color: var(--rogym-text-primary);
   }
 
