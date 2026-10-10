@@ -3,9 +3,9 @@
 > **Dự án:** RoGym Management System  
 > **Tài liệu tham chiếu gốc:** [`docs/VI/frontend-conventions-implementation-plan.md`](./frontend-conventions-implementation-plan.md)  
 > **Cổng thông tin quy chuẩn:** [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) | [`client/docs/README.md`](../../client/docs/README.md)  
-> **Phiên bản:** 2.1 (Cập nhật tiến độ sau Sub-phase 2.3)  
+> **Phiên bản:** 2.2 (Cập nhật tiến độ sau Sub-phase 2.4a)  
 > **Ngày cập nhật:** 10/10/2026  
-> **Trạng thái tổng thể Batch 2:** ĐANG THỰC HIỆN (Hoàn thành 3/5 Sub-phases — Sẵn sàng cho Sub-phase 2.4a)  
+> **Trạng thái tổng thể Batch 2:** ĐANG THỰC HIỆN (Hoàn thành 4/5 Sub-phases — Sẵn sàng cho Sub-phase 2.4b)  
 
 ---
 
@@ -15,8 +15,8 @@
    - [Sub-phase 2.1: Master Portal & Docs Index](#sub-phase-21-master-portal--docs-index)
    - [Sub-phase 2.2: Chuyên Đề 01 - Kiến Trúc & Cấu Trúc Thư Mục](#sub-phase-22-chuyên-đề-01---kiến-trúc--cấu-trúc-thư-mục)
    - [Sub-phase 2.3: Chuyên Đề 02 - Quản Lý State 4 Lớp](#sub-phase-23-chuyên-đề-02---quản-lý-state-4-lớp)
-3. [Kế Hoạch Chi Tiết Các Chặng Tiếp Theo (Upcoming Sub-phases)](#3-kế-hoạch-chi-tiết-các-chặng-tiếp-theo-upcoming-sub-phases)
    - [Sub-phase 2.4a: Chuyên Đề 03 (Phần 1: Tiêu Chuẩn 1 - 8)](#sub-phase-24a-chuyên-đề-03-phần-1-tiêu-chuẩn-1---8)
+3. [Kế Hoạch Chi Tiết Các Chặng Tiếp Theo (Upcoming Sub-phases)](#3-kế-hoạch-chi-tiết-các-chặng-tiếp-theo-upcoming-sub-phases)
    - [Sub-phase 2.4b: Chuyên Đề 03 (Phần 2: Tiêu Chuẩn 9 - 16 & Bảng Ánh Xạ 1-1)](#sub-phase-24b-chuyên-đề-03-phần-2-tiêu-chuẩn-9---16--bảng-ánh-xạ-1-1)
 4. [Cơ Chế Kiểm Tra Tự Động 4 Chiều (`verify-batch-2.mjs`)](#4-cơ-chế-kiểm-tra-tự-động-4-chiều-verify-batch-2mjs)
 5. [Không Gian Nhận Xét & Điều Chỉnh Của Người Dùng (User Notes & Feedback)](#5-không-gian-nhận-xét--điều-chỉnh-của-người-dùng-user-notes--feedback)
@@ -28,9 +28,9 @@
 | Sub-phase | Sản phẩm đầu ra | Trạng thái kỹ thuật | Checkpoint Gate | Git Commit / Tham chiếu |
 | :---: | :--- | :---: | :---: | :--- |
 | **2.1** | `client/FRONTEND_CONVENTIONS.md`<br>`client/docs/README.md`<br>`client/scripts/verify-batch-2.mjs` | **ĐÃ HOÀN THÀNH**<br>(225 dòng portal, 177 dòng index) | **GATE 2.1 PASS**<br>(Xác nhận qua modal) | Commit `ff80c89`: *docs: complete sub-phase 2.1 master portal and docs index* |
-| **2.2** | `client/docs/01-architecture-and-structure.md` | **ĐÃ HOÀN THÀNH**<br>(526 dòng, 14 mục chi tiết) | **GATE 2.2 PASS**<br>(Xác nhận qua modal) | Sẵn sàng tạo commit cho Sub-phase 2.2 |
-| **2.3** | `client/docs/02-state-management.md` | **ĐÃ HOÀN THÀNH**<br>(830 dòng, 9 mục chuyên sâu) | **GATE 2.3 PASS**<br>(Xác nhận qua modal) | Commit `3ce8c57`: *docs: complete sub-phase 2.3 4-layer state management conventions* |
-| **2.4a**| `client/docs/03-coding-standards.md` (Part 1)| **CHỜ THỰC HIỆN**<br>(Tiêu chuẩn 1 đến 8) | **GATE 2.4a CHỜ DUYỆT**| Mục tiêu: ~500 dòng, khung 4 phần chuẩn |
+| **2.2** | `client/docs/01-architecture-and-structure.md` | **ĐÃ HOÀN THÀNH**<br>(526 dòng, 14 mục chi tiết) | **GATE 2.2 PASS**<br>(Xác nhận qua modal) | Commit `22a9f5c`: *docs: complete sub-phase 2.2 and save batch 2 progress* |
+| **2.3** | `client/docs/02-state-management.md` | **ĐÃ HOÀN THÀNH**<br>(830 dòng, 9 mục chuyên sâu) | **GATE 2.3 PASS**<br>(Xác nhận qua modal) | Commit `d6059c0`: *docs: complete sub-phase 2.3 4-layer state management conventions* |
+| **2.4a**| `client/docs/03-coding-standards.md` (Part 1)| **ĐÃ HOÀN THÀNH**<br>(871 dòng, Tiêu chuẩn 1 đến 8) | **GATE 2.4a PASS**<br>(Xác nhận qua modal) | Commit `5005ca4`: *docs: complete sub-phase 2.4a coding standards part 1 (standards 1-8)* |
 | **2.4b**| `client/docs/03-coding-standards.md` (Part 2)| **CHỜ THỰC HIỆN**<br>(Tiêu chuẩn 9-16 + Bảng 1-1) | **FINAL GATE 2 CHỜ DUYỆT**| Nghiệm thu toàn diện Batch 2 |
 
 ---
@@ -77,40 +77,26 @@
   9. *Checklist 10 Tiêu Chuẩn State Management trước khi mở PR.*
 - **Kết quả nghiệm thu:** `node client/scripts/verify-batch-2.mjs --step 2.3` đạt PASS (0 lỗi, 830 dòng), `npm run build` client thành công 100%.
 
+### Sub-phase 2.4a: Chuyên Đề 03 (Phần 1: Tiêu Chuẩn 1 - 8)
+- **File hoàn thiện:** [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (871 dòng).
+- **Nội dung chuyên sâu đã tích hợp:**
+  1. *Khung chuẩn mực 4 phần bắt buộc:* 🎯 Mục tiêu ➔ ❌ Anti-pattern ➔ ✅ Do code ➔ 🔍 Checklist.
+  2. *Tiêu chuẩn 1: Semantic HTML First & Tháp phân tầng ngữ nghĩa:* Tháp 5 tầng (Page > Section > Entity/Article > Header/Footer > List), ví dụ thẻ HLV (`Card as="article"`) và bảng dữ liệu chuẩn W3C/ARIA (`table`, `caption`, `thead`, `tbody`, `th scope="col"`, `td`).
+  3. *Tiêu chuẩn 2: Cơ chế ngoại lệ bắt buộc `{/* exception-nonsemantic: ... */}`:* Danh mục 4 trường hợp hợp lệ (Third-party charts, Floating UI portals, Layout grid spacers, Animation wrappers).
+  4. *Tiêu chuẩn 3: Primitive Boundary Enforcement:* Ranh giới nghiêm ngặt giữa `ui/shared` và `pages`, kèm Bảng đối chiếu nhanh 7 cặp Native interactive sang Primitive RoGym.
+  5. *Tiêu chuẩn 4: Performance & Memoization Tỉnh Táo:* Cấm premature `useMemo`, định lượng ngưỡng an toàn (500 items / 2ms), ưu tiên tính toán trực tiếp trong render body.
+  6. *Tiêu chuẩn 5: Server State qua TanStack Query v5 & Query Key Factory:* Quản lý tập trung qua [`client/src/lib/query-keys.ts`](../../client/src/lib/query-keys.ts), tối ưu dữ liệu qua `select`, cấu hình `staleTime: 5 phút`.
+  7. *Tiêu chuẩn 6: Global Client State qua Zustand & Atomic Selectors:* Tối giản hóa, cấm destructure root store, sử dụng `useShallow`, whitelist `partialize` bảo vệ `localStorage`.
+  8. *Tiêu chuẩn 7: URL State First qua `useSearchParams`:* Nguồn chân lý cho phân trang, tìm kiếm, lọc danh mục, active tabs, hỗ trợ deep-linking và browser history.
+  9. *Tiêu chuẩn 8: Design Tokens & 100% Mã Màu HEX Trong CSS:* Cấm triệt để `rgba/hsla/color-mix`, chuẩn hóa mã 6-digit và 8-digit HEX, kèm **Bảng tra cứu Alpha sang 2 ký tự HEX 19 mức độ**.
+- **Kết quả nghiệm thu:** `node client/scripts/verify-batch-2.mjs --step 2.4a` đạt PASS (0 lỗi, 871 dòng), `npm run build` client thành công 100%.
+
 ---
 
 ## 3. Kế Hoạch Chi Tiết Các Chặng Tiếp Theo (Upcoming Sub-phases)
 
-### 🔹 Sub-phase 2.3: Chuyên Đề 02 — Quản Lý State 4 Lớp
-- **File mục tiêu:** [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) (Dự kiến ~480 dòng).
-- **Cơ sở tham chiếu quốc tế:** [TkDodo's Practical React Query](https://tkdodo.eu/blog), [React.dev - You Might Not Need An Effect](https://react.dev/learn/you-might-not-need-an-effect), [Zustand Documentation](https://zustand.docs.pmnd.rs).
-- **Nội dung trọng tâm cần hoàn thiện:**
-  1. *Phân tầng State 4 lớp:*
-     - Lớp 1: Server State (TanStack Query v5, `queryKeys` từ `@/lib/query-keys.ts`, tối ưu qua `select`).
-     - Lớp 2: Global Client State (Zustand: `authStore`, `subscriptionStore`, Atomic Selectors, `useShallow`).
-     - Lớp 3: URL State (`useSearchParams`: page, filter, search, tab).
-     - Lớp 4: Local UI State (`useState`, `useReducer`: modal, dropdown, temporary input).
-  2. *Nguyên tắc Derived State:* "Compute, Don't Duplicate" — Loại bỏ triệt để việc sao chép state qua `useEffect`.
-  3. *State Decision Tree:* Hướng dẫn chọn tầng state trong 30 giây bằng biểu đồ Mermaid.
-  4. *Ví dụ thực tế:* Áp dụng `packageService` kết hợp `queryKeys.packages.active()` và `authStore`.
-- **Lệnh kiểm tra:** `node client/scripts/verify-batch-2.mjs --step 2.3`
-
-### 🔹 Sub-phase 2.4a: Chuyên Đề 03 (Phần 1: Tiêu Chuẩn 1 - 8)
-- **File mục tiêu:** [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (Phần 1, dự kiến ~500 dòng).
-- **Khung 4 phần bắt buộc cho mỗi tiêu chuẩn:** Mục tiêu ➔ ❌ Don't code ➔ ✅ Do code ➔ 🔍 Checklist.
-- **8 Tiêu chuẩn đầu tiên:**
-  - Tiêu chuẩn 1: Semantic HTML First & Tháp Phân Tầng Ngữ Nghĩa.
-  - Tiêu chuẩn 2: Cơ Chế Ngoại Lệ & Cú Pháp Chú Thích Bắt Buộc (`{/* exception-nonsemantic: ... */}`).
-  - Tiêu chuẩn 3: Primitive Boundary Enforcement (Chỉ `ui/` và `shared/` chứa native interactive tags).
-  - Tiêu chuẩn 4: Performance & Memoization Tỉnh Táo (Cấm premature `useMemo`).
-  - Tiêu chuẩn 5: Server State qua TanStack Query v5 & Query Key Factory.
-  - Tiêu chuẩn 6: Global Client State Tối Giản qua Zustand & Atomic Selectors.
-  - Tiêu chuẩn 7: URL State First Cho Phân Trang, Lọc & Điều Hướng.
-  - Tiêu chuẩn 8: Design Tokens & 100% Mã Màu HEX Trong CSS (6-digit & 8-digit alpha).
-- **Lệnh kiểm tra:** `node client/scripts/verify-batch-2.mjs --step 2.4a`
-
 ### 🔹 Sub-phase 2.4b: Chuyên Đề 03 (Phần 2: Tiêu Chuẩn 9 - 16 & Bảng Ánh Xạ 1-1)
-- **File mục tiêu:** Hoàn thiện [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (Tổng cộng >950 dòng).
+- **File mục tiêu:** Hoàn thiện toàn diện [`client/docs/03-coding-standards.md`](../../client/docs/03-coding-standards.md) (Dự kiến >1.000 dòng).
 - **8 Tiêu chuẩn tiếp theo:**
   - Tiêu chuẩn 9: Kỷ Luật Sử Dụng Tailwind CSS Utility Classes.
   - Tiêu chuẩn 10: Form Architecture Chuẩn Mực Tầng 1 (Primitive `<Form>`, `<FormField>`, `<SubmitButton>`).
