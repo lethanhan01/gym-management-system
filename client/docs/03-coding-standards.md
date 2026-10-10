@@ -847,15 +847,15 @@ Nhằm đảm bảo tính nhất quán tuyệt đối về mặt mỹ thuật v�
 ```
 
 ```tsx
-// ✅ CHUẨN MỰC 2 (Tailwind Arbitrary Values trong TSX): 100% dùng mã HEX hoặc CSS Variable
-// ❌ CẤM: className="bg-[rgba(12,22,17,0.82)] border-[color-mix(in_srgb,red,blue)]"
+// ✅ CHUẨN MỰC 2 (Kỷ Luật Màu Sắc Trong JSX/TSX): 100% dùng Semantic Tokens hoặc CSS Variables
+// ❌ CẤM TUYỆT ĐỐI: className="bg-[#0c1611d1] border-[#42e09e1a] text-[#42e09e]" hoặc bg-[rgba(...)]
 import { Badge } from '@/components/ui'
 
 export function StatusIndicatorBadge({ isActive }: { isActive: boolean }) {
   return (
     <Badge
       tone={isActive ? 'accent' : 'neutral'}
-      className="bg-[#0c1611d1] border border-[#42e09e1a] text-[#42e09e]"
+      className="bg-card border border-border text-primary"
     >
       {isActive ? 'Đang hoạt động' : 'Tạm ngừng'}
     </Badge>
@@ -866,10 +866,10 @@ export function StatusIndicatorBadge({ isActive }: { isActive: boolean }) {
 ---
 
 #### 🔍 Checklist Tự Kiểm Tra (Self-Check)
-- [ ] Trong file CSS có xuất hiện hàm `rgba(`, `rgb(`, `hsla(`, `color-mix(` nào không? (Phải quét sạch 100%).
+- [ ] Trong file CSS có xuất hiện hàm `rgba(`, `rgb(`, `hsla(`, `color-mix(`, hoặc mã 3-digit shorthand `#fff` nào không? (Phải sạch 100%).
 - [ ] Các mã màu đục có đúng chuẩn 6 ký tự viết thường (`#06c384`) không?
 - [ ] Các mã màu trong suốt có sử dụng đúng 2 ký tự alpha từ bảng tra cứu 19 mức (`#ffffff12`, `#0c1611d1`) không?
-- [ ] Khi dùng Tailwind arbitrary value trong TSX (`bg-[...]`, `border-[...]`), có tuân thủ 100% mã HEX thay vì viết hàm `rgba` không?
+- [ ] Khi định kiểu trong TSX/JSX, có tuyệt đối không hardcode mã màu thô (HEX, RGB, RGBA) và sử dụng 100% Semantic Token (`bg-card`, `text-primary`) hoặc `TOKEN_COLORS` không?
 
 ---
 
@@ -933,12 +933,24 @@ Khi định nghĩa trạng thái giao diện trong stylesheet, kỹ sư bắt bu
 
 ---
 
-#### 4. Kỷ Luật Arbitrary Values & Hợp Nhất Class Bằng `cn()`
+#### 4. Kỷ Luật Arbitrary Values & 5 Nguyên Tắc Giữ Mã Nguồn Sạch, Dễ Bảo Trì
 
-1. **Tuyệt Đối Cấm Hardcode Màu Arbitrary Tự Do:**
-   - ❌ **CẤM:** `className="bg-[#03150d] text-[#77ffaa] border-[#222222]"`
-   - ✅ **BẮT BUỘC:** Sử dụng Tailwind tokens (`bg-primary`, `text-white`) hoặc biến CSS Design Token ngữ nghĩa (`bg-[var(--rogym-bg-surface)]`, `border-[var(--rogym-border-subtle)]`).
-2. **Hợp Nhất Class Có Điều Kiện Qua Helper `cn()`:**
+1. **Tuyệt Đối Cấm Mã Màu Thô (HEX, RGB, RGBA, HSL) Trong JSX/TSX:**
+   - ❌ **CẤM:** `className="bg-[#03150d] text-[#77ffaa] border-[#222222]"`, `className="bg-[rgba(12,22,17,0.8)]"`, hoặc `style={{ color: '#06c384' }}`.
+   - ✅ **BẮT BUỘC:** Sử dụng Tailwind Semantic Tokens (`bg-primary`, `bg-card`, `text-primary`, `border-border`), biến CSS Design Token ngữ nghĩa (`bg-[var(--rogym-bg-surface)]`), hoặc hằng số `TOKEN_COLORS` từ `@/styles/token-values.ts` khi truyền props cho Canvas/Recharts.
+2. **Cấm Magic Dimensions & Arbitrary Spacing:**
+   - ❌ **CẤM:** `w-[327px]`, `h-[73px]`, `p-[19px]`, `top-[13px]`, `gap-[11px]` — việc hardcode pixel tùy tiện phá vỡ hệ thống lưới 8pt chuẩn và làm vỡ layout trên mobile LINE LIFF.
+   - ✅ **BẮT BUỘC:** Dùng thang Spacing Scale chuẩn của Tailwind (`p-2`, `p-4`, `p-6`, `h-11` cho touch target 44px) hoặc CSS layout variables (`--rogym-container-width`, `--rogym-bottom-nav-height`).
+3. **Cấm Magic Z-Index (Tránh Z-Index War):**
+   - ❌ **CẤM:** `z-[9999]`, `z-[100]`, `z-[99999]` rải rác trong component làm đảo lộn thứ tự xếp lớp, khiến dropdown/modal/toast che khuất lẫn nhau ngoài tầm kiểm soát.
+   - ✅ **BẮT BUỘC:** Tuân thủ thang Z-Index phân tầng có kiểm soát: `z-10` (sticky header), `z-20` (dropdown/popover), `z-50` (modal/dialog overlay), `z-100` (toast notification).
+4. **Cấm Nhúng Thẻ SVG Raw Trực Tiếp Trong Page:**
+   - ❌ **CẤM:** Nhúng hàng chục dòng thẻ `<svg><path ... /></svg>` thủ công làm phình to file component, gây khó đọc và không đồng nhất nét vẽ.
+   - ✅ **BẮT BUỘC:** Sử dụng biểu tượng từ thư viện chuẩn `lucide-react` hoặc UI primitive `<Icon name="..." size="..." />`.
+5. **Cấm Hardcode Chuỗi API URLs Trong JSX:**
+   - ❌ **CẤM:** Viết chuỗi literal `'/api/v1/packages'` hoặc `http://...` trực tiếp trong component render hay hook nội bộ.
+   - ✅ **BẮT BUỘC:** Gọi tập trung qua Service SDK (`packageService.list()`) hoặc custom query hooks (`useActivePackagesQuery`).
+6. **Hợp Nhất Class Có Điều Kiện Qua Helper `cn()`:**
    - Luôn sử dụng hàm `cn()` từ `@/lib/utils` (tích hợp `clsx` và `twMerge`).
    - Cấm phép cộng chuỗi thô (`'classA ' + (cond ? 'classB' : '')`).
 

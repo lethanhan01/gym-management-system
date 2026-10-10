@@ -50,33 +50,36 @@ const c = {
 // ============================================================================
 if (showHelp) {
   console.log(`
-${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (13 Rules)${c.reset}
+${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (16 Rules Enterprise)${c.reset}
 Usage:
   node client/scripts/audit-conventions.mjs [options]
 
 Options:
   ${c.yellow}--help, -h${c.reset}          Hiển thị tài liệu hướng dẫn và danh sách 13 rules.
   ${c.yellow}--strict${c.reset}            Thoát với Exit Code 1 nếu phát hiện vi phạm [ERROR].
-  ${c.yellow}--errors-only${c.reset}       Chỉ quét và báo cáo 5 rules nghiêm trọng cấp [ERROR], bỏ qua [WARN].
+  ${c.yellow}--errors-only${c.reset}       Chỉ quét và báo cáo 6 rules nghiêm trọng cấp [ERROR], bỏ qua [WARN].
   ${c.yellow}--format=<text|json>${c.reset} Định dạng xuất kết quả: 'text' (mặc định) hoặc 'json' (cho CI/CD).
   ${c.yellow}--path=<dir|file>${c.reset}   Chỉ quét các file nằm trong đường dẫn chỉ định (vd: --path=src/components/ui).
   ${c.yellow}--rule=<rule_name>${c.reset}  Chỉ quét kiểm tra 1 rule duy nhất (vd: --rule=HEX_COLOR_ONLY_IN_CSS).
   ${c.yellow}--summary${c.reset}           Chỉ hiển thị bảng tổng kết số lượng vi phạm, không in chi tiết từng dòng.
 
-Danh sách 13 Rules Enterprise:
-  1. ${c.red}[ERROR]${c.reset}   ${c.bold}HEX_COLOR_ONLY_IN_CSS${c.reset}      : Cấm rgba(), rgb(), hsl(), hsla(), color-mix() trong file CSS.
+Danh sách 16 Rules Enterprise:
+  1. ${c.red}[ERROR]${c.reset}   ${c.bold}HEX_COLOR_ONLY_IN_CSS${c.reset}      : Cấm rgba(), rgb(), hsl(), hsla(), color-mix(), #fff trong CSS.
   2. ${c.red}[ERROR]${c.reset}   ${c.bold}NO_RAW_INTERACTIVE_ELEMENTS${c.reset}: Cấm <button>, <a>, <form> raw ngoài thư mục ui/ và shared/.
   3. ${c.red}[ERROR]${c.reset}   ${c.bold}NO_DANGEROUS_HTML${c.reset}          : Cấm dangerouslySetInnerHTML chưa kiểm soát.
   4. ${c.red}[ERROR]${c.reset}   ${c.bold}NO_UNSAFE_TARGET_BLANK${c.reset}     : Bắt buộc rel="noopener noreferrer" khi dùng target="_blank".
   5. ${c.red}[ERROR]${c.reset}   ${c.bold}FORWARD_REF_NAME${c.reset}           : Bắt buộc gán displayName khi dùng forwardRef.
-  6. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_NONSEMANTIC_TAGS${c.reset}        : Cấm <div>, <span>, <b>, <i>, <u> thiếu comment exception.
-  7. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_INLINE_STYLE${c.reset}             : Cấm style={{...}} inline (trừ CSS variables tone).
-  8. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_UNSTABLE_KEY${c.reset}              : Cấm dùng key={index} hoặc key={i} trong JSX.
-  9. ${c.yellow}[WARN]${c.reset}    ${c.bold}SEMANTIC_CLICK${c.reset}               : Thẻ non-interactive có onClick bắt buộc có ARIA role.
-  10. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_TS_ANY${c.reset}                    : Cấm : any, as any, <any>, Record<..., any>, Promise<any>.
-  11. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_HARDCODED_HEX_IN_JSX${c.reset}      : Cấm hardcode mã hex tự do trong class Tailwind (bg-[#...], ring-[#...]).
-  12. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_EFFECT_FETCH${c.reset}              : Cấm gọi fetch/axios/api/Service trực tiếp trong useEffect.
-  13. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_CONSOLE_LOG${c.reset}               : Cấm console.log còn sót lại trong mã nguồn.
+  6. ${c.red}[ERROR]${c.reset}   ${c.bold}NO_RAW_COLORS_IN_JSX${c.reset}       : Cấm mã màu thô (HEX, RGB, RGBA, HSL) trong JSX (Tailwind arbitrary, style, props).
+  7. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_NONSEMANTIC_TAGS${c.reset}        : Cấm <div>, <span>, <b>, <i>, <u> thiếu comment exception.
+  8. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_INLINE_STYLE${c.reset}             : Cấm style={{...}} inline (trừ CSS variables tone).
+  9. ${c.yellow}[WARN]${c.reset}    ${c.bold}NO_UNSTABLE_KEY${c.reset}              : Cấm dùng key={index} hoặc key={i} trong JSX.
+  10. ${c.yellow}[WARN]${c.reset}   ${c.bold}SEMANTIC_CLICK${c.reset}               : Thẻ non-interactive có onClick bắt buộc có ARIA role.
+  11. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_TS_ANY${c.reset}                    : Cấm : any, as any, <any>, Record<..., any>, Promise<any>.
+  12. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_MAGIC_Z_INDEX${c.reset}             : Cấm z-[9999], z-[100] tùy tiện; bắt buộc dùng thang z-index chuẩn.
+  13. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_RAW_SVG_IN_JSX${c.reset}           : Cấm nhúng raw thẻ <svg> trực tiếp trên page; dùng lucide-react hoặc <Icon>.
+  14. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_HARDCODED_API_URL${c.reset}        : Cấm hardcode URL /api/v1/... trong component UI; gọi qua services.
+  15. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_EFFECT_FETCH${c.reset}              : Cấm gọi fetch/axios/api/Service trực tiếp trong useEffect.
+  16. ${c.yellow}[WARN]${c.reset}   ${c.bold}NO_CONSOLE_LOG${c.reset}               : Cấm console.log còn sót lại trong mã nguồn.
 `)
   process.exit(0)
 }
@@ -315,16 +318,71 @@ const RULES = {
     },
     message: 'Sử dụng kiểu TypeScript lỏng lẻo (any / as any / <any> / Promise<any> / Record<..., any>)',
   },
-  NO_HARDCODED_HEX_IN_JSX: {
-    severity: 'WARNING',
-    description: 'Cấm hardcode mã hex tự do trong Tailwind classes (bg-[#...], text-[#...], ring-[#...]).',
+  NO_RAW_COLORS_IN_JSX: {
+    severity: 'ERROR',
+    description: 'Cấm hardcode mã màu thô (HEX, RGB, RGBA, HSL) trong JSX/TSX (Tailwind arbitrary, style, props).',
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line) => {
       const trimmed = line.trim()
       if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
-      return /(?:bg|text|border|fill|stroke|ring|shadow|from|to|via|accent|outline)-\[#[0-9a-fA-F]{3,8}\]/.test(line)
+      if (line.includes('exception-color') || line.includes('exception-nonsemantic')) return false
+      // 1. Tailwind arbitrary classes with raw colors: bg-[#...], text-[rgb(...)], border-[rgba(...)]
+      if (/(?:bg|text|border|fill|stroke|ring|shadow|from|to|via|accent|outline)-\[(?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()[^\]]*\]/i.test(line)) {
+        return true
+      }
+      // 2. Inline style with raw color: color: '#...', backgroundColor: 'rgb(...)'
+      if (/style=\{\{[^}]*(?:color|background|border|fill|stroke):\s*['"`](?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/i.test(line)) {
+        return true
+      }
+      // 3. Raw color props on elements: fill="#...", stroke="rgba(...)" (trừ token imports)
+      if (/(?:fill|stroke|color)=["'](?:#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()["']/i.test(line)) {
+        return true
+      }
+      return false
     },
-    message: 'Hardcode mã màu hex tự do trong Tailwind JSX thay vì dùng semantic token (bg-card, text-primary)',
+    message: 'Hardcode mã màu thô (HEX/RGB/RGBA/HSL) trong JSX. Bắt buộc dùng semantic tokens (bg-card, text-primary) hoặc TOKEN_COLORS.',
+  },
+  NO_MAGIC_Z_INDEX: {
+    severity: 'WARNING',
+    description: 'Cấm dùng magic z-index (z-[9999], z-[100]) tùy tiện; dùng thang z-index chuẩn.',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line) => {
+      const trimmed = line.trim()
+      if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
+      return /z-\[(?:9999|999|1000|[0-9]{3,})\]/.test(line)
+    },
+    message: 'Sử dụng Magic Z-Index tùy tiện. Bắt buộc dùng thang tầng bậc z-index phân tầng chuẩn.',
+  },
+  NO_RAW_SVG_IN_JSX: {
+    severity: 'WARNING',
+    description: 'Cấm nhúng raw thẻ <svg> trực tiếp trên page; dùng lucide-react hoặc primitive <Icon>.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      !isTestFile(rel) &&
+      !rel.startsWith('src/components/ui/') &&
+      !rel.startsWith('src/components/shared/'),
+    checkLine: (line) => {
+      const trimmed = line.trim()
+      if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
+      if (line.includes('exception-nonsemantic') || line.includes('exception-svg')) return false
+      return /<svg\b/.test(line)
+    },
+    message: 'Nhúng thẻ <svg> raw trực tiếp trên page. Bắt buộc dùng icon từ lucide-react hoặc UI primitive <Icon>.',
+  },
+  NO_HARDCODED_API_URL: {
+    severity: 'WARNING',
+    description: 'Cấm hardcode URL endpoint (/api/v1/..., http://...) trực tiếp trong component UI.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      !isTestFile(rel) &&
+      !rel.startsWith('src/services/') &&
+      !rel.startsWith('src/lib/'),
+    checkLine: (line) => {
+      const trimmed = line.trim()
+      if (trimmed.startsWith('//') || trimmed.startsWith('{/*')) return false
+      return /['"`]\/api\/v1\//.test(line)
+    },
+    message: 'Hardcode chuỗi endpoint API (/api/v1/...) trong component UI. Bắt buộc gọi qua tầng services.',
   },
   NO_EFFECT_FETCH: {
     severity: 'WARNING',
@@ -420,7 +478,7 @@ if (isErrorsOnly) {
 
 if (!isJsonFormat) {
   console.log('='.repeat(78))
-  console.log(`${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (13 Rules Enterprise)${c.reset}`)
+  console.log(`${c.bold}${c.cyan}RoGym Conventions Suite — Static Audit Engine (16 Rules Enterprise)${c.reset}`)
   console.log(`Scan Target: ${targetPathFilter || 'client/src/'}`)
   const modeLabel = isStrict
     ? `${c.red}[STRICT (Exit 1 on Errors)]${c.reset}`

@@ -335,15 +335,35 @@ export function PricingHeader() {
 }
 ```
 
-### Cấm Tuyệt Đối Hardcode Mã Màu Hex Tùy Ý Trong JSX
+### Cấm Tuyệt Đối Hardcode Mã Màu Thô (HEX, RGB, RGBA, HSL) Trong JSX
 
 > [!CAUTION]
-> **Quy định nghiêm ngặt về mã màu trong JSX Tailwind:**  
-> Tuyệt đối **CẤM** việc tự ý hardcode các mã màu hex không thuộc hệ thống thiết kế vào trong className của JSX, ví dụ:  
+> **Quy định nghiêm ngặt về màu sắc trong JSX/TSX:**  
+> Tuyệt đối **CẤM** việc tự ý hardcode các mã màu thô (HEX, RGB, RGBA, HSL) vào trong className, inline style hoặc props của React component:  
 > - ❌ `className="bg-[#0f1c16]"` $\rightarrow$ Phải thay bằng `className="bg-card"` hoặc `className="bg-[var(--rogym-bg-card)]"`.  
-> - ❌ `className="text-[#06c384]"` $\rightarrow$ Phải thay bằng `className="text-primary"` hoặc `className="text-[var(--rogym-green)]"`.  
-> - ❌ `className="border-[#ffffff12]"` $\rightarrow$ Phải thay bằng `className="border-border"` hoặc `className="border-[var(--rogym-border-subtle)]"`.  
-> - ❌ `style={{ color: '#06c384' }}` $\rightarrow$ Phải dùng class ngữ nghĩa hoặc hook tone hợp lệ.
+> - ❌ `className="text-[#06c384]"` hoặc `text-[rgb(6,195,132)]` $\rightarrow$ Phải thay bằng `className="text-primary"` hoặc `className="text-[var(--rogym-green)]"`.  
+> - ❌ `className="border-[#ffffff12]"` hoặc `border-[rgba(255,255,255,0.07)]` $\rightarrow$ Phải thay bằng `className="border-border"` hoặc `className="border-[var(--rogym-border-subtle)]"`.  
+> - ❌ `style={{ color: '#06c384' }}` $\rightarrow$ Phải dùng class ngữ nghĩa hoặc CSS variable tone hợp lệ.  
+> - ❌ `fill="#06c384"` hoặc `stroke="#ffffff"` (trên SVG / Recharts) $\rightarrow$ Phải import từ `TOKEN_COLORS` (`client/src/styles/token-values.ts`).
+
+#### Quy Chuẩn Màu Cho Thư Viện Biểu Đồ & Đồ Họa (Recharts / Canvas)
+Khi truyền props màu cho các thư viện thứ ba không nhận CSS class (ví dụ Recharts `<Line stroke={...} />`, `<Bar fill={...} />`), **BẮT BUỘC** import trực tiếp từ file hằng số màu tập trung:
+```tsx
+import { TOKEN_COLORS } from '@/styles/token-values'
+
+<Line type="monotone" dataKey="revenue" stroke={TOKEN_COLORS.primary} />
+<Bar dataKey="sessions" fill={TOKEN_COLORS.accent} />
+```
+
+#### Quy Chuẩn Thang Tầng Bậc Z-Index (Z-Index Hierarchy)
+Để ngăn chặn tình trạng "Z-Index War" (các component tranh chấp layer bằng `z-[9999]`), dự án quy chuẩn 5 mức độ z-index phân tầng:
+1. `z-0` / Mặc định: Luồng hiển thị thông thường của DOM.
+2. `z-10`: Sticky headers, floating action buttons cục bộ.
+3. `z-20`: Dropdowns, popovers, autocomplete menus.
+4. `z-50`: Modals, dialogs, drawers, backdrop overlays.
+5. `z-100`: Toast notifications (Sonner), alert banners toàn hệ thống.
+
+> ❌ **CẤM TUYỆT ĐỐI:** Sử dụng `z-[9999]`, `z-[100]`, `z-[99999]` tùy tiện rải rác.
 
 ---
 

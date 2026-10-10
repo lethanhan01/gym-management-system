@@ -125,8 +125,8 @@ Dưới đây là ma trận 16 tiêu chuẩn lập trình cốt lõi, được p
 | **05** | **Server State qua TanStack Query v5**| `STRICT` | Bắt buộc dùng `queryKeys` factory từ `@/lib/query-keys.ts`; dùng `select`.| Code Review + Test |
 | **06** | **Global State qua Zustand Tối Giản** | `STRICT` | Dùng Atomic Selectors; cấm lấy cả store; dùng `useShallow`. | Code Review |
 | **07** | **URL State First cho Phân Trang/Lọc**| `STRICT` | Đồng bộ 2 chiều pagination, filter, search vào `useSearchParams`. | Code Review + UX Test |
-| **08** | **Design Tokens & 100% CSS HEX** | `STRICT` | 100% mã màu trong `styles/` dùng HEX (6/8-digit); cấm `rgba`, `color-mix`.| Script tĩnh (Rule 3) |
-| **09** | **Tailwind Utility Discipline** | `GUIDE`  | Giữ class list gọn gàng; không hardcode giá trị hex tự do (`bg-[#...]`). | Script tĩnh (Rule 8) |
+| **08** | **Design Tokens & 100% CSS HEX** | `STRICT` | 100% mã màu trong `styles/` dùng HEX (6/8-digit); cấm `rgba`, `color-mix`, `#fff`.| Script tĩnh (Rule 1) |
+| **09** | **Tailwind Utility & Clean Code Discipline** | `STRICT`  | Cấm mã màu thô (HEX/RGB) trong JSX; cấm magic dimensions, magic z-index, raw svg. | Script tĩnh (Rule 6, 12, 13) |
 | **10** | **Form Architecture Tầng 1** | `STRICT` | Bắt buộc dùng primitive `<Form>`, `<FormField>`, `<SubmitButton>`. | Code Review + DoD |
 | **11** | **Type Safety & TypeScript Strict** | `STRICT` | Cấm hoàn toàn `any` (`: any`, `as any`, `<any>`); typing tường minh. | TSC Build + Script (Rule 7) |
 | **12** | **Accessibility (a11y) Tự Nhiên** | `STRICT` | Form field có label nối id; icon button có `aria-label`; alt cho ảnh. | Vitest RTL + APG Scan |

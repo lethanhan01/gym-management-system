@@ -17,18 +17,27 @@
 
 ---
 
-## 2. Kỷ Luật Màu Sắc 100% CSS HEX Tokens
+## 2. Kỷ Luật Màu Sắc & Cấm Tuyệt Đối Mã Màu Thô Trong JSX/TSX
 
-- Mọi thuộc tính màu trong `client/src/styles/` bắt buộc phải là mã **HEX**:
+- **CSS Stylesheets (`src/styles/`)**: Mọi thuộc tính màu bắt buộc dùng mã **HEX**:
   - **6-digit HEX** cho màu đặc (`#06c384`, `#ffffff`, `#080e0b`).
   - **8-digit HEX** cho màu có độ trong suốt (`#0c1611d1`, `#ffffff12`, `#42e09e1a`).
   - **CẤM TRIỆT ĐỂ**: `rgba()`, `rgb()`, `hsla()`, `hsl()`, `color-mix()`, và mã 3-digit shorthand `#fff`.
-- **JSX Styling**: Cấm hardcode mã hex tự do trong class Tailwind (`bg-[#0f1c16]` ➔ dùng `bg-card` hoặc token). Cấm inline `style={{...}}`.
+- **JSX / TSX Components**: **TUYỆT ĐỐI CẤM MÃ MÀU THÔ (HEX, RGB, RGBA, HSL)**:
+  - ❌ CẤM Tailwind arbitrary color: `bg-[#0f1c16]`, `text-[rgb(6,195,132)]`, `border-[rgba(...)]`.
+  - ❌ CẤM Inline style color: `style={{ color: '#06c384' }}`, `style={{ backgroundColor: '...' }}`.
+  - ❌ CẤM Props màu trực tiếp: `fill="#..."`, `stroke="#..."`.
+  - ✅ BẮT BUỘC dùng: Semantic Tailwind tokens (`bg-card`, `text-primary`, `border-border`), CSS Variables (`var(--rogym-*)`), hoặc `TOKEN_COLORS` từ `@/styles/token-values` (cho Canvas / Recharts).
 
 ---
 
-## 3. Kiến Trúc Form, State & Service
+## 3. Kiến Trúc Form, State & Clean Code
 
+- **Clean Visual Architecture**:
+  - ❌ CẤM Magic Dimensions / Arbitrary Spacing (`w-[327px]`, `p-[19px]`): Dùng Spacing Scale 8pt (`p-4`, `h-11`).
+  - ❌ CẤM Magic Z-Index (`z-[9999]`, `z-[100]`): Dùng thang phân tầng chuẩn (`z-10`, `z-20`, `z-50`, `z-100`).
+  - ❌ CẤM nhúng raw `<svg>` trực tiếp trên page: Bắt buộc dùng `lucide-react` hoặc `<Icon>`.
+  - ❌ CẤM hardcode URL API (`/api/v1/...`): Bắt buộc gọi qua Services và custom Query hooks.
 - **Form**: Dùng bộ ba `<Form>`, `<FormField>`, `<SubmitButton>`. Tích hợp xóa lỗi khi người dùng gõ phím (On-input Error Clearing).
 - **Server State**: Bắt buộc dùng TanStack Query v5 kết hợp factory `@/lib/query-keys`. Cấm fetch API trực tiếp trong `useEffect`.
 - **Derived State**: Tính toán trực tiếp trong render. Không dùng `useEffect` sao chép state phụ; không dùng `useMemo` sớm cho biểu thức tính toán đơn giản.

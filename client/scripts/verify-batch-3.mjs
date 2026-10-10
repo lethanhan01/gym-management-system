@@ -83,7 +83,7 @@ const FILES_CONFIG = {
       'NO_UNSTABLE_KEY',
       'SEMANTIC_CLICK',
       'NO_TS_ANY',
-      'NO_HARDCODED_HEX_IN_JSX',
+      'NO_RAW_COLORS_IN_JSX',
       'NO_EFFECT_FETCH',
       'FORWARD_REF_NAME',
       'NO_CONSOLE_LOG',
