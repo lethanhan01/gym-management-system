@@ -1,15 +1,17 @@
 # Chuyên Đề 02: Quản Lý Trạng Thái 4 Lớp (State Management)
 
 > **Dự án:** RoGym Management System  
-> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
+> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản đồ tài liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [TkDodo's Practical React Query](https://tkdodo.eu/blog) (Dominik Dorfmeister)  
 > - [React.dev - You Might Not Need An Effect](https://react.dev/learn/you-might-not-need-an-effect)  
 > - [React.dev - Choosing the State Structure](https://react.dev/learn/choosing-the-state-structure)  
 > - [Zustand Documentation](https://zustand.docs.pmnd.rs) (Pmndrs)  
-> **Phiên bản:** 6.0 (Enterprise Quality Standard)  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
 > **Áp dụng cho:** Toàn bộ cơ chế quản lý dữ liệu và trạng thái trong thư mục `client/src/`  
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
 
 ---
 
@@ -18,12 +20,17 @@
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế)
 3. [Mô Hình Phân Tầng State 4 Lớp](#3-mô-hình-phân-tầng-state-4-lớp)
    - [Bảng Ma Trận Phân Định Trách Nhiệm 4 Lớp](#bảng-ma-trận-phân-định-trách-nhiệm-4-lớp)
-   - [Đặc tả kỹ thuật từng tầng](#đặc-tả-kỹ-thuật-từng-tầng)
+   - [3.1. Đặc Tả Kỹ Thuật Từng Tầng](#31-đặc-tả-kỹ-thuật-từng-tầng)
+     - [A. Lớp 1: Server State — TanStack Query v5 Cơ Chế Vận Hành](#a-lớp-1-server-state--tanstack-query-v5-cơ-chế-vận-hành)
+     - [B. Lớp 2: Global Client State — Zustand Kiến Trúc Doanh Nghiệp](#b-lớp-2-global-client-state--zustand-kiến-trúc-doanh-nghiệp)
 4. [State Decision Tree](#4-state-decision-tree)
    - [Sơ đồ ra quyết định trong 30 giây](#sơ-đồ-ra-quyết-định-trong-30-giây)
-   - [Bộ 5 câu hỏi vàng định vị State](#bộ-5-câu-hỏi-vàng-định-vị-state)
+   - [Bộ 6 câu hỏi vàng định vị State](#bộ-6-câu-hỏi-vàng-định-vị-state)
 5. [Nguyên Tắc Vàng: "Compute, Don't Duplicate" (Derived State)](#5-nguyên-tắc-vàng-compute-dont-duplicate-derived-state)
    - [3 Anti-Patterns phổ biến của useEffect](#3-anti-patterns-phổ-biến-của-useeffect)
+     - [❌ Anti-Pattern 1: Props Mirroring (Sao chép Props vào State)](#-anti-pattern-1-props-mirroring-sao-chép-props-vào-state)
+     - [❌ Anti-Pattern 2: Chaining Effects (Hiệu ứng dây chuyền)](#-anti-pattern-2-chaining-effects-hiệu-ứng-dây-chuyền)
+     - [❌ Anti-Pattern 3: Dùng useEffect để Reset State khi ID thay đổi](#-anti-pattern-3-dùng-useeffect-để-reset-state-khi-id-thay-đổi)
    - [Quy tắc định lượng: Render trực tiếp vs useMemo](#quy-tắc-định-lượng-render-trực-tiếp-vs-usememo)
    - [Kỹ thuật reset state tự nhiên bằng React Key](#kỹ-thuật-reset-state-tự-nhiên-bằng-react-key)
 6. [Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State](#6-đặc-tả-triển-khai-chuyên-sâu-từng-lớp-state)
@@ -33,7 +40,8 @@
    - [Lớp 4: Local UI State với Primitive Boundaries](#lớp-4-local-ui-state-với-primitive-boundaries)
 7. [Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)](#7-case-study-thực-chiến-đa-tầng-chọn--thanh-toán-gói-tập-payment-flow)
 8. [Phân Tích Đối Sánh: Anti-Patterns vs Chuẩn Mực RoGym](#8-phân-tích-đối-sánh-anti-patterns-vs-chuẩn-mực-rogym)
-9. [Checklist 10 Tiêu Chuẩn State Management Trước Khi Mở PR](#9-checklist-10-tiêu-chuẩn-state-management-trước-khi-mở-pr)
+9. [Bảng Checklist Định Lượng 10 Tiêu Chuẩn State Management Trước Khi Mở PR](#9-bảng-checklist-định-lượng-10-tiêu-chuẩn-state-management-trước-khi-mở-pr)
+10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -360,11 +368,20 @@ function MemberNoteEditor({ memberId }: { memberId: string }) {
 
 ---
 
+### Kỹ Thuật Reset State Tự Nhiên Bằng React Key
+
+Khi một component phụ thuộc vào tham số định danh như `id`, `memberId` hay `packageId`, kỹ sư không được viết effect reset thủ công. Thay vào đó, khai thác nguyên lý reconciliation của React bằng cách gán `key={id}` ở component cha:
+- React sẽ tự động hủy toàn bộ state cũ và khởi tạo instance mới toanh.
+- Triệt tiêu 100% bug nhấp nháy dữ liệu cũ (flickering bug).
+- Mã nguồn ngắn gọn, tường minh và không cần dependency array phức tạp.
+
+---
+
 ## 6. Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State
 
 ### Lớp 1: Server State với TanStack Query v5 & Query Key Factory
 
-Mọi truy vấn dữ liệu từ API bắt buộc phải đi qua custom query hook và dùng **Query Key Factory** tại [`@/lib/query-keys.ts`](../../client/src/lib/query-keys.ts):
+Mọi truy vấn dữ liệu từ API bắt buộc phải đi qua custom query hook và dùng **Query Key Factory** tại [`@/lib/query-keys.ts`](../src/lib/query-keys.ts):
 
 ```tsx
 // client/src/hooks/queries/useActivePackagesQuery.ts
@@ -520,7 +537,7 @@ export function QuickDiscountModal({ onApply }: { onApply: (code: string) => voi
 
 ## 7. Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)
 
-Dưới đây là ví dụ chuẩn mực kết hợp hoàn chỉnh **cả 4 lớp State** trong một màn hình thực tế của RoGym: **Đăng Ký & Thanh Toán Gói Hội Viên** ([`PaymentPage.tsx`](../../client/src/pages/member/subscription/PaymentPage.tsx)).
+Dưới đây là ví dụ chuẩn mực kết hợp hoàn chỉnh **cả 4 lớp State** trong một màn hình thực tế của RoGym: **Đăng Ký & Thanh Toán Gói Hội Viên** ([`PaymentPage.tsx`](../src/pages/member/subscription/PaymentPage.tsx)).
 
 Ví dụ tuân thủ nghiêm ngặt:
 - 100% Semantic HTML (Dùng `Page`, `Card as="section"`, `Card as="aside"`, `Form`, `SubmitButton`, `Button`, `Badge`).
@@ -670,7 +687,7 @@ export function PackagePaymentFlow() {
         </Alert>
       )}
 
-      {/* exception-nonsemantic: Layout Grid 2 cột theo thiết kế RoGym */}
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Layout Grid 2 cột theo thiết kế RoGym] */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* CỘT TRÁI: DANH SÁCH GÓI TẬP */}
         <Card as="section" aria-labelledby="package-list-heading" className="lg:col-span-2">
@@ -678,7 +695,7 @@ export function PackagePaymentFlow() {
             <h2 id="package-list-heading" className="text-lg font-bold text-white">
               Gói Tập Hiện Có
             </h2>
-            {/* exception-nonsemantic: Nút lọc chuyển đổi chu kỳ thanh toán */}
+            {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Nút lọc chuyển đổi chu kỳ thanh toán] */}
             <div className="flex gap-2">
               <Button
                 variant={billingCycle === 'all' ? 'primary' : 'outline-white'}
@@ -751,17 +768,17 @@ export function PackagePaymentFlow() {
           <Form onSubmit={handleCheckout} className="mt-4 space-y-4">
             <section aria-label="Chi tiết phí">
               <dl className="space-y-2 text-sm">
-                {/* exception-nonsemantic: Flex row wrapper cho cặp dt/dd trong dl */}
+                {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Flex row wrapper cho cặp dt/dd trong dl] */}
                 <div className="flex justify-between text-[var(--rogym-text-secondary)]">
                   <dt>Tạm tính:</dt>
                   <dd>{subTotal.toLocaleString('vi-VN')} VNĐ</dd>
                 </div>
-                {/* exception-nonsemantic: Flex row wrapper cho cặp dt/dd trong dl */}
+                {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Flex row wrapper cho cặp dt/dd trong dl] */}
                 <div className="flex justify-between text-[var(--rogym-text-secondary)]">
                   <dt>VAT (10%):</dt>
                   <dd>{vatAmount.toLocaleString('vi-VN')} VNĐ</dd>
                 </div>
-                {/* exception-nonsemantic: Flex row wrapper cho cặp dt/dd trong dl */}
+                {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Flex row wrapper cho cặp dt/dd trong dl] */}
                 <div className="flex justify-between pt-2 border-t border-[var(--rogym-border)] text-base font-bold text-white">
                   <dt>Tổng thanh toán:</dt>
                   <dd>{totalAmount.toLocaleString('vi-VN')} VNĐ</dd>
@@ -808,7 +825,7 @@ Bảng ma trận dưới đây tổng hợp 6 cặp sai lầm kinh điển trong
 | STT | Vấn Đề Kỹ Thuật | ❌ Anti-Pattern Bị Cấm | ✅ Chuẩn Mực RoGym Bắt Buộc | Tác Động Rủi Ro Nếu Vi Phạm |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Lưu trữ Server State** | Lưu dữ liệu API vào Zustand hoặc `useState` cục bộ, tự viết cờ `loading`, `error` | Bắt buộc dùng `TanStack Query v5` kết hợp custom query hooks | Dữ liệu bị lỗi thời (stale), không có cơ chế auto-refetch khi focus tab/reconnect, code boilerplate phình to gấp 3 lần. |
-| **2** | **Quản lý Query Keys** | Hardcode query keys tự do dạng chuỗi hoặc mảng: `['packages', 'active']` | Bắt buộc dùng **Query Key Factory** tại [`@/lib/query-keys.ts`](../../client/src/lib/query-keys.ts) | Sai chính tả (typo) giữa nơi query và nơi invalidate cache khiến cache không được làm mới, vỡ tính toàn vẹn dữ liệu. |
+| **2** | **Quản lý Query Keys** | Hardcode query keys tự do dạng chuỗi hoặc mảng: `['packages', 'active']` | Bắt buộc dùng **Query Key Factory** tại [`@/lib/query-keys.ts`](../src/lib/query-keys.ts) | Sai chính tả (typo) giữa nơi query và nơi invalidate cache khiến cache không được làm mới, vỡ tính toàn vẹn dữ liệu. |
 | **3** | **Tiêu thụ Zustand Store** | Subscribe toàn bộ store: `const { user, token } = useAuthStore()` | Bắt buộc dùng **Atomic Selectors**: `const user = useAuthStore(s => s.user)` hoặc `useShallow` | Component bị re-render dây chuyền mỗi khi bất kỳ trường nào trong store thay đổi dù component hoàn toàn không sử dụng trường đó. |
 | **4** | **Trạng thái phân trang & lọc** | Lưu số trang, tab đang chọn, keyword vào `useState` cục bộ | Bắt buộc dùng **URL State** qua `useSearchParams` | Người dùng reload trang (F5) hoặc copy đường dẫn gửi cho người khác bị mất trắng bộ lọc, giao diện trở về mặc định (phá vỡ UX). |
 | **5** | **Đồng bộ State dẫn xuất** | Dùng `useState` phụ + `useEffect` để gán lại giá trị khi props/state gốc thay đổi | Bắt buộc dùng **Derived State** ("Compute, Don't Duplicate") tính trực tiếp trong render body | Gây hiện tượng double-render, giật lag giao diện, tiềm ẩn race condition và tạo ra luồng dữ liệu ziczac không thể debug. |
@@ -816,18 +833,40 @@ Bảng ma trận dưới đây tổng hợp 6 cặp sai lầm kinh điển trong
 
 ---
 
-## 9. Checklist 10 Tiêu Chuẩn State Management Trước Khi Mở PR
+## 9. Bảng Checklist Định Lượng 10 Tiêu Chuẩn State Management Trước Khi Mở PR
 
-Mọi Pull Request liên quan đến quản lý trạng thái trong RoGym bắt buộc phải vượt qua checklist 10 điều tự kiểm tra dưới đây:
+Bảng tiêu chuẩn phục vụ Developer tự kiểm tra và Tech Lead / Reviewer đối soát trong quá trình Code Review:
 
-- [ ] **1. Phân tầng chuẩn xác:** Dữ liệu thuộc đúng 1 trong 4 tầng (Server State, Global Client State, URL State, Local UI State) theo đúng [State Decision Tree](#4-state-decision-tree).
-- [ ] **2. 100% Server State qua TanStack Query:** Không có bất kỳ mẩu dữ liệu API nào bị sao chép hoặc lưu giữ thủ công trong Zustand hay `useState`.
-- [ ] **3. Tuân thủ tuyệt đối Query Key Factory:** 100% query keys được gọi từ [`@/lib/query-keys.ts`](../../client/src/lib/query-keys.ts); tuyệt đối không có query key mảng trần hardcode.
-- [ ] **4. Cấu hình Stale Time có chủ đích:** Các query danh mục ít biến động (Gói tập, Huấn luyện viên, Tiện ích) được cấu hình `staleTime` tối thiểu 5 phút; không để mặc định `staleTime: 0` gây spam request mạng.
-- [ ] **5. Invalidation chuẩn sau Mutation:** Mọi thao tác ghi dữ liệu (Tạo mới, Cập nhật, Xóa) đều gọi `queryClient.invalidateQueries` với đúng namespace trong query key factory.
-- [ ] **6. Zustand Atomic Selectors:** Tất cả các vị trí gọi `useAuthStore` hoặc `useSubscriptionStore` đều truyền selector cụ thể; không có lệnh destructure trực tiếp từ root store.
-- [ ] **7. Không có `useEffect` đồng bộ State:** Không sử dụng `useEffect` để sao chép props vào state hoặc tính toán giá trị phụ. Toàn bộ logic phụ thuộc là Derived State thuần túy.
-- [ ] **8. Reset State tự nhiên qua React Key:** Việc reset form hoặc state chi tiết khi đổi ID được thực hiện thông qua prop `key={id}` trên component cha; không viết effect reset thủ công.
-- [ ] **9. URL State cho dữ liệu chia sẻ:** Phân trang, tab đang mở, từ khóa tìm kiếm và các bộ lọc màn hình được đồng bộ 100% lên thanh địa chỉ trình duyệt qua `useSearchParams`.
-- [ ] **10. Local UI State gọn gàng & Semantic:** Trạng thái giao diện cục bộ chỉ tồn tại trong vòng đời component; mọi code giao diện tương tác đều dùng Primitive Components chuẩn của hệ thống (`Button`, `Card`, `Form`, `Input`).
+| STT | Tiêu Chí Kiểm Tra State Management | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **1** | **Phân tầng chuẩn xác** | Tiêu chuẩn 02 | Dữ liệu thuộc đúng 1 trong 4 tầng (Server, Global, URL, Local UI) theo State Decision Tree. | Code Review & Kiến trúc luồng | Bắt buộc |
+| **2** | **100% Server State qua React Query** | Tiêu chuẩn 05 | Không lưu bất kỳ dữ liệu API nào trong Zustand hay `useState`. | Code Review data ownership | Bắt buộc |
+| **3** | **Query Key Factory tập trung** | Tiêu chuẩn 05 | 100% query keys gọi từ `@/lib/query-keys.ts` (10 domains); tuyệt đối không có key trần. | `grep -rn "queryKey:" client/src/pages` | Bắt buộc |
+| **4** | **Stale Time có chủ đích** | Tiêu chuẩn 05 | Query danh mục ít biến động cấu hình `staleTime: 5 * 60 * 1000`; không để 0 vô lý gây spam request. | Code Review query config | Bắt buộc |
+| **5** | **Invalidation chuẩn xác** | Tiêu chuẩn 05 | Sau mutation, gọi `invalidateQueries` đúng namespace của query key factory. | Code Review mutation hooks | Bắt buộc |
+| **6** | **Zustand Atomic Selectors** | Tiêu chuẩn 06 | 100% lệnh đọc store dùng `useStore(s => s.field)` hoặc `useShallow`; cấm destructure root store. | `grep -rn "useAuthStore()" client/src` | Bắt buộc |
+| **7** | **Khử useEffect thừa (Derived State)** | Tiêu chuẩn 04 | Không có `useEffect` đồng bộ state phụ; 100% logic phụ thuộc là Derived State thuần túy. | Code Review effect hooks | Bắt buộc |
+| **8** | **Reset state tự nhiên qua Key** | Tiêu chuẩn 19 | Reset form khi đổi ID thông qua prop `key={id}` ở component cha; không viết effect reset thủ công. | Code Review component tree | Bắt buộc |
+| **9** | **URL State First** | Tiêu chuẩn 07 | Phân trang, tab, search query, filter được đồng bộ 2 chiều vào `useSearchParams`. | Code Review URL params | Bắt buộc |
+| **10** | **Local UI State gọn gàng** | Tiêu chuẩn 03 | Local state chỉ quản lý tương tác nhất thời; dùng 100% UI Primitives chuẩn hệ thống. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
 
+---
+
+## 10. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Quy chuẩn quản lý trạng thái được bảo đảm tự động qua hệ thống kiểm toán CI Gatekeeper:
+
+| Mã Rule | Tên Quy Tắc Kiểm Toán | Loại Vi Phạm | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
+| :---: | :--- | :---: | :--- | :--- |
+| **RULE-14** | `NO_HARDCODED_API_URL` | 🔴 **ERROR** | Script quét chuỗi URL cứng trên page (`/api/v1/...`) | Cấm gọi fetch/axios trực tiếp với URL cứng trong component $\rightarrow$ Chuyển vào `services/*.service.ts` và bọc trong TanStack Query hook. |
+| **RULE-19** | `PURE_RENDER_IMMUTABILITY` | 🟡 **WARNING** | Phân tích AST / Code Review | Cấm làm biến đổi (mutate) props hoặc state trực tiếp trong render body; cấm side-effects trong hàm thuần túy. |
+| **RULE-04** | `SENSIBLE_MEMOIZATION` | 🟡 **WARNING** | Code Review Gate | Cấm bọc `useMemo` cho chuỗi đơn giản $\rightarrow$ Tính toán trực tiếp trong thân hàm component. |
+
+```bash
+# Lệnh kiểm toán tĩnh hệ thống state & API calls
+node client/scripts/audit-conventions.mjs
+
+# Lệnh kiểm tra unit test cho store và custom hooks
+npm --prefix client test -- src/stores/ --run
+npm --prefix client test -- src/hooks/queries/ --run
+```

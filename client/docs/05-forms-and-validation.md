@@ -2,9 +2,10 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 2.0 (Chuẩn hóa toàn diện qua `/grill-me` — Enterprise Form Specification)  
-> **Áp dụng cho:** Toàn bộ màn hình nhập liệu, modal tạo/sửa, và form nghiệp vụ tại `src/pages/`  
-> **Trạng thái:** Form Tầng 1: Bắt buộc tuân thủ (Strict Mandatory) | Form Tầng 2: RFC Định Hướng Nâng Cao (Approved RFC Roadmap)
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
+> **Áp dụng cho:** Toàn bộ biểu mẫu nhập liệu và bộ điều khiển form trong `client/src/`  
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
 
 ---
 
@@ -17,7 +18,8 @@
 6. [Hai Case Studies Thực Chiến Chi Tiết (Production-Ready)](#6-hai-case-studies-thực-chiến-chi-tiết-production-ready)
 7. [Đặc Tả RFC Kiến Trúc Form Tầng 2 (React Hook Form & Zod)](#7-đặc-tả-rfc-kiến-trúc-form-tầng-2-react-hook-form--zod)
 8. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#8-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-9. [Checklist 10 Điểm Review Form Trước Khi Mở PR](#9-checklist-10-điểm-review-form-trước-khi-mở-pr)
+9. [Bảng Checklist Định Lượng 10 Điểm Review Form Trước Khi Mở PR](#9-bảng-checklist-định-lượng-10-điểm-review-form-trước-khi-mở-pr)
+10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -123,7 +125,7 @@ Khi một form chứa nhiều nhóm thông tin (ví dụ: Thông tin cá nhân, 
   <legend className="px-2 text-sm font-bold text-[var(--rogym-teal)] uppercase tracking-wider">
     Thông tin liên hệ
   </legend>
-  {/* exception-nonsemantic: Multi-column grid layout for form inputs */}
+  {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Multi-column grid layout for form inputs] */}
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     <FormField label="Số điện thoại" required error={errors.phone}>
       <Input
@@ -326,7 +328,7 @@ export function MemberRegisterForm({ onSuccess, onCancel }: {
               1. Thông Tin Nhận Diện
             </legend>
 
-            {/* exception-nonsemantic: Two-column grid container for name and gender */}
+            {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Two-column grid container for name and gender] */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
                 label="Họ và tên"
@@ -360,7 +362,7 @@ export function MemberRegisterForm({ onSuccess, onCancel }: {
               2. Kênh Liên Lạc & Địa Chỉ
             </legend>
 
-            {/* exception-nonsemantic: Two-column grid container for contact info */}
+            {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Two-column grid container for contact info] */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField label="Số điện thoại" required error={errors.phone}>
                 <Input
@@ -679,17 +681,39 @@ export function MemberRegisterFormRHF() {
 
 ---
 
-## 9. Checklist 10 Điểm Review Form Trước Khi Mở PR
+## 9. Bảng Checklist Định Lượng 10 Điểm Review Form Trước Khi Mở PR
 
-Trước khi tạo Pull Request chứa bất kỳ component biểu mẫu nào, lập trình viên và reviewer bắt buộc phải kiểm tra 10 điều sau:
+Trước khi tạo Pull Request chứa bất kỳ component biểu mẫu nào, lập trình viên và reviewer bắt buộc phải kiểm tra định lượng theo bảng 10 tiêu chuẩn sau:
 
-- [ ] **1. Primitive Form Boundary**: Form có sử dụng primitive `<Form>` thay vì thẻ raw `<form>` không?
-- [ ] **2. Thẻ FormField Chuẩn Mực**: 100% input controls có được bọc trong `<FormField>` với `label`, `required`, và `error` không?
-- [ ] **3. Submit Button Chống Double-Click**: Nút hành động chính có sử dụng `<SubmitButton loading={...}>` không?
-- [ ] **4. Ngăn Chặn Enter Submit**: Đã bật `preventEnterSubmit={true}` cho các form có nhiều trường nhập liệu chưa?
-- [ ] **5. Semantic Fieldset**: Các nhóm trường logic có được phân tách bằng `<fieldset>` và `<legend>` không?
-- [ ] **6. Exception Comments**: Các thẻ `<div>` chia cột grid layout trong form có comment `{/* exception-nonsemantic: ... */}` không?
-- [ ] **7. On-input Error Clearing**: Lỗi đỏ có tự động biến mất khi người dùng gõ sửa lại vào trường đó không?
-- [ ] **8. Toast Notifications**: Đã tích hợp thông báo Sonner Toast (`toast.success`, `toast.error`) cho các kết quả API chưa?
-- [ ] **9. Khả Năng Tiếp Cận ARIA**: Form có accessible name qua `aria-label` hoặc `aria-labelledby` không?
-- [ ] **10. Zod Schema Co-location (Nếu dùng Tầng 2)**: File schema có đặt tại `*.schema.ts` cùng feature và suy diễn type qua `z.infer` không?
+| STT | Tiêu Chí Kiểm Tra Biểu Mẫu | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **1** | **Primitive Form Boundary** | Tiêu chuẩn 10 | Bắt buộc 100% dùng primitive `<Form>` (`@/components/ui`), cấm thẻ native `<form>` trần trên pages. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **2** | **Thẻ FormField Chuẩn Mực** | Tiêu chuẩn 10 | 100% input controls bọc trong `<FormField>` với `label`, `required` và `error` rõ ràng. | Code Review JSX Structure | Bắt buộc |
+| **3** | **SubmitButton Chống Double-Click** | Tiêu chuẩn 10 | Nút hành động chính bắt buộc dùng `<SubmitButton loading={...}>`, tự vô hiệu hóa khi submit. | Code Review Form Actions | Bắt buộc |
+| **4** | **Ngăn Chặn Enter Submit** | Tiêu chuẩn 10 | Bật `preventEnterSubmit={true}` cho các form có nhiều trường nhập liệu để tránh submit vô ý. | Code Review props `<Form>` | Bắt buộc |
+| **5** | **Semantic Fieldset & Legend** | Tiêu chuẩn 01 | Các nhóm trường logic được phân tách bằng `<fieldset>` và `<legend>` chuẩn W3C a11y. | Code Review HTML semantics | Bắt buộc |
+| **6** | **Cú Pháp Miễn Trừ Nonsemantic** | Tiêu chuẩn 02 | 100% thẻ `<div>` grid chia cột trong form có chú thích `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [...] */}`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **7** | **On-input Error Clearing** | Tiêu chuẩn 10 | Lỗi validation tự động biến mất ngay khi người dùng gõ ký tự mới vào trường đó. | Manual/Unit Test Form UX | Bắt buộc |
+| **8** | **Toast Notifications** | Tiêu chuẩn 13 | Tích hợp Sonner Toast (`toast.success`, `toast.error`) phản hồi kết quả thao tác API. | Code Review submission logic | Bắt buộc |
+| **9** | **Khả Năng Tiếp Cận ARIA** | Tiêu chuẩn 12 | Form có accessible name qua `aria-label` hoặc `aria-labelledby`; input liên kết `id/htmlFor`. | Testing Library `getByRole('form')` | Bắt buộc |
+| **10** | **Zod Schema Co-location (Tầng 2)** | Tiêu chuẩn 10 | Nếu dùng Tầng 2, file schema đặt tại `*.schema.ts` cùng feature và suy diễn type qua `z.infer`. | Code Review file structure | Bắt buộc |
+
+---
+
+## 10. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các quy chuẩn biểu mẫu thông qua script kiểm toán tĩnh:
+
+| Mã Rule | Tên Quy Tắc Kiểm Toán | Loại Vi Phạm | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
+| :---: | :--- | :---: | :--- | :--- |
+| **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<SubmitButton>` hoặc `<Button>`. |
+| **RULE-10** | `FORM_ARCHITECTURE` | 🔴 **ERROR** | Quét thẻ native `<form>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Form>` (`@/components/ui`). |
+| **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` chia cột layout trong form thiếu chú thích | Bổ sung comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+
+```bash
+# Lệnh kiểm toán tĩnh toàn diện biểu mẫu & quy chuẩn
+node client/scripts/audit-conventions.mjs
+
+# Lệnh kiểm tra unit test cho form components
+npm --prefix client test -- src/components/ui/FormField.test.tsx src/components/ui/SubmitButton.test.tsx --run
+```

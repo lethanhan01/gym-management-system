@@ -6,8 +6,10 @@
 > - [Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth)  
 > - [React.dev - Thinking in React](https://react.dev/learn/thinking-in-react)  
 > - [React.dev - Code-Splitting with lazy](https://react.dev/reference/react/lazy)  
-> **Phiên bản:** 6.0 (Enterprise Quality Standard)  
-> **Áp dụng cho:** Toàn bộ cấu trúc mã nguồn trong thư mục `client/src/`  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
+> **Áp dụng cho:** Toàn bộ mã nguồn thư mục `client/src/`  
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
 
 ---
 
@@ -25,7 +27,8 @@
 11. [Phân Tích So Sánh: Anti-Pattern vs Chuẩn Mực RoGym](#11-phân-tích-so-sánh-anti-pattern-vs-chuẩn-mực-rogym)
 12. [Kiểm Soát Vòng Lặp Phụ Thuộc (Circular Dependencies Guard)](#12-kiểm-soát-vòng-lặp-phụ-thuộc-circular-dependencies-guard)
 13. [Tích Hợp Router & Cơ Chế Code-Splitting với React.lazy](#13-tích-hợp-router--cơ-chế-code-splitting-với-reactlazy)
-14. [Checklist Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR](#14-checklist-tự-kiểm-tra-cấu-trúc-trước-khi-mở-pr)
+14. [Bảng Checklist Định Lượng Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR](#14-bảng-checklist-định-lượng-tự-kiểm-tra-cấu-trúc-trước-khi-mở-pr)
+15. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#15-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -505,7 +508,7 @@ const TrainerSchedulePage = lazy(() => import('@/pages/trainer/schedule'))
 // Accessible Loading Fallback Component
 export function RouteLoadingFallback() {
   return (
-    {/* exception-nonsemantic: ARIA live region wrapper cho trạng thái tải tuyến đường */}
+    {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [ARIA live region wrapper cho trạng thái tải tuyến đường] */}
     <div
       role="status"
       aria-live="polite"
@@ -540,17 +543,39 @@ Nhằm tối ưu hóa bộ nhớ đệm (caching) của trình duyệt, file c�
 
 ---
 
-## 14. Checklist Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR
+## 14. Bảng Checklist Định Lượng Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR
 
-Trước khi tạo commit hoặc mở PR, hãy tự đối soát component của bạn với checklist sau:
+Trước khi tạo commit hoặc mở PR, kỹ sư và reviewer bắt buộc phải đối soát component theo bảng định lượng 10 điểm chuẩn mực:
 
-- [ ] **1. Vị trí file:** Component của tôi có nằm đúng thư mục feature hay chưa? (Nếu chỉ 1 trang dùng ➔ nằm trong thư mục của trang đó).
-- [ ] **2. Ranh giới Layout vs Shared vs Page:** Component có tuân thủ đúng quyền hạn import của Mục 4 không? (Layout không import page, Shared không import page).
-- [ ] **3. Rule of Three:** Component trong `src/components/ui/` đã thực sự được từ 3 trang khác nhau sử dụng hay chưa?
-- [ ] **4. Thứ tự Component Anatomy:** Component có tuân theo đúng thứ tự 4 khối mã: Hooks ➔ Derived State ➔ Handlers ➔ JSX Return?
-- [ ] **5. Khử Premature useMemo:** Các phép tính chuỗi hay boolean đơn giản có đang bị lạm dụng `useMemo` không?
-- [ ] **6. ForwardRef & DisplayName:** Nếu là reusable component, đã bọc `forwardRef` và gán `displayName` tường minh chưa?
-- [ ] **7. Semantic HTML:** JSX Return có sử dụng `Card as="article"`, `<header>`, `<footer>` thay vì thẻ `<div>` bừa bãi không?
-- [ ] **8. Luồng phụ thuộc:** Component có đang import ngược từ tầng cao hơn hay gây circular dependency không?
-- [ ] **9. Router Lazy Loading:** Trang mới đã được cấu hình nạp qua `React.lazy()` và bọc trong Route Guard phù hợp chưa?
-- [ ] **10. Kỷ luật CSS:** Các tiện ích Tailwind không vượt quá 6 classes; các style phức hợp được đặt tên theo chuẩn BEM?
+| STT | Tiêu Chí Kiểm Tra Cấu Trúc | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **1** | **Vị trí file & Co-location** | Tiêu chuẩn 17 | Component chỉ phục vụ 1 trang nằm trong thư mục con của trang đó; có `index.ts` public API. | Code Review cấu trúc thư mục | Bắt buộc |
+| **2** | **Ranh giới Layout/Shared/Page** | Tiêu chuẩn 03 | Layout không import Page; Shared không import Page; tuân thủ nghiêm ngặt bảng 5 tiêu chí. | Phân tích luồng import | Bắt buộc |
+| **3** | **Rule of Three** | Tiêu chuẩn 03 | Component nằm tại `src/components/ui/` bắt buộc phải có từ 3 consumers thực tế sử dụng. | `grep -rn "import.*from '@/components/ui" src/` | Bắt buộc |
+| **4** | **Component Anatomy** | Tiêu chuẩn 19 | Tuân thủ nghiêm ngặt 4 khối: 1. Hooks ➔ 2. Derived State ➔ 3. Handlers ➔ 4. JSX Return. | Code Review mã nguồn component | Bắt buộc |
+| **5** | **Khử Premature useMemo** | Tiêu chuẩn 04 | Cấm bọc `useMemo` cho các phép tính đơn giản < 500 items; tính toán trực tiếp trong render body. | Code Review logic tính toán | Bắt buộc |
+| **6** | **ForwardRef & DisplayName** | Tiêu chuẩn 15 | 100% UI Primitives bọc `forwardRef` và gán `displayName` tường minh để hỗ trợ DevTools. | Code Review UI Primitives | Bắt buộc |
+| **7** | **Tháp Ngữ Nghĩa Semantic** | Tiêu chuẩn 01 | Sử dụng `Card as="article"`, `<header>`, `<footer>`; mọi `<div>`/`<span>` có comment miễn trừ chuẩn. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **8** | **Chống Circular Dependencies** | Tiêu chuẩn 14 | Không có chu trình phụ thuộc chéo giữa các modules (DP1 ➔ DP4); chạy kiểm tra tự động 0 vòng lặp. | `npx madge --circular client/src` | Bắt buộc |
+| **9** | **Lazy Loading Tuyến Đường** | Tiêu chuẩn 14 | 100% page components được nạp động qua `React.lazy()` kết hợp Accessible Suspense Fallback. | Code Review file `App.tsx` / Router | Bắt buộc |
+| **10** | **Giới Hạn Kích Thước File** | Tiêu chuẩn 17 | Tệp component `.tsx` không vượt quá ngưỡng 250 dòng vật lý; phân tách presentational sub-components. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+
+---
+
+## 15. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Cấu trúc kiến trúc và tổ chức mã nguồn được giám sát tự động bởi bộ công cụ kiểm toán tĩnh CI Gatekeeper:
+
+| Mã Rule | Tên Quy Tắc Kiểm Toán | Loại Vi Phạm | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
+| :---: | :--- | :---: | :--- | :--- |
+| **RULE-17** | `FILE_SIZE_LIMIT` | 🟡 **WARNING** | Đếm số dòng vật lý trong file `.tsx` (Ngưỡng: 250 dòng) | Tách nhỏ presentational components hoặc trích xuất custom hooks ra file riêng cùng thư mục (Co-location). |
+| **RULE-18** | `NO_MAGIC_DIMENSIONS` | 🟡 **WARNING** | Phân tích AST các giá trị arbitrary pixel kích thước | Thay thế arbitrary dimension bằng thang Tailwind chuẩn (`w-full`, `max-w-md`, `h-12`) hoặc token metrics. |
+| **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` và `<span>` thiếu chú thích | Chuyển sang UI Primitives (`Card`, `Page`) hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+
+```bash
+# Lệnh kiểm toán tĩnh toàn diện cấu trúc & quy chuẩn
+node client/scripts/audit-conventions.mjs
+
+# Lệnh kiểm tra vòng lặp phụ thuộc (Circular Dependencies)
+npx madge --circular client/src
+```

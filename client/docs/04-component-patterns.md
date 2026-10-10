@@ -2,9 +2,10 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 2.0 (Chuẩn hóa toàn diện qua `/grill-me` — Enterprise Pattern Suite)  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
 > **Áp dụng cho:** Toàn bộ UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
-> **Trạng thái:** Bắt buộc tuân thủ (Strict Mandatory)
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
 
 ---
 
@@ -16,7 +17,8 @@
 5. [Pattern 4: Polymorphic Component Pattern (Thành Phần Đa Hình với `as` Prop)](#5-pattern-4-polymorphic-component-pattern-thành-phần-đa-hình-với-as-prop)
 6. [Pattern 5: Controlled vs Uncontrolled Primitive Wrappers](#6-pattern-5-controlled-vs-uncontrolled-primitive-wrappers)
 7. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#7-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-8. [Checklist 8 Điểm Đánh Giá Component Pattern Trước Khi Mở PR](#8-checklist-8-điểm-đánh-giá-component-pattern-trước-khi-mở-pr)
+8. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#8-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
+9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -262,7 +264,7 @@ export const StudentsView = forwardRef<HTMLElement, StudentsViewProps>(
       return (
         <section ref={ref} className="space-y-4" aria-busy="true" aria-label="Đang tải danh sách học viên">
           <Skeleton className="h-10 w-48 rounded-xl" />
-          {/* exception-nonsemantic: Multi-column grid skeleton container */}
+          {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Multi-column grid skeleton container] */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Skeleton className="h-40 rounded-2xl" />
             <Skeleton className="h-40 rounded-2xl" />
@@ -591,15 +593,38 @@ SafeInput.displayName = 'SafeInput'
 
 ---
 
-## 8. Checklist 8 Điểm Đánh Giá Component Pattern Trước Khi Mở PR
+## 8. Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR
 
-Mọi Pull Request bổ sung hoặc tái cấu trúc component phải vượt qua 8 tiêu chí kiểm tra:
+Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc phải đối soát định lượng theo 8 tiêu chí kiểm tra:
 
-- [ ] **1. Tách biệt Trách nhiệm**: Smart Container và Dumb Presentational View đã được phân chia rõ ràng chưa?
-- [ ] **2. Tháp Ngữ Nghĩa**: Toàn bộ các thẻ trong View có tuân thủ 100% semantic tags (`<article>`, `<section>`, `<header>`, `<footer>`, `<nav>`) không?
-- [ ] **3. Cấm Thẻ Raw**: Không chứa bất kỳ thẻ `<button>`, `<a>`, `<form>` raw nào trong View cấp cao.
-- [ ] **4. Compound Context**: Các sub-components có kiểm tra context guard ném lỗi rõ ràng khi dùng ngoài Provider không?
-- [ ] **5. Cách ly Bắt lỗi**: Các widget độc lập hoặc biểu đồ có được bọc trong `WidgetErrorBoundary` không?
-- [ ] **6. Type-Safe Polymorphic**: Có sử dụng đúng generic types cho `as` prop mà không dùng `: any` không?
-- [ ] **7. ForwardRef & DisplayName**: Toàn bộ primitives có `forwardRef` và khai báo `displayName` đầy đủ không?
-- [ ] **8. Controlled Input Guard**: Các input có xử lý fallback `value ?? ''` để ngăn ngừa warning chuyển trạng thái không?
+| STT | Tiêu Chí Đánh Giá Pattern | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **1** | **Tách Biệt Container / Presentational** | Tiêu chuẩn 19 | Container chịu trách nhiệm server state & routing; Presentational nhận 100% dữ liệu qua props. | Code Review kiến trúc component | Bắt buộc |
+| **2** | **Tháp Ngữ Nghĩa Semantic** | Tiêu chuẩn 01 | Toàn bộ view cấp cao dùng thẻ ngữ nghĩa (`<article>`, `<section>`, `<header>`, `<footer>`). | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **3** | **Cấm Thẻ Native Tương Tác Trần** | Tiêu chuẩn 02 | Tuyệt đối không dùng `<button>`, `<form>` native ngoài UI Primitives. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **4** | **Compound Context Guard** | Tiêu chuẩn 13 | Sub-components của Compound Pattern ném error rõ ràng khi dùng ngoài Provider (`useContext`). | Unit test context guard | Bắt buộc |
+| **5** | **Cách Ly Bắt Lỗi 3 Cấp** | Tiêu chuẩn 13 | Mọi widget độc lập (chart, floating chat, calendar) bọc trong `WidgetErrorBoundary`. | Code Review fault isolation | Bắt buộc |
+| **6** | **Type-Safe Polymorphic (`as` Prop)** | Tiêu chuẩn 11 | Định nghĩa polymorphic type an toàn qua generics; tuyệt đối không dùng `: any` hay `as any`. | `npm run type-check` | Bắt buộc |
+| **7** | **ForwardRef & DisplayName** | Tiêu chuẩn 15 | 100% UI primitives dùng `React.forwardRef` và gán `displayName` phục vụ React DevTools. | Code Review UI Primitives | Bắt buộc |
+| **8** | **Controlled Input Guard** | Tiêu chuẩn 10 | Bắt buộc gán fallback `value ?? ''` cho text inputs để ngăn ngừa cảnh báo uncontrolled sang controlled. | Component test suites | Bắt buộc |
+
+---
+
+## 9. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các pattern thông qua script kiểm toán tĩnh:
+
+| Mã Rule | Tên Quy Tắc Kiểm Toán | Loại Vi Phạm | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
+| :---: | :--- | :---: | :--- | :--- |
+| **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Button>`, `<SubmitButton>` hoặc `<ButtonLink>`. |
+| **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` và `<span>` thiếu chú thích | Chuyển sang UI Primitives (`Card`, `Page`) hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+| **RULE-15** | `FORWARD_REF_REQUIRED` | 🟡 **WARNING** | Kiểm tra xuất khẩu UI Primitives thiếu `forwardRef` | Bọc component bằng `React.forwardRef` và khai báo `Component.displayName`. |
+| **RULE-11** | `NO_EXPLICIT_ANY` | 🔴 **ERROR** | Quét kiểu dữ liệu `: any` hoặc `as any` | Thay thế bằng Generic Types hoặc Union Types chặt chẽ. |
+
+```bash
+# Lệnh kiểm toán tĩnh toàn diện các pattern và quy chuẩn
+node client/scripts/audit-conventions.mjs
+
+# Lệnh kiểm tra type safety cho toàn bộ component
+npm run type-check
+```

@@ -44,6 +44,7 @@
    - [4.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)](#42-bộ-lọc-ngữ-cảnh-bảo-toàn-số-dòng-line-preserving-masking)
    - [4.3. Cơ Chế Baseline Snapshot & Boy Scout Rule (Per-Rule, Per-File)](#43-cơ-chế-baseline-snapshot--boy-scout-rule-per-rule-per-file)
    - [4.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper](#44-hướng-dẫn-vận-hành-cli--ci-gatekeeper)
+5. [Bảng Checklist Định Lượng 19 Tiêu Chuẩn Trước Khi Mở PR](#5-bảng-checklist-định-lượng-19-tiêu-chuẩn-trước-khi-mở-pr)
 
 ---
 
@@ -714,7 +715,7 @@ export function GoodTrainerFilterBar() {
         <h3 className="text-sm font-semibold text-white">Chuyên môn</h3>
       </header>
 
-      {/* exception-nonsemantic: Thanh ngang flex chứa các nút chuyển tab chuyên môn */}
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Thanh ngang flex chứa các nút chuyển tab chuyên môn] */}
       <div className="mt-3 flex gap-2 flex-wrap">
         <Button
           variant={currentSpecialty === 'all' ? 'primary' : 'outline-white'}
@@ -1908,7 +1909,7 @@ export interface TagChipProps extends HTMLAttributes<HTMLSpanElement> {
 export const TagChip = forwardRef<HTMLSpanElement, TagChipProps>(
   ({ label, tone = 'default', className, ...props }, ref) => {
     return (
-      {/* exception-nonsemantic: TagChip primitive sử dụng span làm inline-block badge container */}
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [TagChip primitive sử dụng span làm inline-block badge container] */}
       <span
         ref={ref}
         role="status"
@@ -2532,7 +2533,7 @@ export function MultiStepRegistrationWizard() {
               Quay lại
             </Button>
           ) : (
-            {/* exception-nonsemantic: Placeholder spacer giữ căn lề justify-between của footer */}
+            {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Placeholder spacer giữ căn lề justify-between của footer] */}
             <span aria-hidden="true" />
           )}
 
@@ -2700,3 +2701,32 @@ node client/scripts/audit-conventions.mjs --rule=NO_MAGIC_DIMENSIONS
 # 5. Quét chỉ trên một thư mục hoặc file cụ thể
 node client/scripts/audit-conventions.mjs --path=src/components/ui
 ```
+
+---
+
+## 5. Bảng Checklist Định Lượng 19 Tiêu Chuẩn Trước Khi Mở PR
+
+Bảng đối soát 19 tiêu chuẩn phục vụ Developer tự kiểm tra và Tech Lead / Reviewer đối soát nhanh trước khi merge:
+
+| STT | Tiêu Chuẩn Lập Trình | Mã Rule Script CI | Tiêu Chí Kiểm Tra Cụ Thể | Lệnh CLI Kiểm Tra Nhanh | Mức Độ |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **01** | **Semantic HTML First** | `NO_RAW_INTERACTIVE_ELEMENTS` | Cấm `<button>`, `<a>`, `<form>` trần trên page; thay bằng Primitive UI. | `node client/scripts/audit-conventions.mjs --rule=NO_RAW_INTERACTIVE_ELEMENTS` | `STRICT` |
+| **02** | **Quản Trị Ngoại Lệ** | `NO_NONSEMANTIC_TAGS` | Mọi thẻ `<div>`, `<span>` ngoài UI Primitives bắt buộc có comment `rogym-convention-exempt`. | `node client/scripts/audit-conventions.mjs --rule=NO_NONSEMANTIC_TAGS` | `STRICT` |
+| **03** | **Primitive Boundary** | `PRIMITIVE_BOUNDARY` | Chỉ `components/ui/` và `shared/` được chứa thẻ tương tác gốc. | Code Review | `STRICT` |
+| **04** | **Memoization Tỉnh Táo** | `SENSIBLE_MEMOIZATION` | Cấm `useMemo`/`useCallback` cho chuỗi/boolean đơn giản hoặc mảng < 500 items. | Code Review | `STRICT` |
+| **05** | **Server State React Query** | `NO_EFFECT_FETCH` | 100% Server State qua TanStack Query v5 & `queryKeys` factory; cấm fetch trong `useEffect`. | `node client/scripts/audit-conventions.mjs --rule=NO_EFFECT_FETCH` | `STRICT` |
+| **06** | **Global State Zustand** | `ZUSTAND_ATOMIC_SELECTORS` | 100% lệnh đọc store dùng Atomic Selectors `useStore(s => s.field)` hoặc `useShallow`. | Code Review | `STRICT` |
+| **07** | **URL State First** | `URL_STATE_FIRST` | Phân trang, tab, search query, filter đồng bộ 2 chiều vào `useSearchParams`. | Code Review | `STRICT` |
+| **08** | **Design Tokens 100% HEX** | `STRICT_HEX_COLORS` | 100% mã màu trong `styles/` dùng HEX (6/8-digit); cấm `rgba`, `color-mix`, `#fff`. | `node client/scripts/audit-conventions.mjs --rule=STRICT_HEX_COLORS` | `STRICT` |
+| **09** | **Tailwind Utility Clean** | `NO_RAW_COLORS_IN_JSX` | Cấm mã màu thô (HEX/RGB) trong JSX; cấm arbitrary pixel dimensions `w-[320px]`. | `node client/scripts/audit-conventions.mjs --rule=NO_RAW_COLORS_IN_JSX` | `STRICT` |
+| **10** | **Form Architecture** | `FORM_PRIMITIVE_TRIO` | Bắt buộc bọc bằng `<Form noValidate>`, dùng `<FormField>` và `<SubmitButton>`. | Code Review | `STRICT` |
+| **11** | **Type Safety TypeScript** | `NO_EXPLICIT_ANY` | Cấm hoàn toàn `: any`, `as any`, `<any>`; kiểu dữ liệu tường minh 100%. | `npm --prefix client run type-check` | `STRICT` |
+| **12** | **Accessibility First (a11y)** | `A11Y_FIRST_RULE` | Input có label nối id; icon button có `aria-label`; ảnh có `alt`; đạt W3C ARIA APG. | Vitest RTL Tests | `STRICT` |
+| **13** | **Error Boundary Phân Cấp** | `ERROR_BOUNDARY_HIERARCHY` | Widget độc lập có Error Boundary riêng; API errors hiển thị toast hoặc alert. | Code Review | `STRICT` |
+| **14** | **Clean Code & Khử Rác** | `NO_CONSOLE_LOG` | Cấm commit `console.log`, debugger hay code comment thừa trong codebase. | `node client/scripts/audit-conventions.mjs --rule=NO_CONSOLE_LOG` | `STRICT` |
+| **15** | **ForwardRef & DisplayName** | `FORWARD_REF_DISPLAY_NAME` | Mọi UI Primitive component bọc `forwardRef` bắt buộc có `displayName`. | `node client/scripts/audit-conventions.mjs --rule=FORWARD_REF_DISPLAY_NAME` | `STRICT` |
+| **16** | **Test-Driven a11y (Vitest)** | `VITEST_ACCESSIBLE_QUERIES` | Test theo vai trò người dùng (`getByRole`, `getByLabelText`); cấm lạm dụng `getByTestId`. | `npm --prefix client test -- --run` | `STRICT` |
+| **17** | **Giới Hạn File Size & JSX** | `FILE_SIZE_LIMIT` | File `.tsx` <= 250 dòng vật lý; JSX depth <= 4; prop drilling <= 2; cấm falsy leakage. | `node client/scripts/audit-conventions.mjs --rule=FILE_SIZE_LIMIT` | `WARNING` |
+| **18** | **Anti-Magic Values & Thang Đo**| `NO_MAGIC_DIMENSIONS` | Cấm arbitrary pixel dimensions; thang 5 tầng Z-index (`z-0` -> `z-100`); duration chuẩn. | `node client/scripts/audit-conventions.mjs --rule=NO_MAGIC_DIMENSIONS` | `WARNING` |
+| **19** | **Pure Render & Immutability** | `PURE_RENDER_IMMUTABILITY` | Render body là pure function; immutability tuyệt đối; đối xứng naming `on*`/`handle*`. | Code Review + DoD | `STRICT` |
+

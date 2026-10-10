@@ -2,10 +2,11 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 2.0 (Chuẩn hóa toàn diện qua `/grill-me` — Enterprise Testing & Quality Assurance Suite)  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
 > **Phạm vi kỹ thuật:** Vitest 2.1, React Testing Library 16.1, `@testing-library/user-event` 14.5, JSDOM 25.0, TanStack Query v5, Zustand 4.5  
 > **Áp dụng cho:** Toàn bộ test suites (`*.test.ts`, `*.test.tsx`) trên UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), Pages (`src/pages/`), Hooks, Stores và Services  
-> **Trạng thái:** Bắt buộc tuân thủ (Strict Mandatory) — Nguồn chân lý định hướng refactor toàn bộ frontend
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory) — Nguồn chân lý định hướng refactor toàn bộ frontend
 
 ---
 
@@ -32,7 +33,8 @@
 7. [Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 8 Tiêu Chí)](#7-đo-lường-độ-phủ-coverage--pr-definition-of-done-dod-8-tiêu-chí)
    - [Ngưỡng Coverage V8 Bắt Buộc](#ngưỡng-coverage-v8-bắt-buộc)
    - [Bảng 8 Tiêu Chí Definition of Done Bắt Buộc](#bảng-8-tiêu-chí-definition-of-done-bắt-buộc)
-8. [Checklist 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR](#8-checklist-10-điểm-tự-đánh-giá-test-suite-trước-khi-mở-pr)
+8. [Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR](#8-bảng-checklist-định-lượng-10-điểm-tự-đánh-giá-test-suite-trước-khi-mở-pr)
+9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -565,7 +567,7 @@ Trước khi một Pull Request được phép merge vào nhánh chính (`develo
 | **1** | **Unit & Component Tests Pass** | `npm test` | 100% test suites đạt PASS (0 lỗi, 0 test bị skip không có lý do). |
 | **2** | **TypeScript Zero Errors** | `npm run type-check` | `tsc --noEmit` hoàn thành với 0 lỗi; cấm dùng kiểu `any` (`: any`, `as any`). |
 | **3** | **Tháp Ngữ Nghĩa Semantic** | `audit-conventions.mjs` | Không có thẻ `<button>` hoặc `<form>` raw ngoài `src/components/ui/` và `shared/`. |
-| **4** | **Chú Thích Ngoại Lệ Nonsemantic** | `audit-conventions.mjs` | 100% thẻ `<div>` và `<span>` ngoài UI Primitives bắt buộc có comment `{/* exception-nonsemantic: ... */}`. |
+| **4** | **Chú Thích Ngoại Lệ Nonsemantic** | `audit-conventions.mjs` | 100% thẻ `<div>` và `<span>` ngoài UI Primitives bắt buộc có comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
 | **5** | **Kỷ Luật 100% CSS HEX** | `verify-batch-3.mjs` | 0 mã màu `rgba`, `rgb`, `hsl`, `hsla`, `color-mix` trong toàn bộ file CSS. |
 | **6** | **Accessibility (W3C APG)** | Vitest RTL queries | Mọi control tương tác đều có accessible name; form field liên kết chặt chẽ `label/id`. |
 | **7** | **Clean Code Hygiene** | `npm run lint` & audit | Không còn lệnh `console.log` sót lại; không dùng `dangerouslySetInnerHTML`. |
@@ -573,17 +575,32 @@ Trước khi một Pull Request được phép merge vào nhánh chính (`develo
 
 ---
 
-## 8. Checklist 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR
+## 8. Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR
 
-Lập trình viên tự rà soát file test `*.test.tsx` mới theo 10 câu hỏi kiểm tra sau:
+Trước khi gửi Pull Request liên quan đến kiểm thử hoặc tính năng mới, lập trình viên bắt buộc phải tự đối soát bộ kiểm thử theo bảng định lượng 10 điểm sau:
 
-- [ ] **1. Cô Lập Kiểm Thử**: Tệp test có tự dọn dẹp state và mocks qua `beforeEach(() => { vi.clearAllMocks(); store.clearState(); })` chưa?
-- [ ] **2. Không Mock `useQuery`**: Test component có dùng `renderWithQueryClient` thay vì mock module `@tanstack/react-query` không?
-- [ ] **3. W3C Accessible Role**: Có sử dụng `getByRole` / `findByRole` kèm tùy chọn `name` làm phương thức tìm kiếm chính không?
-- [ ] **4. Không Dùng `data-testid` Bừa Bãi**: Có tránh được `getByTestId` cho các phần tử HTML tiêu chuẩn (button, input, heading) không?
-- [ ] **5. Thao Tác Người Dùng Chuẩn**: Có sử dụng `userEvent.setup()` thay cho `fireEvent` không?
-- [ ] **6. Async Assertions Tường Minh**: Các phần tử trả về từ API có được chờ đợi bằng `await screen.findByRole(...)` không?
-- [ ] **7. Cấm `act()` Thủ Công**: Có đảm bảo KHÔNG có bất kỳ lệnh gọi `act(() => { ... })` thủ công nào trong test không?
-- [ ] **8. Đầy Đủ Luồng Lỗi (Error States)**: Đã viết test case mô phỏng trường hợp API trả về lỗi hoặc mạng ngắt kết nối chưa?
-- [ ] **9. Định Danh Test Case**: Các câu lệnh `it('TC-...')` có tuân thủ đúng chuẩn mã định danh không?
-- [ ] **10. Tốc Độ Chạy**: Toàn bộ tệp test có hoàn thành trong thời gian dưới 2 giây trên môi trường local không?
+| STT | Tiêu Chí Kiểm Tra (Checklist Item) | Quy Chuẩn Tham Chiếu | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **Cô Lập Kiểm Thử** | Test Isolation Protocol | Có `beforeEach` dọn dẹp state và mocks (`vi.clearAllMocks()`, store resets); 100% test độc lập. | Code review & test runner | Bắt buộc |
+| **2** | **Không Mock `useQuery`** | Mocking Boundaries | Dùng `renderWithQueryClient` thay vì mock module `@tanstack/react-query`. | `grep -rn "vi.mock('@tanstack" src/` (kết quả 0) | Bắt buộc |
+| **3** | **W3C Accessible Role** | Query Priority Matrix | Sử dụng `getByRole` / `findByRole` kèm tùy chọn `name` làm phương thức tìm kiếm chính (Bậc 1). | Code review RTL queries | Bắt buộc |
+| **4** | **Hạn Chế Tuyệt Đối `data-testid`** | Non-semantic Test Ban | Không dùng `getByTestId` cho nút, input, heading; chỉ dùng cho Recharts SVG/Canvas kèm comment ngoại lệ. | Code review RTL queries | Bắt buộc |
+| **5** | **Thao Tác Người Dùng Chuẩn** | User Interaction Fidelity | 100% tương tác click/gõ phím dùng `userEvent.setup()` thay cho `fireEvent`. | `grep -rn "fireEvent" src/` (kết quả 0) | Bắt buộc |
+| **6** | **Async Assertions Tường Minh** | Async Timing Rule | Chờ đợi phần tử API bằng `await screen.findByRole(...)`; không dùng callback rỗng `waitFor(() => {})`. | Code review async logic | Bắt buộc |
+| **7** | **Cấm `act()` Thủ Công** | React 18 Concurrency Rule | Tuyệt đối 0 lệnh gọi thủ công `act(() => { ... })` trong file test. | `grep -rn "act(" src/**/*.test.tsx` (kết quả 0) | Bắt buộc |
+| **8** | **Đầy Đủ Luồng Lỗi (Error UX)** | Full State Coverage | Tối thiểu 1 test case cho trạng thái tải (`isLoading`) và 1 test case cho lỗi mạng (`isError` / `role="alert"`). | Test suite inspection | Bắt buộc |
+| **9** | **Định Danh Test Case Chuẩn** | TC Naming Symmetry | 100% câu lệnh `it(...)` tuân thủ định dạng chuẩn `it('TC-[MODULE]-[INDEX]: description', ...)`. | Test report regex review | Bắt buộc |
+| **10** | **Tốc Độ Chạy & Coverage** | V8 Quality Thresholds | Suite chạy dưới 2 giây trên local; đạt ngưỡng Statements $\ge 90\%$, Branches $\ge 85\%$. | `npm run test:coverage` | Bắt buộc |
+
+---
+
+## 9. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Hệ thống CI Gatekeeper kiểm soát việc thực thi kiểm thử và quy chuẩn chất lượng thông qua:
+
+| Mã Kiểm Toán | Loại Kiểm Tra | Ngưỡng Bắt Buộc | Lệnh Thực Thi Trong Pipeline CI | Hành Động Khi Thất Bại |
+| :---: | :--- | :--- | :--- | :--- |
+| **TEST_RUNNER** | Unit & Integration Tests | 100% PASS (0 thất bại) | `npm test` | Chặn merge PR; kiểm tra logs và sửa lỗi test case thất bại. |
+| **COVERAGE_GATE** | Độ phủ V8 Engine | Statements $\ge 90\%$, Branches $\ge 85\%$ | `npm run test:coverage` | Bổ sung test cases cho các nhánh điều kiện `if/else` còn thiếu. |
+| **CONVENTIONS_GATE**| Kiểm toán tĩnh 19 Rules | 0 Errors trên toàn dự án | `node client/scripts/audit-conventions.mjs` | Khắc phục vi phạm quy chuẩn theo mã lỗi trước khi commit. |
+| **TYPE_CHECK** | TypeScript Type Safety | 0 Errors, 0 `any` | `npm run type-check` | Khai báo kiểu tường minh cho toàn bộ props, return values và state. |

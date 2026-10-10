@@ -2,9 +2,10 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 3.0 (Enterprise Design System & Water-Tight Styling Guide — Phase B V1.2.0)  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
 > **Áp dụng cho:** Toàn bộ CSS Stylesheets (`src/styles/`), UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
-> **Trạng thái:** Bắt buộc tuân thủ (Strict Mandatory) — Nguồn chân lý định hướng refactor toàn bộ frontend
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory) — Nguồn chân lý định hướng styling toàn bộ frontend
 
 ---
 
@@ -38,7 +39,8 @@
    - [Tối Ưu Trải Nghiệm LINE In-App Browser (Safe Area Insets)](#tối-ưu-trải-nghiệm-line-in-app-browser-safe-area-insets)
    - [Công Thức Dark Glassmorphism Chuẩn RoGym](#công-thức-dark-glassmorphism-chuẩn-rogym)
 7. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#7-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-8. [Checklist 8 Điểm Review Styling Trước Khi Mở PR](#8-checklist-8-điểm-review-styling-trước-khi-mở-pr)
+8. [Bảng Checklist Định Lượng 8 Điểm Review Styling Trước Khi Mở PR](#8-bảng-checklist-định-lượng-8-điểm-review-styling-trước-khi-mở-pr)
+9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -600,15 +602,39 @@ Hiệu ứng Dark Glassmorphism là điểm nhấn thị giác quan trọng nh�
 
 ---
 
-## 8. Checklist 8 Điểm Review Styling Trước Khi Mở PR
+## 8. Bảng Checklist Định Lượng 8 Điểm Review Styling Trước Khi Mở PR
 
-Trước khi tạo Pull Request liên quan đến giao diện người dùng, lập trình viên và người đánh giá bắt buộc phải kiểm tra đối soát đủ 8 tiêu chí sau:
+Trước khi tạo Pull Request liên quan đến giao diện người dùng, lập trình viên và người đánh giá bắt buộc phải kiểm tra đối soát đủ 8 tiêu chí định lượng sau:
 
-- [ ] **1. Kỷ Luật 100% HEX Trong CSS**: Toàn bộ thuộc tính màu sắc trong các file CSS mới hoặc sửa đổi chỉ dùng mã HEX 6 ký tự hoặc 8 ký tự (Tuyệt đối 0 `rgba`, `hsla`, `color-mix`).
-- [ ] **2. Tra Cứu Đúng Biến `--rogym-*`**: Toàn bộ màu sắc, bán kính viền, font chữ đều sử dụng biến CSS token chuẩn từ [`tokens.css`](../src/styles/tokens.css).
-- [ ] **3. Cấm Hardcode HEX Trong JSX**: Không có bất kỳ class nào dạng `bg-[#...]` hay `text-[#...]` hardcode tự do trong file `.tsx`.
-- [ ] **4. Tuân Thủ Tháp Ngữ Nghĩa Semantic**: Toàn bộ các khối layout đều dùng UI Primitives (`Card`, `Page`) hoặc thẻ ngữ nghĩa HTML5 (`<header>`, `<section>`, `<footer>`). Mọi `<div>` hoặc `<span>` bắt buộc có comment `{/* exception-nonsemantic: ... */}`.
-- [ ] **5. Touch Target Đạt Chuẩn $\ge 44\text{px}$**: Mọi nút bấm, icon bấm được trên di động đều có kích thước tối thiểu $44 \times 44\text{px}$.
-- [ ] **6. Chuẩn Mobile-First Cho LINE LIFF**: Bố cục hiển thị hoàn hảo ở độ phân giải 375px mà không bị tràn ngang (Horizontal overflow); có xử lý `safe-area-inset-bottom`.
-- [ ] **7. Chuẩn BEM Trong Stylesheet**: Các file CSS trong `src/styles/components/` tuân thủ đúng định dạng `.rogym-[block]__[element]--[modifier]` và `.is-[state]`.
-- [ ] **8. Đồng Bộ Hóa TypeScript**: Nếu có sử dụng màu sắc trong biểu đồ Recharts hoặc Canvas, bắt buộc import từ `TOKEN_COLORS` trong [`token-values.ts`](../src/styles/token-values.ts).
+| STT | Tiêu Chí Kiểm Tra (Checklist Item) | Quy Chuẩn Tham Chiếu | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **Kỷ Luật 100% HEX Trong CSS** | Rule 01: `NO_NON_HEX_CSS` | 100% thuộc tính màu sắc dùng HEX 6 hoặc 8 ký tự; 0 `rgba`, `hsla`, `color-mix`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **2** | **Tra Cứu Đúng Biến `--rogym-*`** | [`tokens.css`](../src/styles/tokens.css) | 100% màu sắc, bán kính viền, font chữ đều dùng biến CSS token chuẩn. | Code review & VS Code CSS intellisense | Bắt buộc |
+| **3** | **Cấm Hardcode HEX Trong JSX** | Rule 06: `NO_RAW_HEX_IN_JSX` | Tuyệt đối 0 class dạng `bg-[#...]` hay `text-[#...]` hardcode tùy ý trong `.tsx`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **4** | **Tuân Thủ Tháp Ngữ Nghĩa Semantic** | Rule 03: `NO_NONSEMANTIC_TAGS` | Dùng UI Primitives (`Card`, `Page`) hoặc thẻ HTML5. Mọi `<div>`/`<span>` có comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **5** | **Touch Target Đạt Chuẩn $\ge 44\text{px}$** | WCAG 2.1 AA Touch Target | Mọi nút bấm, icon bấm được trên di động có kích thước tối thiểu $44 \times 44\text{px}$. | Chrome DevTools Device Mode inspect | Bắt buộc |
+| **6** | **Chuẩn Mobile-First Cho LINE LIFF** | Mobile-First Breakpoints | Hiển thị hoàn hảo ở viewport 375px không tràn ngang; có `safe-area-inset-bottom`. | DevTools responsive testing 375px | Bắt buộc |
+| **7** | **Chuẩn BEM Trong Stylesheet** | BEM Naming Convention | Stylesheets tại `src/styles/components/` tuân thủ `.rogym-[block]__[elem]--[mod]` và `.is-[state]`. | Linter & Code review | Bắt buộc |
+| **8** | **Đồng Bộ Hóa TypeScript** | [`token-values.ts`](../src/styles/token-values.ts) | Màu cho Recharts / Canvas 2D bắt buộc import từ `TOKEN_COLORS`; test chống lệch màu pass. | `npm --prefix client test -- token-values.test.ts --run` | Bắt buộc |
+
+---
+
+## 9. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+
+Hệ thống CI tự động kiểm soát chất lượng styling và token thông qua `node client/scripts/audit-conventions.mjs`:
+
+| Mã Rule Kiểm Toán | Mức Độ | Tên Quy Tắc | Mô Tả & Điều Kiện Bắt Lỗi | Giải Pháp Khắc Phục Chuẩn |
+| :--- | :---: | :--- | :--- | :--- |
+| `NO_NON_HEX_CSS` | 🔴 **ERROR** | Rule 01: 100% Mã Màu HEX Trong CSS | Bắt lỗi bất kỳ file `.css` nào chứa `rgb()`, `rgba()`, `hsl()`, `hsla()`, hoặc `color-mix()`. | Chuyển đổi sang mã HEX 6 ký tự hoặc 8 ký tự theo bảng tra cứu alpha tại Mục 2. |
+| `NO_RAW_HEX_IN_JSX` | 🟡 **WARNING** | Rule 06: Cấm Hardcode HEX Trong JSX | Bắt lỗi các class Tailwind có chứa mã màu hardcode tự ý như `bg-[#...]`, `text-[#...]`, `border-[#...]`. | Thay bằng semantic utility class (`bg-card`, `text-primary`, `border-border`) hoặc biến token. |
+| `NO_MAGIC_Z_INDEX` | 🟡 **WARNING** | Rule 12: Thang Z-Index Hệ Thống | Bắt lỗi các class Z-index tùy ý như `z-[999]`, `z-[1000]`, `z-[9999]`. | Đưa về thang 5 tầng chuẩn: `z-0`, `z-10`, `z-20`, `z-50`, `z-100` (Mục 5.3). |
+| `NO_RAW_SVG_IN_JSX` | 🟡 **WARNING** | Rule 13: Cấm Raw `<svg>` Trên Pages | Bắt lỗi việc nhúng thẻ `<svg>` trực tiếp trong các component thuộc `src/pages/`. | Sử dụng UI Primitive `<Icon>` hoặc Lucide component có `aria-hidden="true"` (Mục 5.4). |
+| `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Rule 03: Kiểm Soát Nonsemantic Tags | Bắt lỗi thẻ `<div>` hoặc `<span>` không có comment miễn trừ chuẩn. | Dùng Primitives hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+
+```bash
+# Lệnh kiểm toán tĩnh hệ thống styling & token
+node client/scripts/audit-conventions.mjs
+
+# Lệnh kiểm tra tính nhất quán giữa tokens.css và token-values.ts
+npm --prefix client test -- src/styles/__tests__/token-values.test.ts --run
+```
