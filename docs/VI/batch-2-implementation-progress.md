@@ -3,9 +3,9 @@
 > **Dự án:** RoGym Management System  
 > **Tài liệu tham chiếu gốc:** [`docs/VI/frontend-conventions-implementation-plan.md`](./frontend-conventions-implementation-plan.md)  
 > **Cổng thông tin quy chuẩn:** [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) | [`client/docs/README.md`](../../client/docs/README.md)  
-> **Phiên bản:** 2.0 (Cập nhật tiến độ sau Sub-phase 2.2)  
+> **Phiên bản:** 2.1 (Cập nhật tiến độ sau Sub-phase 2.3)  
 > **Ngày cập nhật:** 10/10/2026  
-> **Trạng thái tổng thể Batch 2:** ĐANG THỰC HIỆN (Hoàn thành 2/5 Sub-phases — Sẵn sàng cho Sub-phase 2.3)  
+> **Trạng thái tổng thể Batch 2:** ĐANG THỰC HIỆN (Hoàn thành 3/5 Sub-phases — Sẵn sàng cho Sub-phase 2.4a)  
 
 ---
 
@@ -14,8 +14,8 @@
 2. [Chi Tiết Kết Quả Đã Hoàn Thành (Completed Deliverables)](#2-chi-tiết-kết-quả-đã-hoàn-thành-completed-deliverables)
    - [Sub-phase 2.1: Master Portal & Docs Index](#sub-phase-21-master-portal--docs-index)
    - [Sub-phase 2.2: Chuyên Đề 01 - Kiến Trúc & Cấu Trúc Thư Mục](#sub-phase-22-chuyên-đề-01---kiến-trúc--cấu-trúc-thư-mục)
-3. [Kế Hoạch Chi Tiết Các Chặng Tiếp Theo (Upcoming Sub-phases)](#3-kế-hoạch-chi-tiết-các-chặng-tiếp-theo-upcoming-sub-phases)
    - [Sub-phase 2.3: Chuyên Đề 02 - Quản Lý State 4 Lớp](#sub-phase-23-chuyên-đề-02---quản-lý-state-4-lớp)
+3. [Kế Hoạch Chi Tiết Các Chặng Tiếp Theo (Upcoming Sub-phases)](#3-kế-hoạch-chi-tiết-các-chặng-tiếp-theo-upcoming-sub-phases)
    - [Sub-phase 2.4a: Chuyên Đề 03 (Phần 1: Tiêu Chuẩn 1 - 8)](#sub-phase-24a-chuyên-đề-03-phần-1-tiêu-chuẩn-1---8)
    - [Sub-phase 2.4b: Chuyên Đề 03 (Phần 2: Tiêu Chuẩn 9 - 16 & Bảng Ánh Xạ 1-1)](#sub-phase-24b-chuyên-đề-03-phần-2-tiêu-chuẩn-9---16--bảng-ánh-xạ-1-1)
 4. [Cơ Chế Kiểm Tra Tự Động 4 Chiều (`verify-batch-2.mjs`)](#4-cơ-chế-kiểm-tra-tự-động-4-chiều-verify-batch-2mjs)
@@ -29,7 +29,7 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **2.1** | `client/FRONTEND_CONVENTIONS.md`<br>`client/docs/README.md`<br>`client/scripts/verify-batch-2.mjs` | **ĐÃ HOÀN THÀNH**<br>(225 dòng portal, 177 dòng index) | **GATE 2.1 PASS**<br>(Xác nhận qua modal) | Commit `ff80c89`: *docs: complete sub-phase 2.1 master portal and docs index* |
 | **2.2** | `client/docs/01-architecture-and-structure.md` | **ĐÃ HOÀN THÀNH**<br>(526 dòng, 14 mục chi tiết) | **GATE 2.2 PASS**<br>(Xác nhận qua modal) | Sẵn sàng tạo commit cho Sub-phase 2.2 |
-| **2.3** | `client/docs/02-state-management.md` | **CHỜ THỰC HIỆN**<br>(Mô hình 4 State, Derived state) | **GATE 2.3 CHỜ DUYỆT** | Mục tiêu: ~480 dòng, 100% khớp `query-keys.ts` |
+| **2.3** | `client/docs/02-state-management.md` | **ĐÃ HOÀN THÀNH**<br>(830 dòng, 9 mục chuyên sâu) | **GATE 2.3 PASS**<br>(Xác nhận qua modal) | Commit `3ce8c57`: *docs: complete sub-phase 2.3 4-layer state management conventions* |
 | **2.4a**| `client/docs/03-coding-standards.md` (Part 1)| **CHỜ THỰC HIỆN**<br>(Tiêu chuẩn 1 đến 8) | **GATE 2.4a CHỜ DUYỆT**| Mục tiêu: ~500 dòng, khung 4 phần chuẩn |
 | **2.4b**| `client/docs/03-coding-standards.md` (Part 2)| **CHỜ THỰC HIỆN**<br>(Tiêu chuẩn 9-16 + Bảng 1-1) | **FINAL GATE 2 CHỜ DUYỆT**| Nghiệm thu toàn diện Batch 2 |
 
@@ -59,6 +59,23 @@
   9. *Kiểm soát vòng lặp phụ thuộc (Circular Dependencies Guard).*
   10. *Tích hợp Router Lazy Loading:* Chuẩn mực nạp động qua `React.lazy()` và fallback `Suspense` hỗ trợ W3C ARIA (`role="status"`, `aria-busy="true"`).
 - **Kết quả nghiệm thu:** `node client/scripts/verify-batch-2.mjs --step 2.2` đạt PASS (0 lỗi), `npm run build` client thành công 100%.
+
+### Sub-phase 2.3: Chuyên Đề 02 - Quản Lý State 4 Lớp
+- **File hoàn thiện:** [`client/docs/02-state-management.md`](../../client/docs/02-state-management.md) (830 dòng).
+- **Nội dung chuyên sâu đã tích hợp:**
+  1. *Triết lý Data Ownership Separation & Cơ sở tham chiếu:* TkDodo's Practical React Query, React.dev (You Might Not Need An Effect), Zustand Documentation.
+  2. *Mô hình 4 Lớp State:* Server State (TanStack Query v5), Global Client State (Zustand), URL State (`useSearchParams`), Local UI State (`useState`, `useReducer`).
+  3. *Bảng ma trận 6 tiêu chí phân định trách nhiệm 4 lớp state (bao gồm Chiến lược xử lý & phục hồi khi lỗi).*
+  4. *Đặc tả kỹ thuật chuyên sâu:*
+     - Server State: `staleTime` vs `gcTime`, `isLoading` vs `isFetching`, chiến lược Invalidation với Query Key Factory tập trung.
+     - Xử lý lỗi phân cấp: Global QueryCache onError, Route vs Widget Error Boundaries với `<QueryErrorResetBoundary>`.
+     - Global Client State: Zustand `persist` kết hợp whitelist `partialize`, vòng đời Hydration `hasHydrated` ngăn FOUC, và cơ chế `onLogout` listener độc lập tránh Circular Dependency.
+  5. *State Decision Tree mở rộng:* Sơ đồ Mermaid hỗ trợ nhánh Realtime WebSocket Pipeline và Multi-step Wizard Form draft state kèm Bộ 6 câu hỏi vàng định vị State.
+  6. *Nguyên tắc Derived State ("Compute, Don't Duplicate"):* Phân tích 3 anti-patterns kinh điển của `useEffect` (Props Mirroring, Chaining Effects, Resetting State on prop change), bảng quy tắc định lượng Render trực tiếp vs `useMemo`, và kỹ thuật reset state tự nhiên bằng React Key.
+  7. *Case Study Thực Chiến Đa Tầng:* Luồng `PackagePaymentFlow` tích hợp ĐỦ 4 LỚP trong màn hình thực tế, tuân thủ 100% Semantic HTML (`Card as="section"`, `Form`, `SubmitButton`, `Button`, `Badge`) và Query Key Factory.
+  8. *Bảng ma trận đối sánh 6 cặp Anti-patterns vs Chuẩn mực RoGym.*
+  9. *Checklist 10 Tiêu Chuẩn State Management trước khi mở PR.*
+- **Kết quả nghiệm thu:** `node client/scripts/verify-batch-2.mjs --step 2.3` đạt PASS (0 lỗi, 830 dòng), `npm run build` client thành công 100%.
 
 ---
 
