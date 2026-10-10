@@ -229,11 +229,13 @@ for (const key of targetKeys) {
               totalErrors++
             }
             // Cấm <div> hoặc <span> trần không có comment exception
-            if ((/<div[\s>]/.test(cline) || /<span[\s>]/.test(cline)) && !cline.includes('exception-nonsemantic')) {
+            const hasExemptionComment = cline.includes('exception-nonsemantic') || cline.includes('rogym-convention-exempt')
+            if ((/<div[\s>]/.test(cline) || /<span[\s>]/.test(cline)) && !hasExemptionComment) {
               const prevLine = idx > 0 ? codeLines[idx - 1] : ''
-              if (!prevLine.includes('exception-nonsemantic')) {
+              const prevHasExemption = prevLine.includes('exception-nonsemantic') || prevLine.includes('rogym-convention-exempt')
+              if (!prevHasExemption) {
                 antiPatternCount++
-                fileIssues.push(`Dòng ${idx + 1}: Dùng <div>/<span> thiếu comment exception-nonsemantic: "${cline.trim().slice(0, 45)}"`)
+                fileIssues.push(`Dòng ${idx + 1}: Dùng <div>/<span> thiếu comment exception: "${cline.trim().slice(0, 45)}"`)
                 totalErrors++
               }
             }

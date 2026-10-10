@@ -304,3 +304,12 @@ export {
   type SkeletonTextProps,
   type SkeletonCircleProps,
 } from './Skeleton'
+
+// Icons & Graphics
+export {
+  Icon,
+  type IconProps,
+  type IconSize,
+  type IconTone,
+} from './Icon'
+

@@ -2,7 +2,7 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 2.0 (Chuẩn hóa toàn diện qua `/grill-me` — Enterprise Design System & Styling Guide)  
+> **Phiên bản:** 3.0 (Enterprise Design System & Water-Tight Styling Guide — Phase B V1.2.0)  
 > **Áp dụng cho:** Toàn bộ CSS Stylesheets (`src/styles/`), UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
 > **Trạng thái:** Bắt buộc tuân thủ (Strict Mandatory) — Nguồn chân lý định hướng refactor toàn bộ frontend
 
@@ -21,7 +21,7 @@
    - [Nhóm 5: Shadows & Glow Effects (Độ Đổ Bóng & Hiệu Ứng Phát Sáng)](#nhóm-5-shadows--glow-effects-độ-đổ-bóng--hiệu-ứng-phát-sáng)
    - [Nhóm 6: Typography Fonts, Motion Timing & Layout Metrics](#nhóm-6-typography-fonts-motion-timing--layout-metrics)
    - [Nhóm 7: Semantic Aliases (Ánh Xạ Chuẩn Radix & Shadcn)](#nhóm-7-semantic-aliases-ánh-xạ-chuẩn-radix--shadcn)
-   - [Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`)](#đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests)
+   - [3.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động](#38-đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests--chống-lệch-màu-tự-động)
 4. [Kiến Trúc Đặt Tên BEM (Block Element Modifier) & State Classes](#4-kiến-trúc-đặt-tên-bem-block-element-modifier--state-classes)
    - [Cấu Trúc Cú Pháp BEM Doanh Nghiệp](#cấu-trúc-cú-pháp-bem-doanh-nghiệp)
    - [Phân Tách Modifier Tĩnh vs State Động](#phân-tách-modifier-tĩnh-vs-state-động)
@@ -29,6 +29,9 @@
 5. [Mô Hình Hybrid Semantic Token Utility Với Tailwind CSS 3.4](#5-mô-hình-hybrid-semantic-token-utility-với-tailwind-css-34)
    - [Nguyên Tắc Ánh Xạ Semantic Utilities](#nguyên-tắc-ánh-xạ-semantic-utilities)
    - [Cấm Tuyệt Đối Hardcode Mã Màu Hex Tùy Ý Trong JSX](#cấm-tuyệt-đối-hardcode-mã-màu-hex-tùy-ý-trong-jsx)
+   - [5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (Z-Index Scale)](#53-chuẩn-hóa-thang-5-tầng-z-index-hệ-thống-z-index-scale)
+   - [5.4. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide](#54-đóng-gói-ui-primitive-icon-chuẩn-doanh-nghiệp--tích-hợp-lucide)
+   - [5.5. Chuẩn Hóa Transitions & Elevation Shadows Hệ Thống](#55-chuẩn-hóa-transitions--elevation-shadows-hệ-thống)
 6. [Phương Pháp Luận Mobile-First & Tối Ưu Cho LINE LIFF](#6-phương-pháp-luận-mobile-first--tối-ưu-cho-line-liff)
    - [Hệ Thống Breakpoints & Tư Duy Mobile-First](#hệ-thống-breakpoints--tư-duy-mobile-first)
    - [Tiêu Chuẩn Touch Target Tối Thiểu 44x44px](#tiêu-chuẩn-touch-target-tối-thiểu-44x44px)
@@ -218,21 +221,65 @@ Dưới đây là danh mục toàn bộ **42 CSS Custom Properties** chuẩn đa
 - `--ring: var(--rogym-teal)`
 - `--radius: 0.75rem`
 
-### Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`)
-Khi vẽ biểu đồ (Recharts, Canvas 2D) hoặc xử lý tính toán trong JS, không thể truy cập trực tiếp CSS variables nếu canvas render off-screen. Tệp [`client/src/styles/token-values.ts`](../src/styles/token-values.ts) cung cấp đối tượng hằng số `TOKEN_COLORS` đồng bộ 100% với CSS:
+### 3.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động
+
+Khi vẽ biểu đồ (Recharts, Canvas 2D) hoặc xử lý tính toán trong JS, không thể truy cập trực tiếp CSS variables nếu canvas render off-screen. Tệp [`client/src/styles/token-values.ts`](../src/styles/token-values.ts) đóng vai trò là **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cung cấp đối tượng hằng số `TOKEN_COLORS` đồng bộ 100% với CSS variables từ [`client/src/styles/tokens.css`](../src/styles/tokens.css):
 
 ```typescript
 // Trích xuất từ client/src/styles/token-values.ts
 export const TOKEN_COLORS = {
-  green: '#06c384',           // Khớp --rogym-green
-  teal: '#42e09e',            // Khớp --rogym-teal
-  textSecondary: '#bbcabf',   // Khớp --rogym-text-secondary
-  textMuted: '#8ab89c',       // Khớp --rogym-text-muted
-  bgCard: '#0f1c16',          // Khớp --rogym-bg-card
-  bgBase: '#080e0b',          // Khớp --rogym-bg-base
-  bgElevatedGreen: '#1a3326', // Khớp --rogym-bg-elevated-green
+  // Brand
+  green: '#06c384',           // --rogym-green
+  greenHover: '#08d891',      // --rogym-green-hover
+  teal: '#42e09e',            // --rogym-teal
+  greenDark: '#00492f',       // --rogym-green-dark
+  greenDeeper: '#003d28',     // --rogym-green-deeper
+
+  // Backgrounds
+  bgBase: '#080e0b',          // --rogym-bg-base
+  bgDeep: '#030907',          // --rogym-bg-deep
+  bgDeepAlt: '#040d08',       // --rogym-bg-deep-alt
+  bgCard: '#0f1c16',          // --rogym-bg-card
+  bgCardHover: '#132218',     // --rogym-bg-card-hover
+  bgCardDarker: '#0b1610',    // --rogym-bg-card-darker
+  bgElevated: '#1a2520',      // --rogym-bg-elevated
+  bgElevatedGreen: '#1a3326', // --rogym-bg-elevated-green
+  bgLight: '#ffffff',         // --rogym-bg-light
+  bgGlass: '#0c1611d1',       // --rogym-bg-glass
+
+  // Text
+  textPrimary: '#ffffff',     // --rogym-text-primary
+  textSecondary: '#bbcabf',   // --rogym-text-secondary
+  textMuted: '#8ab89c',       // --rogym-text-muted
+  textDim: '#ffffff73',       // --rogym-text-dim
+  textFaint: '#ffffff40',     // --rogym-text-faint
+  textOnLight: '#0a0f0e',     // --rogym-text-on-light
+  textOnLightMuted: '#00000080', // --rogym-text-on-light-muted
+  error: '#ff6b6b',           // --rogym-error
+
+  // Borders
+  borderSubtle: '#ffffff12',  // --rogym-border-subtle
+  borderSection: '#ffffff0a', // --rogym-border-section
+  borderWhiteDim: '#ffffff1a',// --rogym-border-white-dim
+  borderWhiteButton: '#ffffff73', // --rogym-border-white-button
+  borderWhiteHover: '#ffffff',// --rogym-border-white-hover
+  borderTealDim: '#42e09e1a', // --rogym-border-teal-dim
+  borderTealHover: '#42e09e66'// --rogym-border-teal-hover
 } as const
+
+export const ROGYM_THEME_TOKENS = TOKEN_COLORS
+export type TokenColorKey = keyof typeof TOKEN_COLORS
+
+export function getTokenColor(key: TokenColorKey): string {
+  return TOKEN_COLORS[key]
+}
 ```
+
+#### Cơ Chế Chống Lệch Màu Tự Động (Automated Drift Prevention Test)
+Để loại bỏ hoàn toàn nguy cơ phân kỳ giá trị màu giữa tệp định kiểu CSS và mã JavaScript, dự án trang bị unit test tự động tại [`client/src/styles/__tests__/token-values.test.ts`](../src/styles/__tests__/token-values.test.ts):
+- Test suite tự động đọc nội dung vật lý của `client/src/styles/tokens.css` bằng `fs.readFileSync`.
+- Trích xuất toàn bộ biến `--rogym-*` và ánh xạ đối chiếu 1:1 với từng thuộc tính tương ứng trong `TOKEN_COLORS`.
+- Bất kỳ sự sai khác nào về mã HEX (dù chỉ 1 ký tự) sẽ làm thất bại test suite ngay lập tức trong CI/CD, bảo vệ tính nhất quán tuyệt đối của hệ màu.
 
 ---
 
@@ -351,19 +398,97 @@ Khi truyền props màu cho các thư viện thứ ba không nhận CSS class (v
 ```tsx
 import { TOKEN_COLORS } from '@/styles/token-values'
 
-<Line type="monotone" dataKey="revenue" stroke={TOKEN_COLORS.primary} />
-<Bar dataKey="sessions" fill={TOKEN_COLORS.accent} />
+<Line type="monotone" dataKey="revenue" stroke={TOKEN_COLORS.green} />
+<Bar dataKey="sessions" fill={TOKEN_COLORS.teal} />
 ```
 
-#### Quy Chuẩn Thang Tầng Bậc Z-Index (Z-Index Hierarchy)
-Để ngăn chặn tình trạng "Z-Index War" (các component tranh chấp layer bằng `z-[9999]`), dự án quy chuẩn 5 mức độ z-index phân tầng:
-1. `z-0` / Mặc định: Luồng hiển thị thông thường của DOM.
-2. `z-10`: Sticky headers, floating action buttons cục bộ.
-3. `z-20`: Dropdowns, popovers, autocomplete menus.
-4. `z-50`: Modals, dialogs, drawers, backdrop overlays.
-5. `z-100`: Toast notifications (Sonner), alert banners toàn hệ thống.
+### 5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (Z-Index Scale)
 
-> ❌ **CẤM TUYỆT ĐỐI:** Sử dụng `z-[9999]`, `z-[100]`, `z-[99999]` tùy tiện rải rác.
+Để ngăn chặn triệt để tình trạng "Z-Index War" (các component tự ý tranh chấp layer bằng `z-[9999]` hoặc `z-[1000]`), RoGym quy chuẩn hóa nghiêm ngặt **5 Tầng Z-Index Hệ Thống** được giám sát bởi Rule `NO_MAGIC_Z_INDEX`:
+
+| Tầng Z-Index | Tailwind Class | Giá trị CSS | Phạm Vi Áp Dụng Giao Diện (UI Scope) |
+| :--- | :--- | :---: | :--- |
+| **Tầng 0 (Base)** | `z-0` | `0` | Nội dung văn bản, thẻ card, danh sách, bố cục nền tảng cơ bản của trang. |
+| **Tầng 1 (Sticky)** | `z-10` | `10` | Sticky navigation bar, Floating Action Buttons (FAB), sub-headers, sticky filters. |
+| **Tầng 2 (Dropdown)** | `z-20` | `20` | Menu dropdown, popovers, autocomplete overlays, datepicker popups. |
+| **Tầng 3 (Modal)** | `z-50` | `50` | Modals, dialogs, drawers, bottom sheets, full-screen backdrops. |
+| **Tầng 4 (Notification)**| `z-100` | `100` | Global toasts (Sonner), top-level system tooltips, alert banners cảnh báo hệ thống. |
+
+> ❌ **CẤM TUYỆT ĐỐI:** Sử dụng các giá trị arbitrary như `z-[999]`, `z-[1000]`, `z-[9999]`. Bất kỳ xung đột layer nào đều phải được giải quyết bằng cách đưa component về đúng tầng trong 5 mức độ trên.
+
+### 5.4. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide
+
+Hệ thống cung cấp UI primitive chuẩn mực tại [`client/src/components/ui/Icon.tsx`](../src/components/ui/Icon.tsx) phục vụ nhu cầu render icon đồ họa:
+
+#### 1. Kiến Trúc Type-Safe & Tree-Shakeable
+Component `<Icon>` nhận trực tiếp Lucide component làm prop `icon`, cho phép Vite và Rollup bundler loại bỏ mã thừa (tree-shaking) tối đa:
+
+```tsx
+import React from 'react'
+import type { LucideIcon, LucideProps } from 'lucide-react'
+
+export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type IconTone = 'primary' | 'muted' | 'dim' | 'teal' | 'error' | 'inherit'
+
+export interface IconProps extends Omit<LucideProps, 'size'> {
+  icon: LucideIcon
+  size?: IconSize | number
+  tone?: IconTone
+  label?: string
+}
+```
+
+- **Thang kích thước chuẩn (IconSize):**
+  - `xs`: 14px
+  - `sm`: 16px
+  - `md`: 20px (mặc định)
+  - `lg`: 24px
+  - `xl`: 32px
+- **Hệ thống Tone màu chuẩn (IconTone):**
+  - `primary`: `text-primary` (`#ffffff`)
+  - `muted`: `text-muted-foreground` (`#bbcabf`)
+  - `dim`: `text-dim` (`#ffffff73`)
+  - `teal`: `text-accent` (`#42e09e`)
+  - `error`: `text-destructive` (`#ff6b6b`)
+  - `inherit`: Kế thừa màu của phần tử cha
+
+#### 2. Khả Năng Tiếp Cận Trợ Năng Tự Động (ARIA Accessibility)
+- Mặc định khi không truyền `label`, component tự động gán `aria-hidden="true"` để ẩn khỏi thiết bị đọc màn hình (Screen Reader), bảo vệ người khiếm thị khỏi các thông báo icon rác.
+- Khi truyền `label="Mô tả"`, component tự động gán `aria-label={label}` và bỏ `aria-hidden`.
+
+#### 3. Quy Chuẩn Sử Dụng Trên Pages
+- **Cho phép 2 cách dùng chuẩn:**
+  1. Dùng UI primitive `<Icon>`:
+     ```tsx
+     import { Icon } from '@/components/ui'
+     import { CheckCircle2 } from 'lucide-react'
+
+     <Icon icon={CheckCircle2} size="md" tone="teal" label="Đã hoàn thành" />
+     ```
+  2. Import trực tiếp Lucide icon:
+     ```tsx
+     import { CheckCircle2 } from 'lucide-react'
+
+     <CheckCircle2 className="w-5 h-5 text-accent" aria-hidden="true" />
+     ```
+- ❌ **CẤM TUYỆT ĐỐI:** Nhúng thẻ `<svg>` HTML trần trực tiếp trên các trang ngoài thư mục `ui/` và `shared/` (được giám sát bởi Rule `NO_RAW_SVG_IN_JSX`).
+
+### 5.5. Chuẩn Hóa Transitions & Elevation Shadows Hệ Thống
+
+Để đảm bảo chuyển động mượt mà và bóng đổ tinh tế:
+1. **Thang Motion Timing Chuẩn:**
+   - Cấm arbitrary `duration-[350ms]`.
+   - Bắt buộc dùng:
+     - `duration-150`: Micro-interactions (hover, active tap, button click).
+     - `duration-200`: Standard UI transitions (dropdown toggle, card hover, tab switch).
+     - `duration-300`: Complex overlays (modal open/close, navigation drawer, sheet transition).
+2. **Thang Elevation Shadows Chuẩn:**
+   - Cấm arbitrary shadows `shadow-[0_4px_20px_#000]`.
+   - Sử dụng các lớp utility chuẩn của RoGym:
+     - `shadow-sm`, `shadow-md`, `shadow-lg`
+     - `shadow-primary` (ánh sáng xanh thương hiệu)
+     - `shadow-card` (độ sâu thẻ card nền tối)
+     - `shadow-glass` (hiệu ứng kính mờ glassmorphism)
 
 ---
 

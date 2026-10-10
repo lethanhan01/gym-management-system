@@ -10,10 +10,10 @@
   - ❌ CẤM `<button>` ➔ ✅ BẮT BUỘC dùng `<Button>`, `<SubmitButton>`, hoặc `<BackButton>`.
   - ❌ CẤM `<a href="...">` ➔ ✅ BẮT BUỘC dùng `<ButtonLink to="...">` (nội bộ SPA) hoặc `<ButtonAnchor href="..." target="_blank" rel="noopener noreferrer">` (liên kết ngoài).
   - ❌ CẤM `<form>` ➔ ✅ BẮT BUỘC dùng `<Form onSubmit={handleSubmit} noValidate>`.
-- **TUYỆT ĐỐI CẤM** dùng thẻ non-semantic (`<div>`, `<span>`, `<b>`, `<i>`, `<u>`) thiếu chú thích ngoại lệ:
+- **TUYỆT ĐỐI CẤM** dùng thẻ non-semantic (`<div>`, `<span>`, `<b>`, `<i>`, `<u>`) thiếu chú thích ngoại lệ có cấu trúc:
   - Thay thế bằng thẻ ngữ nghĩa: `<header>`, `<main>`, `<nav>`, `<aside>`, `<section>`, `<article>`, `<footer>`, `<p>`, `<strong>`, `<em>`...
-  - Hoặc UI Primitives: `<Page>`, `<Card as="article">`, `<Card as="section">`, `<Badge>`, `<Separator>`...
-  - **Bắt buộc chú thích nếu dùng div/span**: `{/* exception-nonsemantic: [Lý do kỹ thuật cụ thể] */}` ngay liền kề.
+  - Hoặc UI Primitives: `<Page>`, `<Card as="article">`, `<Card as="section">`, `<Badge>`, `<Separator>`, `<Icon>`...
+  - **Bắt buộc cú pháp ngoại lệ có cấu trúc nếu dùng div/span**: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do kỹ thuật cụ thể] */}` ngay liền kề.
 
 ---
 
@@ -34,12 +34,14 @@
 ## 3. Kiến Trúc Form, State & Clean Code
 
 - **Clean Visual Architecture**:
-  - ❌ CẤM Magic Dimensions / Arbitrary Spacing (`w-[327px]`, `p-[19px]`): Dùng Spacing Scale 8pt (`p-4`, `h-11`).
-  - ❌ CẤM Magic Z-Index (`z-[9999]`, `z-[100]`): Dùng thang phân tầng chuẩn (`z-10`, `z-20`, `z-50`, `z-100`).
-  - ❌ CẤM nhúng raw `<svg>` trực tiếp trên page: Bắt buộc dùng `lucide-react` hoặc `<Icon>`.
+  - ❌ CẤM Magic Dimensions / Arbitrary Spacing (`w-[327px]`, `p-[19px]`): Dùng Spacing Scale 8pt (`p-4`, `h-11`) hoặc layout variables.
+  - ❌ CẤM Magic Z-Index (`z-[9999]`, `z-[100]`): Dùng thang 5 tầng chuẩn (`z-0`, `z-10`, `z-20`, `z-50`, `z-100`).
+  - ❌ CẤM nhúng raw `<svg>` trực tiếp trên page: Bắt buộc dùng `lucide-react` hoặc UI primitive `<Icon>`.
   - ❌ CẤM hardcode URL API (`/api/v1/...`): Bắt buộc gọi qua Services và custom Query hooks.
+  - ❌ CẤM Falsy leakage (`items.length && <Component />`): Bắt buộc viết `{items.length > 0 ? <Component /> : null}`.
+  - ⚠️ Giới hạn File Size: File component `.tsx` tối đa 250 dòng vật lý; JSX nesting depth <= 4, prop drilling <= 2.
 - **Form**: Dùng bộ ba `<Form>`, `<FormField>`, `<SubmitButton>`. Tích hợp xóa lỗi khi người dùng gõ phím (On-input Error Clearing).
-- **Server State**: Bắt buộc dùng TanStack Query v5 kết hợp factory `@/lib/query-keys`. Cấm fetch API trực tiếp trong `useEffect`.
+- **Server State**: Bắt buộc dùng TanStack Query v5 kết hợp factory `@/lib/query-keys` (10 domains cốt lõi). Cấm fetch API trực tiếp trong `useEffect`.
 - **Derived State**: Tính toán trực tiếp trong render. Không dùng `useEffect` sao chép state phụ; không dùng `useMemo` sớm cho biểu thức tính toán đơn giản.
 
 ---
@@ -56,6 +58,8 @@
 ## 5. Tiêu Chuẩn Kiểm Thử & Kiểm Soát Chất Lượng
 
 - Vitest 2.1: Ưu tiên `getByRole` có accessible name. Cấm lạm dụng `getByTestId`.
+- **Hệ thống 19 Rules Kiểm Toán Tĩnh & Baseline Snapshot Per-Rule Per-File**:
+  - Boy Scout Rule: `audit:strict` cấm phát sinh bất kỳ lỗi ERROR mới nào so với baseline.
 - **Bắt buộc chạy kiểm tra tự động trước khi hoàn tất**:
   ```bash
   npm --prefix client run audit:strict

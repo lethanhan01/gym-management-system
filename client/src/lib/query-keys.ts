@@ -1,3 +1,8 @@
+/**
+ * query-keys.ts — Centralized TanStack Query Key Factory Pattern.
+ * Nguồn chân lý duy nhất quản lý toàn bộ cache keys cho TanStack Query v5.
+ */
+
 export const queryKeys = {
   packages: {
     all: ['packages'] as const,
@@ -8,9 +13,44 @@ export const queryKeys = {
   trainers: {
     all: ['trainers'] as const,
     available: () => ['trainers', 'available'] as const,
+    detail: (id: string) => ['trainers', 'detail', id] as const,
   },
   subscription: {
     all: ['subscription'] as const,
     member: (memberId?: string) => ['subscription', 'member', memberId] as const,
+    current: () => ['subscription', 'current'] as const,
+  },
+  members: {
+    all: ['members'] as const,
+    profile: (id?: string) => ['members', 'profile', id] as const,
+    list: (params?: Record<string, unknown>) => ['members', 'list', params] as const,
+  },
+  classes: {
+    all: ['classes'] as const,
+    schedule: (params?: Record<string, unknown>) => ['classes', 'schedule', params] as const,
+    detail: (id: string) => ['classes', 'detail', id] as const,
+  },
+  notifications: {
+    all: ['notifications'] as const,
+    unread: () => ['notifications', 'unread'] as const,
+    list: (params?: Record<string, unknown>) => ['notifications', 'list', params] as const,
+  },
+  payments: {
+    all: ['payments'] as const,
+    history: (memberId?: string) => ['payments', 'history', memberId] as const,
+  },
+  feedback: {
+    all: ['feedback'] as const,
+    list: (params?: Record<string, unknown>) => ['feedback', 'list', params] as const,
+  },
+  facilities: {
+    all: ['facilities'] as const,
+    list: () => ['facilities', 'list'] as const,
+  },
+  equipment: {
+    all: ['equipment'] as const,
+    list: (params?: Record<string, unknown>) => ['equipment', 'list', params] as const,
   },
 } as const
+
+export type QueryKeys = typeof queryKeys

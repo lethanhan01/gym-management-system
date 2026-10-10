@@ -1,4 +1,4 @@
-# Chuyên Đề 03: 16 Tiêu Chuẩn Coding Standards Doanh Nghiệp
+# Chuyên Đề 03: 19 Tiêu Chuẩn Coding Standards Doanh Nghiệp
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
@@ -8,16 +8,16 @@
 > - [Web Content Accessibility Guidelines (WCAG 2.2 AA)](https://www.w3.org/WAI/standards-guidelines/wcag/)  
 > - [React.dev - Documentation](https://react.dev)  
 > - [TypeScript Handbook](https://www.typescriptlang.org/docs/)  
-> **Phiên bản:** 6.0 (Enterprise Quality Standard)  
+> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
 > **Áp dụng cho:** Toàn bộ kỹ sư và mã nguồn phát triển giao diện trong thư mục `client/src/`  
 
 ---
 
 ## MỤC LỤC
 1. [Triết Lý & Khung Chuẩn Mực 4 Phần](#1-triết-lý--khung-chuẩn-mực-4-phần)
-2. [Danh Mục 16 Tiêu Chuẩn Coding Standards Doanh Nghiệp](#2-danh-mục-16-tiêu-chuẩn-coding-standards-doanh-nghiệp)
+2. [Danh Mục 19 Tiêu Chuẩn Coding Standards Doanh Nghiệp](#2-danh-mục-19-tiêu-chuẩn-coding-standards-doanh-nghiệp)
    - [Tiêu chuẩn 1: Semantic HTML First & Tháp Phân Tầng Ngữ Nghĩa](#tiêu-chuẩn-1-semantic-html-first--tháp-phân-tầng-ngữ-nghĩa)
-   - [Tiêu chuẩn 2: Cơ Chế Ngoại Lệ & Cú Pháp Chú Thích Bắt Buộc](#tiêu-chuẩn-2-cơ-chế-ngoại-lệ--cú-pháp-chú-thích-bắt-buộc)
+   - [Tiêu chuẩn 2: Quản Trị Ngoại Lệ Có Cấu Trúc (Structured rogym-convention-exempt)](#tiêu-chuẩn-2-quản-trị-ngoại-lệ-có-cấu-trúc-structured-rogym-convention-exempt)
    - [Tiêu chuẩn 3: Primitive Boundary Enforcement](#tiêu-chuẩn-3-primitive-boundary-enforcement)
    - [Tiêu chuẩn 4: Performance & Memoization Tỉnh Táo](#tiêu-chuẩn-4-performance--memoization-tỉnh-táo)
    - [Tiêu chuẩn 5: Server State qua TanStack Query v5 & Query Key Factory](#tiêu-chuẩn-5-server-state-qua-tanstack-query-v5--query-key-factory)
@@ -32,10 +32,18 @@
    - [Tiêu chuẩn 14: Clean Code & Khử Rác Debugging](#tiêu-chuẩn-14-clean-code--khử-rác-debugging)
    - [Tiêu chuẩn 15: Bắt Buộc ForwardRef & DisplayName Trên UI Primitives](#tiêu-chuẩn-15-bắt-buộc-forwardref--displayname-trên-ui-primitives)
    - [Tiêu chuẩn 16: Kiểm Thử Khả Dụng & Test-Driven Accessibility với Vitest 2.1 + RTL](#tiêu-chuẩn-16-kiểm-thử-khả-dụng--test-driven-accessibility-với-vitest-21--rtl)
+   - [Tiêu chuẩn 17: Giới Hạn Kích Thước File (.tsx <= 250 dòng) & Cấu Trúc JSX](#tiêu-chuẩn-17-giới-hạn-kích-thước-file-tsx--250-dòng--cấu-trúc-jsx)
+   - [Tiêu chuẩn 18: Anti-Magic Values, Đo Đạc Kích Thước & Thang Spacing Chuẩn](#tiêu-chuẩn-18-anti-magic-values-đo-đạc-kích-thước--thang-spacing-chuẩn)
+   - [Tiêu chuẩn 19: Pure Render, Immutability & Naming Symmetry](#tiêu-chuẩn-19-pure-render-immutability--naming-symmetry)
 3. [Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags](#3-bảng-ánh-xạ-toàn-diện-1-1-native--nonsemantic-sang-primitives--semantic-tags)
    - [3.1. Bảng Ma Trận Ánh Xạ 19 Cặp Chuẩn Mực](#31-bảng-ma-trận-ánh-xạ-19-cặp-chuẩn-mực)
-   - [3.2. Cú Pháp Chú Thích Ngoại Lệ Bắt Buộc](#32-cú-pháp-chú-thích-ngoại-lệ-bắt-buộc)
+   - [3.2. Cú Pháp Chú Thích Ngoại Lệ Chuẩn Doanh Nghiệp (rogym-convention-exempt)](#32-cú-pháp-chú-thích-ngoại-lệ-chuẩn-doanh-nghiệp-rogym-convention-exempt)
    - [3.3. Ba Mini Code Snippets Xử Lý Tình Huống Phức Tạp](#33-ba-mini-code-snippets-xử-lý-tình-huống-phức-tạp)
+4. [Hệ Thống 19 Rules Kiểm Toán Tĩnh Tự Động & Baseline Snapshot](#4-hệ-thống-19-rules-kiểm-toán-tĩnh-tự-động--baseline-snapshot)
+   - [4.1. Bảng Tra Cứu 19 Rules Kiểm Toán Tĩnh (6 Errors & 13 Warnings)](#41-bảng-tra-cứu-19-rules-kiểm-toán-tĩnh-6-errors--13-warnings)
+   - [4.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)](#42-bộ-lọc-ngữ-cảnh-bảo-toàn-số-dòng-line-preserving-masking)
+   - [4.3. Cơ Chế Baseline Snapshot & Boy Scout Rule (Per-Rule, Per-File)](#43-cơ-chế-baseline-snapshot--boy-scout-rule-per-rule-per-file)
+   - [4.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper](#44-hướng-dẫn-vận-hành-cli--ci-gatekeeper)
 
 ---
 
@@ -51,7 +59,7 @@ Mỗi tiêu chuẩn bắt buộc phải tuân theo **Khung Chuẩn Mực 4 Phầ
 
 ---
 
-## 2. Danh Mục 16 Tiêu Chuẩn Coding Standards Doanh Nghiệp
+## 2. Danh Mục 19 Tiêu Chuẩn Coding Standards Doanh Nghiệp
 
 ---
 
@@ -212,12 +220,17 @@ export function GoodMemberTable({ members }: { members: MemberRow[] }) {
 
 ---
 
-### Tiêu chuẩn 2: Cơ Chế Ngoại Lệ & Cú Pháp Chú Thích Bắt Buộc
+### Tiêu chuẩn 2: Quản Trị Ngoại Lệ Có Cấu Trúc (Structured rogym-convention-exempt)
 
 #### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
-Trong quá trình xây dựng giao diện thực tế, có một số trường hợp kỹ thuật bắt buộc phải sử dụng thẻ `<div>` hoặc `<span>`. Để đảm bảo tính kỷ luật và phục vụ công cụ quét mã tự động (`client/scripts/audit-conventions.mjs`), RoGym ban hành **Quy Tắc Chú Thích Ngoại Lệ Bắt Buộc**: Mọi thẻ `<div>` hoặc `<span>` xuất hiện trong các component cấp cao hoặc trang nghiệp vụ bắt buộc phải có dòng chú thích theo đúng cú pháp `{/* exception-nonsemantic: [Lý do kỹ thuật cụ thể] */}` ngay trước hoặc tại dòng đó.
+Trong quá trình xây dựng giao diện thực tế, có một số trường hợp kỹ thuật bắt buộc phải sử dụng thẻ `<div>`, `<span>`, hoặc ngoại lệ màu biểu đồ. Nhằm triệt tiêu sự tùy tiện và quản trị ngoại lệ một cách minh bạch, RoGym chuẩn hóa cơ chế **Quản Trị Ngoại Lệ Có Cấu Trúc (Structured Exemption Governance)**:
+- **Cú pháp trong JSX / TSX:** `{/* rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể] */}`
+- **Cú pháp trong TS / JS / CSS:** `// rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể]`
+- **Hỗ trợ đa Rules:** Phân cách bằng dấu phẩy, ví dụ: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS, NO_RAW_INTERACTIVE_ELEMENTS [Custom interactive wrapper] */}`
+- **Bắt buộc lý do kỹ thuật:** Phần lý do nằm trong cặp ngoặc vuông `[...]` là điều kiện tiên quyết để công cụ kiểm toán và reviewer chấp thuận.
+- **Khớp chính xác Rule ID:** Ngoại lệ chỉ miễn trừ duy nhất rule được chỉ định; các vi phạm khác trên cùng một dòng vẫn bị bắt bình thường.
 
-#### Danh Mục 4 Trường Hợp Ngoại Lệ Được Chấp Nhận
+#### Danh Mục 4 Trường Hợp Ngoại Lệ Hợp Lệ Được Chấp Nhận
 1. **Thư viện bên thứ ba (Third-party Visualizations):** Recharts (`ResponsiveContainer`), Chart.js yêu cầu thẻ `div` bọc ngoài có kích thước cố định (`w-full h-80`).
 2. **Floating UI / Popover Portals:** Các phần tử popup, tooltip, dropdown định vị tọa độ tuyệt đối (`fixed` / `absolute`) render ra ngoài cây DOM chính.
 3. **Complex Layout Spacers:** Thẻ `div` thuần túy phân chia layout lưới hoặc flex đa cột responsive (`grid grid-cols-1 lg:grid-cols-3 gap-6`) không thể gán ngữ nghĩa riêng.
@@ -227,7 +240,7 @@ Trong quá trình xây dựng giao diện thực tế, có một số trường 
 
 #### ❌ Anti-Pattern Bị Cấm (Don't Code)
 ```tsx
-// ❌ ANTI-PATTERN: Dùng thẻ div trần không có chú thích ngoại lệ, script audit sẽ báo lỗi nghiêm trọng
+// ❌ ANTI-PATTERN: Dùng thẻ div trần không có chú thích ngoại lệ có cấu trúc, script audit sẽ báo vi phạm
 export function BadChartWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="w-full h-80">
@@ -241,9 +254,10 @@ export function BadChartWrapper({ children }: { children: React.ReactNode }) {
 
 #### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
 ```tsx
-// ✅ CHUẨN MỰC ROGYM: Bổ sung comment exception-nonsemantic với lý do kỹ thuật rõ ràng
+// ✅ CHUẨN MỰC ROGYM: Bổ sung comment rogym-convention-exempt với Rule ID và lý do kỹ thuật rõ ràng
 import { ResponsiveContainer, BarChart, Bar } from 'recharts'
 import { Card } from '@/components/ui'
+import { TOKEN_COLORS } from '@/styles/token-values'
 
 export function RevenueAnalyticsChart({ data }: { data: Array<{ month: string; revenue: number }> }) {
   return (
@@ -254,11 +268,11 @@ export function RevenueAnalyticsChart({ data }: { data: Array<{ month: string; r
         </h2>
       </header>
 
-      {/* exception-nonsemantic: Recharts ResponsiveContainer bắt buộc thẻ div cha có kích thước cố định */}
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Recharts ResponsiveContainer bắt buộc thẻ div cha có kích thước cố định] */}
       <div className="mt-4 h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
-            <Bar dataKey="revenue" fill="#42e09e" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="revenue" fill={TOKEN_COLORS.teal} radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -271,7 +285,8 @@ export function RevenueAnalyticsChart({ data }: { data: Array<{ month: string; r
 
 #### 🔍 Checklist Tự Kiểm Tra (Self-Check)
 - [ ] Thẻ `<div>` hoặc `<span>` này có thực sự cần thiết không, hay có thể thay thế bằng semantic tag (`<section>`, `<article>`, `<p>`)?
-- [ ] Nếu bắt buộc phải dùng, đã có dòng `{/* exception-nonsemantic: ... */}` giải thích lý do cụ thể chưa?
+- [ ] Nếu bắt buộc phải dùng, đã có dòng `{/* rogym-convention-exempt: RULE_ID [Lý do] */}` giải thích lý do cụ thể chưa?
+- [ ] Comment ngoại lệ có chỉ định chính xác tên Rule ID (`NO_NONSEMANTIC_TAGS`, `NO_MAGIC_DIMENSIONS`...) và có ngoặc vuông `[...]` chưa?
 - [ ] Lý do ngoại lệ có nằm trong danh mục 4 trường hợp hợp lệ ở trên không?
 
 ---
@@ -2017,6 +2032,312 @@ describe('PackageForm Flow Integration', () => {
 
 ---
 
+### Tiêu chuẩn 17: Giới Hạn Kích Thước File (.tsx <= 250 dòng) & Cấu Trúc JSX
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Để ngăn chặn hiện tượng "God Component" (component khổng lồ ôm đồm nhiều trách nhiệm), vi phạm nguyên lý Single Responsibility Principle (SRP) và gây khó khăn cho việc bảo trì, RoGym thiết lập các chỉ số định lượng khắt khe cho cấu trúc JSX và kích thước file:
+1. **Giới Hạn Kích Thước File (`FILE_SIZE_LIMIT`):** Mọi file component `.tsx` không được vượt quá **250 dòng vật lý**. Vượt quá 250 dòng sẽ được ghi nhận vào `audit-baseline.json` ở cấp độ WARNING và đòi hỏi phải phân tách thành các sub-components hoặc trích xuất custom hooks. (Tự động bỏ qua các file test `*.test.tsx`).
+2. **Độ Sâu Lồng Ghép JSX (Nesting Depth <= 4):** Cây JSX chỉ được lồng tối đa **4 levels**. Vượt quá 4 cấp độ tạo ra "kim tự tháp JSX", làm giảm khả năng đọc hiểu và tăng độ phức tạp của Virtual DOM diffing.
+3. **Giới Hạn Prop Drilling (Prop Drilling <= 2):** Tuyệt đối không truyền props qua quá 2 cấp component trung gian. Nếu cần chia sẻ dữ liệu sâu hơn, bắt buộc sử dụng Zustand Store (`useAuthStore`, `useSubscriptionStore`) hoặc React Context nội bộ (Compound Component).
+4. **Cấm Rò Rỉ Falsy Leakage (`NO_FALSY_LEAKAGE`):** Cấm tuyệt đối conditional rendering dạng `{items.length && <List />}`. Khi `length === 0`, JavaScript trả về số `0` và React sẽ render số `0` trần ra giao diện người dùng. Bắt buộc kiểm tra tường minh `{items.length > 0 ? <List /> : null}` hoặc `{Boolean(items.length) && <List />}`.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN 1: Falsy leakage gây rò rỉ số 0 ra giao diện khi danh sách rỗng
+export function BadClassList({ classes }: { classes: GymClass[] }) {
+  return (
+    <div>
+      {/* Khi classes.length === 0, giao diện sẽ hiển thị ký tự "0" vô nghĩa */}
+      {classes.length && <ClassGrid items={classes} />}
+    </div>
+  )
+}
+
+// ❌ ANTI-PATTERN 2: Kim tự tháp JSX lồng quá 4 levels và prop drilling tầng tầng lớp lớp
+export function BadDeepNesting({ data, onSelect, userRole, theme }: DeepProps) {
+  return (
+    <main>
+      <section>
+        <article>
+          <div className="wrapper">
+            <div className="inner">
+              <div className="deepest">
+                <ChildComponent onSelect={onSelect} userRole={userRole} theme={theme} />
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  )
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC 1: Render có điều kiện an toàn tuyệt đối chống rò rỉ số 0 (NO_FALSY_LEAKAGE)
+import { Card, Badge, EmptyState } from '@/components/ui'
+import type { GymClass } from '@/services/class.service'
+
+export interface ClassScheduleListProps {
+  classes: GymClass[]
+  onSelectClass: (id: string) => void
+}
+
+export function ClassScheduleList({ classes, onSelectClass }: ClassScheduleListProps) {
+  // ✅ Kiểm tra tường minh boolean hoặc toán tử 3 ngôi
+  if (classes.length === 0) {
+    return <EmptyState title="Không có lớp học" description="Chưa có lịch tập trong ngày." />
+  }
+
+  return (
+    <ul className="space-y-3">
+      {classes.map((cls) => (
+        <li key={cls.id}>
+          <Card
+            as="article"
+            variant="compact"
+            className="flex items-center justify-between p-4"
+            aria-labelledby={`class-title-${cls.id}`}
+          >
+            <h3 id={`class-title-${cls.id}`} className="text-base font-semibold text-white">
+              {cls.title}
+            </h3>
+            <Badge tone="accent">{cls.timeSlot}</Badge>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] File `.tsx` hiện tại có vượt quá 250 dòng vật lý không? Nếu vượt, đã bóc tách sub-components hoặc custom hook chưa?
+- [ ] Độ sâu lồng thẻ JSX có vượt quá 4 levels không?
+- [ ] Các props có bị truyền qua quá 2 cấp component trung gian không (prop drilling > 2)?
+- [ ] Biểu thức conditional render có dùng `array.length &&` không? Đã thay bằng `array.length > 0 ? ... : null` chưa?
+
+---
+
+### Tiêu chuẩn 18: Anti-Magic Values, Đo Đạc Kích Thước & Thang Spacing Chuẩn
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Việc tùy tiện hardcode các giá trị pixel, chỉ số z-index hoặc thời gian chuyển động (magic values) phá vỡ tính đồng bộ của Design System và gây xung đột hiển thị (layering bugs) trên các kích thước màn hình khác nhau. RoGym yêu cầu tuân thủ nghiêm ngặt các thang đo chuẩn:
+1. **Cấm Arbitrary Pixel Dimensions (`NO_MAGIC_DIMENSIONS`):** Cấm tùy tiện hardcode kích thước dạng arbitrary `w-[327px]`, `h-[45px]`, `p-[19px]`, `top-[73px]`. Bắt buộc dùng Design Scale 8pt chuẩn của Tailwind (`w-80`, `h-11`, `p-4`, `gap-3`) hoặc CSS Variables ngữ nghĩa (`w-[var(--sidebar-width)]`).
+2. **Thang 5 Tầng Z-Index Hệ Thống (`NO_MAGIC_Z_INDEX`):** Cấm hoàn toàn `z-[999]`, `z-[1000]`, `z-[9999]`. Bắt buộc áp dụng 5 tầng:
+   - **Tầng 0 (`z-0`):** Nội dung nền tảng cơ bản, thẻ bài viết, danh sách, bố cục trang.
+   - **Tầng 1 (`z-10`):** Sticky Navigation bar, Floating Action Buttons (FAB), Sub-headers.
+   - **Tầng 2 (`z-20`):** Dropdown menus, popovers, autocomplete overlays, datepicker popups.
+   - **Tầng 3 (`z-50`):** Modals, dialogs, drawers, bottom sheets, full-screen backdrops.
+   - **Tầng 4 (`z-100`):** Global toasts (Sonner), top-level system tooltips, alert banners.
+3. **Chuẩn Hóa Motion Timing & Transitions:** Cấm `duration-[350ms]`. Bắt buộc dùng:
+   - `duration-150`: Micro-interactions (hover, active button).
+   - `duration-200`: Standard transitions (dropdowns, accordions).
+   - `duration-300`: Complex overlays (drawers, modal entry animations).
+4. **Chuẩn Hóa Elevation Shadows:** Cấm arbitrary shadow `shadow-[0_4px_20px_#000]`. Sử dụng `shadow-sm`, `shadow-md`, `shadow-lg` hoặc RoGym utility classes (`shadow-primary`, `shadow-card`, `shadow-glass`).
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN: Lạm dụng arbitrary dimensions, magic z-index và duration tùy tiện
+export function BadCustomModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  if (!isOpen) return null
+  return (
+    // Vi phạm z-[9999], w-[513px], h-[377px], duration-[420ms]
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80">
+      <div className="w-[513px] h-[377px] p-[23px] bg-slate-900 rounded-[14px] transition-all duration-[420ms]">
+        <button onClick={onClose}>Đóng</button>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC ROGYM: Tuân thủ Thang 5 Tầng Z-Index, Spacing Scale 8pt và UI Primitives
+import { Card, Button } from '@/components/ui'
+
+export interface StandardModalProps {
+  isOpen: boolean
+  title: string
+  onClose: () => void
+  children: React.ReactNode
+}
+
+export function StandardModal({ isOpen, title, onClose, children }: StandardModalProps) {
+  if (!isOpen) return null
+
+  return (
+    // ✅ Backdrop thuộc Tầng 3 (z-50), transition duration-200 chuẩn mực
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="standard-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 transition-opacity duration-200"
+    >
+      <Card
+        as="article"
+        variant="glass"
+        className="w-full max-w-lg p-6 shadow-lg transition-transform duration-200"
+      >
+        <header className="flex items-center justify-between pb-4 border-b border-[var(--rogym-border)]">
+          <h2 id="standard-modal-title" className="text-lg font-bold text-white">
+            {title}
+          </h2>
+          <Button variant="ghost" size="compact" aria-label="Đóng hộp thoại" onClick={onClose}>
+            ✕
+          </Button>
+        </header>
+
+        <section className="py-4 text-sm text-[var(--rogym-text-secondary)]">
+          {children}
+        </section>
+      </Card>
+    </div>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Trong file có class arbitrary pixel dimensions dạng `w-[...px]`, `h-[...px]`, `p-[...px]` không?
+- [ ] Chỉ số z-index có nằm đúng trong 5 tầng (`z-0`, `z-10`, `z-20`, `z-50`, `z-100`) không?
+- [ ] Thời gian transition có tuân thủ Design Scale (`duration-150`, `duration-200`, `duration-300`) không?
+- [ ] Độ đổ bóng có sử dụng shadow utilities của hệ thống thay vì arbitrary shadow không?
+
+---
+
+### Tiêu chuẩn 19: Pure Render, Immutability & Naming Symmetry
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Đảm bảo tính toán tử thuần túy (Pure Function) trong vòng đời component của React, loại bỏ hoàn toàn các lỗi bất đồng bộ ngầm (race conditions), memory leaks và duy trì tính đối xứng trong giao diện lập trình (API Design):
+1. **Nguyên Tắc Pure Render Function:** Render body của function component phải là Pure Function: cùng `props` và `state` đầu vào bắt buộc sinh ra cùng một cấu trúc Virtual DOM đầu ra. Tuyệt đối **CẤM** side-effects trực tiếp trong thân hàm render: không gọi API, không mutate DOM trực tiếp, không gửi telemetry/analytics. Mọi tác vụ ngoại vi bắt buộc đặt trong `useEffect` hoặc event handlers.
+2. **Kỷ Luật Immutability Tuyệt Đối:** Tuyệt đối không thay đổi trực tiếp (mutate) state hoặc props (`list.push(item)`, `list.splice(...)`, `items.sort()`). Bắt buộc sử dụng cú pháp immutable: `[...list, newItem]`, `list.filter(...)`, `[...items].sort(...)`. Mutate state trực tiếp sẽ làm hỏng cơ chế phát hiện thay đổi của React và gây bug stale UI.
+3. **Naming Symmetry & Strict Props:**
+   - **Đối Xứng Event:** Props callback từ component cha bắt buộc có tiền tố `on*` (`onSelect`, `onSubmit`, `onClose`), trong khi hàm xử lý nội bộ tại component bắt buộc có tiền tố `handle*` (`handleSelect`, `handleSubmit`, `handleClose`).
+   - **Boolean Props Khẳng Định:** Mọi prop kiểu boolean bắt buộc đặt tên ở thể khẳng định: `isOpen`, `isLoading`, `hasPermission`, `disabled`, `autoFocus` (tránh phủ định kép như `isNotLoaded`).
+4. **W3C ARIA Keyboard Navigation:** Mọi custom widget tương tác (combobox, custom dropdown, tabs, picker) bắt buộc hỗ trợ đầy đủ phím điều hướng: `Enter` và `Space` để kích hoạt; `Escape` để hủy/đóng; `ArrowUp` / `ArrowDown` để di chuyển tiêu điểm kết hợp quản lý thuộc tính `tabIndex`.
+
+---
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ ANTI-PATTERN 1: Side-effect ngầm trong render body và mutate trực tiếp state
+export function BadPureComponent({ rawItems }: { rawItems: Array<{ id: number; name: string }> }) {
+  // Vi phạm: Mutate trực tiếp props mảng gây lỗi toàn bộ cây component
+  const sorted = rawItems.sort((a, b) => a.id - b.id)
+
+  return <ul>{sorted.map(i => <li key={i.id}>{i.name}</li>)}</ul>
+}
+
+// ❌ ANTI-PATTERN 2: Đặt tên bất đối xứng, phủ định kép và thiếu điều khiển phím
+export function BadToggle({ isNotClosed, clickAction }: { isNotClosed: boolean; clickAction: () => void }) {
+  return (
+    // Vi phạm: thẻ non-interactive có onClick nhưng không có role, không có onKeyDown, không có tabIndex
+    <div onClick={clickAction}>
+      {isNotClosed ? 'Đang mở' : 'Đang đóng'}
+    </div>
+  )
+}
+```
+
+---
+
+#### ✅ Chuẩn Mực RoGym Bắt Buộc (Do Code)
+```tsx
+// ✅ CHUẨN MỰC ROGYM: Pure Render, Immutable Sorting, Naming Symmetry & ARIA Keyboard Navigation
+import { useMemo } from 'react'
+import { Card, Button } from '@/components/ui'
+
+export interface MemberSessionItem {
+  id: string
+  title: string
+  startTime: string
+}
+
+export interface MemberSessionListProps {
+  sessions: MemberSessionItem[]
+  isOpen: boolean
+  onSelectSession: (id: string) => void
+  onClose: () => void
+}
+
+export function MemberSessionList({
+  sessions,
+  isOpen,
+  onSelectSession,
+  onClose,
+}: MemberSessionListProps) {
+  // ✅ Tính toán bất biến (Immutable): Copy mảng trước khi sort
+  const sortedSessions = useMemo(() => {
+    return [...sessions].sort((a, b) => a.startTime.localeCompare(b.startTime))
+  }, [sessions])
+
+  // ✅ Naming Symmetry: Handler nội bộ dùng tiền tố handle*
+  const handleKeyDown = (e: React.KeyboardEvent, id: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onSelectSession(id)
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      onClose()
+    }
+  }
+
+  if (!isOpen) return null
+
+  return (
+    <Card as="section" aria-label="Danh sách phiên tập" className="p-4 space-y-3">
+      <header className="flex items-center justify-between">
+        <h3 className="text-base font-semibold text-white">Lịch Tập Đã Đặt</h3>
+        <Button variant="ghost" size="compact" onClick={onClose}>
+          Đóng
+        </Button>
+      </header>
+
+      <ul className="space-y-2" role="list">
+        {sortedSessions.map((session) => (
+          <li
+            key={session.id}
+            tabIndex={0}
+            role="button"
+            aria-label={`Chọn phiên tập ${session.title}`}
+            onKeyDown={(e) => handleKeyDown(e, session.id)}
+            onClick={() => onSelectSession(session.id)}
+            className="flex items-center justify-between p-3 rounded-lg bg-[var(--rogym-bg-card)] hover:bg-[var(--rogym-bg-card-hover)] cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)]"
+          >
+            <span className="text-sm font-medium text-white">{session.title}</span>
+            <span className="text-xs text-[var(--rogym-text-secondary)]">{session.startTime}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+```
+
+---
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Thân hàm component có hoàn toàn thuần túy (Pure Function) không? Có tác vụ gọi API, mutate DOM hay telemetry nào trong render không?
+- [ ] Các thao tác với mảng/object có bảo toàn tính bất biến (Immutability) không (dùng spread `[...items]` thay vì mutate)?
+- [ ] Naming có đối xứng không (`on*` cho props, `handle*` cho hàm nội bộ; boolean đặt ở thể khẳng định)?
+- [ ] Custom interactive elements có hỗ trợ điều hướng bằng bàn phím (`Enter`, `Space`, `Escape`, `Arrow`) và `tabIndex={0}` không?
+
+---
+
 ## 3. Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags
 
 Để loại bỏ hoàn toàn tính "chung chung" và bảo đảm không có bất kỳ sự mơ hồ nào khi lập trình giao diện, bảng quy chuẩn dưới đây là **nguyên tắc bắt buộc 100%** cho toàn bộ kỹ sư và reviewer khi phát triển mã nguồn tại `client/src/pages/` và các component ngoài thư mục `ui/`/`shared/`.
@@ -2039,33 +2360,34 @@ describe('PackageForm Flow Integration', () => {
 | **10** | `<div>` (Thanh điều hướng / tabs bar) | Nonsemantic Layout | `<nav aria-label="...">` hoặc `<Tabs>`, `<Breadcrumb>` | Đảm bảo khả năng điều hướng bằng phím và screen reader. |
 | **11** | `<div>` (Sidebar / Cột thông tin phụ) | Nonsemantic Layout | `<aside>` hoặc `<Sidebar>` | Phân tách nội dung phụ trợ khỏi luồng chính. |
 | **12** | `<div>` (Đường kẻ phân cách) | Nonsemantic Layout | `<Separator>` hoặc `<hr>` | Import từ `@/components/ui`. Hỗ trợ label chữ ở giữa. |
-| **13** | `<div>` (Chỉ để flexbox/grid layout) | Nonsemantic Layout | Bọc trực tiếp bằng thẻ ngữ nghĩa (`<section>`, `<fieldset>`, `<ul/ol>`) | **Nếu bắt buộc dùng div**: `{/* exception-nonsemantic: Multi-axis grid layout wrapper */}`. |
+| **13** | `<div>` (Chỉ để flexbox/grid layout) | Nonsemantic Layout | Bọc trực tiếp bằng thẻ ngữ nghĩa (`<section>`, `<fieldset>`, `<ul/ol>`) | **Nếu bắt buộc dùng div**: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Multi-axis grid layout wrapper] */}`. |
 | **14** | `<span>` (Nhãn trạng thái / tag) | Nonsemantic Text | `<Badge>`, `<StatusBadge>`, `<Chip>` | Import từ `@/components/ui`. Chuẩn hóa tone màu brand. |
 | **15** | `<span>` (Đoạn văn / text mô tả) | Nonsemantic Text | `<p>`, `<small>`, `<time>`, `<data>` | Dùng đúng thẻ ngữ nghĩa văn bản theo chuẩn HTML5. |
 | **16** | `<span>` (Nhãn tiêu đề trường nhập) | Nonsemantic Text | `<FormField label="...">` hoặc `<label htmlFor="...">` | Đảm bảo liên kết trực tiếp với id của input field. |
-| **17** | `<span>` (Chỉ để đổi màu/font inline) | Nonsemantic Text | `<strong className="...">`, `<em className="...">` | **Nếu bắt buộc dùng span**: `{/* exception-nonsemantic: Text truncation wrapper */}`. |
+| **17** | `<span>` (Chỉ để đổi màu/font inline) | Nonsemantic Text | `<strong className="...">`, `<em className="...">` | **Nếu bắt buộc dùng span**: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Text truncation wrapper] */}`. |
 | **18** | `<b>` | Nonsemantic Formatting | `<strong>` | Nhấn mạnh tầm quan trọng của nội dung văn bản. |
 | **19** | `<i>` | Nonsemantic Formatting | `<em>` (nhấn mạnh ngữ nghĩa) hoặc SVG icons từ `lucide-react` | Cấm dùng `<i>` làm icon class hoặc text in nghiêng. |
 
 ---
 
-### 3.2. Cú Pháp Chú Thích Ngoại Lệ Bắt Buộc (Exception Comment Specification)
+### 3.2. Cú Pháp Chú Thích Ngoại Lệ Chuẩn Doanh Nghiệp (`rogym-convention-exempt`)
 
 > [!CAUTION]
-> **Quy định Bắt Buộc:**  
-> Mọi thẻ `<div>` hoặc `<span>` xuất hiện trên Tầng High-level / Page **bắt buộc phải có comment giải trình kỹ thuật** ngay phía trên hoặc cùng dòng theo đúng cú pháp:  
-> `{/* exception-nonsemantic: [Lý do kỹ thuật cụ thể] */}`  
+> **Quy định Bắt Buộc Về Ngoại Lệ Có Cấu Trúc:**  
+> Mọi thẻ `<div>`, `<span>`, hoặc ngoại lệ màu/kích thước xuất hiện trên Tầng High-level / Page **bắt buộc phải có comment giải trình kỹ thuật** ngay phía trên hoặc cùng dòng theo đúng cú pháp có cấu trúc:  
+> - Trong JSX/TSX: `{/* rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể] */}`  
+> - Trong TS/JS/CSS: `// rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể]`  
 > 
 > Ví dụ hợp lệ:  
 > ```tsx
-> {/* exception-nonsemantic: Recharts ResponsiveContainer yêu cầu div wrapper có kích thước pixel cố định */}
+> {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Recharts ResponsiveContainer yêu cầu div wrapper có kích thước pixel cố định] */}
 > <div className="h-64 w-full">
 >   <ResponsiveContainer width="100%" height="100%">
 >     {/* biểu đồ */}
 >   </ResponsiveContainer>
 > </div>
 > ```
-> Script tự động `verify-batch-2.mjs` và CI scanner sẽ tự động đánh fail bất kỳ pull request nào chứa `<div>` hoặc `<span>` trần thiếu comment này.
+> Script tự động `audit-conventions.mjs`, `verify-batch-2.mjs`, `verify-batch-3.mjs` và CI gatekeeper sẽ tự động đánh fail bất kỳ pull request nào vi phạm quy tắc mà thiếu comment có cấu trúc này. (Các comment legacy cũ `exception-nonsemantic` vẫn được hỗ trợ tương thích ngược nhưng không khuyến khích trong mã nguồn mới).
 
 ---
 
@@ -2301,6 +2623,80 @@ export const EntityActionCard = forwardRef<HTMLElement, ActionCardProps>(
 EntityActionCard.displayName = 'EntityActionCard'
 ```
 
+---
 
+## 4. Hệ Thống 19 Rules Kiểm Toán Tĩnh Tự Động & Baseline Snapshot
 
+Hệ thống kiểm toán tĩnh tự động của RoGym được thực thi qua script [`client/scripts/audit-conventions.mjs`](../scripts/audit-conventions.mjs) với tốc độ quét <500ms trên 360+ tệp nguồn. Công cụ này tích hợp 19 rules doanh nghiệp, bộ lọc ngữ cảnh bảo toàn số dòng (Line-preserving Masking) và cơ chế Baseline Snapshot Per-Rule Per-File.
 
+### 4.1. Bảng Tra Cứu 19 Rules Kiểm Toán Tĩnh (6 Errors & 13 Warnings)
+
+| STT | Mã Rule | Cấp Độ | Ý Nghĩa Kỹ Thuật & Phạm Vi Kiểm Soát | Hành Động Khắc Phục Bắt Buộc |
+| :---: | :--- | :---: | :--- | :--- |
+| **01** | `HEX_COLOR_ONLY_IN_CSS` | **ERROR** | Cấm `rgba()`, `rgb()`, `hsl()`, `hsla()`, `color-mix()` và `#fff` (3-digit) trong file `.css`. | Chuyển đổi 100% sang 6-digit (`#06c384`) hoặc 8-digit HEX (`#0c1611d1`). |
+| **02** | `NO_RAW_INTERACTIVE_ELEMENTS` | **ERROR** | Cấm dùng `<button>`, `<a>`, `<form>` trần ngoài thư mục `ui/` và `shared/`. | Thay bằng `<Button>`, `<ButtonLink>`, `<ButtonAnchor>`, `<Form>`. |
+| **03** | `NO_DANGEROUS_HTML` | **ERROR** | Cấm `dangerouslySetInnerHTML` chưa được kiểm soát chặt chẽ. | Thay bằng text render an toàn hoặc DOMPurify sanitized render. |
+| **04** | `NO_UNSAFE_TARGET_BLANK` | **ERROR** | Bắt buộc `rel="noopener noreferrer"` khi dùng `target="_blank"`. | Dùng `<ButtonAnchor>` hoặc bổ sung `rel="noopener noreferrer"`. |
+| **05** | `FORWARD_REF_NAME` | **ERROR** | Bắt buộc gán `displayName` khi component bọc qua `forwardRef`. | Khai báo `Component.displayName = 'ComponentName'`. |
+| **06** | `NO_RAW_COLORS_IN_JSX` | **ERROR** | Cấm mã màu thô (HEX, RGB, RGBA, HSL) trong Tailwind arbitrary class hoặc style JSX. | Dùng semantic Tailwind tokens (`bg-card`), CSS vars hoặc `TOKEN_COLORS`. |
+| **07** | `NO_NONSEMANTIC_TAGS` | **WARN** | Cấm `<div>`, `<span>`, `<b>`, `<i>`, `<u>` trần thiếu comment ngoại lệ. | Dùng semantic HTML5 (`<section>`, `<article>`) hoặc `rogym-convention-exempt`. |
+| **08** | `NO_INLINE_STYLE` | **WARN** | Cấm thuộc tính `style={{ ... }}` inline (trừ CSS variables tone dynamic). | Chuyển style sang Tailwind utility classes hoặc BEM stylesheets. |
+| **09** | `NO_UNSTABLE_KEY` | **WARN** | Cấm dùng `key={index}` hoặc `key={i}` khi render danh sách động. | Dùng id ổn định của thực thể (`key={item.id}`). |
+| **10** | `SEMANTIC_CLICK` | **WARN** | Thẻ non-interactive có `onClick` bắt buộc phải có ARIA role (`role="button"`). | Bổ sung `role="button"`, `tabIndex={0}`, và `onKeyDown`. |
+| **11** | `NO_TS_ANY` | **WARN** | Cấm dùng `: any`, `as any`, `<any>`, `Promise<any>`. | Định nghĩa interface/type tường minh hoặc dùng `unknown`. |
+| **12** | `NO_MAGIC_Z_INDEX` | **WARN** | Cấm `z-[999]`, `z-[1000]`. Bắt buộc dùng 5 tầng hệ thống. | Thay bằng `z-0`, `z-10`, `z-20`, `z-50`, `z-100`. |
+| **13** | `NO_RAW_SVG_IN_JSX` | **WARN** | Cấm nhúng raw thẻ `<svg>` trực tiếp trên page. | Import icon từ `lucide-react` hoặc dùng UI primitive `<Icon>`. |
+| **14** | `NO_HARDCODED_API_URL` | **WARN** | Cấm hardcode chuỗi URL `/api/v1/...` trong component UI. | Gọi tập trung qua Service Layer (`src/services/*.service.ts`). |
+| **15** | `NO_EFFECT_FETCH` | **WARN** | Cấm gọi fetch/axios/service trực tiếp bên trong `useEffect`. | Chuyển sang TanStack Query v5 (`useQuery`, `useMutation`). |
+| **16** | `NO_CONSOLE_LOG` | **WARN** | Cấm sót lại `console.log` trong mã nguồn. | Xóa bỏ log debugging trước khi mở PR. |
+| **17** | `NO_MAGIC_DIMENSIONS` | **WARN** | Cấm arbitrary pixel dimensions `w-[320px]`, `h-[45px]`, `p-[19px]`. | Dùng Spacing Scale 8pt (`w-80`, `h-11`, `p-4`) hoặc layout vars. |
+| **18** | `NO_FALSY_LEAKAGE` | **WARN** | Cấm conditional render `items.length && <List />` gây in số 0. | Dùng `items.length > 0 ? <List /> : null` hoặc `Boolean(items.length)`. |
+| **19** | `FILE_SIZE_LIMIT` | **WARN** | Cảnh báo component `.tsx` vượt quá 250 dòng vật lý. | Tách sub-components hoặc trích xuất custom hooks. |
+
+### 4.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)
+
+Để đạt tốc độ quét siêu nhanh mà không bị phụ thuộc vào các parser AST nặng nề, `audit-conventions.mjs` sử dụng kỹ thuật **Line-preserving Masking**:
+1. **Masking Block Comments:** Trước khi phân tích, toàn bộ ký tự bên trong các khối `/* ... */` và `{/* ... */}` được thay thế bằng khoảng trắng nhưng **giữ nguyên toàn bộ ký tự xuống dòng `\n`**. Kỹ thuật này giúp bảo toàn 100% chỉ số dòng vật lý khi báo cáo vi phạm.
+2. **Loại Trừ Comment Dòng Đơn:** Tự động bỏ qua nội dung sau `//` trên từng dòng code TypeScript/JavaScript.
+3. **Phân Tách Thuộc Tính Mở Thẻ vs Text Children:** Đối với rule quét màu (`NO_RAW_COLORS_IN_JSX`), script chỉ quét nội dung bên trong tag opening attributes (`<Tag attribute="...">`), hoàn toàn bỏ qua các chuỗi văn bản thuần túy nằm giữa cặp thẻ đóng mở (`<p>Văn bản chứa #06c384</p>`), triệt tiêu 100% false positives.
+
+### 4.3. Cơ Chế Baseline Snapshot & Boy Scout Rule (Per-Rule, Per-File)
+
+Để áp dụng kỷ luật `--strict` trong CI/CD mà không làm gián đoạn tiến độ phát triển do nợ kỹ thuật lịch sử:
+1. **File Snapshot (`client/scripts/audit-baseline.json`):** Lưu trữ chính xác số lượng vi phạm hiện hữu theo từng file và từng Rule ID cụ thể:
+   ```json
+   {
+     "src/pages/member/workout/MyPlanPage.tsx": {
+       "NO_RAW_COLORS_IN_JSX": 4,
+       "NO_RAW_INTERACTIVE_ELEMENTS": 2
+     }
+   }
+   ```
+2. **Thuật Toán Kiểm Tra Khi Chạy `audit:strict`:**
+   - **File mới tạo:** Bắt buộc số lỗi cấp ERROR bằng **0**. Bất kỳ lỗi ERROR mới nào sẽ làm thất bại pipeline ngay lập tức (Exit code 1).
+   - **File cũ trong baseline (Boy Scout Rule Chặt Chẽ):** Đối với từng Rule ID:
+     $$\text{current}[file][rule] \le \text{baseline}[file][rule]$$
+     Nếu có bất kỳ Rule nào có số lỗi tăng lên, hoặc xuất hiện Rule ERROR mới chưa từng có trong file đó -> Báo cáo chi tiết và thoát với Exit Code 1.
+   - **Cấp độ WARNING:** Được ghi nhận vào baseline để theo dõi xu hướng tăng/giảm trong summary report mà không chặn build.
+   - **Xử lý thiếu file baseline:** Nếu chạy `--strict` mà file `audit-baseline.json` không tồn tại, script sẽ dừng lại với thông báo: `Chạy lệnh npm run audit:baseline để khởi tạo file snapshot`.
+
+### 4.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper
+
+Bộ lệnh vận hành hệ thống kiểm toán tĩnh:
+
+```bash
+# 1. Chế độ kiểm tra nghiêm ngặt kết hợp Baseline Snapshot (Dùng cho CI/CD Gatekeeper & Pre-commit)
+npm --prefix client run audit:strict
+
+# 2. Xem báo cáo tổng kết số lượng vi phạm toàn codebase
+npm --prefix client run audit:summary
+
+# 3. Cập nhật/khởi tạo lại Baseline Snapshot sau khi hoàn tất refactor giảm nợ kỹ thuật
+npm --prefix client run audit:baseline
+
+# 4. Quét kiểm tra 1 rule duy nhất (ví dụ kiểm tra màu sắc hoặc kích thước)
+node client/scripts/audit-conventions.mjs --rule=NO_MAGIC_DIMENSIONS
+
+# 5. Quét chỉ trên một thư mục hoặc file cụ thể
+node client/scripts/audit-conventions.mjs --path=src/components/ui
+```
