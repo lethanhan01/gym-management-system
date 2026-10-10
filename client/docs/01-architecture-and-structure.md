@@ -84,28 +84,38 @@ Trong một ứng dụng phức tạp như RoGym, sự nhầm lẫn giữa **Lay
 
 ```mermaid
 flowchart TD
+    classDef lBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef sBox fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef pBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef uiBox fill:#0f172a,stroke:#475569,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
     subgraph L ["TẦNG 1: layouts/ (Master Route Shells)"]
         L1["Cung cấp khung bao ngoài: Header, Sidebar, Footer"]
         L2["Chứa thẻ chính: main role=main với Outlet"]
         L3["Hoàn toàn KHÔNG BIẾT trang nào đang nằm trong Outlet"]
     end
+    L:::lBox
 
     subgraph S ["TẦNG 2: components/shared/ (Cross-Feature Composites)"]
         S1["Shell UI: Sidebar, Header, UserMenu"]
         S2["Route Guards: AuthGuard, RoleGuard"]
         S3["Widgets phức hợp: NotificationDropdown, Modal"]
     end
+    S:::sBox
 
     subgraph P ["TẦNG 3: pages/ (Business Feature Containers)"]
         P1["Smart Container gắn với từng URL Route"]
         P2["Quản lý queries, mutations, URL params"]
         P3["Render sub-components nội bộ và UI Primitives"]
     end
+    P:::pBox
+
+    UI["components/ui/ (Primitives)"]:::uiBox
 
     L --> S
     L -. "renders via Outlet" .-> P
     P --> S
-    P --> UI["components/ui/ (Primitives)"]
+    P --> UI
     S --> UI
 ```
 
@@ -182,16 +192,21 @@ client/src/pages/trainer/schedule/
 
 ```mermaid
 flowchart TD
-    URL["URL Search Params (?week=41&status=active)"] --> H1["useScheduleFilterParams()"]
-    H1 --> Page["TrainerSchedulePage (Smart Container)"]
-    API["Schedule API Service"] --> HookQ["useTrainerScheduleQuery()"]
+    classDef sourceNode fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef containerNode fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef presNode fill:#1e293b,stroke:#475569,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef modalNode fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    URL["URL Search Params (?week=41&status=active)"]:::sourceNode --> H1["useScheduleFilterParams()"]:::sourceNode
+    H1 --> Page["TrainerSchedulePage (Smart Container)"]:::containerNode
+    API["Schedule API Service"]:::sourceNode --> HookQ["useTrainerScheduleQuery()"]:::sourceNode
     HookQ --> Page
     
-    Page --> Sub1["ScheduleFilterControl (Presentational)"]
-    Page --> Sub2["CalendarGrid (Semantic Section)"]
-    Sub2 --> Sub3["SessionEventCard (Card as article)"]
+    Page --> Sub1["ScheduleFilterControl (Presentational)"]:::presNode
+    Page --> Sub2["CalendarGrid (Semantic Section)"]:::presNode
+    Sub2 --> Sub3["SessionEventCard (Card as article)"]:::presNode
     Sub3 -. "onSelect(sessionId)" .-> Page
-    Page --> Sub4["BookingDetailModal (Radix Dialog)"]
+    Page --> Sub4["BookingDetailModal (Radix Dialog)"]:::modalNode
 ```
 
 **Lợi ích đạt được:**
@@ -206,22 +221,23 @@ Một trong những sai lầm phổ biến nhất của lập trình viên là *
 
 RoGym áp dụng nghiêm ngặt **Quy Tắc Thăng Cấp (Rule of Three)**:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                      QUY TẮC THĂNG CẤP (RULE OF THREE)                 │
-├────────────────────────────────────────────────────────────────────────┤
-│ 1. Lần đầu tiên viết:                                                  │
-│    ➔ Đặt component/hook ngay tại pages/{feature}/components/           │
-│                                                                        │
-│ 2. Lần thứ hai cần dùng ở tính năng khác:                              │
-│    ➔ Chấp nhận copy hoặc tách nhỏ, CHƯA thăng cấp lên global.          │
-│    ➔ Tránh tạo ra các abstraction trừu tượng sai lầm khi chưa đủ use-case.│
-│                                                                        │
-│ 3. Khi tính năng THỨ BA xuất hiện và cùng cần logic/giao diện đó:      │
-│    ➔ Tiến hành thảo luận Refactor: Thăng cấp lên src/components/ui/     │
-│       hoặc src/hooks/.                                                 │
-│    ➔ Chuẩn hóa props, bọc forwardRef, viết Unit Test Vitest kèm theo.  │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef step1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
+    classDef step2 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
+    classDef step3 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
+
+    subgraph R3 ["QUY TẮC THĂNG CẤP (RULE OF THREE)"]
+        direction TB
+        S1["<b>1. LẦN ĐẦU TIÊN VIẾT</b><br/>─────────────<br/>[Vị trí] Đặt component/hook ngay tại <code>pages/{feature}/components/</code><br/>[Mục tiêu] Tập trung giải quyết trọn vẹn nghiệp vụ cụ thể"]:::step1
+        
+        S2["<b>2. LẦN THỨ HAI CẦN DÙNG Ở TÍNH NĂNG KHÁC</b><br/>─────────────<br/>[Lưu ý] Chấp nhận copy hoặc tách nhỏ, <b>CHƯA</b> thăng cấp lên global<br/>[Nguyên tắc] Tránh tạo abstraction trừu tượng sai lầm khi chưa đủ use-case"]:::step2
+        
+        S3["<b>3. KHI TÍNH NĂNG THỨ BA XUẤT HIỆN</b><br/>─────────────<br/>[Thực hiện] Tiến hành Refactor: Thăng cấp lên <code>src/components/ui/</code> hoặc <code>src/hooks/</code><br/>[Chuẩn hóa] Chuẩn hóa props, bọc <code>forwardRef</code>, viết Unit Test Vitest kèm theo"]:::step3
+
+        S1 -- "Nhu cầu tái sử dụng lần 2" --> S2
+        S2 -- "Xác nhận use-case thứ 3" --> S3
+    end
 ```
 
 ### Quy Trình 5 Bước Thăng Cấp Component Lên Tầng Dùng Chung
@@ -310,15 +326,22 @@ Trong hệ thống RoGym, giao diện được xây dựng bằng sự phối h�
 
 Mọi React Component trong RoGym bắt buộc phải tuân theo cấu trúc 4 khối mã tuần tự. Thứ tự này giúp bất kỳ kỹ sư nào trong nhóm cũng có thể đọc hiểu luồng hoạt động của component trong vòng 30 giây:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   CẤU TRÚC 4 KHỐI COMPONENT ANATOMY                    │
-├────────────────────────────────────────────────────────────────────────┤
-│ 1. HOOKS & STORES      ➔ TanStack Queries, Zustand, URL, useState      │
-│ 2. DERIVED STATE       ➔ Tính toán thuần túy (CẤM premature useMemo)   │
-│ 3. EVENT HANDLERS      ➔ Hàm điều khiển sự kiện (handleToggle, onClick)│
-│ 4. JSX RETURN (SEMANTIC)➔ 100% Thẻ ngữ nghĩa chuẩn W3C, Primitives     │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef b1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef b2 fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef b3 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef b4 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph Anatomy ["CẤU TRÚC 4 KHỐI COMPONENT ANATOMY"]
+        direction TB
+        B1["<b>1. HOOKS &amp; STORES</b><br/>─────────────<br/>TanStack Queries, Zustand Stores, URL Params, useState"]:::b1
+        B2["<b>2. DERIVED STATE</b><br/>─────────────<br/>Tính toán dữ liệu thuần túy (Compute, Don't Duplicate)<br/><i>CẤM premature useMemo khi &lt; 500 items</i>"]:::b2
+        B3["<b>3. EVENT HANDLERS</b><br/>─────────────<br/>Hàm điều khiển sự kiện (handleToggle, handleSubmit, onSelect)"]:::b3
+        B4["<b>4. JSX RETURN (SEMANTIC)</b><br/>─────────────<br/>100% Thẻ ngữ nghĩa chuẩn W3C, Primitive Components"]:::b4
+
+        B1 --> B2 --> B3 --> B4
+    end
 ```
 
 ### Ví Dụ Minh Họa Chuẩn Mực: `TrainerItemCard.tsx`
@@ -451,14 +474,21 @@ Vòng lặp phụ thuộc (A imports B, B imports A) là nguyên nhân hàng đ�
 
 Hệ thống phân luồng của RoGym được cấu hình tập trung tại `client/src/App.tsx`, chia tách rõ rệt thành 3 cấp độ:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   CẤU TRÚC PHÂN LUỒNG TUYẾN ROGYM                      │
-├────────────────────────────────────────────────────────────────────────┤
-│ 1. PUBLIC ROUTES      ➔ /login, /register, /forgot-password            │
-│ 2. PROTECTED SHELL    ➔ AuthGuard (Kiểm tra token, expiry, session)   │
-│ 3. ROLE-BASED OUTLET  ➔ RoleGuard (Admin, Owner, Staff, Trainer, Member)│
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef r1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef r2 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef r3 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph RoutesStructure ["CẤU TRÚC PHÂN LUỒNG TUYẾN ROGYM"]
+        direction TB
+        R1["<b>1. PUBLIC ROUTES</b><br/><i>/login, /register, /forgot-password</i><br/>Truy cập tự do, không cần phiên xác thực"]:::r1
+        R2["<b>2. PROTECTED SHELL (AuthGuard)</b><br/>Kiểm tra token hợp lệ, thời hạn expiry, khôi phục session<br/>Điều hướng về /login nếu chưa đăng nhập"]:::r2
+        R3["<b>3. ROLE-BASED OUTLET (RoleGuard)</b><br/>Phân quyền theo vai trò: Admin, Owner, Staff, Trainer, Member<br/>Hiển thị Layout Shell tương ứng qua &lt;Outlet /&gt;"]:::r3
+
+        R1 -. "Đăng nhập thành công" .-> R2
+        R2 -- "Xác thực hợp lệ" --> R3
+    end
 ```
 
 ### 13.1. Chuẩn Mực Lazy Loading và Accessible Suspense Wrapper

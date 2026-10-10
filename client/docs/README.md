@@ -26,33 +26,32 @@ Hệ thống tài liệu quy chuẩn RoGym Frontend được cấu trúc theo m�
 1. **Tránh quá tải thông tin:** Kỹ sư mới vào dự án không bị choáng ngợp bởi hàng chục trang quy chuẩn dài dòng, mà có thể tiếp cận theo từng lát cắt công việc cụ thể.
 2. **Loại bỏ sự phân mảnh & ảo giác:** Tất cả quy chuẩn đều quy tụ về một nguồn chân lý duy nhất (Single Source of Truth), có dẫn chiếu học thuật chuẩn quốc tế và liên kết chặt chẽ với codebase thực tế.
 
-```
-                                  ┌──────────────────────────────┐
-                                  │ client/FRONTEND_CONVENTIONS  │
-                                  │      (MASTER HUB PORTAL)     │
-                                  └──────────────┬───────────────┘
-                                                 │
-                   ┌─────────────────────────────┼─────────────────────────────┐
-                   │                             │                             │
-                   ▼                             ▼                             ▼
-       ┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐
-       │   docs/01-ARCH &      │   │   docs/02-STATE       │   │   docs/03-CODING      │
-       │   STRUCTURE           │   │   MANAGEMENT          │   │   STANDARDS (16 RULES)│
-       └───────────────────────┘   └───────────────────────┘   └───────────────────────┘
-                   │                             │                             │
-                   ├─────────────────────────────┼─────────────────────────────┤
-                   │                             │                             │
-                   ▼                             ▼                             ▼
-       ┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐
-       │   docs/04-COMPONENT   │   │   docs/05-FORMS &     │   │   docs/06-STYLING &   │
-       │   PATTERNS            │   │   VALIDATION          │   │   100% HEX TOKENS     │
-       └───────────────────────┘   └───────────────────────┘   └───────────────────────┘
-                                                 │
-                                                 ▼
-                                   ┌───────────────────────────┐
-                                   │   docs/07-TESTING & QA    │
-                                   │   (VITEST 2.1 & DOD)      │
-                                   └───────────────────────────┘
+```mermaid
+flowchart TD
+    classDef hubNode fill:#0f172a,stroke:#06c384,stroke-width:2.5px,color:#ffffff,font-weight:bold,rx:8,ry:8;
+    classDef spokeNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef qaNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+
+    HUB["client/FRONTEND_CONVENTIONS<br/>(MASTER HUB PORTAL)"]:::hubNode
+
+    subgraph Spokes ["7 CHUYÊN ĐỀ CHUYÊN SÂU (SPOKES)"]
+        direction TB
+        S1["<b>docs/01-ARCH & STRUCTURE</b><br/>12 thư mục, Co-location,<br/>Rule of Three & Anatomy"]:::spokeNode
+        S2["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>Zustand & Derived State"]:::spokeNode
+        S3["<b>docs/03-CODING STANDARDS</b><br/>16 Tiêu chuẩn, Ánh xạ 1-1,<br/>Quy chuẩn chú thích"]:::spokeNode
+        S4["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Presentational,<br/>3-level Error Boundary"]:::spokeNode
+        S5["<b>docs/05-FORMS & VALIDATION</b><br/>Form 2 Tầng, Bộ ba Primitive,<br/>Validation Schema Co-location"]:::spokeNode
+        S6["<b>docs/06-STYLING & TOKENS</b><br/>100% Mã màu HEX, Tokens,<br/>BEM & Mobile-first"]:::spokeNode
+        S7["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp kiểm thử Vitest 2.1, A11y Queries & PR Definition of Done"]:::qaNode
+    end
+
+    HUB --> S1
+    HUB --> S2
+    HUB --> S3
+    HUB --> S4
+    HUB --> S5
+    HUB --> S6
+    S1 & S2 & S3 & S4 & S5 & S6 --> S7
 ```
 
 - **Master Hub Portal ([`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)):** Bản tuyên ngôn kỹ thuật đóng vai trò "Hiến pháp", tóm lược 4 trụ cột, công bố Tháp Phân Tầng Ngữ Nghĩa (Semantic Hierarchy) và Ma trận 16 Tiêu Chuẩn.
@@ -90,21 +89,38 @@ Dưới đây là danh mục chi tiết 7 chuyên đề kỹ thuật thuộc b�
 
 Nhằm đảm bảo hiệu suất tiếp thu cao nhất, các kỹ sư nên lựa chọn lộ trình đọc phù hợp với bối cảnh thực tế:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   3 LỘ TRÌNH ĐỌC TÀI LIỆU THEO VAI TRÒ                 │
-├──────────────────┬──────────────────┬──────────────────────────────────┤
-│ 1. ONBOARDING    │ 2. FEATURE DEV   │ 3. TECH LEAD / REVIEWER / QA     │
-│  (Kỹ sư mới)     │  (Phát triển)    │  (Kiểm duyệt & Chất lượng)       │
-├──────────────────┼──────────────────┼──────────────────────────────────┤
-│ FRONTEND_CONVENTIONS FRONTEND_CONVENTIONS FRONTEND_CONVENTIONS         │
-│        ▼                  ▼                  ▼                         │
-│ 01-Architecture   02-State Mgmt      03-Coding Standards (16 Rules)    │
-│        ▼                  ▼                  ▼                         │
-│ 03-Coding Std     04-Patterns        07-Testing & QA (DoD)             │
-│        ▼                  ▼                  ▼                         │
-│ 06-Styling Tokens 05-Forms           Tooling Audit (13 Rules)          │
-└──────────────────┴──────────────────┴──────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef onbNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef featNode fill:#1e293b,stroke:#06c384,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef leadNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph T1 ["1. ONBOARDING (Kỹ sư mới)"]
+        direction TB
+        O0["FRONTEND_CONVENTIONS"]:::onbNode
+        O1["01-Architecture & Structure"]:::onbNode
+        O2["03-Coding Standards"]:::onbNode
+        O3["06-Styling & Tokens"]:::onbNode
+        O0 --> O1 --> O2 --> O3
+    end
+
+    subgraph T2 ["2. FEATURE DEV (Phát triển)"]
+        direction TB
+        F0["FRONTEND_CONVENTIONS"]:::featNode
+        F1["02-State Management"]:::featNode
+        F2["04-Component Patterns"]:::featNode
+        F3["05-Forms & Validation"]:::featNode
+        F0 --> F1 --> F2 --> F3
+    end
+
+    subgraph T3 ["3. TECH LEAD / REVIEWER / QA"]
+        direction TB
+        L0["FRONTEND_CONVENTIONS"]:::leadNode
+        L1["03-Coding Standards (16 Rules)"]:::leadNode
+        L2["07-Testing & QA (DoD)"]:::leadNode
+        L3["Tooling Audit (19 Rules)"]:::leadNode
+        L0 --> L1 --> L2 --> L3
+    end
 ```
 
 ### 🚀 Lộ trình 1: Onboarding Kỹ Sư Mới (Thời lượng dự kiến: 2 - 3 giờ)

@@ -70,24 +70,22 @@ Bộ quy chuẩn quản lý trạng thái của RoGym được xây dựng dựa
 
 Hệ thống quản lý trạng thái của RoGym được chia thành **4 Lớp độc lập**, mỗi lớp có ranh giới trách nhiệm, vòng đời và công nghệ chuyên trách riêng:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                      LỚP 1: SERVER STATE                               │
-│  Công nghệ: TanStack Query v5 | Query Key Factory: @/lib/query-keys    │
-│  Bản chất: Bất đồng bộ, thuộc sở hữu Backend, lưu tạm dạng Cache       │
-├────────────────────────────────────────────────────────────────────────┤
-│                   LỚP 2: GLOBAL CLIENT STATE                           │
-│  Công nghệ: Zustand (authStore, subscriptionStore)                     │
-│  Bản chất: Đồng bộ, chia sẻ xuyên suốt toàn bộ Session ứng dụng        │
-├────────────────────────────────────────────────────────────────────────┤
-│                      LỚP 3: URL STATE                                  │
-│  Công nghệ: React Router useSearchParams / useParams                   │
-│  Bản chất: Nguồn chân lý cho View/Filters, hỗ trợ Deep-linking         │
-├────────────────────────────────────────────────────────────────────────┤
-│                      LỚP 4: LOCAL UI STATE                             │
-│  Công nghệ: React useState / useReducer                                │
-│  Bản chất: Cục bộ trong component, tự giải phóng khi unmount           │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef l1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef l2 fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef l3 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef l4 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph StateTiers ["MÔ HÌNH PHÂN TẦNG STATE 4 LỚP"]
+        direction TB
+        L1["<b>LỚP 1: SERVER STATE</b><br/>• Công nghệ: TanStack Query v5 | Query Key Factory: <code>@/lib/query-keys</code><br/>• Bản chất: Bất đồng bộ, thuộc sở hữu Backend, lưu tạm dạng Cache"]:::l1
+        L2["<b>LỚP 2: GLOBAL CLIENT STATE</b><br/>• Công nghệ: Zustand (authStore, subscriptionStore)<br/>• Bản chất: Đồng bộ, chia sẻ xuyên suốt toàn bộ Session ứng dụng"]:::l2
+        L3["<b>LỚP 3: URL STATE</b><br/>• Công nghệ: React Router useSearchParams / useParams<br/>• Bản chất: Nguồn chân lý cho View/Filters, hỗ trợ Deep-linking"]:::l3
+        L4["<b>LỚP 4: LOCAL UI STATE</b><br/>• Công nghệ: React useState / useReducer<br/>• Bản chất: Cục bộ trong component, tự giải phóng khi unmount"]:::l4
+
+        L1 --- L2 --- L3 --- L4
+    end
 ```
 
 ### Bảng Ma Trận Phân Định Trách Nhiệm 4 Lớp
@@ -194,23 +192,29 @@ Khi bắt đầu xây dựng một tính năng mới hoặc thêm một biến t
 
 ```mermaid
 flowchart TD
-    Q1{"Dữ liệu có đến từ máy chủ (API / Backend) không?"}
+    classDef qNode fill:#0f172a,stroke:#f59e0b,stroke-width:2px,color:#ffffff,font-weight:bold,rx:6,ry:6;
+    classDef s1Node fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef s2Node fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef s3Node fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef s4Node fill:#1e293b,stroke:#475569,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    Q1{"Dữ liệu có đến từ máy chủ (API / Backend) không?"}:::qNode
     
-    Q1 -- "Có (Dữ liệu từ API)" --> Q1_Sub{"Đây là dữ liệu REST thông thường hay dòng sự kiện Realtime?"}
-    Q1_Sub -- "REST Request thông thường" --> S1["LỚP 1: SERVER STATE (TanStack Query v5)\n- Đăng ký queryKeys trong @/lib/query-keys.ts\n- Cấu hình staleTime / gcTime hợp lý\n- Chuyển đổi dữ liệu qua select: (...)"]
-    Q1_Sub -- "Realtime / WebSocket (Chat, Thông báo)" --> S1_RT["REALTIME STATE PIPELINE\n- WebSocket Client lắng nghe sự kiện\n- Cập nhật trực tiếp vào TanStack Cache qua queryClient.setQueryData\n- Hoặc lưu vào Store sự kiện chuyên biệt (chatStore)"]
+    Q1 -- "Có (Dữ liệu từ API)" --> Q1_Sub{"Đây là dữ liệu REST thông thường hay dòng sự kiện Realtime?"}:::qNode
+    Q1_Sub -- "REST Request thông thường" --> S1["<b>LỚP 1: SERVER STATE (TanStack Query v5)</b><br/>• Đăng ký queryKeys trong @/lib/query-keys.ts<br/>• Cấu hình staleTime / gcTime hợp lý<br/>• Chuyển đổi dữ liệu qua select: (...)"]:::s1Node
+    Q1_Sub -- "Realtime / WebSocket" --> S1_RT["<b>REALTIME STATE PIPELINE</b><br/>• WebSocket Client lắng nghe sự kiện<br/>• Cập nhật trực tiếp vào cache qua queryClient.setQueryData<br/>• Hoặc lưu vào Store sự kiện chuyên biệt"]:::s1Node
     
-    Q1 -- "Không phải Server State" --> Q2{"Giá trị này có thể tính toán được từ Props hoặc State hiện có không?"}
-    Q2 -- "Có thể tính được" --> D["DERIVED STATE ('Compute, Don't Duplicate')\n- Tính trực tiếp trong render body\n- Chỉ dùng useMemo nếu phép tính nặng (> 500 items)"]
+    Q1 -- "Không phải Server State" --> Q2{"Giá trị này có thể tính toán được từ Props hoặc State hiện có không?"}:::qNode
+    Q2 -- "Có thể tính được" --> D["<b>DERIVED STATE ('Compute, Don't Duplicate')</b><br/>• Tính trực tiếp trong render body<br/>• Chỉ dùng useMemo nếu phép tính nặng (> 500 items)"]:::s3Node
     
-    Q2 -- "Không tính được" --> Q3{"Người dùng có cần chia sẻ liên kết (Bookmark / Share URL) trạng thái này không?"}
-    Q3 -- "Có (Phân trang, bộ lọc, tab)" --> S3["LỚP 3: URL STATE\n- Dùng useSearchParams()\n- Đồng bộ 100% với browser history"]
+    Q2 -- "Không tính được" --> Q3{"Người dùng có cần chia sẻ liên kết (Bookmark / Share URL) trạng thái này không?"}:::qNode
+    Q3 -- "Có (Phân trang, bộ lọc, tab)" --> S3["<b>LỚP 3: URL STATE</b><br/>• Dùng useSearchParams()<br/>• Đồng bộ 100% với browser history"]:::s3Node
     
-    Q3 -- "Không cần URL" --> Q4{"Đây là Form nhập liệu nhiều bước (Multi-step Wizard) hay State phiên?"}
-    Q4 -- "Multi-step Wizard Form" --> S4_WIZ["MULTI-STEP FORM DRAFT STATE\n- Lưu tạm trong Local Wizard Store hoặc URL ?step=X\n- Tự hủy khi hoàn tất submission hoặc thoát quy trình\n- CẤM lưu vĩnh viễn vào Global App Store"]
-    Q4 -- "Trạng thái phiên (Auth, Session, Theme)" --> S2["LỚP 2: GLOBAL CLIENT STATE (Zustand)\n- Bắt buộc Atomic Selector (useShallow)\n- Dùng middleware persist có partialize"]
+    Q3 -- "Không cần URL" --> Q4{"Đây là Form nhập liệu nhiều bước hay State phiên?"}:::qNode
+    Q4 -- "Multi-step Wizard Form" --> S4_WIZ["<b>MULTI-STEP FORM DRAFT STATE</b><br/>• Lưu tạm trong Local Wizard Store hoặc URL ?step=X<br/>• Tự hủy khi hoàn tất submission hoặc thoát quy trình<br/>• CẤM lưu vĩnh viễn vào Global App Store"]:::s2Node
+    Q4 -- "Trạng thái phiên (Auth, Theme)" --> S2["<b>LỚP 2: GLOBAL CLIENT STATE (Zustand)</b><br/>• Bắt buộc Atomic Selector (useShallow)<br/>• Dùng middleware persist có partialize"]:::s2Node
     
-    Q4 -- "Chỉ phục vụ tương tác 1 component" --> S4["LỚP 4: LOCAL UI STATE\n- Dùng useState() hoặc useReducer()\n- Tự giải phóng khi component unmount"]
+    Q4 -- "Chỉ phục vụ tương tác 1 component" --> S4["<b>LỚP 4: LOCAL UI STATE</b><br/>• Dùng useState() hoặc useReducer()<br/>• Tự giải phóng khi component unmount"]:::s4Node
 ```
 
 ### Bộ 6 câu hỏi vàng định vị State

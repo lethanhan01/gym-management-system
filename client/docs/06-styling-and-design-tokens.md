@@ -50,29 +50,39 @@ Hệ thống giao diện người dùng của RoGym được định hình bởi
 
 ```mermaid
 flowchart TD
+    classDef l1Box fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef l2Box fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef l3Box fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef twBox fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef pvBox fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:6,ry:6;
+
     subgraph Layer1 ["LỚP 1: Foundation Tokens (tokens.css)"]
         T1["Biến CSS tùy biến :root (--rogym-*)"]
-        T2["Kỷ luật 100% HEX (6 & 8-digit)"]
+        T2["Kỷ luật 100% HEX (6 &amp; 8-digit)"]
         T3["Ánh xạ Semantic Aliases (--primary, --card)"]
     end
+    Layer1:::l1Box
 
-    subgraph Layer2 ["LỚP 2: Global Base & Utilities"]
+    subgraph Layer2 ["LỚP 2: Global Base &amp; Utilities"]
         B1["reset.css (Box-sizing, Touch action)"]
-        B2["typography.css (Be Vietnam Pro & Anton)"]
+        B2["typography.css (Be Vietnam Pro &amp; Anton)"]
         B3["utilities.css (Scrollbar, Safe area)"]
         B4["third-party.css (Radix, DayPicker, Recharts)"]
     end
+    Layer2:::l2Box
 
     subgraph Layer3 ["LỚP 3: Component Stylesheets (components/*.css)"]
         C1["13 BEM Stylesheets (card.css, modal.css, button.css)"]
         C2["Keyframe Animations chuyên biệt"]
         C3["Quy tắc .rogym-* và .is-* state"]
     end
+    Layer3:::l3Box
 
-    Layer1 --> Layer2 --> Layer3
-    Layer1 -.->|Ánh xạ qua tailwind.config.js| TW["Tailwind CSS 3.4 Utilities (bg-card, text-primary)"]
-    TW --> PageViews["Màn hình nghiệp vụ & UI Primitives (JSX/TSX)"]
-    Layer3 --> PageViews
+    T3 --> B1
+    B4 --> C1
+    T3 -. "Ánh xạ qua tailwind.config.js" .-> TW["Tailwind CSS 3.4 Utilities (bg-card, text-primary)"]:::twBox
+    TW --> PageViews["Màn hình nghiệp vụ &amp; UI Primitives (JSX/TSX)"]:::pvBox
+    C3 --> PageViews
 ```
 
 1. **Lớp 1 — Foundation Tokens ([`tokens.css`](../src/styles/tokens.css))**: Là nơi duy nhất khai báo toàn bộ thông số màu sắc, khoảng cách, font chữ, độ bóng và chuyển động của ứng dụng. Mọi token đều bắt buộc sử dụng tiền tố `--rogym-*`.

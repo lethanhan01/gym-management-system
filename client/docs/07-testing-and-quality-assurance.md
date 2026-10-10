@@ -51,17 +51,20 @@ Trong hệ sinh thái RoGym SPA, kiểm thử tự động không nhằm mục �
 
 ### Kim Tự Tháp Kiểm Thử Vitest 2.1 Chuẩn Doanh Nghiệp:
 
-```
-                    / \
-                   /   \
-                  / E2E \         TẦNG 3: Integration & User-Flow Tests (~10-15%)
-                 /-------\        (Wizard luồng đăng ký hội viên, LINE LIFF Handoff)
-                /         \
-               / Component \      TẦNG 2: Component & UI Primitives Tests (~45-50%)
-              /-------------\     (Button, Form, Modal, Tabs với RTL + userEvent)
-             /               \
-            /    Unit Tests   \   TẦNG 1: Unit Tests Nền Tảng (~35-40%)
-           /-------------------\  (Utils, Formatters, Store Reducers, Regex Validators)
+```mermaid
+flowchart TD
+    classDef p3 fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef p2 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef p1 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph TestingPyramid ["KIM TỰ THÁP KIỂM THỬ VITEST 2.1 CHUẨN DOANH NGHIỆP"]
+        direction TB
+        L3["<b>TẦNG 3: Integration &amp; User-Flow Tests (~10-15%)</b><br/>Wizard luồng đăng ký hội viên, LINE LIFF Handoff, Router flow"]:::p3
+        L2["<b>TẦNG 2: Component &amp; UI Primitives Tests (~45-50%)</b><br/>Button, Form, Modal, Tabs với RTL + userEvent, ARIA compliance"]:::p2
+        L1["<b>TẦNG 1: Unit Tests Nền Tảng (~35-40%)</b><br/>Utils, Formatters, Store Reducers, Regex Validators, Date logic"]:::p1
+
+        L3 --- L2 --- L1
+    end
 ```
 
 - **Tầng 1 — Unit Tests Nền Tảng (35-40%)**: Kiểm thử các hàm thuần túy (pure functions), logic xử lý chuỗi ngày tháng ([`date.ts`](../src/lib/date.ts)), phân tích gói tập ([`subscription.ts`](../src/lib/subscription.ts)), bóc tách mã lỗi API ([`api-error.ts`](../src/lib/api-error.ts)). Chạy cực nhanh trên bộ nhớ (vài mili-giây).

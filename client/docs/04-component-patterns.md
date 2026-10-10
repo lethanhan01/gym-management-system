@@ -26,17 +26,20 @@ Giao diện Single Page Application (SPA) của RoGym được xây dựng dựa
 
 ```mermaid
 flowchart TD
+    classDef pBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef cBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
     subgraph Pillars ["4 Trụ Cột Thiết Kế Component RoGym"]
-        P1["1. Composability (Tính Lắp Ghép)"]
-        P2["2. Predictability (Tính Dự Đoán)"]
-        P3["3. Semantic Fidelity (Độ Chuẩn Ngữ Nghĩa)"]
-        P4["4. Fault Isolation (Cách Ly Sự Cố)"]
+        P1["1. Composability (Tính Lắp Ghép)"]:::pBox
+        P2["2. Predictability (Tính Dự Đoán)"]:::pBox
+        P3["3. Semantic Fidelity (Độ Chuẩn Ngữ Nghĩa)"]:::pBox
+        P4["4. Fault Isolation (Cách Ly Sự Cố)"]:::pBox
     end
 
-    P1 -->|Hạn chế Props Drilling| C1["Compound Components"]
-    P2 -->|Tách rời Data & View| C2["Container / Presentational"]
-    P3 -->|Đa hình Type-Safe| C3["Polymorphic as Prop"]
-    P4 -->|Bảo vệ 3 Cấp Độ| C4["Multi-level Error Boundaries"]
+    P1 --> C1["Compound Components"]:::cBox
+    P2 --> C2["Container / Presentational"]:::cBox
+    P3 --> C3["Polymorphic as Prop"]:::cBox
+    P4 --> C4["Multi-level Error Boundaries"]:::cBox
 ```
 
 1. **Composability (Tính Lắp Ghép)**: Ưu tiên thiết kế các khối giao diện nhỏ, độc lập và có khả năng ghép nối linh hoạt thay vì xây dựng các component "toàn năng" (God Components) phụ thuộc vào hàng chục cờ boolean props.
@@ -365,26 +368,23 @@ export function StudentsContainer() {
 
 Trong một ứng dụng phức tạp, lỗi runtime có thể xảy ra ở nhiều mức độ: lỗi render biểu đồ do dữ liệu null, lỗi phân giải token người dùng, hoặc lỗi sập server API. RoGym thiết lập mô hình bắt lỗi 3 cấp để đảm bảo tính sẵn sàng tối đa:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)              │
-│ Bọc quanh toàn bộ React App (src/components/shared/ErrorBoundary.tsx)  │
-│ ➔ Bắt lỗi sập fatal, cung cấp nút "Tải lại trang" & "Về trang chủ"    │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ CẤP 2: ROUTE-LEVEL ERROR BOUNDARY (Layout-preserved Fallback)          │
-│ Bọc từng màn hình bên trong Outlet (giữ nguyên Topbar & Sidebar)       │
-│ ➔ Khi 1 trang crash, người dùng vẫn bấm menu chuyển trang khác được    │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ CẤP 3: WIDGET-LEVEL ERROR BOUNDARY (Isolated Fallback Card)            │
-│ Bọc từng Widget độc lập (Biometric Chart, Realtime Feed)               │
-│ ➔ Kết hợp <QueryErrorResetBoundary> để retry riêng widget bị hỏng      │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef err1 fill:#1e293b,stroke:#ef4444,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef err2 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef err3 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph ErrorHierarchy ["MULTI-LEVEL ERROR BOUNDARIES (PHÂN TẦNG BẮT LỖI 3 CẤP)"]
+        direction TB
+        E1["<b>CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)</b><br/>Bọc quanh toàn bộ React App (<code>src/components/shared/ErrorBoundary.tsx</code>)<br/>[Chức năng] Bắt lỗi sập fatal, cung cấp nút 'Tải lại trang' &amp; 'Về trang chủ'"]:::err1
+        
+        E2["<b>CẤP 2: ROUTE-LEVEL ERROR BOUNDARY (Layout-preserved Fallback)</b><br/>Bọc từng màn hình bên trong Outlet (giữ nguyên Topbar &amp; Sidebar)<br/>[Chức năng] Khi 1 trang crash, người dùng vẫn bấm menu chuyển trang khác được"]:::err2
+        
+        E3["<b>CẤP 3: WIDGET-LEVEL ERROR BOUNDARY (Isolated Fallback Card)</b><br/>Bọc từng Widget độc lập (Biometric Chart, Realtime Feed)<br/>[Chức năng] Kết hợp <code>&lt;QueryErrorResetBoundary&gt;</code> để retry riêng widget bị hỏng"]:::err3
+
+        E1 -- "Không bắt được ở widget/route" --> E2
+        E2 -- "Cô lập cục bộ cấp widget" --> E3
+    end
 ```
 
 ### 4.1. Cấp 3: Triển khai Widget-level Error Boundary Cách Ly

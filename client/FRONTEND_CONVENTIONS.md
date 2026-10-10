@@ -26,19 +26,28 @@
 
 Mọi dòng mã nguồn được viết trên hệ thống Frontend của RoGym đều phải phụng sự và thỏa mãn 4 giá trị kỹ thuật cốt lõi:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   4 TRỤ CỘT KỸ THUẬT ROGYM FRONTEND                    │
-├──────────────────┬──────────────────┬──────────────────┬───────────────┤
-│ 1. PREDICTABILITY│ 2. MODULARITY    │ 3. ACCESSIBILITY │ 4. TESTABILITY│
-│  (Dự đoán được)  │  (Mô-đun hóa)    │  (Khả năng a11y) │ (Dễ kiểm thử) │
-├──────────────────┼──────────────────┼──────────────────┼───────────────┤
-│ State rõ nguồn   │ Co-location theo │ Semantic HTML5   │ UI bóc tách   │
-│ gốc; Luồng dữ    │ tính năng; Ranh  │ tự nhiên; Tuân   │ side-effects; │
-│ liệu 1 chiều;    │ giới Primitive rõ│ thủ W3C ARIA APG;│ Test theo vai │
-│ Không side-effect│ ràng; Tái sử dụng│ Trợ năng không   │ trò người dùng│
-│ ngầm trong UI.   │ có kỷ luật cao.  │ cần vá víu.      │ (RTL / Vitest)│
-└──────────────────┴──────────────────┴──────────────────┴───────────────┘
+```mermaid
+flowchart TD
+    classDef titleBox fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
+    classDef p1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef p2 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef p3 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef p4 fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    ROOT["4 TRỤ CỘT KỸ THUẬT ROGYM FRONTEND"]:::titleBox
+
+    subgraph Pillars ["BỐN TRỤ CỘT CỐT LÕI"]
+        direction LR
+        P1["<b>1. PREDICTABILITY</b><br/><i>(Dự đoán được)</i><br/>─────────────<br/>• State rõ nguồn gốc<br/>• Luồng dữ liệu 1 chiều<br/>• Không side-effect ngầm"]:::p1
+        P2["<b>2. MODULARITY</b><br/><i>(Mô-đun hóa)</i><br/>─────────────<br/>• Co-location theo tính năng<br/>• Ranh giới Primitive rõ ràng<br/>• Tái sử dụng có kỷ luật"]:::p2
+        P3["<b>3. ACCESSIBILITY</b><br/><i>(Khả năng a11y)</i><br/>─────────────<br/>• Semantic HTML5 tự nhiên<br/>• Tuân thủ W3C ARIA APG<br/>• Trợ năng không cần vá víu"]:::p3
+        P4["<b>4. TESTABILITY</b><br/><i>(Dễ kiểm thử)</i><br/>─────────────<br/>• UI bóc tách side-effects<br/>• Test theo vai trò người dùng<br/>• Vitest 2.1 + Testing Library"]:::p4
+    end
+
+    ROOT --> P1
+    ROOT --> P2
+    ROOT --> P3
+    ROOT --> P4
 ```
 
 1. **Predictability (Tính dự đoán được):** Phân định rạch ròi 4 tầng state (Server State với TanStack Query v5, Global State với Zustand, URL State với search params, và Local State với `useState`). Tuyệt đối không sao chép state phụ qua `useEffect`. Trạng thái của một component phải hoàn toàn suy luận được từ đầu vào của nó mà không bị phân kỳ ngầm.
@@ -67,18 +76,22 @@ Mọi dòng mã nguồn được viết trên hệ thống Frontend của RoGym 
 
 Để loại bỏ triệt để hiện tượng "thẻ div lộn xộn" (div soup) và đảm bảo cấu trúc trang chuẩn SEO & Trợ năng (A11y), RoGym thiết lập ranh giới tuyệt đối giữa 2 tầng component:
 
-```
-                      ▲
-                     / \
-                    /   \     TẦNG 2: HIGH-LEVEL & PAGE COMPONENTS (client/src/pages/)
-                   /     \    - CẤM 100% native <button>, <a>, <form>
-                  /  PAGE \   - CẤM 100% <div>, <span>, <b>, <i>, <u> không có chú thích
-                 /  LAYER  \  - Dùng 100% Semantic HTML5 (<header>, <nav>, <section>...)
-                /───────────\ - Bọc UI bằng Primitives: <Button>, <Page>, <Card as="...">
-               /  PRIMITIVE  \
-              /    BOUNDARY   \ TẦNG 1: UI PRIMITIVES (client/src/components/ui/ & shared/)
-             /─────────────────\- DUY NHẤT được chứa thẻ native <button>, <a>, <form>
-            ─────────────────────
+```mermaid
+flowchart TD
+    classDef l2 fill:#1e293b,stroke:#ef4444,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
+    classDef l1 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
+    classDef bnd fill:#0f172a,stroke:#f59e0b,stroke-width:2px,stroke-dasharray:5 5,color:#fbbf24,font-weight:bold,rx:6,ry:6;
+
+    subgraph Hierarchy ["THÁP PHÂN TẦNG NGỮ NGHĨA (SEMANTIC HIERARCHY)"]
+        direction TB
+        L2["<b>TẦNG 2: HIGH-LEVEL & PAGE COMPONENTS</b><br/><i>client/src/pages/ & layouts/</i><br/>───────────────────────────────────────<br/>[CẤM] 100% native &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CẤM] 100% &lt;div&gt;, &lt;span&gt;, &lt;b&gt;, &lt;i&gt;, &lt;u&gt; không chú thích ngoại lệ<br/>[CHUẨN] Dùng 100% Semantic HTML5 (&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;...)<br/>[BỌC] Bọc UI qua Primitives: &lt;Button&gt;, &lt;Page&gt;, &lt;Card as='...'&gt;"]:::l2
+        
+        BND["PRIMITIVE BOUNDARY (RANH GIỚI BẤT KHẢ XÂM PHẠM)"]:::bnd
+
+        L1["<b>TẦNG 1: UI PRIMITIVES & SHARED SHELLS</b><br/><i>client/src/components/ui/ & client/src/components/shared/</i><br/>───────────────────────────────────────<br/>[DUY NHẤT] Nơi DUY NHẤT được phép chứa thẻ native tương tác: &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CHUẨN] Đóng gói hoàn chỉnh W3C ARIA APG, focus rings & keyboard navigation"]:::l1
+
+        L2 --> BND --> L1
+    end
 ```
 
 ### 3.1. Ranh giới Tầng 1: UI Primitives (`src/components/ui/` & `src/components/shared/`)

@@ -27,21 +27,19 @@ Hệ thống quản lý phòng gym RoGym có tần suất tương tác form bi�
 
 Để đảm bảo trải nghiệm người dùng mượt mà, ngăn chặn việc submit trùng lặp (double-submit) và bảo vệ khả năng tiếp cận (Accessibility), RoGym phân định rõ mô hình kiến trúc form 2 tầng:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ TẦNG 1: FORM CƠ BẢN DOANH NGHIỆP (BẮT BUỘC HIỆN HÀNH - PRODUCTION)      │
-│ Primitive <Form> + <FormField> + <SubmitButton> + Controlled State     │
-│ ➔ Áp dụng cho: 100% form trong dự án hiện tại                          │
-│ ➔ Mục tiêu: Chuẩn hóa Semantic HTML, chặn Enter submit vô ý, ARIA APG   │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-                                    ▼ (Khi form vượt quá 5 fields hoặc có field array động)
-┌────────────────────────────────────────────────────────────────────────┐
-│ TẦNG 2: FORM NÂNG CAO & VALIDATION SCHEMA (RFC ĐỊNH HƯỚNG NÂNG CẤP)    │
-│ React Hook Form + Zod Schema Validation + Hybrid Primitive Integration │
-│ ➔ Áp dụng cho: Wizard đa bước, danh sách bài tập động (Dynamic Sets)  │
-│ ➔ Schema Co-location: *.schema.ts làm nguồn chân lý kiểu dữ liệu       │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef t1 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef t2 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph FormArchitecture ["MÔ HÌNH PHÂN TẦNG KIẾN TRÚC FORM ROGYM"]
+        direction TB
+        F1["<b>TẦNG 1: FORM CƠ BẢN DOANH NGHIỆP (BẮT BUỘC HIỆN HÀNH - PRODUCTION)</b><br/>Primitive &lt;Form&gt; + &lt;FormField&gt; + &lt;SubmitButton&gt; + Controlled State<br/>─────────────<br/>[Áp dụng] 100% form trong dự án hiện tại<br/>[Mục tiêu] Chuẩn hóa Semantic HTML, chặn Enter submit vô ý, ARIA APG"]:::t1
+
+        F2["<b>TẦNG 2: FORM NÂNG CAO &amp; VALIDATION SCHEMA (RFC ĐỊNH HƯỚNG NÂNG CẤP)</b><br/>React Hook Form + Zod Schema Validation + Hybrid Primitive Integration<br/>─────────────<br/>[Áp dụng] Wizard đa bước, danh sách bài tập động (Dynamic Sets)<br/>[Cấu trúc] Schema Co-location: <code>*.schema.ts</code> làm nguồn chân lý kiểu dữ liệu"]:::t2
+
+        F1 -- "Khi form vượt quá 5 fields hoặc có field array động" --> F2
+    end
 ```
 
 > [!IMPORTANT]
@@ -56,13 +54,16 @@ Mọi form trong RoGym bắt buộc phải được xây dựng dựa trên sự
 
 ```mermaid
 flowchart TD
-    F["Primitive <Form> (client/src/components/ui/Form.tsx)"]
-    FF["Primitive <FormField> (client/src/components/ui/FormField.tsx)"]
-    SB["Primitive <SubmitButton> (client/src/components/ui/SubmitButton.tsx)"]
+    classDef primNode fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef inputNode fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
-    F -->|noValidate, preventEnterSubmit, role='form'| FF
-    FF -->|FormFieldContext: id, errorId, hintId, aria-*| Inputs["Input / Select / DatePicker"]
-    F -->|loading state, disable double-submit| SB
+    F["<b>Primitive &lt;Form&gt;</b><br/><i>client/src/components/ui/Form.tsx</i>"]:::primNode
+    FF["<b>Primitive &lt;FormField&gt;</b><br/><i>client/src/components/ui/FormField.tsx</i>"]:::primNode
+    SB["<b>Primitive &lt;SubmitButton&gt;</b><br/><i>client/src/components/ui/SubmitButton.tsx</i>"]:::primNode
+
+    F -- "noValidate, preventEnterSubmit, role=form" --> FF
+    FF -- "FormFieldContext: id, errorId, hintId, aria-*" --> Inputs["Input / Select / DatePicker"]:::inputNode
+    F -- "loading state, disable double-submit" --> SB
 ```
 
 ### 2.1. Primitive `Form.tsx` (Wrapper Thẻ Form Chuẩn Mực)
