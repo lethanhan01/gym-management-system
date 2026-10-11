@@ -30,14 +30,14 @@
    - [Phase 4.8: Quét tổng thể Tầng 1, Đóng cổng 0 ERRORS Milestone](#phase-48-quét-tổng-thể-tầng-1-đóng-cổng-0-errors-milestone)
 4. [TẦNG 2: Triệt Tiêu Toàn Diện 100% WARNING (2,768 Warnings -> 0 Warnings)](#4-tầng-2-triệt-tiêu-toàn-diện-100-warning-2768-warnings---0-warnings)
    - [Phase 4.9 (W1): Kiến trúc Dữ liệu & Type Safety (17 files, 24 vị trí: hooks, components, lib, pages)](#phase-49-w1-kiến-trúc-dữ-liệu--type-safety-17-files-24-vị-trí-hooks-components-lib-pages)
-   - [Phase 4.10 (W2): Design System & Code Hygiene (133 vị trí: components, layouts, pages)](#phase-410-w2-design-system--code-hygiene-133-vị-trí-components-layouts-pages)
-   - [Phase 4.11 (W3): Tái cấu trúc file vượt 250 dòng vật lý (FILE_SIZE_LIMIT - 78 files)](#phase-411-w3-tái-cấu-trúc-file-vượt-250-dòng-vật-lý-file_size_limit---78-files)
-   - [Phase 4.12 (W4): Chuẩn hóa Tháp Ngữ Nghĩa Semantic Tags (NO_NONSEMANTIC_TAGS - 2,533 vị trí trên 11 Sub-Phases)](#phase-412-w4-chuẩn-hóa-tháp-ngữ-nghĩa-semantic-tags-no_nonsemantic_tags---2533-vị-trí-trên-11-sub-phases)
+   - [Phase 4.10 (W2): Design System, Code Hygiene & Thang Z-Index (133 vị trí: components, layouts, pages)](#phase-410-w2-design-system-code-hygiene--thang-z-index-133-vị-trí-components-layouts-pages)
+   - [Phase 4.11 (W3): Chuẩn hóa Tháp Ngữ Nghĩa Semantic Tags (NO_NONSEMANTIC_TAGS - 2,533 vị trí trên 11 Sub-Phases)](#phase-411-w3-chuẩn-hóa-tháp-ngữ-nghĩa-semantic-tags-no_nonsemantic_tags---2533-vị-trí-trên-11-sub-phases)
      - [Nhóm C1: Hạ tầng dùng chung, Công khai & Dev Tools (869 vị trí - 4 Sub-Phases)](#nhóm-c1-hạ-tầng-dùng-chung-công-khai--dev-tools-869-vị-trí---4-sub-phases)
      - [Nhóm C2: Module Member (716 vị trí - 3 Sub-Phases)](#nhóm-c2-module-member-716-vị-trí---3-sub-phases)
      - [Nhóm C3: Module Staff & Trainer (670 vị trí - 3 Sub-Phases)](#nhóm-c3-module-staff--trainer-670-vị-trí---3-sub-phases)
      - [Nhóm C4: Module Owner Quản trị (278 vị trí - 1 Sub-Phase)](#nhóm-c4-module-owner-quản-trị-278-vị-trí---1-sub-phase)
-   - [Phase 4.13: Nghiệm thu Toàn diện Hệ thống, Kiểm toán 8 Thư mục & Chuẩn hóa Test Baseline (ZERO-DEBT FINAL ACCEPTANCE)](#phase-413-nghiệm-thu-toàn-diện-hệ-thống-kiểm-toán-8-thư-mục--chuẩn-hóa-test-baseline-zero-debt-final-acceptance)
+   - [Phase 4.12 (W4): Tái cấu trúc file vượt 250 dòng vật lý (FILE_SIZE_LIMIT - 78 files)](#phase-412-w4-tái-cấu-trúc-file-vượt-250-dòng-vật-lý-file_size_limit---78-files)
+   - [Phase 4.13: Nghiệm thu Toàn diện Hệ thống, Nâng cấp Ratchet Engine & Chuẩn hóa Test Baseline (ZERO-DEBT FINAL ACCEPTANCE)](#phase-413-nghiệm-thu-toàn-diện-hệ-thống-nâng-cấp-ratchet-engine--chuẩn-hóa-test-baseline-zero-debt-final-acceptance)
 5. [Chiến lược Quản trị Rủi ro & Phòng ngừa Lỗi](#5-chiến-lược-quản-trị-rủi-ro--phòng-ngừa-lỗi)
 6. [Ma trận Sản phẩm Đầu ra Toàn diện (Deliverables Matrix)](#6-ma-trận-sản-phẩm-đầu-ra-toàn-diện-deliverables-matrix)
 7. [Quy chuẩn Nghiệm thu 6 Cổng (Final Acceptance Gates)](#7-quy-chuẩn-nghiệm-thu-6-cổng-final-acceptance-gates)
@@ -71,25 +71,35 @@ Dự án quy hoạch rõ ràng trách nhiệm triệt tiêu nợ kỹ thuật tr
 
 | Phân vùng thư mục | Tổng số files có nợ | Errors | Warnings | Chi tiết các vi phạm hiện hữu | Phase xử lý chính |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`src/components/`** | 38 | 38 | 282 | 38 errors (interactive & colors trong Chat, Staff, Trainer, Package, Workout); 207 nonsemantic tags, 40 magic dimensions, 8 inline styles, 3 unstable keys, 2 magic z-index, 1 ts any, 21 file size limits. | Phase 4.2 (Errors), Phase 4.9 -> 4.12.1a (Warnings) |
-| **`src/layouts/`** | 2 | 3 | 5 | 3 errors màu JSX (`DashboardLayout`); 4 nonsemantic tags (`DashboardLayout`: 3, `AuthLayout`: 1), 1 inline style (`DashboardLayout`). | Phase 4.2 (Errors), Phase 4.10 & 4.12.1a (Warnings) |
+| **`src/components/`** | 38 | 38 | 282 | 38 errors (31 raw interactive & 7 raw colors trong Chat, Staff, Trainer, Package, Workout); 207 nonsemantic tags, 41 magic dimensions, 7 inline styles, 4 unstable keys, 5 effect fetch, 2 magic z-index, 1 ts any, 15 file size limits. | Phase 4.2 (Errors), Phase 4.9 -> 4.11.1a, 4.12 (Warnings) |
+| **`src/layouts/`** | 2 | 3 | 5 | 3 errors (1 raw interactive, 2 raw colors trong `DashboardLayout`); 4 nonsemantic tags (`DashboardLayout`: 3, `AuthLayout`: 1), 1 inline style (`DashboardLayout`). | Phase 4.2 (Errors), Phase 4.10 & 4.11.1a (Warnings) |
 | **`src/lib/`** | 1 | 1 | 1 | 1 error raw button trong `toast.tsx`; 1 warning `NO_TS_ANY` trong `toast.tsx`. Các file lib khác (`query-keys`, `api-error`, `date`, `subscription`) đã sạch 100%. | Phase 4.2 (Error), Phase 4.9 (Warning) |
 | **`src/hooks/`** | 2 | 0 | 2 | 2 warnings `NO_EFFECT_FETCH` (`useSubscriptionExpiry.ts` và `useTrainerPlans.ts`). Các custom hooks khác sạch 100%. | Phase 4.9 (W1) |
 | **`src/pages/`** | 92 | 303 | 2,477 | 303 errors và 2,477 warnings trên Auth, Home, Liff, Dev, Member, Staff, Trainer, Owner. | Phase 4.3 -> 4.7 (Errors), Phase 4.9 -> 4.12 (Warnings) |
-| **`src/` (Root)** | 1 | 0 | 1 | 1 warning `FILE_SIZE_LIMIT` trên `App.tsx` (Route definitions). | Phase 4.11 (W3 Exempt) |
+| **`src/` (Root)** | 1 | 0 | 1 | 1 warning `FILE_SIZE_LIMIT` trên `App.tsx` (Route definitions). | Phase 4.12 (W4 Exempt) |
 | **`src/services/`** | 0 | 0 | 0 | 0 errors, 0 warnings trong audit engine; đạt chuẩn ESLint & Type-check. Giữ vai trò cung cấp API client an toàn khi refactor `useQuery`. | Phase 4.9 & 4.13 (Type Safety Audit) |
 | **`src/stores/`** | 0 | 0 | 0 | 0 errors, 0 warnings trong audit engine; đạt chuẩn Zustand state stores. | Phase 4.9 & 4.13 (Contract Verification) |
 | **`src/@types/`** | 0 | 0 | 0 | 0 errors, 0 warnings trong audit engine; chứa type definitions dùng chung. | Phase 4.9 & 4.13 (Strict Type Alignment) |
 
 ### 1.3. Các Quyết định Kỹ thuật Cốt lõi Đã Thống Nhất Qua `/grill-me`
 1. **Kiểm soát toàn diện 8 phân vùng thư mục**: Bổ sung bảng ma trận 8 thư mục; quy định rõ ràng từng phase giải quyết nợ kỹ thuật của thư mục nào; thêm checklist kiểm toán Type Safety & Clean Code cho `services`, `stores`, `@types` tại các Checkpoint Gates.
-2. **Phân rã Tháp Ngữ Nghĩa thành 11 Sub-Phases siêu mịn (Phase 4.12)**:
-   - Thay vì 4 sub-phases cồng kềnh (700-800 vị trí/phase), chia thành **11 Sub-Phases độc lập**, mỗi sub-phase chỉ dao động từ **99 đến 340 vị trí** (trung bình ~230 vị trí).
-   - Đảm bảo mỗi sub-phase có thể kiểm thử trực quan, chạy unit test, đối soát audit và nhận User approval an toàn, không lo quá tải context hay rủi ro vỡ layout.
-3. **Tách riêng Phase Dev Tools & Showcase (Phase 4.4)**: Cô lập `LineMockInboxPage.tsx` (82 lỗi) thành một bước độc lập để kiểm soát an toàn tuyệt đối.
-4. **Dọn dẹp triệt để `design-system-kit/` & Khắc phục broken links**: Xóa toàn bộ kit (gồm 5 test files trùng lặp), chuẩn hóa mốc kiểm thử còn 92 test files (475 unit tests), cập nhật triệt để các liên kết markdown trong `docs/01`, `docs/03`, `client/README.md`.
-5. **Bảo toàn Test Suite `audit-conventions.test.ts` ở Phase 4.13**: Cập nhật assertion cho phép snapshot rỗng `{}` khi đạt trạng thái Zero Debt hoàn hảo.
-6. **Xây dựng `verify-batch-4.mjs` chuyên sâu**: Hỗ trợ đầy đủ các cờ kiểm tra chi tiết theo từng sub-phase (`--step=4.12.1a`, `--step=4.12.2c`...) và cờ lọc phân vùng (`--scope=<folder>`).
+2. **Đảo thứ tự ưu tiên: Chuẩn hóa Tháp Ngữ Nghĩa (Phase 4.11) TRƯỚC khi Tách file > 250 dòng (Phase 4.12)**:
+   - Triệt tiêu 2,533 thẻ `div`/`span` trên cấu trúc file hiện tại để cố định tuyệt đối đường dẫn, vị trí kiểm toán và không xáo trộn context window.
+   - Khi chuyển sang Phase 4.12 tách nhỏ các page lớn, các component con được cắt ra từ các khối ngữ nghĩa chuẩn mực (`<section>`, `<article>`, `<aside>`), đảm bảo 100% không tái sinh nợ ngữ nghĩa.
+3. **Phân rã Tháp Ngữ Nghĩa thành 11 Sub-Phases siêu mịn & Bổ sung 14 files bị bỏ sót (Phase 4.11)**:
+   - Bổ sung toàn diện 14 files vật lý bị bỏ sót (10 file Member, 1 file Trainer, 3 file Owner) và đính chính số lượng chi tiết từng file thực tế vào kế hoạch.
+   - Mỗi sub-phase chỉ dao động từ **99 đến 340 vị trí** (trung bình ~230 vị trí) kèm checkpoint gate độc lập.
+4. **Chiến lược kiểm soát 9 Shared Components trong `src/components/` vượt 250 dòng (Phase 4.12)**:
+   - Tách sub-components/hooks cho các modal/picker/widget lớn (`SessionDetailModal`, `PackagePicker`, `NotificationBell`, `ChatWindow`, `FloatingChatWidget`, `StaffScheduleCalendar`, `ExerciseSearchPicker`).
+   - Gắn miễn trừ kỹ thuật có cấu trúc `// rogym-convention-exempt: FILE_SIZE_LIMIT [Compound Core Layout Component]` cho 2 files kết dính cốt lõi: `Sidebar.tsx` và `ChatInput.tsx`.
+5. **Đồng bộ toàn diện Thang 5 Tầng Z-Index (Phase 4.10)**:
+   - Mở rộng cấu hình `zIndex: { 100: '100' }` trong `client/tailwind.config.js` để class `z-100` sinh CSS chuẩn cho Tầng 4 (Notification/Toast/Tooltip).
+   - Đưa `Tooltip.tsx` về class `z-100` và `ChatInput.tsx` (Popover) về `z-20` (Tầng Dropdown/Popover).
+6. **Nâng cấp Ratchet Engine trong `audit-conventions.mjs` bảo vệ Zero-Debt vĩnh viễn (Phase 4.13)**:
+   - Cho phép chế độ `--strict` kiểm tra chống thoái lui trên toàn bộ 19 rules (cả ERROR lẫn WARNING) một khi baseline đã sạch `{}`.
+   - Chuẩn hóa assertion trong `src/test/audit-conventions.test.ts` để khóa chặt 0 debt trên CI/CD.
+7. **Kịch bản kiểm tra `verify-batch-4.mjs` đa tầng tối ưu**:
+   - Kiểm tra nhanh chỉ số audit của step/sub-phase (< 1s); chạy test co-located tương ứng của module; chỉ chạy full 92 test files + full type-check tại các cổng lớn (Gate 4.1, Gate 4.8 0-ERRORS, và Gate 4.13 Zero-Debt).
 
 ---
 
@@ -111,38 +121,38 @@ flowchart TD
 
     subgraph TIER2 ["TẦNG 2: TRIỆT TIÊU TOÀN DIỆN 100% WARNINGS (ZERO-DEBT MILESTONE)"]
         P9["Phase 4.9 (W1): Dữ liệu & Types (17 files, 24 vị trí: hooks, lib, components, pages)"]
-        P10["Phase 4.10 (W2): Design System & Code Hygiene (133 vị trí: components, layouts, pages)"]
-        P11["Phase 4.11 (W3): Tái cấu trúc file vượt 250 dòng (FILE_SIZE_LIMIT - 78 files)"]
+        P10["Phase 4.10 (W2): Design System & Z-Index Scale (133 vị trí: components, layouts, pages)"]
         
-        subgraph W4 ["Phase 4.12 (W4): Tháp Ngữ Nghĩa Semantic Tags (2,533 vị trí - 11 Sub-Phases)"]
+        subgraph W3 ["Phase 4.11 (W3): Tháp Ngữ Nghĩa Semantic Tags (2,533 vị trí - 11 Sub-Phases)"]
             direction TB
             subgraph G1 ["Nhóm C1: Shared, Layouts, Public, Dev (869 vị trí)"]
-                S1A["4.12.1a: Shared & Layouts (211)"]
-                S1B["4.12.1b: Auth, Home, Liff (179)"]
-                S1C["4.12.1c: Dev Showcase (286)"]
-                S1D["4.12.1d: Dev Line Mock (193)"]
+                S1A["4.11.1a: Shared & Layouts (211)"]
+                S1B["4.11.1b: Auth, Home, Liff (179)"]
+                S1C["4.11.1c: Dev Showcase (286)"]
+                S1D["4.11.1d: Dev Line Mock (193)"]
                 S1A --> S1B --> S1C --> S1D
             end
-            subgraph G2 ["Nhóm C2: Member (716 vị trí)"]
-                S2A["4.12.2a: Member Core & Account (277)"]
-                S2B["4.12.2b: Member Gói tập & Đăng ký (99)"]
-                S2C["4.12.2c: Member Workout & Book PT (340)"]
+            subgraph G2 ["Nhóm C2: Member (716 vị trí - 31 files)"]
+                S2A["4.11.2a: Member Core & Account (277 vị trí - 11 files)"]
+                S2B["4.11.2b: Member Gói tập & Đăng ký (99 vị trí - 9 files)"]
+                S2C["4.11.2c: Member Workout & Book PT (340 vị trí - 12 files)"]
                 S2A --> S2B --> S2C
             end
-            subgraph G3 ["Nhóm C3: Staff & Trainer (670 vị trí)"]
-                S3A["4.12.3a: Staff Hội viên & Gia hạn (186)"]
-                S3B["4.12.3b: Staff Vận hành & Thiết bị (196)"]
-                S3C["4.12.3c: Trainer Huấn luyện & Học viên (288)"]
+            subgraph G3 ["Nhóm C3: Staff & Trainer (670 vị trí - 24 files)"]
+                S3A["4.11.3a: Staff Hội viên & Gia hạn (201 vị trí - 5 files)"]
+                S3B["4.11.3b: Staff Vận hành & Thiết bị (181 vị trí - 7 files)"]
+                S3C["4.11.3c: Trainer Huấn luyện & Học viên (288 vị trí - 12 files)"]
                 S3A --> S3B --> S3C
             end
-            subgraph G4 ["Nhóm C4: Owner (278 vị trí)"]
-                S4["4.12.4: Owner Quản trị & Báo cáo (278)"]
+            subgraph G4 ["Nhóm C4: Owner (278 vị trí - 13 files)"]
+                S4["4.11.4: Owner Quản trị & Báo cáo (278 vị trí - 13 files)"]
             end
             G1 --> G2 --> G3 --> G4
         end
 
+        P12["Phase 4.12 (W4): Tái cấu trúc file vượt 250 dòng (FILE_SIZE_LIMIT - 78 files)"]
         P13["Phase 4.13: Nghiệm thu Toàn diện Hệ thống & Chuẩn hóa Test Baseline (ZERO-DEBT)"]
-        P8 --> P9 --> P10 --> P11 --> W4 --> P13
+        P8 --> P9 --> P10 --> W3 --> P12 --> P13
     end
 ```
 
@@ -175,7 +185,7 @@ Loại bỏ 100% các tài liệu thừa/cũ bên ngoài thư mục `client/docs
 4. **Cập nhật [.claude/rules/ui.md](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/.claude/rules/ui.md)**:
    - Bổ sung 19 quy tắc cô đọng từ [client/AGENTS.md](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/client/AGENTS.md): Tháp Ngữ Nghĩa, 100% CSS HEX, cấm mã màu JSX thô, cú pháp comment ngoại lệ `{/* rogym-convention-exempt: RULE_ID [Lý do] */}`.
 5. **Xây dựng `client/scripts/verify-batch-4.mjs`**:
-   - Hỗ trợ cờ `--step=4.x` (từ 4.1 đến 4.13), chi tiết `--step=4.12.1a` -> `4.12.4`, cờ lọc `--scope=<folder>` và `--all`.
+   - Hỗ trợ cờ `--step=4.x` (từ 4.1 đến 4.13), chi tiết `--step=4.11.1a` -> `4.11.4`, cờ lọc `--scope=<folder>` và `--all`.
    - Tại Step 4.1: Xác nhận 6 tài liệu/kit đã bị xóa, chạy `verify-docs-integrity.mjs` đạt 0 lỗi liên kết, xác nhận số test suites hiện hữu là 92 test files.
    - Thêm npm script `"verify:batch-4": "node scripts/verify-batch-4.mjs --all"` vào [client/package.json](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/client/package.json).
 6. **Khởi tạo [docs/VI/batch-4-implementation-progress.md](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/docs/VI/batch-4-implementation-progress.md)**:
@@ -204,12 +214,12 @@ Loại bỏ 42 lỗi vi phạm cấp ERROR (`NO_RAW_INTERACTIVE_ELEMENTS` và `N
 5. `src/components/shared/NotificationBell.tsx` (1 error: 1 raw color)
 6. `src/components/shared/Sidebar.tsx` (2 errors: 2 raw color)
 7. `src/components/staff/StaffScheduleCalendar.tsx` (5 errors: 2 raw color, 3 raw interactive)
-8. `src/components/trainer/SessionDetailModal.tsx` (12 errors: 1 raw color, 11 raw interactive)
+8. `src/components/trainer/SessionDetailModal.tsx` (12 errors: 12 raw interactive)
 9. `src/components/ui/ConfirmDialog.tsx` (1 error: 1 raw color)
 10. `src/components/workout/ExerciseSearchPicker.tsx` (2 errors: 2 raw interactive)
 
 **Phân vùng `src/layouts/` (1 file, 3 errors):**
-11. `src/layouts/DashboardLayout.tsx` (3 errors: 3 raw color)
+11. `src/layouts/DashboardLayout.tsx` (3 errors: 1 raw interactive button, 2 raw color)
 
 **Phân vùng `src/lib/` (1 file, 1 error):**
 12. `src/lib/toast.tsx` (1 error: 1 raw interactive button)
@@ -264,7 +274,7 @@ Triệt tiêu 19 lỗi vi phạm cấp ERROR trong 8 files thuộc luồng xác 
 Xử lý dứt điểm 91 lỗi vi phạm cấp ERROR trong 6 files công cụ phát triển và trang showcase, đặc biệt là tâm điểm `LineMockInboxPage.tsx` (82 lỗi), giảm tổng lỗi từ 284 xuống 193 errors.
 
 #### 2. 📋 Danh sách 6 files xử lý & số lỗi chi tiết:
-1. `src/pages/dev/LineMockInboxPage.tsx` (**82 errors**: 14 raw color, 68 raw interactive)
+1. `src/pages/dev/LineMockInboxPage.tsx` (**82 errors**: 37 raw color, 45 raw interactive)
 2. `src/pages/dev/DesignSystemShowcasePage.tsx` (1 error: 1 raw interactive)
 3. `src/pages/dev/showcase/components/QuickComponentFinder.tsx` (4 errors: 4 raw interactive)
 4. `src/pages/dev/showcase/sections/DataDisplayShowcase.tsx` (2 errors: 1 raw color, 1 raw interactive)
@@ -339,7 +349,7 @@ Triệt tiêu 98 lỗi vi phạm cấp ERROR trong 11 files Staff (67 errors) v�
 8. `src/pages/staff/feedback/FeedbackPage.tsx` (11 errors)
 9. `src/pages/staff/members/MemberRegisterPage.tsx` (3 errors)
 10. `src/pages/staff/members/MembersPage.tsx` (1 error)
-11. `src/pages/staff/renewal/RenewalPage.tsx` (**30 errors**: 29 interactive, 1 dangerous HTML)
+11. `src/pages/staff/renewal/RenewalPage.tsx` (**30 errors**: 20 interactive, 9 raw color, 1 dangerous HTML)
 
 **Nhóm Trainer (11 files, 31 errors):**
 1. `src/pages/trainer/DashboardPage.tsx` (3 errors)
@@ -478,34 +488,35 @@ Triệt tiêu triệt để 24 cảnh báo kiến trúc liên quan đến luồn
 
 ---
 
-### Phase 4.10 (W2): Design System & Code Hygiene (133 vị trí: components, layouts, pages)
+### Phase 4.10 (W2): Design System, Code Hygiene & Thang Z-Index (133 vị trí: components, layouts, pages)
 
 #### 1. 🎯 Mục tiêu:
-Triệt tiêu triệt để 133 cảnh báo về vệ sinh mã nguồn, tính khả truy cập và kỷ luật design system trên 6 rules, bao phủ cả `components/`, `layouts/` và `pages/`.
+Triệt tiêu triệt để 133 cảnh báo về vệ sinh mã nguồn, tính khả truy cập, kỷ luật design system trên 6 rules, bao phủ cả `components/`, `layouts/` và `pages/`, đồng thời mở rộng cấu hình Thang 5 Tầng Z-Index chuẩn trong `tailwind.config.js`.
 
 #### 2. 📋 Danh sách công việc chi tiết theo 6 quy tắc:
 1. **`NO_MAGIC_DIMENSIONS` (71 vị trí)**:
-   - `src/components/`: 40 vị trí (FilterDropdown: 6, Tabs: 9, Stepper: 3, Combobox: 3, ChatInput: 3, ChatWindow: 2, ChatImageModal: 1, FloatingChatWidget: 1, LazyEmojiPicker: 1, ErrorBoundary: 1, ProfileInfoRow: 1, StaffScheduleCalendar: 1, Breadcrumb: 1, Checkbox: 1, PageUI: 1, Pagination: 1, Separator: 1, Switch: 1, TagInput: 2).
-   - `src/pages/`: 31 vị trí trên Auth, Member, Staff, Trainer, Dev.
+   - `src/components/`: 41 vị trí (Tabs: 9, FilterDropdown: 6, Combobox: 3, Stepper: 3, ChatInput: 3, TagInput: 2, ChatWindow: 2, ChatImageModal: 1, FloatingChatWidget: 1, LazyEmojiPicker: 1, ErrorBoundary: 1, NotificationBell: 1, ProfileInfoRow: 1, StaffScheduleCalendar: 1, Breadcrumb: 1, Checkbox: 1, PageUI: 1, Pagination: 1, Separator: 1, Switch: 1).
+   - `src/pages/`: 30 vị trí trên Auth, Member, Staff, Trainer, Dev.
    - *Quy chuẩn*: Chuẩn hóa arbitrary pixel classes (`w-[327px]`, `min-h-[400px]`, `h-[340px]`, `w-[280px]`) về thang 8pt chuẩn của Tailwind (`w-80`, `min-h-96`) hoặc CSS variables token.
 2. **`NO_INLINE_STYLE` (35 vị trí)**:
-   - `src/components/`: 8 vị trí (FloatingChatWidget: 3, Spinner: 2, LazyEmojiPicker: 1, ProgressBar: 1).
+   - `src/components/`: 7 vị trí (FloatingChatWidget: 3, Spinner: 2, LazyEmojiPicker: 1, ProgressBar: 1).
    - `src/layouts/`: 1 vị trí (DashboardLayout: 1).
-   - `src/pages/`: 26 vị trí.
+   - `src/pages/`: 27 vị trí trên Dev (7), Member (4), Owner (16).
    - *Quy chuẩn*: Xóa bỏ `style={{ ... }}` thay bằng class CSS chuyên dụng hoặc gán biến CSS hợp lệ `--rogym-tone`.
 3. **`NO_UNSTABLE_KEY` (12 vị trí)**:
-   - `src/components/`: 3 vị trí (Stepper: 2, FloatingChatWidget: 1, TimeSlotPicker: 1).
-   - `src/pages/`: 9 vị trí (LineMockInboxPage: 1, DashboardPage: 1, AttendancePage: 1, BookPtSessionModal: 2, RevenuePage: 1, TrainerChatPage: 1, CreateSessionPage: 1).
+   - `src/components/`: 4 vị trí (Stepper: 2, FloatingChatWidget: 1, TimeSlotPicker: 1).
+   - `src/pages/`: 8 vị trí (LineMockInboxPage: 1, AttendancePage: 1, DashboardPage: 1, BookPtSessionModal: 2, RevenuePage: 1, TrainerChatPage: 1, CreateSessionPage: 1).
    - *Quy chuẩn*: Thay `key={index}` bằng ID thực thể duy nhất (`key={item.id}`).
 4. **`SEMANTIC_CLICK` (7 vị trí)**:
    - 7 vị trí tại `ForgotPasswordPage.tsx` (2), `NewPasswordPage.tsx` (2), `QuickComponentFinder.tsx` (1), `MyFeedbackPage.tsx` (1), `FeedbackPage.tsx` (1).
    - *Quy chuẩn*: Thay bằng `<Button>` hoặc bổ sung `role="button"` + `tabIndex={0}` + handler `onKeyDown`.
 5. **`NO_RAW_SVG_IN_JSX` (6 vị trí)**:
-   - 6 vị trí tại `ForgotPasswordPage.tsx` (1), `LoginPage.tsx` (1), `NewPasswordPage.tsx` (1), `ProfilePage.tsx` (1), `RegisterSuccessPage.tsx` (2).
+   - 6 vị trí tại `ForgotPasswordPage.tsx` (1), `LoginPage.tsx` (1), `NewPasswordPage.tsx` (1), `src/pages/member/ProfilePage.tsx` (1), `RegisterSuccessPage.tsx` (2).
    - *Quy chuẩn*: Thay thẻ `<svg>` nhúng thô bằng icon từ `lucide-react` hoặc UI primitive `<Icon>`.
-6. **`NO_MAGIC_Z_INDEX` (2 vị trí)**:
-   - 2 vị trí tại `ChatInput.tsx` (1) và `Tooltip.tsx` (1).
-   - *Quy chuẩn*: Chuẩn hóa z-index về đúng thang 5 tầng chuẩn (`z-0`, `z-10`, `z-20`, `z-50`, `z-100`).
+6. **`NO_MAGIC_Z_INDEX` (2 vị trí) & Chuẩn hóa Thang Z-Index**:
+   - Mở rộng cấu hình `zIndex: { 100: '100' }` trong `client/tailwind.config.js` để class `z-100` được định nghĩa chính thức trong theme Tailwind phục vụ Tầng 4 (Notification/Toast/Tooltip).
+   - `src/components/ui/Tooltip.tsx`: Chuyển `z-[100]` sang class `z-100` chuẩn (Tầng 4: System Tooltip & Notification).
+   - `src/components/chat/ChatInput.tsx`: Chuyển `z-[100]` của `PopoverContent` về `z-20` (Tầng 2: Dropdown/Popover).
 
 > [!IMPORTANT]
 > **CHECKPOINT GATE 4.10 (GATE W2)**:
@@ -516,42 +527,10 @@ Triệt tiêu triệt để 133 cảnh báo về vệ sinh mã nguồn, tính kh
 
 ---
 
-### Phase 4.11 (W3): Tái cấu trúc file vượt 250 dòng vật lý (FILE_SIZE_LIMIT - 78 files)
+### Phase 4.11 (W3): Chuẩn hóa Tháp Ngữ Nghĩa Semantic Tags (NO_NONSEMANTIC_TAGS - 2,533 vị trí trên 11 Sub-Phases)
 
 #### 1. 🎯 Mục tiêu:
-Giải quyết triệt để 78 cảnh báo `FILE_SIZE_LIMIT` theo đúng tiêu chí phân loại minh bạch đã thống nhất qua `/grill-me`.
-
-#### 2. 📋 Tiêu chí phân loại & thực thi:
-- **Nhóm 1: Các UI Primitives nguyên tử & Route Configuration (~10 files)**:
-  - Các primitives nguyên khối phức tạp (`DataTable`, `Accordion`, `Tabs`, `FileUpload`, `DateTimePickerInput`, `Button`, `Card`, `Modal`) và file định nghĩa route `src/App.tsx`.
-  - Sử dụng comment miễn trừ có cấu trúc để bảo toàn tính toàn khối:
-    ```tsx
-    // rogym-convention-exempt: FILE_SIZE_LIMIT [Atomic Compound UI Primitive - Giữ nguyên vẹn tính toàn khối của component]
-    ```
-- **Nhóm 2: Các Dev Tools & Showcase Pages (~5 files)**:
-  - `LineMockInboxPage.tsx`, `DataDisplayShowcase.tsx`, `FormsShowcase.tsx`...
-  - Gắn chú thích ngoại lệ kỹ thuật:
-    ```tsx
-    // rogym-convention-exempt: FILE_SIZE_LIMIT [Dev Environment Simulator - Phục vụ giả lập môi trường phát triển]
-    ```
-- **Nhóm 3: Các trang nghiệp vụ lớn (Pages > 250 dòng - ~63 files)**:
-  - Tách các sub-components con (Modals, Forms, TableRows, FilterBars, StatCards) vào thư mục co-located `components/` cùng cấp.
-  - Trích xuất logic state và mutation phức tạp thành custom hooks trong thư mục co-located `hooks/`.
-  - Đảm bảo file page chính <= 250 dòng.
-
-> [!IMPORTANT]
-> **CHECKPOINT GATE 4.11 (GATE W3)**:
-> - Chạy: `node client/scripts/verify-batch-4.mjs --step=4.11`
-> - Chạy: `node client/scripts/audit-conventions.mjs --rule=FILE_SIZE_LIMIT` ➔ **0 WARNINGS**.
-> - Chạy: `npm --prefix client test` và `npm --prefix client run type-check`.
-> - **DỪNG LẠI, báo cáo kết quả chi tiết và ĐỢI USER XÁC NHẬN** trước khi sang Phase 4.12.
-
----
-
-### Phase 4.12 (W4): Chuẩn hóa Tháp Ngữ Nghĩa Semantic Tags (NO_NONSEMANTIC_TAGS - 2,533 vị trí trên 11 Sub-Phases)
-
-#### 1. 🎯 Mục tiêu:
-Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` theo đúng Tháp Ngữ Nghĩa và Bảng Ánh Xạ 1-1 của RoGym qua **11 Sub-Phases độc lập siêu mịn** (mỗi sub-phase ~100-340 vị trí), đảm bảo việc triển khai an toàn tuyệt đối và có thể nghiệm thu chắc chắn ở từng bước.
+Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` theo đúng Tháp Ngữ Nghĩa và Bảng Ánh Xạ 1-1 của RoGym qua **11 Sub-Phases độc lập siêu mịn** (mỗi sub-phase ~99-340 vị trí). Bổ sung đầy đủ 14 files bị bỏ sót và chuẩn hóa 100% số liệu per-file, đảm bảo việc triển khai an toàn tuyệt đối, không làm xáo trộn cấu trúc file trước khi tách nhỏ.
 
 ---
 
@@ -559,144 +538,198 @@ Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` the
 
 ### Nhóm C1: Hạ tầng dùng chung, Công khai & Dev Tools (869 vị trí - 4 Sub-Phases)
 
-#### Sub-Phase 4.12.1a: Tầng Giao diện dùng chung & Layouts (211 vị trí)
+#### Sub-Phase 4.11.1a: Tầng Giao diện dùng chung & Layouts (211 vị trí)
 - **Phạm vi**:
   - `src/components/` (207 vị trí): Chat (73), Workout components (37), Staff/Trainer/Profile/Home components (97).
   - `src/layouts/` (4 vị trí): `DashboardLayout.tsx` (3), `AuthLayout.tsx` (1).
 - **Quy chuẩn chuyển đổi**: Thay container thành `<header>`, `<nav>`, `<aside>`, `<section>`, `<article>`, `<p>`. Đối với Popover/Dropdown/Modal slots cần bọc Radix: gắn comment ngoại lệ chuẩn.
-- **Checkpoint Gate 4.12.1a**: `node client/scripts/verify-batch-4.mjs --step=4.12.1a` ➔ Báo cáo & chờ User duyệt.
+- **Checkpoint Gate 4.11.1a**: `node client/scripts/verify-batch-4.mjs --step=4.11.1a` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.1b: Trang Xác thực, Trang chủ & LINE LIFF (179 vị trí)
+#### Sub-Phase 4.11.1b: Trang Xác thực, Trang chủ & LINE LIFF (179 vị trí)
 - **Phạm vi**:
-  - `src/pages/auth/` (37 vị trí): `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `NewPasswordPage`, `ResetPasswordPage`, `_authui`.
-  - `src/pages/home/` (136 vị trí): `HomePage`, `ContactPage`.
-  - `src/pages/liff/` (6 vị trí): `LiffEntryPage`.
+  - `src/pages/auth/` (37 vị trí): `LoginPage` (7), `RegisterPage` (2), `ForgotPasswordPage` (5), `NewPasswordPage` (5), `ResetPasswordPage` (4), `_authui` (14).
+  - `src/pages/home/` (136 vị trí): `HomePage` (124), `ContactPage` (12).
+  - `src/pages/liff/` (6 vị trí): `LiffEntryPage` (6).
 - **Quy chuẩn chuyển đổi**: Thay container thành `<Page>`, `<main>`, `<section>`, `<article>`, `<header>`, `<footer>`.
-- **Checkpoint Gate 4.12.1b**: `node client/scripts/verify-batch-4.mjs --step=4.12.1b` ➔ Báo cáo & chờ User duyệt.
+- **Checkpoint Gate 4.11.1b**: `node client/scripts/verify-batch-4.mjs --step=4.11.1b` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.1c: Dev Design System Showcase (286 vị trí)
+#### Sub-Phase 4.11.1c: Dev Design System Showcase (286 vị trí)
 - **Phạm vi**:
   - `src/pages/dev/DesignSystemShowcasePage.tsx` (1 vị trí)
-  - `src/pages/dev/showcase/` (285 vị trí): `QuickComponentFinder`, `DataDisplayShowcase`, `FormsShowcase`, `GymDomainFlowsShowcase`, `FeedbackShowcase`...
+  - `src/pages/dev/showcase/` (285 vị trí): `QuickComponentFinder` (22), `DataDisplayShowcase` (56), `FormsShowcase` (47), `GymDomainFlowsShowcase` (38), `NavigationShowcase` (33), `OverlaysShowcase` (43), `FeedbackShowcase` (46).
 - **Quy chuẩn chuyển đổi**: Chuẩn hóa container demo thành `<section>`, `<article>`, `<header>`.
-- **Checkpoint Gate 4.12.1c**: `node client/scripts/verify-batch-4.mjs --step=4.12.1c` ➔ Báo cáo & chờ User duyệt.
+- **Checkpoint Gate 4.11.1c**: `node client/scripts/verify-batch-4.mjs --step=4.11.1c` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.1d: Dev LINE Mock Inbox Simulator (193 vị trí)
+#### Sub-Phase 4.11.1d: Dev LINE Mock Inbox Simulator (193 vị trí)
 - **Phạm vi**:
   - `src/pages/dev/LineMockInboxPage.tsx` (193 vị trí).
 - **Quy chuẩn chuyển đổi**: Chuẩn hóa cấu trúc khung chat giả lập, danh sách tin nhắn sang `<main>`, `<aside>`, `<section>`, `<ul>`, `<li>`. Gắn comment ngoại lệ có cấu trúc cho vùng canvas/visual rendering nếu cần.
-- **Checkpoint Gate 4.12.1d**: `node client/scripts/verify-batch-4.mjs --step=4.12.1d` ➔ Báo cáo & chờ User duyệt.
+- **Checkpoint Gate 4.11.1d**: `node client/scripts/verify-batch-4.mjs --step=4.11.1d` ➔ Báo cáo & chờ User duyệt.
 
 ---
 
-### Nhóm C2: Module Member (716 vị trí - 3 Sub-Phases)
+### Nhóm C2: Module Member (716 vị trí - 3 Sub-Phases, 32 files)
 
-#### Sub-Phase 4.12.2a: Member Core & Quản lý Tài khoản (277 vị trí)
-- **Phạm vi (10 files)**:
-  - `src/pages/member/DashboardPage.tsx` (56)
-  - `src/pages/member/ProfilePage.tsx` (39)
-  - `src/pages/member/PaymentAccountsPage.tsx` (25)
-  - `src/pages/member/chat/MemberChatPage.tsx` (18)
-  - `src/pages/member/check-in/CheckInPage.tsx` (22)
-  - `src/pages/member/attendance/AttendancePage.tsx` (16)
-  - `src/pages/member/feedback/MyFeedbackPage.tsx` (28)
-  - `src/pages/member/feedback/SendFeedbackPage.tsx` (24)
-  - `src/pages/member/progress/ProgressPage.tsx` (49)
-- **Checkpoint Gate 4.12.2a**: `node client/scripts/verify-batch-4.mjs --step=4.12.2a` ➔ Báo cáo & chờ User duyệt.
+#### Sub-Phase 4.11.2a: Member Core & Quản lý Tài khoản (277 vị trí - 11 files)
+- **Phạm vi (11 files thực tế)**:
+  - `src/pages/member/DashboardPage.tsx` (46)
+  - `src/pages/member/chat/MemberChatPage.tsx` (36)
+  - `src/pages/member/components/TrainerReviewsModal.tsx` (30) *(Bổ sung)*
+  - `src/pages/member/feedback/SendFeedbackPage.tsx` (29)
+  - `src/pages/member/feedback/MyFeedbackPage.tsx` (25)
+  - `src/pages/member/attendance/AttendancePage.tsx` (24)
+  - `src/pages/member/progress/ProgressPage.tsx` (23)
+  - `src/pages/member/check-in/CheckInPage.tsx` (21)
+  - `src/pages/member/ChooseTrainerPage.tsx` (20) *(Bổ sung)*
+  - `src/pages/member/ProfilePage.tsx` (17)
+  - `src/pages/member/PaymentAccountsPage.tsx` (6)
+- **Checkpoint Gate 4.11.2a**: `node client/scripts/verify-batch-4.mjs --step=4.11.2a` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.2b: Member Gói tập & Quy trình Đăng ký (99 vị trí)
-- **Phạm vi (7 files)**:
-  - `src/pages/member/subscription/SubscriptionSetupPage.tsx` (15)
-  - `src/pages/member/subscription/SubscriptionCheckoutPage.tsx` (24)
-  - `src/pages/member/subscription/CurrentPackagePage.tsx` (18)
-  - `src/pages/member/subscription/PackageHistoryPage.tsx` (16)
+#### Sub-Phase 4.11.2b: Member Gói tập & Quy trình Đăng ký (99 vị trí - 9 files)
+- **Phạm vi (9 files thực tế)**:
+  - `src/pages/member/subscription/CurrentPackagePage.tsx` (41)
+  - `src/pages/member/register/RegisterSuccessPage.tsx` (20)
   - `src/pages/member/subscription/PaymentPage.tsx` (12)
-  - `src/pages/member/register/RegisterPage.tsx` (8)
-  - `src/pages/member/register/RegisterSuccessPage.tsx` (6)
-- **Checkpoint Gate 4.12.2b**: `node client/scripts/verify-batch-4.mjs --step=4.12.2b` ➔ Báo cáo & chờ User duyệt.
+  - `src/pages/member/subscription/SubscriptionCheckoutPage.tsx` (9)
+  - `src/pages/member/subscription/PackageHistoryPage.tsx` (8)
+  - `src/pages/member/subscription/RenewPackagePage.tsx` (3) *(Bổ sung)*
+  - `src/pages/member/subscription/SubscriptionSetupPage.tsx` (2)
+  - `src/pages/member/register/RegisterPage.tsx` (2)
+  - `src/pages/member/register/VerifyEmailPage.tsx` (2) *(Bổ sung)*
+- **Checkpoint Gate 4.11.2b**: `node client/scripts/verify-batch-4.mjs --step=4.11.2b` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.2c: Member Hệ thống Luyện tập & Đặt lịch PT (340 vị trí)
-- **Phạm vi (6 files)**:
-  - `src/pages/member/workout/PlanBuilderPage.tsx` (107)
-  - `src/pages/member/workout/WorkoutSchedulePage.tsx` (106)
-  - `src/pages/member/workout/WorkoutSessionPage.tsx` (45)
-  - `src/pages/member/workout/WorkoutHistoryPage.tsx` (35)
-  - `src/pages/member/workout/BookPtSessionModal.tsx` (42)
-  - `src/pages/member/workout/create-session/WorkoutPlanList.tsx` (5)
-- **Checkpoint Gate 4.12.2c**: `node client/scripts/verify-batch-4.mjs --step=4.12.2c` ➔ Báo cáo & chờ User duyệt.
+#### Sub-Phase 4.11.2c: Member Hệ thống Luyện tập & Đặt lịch PT (340 vị trí - 12 files)
+- **Phạm vi (12 files thực tế)**:
+  - `src/pages/member/workout/WorkoutSchedulePage.tsx` (77)
+  - `src/pages/member/workout/PlanBuilderPage.tsx` (57)
+  - `src/pages/member/workout/MyPlanPage.tsx` (53) *(Bổ sung)*
+  - `src/pages/member/workout/BookPtSessionModal.tsx` (43)
+  - `src/pages/member/workout/create-session/WorkoutFocusModal.tsx` (31) *(Bổ sung)*
+  - `src/pages/member/workout/WorkoutHistoryPage.tsx` (23)
+  - `src/pages/member/workout/create-session/WorkoutPlanList.tsx` (15)
+  - `src/pages/member/workout/CreateWorkoutDaySessionPage.tsx` (13) *(Bổ sung)*
+  - `src/pages/member/workout/WorkoutSessionPage.tsx` (12)
+  - `src/pages/member/workout/CancelPtBookingModal.tsx` (6) *(Bổ sung)*
+  - `src/pages/member/workout/create-session/SessionConfigModal.tsx` (5) *(Bổ sung)*
+  - `src/pages/member/workout/ExercisesPage.tsx` (5) *(Bổ sung)*
+- **Checkpoint Gate 4.11.2c**: `node client/scripts/verify-batch-4.mjs --step=4.11.2c` ➔ Báo cáo & chờ User duyệt.
 
 ---
 
-### Nhóm C3: Module Staff & Trainer (670 vị trí - 3 Sub-Phases)
+### Nhóm C3: Module Staff & Trainer (670 vị trí - 3 Sub-Phases, 24 files)
 
-#### Sub-Phase 4.12.3a: Staff Hội viên & Gia hạn Gói tập (186 vị trí)
-- **Phạm vi (5 files)**:
-  - `src/pages/staff/renewal/RenewalPage.tsx` (84)
-  - `src/pages/staff/members/MemberRegisterPage.tsx` (48)
-  - `src/pages/staff/members/MemberDetailPage.tsx` (21)
-  - `src/pages/staff/check-in/CheckInPage.tsx` (17)
+#### Sub-Phase 4.11.3a: Staff Hội viên & Gia hạn Gói tập (201 vị trí - 5 files)
+- **Phạm vi (5 files thực tế)**:
+  - `src/pages/staff/renewal/RenewalPage.tsx` (103)
+  - `src/pages/staff/check-in/CheckInPage.tsx` (39)
+  - `src/pages/staff/members/MemberRegisterPage.tsx` (36)
   - `src/pages/staff/members/MembersPage.tsx` (16)
-- **Checkpoint Gate 4.12.3a**: `node client/scripts/verify-batch-4.mjs --step=4.12.3a` ➔ Báo cáo & chờ User duyệt.
+  - `src/pages/staff/members/MemberDetailPage.tsx` (7)
+- **Checkpoint Gate 4.11.3a**: `node client/scripts/verify-batch-4.mjs --step=4.11.3a` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.3b: Staff Vận hành Phòng tập & Thiết bị (196 vị trí)
-- **Phạm vi (7 files)**:
-  - `src/pages/staff/equipment/EquipmentPage.tsx` (36)
-  - `src/pages/staff/feedback/FeedbackPage.tsx` (34)
-  - `src/pages/staff/attendance/AttendancePage.tsx` (29)
-  - `src/pages/staff/facility/FacilityPage.tsx` (29)
-  - `src/pages/staff/DashboardPage.tsx` (27)
-  - `src/pages/staff/SchedulePage.tsx` (26)
-  - `src/pages/staff/ProfilePage.tsx` (15)
-- **Checkpoint Gate 4.12.3b**: `node client/scripts/verify-batch-4.mjs --step=4.12.3b` ➔ Báo cáo & chờ User duyệt.
+#### Sub-Phase 4.11.3b: Staff Vận hành Phòng tập & Thiết bị (181 vị trí - 7 files)
+- **Phạm vi (7 files thực tế)**:
+  - `src/pages/staff/feedback/FeedbackPage.tsx` (64)
+  - `src/pages/staff/attendance/AttendancePage.tsx` (35)
+  - `src/pages/staff/DashboardPage.tsx` (33)
+  - `src/pages/staff/equipment/EquipmentPage.tsx` (27)
+  - `src/pages/staff/ProfilePage.tsx` (10)
+  - `src/pages/staff/facility/FacilityPage.tsx` (9)
+  - `src/pages/staff/SchedulePage.tsx` (3)
+- **Checkpoint Gate 4.11.3b**: `node client/scripts/verify-batch-4.mjs --step=4.11.3b` ➔ Báo cáo & chờ User duyệt.
 
-#### Sub-Phase 4.12.3c: Trainer Huấn luyện, Lịch dạy & Học viên (288 vị trí)
-- **Phạm vi (11 files)**:
-  - `src/pages/trainer/plans/PlanBuilderPage.tsx` (46)
-  - `src/pages/trainer/students/StudentDetailPage.tsx` (35)
-  - `src/pages/trainer/plans/WorkoutPlansPage.tsx` (32)
-  - `src/pages/trainer/sessions/CalendarPage.tsx` (31)
-  - `src/pages/trainer/exercises/ExercisesPage.tsx` (28)
-  - `src/pages/trainer/DashboardPage.tsx` (25)
-  - `src/pages/trainer/students/StudentsListPage.tsx` (24)
-  - `src/pages/trainer/sessions/CreateSessionPage.tsx` (22)
-  - `src/pages/trainer/ProfilePage.tsx` (18)
-  - `src/pages/trainer/chat/TrainerChatPage.tsx` (15)
-  - `src/pages/trainer/students/AddProgressPage.tsx` (12)
-- **Checkpoint Gate 4.12.3c**: `node client/scripts/verify-batch-4.mjs --step=4.12.3c` ➔ Báo cáo & chờ User duyệt.
+#### Sub-Phase 4.11.3c: Trainer Huấn luyện, Lịch dạy & Học viên (288 vị trí - 12 files)
+- **Phạm vi (12 files thực tế)**:
+  - `src/pages/trainer/ProfilePage.tsx` (54)
+  - `src/pages/trainer/students/StudentDetailPage.tsx` (44)
+  - `src/pages/trainer/plans/PlanBuilderPage.tsx` (35)
+  - `src/pages/trainer/sessions/CalendarPage.tsx` (25)
+  - `src/pages/trainer/chat/TrainerChatPage.tsx` (22)
+  - `src/pages/trainer/plans/WorkoutPlansPage.tsx` (22)
+  - `src/pages/trainer/DashboardPage.tsx` (20)
+  - `src/pages/trainer/sessions/CreateSessionPage.tsx` (20)
+  - `src/pages/trainer/students/StudentsListPage.tsx` (15)
+  - `src/pages/trainer/exercises/ExercisesPage.tsx` (13)
+  - `src/pages/trainer/students/AddProgressPage.tsx` (11)
+  - `src/pages/trainer/students/ProgressListPage.tsx` (7) *(Bổ sung)*
+- **Checkpoint Gate 4.11.3c**: `node client/scripts/verify-batch-4.mjs --step=4.11.3c` ➔ Báo cáo & chờ User duyệt.
 
 ---
 
-### Nhóm C4: Module Owner Quản trị (278 vị trí - 1 Sub-Phase)
+### Nhóm C4: Module Owner Quản trị (278 vị trí - 1 Sub-Phase, 13 files)
 
-#### Sub-Phase 4.12.4: Module Owner Quản trị & Báo cáo Doanh thu (278 vị trí)
-- **Phạm vi (10 files)**:
-  - `src/pages/owner/reports/RevenuePage.tsx` (54)
-  - `src/pages/owner/reports/TransactionInvoicesPage.tsx` (42)
-  - `src/pages/owner/reports/EmployeePerformanceReportPage.tsx` (38)
-  - `src/pages/owner/rbac/GroupsPage.tsx` (36)
-  - `src/pages/owner/staff-management/SchedulePage.tsx` (31)
-  - `src/pages/owner/DashboardPage.tsx` (28)
-  - `src/pages/owner/packages/PackagesPage.tsx` (18)
-  - `src/pages/owner/equipment/EquipmentPage.tsx` (14)
-  - `src/pages/owner/ProfilePage.tsx` (11)
-  - `src/pages/owner/users/UsersOverviewPage.tsx` (6)
-- **Checkpoint Gate 4.12.4**: `node client/scripts/verify-batch-4.mjs --step=4.12.4` ➔ Báo cáo & chờ User duyệt.
+#### Sub-Phase 4.11.4: Module Owner Quản trị & Báo cáo Doanh thu (278 vị trí - 13 files)
+- **Phạm vi (13 files thực tế)**:
+  - `src/pages/owner/reports/RevenuePage.tsx` (52)
+  - `src/pages/owner/rbac/GroupsPage.tsx` (38)
+  - `src/pages/owner/reports/EmployeePerformanceReportPage.tsx` (32)
+  - `src/pages/owner/DashboardPage.tsx` (30)
+  - `src/pages/owner/users/UsersOverviewPage.tsx` (29)
+  - `src/pages/owner/reports/TransactionInvoicesPage.tsx` (25)
+  - `src/pages/owner/ProfilePage.tsx` (17)
+  - `src/pages/owner/staff-management/UserDetailPage.tsx` (13) *(Bổ sung)*
+  - `src/pages/owner/packages/PackagesPage.tsx` (10)
+  - `src/pages/owner/rbac/PermissionsPage.tsx` (10) *(Bổ sung)*
+  - `src/pages/owner/equipment/EquipmentPage.tsx` (9)
+  - `src/pages/owner/staff-management/SchedulePage.tsx` (7)
+  - `src/pages/owner/staff-management/UsersPage.tsx` (6) *(Bổ sung)*
+- **Checkpoint Gate 4.11.4**: `node client/scripts/verify-batch-4.mjs --step=4.11.4` ➔ Báo cáo & chờ User duyệt.
+
+> [!IMPORTANT]
+> **CHECKPOINT GATE 4.11 (GATE W3 HOÀN TẤT THÁP NGỮ NGHĨA)**:
+> - Chạy: `node client/scripts/audit-conventions.mjs --rule=NO_NONSEMANTIC_TAGS` ➔ **0 WARNINGS**.
+> - Chạy: `npm --prefix client test` và `npm --prefix client run type-check`.
+> - **DỪNG LẠI, báo cáo kết quả chi tiết và ĐỢI USER XÁC NHẬN** trước khi chuyển sang Phase 4.12.
+
+---
+
+### Phase 4.12 (W4): Tái cấu trúc file vượt 250 dòng vật lý (FILE_SIZE_LIMIT - 78 files)
+
+#### 1. 🎯 Mục tiêu:
+Giải quyết triệt để 78 cảnh báo `FILE_SIZE_LIMIT` sau khi toàn bộ mã nguồn đã đạt chuẩn Tháp Ngữ Nghĩa HTML5. Áp dụng chiến lược kiểm soát 4 nhóm minh bạch đã thống nhất qua `/grill-me`, đảm bảo không làm phân mảnh logic và không gây lỗi giao diện.
+
+#### 2. 📋 Tiêu chí phân loại & thực thi trên 4 nhóm:
+- **Nhóm 1: Các UI Primitives nguyên tử & Route Configuration (7 files)**:
+  - 6 primitives nguyên khối (`src/components/ui/Accordion.tsx`, `Button.tsx`, `Card.tsx`, `DateTimePickerInput.tsx`, `FileUpload.tsx`, `Tabs.tsx`) và file định tuyến `src/App.tsx`.
+  - Gắn comment miễn trừ kỹ thuật chuẩn:
+    ```tsx
+    // rogym-convention-exempt: FILE_SIZE_LIMIT [Atomic Compound UI Primitive - Giữ nguyên vẹn tính toàn khối của component]
+    ```
+- **Nhóm 2: Các Dev Tools & Showcase Pages (6 files)**:
+  - `src/pages/dev/LineMockInboxPage.tsx`, `DataDisplayShowcase.tsx`, `FormsShowcase.tsx`, `GymDomainFlowsShowcase.tsx`, `NavigationShowcase.tsx`, `OverlaysShowcase.tsx`.
+  - Gắn comment miễn trừ kỹ thuật:
+    ```tsx
+    // rogym-convention-exempt: FILE_SIZE_LIMIT [Dev Environment Simulator - Phục vụ giả lập môi trường phát triển]
+    ```
+- **Nhóm 3: Các Shared Components trong `src/components/` (9 files)**:
+  - **Tách sub-components / hooks co-located (7 files)**: `SessionDetailModal.tsx` (482 dòng), `FloatingChatWidget.tsx` (447 dòng), `ChatWindow.tsx` (448 dòng), `PackagePicker.tsx` (413 dòng), `NotificationBell.tsx` (382 dòng), `StaffScheduleCalendar.tsx` (269 dòng), `ExerciseSearchPicker.tsx` (254 dòng). Tách các sub-modals, filter rows, card list ra thư mục con cùng cấp.
+  - **Miễn trừ có cấu trúc cho 2 components cốt lõi kết dính (2 files)**: `src/components/shared/Sidebar.tsx` và `src/components/chat/ChatInput.tsx`:
+    ```tsx
+    // rogym-convention-exempt: FILE_SIZE_LIMIT [Compound Core Layout Component - Kết dính chặt chẽ điều hướng/chat widget]
+    ```
+- **Nhóm 4: Các trang nghiệp vụ lớn trong `src/pages/` (56 files)**:
+  - Tách các sub-components con (Modals, Forms, TableRows, FilterBars, StatCards) vào thư mục co-located `components/` cùng cấp.
+  - Trích xuất logic state và mutation phức tạp thành custom hooks trong thư mục co-located `hooks/`.
+  - Đảm bảo file page chính <= 250 dòng.
 
 > [!IMPORTANT]
 > **CHECKPOINT GATE 4.12 (GATE W4 HOÀN TẤT)**:
-> - Chạy: `node client/scripts/audit-conventions.mjs --rule=NO_NONSEMANTIC_TAGS` ➔ **0 WARNINGS**.
+> - Chạy: `node client/scripts/verify-batch-4.mjs --step=4.12`
+> - Chạy: `node client/scripts/audit-conventions.mjs --rule=FILE_SIZE_LIMIT` ➔ **0 WARNINGS**.
 > - Chạy: `npm --prefix client test` và `npm --prefix client run type-check`.
-> - **DỪNG LẠI, báo cáo kết quả chi tiết và ĐỢI USER XÁC NHẬN** trước khi chuyển sang Phase 4.13.
+> - **DỪNG LẠI, báo cáo kết quả chi tiết và ĐỢI USER XÁC NHẬN** trước khi sang Phase 4.13.
 
 ---
 
-### Phase 4.13: Nghiệm thu Toàn diện Hệ thống, Kiểm toán 8 Thư mục & Chuẩn hóa Test Baseline (ZERO-DEBT FINAL ACCEPTANCE)
+### Phase 4.13: Nghiệm thu Toàn diện Hệ thống, Nâng cấp Ratchet Engine & Chuẩn hóa Test Baseline (ZERO-DEBT FINAL ACCEPTANCE)
 
 #### 1. 🎯 Mục tiêu:
-Đóng toàn bộ dự án RoGym Conventions Suite với kết quả hoàn hảo: **0 ERRORS, 0 WARNINGS**, cập nhật snapshot baseline sạch sẽ (`{}`), chuẩn hóa assertion test trong `audit-conventions.test.ts`, kiểm toán chéo sạch sẽ 8 phân vùng thư mục và vượt qua 100% test suites/builds.
+Đóng toàn bộ dự án RoGym Conventions Suite với kết quả hoàn hảo: **0 ERRORS, 0 WARNINGS**, cập nhật snapshot baseline sạch sẽ (`{}`), nâng cấp Ratchet Engine trong `audit-conventions.mjs` để chốt chặn chống thoái lui cho cả 19 rules (cả ERROR và WARNING) một khi baseline đã sạch, chuẩn hóa assertion test trong `audit-conventions.test.ts`, kiểm toán chéo sạch sẽ 8 phân vùng thư mục và vượt qua 100% test suites/builds.
 
 #### 2. 📋 Các bước nghiệm thu chi tiết:
-1. **Chuẩn hóa test assertion trong `src/test/audit-conventions.test.ts`**:
+1. **Nâng cấp Ratchet Engine trong `client/scripts/audit-conventions.mjs`**:
+   - Khi `baselineContent` là `{}` (rỗng) hoặc chế độ `--strict` chạy sau khi đạt Zero-Debt, mở rộng kiểm tra chống thoái lui cho toàn bộ 19 rules (cả cấp ERROR và WARNING) thay vì chỉ kiểm tra ERROR.
+2. **Chuẩn hóa test assertion trong `src/test/audit-conventions.test.ts`**:
    - Sửa dòng 15 từ `expect(Object.keys(content).length).toBeGreaterThan(0)` thành kiểm tra hợp lệ cho baseline sạch:
      ```typescript
      expect(typeof content).toBe('object')
@@ -709,18 +742,18 @@ Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` the
        expect(Object.keys(content).length).toBe(0)
      })
      ```
-2. **Kiểm toán tĩnh 19 Rules trên toàn bộ 8 phân vùng**:
+3. **Kiểm toán tĩnh 19 Rules trên toàn bộ 8 phân vùng**:
    ```bash
    npm --prefix client run audit:summary
    npm --prefix client run audit:strict
    ```
    *Yêu cầu*: Bảng tổng kết hiển thị **0 ERRORS | 0 WARNINGS** trên toàn bộ 276 files.
-3. **Cập nhật Baseline Snapshot Sạch**:
+4. **Cập nhật Baseline Snapshot Sạch**:
    ```bash
    npm --prefix client run audit:update-baseline
    ```
    *Yêu cầu*: File `client/scripts/audit-baseline.json` hoàn toàn sạch sẽ (`{}`).
-4. **Kiểm toán chất lượng toàn diện (ESLint, Type Check, Tests, Build)**:
+5. **Kiểm toán chất lượng toàn diện (ESLint, Type Check, Tests, Build)**:
    ```bash
    npm --prefix client run lint
    npm --prefix client run type-check
@@ -728,7 +761,7 @@ Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` the
    npm --prefix client run build
    ```
    *Yêu cầu*: 92 test files pass 100% (475 unit tests), 0 lỗi ESLint, 0 lỗi TypeScript, bundle `dist/` đóng gói thành công.
-5. **Báo cáo nghiệm thu cuối cùng**:
+6. **Báo cáo nghiệm thu cuối cùng**:
    - Cập nhật [docs/VI/batch-4-implementation-progress.md](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/docs/VI/batch-4-implementation-progress.md) thành 100% Hoàn thành.
    - Bàn giao kỹ thuật toàn diện cho User.
 
@@ -773,22 +806,24 @@ Giải quyết triệt để 2,533 vị trí thẻ non-semantic `div`/`span` the
 | **18** | **[MODIFY]** | 22 files tại `src/pages/staff/` & `src/pages/trainer/` | **4.6** | Khử 98 errors nhóm Staff & Trainer, khử XSS [Còn 47 errors] |
 | **19** | **[MODIFY]** | 10 files tại `src/pages/owner/` | **4.7** | Khử 47 errors nhóm Owner [Đạt 0 ERRORS] |
 | **20** | **[MODIFY]** | 17 files tại `hooks/`, `components/`, `lib/`, `pages/` | **4.9** | Khử 24 warnings W1 (Data flow & Types) |
-| **21** | **[MODIFY]** | ~35 files tại `components/`, `layouts/`, `pages/` | **4.10** | Khử 133 warnings W2 (Design System) |
-| **22** | **[MODIFY/NEW]** | 78 files tại `components/`, `layouts/`, `pages/`, `src/App.tsx` | **4.11** | Khử 78 warnings W3 (File size limit) |
-| **23** | **[MODIFY]** | `src/components/` (207) & `src/layouts/` (4) | **4.12.1a** | Khử 211 warnings non-semantic tags Shared & Layouts |
-| **24** | **[MODIFY]** | `src/pages/auth/`, `home/`, `liff/` | **4.12.1b** | Khử 179 warnings non-semantic tags Auth, Home, Liff |
-| **25** | **[MODIFY]** | `src/pages/dev/showcase/` | **4.12.1c** | Khử 286 warnings non-semantic tags Dev Showcase |
-| **26** | **[MODIFY]** | `src/pages/dev/LineMockInboxPage.tsx` | **4.12.1d** | Khử 193 warnings non-semantic tags Dev Line Mock Inbox |
-| **27** | **[MODIFY]** | `src/pages/member/` (Core & Account - 10 files) | **4.12.2a** | Khử 277 warnings non-semantic tags Member Core |
-| **28** | **[MODIFY]** | `src/pages/member/` (Subscription & Register - 7 files) | **4.12.2b** | Khử 99 warnings non-semantic tags Member Subscription |
-| **29** | **[MODIFY]** | `src/pages/member/workout/` (6 files) | **4.12.2c** | Khử 340 warnings non-semantic tags Member Workout |
-| **30** | **[MODIFY]** | `src/pages/staff/` (Members & Renewal - 5 files) | **4.12.3a** | Khử 186 warnings non-semantic tags Staff Member/Renewal |
-| **31** | **[MODIFY]** | `src/pages/staff/` (Operations & Equipment - 7 files) | **4.12.3b** | Khử 196 warnings non-semantic tags Staff Operations |
-| **32** | **[MODIFY]** | `src/pages/trainer/` (11 files) | **4.12.3c** | Khử 288 warnings non-semantic tags Trainer Module |
-| **33** | **[MODIFY]** | `src/pages/owner/` (10 files) | **4.12.4** | Khử 278 warnings non-semantic tags Owner Module |
-| **34** | **[MODIFY]** | `src/test/audit-conventions.test.ts` | **4.13** | Cho phép snapshot rỗng `{}` khi đạt trạng thái Zero Debt |
-| **35** | **[AUDIT]** | `src/services/`, `src/stores/`, `src/@types/` | **4.13** | Kiểm toán chất lượng Zero Debt & Type Contracts |
-| **36** | **[MODIFY]** | `client/scripts/audit-baseline.json` | **4.13** | Cập nhật snapshot sạch với 0 ERRORS và 0 WARNINGS |
+| **21** | **[MODIFY]** | ~35 files tại `components/`, `layouts/`, `pages/` | **4.10** | Khử 133 warnings W2 (Design System & Arbitrary Dimensions) |
+| **22** | **[MODIFY]** | `client/tailwind.config.js` | **4.10** | Khai báo `zIndex: { 100: '100' }` cho Tầng 4 Notification/Tooltip |
+| **23** | **[MODIFY]** | `src/components/` (207) & `src/layouts/` (4) | **4.11.1a** | Khử 211 warnings non-semantic tags Shared & Layouts |
+| **24** | **[MODIFY]** | `src/pages/auth/`, `home/`, `liff/` | **4.11.1b** | Khử 179 warnings non-semantic tags Auth, Home, Liff |
+| **25** | **[MODIFY]** | `src/pages/dev/showcase/` | **4.11.1c** | Khử 286 warnings non-semantic tags Dev Showcase |
+| **26** | **[MODIFY]** | `src/pages/dev/LineMockInboxPage.tsx` | **4.11.1d** | Khử 193 warnings non-semantic tags Dev Line Mock Inbox |
+| **27** | **[MODIFY]** | `src/pages/member/` (Core & Account - 11 files) | **4.11.2a** | Khử 277 warnings non-semantic tags Member Core & Account |
+| **28** | **[MODIFY]** | `src/pages/member/` (Subscription & Register - 9 files) | **4.11.2b** | Khử 99 warnings non-semantic tags Member Subscription & Register |
+| **29** | **[MODIFY]** | `src/pages/member/workout/` (12 files) | **4.11.2c** | Khử 340 warnings non-semantic tags Member Workout & Book PT |
+| **30** | **[MODIFY]** | `src/pages/staff/` (Members & Renewal - 5 files) | **4.11.3a** | Khử 201 warnings non-semantic tags Staff Member/Renewal |
+| **31** | **[MODIFY]** | `src/pages/staff/` (Operations & Equipment - 7 files) | **4.11.3b** | Khử 181 warnings non-semantic tags Staff Operations & Equipment |
+| **32** | **[MODIFY]** | `src/pages/trainer/` (12 files) | **4.11.3c** | Khử 288 warnings non-semantic tags Trainer Module |
+| **33** | **[MODIFY]** | `src/pages/owner/` (13 files) | **4.11.4** | Khử 278 warnings non-semantic tags Owner Module |
+| **34** | **[MODIFY/NEW]** | 78 files tại `components/`, `layouts/`, `pages/`, `src/App.tsx` | **4.12** | Khử 78 warnings W4 (Tái cấu trúc file > 250 dòng & gắn exemption) |
+| **35** | **[MODIFY]** | `client/scripts/audit-conventions.mjs` | **4.13** | Nâng cấp Ratchet Engine kiểm tra cả ERROR và WARNING khi baseline rỗng |
+| **36** | **[MODIFY]** | `src/test/audit-conventions.test.ts` | **4.13** | Cho phép snapshot rỗng `{}` và assert Zero-Debt trên CI/CD |
+| **37** | **[AUDIT]** | `src/services/`, `src/stores/`, `src/@types/` | **4.13** | Kiểm toán chất lượng Zero Debt & Type Contracts |
+| **38** | **[MODIFY]** | `client/scripts/audit-baseline.json` | **4.13** | Cập nhật snapshot sạch với 0 ERRORS và 0 WARNINGS |
 
 ---
 
