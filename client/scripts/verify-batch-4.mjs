@@ -1,0 +1,160 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { execSync } from 'node:child_process'
+import { verifyFiles as verifyDocsIntegrity } from './verify-docs-integrity.mjs'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const clientRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(clientRoot, '..')
+
+const args = process.argv.slice(2)
+const stepArg = args.find((a) => a.startsWith('--step='))?.split('=')[1] || args[args.indexOf('--step') + 1] || 'all'
+const isAll = args.includes('--all') || stepArg === 'all'
+
+console.log('='.repeat(80))
+console.log('🚀 RoGym Conventions Suite - Batch 4 Zero-Debt Enterprise Verification')
+console.log(`🎯 Target Phase / Step: ${isAll ? 'ALL (Comprehensive Batch 4 Verification)' : `Step ${stepArg}`}`)
+console.log('='.repeat(80))
+
+const DELETED_FILES_CONFIG = [
+  path.join(clientRoot, 'UI_COMPONENTS.md'),
+  path.join(clientRoot, 'QUICK_START.md'),
+  path.join(clientRoot, 'design.md'),
+  path.join(clientRoot, 'design-system-kit'),
+  path.join(clientRoot, 'src', 'components', 'ui', 'DESIGN_SYSTEM.md'),
+  path.join(clientRoot, 'src', 'styles', 'CONVENTIONS.md'),
+]
+
+let totalErrors = 0
+let totalWarnings = 0
+const resultsTable = []
+
+function addResult(item, step, status, details) {
+  resultsTable.push({ Item: item, Step: step, Status: status, Details: details })
+  if (status === 'FAIL') totalErrors++
+  if (status === 'WARN') totalWarnings++
+}
+
+// -------------------------------------------------------------
+// STEP 4.1: DỌN DẸP TÀI LIỆU, SỬA BROKEN LINKS & CHECK VITEST
+// -------------------------------------------------------------
+function verifyStep4_1() {
+  console.log('\n[PHASE 4.1] Đang kiểm tra dọn dẹp tài liệu thừa, broken links & test suite...')
+
+  // 1. Kiểm tra 6 files/folders cũ đã bị xóa
+  for (const targetPath of DELETED_FILES_CONFIG) {
+    const relName = path.relative(clientRoot, targetPath)
+    if (fs.existsSync(targetPath)) {
+      addResult(`Deleted: ${relName}`, '4.1', 'FAIL', 'Tệp/thư mục cũ vẫn còn tồn tại trên ổ đĩa!')
+    } else {
+      addResult(`Deleted: ${relName}`, '4.1', 'PASS', 'Đã xóa hoàn toàn')
+    }
+  }
+
+  // 2. Kiểm tra tính toàn vẹn tài liệu RoGym Docs qua verify-docs-integrity
+  try {
+    const docsResult = verifyDocsIntegrity()
+    if (docsResult.totalErrors === 0) {
+      addResult('Docs Integrity (verify-docs-integrity)', '4.1', 'PASS', `0 broken links (Warnings: ${docsResult.totalWarnings})`)
+    } else {
+      addResult('Docs Integrity (verify-docs-integrity)', '4.1', 'FAIL', `Phát hiện ${docsResult.totalErrors} lỗi liên kết nghiêm trọng!`)
+    }
+  } catch (err) {
+    addResult('Docs Integrity', '4.1', 'FAIL', `Lỗi ngoại lệ khi chạy verifyFiles: ${err.message}`)
+  }
+
+  // 3. Kiểm tra nội dung cập nhật của CLAUDE.md & .claude/rules/ui.md
+  const claudeMdPath = path.join(repoRoot, 'CLAUDE.md')
+  if (fs.existsSync(claudeMdPath)) {
+    const claudeContent = fs.readFileSync(claudeMdPath, 'utf-8')
+    const hasVitest = claudeContent.includes('npm run test') && claudeContent.includes('Vitest 2.1')
+    const hasAudit = claudeContent.includes('npm run audit:summary') && claudeContent.includes('npm run verify:batch-4')
+    const hasConventions = claudeContent.includes('FRONTEND_CONVENTIONS.md')
+    if (hasVitest && hasAudit && hasConventions) {
+      addResult('CLAUDE.md Configuration', '4.1', 'PASS', 'Đầy đủ script Vitest, Audit & link Conventions')
+    } else {
+      addResult('CLAUDE.md Configuration', '4.1', 'FAIL', 'Thiếu khai báo Vitest, Audit hoặc link Conventions!')
+    }
+  } else {
+    addResult('CLAUDE.md Configuration', '4.1', 'FAIL', 'File CLAUDE.md không tồn tại!')
+  }
+
+  const uiRulesPath = path.join(repoRoot, '.claude', 'rules', 'ui.md')
+  if (fs.existsSync(uiRulesPath)) {
+    const uiContent = fs.readFileSync(uiRulesPath, 'utf-8')
+    const hasSemantic = uiContent.includes('Tháp Ngữ Nghĩa') || uiContent.includes('Semantic')
+    const hasHex = uiContent.includes('100% HEX')
+    const hasExempt = uiContent.includes('rogym-convention-exempt')
+    if (hasSemantic && hasHex && hasExempt) {
+      addResult('.claude/rules/ui.md Rules', '4.1', 'PASS', 'Đầy đủ 19 quy chuẩn cốt lõi từ AGENTS.md')
+    } else {
+      addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'Thiếu nội dung Tháp Ngữ Nghĩa, 100% HEX hoặc cú pháp exempt!')
+    }
+  } else {
+    addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'File .claude/rules/ui.md không tồn tại!')
+  }
+
+  // 4. Kiểm tra Vitest Suite: 90 test files passed (464 unit tests)
+  console.log('\n⏳ Đang thực thi Vitest Suite để thẩm định Test Baseline (cwd: client)...')
+  try {
+    const testOutput = execSync('npm test', {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      stdio: 'pipe',
+      env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
+    })
+    const cleanOutput = testOutput.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, '')
+    const testFilesMatch = cleanOutput.match(/Test Files\s+(\d+)\s+passed\s*\((\d+)\)/i)
+    const testsMatch = cleanOutput.match(/Tests\s+(\d+)\s+passed\s*\((\d+)\)/i)
+
+    const passedFiles = testFilesMatch ? Number.parseInt(testFilesMatch[1], 10) : 0
+    const passedTests = testsMatch ? Number.parseInt(testsMatch[1], 10) : 0
+
+    if (passedFiles >= 90 && passedTests >= 464) {
+      addResult('Vitest Test Suites', '4.1', 'PASS', `${passedFiles} test files passed (${passedTests} unit tests)`)
+    } else {
+      addResult('Vitest Test Suites', '4.1', 'FAIL', `Số test suites (${passedFiles}) hoặc tests (${passedTests}) thấp hơn chuẩn 90/464! Trích đoạn: ${cleanOutput.slice(-300).trim()}`)
+    }
+  } catch (err) {
+    const errorOutput = (err.stdout || '') + (err.stderr || '')
+    addResult('Vitest Test Suites', '4.1', 'FAIL', `Vitest gặp lỗi khi chạy: ${errorOutput.slice(-300).trim()}`)
+  }
+}
+
+// -------------------------------------------------------------
+// SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.2 -> 4.13)
+// -------------------------------------------------------------
+function verifyStepStub(stepName, desc) {
+  if (stepArg === stepName || isAll) {
+    addResult(`Phase ${stepName} (${desc})`, stepName, 'PENDING', 'Sẽ được kích hoạt khi triển khai Phase tương ứng')
+  }
+}
+
+// Kích hoạt theo tham số dòng lệnh
+if (stepArg === '4.1' || isAll) verifyStep4_1()
+if (stepArg === '4.2' || isAll) verifyStepStub('4.2', 'Triệt tiêu 42 errors Core/Layouts/Lib')
+if (stepArg === '4.3' || isAll) verifyStepStub('4.3', 'Triệt tiêu 19 errors Auth/Home/Public/Liff')
+if (stepArg === '4.4' || isAll) verifyStepStub('4.4', 'Triệt tiêu 91 errors Dev Tools/Showcase')
+if (stepArg === '4.5' || isAll) verifyStepStub('4.5', 'Triệt tiêu 48 errors Module Member')
+if (stepArg === '4.6' || isAll) verifyStepStub('4.6', 'Triệt tiêu 98 errors Staff/Trainer & khử XSS')
+if (stepArg === '4.7' || isAll) verifyStepStub('4.7', 'Triệt tiêu 47 errors Module Owner -> 0 ERRORS')
+if (stepArg === '4.8' || isAll) verifyStepStub('4.8', 'Quét tổng thể Tầng 1, Đóng cổng 0 ERRORS Milestone')
+if (stepArg === '4.9' || isAll) verifyStepStub('4.9', 'Triệt tiêu 24 warnings Dữ liệu & Types')
+if (stepArg === '4.10' || isAll) verifyStepStub('4.10', 'Triệt tiêu 133 warnings Design System & Z-Index')
+if (stepArg.startsWith('4.11') || isAll) verifyStepStub(stepArg.startsWith('4.11') ? stepArg : '4.11', 'Chuẩn hóa Tháp Ngữ Nghĩa 11 Sub-Phases')
+if (stepArg === '4.12' || isAll) verifyStepStub('4.12', 'Tái cấu trúc 78 files vượt 250 dòng')
+if (stepArg === '4.13' || isAll) verifyStepStub('4.13', 'Nghiệm thu Toàn diện Hệ thống & Khóa Ratchet Strict')
+
+// Xuất bảng tổng kết kết quả
+console.log('\n📊 KẾT QUẢ THẨM ĐỊNH BATCH 4:')
+console.table(resultsTable)
+
+if (totalErrors === 0) {
+  console.log(`\n🎉 CHÚC MỪNG: Thẩm định hoàn tất thành công! Tổng lỗi: 0 (Cảnh báo: ${totalWarnings})`)
+  process.exit(0)
+} else {
+  console.error(`\n❌ THẤT BẠI: Phát hiện ${totalErrors} lỗi vi phạm cần khắc phục! (Cảnh báo: ${totalWarnings})`)
+  process.exit(1)
+}

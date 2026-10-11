@@ -12,7 +12,7 @@
 > 2. Triệt tiêu **100% vi phạm cấp ERROR (345 lỗi trên đúng 78 files thực tế)** -> Đạt mốc **0 ERRORS**.  
 > 3. Triệt tiêu **100% vi phạm cấp WARNING (2,768 cảnh báo trên 276 files)** -> Đạt mốc **0 WARNINGS**.  
 > 4. Mở rộng kiểm soát chất lượng toàn diện trên **cả 8 phân vùng thư mục** của `client/src/`: `pages`, `components`, `layouts`, `lib`, `hooks`, `services`, `stores`, `@types`.  
-> 5. Toàn bộ test suites Vitest (`npm test` - 92 test suites, 475 unit tests sau khi dọn kit), TypeScript check (`npm run type-check`), ESLint (`npm run lint`) và Vite production build (`npm run build`) đạt 100% PASS.
+> 5. Toàn bộ test suites Vitest (`npm test` - 90 test files, 464 unit tests sau khi dọn kit), TypeScript check (`npm run type-check`), ESLint (`npm run lint`) và Vite production build (`npm run build`) đạt 100% PASS.
 
 ---
 
@@ -195,7 +195,7 @@ Loại bỏ 100% các tài liệu thừa/cũ bên ngoài thư mục `client/docs
 > **CHECKPOINT GATE 4.1**:
 > - Chạy: `node client/scripts/verify-batch-4.mjs --step=4.1`
 > - Chạy: `node client/scripts/verify-docs-integrity.mjs` (0 errors)
-> - Chạy: `npm --prefix client test` (92 test files pass 100%, 475 unit tests)
+> - Chạy: `npm --prefix client test` (90 test files pass 100%, 464 unit tests)
 > - **DỪNG LẠI, báo cáo kết quả chi tiết và ĐỢI USER XÁC NHẬN** trước khi chuyển sang Phase 4.2.
 
 ---

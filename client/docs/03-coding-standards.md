@@ -915,7 +915,7 @@ Kỹ sư bắt buộc dựa vào bảng quyết định dưới đây trước k
 
 #### 2. Quy Tắc Đặt Tên BEM Chuẩn Mực & Phân Định Rạch Ròi Modifier vs. State
 
-Hệ thống CSS của RoGym (tại `client/src/styles/components/*.css`) tuân thủ nghiêm ngặt quy ước **BEM + State Architecture** (tham chiếu [`client/src/styles/CONVENTIONS.md`](../src/styles/CONVENTIONS.md)):
+Hệ thống CSS của RoGym (tại `client/src/styles/components/*.css`) tuân thủ nghiêm ngặt quy ước **BEM + State Architecture** (tham chiếu [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md)):
 
 ```
 .rogym-{block}                      ← Khối gốc (Block)

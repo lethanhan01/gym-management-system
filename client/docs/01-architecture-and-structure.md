@@ -248,7 +248,7 @@ flowchart TD
 2. **Bước 2 - Trừu tượng hóa Props:** Loại bỏ toàn bộ các trường dữ liệu mang tính nghiệp vụ riêng biệt (ví dụ: thay `trainerId` bằng `id`, thay `trainerName` bằng `title`).
 3. **Bước 3 - Di chuyển file:** Đưa component vào `src/components/ui/` (nếu là primitive nguyên tử) hoặc `src/components/shared/` (nếu là khối phức hợp).
 4. **Bước 4 - Kiểm thử toàn diện:** Bắt buộc viết bộ Unit Test Vitest `ComponentName.test.tsx` với độ bao phủ các trạng thái (loading, empty, error, disabled).
-5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại `src/components/ui/index.ts` và cập nhật tài liệu trong [`UI_COMPONENTS.md`](../UI_COMPONENTS.md).
+5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại `src/components/ui/index.ts` và cập nhật tài liệu trong [`04-component-patterns.md`](./04-component-patterns.md).
 
 ---
 

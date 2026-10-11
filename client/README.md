@@ -2,7 +2,7 @@
 
 `client/` là ứng dụng web SPA của hệ thống Gym Management, phục vụ khách truy cập và bốn vai trò **Member, Trainer, Staff, Owner**. Frontend được xây dựng bằng React, Vite và TypeScript, giao tiếp với REST API trong `server/` qua Axios.
 
-> Xem tổng quan toàn dự án tại [README ở thư mục gốc](../README.md). Quy chuẩn giao diện nằm trong [design.md](./design.md) và hướng dẫn tái sử dụng nằm trong [reusable-ui.md](./reusable-ui.md).
+> Xem tổng quan toàn dự án tại [README ở thư mục gốc](../README.md). Quy chuẩn giao diện và kiến trúc lập trình được quy định tập trung tại [FRONTEND_CONVENTIONS.md](./FRONTEND_CONVENTIONS.md) và hệ thống tài liệu kiến trúc tại [docs/README.md](./docs/README.md).
 
 ## 1. Phạm vi hiện tại
 
@@ -229,15 +229,15 @@ Xem mẫu cấu hình tại [`.env.example`](./.env.example).
 - Page mới phải đặt đúng role/domain trong `src/pages/` và khai báo route trong `src/App.tsx`.
 - Ưu tiên component sẵn có theo thứ tự `components/ui` → `components/shared` → component theo role/domain.
 - Dữ liệu server dùng service và TanStack Query khi cần cache; state phiên làm việc hoặc UI dùng Zustand.
-- Style mới phải theo [design.md](./design.md) và [src/styles/CONVENTIONS.md](./src/styles/CONVENTIONS.md); không rải màu hoặc inline style trong page.
+- Style mới phải tuân thủ [FRONTEND_CONVENTIONS.md](./FRONTEND_CONVENTIONS.md) và [docs/06-styling-and-design-tokens.md](./docs/06-styling-and-design-tokens.md); không rải màu hoặc inline style trong page.
 - Khi thêm nội dung hiển thị, cập nhật đồng thời namespace tương ứng trong `locales/vi` và `locales/ja`.
 - Trước khi commit, chạy tối thiểu `npm run lint`, `npm run test` và `npm run build`.
 
 ## 9. Tài liệu liên quan
 
-- [Hướng dẫn tái sử dụng component, hook và layout](./reusable-ui.md)
-- [RoGym Frontend Design System](./design.md)
-- [CSS State Conventions](./src/styles/CONVENTIONS.md)
+- [Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (RoGym Frontend Conventions)](./FRONTEND_CONVENTIONS.md)
+- [Hệ Thống Tài Liệu Kỹ Thuật Chuyên Sâu (Docs Index)](./docs/README.md)
+- [Styling & Design Tokens 100% HEX](./docs/06-styling-and-design-tokens.md)
 - [Đặc tả UI/UX theo vai trò](../docs/VI/Design/UIUX/Gym-System-Roles-And-Screens-Detailed-Specification.md)
 - [API Specification](../docs/VI/Design/API/README.md)
 - [Hướng dẫn chạy backend](../server/README.md)
