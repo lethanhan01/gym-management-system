@@ -494,35 +494,34 @@ export function MemberRegisterForm({ onSuccess }: { onSuccess: () => void }) {
 
 ---
 
-### BATCH 4: ĐỒNG BỘ TOÀN DIỆN HỆ THỐNG TÀI LIỆU HIỆN HỮU & NGHIỆM THU CHÉO
+### BATCH 4: DỌN DẸP TÀI LIỆU & TRIỆT TIÊU 100% LỖI & CẢNH BÁO CODEBASE FRONTEND (ZERO-DEBT ENTERPRISE SUITE)
 
-#### 1. 🎯 Mục tiêu Batch
-Đồng bộ hóa toàn bộ 6 tài liệu hiện hữu trong repository, sửa dứt điểm các liên kết hỏng, cập nhật quy chuẩn cho AI Assistant theo Tháp Ngữ Nghĩa và 100% mã HEX, đảm bảo hệ sinh thái tài liệu của RoGym hoàn toàn liền mạch và thống nhất.
+> ⚠️ **LƯU Ý QUAN TRỌNG:** Kế hoạch thực thi chi tiết toàn diện của Batch 4 đã được nâng cấp lên phiên bản **2.0.0-ENTERPRISE-ZERO-DEBT** theo thẩm định `/grill-me`.  
+> 📄 **Tài liệu đặc tả chi tiết 12 Phases:** [docs/VI/batch-4-implementation-plan.md](./batch-4-implementation-plan.md)
 
-#### 2. 📋 Chi tiết các Task
-- **Task 4.1: Cập nhật `client/UI_COMPONENTS.md`**:
-  - Bổ sung tài liệu về primitive component mới `Form` trong Mục II.
-  - Bổ sung **Mục VI. Tiêu Chuẩn Lập Trình Frontend & Tháp Ngữ Nghĩa** dẫn link sang `FRONTEND_CONVENTIONS.md`.
-- **Task 4.2: Sửa 2 liên kết hỏng trong `client/design.md`**:
-  - Dòng 8-9: Sửa `reusable-ui.md` ➔ [`UI_COMPONENTS.md`](../../client/UI_COMPONENTS.md).
-  - Dòng 10-11: Sửa `COMPONENT_CONVENTIONS.md` ➔ [`FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md).
-- **Task 4.3: Cập nhật `client/QUICK_START.md`**:
-  - Bổ sung quy định kiểm tra tuân thủ quy chuẩn trước khi mở PR.
-- **Task 4.4: Đính chính `CLAUDE.md` (Root)**:
-  - Đính chính dòng 37: Cập nhật thông tin runner Vitest 2.1 & React Testing Library.
-  - Bổ sung liên kết tham chiếu tới `client/FRONTEND_CONVENTIONS.md`.
-- **Task 4.5: Cập nhật `.claude/rules/ui.md`**:
-  - Đưa toàn bộ Tháp Ngữ Nghĩa (cấm native tag trên page, cấm nonsemantic tag thiếu chú thích, chuẩn hóa 100% CSS HEX) vào bộ luật cho AI.
-- **Task 4.6: Cập nhật `client/src/styles/CONVENTIONS.md`**:
-  - Bổ sung quy định 100% HEX và liên kết sang `docs/06-styling-and-design-tokens.md`.
-- **Task 4.7: Kiểm toán Toàn bộ Markdown Links**:
-  - Quét kiểm tra 100% relative links đảm bảo không có đường dẫn nào bị gãy.
+#### 1. 🎯 Mục tiêu Batch 4 (Nâng Cấp Toàn Diện)
+1. **Dọn dẹp triệt để tài liệu thừa**: Xóa 6 tài liệu cũ bên ngoài (`UI_COMPONENTS.md`, `QUICK_START.md`, `design.md`, `design-system-kit/`, `DESIGN_SYSTEM.md`, `styles/CONVENTIONS.md`); gom nguồn chân lý duy nhất về `client/FRONTEND_CONVENTIONS.md` và `client/docs/`.
+2. **Chiến lược 2 Tầng Lũy Tiến (Two-Tier Progressive)**:
+   - **TẦNG 1 (Phase 4.1 -> 4.7)**: Triệt tiêu **100% vi phạm cấp ERROR (345 lỗi trên 78 files)** theo từng nhóm Module vật lý (Core -> Auth -> Member -> Staff & Trainer -> Owner) -> Đạt mốc **0 ERRORS**.
+   - **TẦNG 2 (Phase 4.8 -> 4.12)**: Triệt tiêu **100% vi phạm cấp WARNING (2,768 cảnh báo trên 276 files)** theo 4 Phase chuyên biệt (Data Flow/Logic -> Design System/Hygiene -> Tách file > 250 dòng -> Tháp Ngữ Nghĩa Semantic Tags 2,533 vị trí) -> Đạt mốc **0 WARNINGS**.
+3. **Kỷ luật thực thi**: Làm chắc chắn từng bước, sau mỗi Phase/Sub-Phase tiến hành kiểm tra tự động và **đợi User xác nhận** rồi mới chuyển sang Phase tiếp theo.
 
-#### 3. 📦 Sản phẩm đầu ra Batch 4
-- 6 file tài liệu hiện hữu được cập nhật đồng bộ.
+#### 2. 📋 Danh mục 12 Phases thực thi:
+- **Phase 4.1**: Dọn dẹp 6 tài liệu cũ, cập nhật liên kết trong `client/README.md`, `CLAUDE.md`, `.claude/rules/ui.md`, tạo script `verify-batch-4.mjs` & nhật ký `batch-4-implementation-progress.md`.
+- **Phase 4.2**: Triệt tiêu 21 errors tầng dùng chung Core & Layouts (12 files).
+- **Phase 4.3**: Triệt tiêu 45 errors tầng Auth, Home, Public, Dev, Liff (14 files).
+- **Phase 4.4**: Triệt tiêu 95 errors Module Member (20 files).
+- **Phase 4.5**: Triệt tiêu 110 errors Module Staff & Trainer, khử lỗi XSS trong `RenewalPage.tsx` (22 files).
+- **Phase 4.6**: Triệt tiêu 73 errors Module Owner (10 files).
+- **Phase 4.7**: Quét tổng thể Tầng 1, đóng cổng **0 ERRORS MILESTONE** (Kiểm thử Vitest + Type-check pass).
+- **Phase 4.8 (W1)**: Triệt tiêu 24 warnings Kiến trúc dữ liệu & Type Safety (`fetch` trong `useEffect`, API URL hardcode, `: any`).
+- **Phase 4.9 (W2)**: Triệt tiêu 133 warnings Design System & Code Hygiene (`dimensions`, `inline style`, `unstable keys`, `semantic click`, `raw svg`, `z-index`).
+- **Phase 4.10 (W3)**: Tái cấu trúc 78 files vượt quá 250 dòng vật lý (`FILE_SIZE_LIMIT`).
+- **Phase 4.11 (W4)**: Chuẩn hóa 2,533 vị trí thẻ non-semantic `div`/`span` theo Tháp Ngữ Nghĩa (4 Sub-Phases: 4.11.1 Shared/Public -> 4.11.2 Member -> 4.11.3 Staff/Trainer -> 4.11.4 Owner).
+- **Phase 4.12**: Nghiệm thu toàn diện hệ thống: **0 ERRORS | 0 WARNINGS**, update baseline snapshot sạch, Vitest 100% pass, Type-check pass, Build dist/ pass.
 
-#### 4. 🔍 Kiểm tra xác thực (Checkpoint Gate 4)
-- Kiểm tra tính tồn tại của tất cả các file liên kết chéo.
+#### 3. 📦 Chi tiết xem tại:
+👉 [Kế Hoạch Triển Khai Batch 4 Chi Tiết Toàn Diện (Zero-Debt Suite)](./batch-4-implementation-plan.md)
 
 ---
 
