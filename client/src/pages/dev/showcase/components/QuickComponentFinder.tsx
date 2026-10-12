@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { Search, ArrowRight, X } from 'lucide-react'
-import { Badge, Input } from '@/components/ui'
+import { Search, ArrowRight } from 'lucide-react'
+import { Badge, Button, Input } from '@/components/ui'
 import { COMPONENT_INDEX_CATALOG, type ComponentIndexItem } from '../mock-data/showcaseData'
 import { toast } from '@/lib/toast'
 
@@ -54,7 +54,9 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
   return (
     <div className="relative w-full max-w-xl">
       {/* Quick Search Trigger Bar */}
-      <button
+      <Button
+        variant="plain"
+        size="compact"
         type="button"
         onClick={() => setIsOpen(true)}
         className="w-full flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm text-white/70 shadow-inner backdrop-blur-md transition-all hover:border-[var(--rogym-teal)] hover:bg-white/[0.07] cursor-pointer group text-left"
@@ -69,25 +71,27 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
             <span>+ K</span>
           </kbd>
         </div>
-      </button>
+      </Button>
 
       {/* Floating Modal Palette */}
       {isOpen && (
-        <>
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity"
+        <dialog
+          open
+          aria-modal="true"
+          aria-label="Tìm kiếm component"
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/70 backdrop-blur-sm p-3 sm:p-4 border-none m-0 max-w-none max-h-none w-full h-full animate-in fade-in duration-150"
+        >
+          {/* Backdrop dismiss button */}
+          <Button
+            variant="plain"
+            type="button"
+            aria-label="Đóng tìm kiếm"
+            tabIndex={-1}
             onClick={() => setIsOpen(false)}
+            className="fixed inset-0 -z-10 h-full w-full cursor-default bg-transparent p-0 border-0 outline-none"
           />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Tìm kiếm component"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setIsOpen(false)
-            }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-2xl rounded-2xl border border-white/15 bg-[#14181f] p-4 shadow-2xl shadow-black/80 animate-in fade-in zoom-in-95 duration-150"
-          >
+          <div className="relative z-10 w-[92vw] max-w-2xl rounded-2xl border border-white/15 bg-card p-4 shadow-2xl shadow-black/80 animate-in zoom-in-95 duration-150 text-white">
             <div className="relative mb-3">
               <Input
                 ref={inputRef}
@@ -95,13 +99,8 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Nhập tên component, keyword (vd: modal, table, button, chart)..."
                 leftIcon={<Search size={18} className="text-[var(--rogym-teal)]" />}
-                rightIcon={
-                  query ? (
-                    <button type="button" onClick={() => setQuery('')} className="text-white/50 hover:text-white">
-                      <X size={16} />
-                    </button>
-                  ) : null
-                }
+                clearable={Boolean(query)}
+                onClear={() => setQuery('')}
                 className="bg-black/50 border-white/20 text-white placeholder:text-white/40 h-11"
               />
             </div>
@@ -113,7 +112,9 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
                 </div>
               ) : (
                 filteredItems.map((item) => (
-                  <button
+                  <Button
+                    variant="plain"
+                    size="compact"
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item)}
@@ -135,7 +136,7 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
                       <span className="text-xs hidden sm:inline-block">Mở</span>
                       <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                     </div>
-                  </button>
+                  </Button>
                 ))
               )}
             </div>
@@ -152,7 +153,7 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
               <span className="text-[var(--rogym-teal)] font-medium">RoGym Design System Quick Finder</span>
             </div>
           </div>
-        </>
+        </dialog>
       )}
     </div>
   )

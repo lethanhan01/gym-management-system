@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import {
   Badge,
+  Button,
   LanguageSwitcher,
   StatCard,
   Tabs,
@@ -75,9 +76,12 @@ export default function DesignSystemShowcasePage() {
             { label: 'Crimson (Danger)', color: '#ef4444' },
             { label: 'Sky (Staff)', color: '#38bdf8' },
           ].map((t) => (
-            <button
+            <Button
               key={t.label}
               type="button"
+              variant="plain"
+              size="compact"
+              aria-label={t.label}
               onClick={() => setActiveTone(t.color)}
               className="group relative flex h-7 w-7 items-center justify-center rounded-lg border transition-transform hover:scale-110"
               style={{
@@ -87,7 +91,7 @@ export default function DesignSystemShowcasePage() {
               title={t.label}
             >
               {activeTone === t.color && <Check size={14} className="text-black font-bold" />}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

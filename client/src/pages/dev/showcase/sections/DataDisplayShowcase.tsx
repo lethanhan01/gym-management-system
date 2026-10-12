@@ -107,7 +107,9 @@ export function DataDisplayShowcase() {
     {
       key: 'name',
       header: (
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
           onClick={() => {
             if (sortField === 'name') setSortAsc(!sortAsc)
@@ -116,11 +118,11 @@ export function DataDisplayShowcase() {
               setSortAsc(true)
             }
           }}
-          className="flex items-center gap-1.5 hover:text-white"
+          className="flex items-center gap-1.5 hover:text-white text-inherit p-0 h-auto"
         >
           <span>Hội viên</span>
           <ArrowUpDown size={12} />
-        </button>
+        </Button>
       ),
       render: (row) => (
         <div className="flex items-center gap-3">
@@ -161,7 +163,9 @@ export function DataDisplayShowcase() {
     {
       key: 'sessionsLeft',
       header: (
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
           onClick={() => {
             if (sortField === 'sessionsLeft') setSortAsc(!sortAsc)
@@ -170,11 +174,11 @@ export function DataDisplayShowcase() {
               setSortAsc(true)
             }
           }}
-          className="flex items-center gap-1.5 hover:text-white"
+          className="flex items-center gap-1.5 hover:text-white text-inherit p-0 h-auto"
         >
           <span>Buổi PT còn lại</span>
           <ArrowUpDown size={12} />
-        </button>
+        </Button>
       ),
       render: (row) => (
         <span className={`text-xs font-semibold ${row.sessionsLeft > 0 ? 'text-[var(--rogym-teal)]' : 'text-white/40'}`}>

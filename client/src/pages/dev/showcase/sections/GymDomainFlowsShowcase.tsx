@@ -649,7 +649,9 @@ export function GymDomainFlowsShowcase() {
 
           <div className="space-y-2.5">
             {notifications.map((item) => (
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 type="button"
                 key={item.id}
                 onClick={() => {
@@ -671,7 +673,7 @@ export function GymDomainFlowsShowcase() {
                   <p className="text-xs text-white/70">{item.message}</p>
                 </div>
                 <span className="text-[11px] text-white/40 shrink-0">{item.time}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </div>

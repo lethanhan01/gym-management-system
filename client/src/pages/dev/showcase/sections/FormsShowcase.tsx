@@ -151,13 +151,16 @@ export function FormsShowcase() {
               defaultValue="SecurePassword@2026"
               leftIcon={<Mail size={16} />}
               rightIcon={
-                <button
+                <Button
+                  variant="plain"
+                  size="compact"
                   type="button"
+                  aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-white/60 hover:text-white"
+                  className="text-white/60 hover:text-white p-0 h-auto"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
+                </Button>
               }
             />
           </FormField>
