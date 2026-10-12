@@ -112,12 +112,15 @@
   }
 
   /* Nút thương hiệu LINE Login (HEX 6-digit) */
+  .rogym-btn.rogym-btn-line-login,
   .rogym-btn-line-login {
-    background: #06c755;
+    background-color: #06c755;
     color: #ffffff;
   }
+  .rogym-btn.rogym-btn-line-login:hover,
   .rogym-btn-line-login:hover {
-    background: #05b84f;
+    background-color: #05b84f;
+    color: #ffffff;
   }
 
   /* Hide native browser password reveal icon (Edge/IE/Chrome) */

@@ -520,7 +520,7 @@ const Footer = memo(function Footer() {
                   className="rogym-btn--elevated"
                   aria-label={label}
                 >
-                  <Icon size={14} color="rgba(255,255,255,0.6)" strokeWidth={2} />
+                  <Icon size={14} className="text-white/60" strokeWidth={2} />
                 </Button>
               ))}
             </div>

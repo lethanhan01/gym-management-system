@@ -145,8 +145,12 @@
   - `node client/scripts/verify-batch-4.mjs --step=4.3`: 10/10 tiêu chí PASS 100%.
   - `npm --prefix client test`: **92/92 test files, 476/476 unit tests PASS 100%**.
   - `npm --prefix client run type-check`: 0 errors.
-  - `npm --prefix client run build`: Đóng gói production bundle thành công trong 19.77s.
+  - `npm --prefix client run build`: Đóng gói production bundle thành công trong 19.06s.
   - Codebase errors: Giảm chính xác từ **303 xuống đúng 284 ERRORS** (-19 errors).
+- [x] **Đánh giá Khách quan & Khắc phục Khiếm khuyết qua `/grill-me` (Remediation Complete)**:
+  - **Khắc phục lỗi đè màu LINE Login**: Tăng độ ưu tiên specificity trong `auth.css` lên `.rogym-btn.rogym-btn-line-login` (`background-color: #06c755`, hover `#05b84f`, `color: #ffffff`), đồng thời thêm `fill-white text-white` trên icon SVG của `LoginPage.tsx`, bảo toàn 100% màu thương hiệu chuẩn LINE.
+  - **Khắc phục icon thành công tàng hình trên `NewPasswordPage.tsx`**: Thay thế thẻ `<svg>` và `stroke-primary` (không tồn tại trong CSS) bằng component Lucide `<Check size={28} className="text-rogym-green" strokeWidth={2.5} />`, hiển thị sắc nét và chuẩn W3C APG.
+  - **Khắc phục mã màu JSX trong `HomePage.tsx`**: Thay `color="rgba(255,255,255,0.6)"` trên footer social icons bằng class Tailwind semantic `className="text-white/60"`.
 
 ---
 
@@ -156,7 +160,7 @@
 | :---: | :---: | :---: | :---: | :--- |
 | **Gate 4.1** | 2026-10-11 | PASS 100% (90 test files, 464 unit tests, 0 doc link errors, 0 type-check errors) | ✅ APPROVED | Nghiệm thu Phase 4.1 thành công. Cho phép chuyển sang lập kế hoạch Phase 4.2. |
 | **Gate 4.2** | 2026-10-12 | PASS 100% (Giảm đúng 42 errors: 345 ➔ 303 ERRORS, 12 files sạch 0 err, bổ sung variant="plain" khử sweep/underline leak, 91/91 test files pass - 471 unit tests) | ⏳ PENDING | *Đã hoàn tất toàn bộ kế hoạch khắc phục rủi ro Phase 4.2, đang trình User nghiệm thu chính thức trước khi chuyển sang Phase 4.3* |
-| **Gate 4.3** | 2026-10-12 | PASS 100% (Giảm đúng 19 errors: 303 ➔ 284 ERRORS, 8 files sạch 0 err, 92/92 test files pass - 476 unit tests, build production pass) | ⏳ PENDING | *Đã hoàn thành toàn diện 5 Sub-Phases 4.3.A ➔ 4.3.E, đang trình User nghiệm thu chính thức* |
+| **Gate 4.3** | 2026-10-12 | PASS 100% (Giảm đúng 19 errors: 303 ➔ 284 ERRORS, 8 files sạch 0 err, 92/92 test files pass - 476 unit tests, build production pass, đã khắc phục 3 khiếm khuyết hiển thị qua /grill-me) | ⏳ PENDING | *Đã hoàn thành toàn diện 5 Sub-Phases 4.3.A ➔ 4.3.E và khắc phục 100% rủi ro, đang trình User nghiệm thu chính thức* |
 
 
 
