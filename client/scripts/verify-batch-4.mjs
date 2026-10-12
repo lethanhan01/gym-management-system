@@ -305,6 +305,115 @@ function verifyStep4_3() {
 }
 
 // -------------------------------------------------------------
+// STEP 4.5: TRIỆT TIÊU 48 ERRORS MODULE MEMBER (20 FILES -> 0 ERRORS)
+// -------------------------------------------------------------
+const PHASE_4_5_FILES = [
+  'src/pages/member/MemberLayout.tsx',
+  'src/pages/member/MemberDashboardPage.tsx',
+  'src/pages/member/MemberProfilePage.tsx',
+  'src/pages/member/SubscriptionSetupPage.tsx',
+  'src/pages/member/SubscriptionCheckoutPage.tsx',
+  'src/pages/member/PaymentPage.tsx',
+  'src/pages/member/PaymentAccountsPage.tsx',
+  'src/pages/member/register/RegisterPage.tsx',
+  'src/pages/member/register/RegisterSuccessPage.tsx',
+  'src/pages/member/feedback/MyFeedbackPage.tsx',
+  'src/pages/member/notifications/NotificationsPage.tsx',
+  'src/pages/member/workout/WorkoutSchedulePage.tsx',
+  'src/pages/member/workout/BookPtSessionModal.tsx',
+  'src/pages/member/workout/WorkoutSessionPage.tsx',
+  'src/pages/member/workout/WorkoutHistoryPage.tsx',
+  'src/pages/member/workout/ProgressPage.tsx',
+  'src/pages/member/workout/WorkoutPlanList.tsx',
+  'src/pages/member/workout/PlanBuilderPage.tsx',
+  'src/pages/member/workout/ExercisesPage.tsx',
+  'src/pages/member/workout/MyPlanPage.tsx',
+]
+
+function verifyStep4_5() {
+  console.log('\n[PHASE 4.5] Đang kiểm tra triệt tiêu 48 ERRORS Module Member (20 files -> 0 ERRORS)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 20 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_5_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.5', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.5',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR trong toàn bộ Module Member (src/pages/member) là CHÍNH XÁC 0
+    const memberErrs = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR' && v.file.startsWith('src/pages/member')
+    )
+    if (memberErrs.length === 0) {
+      addResult(
+        'Module Member Total Errors',
+        '4.5',
+        'PASS',
+        'Chính xác 0 errors trên toàn bộ thư mục src/pages/member'
+      )
+    } else {
+      addResult(
+        'Module Member Total Errors',
+        '4.5',
+        'FAIL',
+        `Còn sót ${memberErrs.length} errors trong src/pages/member`
+      )
+    }
+
+    // 3. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 227
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 227 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.5',
+        'PASS',
+        `Chính xác 227 errors (triệt tiêu toàn bộ 48 errors Module Member)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.5',
+        'FAIL',
+        `Kỳ vọng 227 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 4. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.5', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.5', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.5', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+// -------------------------------------------------------------
 // SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.4 -> 4.13)
 // -------------------------------------------------------------
 function verifyStepStub(stepName, desc) {
@@ -318,7 +427,7 @@ if (stepArg === '4.1' || isAll) verifyStep4_1()
 if (stepArg === '4.2' || isAll) verifyStep4_2()
 if (stepArg === '4.3' || isAll) verifyStep4_3()
 if (stepArg === '4.4' || isAll) verifyStepStub('4.4', 'Triệt tiêu 91 errors Dev Tools/Showcase')
-if (stepArg === '4.5' || isAll) verifyStepStub('4.5', 'Triệt tiêu 48 errors Module Member')
+if (stepArg === '4.5' || isAll) verifyStep4_5()
 if (stepArg === '4.6' || isAll) verifyStepStub('4.6', 'Triệt tiêu 98 errors Staff/Trainer & khử XSS')
 if (stepArg === '4.7' || isAll) verifyStepStub('4.7', 'Triệt tiêu 47 errors Module Owner -> 0 ERRORS')
 if (stepArg === '4.8' || isAll) verifyStepStub('4.8', 'Quét tổng thể Tầng 1, Đóng cổng 0 ERRORS Milestone')

@@ -405,6 +405,12 @@ export function PricingHeader() {
 > - ❌ `style={{ color: '#06c384' }}` $\rightarrow$ Phải dùng class ngữ nghĩa hoặc CSS variable tone hợp lệ.  
 > - ❌ `fill="#06c384"` hoặc `stroke="#ffffff"` (trên SVG / Recharts) $\rightarrow$ Phải import từ `TOKEN_COLORS` (`client/src/styles/token-values.ts`).
 
+> [!IMPORTANT]
+> **Kỷ Luật Tái Sử Dụng Mã Màu Sẵn Có (REUSE_EXISTING_COLOR_TOKENS):**  
+> Tuyệt đối **CẤM** tạo thêm các class CSS hoặc token mới chỉ để lưu các mã màu đã có sẵn trong hệ thống (`tokens.css`, `token-values.ts`, hoặc các biến toàn cục).  
+> - Bắt buộc tái sử dụng các semantic tokens hiện hữu: `primary`, `accent`, `card`, `border`, `success`, `warning`, `destructive`.  
+> - Không tạo các utility classes màu cục bộ (như `.rogym-line-badge-*`) khi đã có sẵn semantic tokens hoặc biến màu thương hiệu toàn cục (`--line-brand-green`, token `primary`/`accent`), nhằm tránh làm phình to CSS bundle và gây cảnh báo vi phạm tương phản (WCAG AA Contrast).
+
 #### Quy Chuẩn Màu Cho Thư Viện Biểu Đồ & Đồ Họa (Recharts / Canvas)
 Khi truyền props màu cho các thư viện thứ ba không nhận CSS class (ví dụ Recharts `<Line stroke={...} />`, `<Bar fill={...} />`), **BẮT BUỘC** import trực tiếp từ file hằng số màu tập trung:
 ```tsx

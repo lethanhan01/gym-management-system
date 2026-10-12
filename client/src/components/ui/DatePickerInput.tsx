@@ -20,7 +20,7 @@ function CalendarDropdown({
   style,
   value,
   'aria-label': ariaLabel,
-}: DropdownProps) {
+}: Readonly<DropdownProps>) {
   function handleValueChange(nextValue: string) {
     onChange?.({ target: { value: nextValue } } as ChangeEvent<HTMLSelectElement>)
   }
@@ -54,14 +54,62 @@ export interface DatePickerInputProps {
   required?: boolean
   className?: string
   error?: boolean | string
+  defaultMonth?: Date
 }
 
+const PARSE_FORMATS = [
+  'yyyy-MM-dd',
+  'yyyy/MM/dd',
+  'dd/MM/yyyy',
+  'd/M/yyyy',
+  'dd-MM-yyyy',
+  'd-M-yyyy',
+  'dd.MM.yyyy',
+  'ddMMyyyy',
+  'yyyyMMdd',
+  'dd/MM/yy',
+]
+
 function tryParseUserInput(text: string): Date | null {
-  for (const fmt of ['dd/MM/yyyy', 'd/M/yyyy', 'dd-MM-yyyy', 'dd/MM/yy']) {
-    const d = parse(text, fmt, new Date())
-    if (isValid(d)) return d
+  const trimmed = text.trim()
+  if (!trimmed) return null
+  for (const fmt of PARSE_FORMATS) {
+    const d = parse(trimmed, fmt, new Date())
+    if (isValid(d) && d.getFullYear() >= 1900 && d.getFullYear() <= 2100) {
+      return d
+    }
   }
   return null
+}
+
+function resolveCalendarFromDate(fromDate?: Date, fromYear?: number): Date {
+  if (fromDate) return fromDate
+  return new Date(fromYear ?? DEFAULT_FROM_YEAR, 0, 1)
+}
+
+function resolveCalendarToDate(
+  toDate?: Date,
+  toYear?: number,
+  fromDate?: Date,
+  currentYear = new Date().getFullYear()
+): Date {
+  if (toDate) return toDate
+  if (toYear) return new Date(toYear, 11, 31)
+  const baseYear = fromDate
+    ? Math.max(currentYear + DEFAULT_FUTURE_YEARS, fromDate.getFullYear() + DEFAULT_FUTURE_YEARS)
+    : currentYear + DEFAULT_FUTURE_YEARS
+  return new Date(baseYear, 11, 31)
+}
+
+function resolveInitialMonth(
+  validSelected?: Date,
+  defaultMonth?: Date,
+  toDate?: Date
+): Date | undefined {
+  if (validSelected) return validSelected
+  if (defaultMonth) return defaultMonth
+  if (toDate && isBefore(toDate, new Date())) return toDate
+  return undefined
 }
 
 export function DatePickerInput({
@@ -77,6 +125,7 @@ export function DatePickerInput({
   required = false,
   className,
   error,
+  defaultMonth,
 }: Readonly<DatePickerInputProps>) {
   const { t, i18n } = useTranslation('common')
   const calendarLocale = i18n.language === 'ja' ? ja : vi
@@ -91,29 +140,15 @@ export function DatePickerInput({
   const parsedMax = max ? parse(max, 'yyyy-MM-dd', new Date()) : undefined
   const fromDate = parsedMin && isValid(parsedMin) ? parsedMin : undefined
   const toDate = parsedMax && isValid(parsedMax) ? parsedMax : undefined
-  const currentYear = new Date().getFullYear()
-  const calendarFromDate =
-    fromDate ??
-    (fromYear ? new Date(fromYear, 0, 1) : new Date(DEFAULT_FROM_YEAR, 0, 1))
-  const calendarToDate =
-    toDate ??
-    (toYear
-      ? new Date(toYear, 11, 31)
-      : new Date(
-          fromDate
-            ? Math.max(
-                currentYear + DEFAULT_FUTURE_YEARS,
-                fromDate.getFullYear() + DEFAULT_FUTURE_YEARS
-              )
-            : currentYear + DEFAULT_FUTURE_YEARS,
-          11,
-          31
-        ))
+  const calendarFromDate = resolveCalendarFromDate(fromDate, fromYear)
+  const calendarToDate = resolveCalendarToDate(toDate, toYear, fromDate)
+  const initialMonth = resolveInitialMonth(validSelected, defaultMonth, toDate)
+  const formattedSelected = validSelected ? format(validSelected, 'dd/MM/yyyy') : ''
 
   // Sync display text from external value when not actively typing
   useEffect(() => {
     if (!focused) {
-      setInputText(validSelected ? format(validSelected, 'dd/MM/yyyy') : '')
+      setInputText(formattedSelected)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
@@ -148,11 +183,23 @@ export function DatePickerInput({
 
   function handleBlur() {
     setFocused(false)
+    const trimmed = inputText.trim()
+    if (trimmed) {
+      const parsed = tryParseUserInput(trimmed)
+      if (parsed && !isBefore(parsed, calendarFromDate) && !isAfter(parsed, calendarToDate)) {
+        const formatted = format(parsed, 'yyyy-MM-dd')
+        if (formatted !== value) {
+          onChange(formatted)
+        }
+        setInputText(format(parsed, 'dd/MM/yyyy'))
+        return
+      }
+    }
     // Normalize to canonical display format, or clear if input can't be parsed
-    setInputText(validSelected ? format(validSelected, 'dd/MM/yyyy') : '')
+    setInputText(formattedSelected)
   }
 
-  const displayText = focused ? inputText : (validSelected ? format(validSelected, 'dd/MM/yyyy') : '')
+  const displayText = focused ? inputText : formattedSelected
 
   return (
     <Popover.Root open={open} onOpenChange={disabled ? undefined : setOpen}>
@@ -193,11 +240,32 @@ export function DatePickerInput({
           align="start"
           sideOffset={6}
           className="rogym-date-picker__popover rogym-date-picker__popover--compact"
+          onPointerDownOutside={(e) => {
+            const target = e.target as HTMLElement | null
+            if (
+              target?.closest?.('.rogym-date-picker__select-content') ||
+              target?.closest?.('[data-radix-select-content]') ||
+              target?.closest?.('[data-radix-popper-content-wrapper]')
+            ) {
+              e.preventDefault()
+            }
+          }}
+          onInteractOutside={(e) => {
+            const target = e.target as HTMLElement | null
+            if (
+              target?.closest?.('.rogym-date-picker__select-content') ||
+              target?.closest?.('[data-radix-select-content]') ||
+              target?.closest?.('[data-radix-popper-content-wrapper]')
+            ) {
+              e.preventDefault()
+            }
+          }}
         >
           <DayPicker
             mode="single"
             selected={validSelected}
             onSelect={handleSelect}
+            defaultMonth={initialMonth}
             locale={calendarLocale}
             fromDate={calendarFromDate}
             toDate={calendarToDate}

@@ -56,10 +56,18 @@ function MethodBtn({
   onClick: () => void
 }>) {
   return (
-    <button type="button" onClick={onClick} className={`rogym-checkout-method ${selected ? 'is-active' : ''}`}>
+    <Button
+      variant="plain"
+      size="compact"
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onClick}
+      className={`rogym-checkout-method ${selected ? 'is-active' : ''}`}
+    >
       <opt.Icon size={18} />
       {opt.label}
-    </button>
+    </Button>
   )
 }
 
@@ -366,7 +374,14 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
             <div className="flex flex-col gap-2">
               {accounts.map((acc) => (
                 <div key={acc.accountId} className="rogym-sx-ad669c58">
-                  <button type="button" onClick={() => fillFromAccount(acc)} className="rogym-sx-00ca7311">
+                  <Button
+                    variant="plain"
+                    size="compact"
+                    type="button"
+                    onClick={() => fillFromAccount(acc)}
+                    aria-label={`Điền thông tin từ tài khoản ${acc.label || acc.provider || getPaymentMethodLabel(acc.type)}`}
+                    className="rogym-sx-00ca7311 text-left"
+                  >
                     <div className="rogym-sx-52a21cf8">
                       <PaymentMethodIcon method={acc.type} size={15} />
                     </div>
@@ -385,7 +400,7 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
                         <p className="rogym-sx-8c2d1cde">{maskPaymentAccountRef(acc.accountRef)}</p>
                       )}
                     </div>
-                  </button>
+                  </Button>
                   <Button
                     variant="icon"
                     size="sm"

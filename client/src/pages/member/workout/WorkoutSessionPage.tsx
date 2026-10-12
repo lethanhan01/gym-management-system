@@ -70,14 +70,16 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
           </p>
         </div>
         {Boolean(ex.exercise?.instructions?.length) && (
-          <button
+          <Button
+            variant="icon"
+            size="compact"
             type="button"
             className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors"
             onClick={() => setInfoModalExercise(ex.exercise!)}
             aria-label="View instructions"
           >
             <Info size={20} />
-          </button>
+          </Button>
         )}
       </header>
 
@@ -126,8 +128,11 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                 }
                 placeholder="kg"
               />
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 type="button"
+                aria-label={s.completed ? 'Mark incomplete' : 'Mark completed'}
                 onClick={() =>
                   updateSet(exIdx, setIdx, 'completed', !s.completed)
                 }
@@ -138,7 +143,7 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                 ) : (
                   <Circle size={22} />
                 )}
-              </button>
+              </Button>
             </div>
           ))}
         </div>

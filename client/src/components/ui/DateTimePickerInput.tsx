@@ -163,6 +163,26 @@ export function DateTimePickerInput({
           align="start"
           sideOffset={6}
           className="rogym-date-picker__popover"
+          onPointerDownOutside={(e) => {
+            const target = e.target as HTMLElement | null
+            if (
+              target?.closest?.('.rogym-date-picker__select-content') ||
+              target?.closest?.('[data-radix-select-content]') ||
+              target?.closest?.('[data-radix-popper-content-wrapper]')
+            ) {
+              e.preventDefault()
+            }
+          }}
+          onInteractOutside={(e) => {
+            const target = e.target as HTMLElement | null
+            if (
+              target?.closest?.('.rogym-date-picker__select-content') ||
+              target?.closest?.('[data-radix-select-content]') ||
+              target?.closest?.('[data-radix-popper-content-wrapper]')
+            ) {
+              e.preventDefault()
+            }
+          }}
         >
           <DayPicker
             mode="single"

@@ -96,6 +96,79 @@ export default function PaymentAccountsPage() {
     paymentAccountService.setDefault(user.memberId, accountId).catch(() => {})
   }
 
+  function renderAccountsList() {
+    if (loading) {
+      return <PageSkeleton rows={3} />
+    }
+    if (accounts.length === 0) {
+      return (
+        <PageEmptyState
+          title={t('paymentAccounts.emptyTitle')}
+          description={t('paymentAccounts.emptyDescription')}
+        />
+      )
+    }
+    return (
+      <div className="flex flex-col gap-3">
+        {accounts.map(acc => (
+          <Card
+            as="article"
+            key={acc.accountId}
+            variant="compact"
+            className={`rogym-payment-account px-5 py-4 flex items-center gap-4 ${
+              acc.isDefault ? 'is-default' : ''
+            }`}
+          >
+            <div className="rogym-sx-52a21cf8">
+              <PaymentMethodIcon method={acc.type} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-medium text-white">
+                  {acc.label || acc.provider || getPaymentMethodLabel(acc.type)}
+                </p>
+                {acc.isDefault && (
+                  <Badge
+                    tone="success"
+                    size="xs"
+                    leftIcon={<Star size={9} fill="currentColor" />}
+                  >
+                    {t('paymentAccounts.defaultBadge')}
+                  </Badge>
+                )}
+              </div>
+              <p className="text-xs rogym-text-secondary mt-0.5">
+                {getPaymentMethodLabel(acc.type)}
+                {acc.provider && acc.provider !== acc.label ? ` · ${acc.provider}` : ''}
+                {acc.accountRef ? ` · ${maskPaymentAccountRef(acc.accountRef)}` : ''}
+              </p>
+            </div>
+
+            {!acc.isDefault && (
+              <Button
+                variant="icon"
+                onClick={() => handleSetDefault(acc.accountId)}
+                title={t('paymentAccounts.buttonSetDefault')}
+                className="rogym-account-action is-default-action rogym-sx-8ae812d4"
+              >
+                <Star size={15} />
+              </Button>
+            )}
+
+            <Button
+              variant="icon"
+              onClick={() => handleDelete(acc.accountId)}
+              title={t('paymentAccounts.buttonDelete')}
+              className="rogym-account-action is-delete-action rogym-sx-81543379"
+            >
+              <Trash2 size={15} />
+            </Button>
+          </Card>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -107,72 +180,7 @@ export default function PaymentAccountsPage() {
       <main className="grid gap-5 xl:grid-cols-2">
         {/* ── LEFT: accounts list ── */}
         <section aria-label={t('paymentAccounts.title')}>
-          {loading ? (
-            <PageSkeleton rows={3} />
-          ) : accounts.length === 0 ? (
-            <PageEmptyState
-              title={t('paymentAccounts.emptyTitle')}
-              description={t('paymentAccounts.emptyDescription')}
-            />
-          ) : (
-            <div className="flex flex-col gap-3">
-              {accounts.map(acc => (
-                <Card
-                  as="article"
-                  key={acc.accountId}
-                  variant="compact"
-                  className={`rogym-payment-account px-5 py-4 flex items-center gap-4 ${
-                    acc.isDefault ? 'is-default' : ''
-                  }`}
-                >
-                  <div className="rogym-sx-52a21cf8">
-                    <PaymentMethodIcon method={acc.type} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium text-white">
-                        {acc.label || acc.provider || getPaymentMethodLabel(acc.type)}
-                      </p>
-                      {acc.isDefault && (
-                        <Badge
-                          tone="success"
-                          size="xs"
-                          leftIcon={<Star size={9} fill="currentColor" />}
-                        >
-                          {t('paymentAccounts.defaultBadge')}
-                        </Badge>
-                      )}
-                    </div>
-                    <p className="text-xs rogym-text-secondary mt-0.5">
-                      {getPaymentMethodLabel(acc.type)}
-                      {acc.provider && acc.provider !== acc.label ? ` · ${acc.provider}` : ''}
-                      {acc.accountRef ? ` · ${maskPaymentAccountRef(acc.accountRef)}` : ''}
-                    </p>
-                  </div>
-
-                  {!acc.isDefault && (
-                    <Button
-                      variant="icon"
-                      onClick={() => handleSetDefault(acc.accountId)}
-                      title={t('paymentAccounts.buttonSetDefault')}
-                      className="rogym-account-action is-default-action rogym-sx-8ae812d4"
-                    >
-                      <Star size={15} />
-                    </Button>
-                  )}
-
-                  <Button
-                    variant="icon"
-                    onClick={() => handleDelete(acc.accountId)}
-                    title={t('paymentAccounts.buttonDelete')}
-                    className="rogym-account-action is-delete-action rogym-sx-81543379"
-                  >
-                    <Trash2 size={15} />
-                  </Button>
-                </Card>
-              ))}
-            </div>
-          )}
+          {renderAccountsList()}
         </section>
 
         {/* ── RIGHT: quick add card ── */}
@@ -185,7 +193,9 @@ export default function PaymentAccountsPage() {
             {/* Type selector */}
             <div className="grid grid-cols-2 gap-3">
               {getSavablePaymentMethodOptions().map(opt => (
-                <button
+                <Button
+                  variant="plain"
+                  size="compact"
                   key={opt.value}
                   type="button"
                   onClick={() => setType(opt.value)}
@@ -195,7 +205,7 @@ export default function PaymentAccountsPage() {
                 >
                   <opt.Icon size={20} className="shrink-0" />
                   <span className="leading-tight">{opt.label}</span>
-                </button>
+                </Button>
               ))}
             </div>
 

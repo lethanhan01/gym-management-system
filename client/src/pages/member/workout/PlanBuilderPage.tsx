@@ -22,6 +22,7 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  Form,
   Page,
   PageHeader,
   PageSkeleton,
@@ -125,14 +126,16 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
         </div>
 
         {/* Toggle exercises */}
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
           className="rogym-text-link rogym-text-link--accent mt-3.5 flex items-center gap-1 text-xs font-semibold"
           onClick={() => setExpanded((v) => !v)}
         >
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           {expanded ? t('workout.planBuilder.buttonHideDetail') : t('workout.planBuilder.buttonShowDetail')}
-        </button>
+        </Button>
       </div>
 
       {expanded && (
@@ -523,7 +526,7 @@ export default function MemberPlanBuilderPage() {
             </Button>
           }
         />
-        <form onSubmit={(e) => void createPlan(e)} className="space-y-4 rogym-sx-19e5bf8c">
+        <Form onSubmit={(e) => void createPlan(e)} noValidate aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')} className="space-y-4 rogym-sx-19e5bf8c">
           <label className="block space-y-2">
             <span className="rogym-field-label">{t('workout.planBuilder.fieldName')}</span>
             <input
@@ -569,7 +572,7 @@ export default function MemberPlanBuilderPage() {
               {submitting ? t('workout.planBuilder.buttonCreating') : t('workout.planBuilder.buttonNext')}
             </Button>
           </div>
-        </form>
+        </Form>
 
         {/* Suggested plans from PT */}
         <div className="mt-2">
@@ -765,13 +768,15 @@ export default function MemberPlanBuilderPage() {
                   onSubmit={addExercise}
                 />
               ) : (
-                <button
+                <Button
+                  variant="plain"
+                  size="compact"
                   type="button"
                   className="rogym-text-link rogym-text-link--accent mt-3"
                   onClick={() => setAddingExerciseTo(day)}
                 >
                   {t('workout.planBuilder.buttonAddExercise')}
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -913,12 +918,14 @@ function AddExerciseForm({
   const [restSeconds, setRestSeconds] = useState(60)
 
   return (
-    <form
+    <Form
       onSubmit={(event) => {
         event.preventDefault()
         if (!selectedExercise) return
         void onSubmit(day, selectedExercise, { sets, reps, duration, weight, restSeconds })
       }}
+      noValidate
+      aria-label={t('workout.planBuilder.addExerciseTitle', 'Thêm bài tập vào buổi')}
       className="mt-3 space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-4"
     >
       <div className="space-y-2">
@@ -958,7 +965,7 @@ function AddExerciseForm({
           {submitting ? t('workout.planBuilder.addExercise.buttonAdding') : t('workout.planBuilder.addExercise.buttonAdd')}
         </Button>
       </div>
-    </form>
+    </Form>
   )
 }
 
@@ -975,11 +982,13 @@ function AddDayForm({
   const [name, setName] = useState('')
 
   return (
-    <form
+    <Form
       onSubmit={(event) => {
         event.preventDefault()
         void onSubmit(name)
       }}
+      noValidate
+      aria-label={t('workout.planBuilder.addDayTitle', 'Thêm ngày tập mới')}
       className="space-y-3 rogym-sx-ba262316"
     >
       <p className="text-sm font-semibold text-white">{t('workout.planBuilder.addDayForm.title')}</p>
@@ -1009,6 +1018,6 @@ function AddDayForm({
           {submitting ? t('workout.planBuilder.addDayForm.buttonAdding') : t('workout.planBuilder.addDayForm.buttonAdd')}
         </Button>
       </div>
-    </form>
+    </Form>
   )
 }

@@ -182,9 +182,12 @@ export default function SubscriptionSetupPage() {
         ) : (
           <main className="mx-auto flex max-w-md flex-col gap-3">
             {trainers.map((tr) => (
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 key={tr.staffId}
                 type="button"
+                aria-pressed={selectedTrainerId === tr.staffId}
                 onClick={() => setSelectedTrainerId((id) => (id === tr.staffId ? '' : tr.staffId))}
                 className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${
                   selectedTrainerId === tr.staffId
@@ -194,7 +197,7 @@ export default function SubscriptionSetupPage() {
               >
                 <p className="text-sm font-semibold text-white">{tr.fullName}</p>
                 <p className="mt-0.5 text-xs capitalize rogym-text-secondary">{tr.position}</p>
-              </button>
+              </Button>
             ))}
             <Button
               onClick={() => selectedTrainerId && proceedToPayment(selectedTrainerId)}

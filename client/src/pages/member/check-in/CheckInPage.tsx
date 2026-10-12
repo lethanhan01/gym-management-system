@@ -11,11 +11,13 @@ import {
   PageErrorState,
   PageHeader,
 } from '@/components/ui'
-import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import { formatTime } from '@/lib/date'
 import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
-
-type ScanState = 'idle' | 'starting' | 'scanning' | 'blocked' | 'stopped'
+import {
+  getScanStatusLabel,
+  resolveQrErrorMessage,
+  type ScanState,
+} from './checkInHelpers'
 
 export default function CheckInPage() {
   const { t } = useTranslation('member')
@@ -81,17 +83,13 @@ export default function CheckInPage() {
         setSuccessOverlayOpen(true)
       } catch (err) {
         setSuccessOverlayOpen(false)
-        const code = getApiErrorCode(err)
-        const message =
-          code === 'QR_TOKEN_EXPIRED'
-            ? t('qrCheckIn.errorExpired')
-            : code === 'QR_TOKEN_INVALID'
-              ? t('qrCheckIn.errorInvalid')
-              : code === 'QR_CHECKIN_ALREADY_TODAY'
-                ? t('qrCheckIn.errorAlreadyCheckedIn')
-                : code === 'MEMBER_NO_ACTIVE_SUBSCRIPTION'
-                  ? t('qrCheckIn.errorNoSub')
-                  : getApiError(err, t('qrCheckIn.errorDefault'))
+        const message = resolveQrErrorMessage(err, {
+          expired: t('qrCheckIn.errorExpired'),
+          invalid: t('qrCheckIn.errorInvalid'),
+          alreadyCheckedIn: t('qrCheckIn.errorAlreadyCheckedIn'),
+          noSub: t('qrCheckIn.errorNoSub'),
+          defaultError: t('qrCheckIn.errorDefault'),
+        })
         setError(message)
         submittedRef.current = false
       } finally {
@@ -165,6 +163,13 @@ export default function CheckInPage() {
     void startScanner()
   }
 
+  const scanStatusLabel = getScanStatusLabel(scanState, {
+    starting: t('qrCheckIn.statusStarting'),
+    scanning: t('qrCheckIn.statusScanning'),
+    blocked: t('qrCheckIn.statusBlocked'),
+    stopped: t('qrCheckIn.statusStopped'),
+  })
+
   return (
     <Page>
       <PageHeader
@@ -187,16 +192,10 @@ export default function CheckInPage() {
               aria-label={t('qrCheckIn.cameraLabel')}
             />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-[#42e09e] shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
+              <div className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-accent shadow-[0_0_0_999px_#00000059]" />
             </div>
             <div className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs font-semibold text-white">
-              {scanState === 'starting'
-                ? t('qrCheckIn.statusStarting')
-                : scanState === 'scanning'
-                  ? t('qrCheckIn.statusScanning')
-                  : scanState === 'blocked'
-                    ? t('qrCheckIn.statusBlocked')
-                    : t('qrCheckIn.statusStopped')}
+              {scanStatusLabel}
             </div>
 
             {scanState === 'starting' && (
@@ -235,7 +234,7 @@ export default function CheckInPage() {
 
         <aside className="space-y-5">
           {lastLog && (
-            <Card as="article" variant="compact" className="hidden border-[rgba(6,195,132,0.3)] p-6 md:block">
+            <Card as="article" variant="compact" className="hidden border-primary/30 p-6 md:block">
               <header className="mb-4 flex items-center gap-3 rogym-text-accent">
                 <CheckCircle2 size={24} />
                 <span className="font-bold">{t('qrCheckIn.successTitle')}</span>

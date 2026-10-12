@@ -65,7 +65,7 @@ export default function PaymentPage() {
         amount: Number(selected.price),
       })
       setResolvedStatus(true, user.memberId)
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: queryKeys.subscription.member(user.memberId),
       })
       navigate('/member', { state: { paymentSuccess: true } })
@@ -84,6 +84,95 @@ export default function PaymentPage() {
     }
   }
 
+  function renderPackageGrid() {
+    if (isLoading) {
+      return <PageSkeleton rows={4} />
+    }
+    if (isError) {
+      return (
+        <PageErrorState
+          message={t('subscription.payment.errorLoadingPackages', {
+            defaultValue: 'Không thể tải danh sách gói tập. Vui lòng thử lại.',
+          })}
+          onRetry={() => refetch()}
+        />
+      )
+    }
+    if (packages.length === 0) {
+      return (
+        <PageEmptyState
+          title={t('subscription.payment.emptyPackages')}
+        />
+      )
+    }
+
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {packages.map((pkg, idx) => {
+          const isSelected = selected?.packageId === pkg.packageId
+          const isPopular  = idx === 1
+          const benefits   = parsePackageBenefits(pkg.benefits)
+          return (
+            <Card
+              key={pkg.packageId}
+              as="article"
+              onClick={() => handleSelect(pkg)}
+              variant="interactive"
+              className={`rogym-package-option cursor-pointer transition-all ${isSelected ? 'is-selected ring-2 ring-[var(--rogym-teal)]' : ''} ${
+                isPopular ? 'is-popular' : ''
+              }`}
+            >
+              {isPopular && (
+                <span className="rogym-sx-38d599fa">
+                  {t('subscription.payment.popularBadge')}
+                </span>
+              )}
+              <p className="rogym-sx-44e91bb7">
+                {pkg.name}
+              </p>
+              <p className="rogym-sx-ebc446b7">
+                {formatVnd(pkg.price)}
+                <span className="rogym-sx-55a40d82"> {t('subscription.payment.perPackage')}</span>
+              </p>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="flex items-center gap-2 rogym-sx-c2ff5e7f">
+                  <Calendar size={14} />
+                  <span>{t('subscription.payment.days', { count: pkg.durationDays })}</span>
+                </div>
+                {pkg.includesPt ? (
+                  <Badge tone="success" size="xs" leftIcon={<UserCheck size={11} />}>
+                    {t('subscription.payment.withPt')}
+                  </Badge>
+                ) : (
+                  <Badge tone="muted" size="xs" leftIcon={<UserX size={11} />}>
+                    {t('subscription.payment.selfTrain')}
+                  </Badge>
+                )}
+              </div>
+              {benefits.length > 0 && (
+                <ul className="flex flex-col gap-2 mb-6">
+                  {benefits.map((b) => (
+                    <li key={`pay-ben-${pkg.packageId}-${b}`} className="flex items-start gap-2 rogym-sx-c2ff5e7f">
+                      <Check size={14} className="rogym-sx-9b3528d7" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Button
+                variant={isSelected ? 'primary' : 'outline-white'}
+                fullWidth
+                onClick={(e) => { e.stopPropagation(); handleSelect(pkg) }}
+              >
+                {isSelected ? t('subscription.payment.buttonSelected') : t('subscription.payment.buttonSelectThis')}
+              </Button>
+            </Card>
+          )
+        })}
+      </div>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -94,84 +183,7 @@ export default function PaymentPage() {
 
       <main>
         {/* Package grid */}
-        {isLoading ? (
-          <PageSkeleton rows={4} />
-        ) : isError ? (
-          <PageErrorState
-            message={t('subscription.payment.errorLoadingPackages', {
-              defaultValue: 'Không thể tải danh sách gói tập. Vui lòng thử lại.',
-            })}
-            onRetry={() => refetch()}
-          />
-        ) : packages.length === 0 ? (
-          <PageEmptyState
-            title={t('subscription.payment.emptyPackages')}
-          />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {packages.map((pkg, idx) => {
-              const isSelected = selected?.packageId === pkg.packageId
-              const isPopular  = idx === 1
-              const benefits   = parsePackageBenefits(pkg.benefits)
-              return (
-                <Card
-                  key={pkg.packageId}
-                  as="article"
-                  onClick={() => handleSelect(pkg)}
-                  variant="interactive"
-                  className={`rogym-package-option cursor-pointer transition-all ${isSelected ? 'is-selected ring-2 ring-[var(--rogym-teal)]' : ''} ${
-                    isPopular ? 'is-popular' : ''
-                  }`}
-                >
-                  {isPopular && (
-                    <span className="rogym-sx-38d599fa">
-                      {t('subscription.payment.popularBadge')}
-                    </span>
-                  )}
-                  <p className="rogym-sx-44e91bb7">
-                    {pkg.name}
-                  </p>
-                  <p className="rogym-sx-ebc446b7">
-                    {formatVnd(pkg.price)}
-                    <span className="rogym-sx-55a40d82"> {t('subscription.payment.perPackage')}</span>
-                  </p>
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="flex items-center gap-2 rogym-sx-c2ff5e7f">
-                      <Calendar size={14} />
-                      <span>{t('subscription.payment.days', { count: pkg.durationDays })}</span>
-                    </div>
-                    {pkg.includesPt ? (
-                      <Badge tone="success" size="xs" leftIcon={<UserCheck size={11} />}>
-                        {t('subscription.payment.withPt')}
-                      </Badge>
-                    ) : (
-                      <Badge tone="muted" size="xs" leftIcon={<UserX size={11} />}>
-                        {t('subscription.payment.selfTrain')}
-                      </Badge>
-                    )}
-                  </div>
-                  {benefits.length > 0 && (
-                    <ul className="flex flex-col gap-2 mb-6">
-                      {benefits.map((b) => (
-                        <li key={`pay-ben-${pkg.packageId}-${b}`} className="flex items-start gap-2 rogym-sx-c2ff5e7f">
-                          <Check size={14} className="rogym-sx-9b3528d7" />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <Button
-                    variant={isSelected ? 'primary' : 'outline-white'}
-                    fullWidth
-                    onClick={(e) => { e.stopPropagation(); handleSelect(pkg) }}
-                  >
-                    {isSelected ? t('subscription.payment.buttonSelected') : t('subscription.payment.buttonSelectThis')}
-                  </Button>
-                </Card>
-              )
-            })}
-          </div>
-        )}
+        {renderPackageGrid()}
 
         {/* Payment panel */}
         <aside className={`rogym-payment-panel ${showPanel && selected ? 'is-open' : ''}`}>
@@ -216,14 +228,19 @@ export default function PaymentPage() {
               <p className="rogym-sx-9259d65d">{t('subscription.payment.paymentMethodLabel')}</p>
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {getPaymentMethodOptions().map(opt => (
-                  <button
+                  <Button
+                    variant="plain"
+                    size="compact"
                     key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={method === opt.value}
                     onClick={() => setMethod(opt.value)}
                     className={`rogym-payment-choice ${method === opt.value ? 'is-active' : ''}`}
                   >
                     <opt.Icon size={18} />
                     {opt.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
 

@@ -16,6 +16,7 @@ import {
   DatePickerInput,
   FormField,
   Input,
+  Form,
 } from '@/components/ui'
 import {
   MemberPage,
@@ -54,6 +55,161 @@ function isSyntheticLineEmail(email?: string | null): boolean {
   )
 }
 
+
+interface PasswordChangeCardProps {
+  currentPassword: string
+  setCurrentPassword: (val: string) => void
+  newPassword: string
+  setNewPassword: (val: string) => void
+  confirmPassword: string
+  setConfirmPassword: (val: string) => void
+  saving: boolean
+  onSubmit: (e: FormEvent<HTMLFormElement>) => void
+}
+
+function PasswordChangeCard({
+  currentPassword,
+  setCurrentPassword,
+  newPassword,
+  setNewPassword,
+  confirmPassword,
+  setConfirmPassword,
+  saving,
+  onSubmit,
+}: Readonly<PasswordChangeCardProps>) {
+  const { t } = useTranslation('member')
+  return (
+    <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
+      <div>
+        <header className="mb-5 border-b border-white/5 pb-4">
+          <CardHeader icon={<KeyRound size={20} />}>
+            <CardTitle size="md">{t('profile.sectionPassword')}</CardTitle>
+            <CardDescription>{t('profile.fieldNewPassword')}</CardDescription>
+          </CardHeader>
+        </header>
+
+        <CardContent className="p-0">
+          <Form id="password-form" noValidate aria-label={t('profile.changePasswordTitle', 'Đổi mật khẩu')} className="space-y-4" onSubmit={onSubmit}>
+            <ProfilePasswordField
+              label={t('profile.fieldCurrentPassword')}
+              value={currentPassword}
+              onChange={setCurrentPassword}
+            />
+            <ProfilePasswordField
+              label={t('profile.fieldNewPassword')}
+              value={newPassword}
+              onChange={setNewPassword}
+            />
+            <ProfilePasswordField
+              label={t('profile.fieldConfirmPassword')}
+              value={confirmPassword}
+              onChange={setConfirmPassword}
+            />
+          </Form>
+        </CardContent>
+      </div>
+
+      <CardFooter className="mt-6 border-t border-white/5 p-0 pt-4">
+        <Button
+          form="password-form"
+          type="submit"
+          variant="primary"
+          loading={saving}
+          leftIcon={<KeyRound size={16} />}
+          className="w-full"
+        >
+          {t('profile.buttonUpdatePassword')}
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+interface LineAccountCardProps {
+  lineLinked: boolean
+  lineLinking: boolean
+  lineError: string | null
+  onLink: () => void
+  onUnlink: () => void
+}
+
+function LineAccountCard({
+  lineLinked,
+  lineLinking,
+  lineError,
+  onLink,
+  onUnlink,
+}: Readonly<LineAccountCardProps>) {
+  const { t } = useTranslation('member')
+  return (
+    <Card as="article" variant="compact" className="p-6">
+      <header className="mb-4 border-b border-white/5 pb-4">
+        <CardHeader
+          icon={
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <LineIcon className="h-5 w-5 fill-current" />
+            </div>
+          }
+          actions={
+            lineLinked ? (
+              <Badge tone="success" size="sm" className="hidden sm:inline-flex">
+                {t('profile.lineLinkedBadge')}
+              </Badge>
+            ) : undefined
+          }
+        >
+          <CardTitle size="md">{t('profile.sectionLine')}</CardTitle>
+          <CardDescription>
+            {lineLinked ? t('profile.lineLinkedDesc') : t('profile.lineNotLinked')}
+          </CardDescription>
+        </CardHeader>
+      </header>
+
+      <CardContent className="p-0">
+        {lineError && <Alert tone="error" description={lineError} className="mb-4" />}
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-white/70">
+            {lineLinked ? (
+              <span className="flex items-center gap-1.5 font-medium text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary" />
+                {t('profile.lineLinkedBadge')}
+              </span>
+            ) : (
+              <span className="text-white/50">{t('profile.lineNotLinked')}</span>
+            )}
+          </div>
+
+          {lineLinked ? (
+            <Button
+              variant="outline-white"
+              size="compact"
+              type="button"
+              loading={lineLinking}
+              loadingText={t('profile.processing')}
+              onClick={onUnlink}
+            >
+              {t('profile.buttonUnlinkLine')}
+            </Button>
+          ) : (
+            <Button
+              variant="primary"
+              size="compact"
+              type="button"
+              loading={lineLinking}
+              loadingText={t('profile.processing')}
+              onClick={onLink}
+              leftIcon={<LineIcon className="h-4 w-4 fill-current" />}
+            >
+              {t('profile.buttonLinkLine')}
+            </Button>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default function MemberProfilePage() {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
@@ -83,14 +239,26 @@ export default function MemberProfilePage() {
 
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
 
+  const memberId = user?.memberId ?? ''
+
   useEffect(() => {
     setProfileError(null)
     memberService
-      .getProfile(user?.memberId ?? '')
+      .getProfile(memberId)
       .then((data) => setProfile(data))
       .catch((err) => setProfileError(getApiError(err, t('profile.errorLoad'))))
       .finally(() => setLoading(false))
-  }, [t, user?.memberId])
+  }, [t, memberId])
+
+  function handleRetryProfile() {
+    setLoading(true)
+    setProfileError(null)
+    memberService
+      .getProfile(memberId)
+      .then((data) => setProfile(data))
+      .catch((err) => setProfileError(getApiError(err, t('profile.errorLoad'))))
+      .finally(() => setLoading(false))
+  }
 
   useEffect(() => {
     authService
@@ -152,14 +320,14 @@ export default function MemberProfilePage() {
     }
   }
 
-  async function changePassword(event: FormEvent) {
+  async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (newPassword.length < 8 || newPassword !== confirmPassword) {
-      toast.error(
-        newPassword !== confirmPassword
-          ? t('profile.errorPasswordMismatch')
-          : t('profile.errorPasswordTooShort')
-      )
+    if (newPassword.length < 8) {
+      toast.error(t('profile.errorPasswordTooShort'))
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error(t('profile.errorPasswordMismatch'))
       return
     }
     setSaving(true)
@@ -231,6 +399,35 @@ export default function MemberProfilePage() {
   const memberCodeText = profile?.memberCode ?? '--'
   const memberAvatarSrc = profile?.avatarUrl ?? user?.avatarUrl ?? null
 
+  if (loading) {
+    return (
+      <MemberPage className="space-y-6">
+        <MemberPageHeader
+          eyebrow={t('profile.eyebrow')}
+          title={t('profile.pageTitle')}
+          description={t('profile.description')}
+        />
+        <MemberSkeleton rows={5} />
+      </MemberPage>
+    )
+  }
+
+  if (profileError) {
+    return (
+      <MemberPage className="space-y-6">
+        <MemberPageHeader
+          eyebrow={t('profile.eyebrow')}
+          title={t('profile.pageTitle')}
+          description={t('profile.description')}
+        />
+        <MemberErrorState
+          message={profileError}
+          onRetry={handleRetryProfile}
+        />
+      </MemberPage>
+    )
+  }
+
   return (
     <MemberPage className="space-y-6">
       <MemberPageHeader
@@ -239,23 +436,7 @@ export default function MemberProfilePage() {
         description={t('profile.description')}
       />
 
-      {loading ? (
-        <MemberSkeleton rows={5} />
-      ) : profileError ? (
-        <MemberErrorState
-          message={profileError}
-          onRetry={() => {
-            setLoading(true)
-            setProfileError(null)
-            memberService
-              .getProfile(user?.memberId ?? '')
-              .then((data) => setProfile(data))
-              .catch((err) => setProfileError(getApiError(err, t('profile.errorLoad'))))
-              .finally(() => setLoading(false))
-          }}
-        />
-      ) : (
-        <main className="grid gap-6 xl:grid-cols-2">
+      <main className="grid gap-6 xl:grid-cols-2">
           {/* Card 1: Thông tin cá nhân */}
           <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
             <header className="mb-6 border-b border-white/5 pb-5">
@@ -450,117 +631,26 @@ export default function MemberProfilePage() {
             )}
           </Card>
 
-          {/* Card 2: Đổi mật khẩu */}
-          <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-            <div>
-              <header className="mb-5 border-b border-white/5 pb-4">
-                <CardHeader icon={<KeyRound size={20} />}>
-                  <CardTitle size="md">{t('profile.sectionPassword')}</CardTitle>
-                  <CardDescription>{t('profile.fieldNewPassword')}</CardDescription>
-                </CardHeader>
-              </header>
+        {/* Card 2: Đổi mật khẩu */}
+        <PasswordChangeCard
+          currentPassword={currentPassword}
+          setCurrentPassword={setCurrentPassword}
+          newPassword={newPassword}
+          setNewPassword={setNewPassword}
+          confirmPassword={confirmPassword}
+          setConfirmPassword={setConfirmPassword}
+          saving={saving}
+          onSubmit={changePassword}
+        />
 
-              <CardContent className="p-0">
-                <form id="password-form" className="space-y-4" onSubmit={changePassword}>
-                  <ProfilePasswordField
-                    label={t('profile.fieldCurrentPassword')}
-                    value={currentPassword}
-                    onChange={setCurrentPassword}
-                  />
-                  <ProfilePasswordField
-                    label={t('profile.fieldNewPassword')}
-                    value={newPassword}
-                    onChange={setNewPassword}
-                  />
-                  <ProfilePasswordField
-                    label={t('profile.fieldConfirmPassword')}
-                    value={confirmPassword}
-                    onChange={setConfirmPassword}
-                  />
-                </form>
-              </CardContent>
-            </div>
-
-            <CardFooter className="mt-6 border-t border-white/5 p-0 pt-4">
-              <Button
-                form="password-form"
-                type="submit"
-                variant="primary"
-                loading={saving}
-                leftIcon={<KeyRound size={16} />}
-                className="w-full"
-              >
-                {t('profile.buttonUpdatePassword')}
-              </Button>
-            </CardFooter>
-          </Card>
-
-          {/* Card 3: LINE Account Link */}
-          <Card as="article" variant="compact" className="p-6">
-            <header className="mb-4 border-b border-white/5 pb-4">
-              <CardHeader
-                icon={
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06C755]/15 text-[#06C755]">
-                    <LineIcon className="h-5 w-5 fill-current" />
-                  </div>
-                }
-                actions={
-                  lineLinked ? (
-                    <Badge tone="success" size="sm" className="hidden sm:inline-flex">
-                      {t('profile.lineLinkedBadge')}
-                    </Badge>
-                  ) : undefined
-                }
-              >
-                <CardTitle size="md">{t('profile.sectionLine')}</CardTitle>
-                <CardDescription>
-                  {lineLinked ? t('profile.lineLinkedDesc') : t('profile.lineNotLinked')}
-                </CardDescription>
-              </CardHeader>
-            </header>
-
-            <CardContent className="p-0">
-              {lineError && <Alert tone="error" description={lineError} className="mb-4" />}
-
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="text-sm text-white/70">
-                  {lineLinked ? (
-                    <span className="flex items-center gap-1.5 font-medium text-[#06C755]">
-                      <span className="h-2 w-2 rounded-full bg-[#06C755]" />
-                      {t('profile.lineLinkedBadge')}
-                    </span>
-                  ) : (
-                    <span className="text-white/50">{t('profile.lineNotLinked')}</span>
-                  )}
-                </div>
-
-                {lineLinked ? (
-                  <Button
-                    variant="outline-white"
-                    size="compact"
-                    type="button"
-                    loading={lineLinking}
-                    loadingText={t('profile.processing')}
-                    onClick={handleUnlinkLine}
-                  >
-                    {t('profile.buttonUnlinkLine')}
-                  </Button>
-                ) : (
-                  <Button
-                    variant="primary"
-                    size="compact"
-                    type="button"
-                    loading={lineLinking}
-                    loadingText={t('profile.processing')}
-                    onClick={handleLinkLine}
-                    leftIcon={<LineIcon className="h-4 w-4 fill-current" />}
-                  >
-                    {t('profile.buttonLinkLine')}
-                  </Button>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+        {/* Card 3: LINE Account Link */}
+        <LineAccountCard
+          lineLinked={lineLinked}
+          lineLinking={lineLinking}
+          lineError={lineError}
+          onLink={handleLinkLine}
+          onUnlink={handleUnlinkLine}
+        />
 
           {/* Card 4: Quản lý tài khoản & Đăng xuất */}
           <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
@@ -590,7 +680,6 @@ export default function MemberProfilePage() {
             </CardContent>
           </Card>
         </main>
-      )}
 
       {/* Modal xác nhận đăng xuất */}
       <ConfirmDialog

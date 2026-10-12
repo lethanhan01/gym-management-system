@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Dumbbell } from 'lucide-react'
 import {
+  Button,
   Card,
   Page,
   PageEmptyState,
@@ -236,9 +237,13 @@ export default function WorkoutHistoryPage() {
                   padding="none"
                 >
                   {/* Log header */}
-                  <button
+                  <Button
+                    variant="plain"
+                    size="compact"
                     type="button"
-                    className="w-full flex cursor-pointer items-center justify-between p-4 text-left bg-transparent border-0"
+                    aria-expanded={expanded}
+                    aria-label={`Xem chi tiết buổi tập ${log.planDay?.name ?? ''}`}
+                    className="w-full flex cursor-pointer items-center justify-between p-4 text-left"
                     onClick={() => toggleLog(log.logId)}
                   >
                     <div className="flex items-center gap-3">
@@ -265,7 +270,7 @@ export default function WorkoutHistoryPage() {
                         {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </span>
                     </div>
-                  </button>
+                  </Button>
 
                   {/* Detail */}
                   {expanded && (

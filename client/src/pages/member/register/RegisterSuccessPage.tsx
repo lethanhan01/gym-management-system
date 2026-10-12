@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import gym from "@/assets/gym-bg-optimized.jpg";
 import roGymLogo from "@/assets/rogym_logo.svg";
@@ -17,9 +17,7 @@ function CheckIcon() {
         className="absolute rounded-full rogym-sx-33370ee3"
       />
       <div className="rogym-register-success__check relative flex items-center justify-center rounded-full">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <path d="M20 6L9 17l-5-5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Check size={26} className="text-white" strokeWidth={2.2} aria-hidden="true" />
       </div>
     </div>
   );

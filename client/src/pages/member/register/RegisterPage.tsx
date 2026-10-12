@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { User, Phone, Mail, Lock, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput } from '@/components/ui'
+import { DatePickerInput, Form } from '@/components/ui'
 import { authService } from '@/services/auth.service'
 import {
   AuthShell,
@@ -81,7 +81,7 @@ export default function RegisterPage() {
 
   return (
     <AuthShell maxWidth={480}>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <Form onSubmit={handleSubmit} noValidate aria-label={t('register.title', 'Đăng ký tài khoản hội viên')} className="flex flex-col gap-4">
         <div className="text-center mb-1">
           <h1
             className="rogym-sx-4d6285f7"
@@ -134,8 +134,11 @@ export default function RegisterPage() {
             value={dob}
             onChange={setDob}
             aria-label={t('register.dob')}
-            placeholder={t('register.dob')}
             className="rogym-auth-date-field"
+            max={new Date().toISOString().split('T')[0]}
+            fromYear={1920}
+            toYear={new Date().getFullYear()}
+            defaultMonth={new Date(2000, 0, 1)}
           />
         </div>
         <Field
@@ -181,7 +184,7 @@ export default function RegisterPage() {
         <Divider label={t('register.hasAccount')} />
 
         <BtnOutlineWhite onClick={() => navigate('/login')}>{t('register.loginBtn')}</BtnOutlineWhite>
-      </form>
+      </Form>
     </AuthShell>
   )
 }

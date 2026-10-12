@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import CheckInPage from './CheckInPage'
+import { resolveQrErrorMessage, getScanStatusLabel } from './checkInHelpers'
 import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
 
 const mockStop = vi.fn()
@@ -157,5 +158,48 @@ describe('Member CheckInPage Component', () => {
     const loader = screen.getByTestId('camera-starting-loader')
     expect(loader).toBeInTheDocument()
     expect(loader).toHaveTextContent(/đang mở camera/i)
+  })
+
+  it('TC-CK-07: resolveQrErrorMessage maps API error codes to appropriate messages', () => {
+    const messages = {
+      expired: 'Expired',
+      invalid: 'Invalid',
+      alreadyCheckedIn: 'Already Checked In',
+      noSub: 'No Sub',
+      defaultError: 'Default Error',
+    }
+    expect(
+      resolveQrErrorMessage({ isAxiosError: true, response: { data: { code: 'QR_TOKEN_EXPIRED' } } }, messages)
+    ).toBe('Expired')
+    expect(
+      resolveQrErrorMessage({ isAxiosError: true, response: { data: { code: 'QR_TOKEN_INVALID' } } }, messages)
+    ).toBe('Invalid')
+    expect(
+      resolveQrErrorMessage(
+        { isAxiosError: true, response: { data: { code: 'QR_CHECKIN_ALREADY_TODAY' } } },
+        messages
+      )
+    ).toBe('Already Checked In')
+    expect(
+      resolveQrErrorMessage(
+        { isAxiosError: true, response: { data: { code: 'MEMBER_NO_ACTIVE_SUBSCRIPTION' } } },
+        messages
+      )
+    ).toBe('No Sub')
+    expect(resolveQrErrorMessage(new Error('Unknown error'), messages)).toBe('Unknown error')
+  })
+
+  it('TC-CK-08: getScanStatusLabel returns correct labels according to scan state', () => {
+    const labels = {
+      starting: 'Starting',
+      scanning: 'Scanning',
+      blocked: 'Blocked',
+      stopped: 'Stopped',
+    }
+    expect(getScanStatusLabel('starting', labels)).toBe('Starting')
+    expect(getScanStatusLabel('scanning', labels)).toBe('Scanning')
+    expect(getScanStatusLabel('blocked', labels)).toBe('Blocked')
+    expect(getScanStatusLabel('stopped', labels)).toBe('Stopped')
+    expect(getScanStatusLabel('idle', labels)).toBe('Stopped')
   })
 })

@@ -175,14 +175,15 @@ const CalendarSession = memo(function CalendarSession({
   onSelect: (session: TrainingSession) => void
 }) {
   return (
-    <button
+    <Button
+      variant="plain"
+      size="compact"
       type="button"
-      className="rogym-session-hover relative block w-full text-left"
+      className="rogym-session-hover relative block w-full text-left p-0"
       onClick={(e) => {
         e.stopPropagation()
         onSelect(session)
       }}
-      data-no-sweep
     >
       <div
         className="rogym-calendar-session flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium transition-opacity hover:opacity-90"
@@ -192,7 +193,7 @@ const CalendarSession = memo(function CalendarSession({
         <span className="truncate">{session.trainerName ? `· ${session.trainerName}` : ''}</span>
       </div>
       <SessionTooltip session={session} locale={locale} align={align} />
-    </button>
+    </Button>
   )
 })
 
@@ -337,12 +338,13 @@ function SelectedDateSection({
           </div>
         ) : (
           sessions.map((s) => (
-            <button
+            <Button
+              variant="plain"
+              size="compact"
               key={s.sessionId}
               type="button"
               onClick={() => onSelectSession(s)}
               className="group flex w-full items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition-all hover:border-[var(--rogym-border-teal-dim)] hover:bg-white/[0.06] active:scale-[0.99]"
-              data-no-sweep
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex items-center gap-2">
@@ -370,7 +372,7 @@ function SelectedDateSection({
               <div className="flex shrink-0 items-center text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:text-white">
                 <ChevronRight size={18} />
               </div>
-            </button>
+            </Button>
           ))
         )}
       </div>
@@ -558,11 +560,12 @@ function UpcomingRow({
   const countdown = daysUntil(session.startTime, t)
 
   return (
-    <button
+    <Button
+      variant="plain"
+      size="compact"
       type="button"
       className="flex w-full items-center justify-between rounded-xl p-3 text-left transition-colors hover:bg-white/5 rogym-sx-a15e2a7c"
       onClick={() => onSelect(session)}
-      data-no-sweep
     >
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-white">{fmtDateShort(session.startTime, i18n.language)}</p>
@@ -574,7 +577,7 @@ function UpcomingRow({
         </div>
       </div>
       <span className="shrink-0 text-xs font-semibold rogym-sx-f27dac31">{countdown}</span>
-    </button>
+    </Button>
   )
 }
 
@@ -588,11 +591,12 @@ function PastRow({
   const { t, i18n } = useTranslation('member')
 
   return (
-    <button
+    <Button
+      variant="plain"
+      size="compact"
       type="button"
       className="flex w-full items-center justify-between rounded-xl p-3 text-left opacity-70 transition-opacity hover:opacity-100 rogym-sx-a15e2a7c"
       onClick={() => onSelect(session)}
-      data-no-sweep
     >
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-white">{fmtDateShort(session.startTime, i18n.language)}</p>
@@ -603,7 +607,7 @@ function PastRow({
         )}
       </div>
       <StatusBadge status={session.status} />
-    </button>
+    </Button>
   )
 }
 
@@ -632,11 +636,12 @@ function SessionSidebar({
     <div className="space-y-5">
       {/* Next session hero */}
       {nextSession ? (
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
           className="rogym-card rogym-card--md block w-full p-5 text-left cursor-pointer transition-all hover:scale-[1.01] rogym-sx-f1ead95f"
           onClick={() => onSelect(nextSession)}
-          data-no-sweep
         >
           <p className="mb-3 text-[11px] font-bold uppercase tracking-widest rogym-sx-b2fbf853">
             {t('workout.schedule.nextSession')}
@@ -670,7 +675,7 @@ function SessionSidebar({
               </p>
             </div>
           </div>
-        </button>
+        </Button>
       ) : (
         <Card as="article" variant="compact" className="flex flex-col items-center justify-center gap-3 p-6 text-center">
           <CalendarX size={32} className="rogym-sx-ed519d00" />

@@ -84,14 +84,16 @@ function WorkoutPlanCard({
           </div>
         </div>
 
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
           className="rogym-text-link rogym-text-link--accent mt-3 flex items-center gap-1 text-xs"
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
           {expanded ? t('workout.createSession.buttonHideDetail') : t('workout.createSession.buttonShowDetail')}
-        </button>
+        </Button>
       </div>
 
       {expanded && plan?.days && (

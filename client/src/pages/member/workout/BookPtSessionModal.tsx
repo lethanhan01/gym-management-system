@@ -341,7 +341,9 @@ export function BookPtSessionModal({
                 const dayNum = dateObj.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' })
 
                 return (
-                  <button
+                  <Button
+                    variant="plain"
+                    size="compact"
                     key={dateStr}
                     type="button"
                     onClick={() => setSelectedDate(dateStr)}
@@ -356,7 +358,7 @@ export function BookPtSessionModal({
                     <span className={`mt-0.5 text-sm font-bold whitespace-nowrap ${isSelected ? 'text-[var(--rogym-accent)]' : 'text-white'}`}>
                       {dayNum}
                     </span>
-                  </button>
+                  </Button>
                 )
               })}
             </div>
@@ -398,7 +400,9 @@ export function BookPtSessionModal({
                   const endTimeFmt = formatSlotTime(slot.endTime)
 
                   return (
-                    <button
+                    <Button
+                      variant="plain"
+                      size="compact"
                       key={slot.slotIndex}
                       type="button"
                       disabled={!slot.available || scheduledCount >= 3}
@@ -427,7 +431,7 @@ export function BookPtSessionModal({
                           <span className="text-rose-400/80">{t('workout.schedule.booking.slotOccupied')}</span>
                         )}
                       </span>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>
@@ -473,7 +477,9 @@ export function BookPtSessionModal({
                   const isAvailable = day.status === 'available'
 
                   return (
-                    <button
+                    <Button
+                      variant="plain"
+                      size="compact"
                       key={day.planDayId}
                       type="button"
                       disabled={!isAvailable}
@@ -525,7 +531,7 @@ export function BookPtSessionModal({
                           </span>
                         )}
                       </div>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>

@@ -18,6 +18,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 import { Avatar } from '@/components/ui/Avatar'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -25,6 +26,19 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
 import TrainerReviewsModal, { type TrainerModalTarget } from '@/pages/member/components/TrainerReviewsModal'
+
+function formatConversationDate(lastMessageAt: string | undefined | null, isJa: boolean): string {
+  if (!lastMessageAt) return ''
+  try {
+    const d = parseISO(lastMessageAt)
+    if (!isValid(d)) return ''
+    const dateFormat = isJa ? 'yyyy/MM/dd' : 'dd/MM/yyyy'
+    const dateLocale = isJa ? ja : vi
+    return format(d, dateFormat, { locale: dateLocale })
+  } catch {
+    return ''
+  }
+}
 
 export default function MemberChatPage() {
   const { t, i18n } = useTranslation('chat')
@@ -94,7 +108,7 @@ export default function MemberChatPage() {
     let isMounted = true
     setIsInitialLoading(true)
 
-    Promise.all([
+    void Promise.all([
       fetchConversations(),
       fetchActiveMemberConversation(),
     ]).finally(() => {
@@ -379,45 +393,51 @@ export default function MemberChatPage() {
           {/* Nút quay lại HLV chính nếu đang xem hội thoại lưu trữ cũ */}
           {isViewingArchived && primaryConversation && (
             <Tooltip content={t('backToPrimaryTrainer', 'Về HLV chính')}>
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 type="button"
                 onClick={() => setActiveConversation(primaryConversation.conversationId)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 active:scale-95 transition-all shrink-0"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('backToPrimaryTrainer', 'Về HLV chính')}
               >
                 <RotateCcw size={18} />
-              </button>
+              </Button>
             </Tooltip>
           )}
 
           {/* Nút mở Lịch sử HLV cũ (nếu có lịch sử lưu trữ) */}
           {archivedConversations.length > 0 && (
             <Tooltip content={`${t('previousTrainers', 'HLV trước đây')} (${archivedConversations.length})`}>
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 type="button"
                 onClick={() => setIsHistoryDrawerOpen(true)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={`${t('previousTrainers', 'HLV trước đây')} (${archivedConversations.length})`}
               >
                 <History size={18} />
                 <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--rogym-teal)] text-[9px] font-bold text-black px-1 shadow-sm">
                   {archivedConversations.length}
                 </span>
-              </button>
+              </Button>
             </Tooltip>
           )}
 
           {/* Nút xem hồ sơ & đánh giá HLV: Hiển thị khi READY, không xem archived, và có staffId */}
           {memberChatEligibility === 'READY' && !isViewingArchived && trainerForModal && (
             <Tooltip content={t('viewTrainerProfile', 'Hồ sơ & đánh giá HLV')}>
-              <button
+              <Button
+                variant="plain"
+                size="compact"
                 type="button"
                 onClick={() => setIsTrainerProfileOpen(true)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('viewTrainerProfile', 'Hồ sơ & đánh giá HLV')}
               >
                 <Eye size={16} />
-              </button>
+              </Button>
             </Tooltip>
           )}
         </div>
@@ -433,13 +453,15 @@ export default function MemberChatPage() {
             })}
           </span>
           {primaryConversation && (
-            <button
+            <Button
+              variant="plain"
+              size="compact"
               type="button"
               onClick={() => setActiveConversation(primaryConversation.conversationId)}
-              className="font-semibold underline hover:text-white ml-2 shrink-0"
+              className="font-semibold underline hover:text-white ml-2 shrink-0 p-0 inline"
             >
               {t('backToPrimaryTrainer', 'Về HLV chính')}
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -468,23 +490,16 @@ export default function MemberChatPage() {
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
             {archivedConversations.map((conv) => {
               const isSelected = activeConversationId === conv.conversationId
-              const lastDate = conv.lastMessageAt
-                ? (() => {
-                    try {
-                      const d = parseISO(conv.lastMessageAt)
-                      return isValid(d) ? format(d, isJa ? 'yyyy/MM/dd' : 'dd/MM/yyyy', { locale: isJa ? ja : vi }) : ''
-                    } catch {
-                      return ''
-                    }
-                  })()
-                : ''
+              const lastDate = formatConversationDate(conv.lastMessageAt, isJa)
 
               return (
-                <button
+                <Button
+                  variant="plain"
+                  size="compact"
                   key={conv.conversationId}
                   type="button"
                   onClick={() => {
-                    setActiveConversation(conv.conversationId)
+                    void setActiveConversation(conv.conversationId)
                     setIsHistoryDrawerOpen(false)
                   }}
                   className={`flex w-full items-center gap-3.5 rounded-xl p-3 text-left transition-all border ${
@@ -514,7 +529,7 @@ export default function MemberChatPage() {
                     </p>
                   </div>
                   <ChevronRight size={16} className="text-[var(--rogym-text-dim)] shrink-0" />
-                </button>
+                </Button>
               )
             })}
           </div>

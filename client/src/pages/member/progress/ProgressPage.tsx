@@ -8,6 +8,7 @@ import {
   Badge,
   Button,
   Card,
+  Form,
   FormField,
   Input,
   Page,
@@ -97,7 +98,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
   return (
     <Card as="article" variant="compact" className="p-5">
       <p className="text-sm font-semibold text-white mb-4">{t('progress.form.title')}</p>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <Form onSubmit={handleSubmit} noValidate aria-label={t('progress.form.title', 'Ghi nhận chỉ số cơ thể')} className="flex flex-col gap-4">
         {/* trên mobile hiển thị 1 cột, từ sm trở lên 2 cột */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField label={t('progress.form.fieldWeight')} required>
@@ -146,7 +147,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
         >
           {t('progress.form.buttonSave')}
         </Button>
-      </form>
+      </Form>
     </Card>
   )
 }
@@ -361,7 +362,9 @@ export default function ProgressPage() {
               <p className="text-sm font-semibold text-white">{t('progress.chartTitle')}</p>
               <div className="flex gap-1">
                 {RANGES.map((r, i) => (
-                  <button
+                  <Button
+                    variant="plain"
+                    size="compact"
                     key={r.label}
                     type="button"
                     onClick={() => setRangeIdx(i)}
@@ -370,7 +373,7 @@ export default function ProgressPage() {
                     }`}
                   >
                     {r.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </header>

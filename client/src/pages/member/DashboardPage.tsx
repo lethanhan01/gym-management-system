@@ -108,6 +108,15 @@ const FEEDBACK_TYPE_TONE: Record<string, BadgeTone> = {
   equipment: 'warning',
   service: 'info',
 }
+const FEEDBACK_STATUS_TONE: Record<string, BadgeTone> = {
+  resolved: 'success',
+  rejected: 'muted',
+  in_progress: 'warning',
+}
+
+function resolveFeedbackStatusTone(status: string): BadgeTone {
+  return FEEDBACK_STATUS_TONE[status] ?? 'info'
+}
 const STAT_SKELETON_KEYS = [0, 1, 2, 3] as const
 
 /* ── PT Info Card ── */
@@ -367,7 +376,9 @@ const SessionsWidget = memo(function SessionsWidget({
       ) : (
         <div className="flex flex-col gap-2">
           {sessions.map((s) => (
-            <button
+            <Button
+              variant="plain"
+              size="compact"
               type="button"
               key={s.sessionId}
               className="w-full text-left flex items-center justify-between py-2.5 px-3 rounded-xl bg-white/[0.04] cursor-pointer hover:bg-white/[0.08] transition-colors"
@@ -390,7 +401,7 @@ const SessionsWidget = memo(function SessionsWidget({
                 label={t('dashboard.sessionStatusLabel.' + s.status, s.status)}
                 tone={SESSION_STATUS_TONE[s.status]}
               />
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -488,17 +499,7 @@ const FeedbackWidget = memo(function FeedbackWidget({
                   <Badge tone={FEEDBACK_TYPE_TONE[fb.feedbackType]}>
                     {t('dashboard.feedbackTypeLabel.' + fb.feedbackType, fb.feedbackType)}
                   </Badge>
-                  <Badge
-                    tone={
-                      fb.status === 'resolved'
-                        ? 'success'
-                        : fb.status === 'rejected'
-                          ? 'muted'
-                          : fb.status === 'in_progress'
-                            ? 'warning'
-                            : 'info'
-                    }
-                  >
+                  <Badge tone={resolveFeedbackStatusTone(fb.status)}>
                     {t('dashboard.feedbackStatusLabel.' + fb.status, fb.status)}
                   </Badge>
                 </div>
@@ -550,7 +551,10 @@ export default function MemberDashboardPage() {
   const handleRemoveTrainer = useCallback(async () => {
     try {
       await memberService.selfAssignTrainer(null)
-      if (user?.memberId) memberService.getProfile(user.memberId).then(setProfile)
+      if (user?.memberId) {
+        const updatedProfile = await memberService.getProfile(user.memberId)
+        setProfile(updatedProfile)
+      }
       toast.success(t('dashboard.pt.success.removedTrainer', { defaultValue: 'Đã hủy PT thành công' }))
     } catch (err) {
       toast.error(getApiError(err, t('dashboard.pt.error.removeTrainerFailed', { defaultValue: 'Hủy PT thất bại' })))
@@ -572,7 +576,7 @@ export default function MemberDashboardPage() {
     const now = new Date()
     const nowIso = now.toISOString()
 
-    Promise.allSettled([
+    void Promise.allSettled([
       subscriptionService.getByMember(memberId),
       trainingSessionService.getSessions({ status: 'scheduled', from: nowIso, pageSize: 3, sort: 'start_time:asc' }),
       memberService.getProgress(memberId, { limit: 1 }),
