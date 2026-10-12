@@ -11,7 +11,7 @@ import { OtpInput, OTP_LENGTH, ResendOtpButton } from "./OtpInput";
 export default function ResetPasswordPage() {
   const location = useLocation(); const navigate = useNavigate(); const { t } = useTranslation("auth");
   const email = (location.state as { email?: string } | null)?.email ?? "";
-  const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
+  const [digits, setDigits] = useState<string[]>(new Array(OTP_LENGTH).fill(""));
   const [loading, setLoading] = useState(false); const [error, setError] = useState("");
   const otp = digits.join(""); const isFull = otp.length === OTP_LENGTH;
   useEffect(() => { if (!email) navigate("/forgot-password", { replace: true }); }, [email, navigate]);

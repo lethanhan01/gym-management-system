@@ -6,7 +6,7 @@ import { Lock, Mail } from 'lucide-react'
 import { authService } from '@/services/auth.service'
 import subscriptionService from '@/services/subscription.service'
 import { hasActiveSubscription } from '@/lib/subscription'
-import { useAuthStore } from '@/stores/authStore'
+import { useAuthStore, type AuthUser } from '@/stores/authStore'
 import {
   classifySubscriptionCheckError,
   useSubscriptionStore,
@@ -37,6 +37,82 @@ export default function LoginPage() {
   const setSubscriptionError = useSubscriptionStore((s) => s.setError)
   const { t } = useTranslation('auth')
 
+  async function resolveMemberSubscription(user: AuthUser, token: string) {
+    try {
+      const memberId = String(user.memberId)
+      const subs = await subscriptionService.getByMember(memberId, {
+        accessToken: token,
+        suppressAuthRedirect: true,
+      })
+      const hasActiveSub = hasActiveSubscription(subs)
+      setAuth(user, token, 'credentials')
+      setSubscriptionResolved(hasActiveSub, memberId)
+      if (hasActiveSub) {
+        navigate('/member', { replace: true })
+        return
+      }
+
+      const pendingSub = subs.find((s) => s.status === 'pending' && s.package)
+      if (pendingSub?.package) {
+        navigate('/member/subscription/buy/payment', {
+          replace: true,
+          state: {
+            packageId: pendingSub.packageId,
+            packageName: pendingSub.package.name,
+            price: Number(pendingSub.package.price),
+            durationDays: pendingSub.package.durationDays,
+            trainerId: pendingSub.trainerId,
+            subscriptionId: pendingSub.subscriptionId,
+          },
+        })
+      } else {
+        navigate('/member/subscription/setup', { replace: true })
+      }
+    } catch (subscriptionError) {
+      if (axios.isAxiosError(subscriptionError) && subscriptionError.response?.status === 401) {
+        clearAuth()
+        clearSubscription()
+        setError(t('login.invalidCredentials'))
+        return
+      }
+
+      setAuth(user, token, 'credentials')
+      setSubscriptionError(classifySubscriptionCheckError(subscriptionError), String(user.memberId))
+      navigate('/member', { replace: true })
+    }
+  }
+
+  function handleLoginError(err: unknown) {
+    console.error('[LoginPage] login error:', err)
+    const response = (err as { response?: { status?: number; data?: { code?: string; message?: string } } })?.response
+    if (response?.status === 403 && response.data?.code === 'EMAIL_NOT_VERIFIED') {
+      navigate('/member/verify-email', { state: { email: email.trim().toLowerCase() } })
+      return
+    }
+
+    if (isNetworkError(err)) {
+      setError(t('login.networkError'))
+      return
+    }
+
+    if (response?.status === 401) {
+      setError(t('login.invalidCredentials'))
+      return
+    }
+
+    if (response?.status === 403) {
+      setError(response.data?.message || t('login.accountLocked'))
+      return
+    }
+
+    if (response?.status && response.status >= 500) {
+      setError(t('login.serverError'))
+      return
+    }
+
+    setError(getApiError(err, t('login.invalidCredentials')))
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
@@ -48,47 +124,7 @@ export default function LoginPage() {
       const isMember = user.roles.includes('member')
 
       if (isMember && user.memberId) {
-        try {
-          const memberId = String(user.memberId)
-          const subs = await subscriptionService.getByMember(memberId, {
-            accessToken: token,
-            suppressAuthRedirect: true,
-          })
-          const hasActiveSub = hasActiveSubscription(subs)
-          setAuth(user, token, 'credentials')
-          setSubscriptionResolved(hasActiveSub, memberId)
-          if (hasActiveSub) {
-            navigate('/member', { replace: true })
-          } else {
-            const pendingSub = subs.find((s) => s.status === 'pending' && s.package)
-            if (pendingSub?.package) {
-              navigate('/member/subscription/buy/payment', {
-                replace: true,
-                state: {
-                  packageId: pendingSub.packageId,
-                  packageName: pendingSub.package.name,
-                  price: Number(pendingSub.package.price),
-                  durationDays: pendingSub.package.durationDays,
-                  trainerId: pendingSub.trainerId,
-                  subscriptionId: pendingSub.subscriptionId,
-                },
-              })
-            } else {
-              navigate('/member/subscription/setup', { replace: true })
-            }
-          }
-        } catch (subscriptionError) {
-          if (axios.isAxiosError(subscriptionError) && subscriptionError.response?.status === 401) {
-            clearAuth()
-            clearSubscription()
-            setError(t('login.invalidCredentials'))
-            return
-          }
-
-          setAuth(user, token, 'credentials')
-          setSubscriptionError(classifySubscriptionCheckError(subscriptionError), String(user.memberId))
-          navigate('/member', { replace: true })
-        }
+        await resolveMemberSubscription(user, token)
       } else if (isMember) {
         // DashboardLayout refreshes /auth/me once and owns the missing-profile error state.
         setAuth(user, token, 'credentials')
@@ -98,34 +134,7 @@ export default function LoginPage() {
         navigate(roleRouteMap[user.roles[0]] ?? '/', { replace: true })
       }
     } catch (err) {
-      console.error('[LoginPage] login error:', err)
-      const response = (err as { response?: { status?: number; data?: { code?: string; message?: string } } })?.response
-      if (response?.status === 403 && response.data?.code === 'EMAIL_NOT_VERIFIED') {
-        navigate('/member/verify-email', { state: { email: email.trim().toLowerCase() } })
-        return
-      }
-
-      if (isNetworkError(err)) {
-        setError(t('login.networkError'))
-        return
-      }
-
-      if (response?.status === 401) {
-        setError(t('login.invalidCredentials'))
-        return
-      }
-
-      if (response?.status === 403) {
-        setError(response.data?.message || t('login.accountLocked'))
-        return
-      }
-
-      if (response?.status && response.status >= 500) {
-        setError(t('login.serverError'))
-        return
-      }
-
-      setError(getApiError(err, t('login.invalidCredentials')))
+      handleLoginError(err)
     } finally {
       setLoading(false)
     }

@@ -114,12 +114,14 @@
   /* Nút thương hiệu LINE Login (HEX 6-digit) */
   .rogym-btn.rogym-btn-line-login,
   .rogym-btn-line-login {
-    background-color: #06c755;
+    --line-brand-green: #06c755;
+    background-color: var(--line-brand-green);
     color: #ffffff;
   }
   .rogym-btn.rogym-btn-line-login:hover,
   .rogym-btn-line-login:hover {
-    background-color: #05b84f;
+    --line-brand-green-hover: #05b84f;
+    background-color: var(--line-brand-green-hover);
     color: #ffffff;
   }
 

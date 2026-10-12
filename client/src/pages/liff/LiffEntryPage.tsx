@@ -10,6 +10,42 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { extractLiffRedirectPath, getCleanLiffRedirectUri, storeLiffRedirectPath, consumeLiffRedirectPath } from './liff-redirect'
 
+type LiffInstance = Awaited<ReturnType<typeof initLiff>>
+
+async function syncLineLanguage(liffInstance: LiffInstance, i18nInstance: { language: string; changeLanguage: (l: string) => Promise<unknown> }) {
+  const savedLocale = localStorage.getItem('gym-locale')
+  if (!savedLocale && typeof liffInstance.getLanguage === 'function') {
+    const liffLang = liffInstance.getLanguage() || ''
+    const detectedLang = liffLang.toLowerCase().startsWith('ja') ? 'ja' : 'vi'
+    if (i18nInstance.language !== detectedLang) {
+      await i18nInstance.changeLanguage(detectedLang)
+    }
+    document.documentElement.lang = detectedLang
+    localStorage.setItem('gym-locale', detectedLang)
+  }
+}
+
+function handleLiffOAuthRedirect(
+  liffInstance: LiffInstance,
+  cleanRedirectUri: string,
+  pathToStore: string,
+  shouldLogout = false
+) {
+  storeLiffRedirectPath(pathToStore)
+  if (shouldLogout) {
+    liffInstance.logout()
+  }
+  liffInstance.login({ redirectUri: cleanRedirectUri })
+}
+
+function isTokenExpired(decoded: { exp?: number } | null): boolean {
+  if (decoded && typeof decoded.exp === 'number') {
+    const expMs = decoded.exp * 1000
+    return expMs - 30_000 <= Date.now()
+  }
+  return false
+}
+
 export default function LiffEntryPage() {
   const { t, i18n } = useTranslation(['auth', 'common'])
   const navigate = useNavigate()
@@ -46,56 +82,32 @@ export default function LiffEntryPage() {
           window.history.replaceState(null, '', cleanUrl)
         }
 
-        // Luu redirect path vao sessionStorage truoc khi goi liff.login()
-        // Chi dung khi phai redirect duoi nhu quen hoac da het session
         const redirectFromStorage = consumeLiffRedirectPath()
-
-        // Sync LINE user's language if the user hasn't explicitly set their locale
-        const savedLocale = localStorage.getItem('gym-locale')
-        if (!savedLocale && typeof liff.getLanguage === 'function') {
-          const liffLang = liff.getLanguage() || ''
-          const detectedLang = liffLang.toLowerCase().startsWith('ja') ? 'ja' : 'vi'
-          if (i18n.language !== detectedLang) {
-            await i18n.changeLanguage(detectedLang)
-          }
-          document.documentElement.lang = detectedLang
-          localStorage.setItem('gym-locale', detectedLang)
-        }
+        await syncLineLanguage(liff, i18n)
 
         const cleanRedirectUri = getCleanLiffRedirectUri()
+        const targetPathToStore = redirectFromStorage || redirectPath
 
         if (!liff.isLoggedIn()) {
           if (attemptCountRef.current >= MAX_ATTEMPTS) {
             setError(t('liff.maxAttemptsError'))
             return
           }
-          // Luu redirect path vao sessionStorage truoc khi di chuyen sang OAuth flow
-          const pathToStore = redirectFromStorage || redirectPath
-          storeLiffRedirectPath(pathToStore)
-          liff.login({ redirectUri: cleanRedirectUri })
+          handleLiffOAuthRedirect(liff, cleanRedirectUri, targetPathToStore)
           attemptCountRef.current += 1
           setAttemptCount(attemptCountRef.current)
           return
         }
 
-        // Only logout & re-login if decoded ID token exists AND is actually expired
-        const decoded = liff.getDecodedIDToken()
-        if (decoded && typeof decoded.exp === 'number') {
-          const expMs = decoded.exp * 1000
-          if (expMs - 30_000 <= Date.now()) {
-            if (attemptCountRef.current >= MAX_ATTEMPTS) {
-              setError(t('liff.sessionExpired'))
-              return
-            }
-            // Luu redirect path vao sessionStorage truoc khi di chuyen sang OAuth flow
-            const pathToStore = redirectFromStorage || redirectPath
-            storeLiffRedirectPath(pathToStore)
-            liff.logout()
-            liff.login({ redirectUri: cleanRedirectUri })
-            attemptCountRef.current += 1
-            setAttemptCount(attemptCountRef.current)
+        if (isTokenExpired(liff.getDecodedIDToken())) {
+          if (attemptCountRef.current >= MAX_ATTEMPTS) {
+            setError(t('liff.sessionExpired'))
             return
           }
+          handleLiffOAuthRedirect(liff, cleanRedirectUri, targetPathToStore, true)
+          attemptCountRef.current += 1
+          setAttemptCount(attemptCountRef.current)
+          return
         }
 
         const idToken = liff.getIDToken()
@@ -116,7 +128,7 @@ export default function LiffEntryPage() {
       }
     }
 
-    run()
+    void run()
     return () => {
       cancelled = true
     }

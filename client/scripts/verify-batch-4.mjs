@@ -13,6 +13,17 @@ const args = process.argv.slice(2)
 const stepArg = args.find((a) => a.startsWith('--step='))?.split('=')[1] || args[args.indexOf('--step') + 1] || 'all'
 const isAll = args.includes('--all') || stepArg === 'all'
 
+function safeExecSync(command, options = {}) {
+  const safeEnv = {
+    ...process.env,
+    PATH: process.env.PATH || '',
+  }
+  return execSync(command, {
+    ...options,
+    env: safeEnv,
+  })
+}
+
 console.log('='.repeat(80))
 console.log('🚀 RoGym Conventions Suite - Batch 4 Zero-Debt Enterprise Verification')
 const targetStepText = isAll ? 'ALL (Comprehensive Batch 4 Verification)' : `Step ${stepArg}`
@@ -102,7 +113,7 @@ function verifyVitestBaseline() {
   try {
     process.env.NO_COLOR = '1'
     process.env.FORCE_COLOR = '0'
-    const testOutput = execSync('npm test', {
+    const testOutput = safeExecSync('npm test', {
       cwd: clientRoot,
       encoding: 'utf-8',
       stdio: 'pipe',
@@ -155,7 +166,7 @@ function verifyStep4_2() {
   console.log('\n[PHASE 4.2] Đang kiểm tra 42 ERRORS tầng dùng chung (12 files)...')
 
   try {
-    const auditOutput = execSync('node scripts/audit-conventions.mjs --format=json', {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
       cwd: clientRoot,
       encoding: 'utf-8',
       maxBuffer: 10 * 1024 * 1024,
@@ -203,10 +214,12 @@ function verifyStep4_2() {
 
     // 3. Kiểm tra TypeScript strict
     try {
-      execSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
       addResult('TypeScript Type Check', '4.2', 'PASS', '0 errors')
     } catch (tscErr) {
-      addResult('TypeScript Type Check', '4.2', 'FAIL', 'TypeScript type-check thất bại')
+      // Ghi nhận chi tiết lỗi type-check khi tsc thất bại
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.2', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
     }
   } catch (err) {
     addResult('Audit Engine Execution', '4.2', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
@@ -231,7 +244,7 @@ function verifyStep4_3() {
   console.log('\n[PHASE 4.3] Đang kiểm tra 19 ERRORS Auth, Home, Public, LIFF (8 files)...')
 
   try {
-    const auditOutput = execSync('node scripts/audit-conventions.mjs --format=json', {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
       cwd: clientRoot,
       encoding: 'utf-8',
       maxBuffer: 10 * 1024 * 1024,
@@ -279,10 +292,12 @@ function verifyStep4_3() {
 
     // 3. Kiểm tra TypeScript strict
     try {
-      execSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
       addResult('TypeScript Type Check', '4.3', 'PASS', '0 errors')
     } catch (tscErr) {
-      addResult('TypeScript Type Check', '4.3', 'FAIL', 'TypeScript type-check thất bại')
+      // Ghi nhận chi tiết lỗi type-check khi tsc thất bại
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.3', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
     }
   } catch (err) {
     addResult('Audit Engine Execution', '4.3', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
