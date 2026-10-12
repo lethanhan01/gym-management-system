@@ -4,6 +4,7 @@ import { Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
+import { Form } from "@/components/ui/Form";
 import { AuthShell, BtnPrimary, ErrorMsg } from "./_authui";
 import { OtpInput, OTP_LENGTH, ResendOtpButton } from "./OtpInput";
 
@@ -47,11 +48,11 @@ export default function ResetPasswordPage() {
     }
   }
 
-  return <AuthShell backTo="/forgot-password" backLabel={t("resetPassword.backLabel")}><form onSubmit={handleSubmit} className="flex flex-col gap-6">
+  return <AuthShell backTo="/forgot-password" backLabel={t("resetPassword.backLabel")}><Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
     <div className="flex flex-col items-center text-center gap-3"><div className="w-14 h-14 rounded-2xl flex items-center justify-center rogym-sx-cd8c4f95"><Mail size={24} className="rogym-text-accent" strokeWidth={1.5} /></div><div><h1 className="rogym-sx-4d6285f7">{t("resetPassword.title")}</h1><p className="rogym-sx-a29e4e5b">{t("resetPassword.subtitle")}</p><p className="rogym-verify-email">{email}</p></div></div>
     <OtpInput value={digits} onChange={setDigits} />
     {error && <ErrorMsg message={error} />}
     <BtnPrimary type="submit" disabled={!isFull || loading}>{loading ? t("resetPassword.verifying") : t("resetPassword.verifyOtp")}</BtnPrimary>
     <div className="flex items-center justify-center gap-1.5"><span className="rogym-sx-a3c9452a">{t("resetPassword.noCode")} </span><ResendOtpButton onResend={handleResend} /></div>
-  </form></AuthShell>;
+  </Form></AuthShell>;
 }

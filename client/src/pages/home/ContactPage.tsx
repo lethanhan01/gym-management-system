@@ -10,6 +10,7 @@ import {
   Button,
   ButtonLink,
   Badge,
+  Form,
 } from '@/components/ui'
 
 export default function ContactPage() {
@@ -51,7 +52,7 @@ export default function ContactPage() {
             padding="lg"
             className="rounded-[40px] border border-white/10 bg-white/5"
           >
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <Form onSubmit={handleSubmit} noValidate className="space-y-5">
               <FormField label={t('contact.name')} htmlFor="contact-name" required>
                 <Input
                   id="contact-name"
@@ -109,7 +110,7 @@ export default function ContactPage() {
               <div className="text-xs text-white/50">
                 {t('contact.demoNote')}
               </div>
-            </form>
+            </Form>
           </Card>
 
           <Card

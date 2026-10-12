@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import gym from '@/assets/gym-bg-optimized.jpg'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
@@ -76,15 +76,15 @@ export function TextLink({
 }>) {
   if (to) {
     return (
-      <Link to={to} className="rogym-auth-text-link rogym-text-link">
+      <ButtonLink to={to} variant="text" className="rogym-auth-text-link">
         {children}
-      </Link>
+      </ButtonLink>
     )
   }
   return (
-    <button type="button" onClick={onClick} className="rogym-auth-text-link rogym-text-link">
+    <Button type="button" variant="text" onClick={onClick} className="rogym-auth-text-link">
       {children}
-    </button>
+    </Button>
   )
 }
 
@@ -100,22 +100,24 @@ export function MutedLink({
 }>) {
   if (to) {
     return (
-      <Link
+      <ButtonLink
         to={to}
-        className="rogym-auth-text-link is-muted rogym-text-link rogym-text-link--muted"
+        variant="text-muted"
+        className="rogym-auth-text-link is-muted"
       >
         {children}
-      </Link>
+      </ButtonLink>
     )
   }
   return (
-    <button
+    <Button
       type="button"
+      variant="text-muted"
       onClick={onClick}
-      className="rogym-auth-text-link is-muted rogym-text-link rogym-text-link--muted"
+      className="rogym-auth-text-link is-muted"
     >
       {children}
-    </button>
+    </Button>
   )
 }
 
@@ -149,9 +151,15 @@ export function PasswordField({
       autoComplete={autoComplete}
       name={name}
       right={
-        <button type="button" onClick={() => setShow((s) => !s)} className="rogym-sx-4baf3f03">
+        <Button
+          type="button"
+          variant="plain"
+          onClick={() => setShow((s) => !s)}
+          className="rogym-sx-4baf3f03"
+          aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+        >
           {show ? <EyeOff size={15} strokeWidth={2} /> : <Eye size={15} strokeWidth={2} />}
-        </button>
+        </Button>
       }
     />
   )
@@ -199,7 +207,7 @@ export function Field({
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
           name={name}
-          className={`rogym-auth-field__input w-full rounded-xl py-3 text-sm outline-none transition-all duration-200 placeholder:text-[rgba(255,255,255,0.2)] ${
+          className={`rogym-auth-field__input w-full rounded-xl py-3 text-sm outline-none transition-all duration-200 ${
             Icon ? 'has-icon' : ''
           } ${right ? 'has-action' : ''}`}
         />

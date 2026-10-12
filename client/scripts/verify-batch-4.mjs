@@ -214,7 +214,83 @@ function verifyStep4_2() {
 }
 
 // -------------------------------------------------------------
-// SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.3 -> 4.13)
+// STEP 4.3: TRIỆT TIÊU 19 ERRORS AUTH, HOME, PUBLIC, LIFF (8 FILES)
+// -------------------------------------------------------------
+const PHASE_4_3_FILES = [
+  'src/pages/auth/ForgotPasswordPage.tsx',
+  'src/pages/auth/LoginPage.tsx',
+  'src/pages/auth/NewPasswordPage.tsx',
+  'src/pages/auth/ResetPasswordPage.tsx',
+  'src/pages/auth/_authui.tsx',
+  'src/pages/home/ContactPage.tsx',
+  'src/pages/home/HomePage.tsx',
+  'src/pages/liff/LiffEntryPage.tsx',
+]
+
+function verifyStep4_3() {
+  console.log('\n[PHASE 4.3] Đang kiểm tra 19 ERRORS Auth, Home, Public, LIFF (8 files)...')
+
+  try {
+    const auditOutput = execSync('node scripts/audit-conventions.mjs --format=json', {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 8 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_3_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.3', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.3',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 284
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 284 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.3',
+        'PASS',
+        `Chính xác 284 errors (giảm đúng 19 errors từ 303)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.3',
+        'FAIL',
+        `Kỳ vọng 284 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra TypeScript strict
+    try {
+      execSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.3', 'PASS', '0 errors')
+    } catch (tscErr) {
+      addResult('TypeScript Type Check', '4.3', 'FAIL', 'TypeScript type-check thất bại')
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.3', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+// -------------------------------------------------------------
+// SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.4 -> 4.13)
 // -------------------------------------------------------------
 function verifyStepStub(stepName, desc) {
   if (stepArg === stepName || isAll) {
@@ -225,7 +301,7 @@ function verifyStepStub(stepName, desc) {
 // Kích hoạt theo tham số dòng lệnh
 if (stepArg === '4.1' || isAll) verifyStep4_1()
 if (stepArg === '4.2' || isAll) verifyStep4_2()
-if (stepArg === '4.3' || isAll) verifyStepStub('4.3', 'Triệt tiêu 19 errors Auth/Home/Public/Liff')
+if (stepArg === '4.3' || isAll) verifyStep4_3()
 if (stepArg === '4.4' || isAll) verifyStepStub('4.4', 'Triệt tiêu 91 errors Dev Tools/Showcase')
 if (stepArg === '4.5' || isAll) verifyStepStub('4.5', 'Triệt tiêu 48 errors Module Member')
 if (stepArg === '4.6' || isAll) verifyStepStub('4.6', 'Triệt tiêu 98 errors Staff/Trainer & khử XSS')

@@ -12,6 +12,7 @@ import {
   useSubscriptionStore,
 } from '@/stores/subscriptionStore'
 import { getApiError, isNetworkError } from '@/lib/api-error'
+import { Form } from '@/components/ui/Form'
 import { AuthShell, BtnPrimary, TextLink, MutedLink, Field, PasswordField, ErrorMsg } from './_authui'
 
 const roleRouteMap: Record<string, string> = {
@@ -141,7 +142,7 @@ export default function LoginPage() {
 
   return (
     <AuthShell>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
           <div className="text-center space-y-1.5">
             <h1 className="text-2xl font-bold text-white">{t('login.title')}</h1>
             <p className="text-sm text-white/70">{t('login.subtitle')}</p>
@@ -184,7 +185,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-white/10" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-[#080e0b] px-2 text-on-surface-variant">{t('login.or')}</span>
+              <span className="rogym-login-divider-chip px-2 text-on-surface-variant">{t('login.or')}</span>
             </div>
           </div>
 
@@ -192,7 +193,7 @@ export default function LoginPage() {
           type="button" 
           onClick={handleLineLogin} 
           disabled={lineLoading || loading}
-          className="bg-[#06C755] text-white hover:bg-[#05B84F] h-[52px]"
+          className="rogym-btn-line-login h-[52px]"
           >
             {lineLoading ? (
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -210,7 +211,7 @@ export default function LoginPage() {
           <p className="text-center text-sm text-white/70">
             <TextLink to="/member/register">{t('login.noAccount')}</TextLink>
           </p>
-        </form>
+        </Form>
       </AuthShell>
   )
 }

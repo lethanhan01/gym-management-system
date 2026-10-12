@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { getApiError } from '@/lib/api-error'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { extractLiffRedirectPath, getCleanLiffRedirectUri, storeLiffRedirectPath, consumeLiffRedirectPath } from './liff-redirect'
 
 export default function LiffEntryPage() {
@@ -126,20 +127,21 @@ export default function LiffEntryPage() {
       <div className="fixed top-4 right-5 z-50">
         <LanguageSwitcher />
       </div>
-      <div className="flex min-h-screen items-center justify-center bg-[#080e0b]">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         {error ? (
           <div className="text-center">
             <p className="text-error mb-4">{error}</p>
             <div className="space-x-2">
-              <button
+              <Button
+                type="button"
+                variant="primary"
                 onClick={() => window.location.reload()}
-                className="btn-primary"
               >
                 {t('liff.retry')}
-              </button>
-              <a href="/login" className="btn-secondary">
+              </Button>
+              <ButtonLink to="/login" variant="secondary">
                 {t('liff.backToLogin')}
-              </a>
+              </ButtonLink>
             </div>
           </div>
         ) : (

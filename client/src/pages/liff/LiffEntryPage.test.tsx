@@ -222,4 +222,15 @@ describe('LiffEntryPage', () => {
     expect(await screen.findByText('LINEでログイン中...')).toBeVisible()
     expect(localStorage.getItem('gym-locale')).toBe('ja')
   })
+
+  it('renders retry button and back to login link on LIFF initialization failure', async () => {
+    mocks.initLiff.mockRejectedValue(new Error('LIFF initialization failed'))
+
+    renderEntry()
+
+    expect(await screen.findByRole('button', { name: 'Thử lại' })).toBeInTheDocument()
+    const backLink = screen.getByRole('link', { name: 'Quay lại đăng nhập' })
+    expect(backLink).toBeInTheDocument()
+    expect(backLink).toHaveAttribute('href', '/login')
+  })
 })

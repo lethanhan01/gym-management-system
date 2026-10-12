@@ -102,6 +102,24 @@
     line-height: 1.25rem;
   }
 
+  .rogym-auth-field__input::placeholder {
+    color: #ffffff33;
+  }
+
+  /* Chip phân cách 'Hoặc' trang đăng nhập (HEX 6-digit) */
+  .rogym-login-divider-chip {
+    background: #080e0b;
+  }
+
+  /* Nút thương hiệu LINE Login (HEX 6-digit) */
+  .rogym-btn-line-login {
+    background: #06c755;
+    color: #ffffff;
+  }
+  .rogym-btn-line-login:hover {
+    background: #05b84f;
+  }
+
   /* Hide native browser password reveal icon (Edge/IE/Chrome) */
   .rogym-auth-field__input::-ms-reveal,
   .rogym-auth-field__input::-ms-clear {

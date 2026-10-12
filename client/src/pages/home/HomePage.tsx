@@ -23,7 +23,7 @@ import pt1 from '@/assets/trainer1.jpg'
 import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import { Button, ButtonLink, Badge } from '@/components/ui'
+import { Button, ButtonLink, ButtonAnchor, Badge } from '@/components/ui'
 
 const T = '#42e09e'
 const GD = '#00492f'
@@ -122,7 +122,7 @@ const HeroSection = memo(function HeroSection() {
       </div>
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 rogym-sx-448054ab">
         <span className="rogym-sx-a3416a9a">{t('hero.scrollDown')}</span>
-        <ChevronDown size={16} color="#fff" />
+        <ChevronDown size={16} className="text-white" />
       </div>
     </section>
   )
@@ -505,7 +505,7 @@ const Footer = memo(function Footer() {
           <div>
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 rogym-sx-1c639e32">
-                <Dumbbell size={16} color="#fff" strokeWidth={2.2} />
+                <Dumbbell size={16} className="text-white" strokeWidth={2.2} />
               </div>
               <span className="rogym-sx-7722cdfa">ROGYM</span>
             </div>
@@ -532,13 +532,15 @@ const Footer = memo(function Footer() {
               </div>
               <div className="flex flex-col gap-3">
                 {links.map((link) => (
-                  <a
+                  <ButtonAnchor
                     key={link}
                     href="#"
-                    className="rogym-text-link rogym-text-link--muted text-sm rogym-sx-8b0393ce"
+                    variant="text-muted"
+                    className="text-sm rogym-sx-8b0393ce"
+                    onClick={(e) => e.preventDefault()}
                   >
                     {link}
-                  </a>
+                  </ButtonAnchor>
                 ))}
               </div>
             </div>
