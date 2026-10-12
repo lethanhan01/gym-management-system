@@ -1,8 +1,19 @@
-import { lazy, Suspense, useState, useRef, useEffect, useCallback, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
+import {
+  lazy,
+  Suspense,
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react'
 import { Image, Smile, Send, X, Loader2 } from 'lucide-react'
 import type { EmojiClickData } from 'emoji-picker-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/Popover'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
@@ -210,11 +221,12 @@ export function ChatInput({
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
-      handleSubmit()
+      void handleSubmit()
     }
   }
 
-  const canSubmit = (text.trim().length > 0 || Boolean(selectedFile)) && !disabled && !isSending && !isUploading
+  const canSubmit =
+    (text.trim().length > 0 || Boolean(selectedFile)) && !disabled && !isSending && !isUploading
 
   return (
     <div
@@ -229,17 +241,20 @@ export function ChatInput({
         <div className="mb-2 flex items-center gap-2 rounded-xl bg-black/40 p-2 border border-white/10 w-fit">
           <div className="relative h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-lg border border-white/20">
             <img src={previewUrl} alt="Preview" className="h-full w-full object-cover" />
-            <button
-              type="button"
+            <Button
+              variant="icon"
+              size="xs"
               onClick={handleRemoveSelectedFile}
-              className="absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-white hover:bg-red-600 transition-colors"
+              className="absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-white hover:bg-red-600 transition-colors p-0 border-0"
               aria-label={t('deletePhoto', 'Xóa ảnh')}
             >
               <X size={12} />
-            </button>
+            </Button>
           </div>
           <div className="flex flex-col text-xs pr-2">
-            <span className="font-medium text-white max-w-[130px] sm:max-w-[160px] truncate">{selectedFile?.name}</span>
+            <span className="font-medium text-white max-w-[130px] sm:max-w-[160px] truncate">
+              {selectedFile?.name}
+            </span>
             <span className="text-[var(--rogym-text-secondary)]">
               {((selectedFile?.size || 0) / 1024).toFixed(0)} KB
             </span>
@@ -258,34 +273,38 @@ export function ChatInput({
           disabled={disabled || isSending || isUploading}
         />
         <Tooltip content={t('uploadImage', 'Đính kèm hình ảnh')}>
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled || isSending || isUploading}
             aria-label={t('uploadImage', 'Đính kèm hình ảnh')}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
           >
             <Image size={20} />
-          </button>
+          </Button>
         </Tooltip>
 
         {/* Nút chọn Emoji */}
         <Popover open={isEmojiOpen} onOpenChange={setIsEmojiOpen}>
           <Tooltip content={t('emojiPicker', 'Biểu tượng cảm xúc')}>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
+                variant="icon"
+                size="compact"
                 disabled={disabled || isSending || isUploading}
                 aria-label={t('emojiPicker', 'Biểu tượng cảm xúc')}
                 className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none',
+                  'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0',
                   isEmojiOpen
                     ? 'text-[var(--rogym-teal)] bg-white/10'
                     : 'text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10'
                 )}
               >
                 <Smile size={20} />
-              </button>
+              </Button>
             </PopoverTrigger>
           </Tooltip>
           <PopoverContent
@@ -314,10 +333,7 @@ export function ChatInput({
           value={text}
           onChange={handleTextChange}
           onKeyDown={handleKeyDown}
-          placeholder={
-            placeholder ||
-            t('inputPlaceholder', 'Nhập tin nhắn...')
-          }
+          placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
           disabled={disabled || isSending || isUploading}
           rows={1}
           className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-[var(--rogym-text-dim)] focus:outline-none min-h-[38px] h-[38px] max-h-[120px] leading-5"
@@ -325,13 +341,15 @@ export function ChatInput({
 
         {/* Nút gửi */}
         <Tooltip content={t('send', 'Gửi')}>
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => handleSubmit()}
             disabled={!canSubmit}
             aria-label={t('send', 'Gửi')}
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0',
+              'flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 p-0 border-0',
               canSubmit
                 ? 'text-[var(--rogym-teal)] hover:text-emerald-400 hover:bg-[var(--rogym-teal)]/15 active:scale-95 cursor-pointer'
                 : 'text-white/25 cursor-not-allowed pointer-events-none'
@@ -342,7 +360,7 @@ export function ChatInput({
             ) : (
               <Send size={19} className="translate-x-[0.5px]" />
             )}
-          </button>
+          </Button>
         </Tooltip>
       </div>
     </div>

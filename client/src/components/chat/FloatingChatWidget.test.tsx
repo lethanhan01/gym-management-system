@@ -64,7 +64,7 @@ describe('FloatingChatWidget Component', () => {
     })
   })
 
-  it('renders floating bubble trigger button with unread badge', () => {
+  it('renders floating bubble trigger button with unread badge outside the button', () => {
     render(
       <MemoryRouter>
         <FloatingChatWidget />
@@ -73,7 +73,26 @@ describe('FloatingChatWidget Component', () => {
 
     const trigger = screen.getByLabelText(/mở khung trò chuyện/i)
     expect(trigger).toBeInTheDocument()
-    expect(screen.getByText('2')).toBeInTheDocument()
+
+    const badge = screen.getByText('2')
+    expect(badge).toBeInTheDocument()
+    // Verify badge is a sibling outside the button to avoid overflow:hidden clipping
+    expect(trigger.contains(badge)).toBe(false)
+    expect(badge).toHaveAttribute('aria-hidden', 'true')
+    expect(badge).toHaveClass('bg-red-500')
+    expect(badge).not.toHaveClass('animate-pulse')
+  })
+
+  it('displays 99+ when unreadTotal exceeds 99', () => {
+    useChatStore.setState({ unreadTotal: 150 })
+
+    render(
+      <MemoryRouter>
+        <FloatingChatWidget />
+      </MemoryRouter>
+    )
+
+    expect(screen.getByText('99+')).toBeInTheDocument()
   })
 
   it('opens popup card when floating trigger is clicked', async () => {

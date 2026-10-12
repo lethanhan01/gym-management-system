@@ -15,7 +15,8 @@ const isAll = args.includes('--all') || stepArg === 'all'
 
 console.log('='.repeat(80))
 console.log('🚀 RoGym Conventions Suite - Batch 4 Zero-Debt Enterprise Verification')
-console.log(`🎯 Target Phase / Step: ${isAll ? 'ALL (Comprehensive Batch 4 Verification)' : `Step ${stepArg}`}`)
+const targetStepText = isAll ? 'ALL (Comprehensive Batch 4 Verification)' : `Step ${stepArg}`
+console.log(`🎯 Target Phase / Step: ${targetStepText}`)
 console.log('='.repeat(80))
 
 const DELETED_FILES_CONFIG = [
@@ -40,10 +41,7 @@ function addResult(item, step, status, details) {
 // -------------------------------------------------------------
 // STEP 4.1: DỌN DẸP TÀI LIỆU, SỬA BROKEN LINKS & CHECK VITEST
 // -------------------------------------------------------------
-function verifyStep4_1() {
-  console.log('\n[PHASE 4.1] Đang kiểm tra dọn dẹp tài liệu thừa, broken links & test suite...')
-
-  // 1. Kiểm tra 6 files/folders cũ đã bị xóa
+function verifyDeletedFiles() {
   for (const targetPath of DELETED_FILES_CONFIG) {
     const relName = path.relative(clientRoot, targetPath)
     if (fs.existsSync(targetPath)) {
@@ -52,8 +50,9 @@ function verifyStep4_1() {
       addResult(`Deleted: ${relName}`, '4.1', 'PASS', 'Đã xóa hoàn toàn')
     }
   }
+}
 
-  // 2. Kiểm tra tính toàn vẹn tài liệu RoGym Docs qua verify-docs-integrity
+function verifyDocsIntegrityStep() {
   try {
     const docsResult = verifyDocsIntegrity()
     if (docsResult.totalErrors === 0) {
@@ -64,8 +63,9 @@ function verifyStep4_1() {
   } catch (err) {
     addResult('Docs Integrity', '4.1', 'FAIL', `Lỗi ngoại lệ khi chạy verifyFiles: ${err.message}`)
   }
+}
 
-  // 3. Kiểm tra nội dung cập nhật của CLAUDE.md & .claude/rules/ui.md
+function verifyClaudeConfig() {
   const claudeMdPath = path.join(repoRoot, 'CLAUDE.md')
   if (fs.existsSync(claudeMdPath)) {
     const claudeContent = fs.readFileSync(claudeMdPath, 'utf-8')
@@ -95,15 +95,17 @@ function verifyStep4_1() {
   } else {
     addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'File .claude/rules/ui.md không tồn tại!')
   }
+}
 
-  // 4. Kiểm tra Vitest Suite: 90 test files passed (464 unit tests)
+function verifyVitestBaseline() {
   console.log('\n⏳ Đang thực thi Vitest Suite để thẩm định Test Baseline (cwd: client)...')
   try {
+    process.env.NO_COLOR = '1'
+    process.env.FORCE_COLOR = '0'
     const testOutput = execSync('npm test', {
       cwd: clientRoot,
       encoding: 'utf-8',
       stdio: 'pipe',
-      env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
     })
     const cleanOutput = testOutput.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, '')
     const testFilesMatch = cleanOutput.match(/Test Files\s+(\d+)\s+passed\s*\((\d+)\)/i)
@@ -123,8 +125,96 @@ function verifyStep4_1() {
   }
 }
 
+function verifyStep4_1() {
+  console.log('\n[PHASE 4.1] Đang kiểm tra dọn dẹp tài liệu thừa, broken links & test suite...')
+  verifyDeletedFiles()
+  verifyDocsIntegrityStep()
+  verifyClaudeConfig()
+  verifyVitestBaseline()
+}
+
 // -------------------------------------------------------------
-// SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.2 -> 4.13)
+// STEP 4.2: TRIỆT TIÊU 42 ERRORS TẦNG DÙNG CHUNG (CORE, LAYOUTS, LIB)
+// -------------------------------------------------------------
+const PHASE_4_2_FILES = [
+  'src/components/PackagePicker.tsx',
+  'src/components/chat/ChatInput.tsx',
+  'src/components/chat/ChatWindow.tsx',
+  'src/components/chat/FloatingChatWidget.tsx',
+  'src/components/shared/NotificationBell.tsx',
+  'src/components/shared/Sidebar.tsx',
+  'src/components/staff/StaffScheduleCalendar.tsx',
+  'src/components/trainer/SessionDetailModal.tsx',
+  'src/components/ui/ConfirmDialog.tsx',
+  'src/components/workout/ExerciseSearchPicker.tsx',
+  'src/layouts/DashboardLayout.tsx',
+  'src/lib/toast.tsx',
+]
+
+function verifyStep4_2() {
+  console.log('\n[PHASE 4.2] Đang kiểm tra 42 ERRORS tầng dùng chung (12 files)...')
+
+  try {
+    const auditOutput = execSync('node scripts/audit-conventions.mjs --format=json', {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 12 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_2_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.2', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.2',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 303
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 303 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.2',
+        'PASS',
+        `Chính xác 303 errors (giảm đúng 42 errors từ 345)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.2',
+        'FAIL',
+        `Kỳ vọng 303 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra TypeScript strict
+    try {
+      execSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.2', 'PASS', '0 errors')
+    } catch (tscErr) {
+      addResult('TypeScript Type Check', '4.2', 'FAIL', 'TypeScript type-check thất bại')
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.2', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+// -------------------------------------------------------------
+// SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.3 -> 4.13)
 // -------------------------------------------------------------
 function verifyStepStub(stepName, desc) {
   if (stepArg === stepName || isAll) {
@@ -134,7 +224,7 @@ function verifyStepStub(stepName, desc) {
 
 // Kích hoạt theo tham số dòng lệnh
 if (stepArg === '4.1' || isAll) verifyStep4_1()
-if (stepArg === '4.2' || isAll) verifyStepStub('4.2', 'Triệt tiêu 42 errors Core/Layouts/Lib')
+if (stepArg === '4.2' || isAll) verifyStep4_2()
 if (stepArg === '4.3' || isAll) verifyStepStub('4.3', 'Triệt tiêu 19 errors Auth/Home/Public/Liff')
 if (stepArg === '4.4' || isAll) verifyStepStub('4.4', 'Triệt tiêu 91 errors Dev Tools/Showcase')
 if (stepArg === '4.5' || isAll) verifyStepStub('4.5', 'Triệt tiêu 48 errors Module Member')

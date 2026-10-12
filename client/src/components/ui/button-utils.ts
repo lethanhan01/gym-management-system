@@ -18,6 +18,14 @@ export function normalizeButtonSize(size: ButtonSize = 'default'): 'xs' | 'sm' |
 export function getButtonClasses({
   variant = 'primary', size = 'default', fullWidth, wide, mobileFull, truncate, className,
 }: BaseButtonProps & { className?: string }) {
+  if (variant === 'plain') {
+    return cn(
+      'bg-transparent p-0 border-0 outline-none cursor-pointer',
+      truncate && 'truncate',
+      className
+    )
+  }
+
   const isTextLink = variant.startsWith('text') || variant === 'nav-link'
   if (isTextLink) return cn(variant === 'nav-link' ? 'nav-link-underline' : 'rogym-text-link', variant === 'text-muted' && 'rogym-text-link--muted', variant === 'text-accent' && 'rogym-text-link--accent', truncate && 'rogym-btn--truncate', className)
 

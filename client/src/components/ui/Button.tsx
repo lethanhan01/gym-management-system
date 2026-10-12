@@ -22,6 +22,7 @@ export type ButtonVariant =
   | 'text-muted'
   | 'text-accent'
   | 'nav-link'
+  | 'plain'
 
 export type ButtonSize =
   | 'xs'
@@ -47,6 +48,7 @@ export interface BaseButtonProps {
   mobileFull?: boolean
   responsiveIconOnly?: boolean
   truncate?: boolean
+  'data-no-sweep'?: string | boolean
 }
 
 function getSpinnerClass(size: ButtonSize = 'default') {
@@ -164,11 +166,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       disabled,
       type,
+      'data-no-sweep': dataNoSweepProp,
       ...props
     },
     ref
   ) => {
     const isActuallyDisabled = disabled || loading
+    const resolvedDataNoSweep = variant === 'plain' ? '' : dataNoSweepProp
 
     return (
       <button
@@ -177,6 +181,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isActuallyDisabled}
         aria-busy={loading ? 'true' : undefined}
         aria-disabled={isActuallyDisabled ? 'true' : undefined}
+        data-no-sweep={resolvedDataNoSweep}
         className={getButtonClasses({
           variant,
           size,

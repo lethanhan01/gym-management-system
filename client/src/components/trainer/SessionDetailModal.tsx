@@ -16,7 +16,7 @@ import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput } from '@/components/ui'
+import { DateTimePickerInput, Button, Form } from '@/components/ui'
 import { TrainerSelect, TrainerStatusBadge } from '@/components/TrainerUI'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
@@ -198,9 +198,9 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
     )
     modalFooter = (
       <>
-        <button
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--outline-white"
+          variant="outline-white"
           onClick={() => {
             setStatusTarget(null)
             setMode('view')
@@ -209,10 +209,10 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
           disabled={updatingStatus}
         >
           {t('sessionModal.btnDiscard')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--primary"
+          variant="primary"
           onClick={() => void handleStatusUpdate()}
           disabled={updatingStatus}
         >
@@ -220,7 +220,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
           {statusTarget === 'in_progress'
             ? t('sessionModal.btnConfirmStart')
             : t('sessionModal.btnConfirmComplete')}
-        </button>
+        </Button>
       </>
     )
   } else if (mode === 'cancel') {
@@ -244,9 +244,9 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
     )
     modalFooter = (
       <>
-        <button
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--outline-white"
+          variant="outline-white"
           onClick={() => {
             setMode('view')
             setError(null)
@@ -254,10 +254,10 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
           disabled={cancelling}
         >
           {t('sessionModal.btnKeepSchedule')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--danger"
+          variant="danger"
           onClick={() => void handleCancel()}
           disabled={cancelling}
         >
@@ -267,13 +267,13 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
             <XCircle size={14} />
           )}
           {t('sessionModal.btnConfirmCancel')}
-        </button>
+        </Button>
       </>
     )
   } else if (mode === 'edit') {
     modalTitle = t('sessionModal.titleEditSession')
     modalBody = (
-      <form
+      <Form
         id="session-edit-form"
         onSubmit={(e) => void handleSaveEdit(e)}
         className="space-y-4"
@@ -322,13 +322,13 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
           {t('sessionModal.endTimePrefix')}{' '}
           {editEndTime ? toDateTimeLocalInput(editEndTime).replace('T', ' ') : t('sessionModal.endTimeUnknown')}
         </div>
-      </form>
+      </Form>
     )
     modalFooter = (
       <>
-        <button
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--outline-white"
+          variant="outline-white"
           onClick={() => {
             setMode('view')
             setError(null)
@@ -336,11 +336,11 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
           disabled={saving}
         >
           {t('sessionModal.btnCancel')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="submit"
           form="session-edit-form"
-          className="rogym-btn rogym-btn--primary"
+          variant="primary"
           disabled={
             saving ||
             !editRoomId ||
@@ -351,7 +351,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
         >
           {saving && <LoaderCircle size={14} className="animate-spin" />}
           {t('sessionModal.btnSave')}
-        </button>
+        </Button>
       </>
     )
   } else {
@@ -392,49 +392,49 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
       modalFooter = (
         <div className="flex flex-wrap gap-2">
           {canStart && (
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               onClick={() => {
                 setStatusTarget('in_progress')
                 setMode('status-confirm')
               }}
             >
               <Play size={14} /> {t('sessionModal.btnStart')}
-            </button>
+            </Button>
           )}
           {canComplete && (
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--primary"
+              variant="primary"
               onClick={() => {
                 setStatusTarget('completed')
                 setMode('status-confirm')
               }}
             >
               <CheckCircle size={14} /> {t('sessionModal.btnComplete')}
-            </button>
+            </Button>
           )}
           {editable && (
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               onClick={enterEdit}
             >
               <Pencil size={14} /> {t('sessionModal.btnEdit')}
-            </button>
+            </Button>
           )}
           {editable && (
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--danger"
+              variant="danger"
               onClick={() => {
                 setMode('cancel')
                 setError(null)
               }}
             >
               <XCircle size={14} /> {t('sessionModal.btnCancelSession')}
-            </button>
+            </Button>
           )}
         </div>
       )
@@ -460,14 +460,16 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
       >
         <div className="flex items-center justify-between border-b border-white/5 px-6 py-4">
           <h2 id="session-detail-modal-title" className="text-base font-bold text-white">{modalTitle}</h2>
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--icon rogym-btn--elevated shrink-0"
+            variant="icon"
+            size="compact"
+            className="shrink-0"
             onClick={onClose}
             aria-label={t('sessionModal.ariaClose')}
           >
             <X size={17} />
-          </button>
+          </Button>
         </div>
         <div className="p-6">{modalBody}</div>
         {modalFooter && (

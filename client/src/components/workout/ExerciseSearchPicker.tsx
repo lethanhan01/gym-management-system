@@ -153,6 +153,119 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
 
   const effectiveSelectedId = selectedExercise?.exerciseId ?? selectedExerciseId
 
+  const renderExerciseListContent = () => {
+    if (loading && exercises.length === 0) {
+      return (
+        <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
+          <Loader2 className="mb-2 h-5 w-5 animate-spin text-[var(--rogym-teal)]" />
+          <p>{t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })}</p>
+        </div>
+      )
+    }
+
+    if (exercises.length === 0) {
+      return (
+        <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
+          <Dumbbell className="mb-2 h-7 w-7 opacity-40" />
+          <p>
+            {t('plans.builder.exerciseModal.notFound', {
+              defaultValue: 'Không tìm thấy bài tập phù hợp',
+            })}
+          </p>
+        </div>
+      )
+    }
+
+    return (
+      <>
+        {exercises.map((item) => {
+          const isSelected = effectiveSelectedId === item.exerciseId
+          const mediaSrc = item.gifUrl || item.imageUrl
+
+          return (
+            <Button
+              key={item.exerciseId}
+              type="button"
+              variant="plain"
+              onClick={() => onSelectExercise(item)}
+              className={cn(
+                'group flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors duration-150',
+                isSelected
+                  ? 'border border-[var(--rogym-teal)]/60 bg-[var(--rogym-teal)]/15 text-white shadow-sm'
+                  : 'border border-transparent text-white/90 hover:border-white/10 hover:bg-white/[0.05]'
+              )}
+            >
+              {/* Thumbnail */}
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
+                {mediaSrc ? (
+                  <img
+                    src={mediaSrc}
+                    alt={item.name}
+                    className="h-full w-full object-contain bg-white p-0.5"
+                    loading="lazy"
+                  />
+                ) : (
+                  <Dumbbell size={18} className="rogym-text-dim" />
+                )}
+              </div>
+
+              {/* Title & Metadata */}
+              <div className="min-w-0 flex-1">
+                <p
+                  className={cn(
+                    'truncate text-xs font-semibold capitalize',
+                    isSelected ? 'text-[var(--rogym-teal)]' : 'text-white'
+                  )}
+                >
+                  {item.name}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] rogym-text-dim">
+                  <span>{item.targetMuscle?.name ?? item.bodyPart?.name ?? '—'}</span>
+                  {item.equipment?.name && <span> · {item.equipment.name}</span>}
+                </p>
+              </div>
+
+              {/* Selection Indicator */}
+              {isSelected && (
+                <div className="flex shrink-0 items-center gap-1 text-[var(--rogym-teal)]">
+                  <Check size={16} />
+                </div>
+              )}
+            </Button>
+          )
+        })}
+
+        {/* Load More Button */}
+        {page < totalPages && (
+          <div className="pt-2 text-center">
+            <Button
+              type="button"
+              variant="outline-white"
+              size="sm"
+              fullWidth
+              disabled={loadingMore}
+              onClick={handleLoadMore}
+              className="text-xs"
+            >
+              {loadingMore ? (
+                <>
+                  <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                  {t('plans.builder.exerciseModal.loading', {
+                    defaultValue: 'Đang tải thêm...',
+                  })}
+                </>
+              ) : (
+                t('plans.builder.exerciseModal.loadMore', {
+                  defaultValue: 'Tải thêm bài tập',
+                })
+              )}
+            </Button>
+          </div>
+        )}
+      </>
+    )
+  }
+
   return (
     <div className={cn('space-y-3', className)}>
       {/* Search & Filter Toolbar */}
@@ -213,17 +326,19 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
               })}
         </span>
         {activeFilterCount > 0 && (
-          <button
+          <Button
             type="button"
+            variant="text-accent"
+            size="compact"
             onClick={() => {
               setBodyPartId(undefined)
               setTargetMuscleId(undefined)
               setEquipmentId(undefined)
             }}
-            className="text-xs text-[var(--rogym-teal)] hover:underline"
+            className="text-xs text-[var(--rogym-teal)] hover:underline p-0 h-auto border-0"
           >
             {t('button.clearFilter', { defaultValue: 'Xóa bộ lọc' })}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -234,107 +349,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
           listMaxHeight
         )}
       >
-        {loading && exercises.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
-            <Loader2 className="mb-2 h-5 w-5 animate-spin text-[var(--rogym-teal)]" />
-            <p>{t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })}</p>
-          </div>
-        ) : exercises.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
-            <Dumbbell className="mb-2 h-7 w-7 opacity-40" />
-            <p>
-              {t('plans.builder.exerciseModal.notFound', {
-                defaultValue: 'Không tìm thấy bài tập phù hợp',
-              })}
-            </p>
-          </div>
-        ) : (
-          <>
-            {exercises.map((item) => {
-              const isSelected = effectiveSelectedId === item.exerciseId
-              const mediaSrc = item.gifUrl || item.imageUrl
-
-              return (
-                <button
-                  key={item.exerciseId}
-                  type="button"
-                  onClick={() => onSelectExercise(item)}
-                  className={cn(
-                    'group flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors duration-150',
-                    isSelected
-                      ? 'border border-[var(--rogym-teal)]/60 bg-[var(--rogym-teal)]/15 text-white shadow-sm'
-                      : 'border border-transparent text-white/90 hover:border-white/10 hover:bg-white/[0.05]'
-                  )}
-                >
-                  {/* Thumbnail */}
-                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
-                    {mediaSrc ? (
-                      <img
-                        src={mediaSrc}
-                        alt={item.name}
-                        className="h-full w-full object-contain bg-white p-0.5"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <Dumbbell size={18} className="rogym-text-dim" />
-                    )}
-                  </div>
-
-                  {/* Title & Metadata */}
-                  <div className="min-w-0 flex-1">
-                    <p
-                      className={cn(
-                        'truncate text-xs font-semibold capitalize',
-                        isSelected ? 'text-[var(--rogym-teal)]' : 'text-white'
-                      )}
-                    >
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 truncate text-[11px] rogym-text-dim">
-                      <span>{item.targetMuscle?.name ?? item.bodyPart?.name ?? '—'}</span>
-                      {item.equipment?.name && <span> · {item.equipment.name}</span>}
-                    </p>
-                  </div>
-
-                  {/* Selection Indicator */}
-                  {isSelected && (
-                    <div className="flex shrink-0 items-center gap-1 text-[var(--rogym-teal)]">
-                      <Check size={16} />
-                    </div>
-                  )}
-                </button>
-              )
-            })}
-
-            {/* Load More Button */}
-            {page < totalPages && (
-              <div className="pt-2 text-center">
-                <Button
-                  type="button"
-                  variant="outline-white"
-                  size="sm"
-                  fullWidth
-                  disabled={loadingMore}
-                  onClick={handleLoadMore}
-                  className="text-xs"
-                >
-                  {loadingMore ? (
-                    <>
-                      <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                      {t('plans.builder.exerciseModal.loading', {
-                        defaultValue: 'Đang tải thêm...',
-                      })}
-                    </>
-                  ) : (
-                    t('plans.builder.exerciseModal.loadMore', {
-                      defaultValue: 'Tải thêm bài tập',
-                    })
-                  )}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
+        {renderExerciseListContent()}
       </div>
 
       {/* Selected Exercise Preview */}

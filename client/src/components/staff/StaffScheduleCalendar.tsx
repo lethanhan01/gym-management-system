@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui'
 import {
   STAFF_SCHEDULE_SHIFTS,
   type StaffScheduleCalendarEntry,
@@ -18,7 +19,7 @@ function getMonthGrid(year: number, month: number): (number | null)[][] {
   const startOffset = firstDay === 0 ? 6 : firstDay - 1
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   const cells: (number | null)[] = [
-    ...Array(startOffset).fill(null),
+    ...new Array(startOffset).fill(null),
     ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
   ]
 
@@ -29,6 +30,16 @@ function getMonthGrid(year: number, month: number): (number | null)[][] {
     rows.push(cells.slice(index, index + 7))
   }
   return rows
+}
+
+function getDateCellTheme(selected: boolean, todayCell: boolean): string {
+  if (selected) {
+    return 'bg-[var(--rogym-teal)] text-[var(--rogym-bg-base)]'
+  }
+  if (todayCell) {
+    return 'border border-primary/50 text-[var(--rogym-teal)]'
+  }
+  return 'text-white/60 hover:text-white'
 }
 
 type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
@@ -132,25 +143,29 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
     <div className={cn('grid gap-5 lg:grid-cols-[1fr_340px]', className)}>
       <div className="rogym-card rogym-card--compact p-5">
         <div className="mb-5 flex items-center justify-between">
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => moveMonth('previous')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 p-0 border-0"
             aria-label={t('calendar.prevMonth')}
           >
             <ChevronLeft size={16} className="text-white/60" />
-          </button>
+          </Button>
           <span className="text-sm font-bold text-white">
             {monthLabel}
           </span>
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => moveMonth('next')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 p-0 border-0"
             aria-label={t('calendar.nextMonth')}
           >
             <ChevronRight size={16} className="text-white/60" />
-          </button>
+          </Button>
         </div>
 
         <div className="mb-1 grid grid-cols-7">
@@ -180,17 +195,14 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                 const selected = selectedDate === date
 
                 return (
-                  <button
+                  <Button
                     key={`date-cell-${date}`}
                     type="button"
+                    variant="plain"
                     onClick={() => onSelectedDateChange(selected ? null : date)}
                     className={cn(
                       'flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-sm transition-colors',
-                      selected
-                        ? 'bg-[var(--rogym-teal)] text-[var(--rogym-bg-base)]'
-                        : todayCell
-                          ? 'border border-[rgba(66,224,158,0.5)] text-[var(--rogym-teal)]'
-                          : 'text-white/60 hover:text-white'
+                      getDateCellTheme(selected, todayCell)
                     )}
                   >
                     <span className="text-xs font-semibold leading-none">{day}</span>
@@ -200,7 +212,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                           'rounded-full px-1.5 py-0 text-[10px] font-bold leading-5',
                           selected
                             ? 'bg-[var(--rogym-bg-base)]/20 text-[var(--rogym-bg-base)]'
-                            : 'bg-[rgba(66,224,158,0.15)] text-[var(--rogym-teal)]'
+                            : 'bg-primary/15 text-[var(--rogym-teal)]'
                         )}
                       >
                         {count}
@@ -208,7 +220,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                     ) : (
                       <span className="h-5" />
                     )}
-                  </button>
+                  </Button>
                 )
               })}
             </div>

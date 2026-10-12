@@ -40,7 +40,7 @@ export function ConfirmDialog({
       <AlertTriangle size={24} />
     </div>
   ) : (
-    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] text-[var(--rogym-teal)]">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-[var(--rogym-teal)]">
       <Info size={24} />
     </div>
   )

@@ -284,13 +284,15 @@ export function ChatWindow({
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center mb-1">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <button
+                          <Button
                             type="button"
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
+                            variant="icon"
+                            size="compact"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0 border-0"
                             aria-label={t('messageOptions', 'Tùy chọn tin nhắn')}
                           >
                             <MoreVertical size={16} />
-                          </button>
+                          </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" side="top">
                           <DropdownMenuItem
@@ -325,9 +327,10 @@ export function ChatWindow({
                     {/* Nội dung tin nhắn: Text hoặc Image */}
                     {msg.messageType === 'image' && msg.attachmentUrl ? (
                       <div className="space-y-1">
-                        <button
+                        <Button
                           type="button"
-                          className="relative overflow-hidden rounded-xl cursor-pointer group/img max-h-[300px] border border-white/10 w-full text-left p-0 bg-transparent block"
+                          variant="plain"
+                          className="relative overflow-hidden rounded-xl cursor-pointer group/img max-h-[300px] border border-white/10 w-full text-left block"
                           onClick={() => setSelectedImage(msg.attachmentUrl)}
                         >
                           <img
@@ -339,7 +342,7 @@ export function ChatWindow({
                           <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium">
                             {t('viewImage', 'Xem ảnh')}
                           </div>
-                        </button>
+                        </Button>
                         {msg.content && msg.content !== '[Hình ảnh]' && msg.content !== '[画像]' && (
                           <p className="text-sm whitespace-pre-wrap break-words mt-1 leading-relaxed">
                             {msg.content}

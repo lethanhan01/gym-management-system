@@ -136,6 +136,28 @@ function NavItems({ sections, expanded }: Readonly<{ sections: NavSection[]; exp
   )
 }
 
+function resolveNavSections({
+  role,
+  isOwnerInStaffMode,
+  memberNav,
+  trainerSections,
+  staffSections,
+  ownerSections,
+}: {
+  role?: string
+  isOwnerInStaffMode: boolean
+  memberNav: NavSection[]
+  trainerSections: NavSection[]
+  staffSections: NavSection[]
+  ownerSections: NavSection[]
+}): NavSection[] {
+  if (role === 'member') return memberNav
+  if (role === 'trainer') return trainerSections
+  if (role === 'staff' || isOwnerInStaffMode) return staffSections
+  if (role === 'owner') return ownerSections
+  return []
+}
+
 export default function Sidebar({
   isMobileOpen = false,
   onCloseMobile,
@@ -207,12 +229,12 @@ export default function Sidebar({
       { label: tMember('nav.renew'), to: '/member/subscription/renew' },
       { label: tMember('nav.history'), to: '/member/subscription/history' },
     ]
-    const subscriptionChildren =
-      hasActiveSub === false
-        ? childrenNone
-        : hasActiveSub === true
-          ? childrenActive
-          : childrenAll
+    let subscriptionChildren = childrenAll
+    if (hasActiveSub === false) {
+      subscriptionChildren = childrenNone
+    } else if (hasActiveSub === true) {
+      subscriptionChildren = childrenActive
+    }
     const memberSubTo =
       hasActiveSub === false ? '/member/subscription/setup' : '/member/subscription/current'
 
@@ -388,16 +410,14 @@ export default function Sidebar({
     },
   ]
 
-  const navSections: NavSection[] =
-    role === 'member'
-      ? memberNav
-      : role === 'trainer'
-        ? trainerSections
-        : role === 'staff' || isOwnerInStaffMode
-          ? staffSections
-          : role === 'owner'
-            ? ownerSections
-            : []
+  const navSections = resolveNavSections({
+    role,
+    isOwnerInStaffMode,
+    memberNav,
+    trainerSections,
+    staffSections,
+    ownerSections,
+  })
 
   return (
     <aside
@@ -418,7 +438,7 @@ export default function Sidebar({
             <button
               onClick={() => navigate('/owner')}
               title={!expanded ? tOwner('nav.modeBack') : undefined}
-              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-[rgba(66,224,158,0.2)] text-xs font-medium text-[var(--rogym-teal)]"
+              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-primary/20 text-xs font-medium text-[var(--rogym-teal)]"
             >
               <ArrowLeft size={14} className="shrink-0" />
               <span className="rogym-sidebar__mode-label">{tOwner('nav.modeBack')}</span>
@@ -427,7 +447,7 @@ export default function Sidebar({
             <button
               onClick={() => navigate('/staff')}
               title={!expanded ? tOwner('nav.modeOperation') : undefined}
-              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-[rgba(255,255,255,0.1)] text-xs font-medium text-[var(--rogym-text-secondary)]"
+              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-white/10 text-xs font-medium text-[var(--rogym-text-secondary)]"
             >
               <Settings size={14} className="shrink-0" />
               <span className="rogym-sidebar__mode-label">{tOwner('nav.modeOperation')}</span>

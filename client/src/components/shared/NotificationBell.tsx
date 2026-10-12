@@ -53,45 +53,54 @@ function getEffectiveRole(roles: Role[] | undefined, pathname: string): Role | u
   return roles[0]
 }
 
-function getNotificationPath(item: NotificationItem, roles: Role[] | undefined, pathname: string) {
-  const effectiveRole = getEffectiveRole(roles, pathname)
+const NOTIFICATION_PATH_HANDLERS: Record<
+  string,
+  (role: Role | undefined, item: NotificationItem) => string | null
+> = {
+  training_session: (role, item) => {
+    if (role === 'trainer') return '/trainer/sessions'
+    if (role === 'member') {
+      const sessionId = item.resourceId
+      return sessionId && /^[1-9]\d*$/.test(sessionId)
+        ? `/member/workout/sessions?sessionId=${sessionId}`
+        : '/member/workout/sessions'
+    }
+    if (role === 'staff') return '/staff/schedules'
+    if (role === 'owner') return '/owner/staff/schedules'
+    return null
+  },
+  subscription: (role) => {
+    if (role === 'member') return '/member/subscription/current'
+    if (role === 'staff') return '/staff/renewal'
+    if (role === 'owner') return '/owner/reports/transaction-invoices'
+    return null
+  },
+  payment: (role) => {
+    if (role === 'member') return '/member/subscription/history'
+    if (role === 'owner') return '/owner/reports/transaction-invoices'
+    if (role === 'staff') return '/staff/renewal'
+    return null
+  },
+  attendance_log: (role) => {
+    if (role === 'member') return '/member/attendance'
+    if (role === 'trainer') return '/trainer/students'
+    if (role === 'staff') return '/staff/attendance'
+    if (role === 'owner') return '/owner/reports/employee-performance'
+    return null
+  },
+  feedback: (role) => {
+    if (role === 'member') return '/member/feedback'
+    if (role === 'staff') return '/staff/feedback'
+    if (role === 'owner') return '/owner/feedback'
+    return null
+  },
+}
 
-  switch (item.resourceType) {
-    case 'training_session':
-      if (effectiveRole === 'trainer') return '/trainer/sessions'
-      if (effectiveRole === 'member') {
-        const sessionId = item.resourceId
-        return sessionId && /^[1-9]\d*$/.test(sessionId)
-          ? `/member/workout/sessions?sessionId=${sessionId}`
-          : '/member/workout/sessions'
-      }
-      if (effectiveRole === 'staff') return '/staff/schedules'
-      if (effectiveRole === 'owner') return '/owner/staff/schedules'
-      return null
-    case 'subscription':
-      if (effectiveRole === 'member') return '/member/subscription/current'
-      if (effectiveRole === 'staff') return '/staff/renewal'
-      if (effectiveRole === 'owner') return '/owner/reports/transaction-invoices'
-      return null
-    case 'payment':
-      if (effectiveRole === 'member') return '/member/subscription/history'
-      if (effectiveRole === 'owner') return '/owner/reports/transaction-invoices'
-      if (effectiveRole === 'staff') return '/staff/renewal'
-      return null
-    case 'attendance_log':
-      if (effectiveRole === 'member') return '/member/attendance'
-      if (effectiveRole === 'trainer') return '/trainer/students'
-      if (effectiveRole === 'staff') return '/staff/attendance'
-      if (effectiveRole === 'owner') return '/owner/reports/employee-performance'
-      return null
-    case 'feedback':
-      if (effectiveRole === 'member') return '/member/feedback'
-      if (effectiveRole === 'staff') return '/staff/feedback'
-      if (effectiveRole === 'owner') return '/owner/feedback'
-      return null
-    default:
-      return null
-  }
+function getNotificationPath(item: NotificationItem, roles: Role[] | undefined, pathname: string) {
+  if (!item.resourceType) return null
+  const effectiveRole = getEffectiveRole(roles, pathname)
+  const handler = NOTIFICATION_PATH_HANDLERS[item.resourceType]
+  return handler ? handler(effectiveRole, item) : null
 }
 
 export default function NotificationBell() {
@@ -369,7 +378,7 @@ export default function NotificationBell() {
       >
         <Bell size={18} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-[#ff5a5f] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-red-500 border-2 border-[var(--rogym-bg-base)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm">
             {countLabel}
           </span>
         )}

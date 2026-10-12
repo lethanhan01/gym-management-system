@@ -137,13 +137,14 @@ export default function DashboardLayout() {
 
   return (
     <div
-      className={`rogym-dashboard-layout min-h-screen bg-[#080e0b] ${showSidebar ? 'has-sidebar' : ''}`}
+      className={`rogym-dashboard-layout min-h-screen bg-background ${showSidebar ? 'has-sidebar' : ''}`}
     >
       {showSidebar && (
         <>
           {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
           {isSidebarOpen && (
-            <button
+            <Button
+              variant="plain"
               className="rogym-sidebar-backdrop md:hidden"
               aria-label="Đóng menu điều hướng"
               onClick={() => setIsSidebarOpen(false)}
@@ -154,7 +155,7 @@ export default function DashboardLayout() {
       )}
       <div className="flex flex-col min-h-screen">
         {/* Mobile Header Bar */}
-        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-[#080e0b]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between pointer-events-none">
+        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-background/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between pointer-events-none">
           {showSidebar ? (
             <Button
               variant="icon"

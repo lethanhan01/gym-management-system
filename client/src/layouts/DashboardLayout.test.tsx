@@ -193,4 +193,47 @@ describe('DashboardLayout subscription orchestration', () => {
 
     expect(toastMock.error).toHaveBeenCalledWith('Gói tập đã hết hạn. Đang chuyển về trang đăng ký...')
   })
+
+  it('toggles mobile sidebar drawer and closes via backdrop click', async () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+    useSubscriptionStore.setState({
+      status: 'success',
+      hasActiveSub: true,
+      errorCode: null,
+      checkedMemberId: '10',
+    })
+
+    renderLayout()
+
+    // 1. Ban đầu backdrop chưa hiển thị
+    expect(screen.queryByRole('button', { name: 'Đóng menu điều hướng' })).toBeNull()
+
+    // 2. Click nút mở menu điều hướng trên mobile header
+    const openMenuBtn = screen.getByRole('button', { name: 'Mở menu điều hướng' })
+    act(() => {
+      openMenuBtn.click()
+    })
+
+    // 3. Backdrop hiển thị với aria-label chuẩn
+    const backdrop = screen.getByRole('button', { name: 'Đóng menu điều hướng' })
+    expect(backdrop).toBeInTheDocument()
+
+    // 4. Click backdrop để đóng menu
+    act(() => {
+      backdrop.click()
+    })
+
+    // 5. Backdrop biến mất sau khi đóng
+    expect(screen.queryByRole('button', { name: 'Đóng menu điều hướng' })).toBeNull()
+  })
 })
+

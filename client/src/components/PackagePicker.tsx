@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Calendar, Check, CheckCircle2, Expand, UserCheck, UserX, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui'
 import type { Package } from '@/services/package.service'
 import { formatVnd } from '@/lib/currency'
 import { parsePackageBenefits } from '@/lib/package'
@@ -90,31 +91,37 @@ function PackageImageLightbox({
     >
       {image && (
         <div className="rogym-package-lightbox__content">
-          <button
+          <Button
             type="button"
-            className="rogym-package-lightbox__close"
+            variant="icon"
+            size="compact"
+            className="rogym-package-lightbox__close p-0 border-0"
             aria-label={t('packagePicker.lightbox.close')}
             onClick={requestClose}
           >
             <X size={20} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="rogym-package-lightbox__nav is-previous"
+            variant="icon"
+            size="compact"
+            className="rogym-package-lightbox__nav is-previous p-0 border-0"
             aria-label={t('packagePicker.lightbox.previous')}
             onClick={onPrevious}
           >
             <ArrowLeft size={22} />
-          </button>
+          </Button>
           <img key={activeIndex} src={image.src} alt={image.alt} className="rogym-package-lightbox__image" />
-          <button
+          <Button
             type="button"
-            className="rogym-package-lightbox__nav is-next"
+            variant="icon"
+            size="compact"
+            className="rogym-package-lightbox__nav is-next p-0 border-0"
             aria-label={t('packagePicker.lightbox.next')}
             onClick={onNext}
           >
             <ArrowRight size={22} />
-          </button>
+          </Button>
           <p className="rogym-package-lightbox__counter">
             {t('packagePicker.lightbox.counter', { current: displayedIndex + 1, total: images.length })}
           </p>
@@ -130,11 +137,17 @@ export function PackagePickerSkeleton() {
       {[0, 1, 2, 3].map((item) => (
         <div
           key={item}
-          className="rogym-package-picker-skeleton animate-pulse rounded-2xl bg-[rgba(15,28,22,0.6)]"
+          className="rogym-package-picker-skeleton animate-pulse rounded-2xl bg-card/60"
         />
       ))}
     </div>
   )
+}
+
+function selectedCardBehavior(): CarouselScrollBehavior {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth'
 }
 
 export function PackagePicker({
@@ -198,9 +211,6 @@ export function PackagePicker({
     })
   }, [])
 
-  function selectedCardBehavior(): CarouselScrollBehavior {
-    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  }
 
   function handlePackageSelect(packageId: string) {
     centerPackage(packageId, selectedCardBehavior())
@@ -293,7 +303,6 @@ export function PackagePicker({
           ref={galleryRef}
           className="rogym-package-gallery"
           aria-label={t('packagePicker.galleryLabel')}
-          tabIndex={0}
           onScroll={handleGalleryScroll}
         >
           {galleryEntries.map(({ item, index, clonePosition }) => {
@@ -337,11 +346,23 @@ export function PackagePicker({
                 </>
               ) : (
                 <>
-                  <button type="button" className="rogym-package-gallery__image-button" aria-label={t('packagePicker.viewImage', { name: item.name })} onClick={() => setActiveImageIndex(index)}>
+                  <Button
+                    type="button"
+                    variant="plain"
+                    className="rogym-package-gallery__image-button"
+                    aria-label={t('packagePicker.viewImage', { name: item.name })}
+                    onClick={() => setActiveImageIndex(index)}
+                  >
                     <img src={image.src} alt={image.alt} className="rogym-package-gallery__image" />
                     <span className="rogym-package-gallery__expand" aria-hidden="true"><Expand size={16} /></span>
-                  </button>
-                  <button type="button" className="rogym-package-gallery__select" aria-pressed={isSelected} onClick={() => handlePackageSelect(item.packageId)}>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="plain"
+                    className="rogym-package-gallery__select w-full text-left"
+                    aria-pressed={isSelected}
+                    onClick={() => handlePackageSelect(item.packageId)}
+                  >
                     <span className="rogym-package-gallery__heading">
                       <span className="min-w-0">
                         <span className="rogym-package-gallery__name">{item.name}</span>
@@ -354,7 +375,7 @@ export function PackagePicker({
                       {isCurrent && <span className="rogym-package-gallery__badge is-current">{t('packagePicker.currentBadge')}</span>}
                       {isSelected && <span className="rogym-package-gallery__selected"><Check size={13} /> {t('packagePicker.selected')}</span>}
                     </span>
-                  </button>
+                  </Button>
                 </>
               )}
             </li>
@@ -392,9 +413,14 @@ export function PackagePicker({
                 <div className="flex justify-between gap-8"><span>{t('packagePicker.start')}</span><span className="text-white">{formatDate(startDate)}</span></div>
                 {endDate && <div className="flex justify-between gap-8"><span>{endDateLabel}</span><span className="text-white">{formatDate(endDate)}</span></div>}
               </div>
-              <button type="button" onClick={onContinue} className="rogym-btn rogym-btn--primary justify-center sm:min-w-48">
+              <Button
+                type="button"
+                variant="primary"
+                onClick={onContinue}
+                className="justify-center sm:min-w-48"
+              >
                 {t('packagePicker.continue')} <ArrowRight size={15} />
-              </button>
+              </Button>
             </div>
           </>
         ) : <p className="py-8 text-center text-sm rogym-text-dim">{t('packagePicker.scrollToSelect')}</p>}

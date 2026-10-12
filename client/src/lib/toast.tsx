@@ -1,6 +1,7 @@
 import React from 'react'
 import { toast as sonnerToast, type ExternalToast } from 'sonner'
 import { NotificationToast, type NotificationTone } from '@/components/shared/NotificationUI'
+import { Button } from '@/components/ui'
 import { CheckCircle2, AlertCircle, Info, AlertTriangle } from 'lucide-react'
 
 function getIcon(tone: NotificationTone) {
@@ -69,17 +70,19 @@ function customToast(message: React.ReactNode, tone: NotificationTone, options?:
         icon={options?.icon || getIcon(tone)}
         action={
           options?.action ? (
-            <button
+            <Button
+              variant="text-accent"
+              size="compact"
               onClick={(e) => {
                 if (options.action?.onClick) {
                   options.action.onClick(e)
                 }
                 sonnerToast.dismiss(t)
               }}
-              className="rogym-text-link rogym-text-link--accent text-sm font-semibold"
+              className="rogym-text-link rogym-text-link--accent text-sm font-semibold h-auto p-0"
             >
               {options.action.label}
-            </button>
+            </Button>
           ) : undefined
         }
         onClose={() => {

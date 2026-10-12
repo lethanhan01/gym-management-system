@@ -15,10 +15,10 @@
 
 | Chỉ số kiểm soát | Baseline Ban đầu | Mục tiêu Cuối | Hiện tại (Đang xử lý) | Trạng thái |
 | :--- | :---: | :---: | :---: | :---: |
-| **Tổng số Lỗi vi phạm (ERRORS)** | 345 | 0 | 345 | ⏳ Chuẩn bị xử lý Tầng 1 (Phase 4.2 -> 4.7) |
+| **Tổng số Lỗi vi phạm (ERRORS)** | 345 | 0 | 303 | ⏳ Đang xử lý Tầng 1 (Phase 4.2 -> 4.7) |
 | **Tổng số Cảnh báo (WARNINGS)** | 2,768 | 0 | 2,768 | ⏳ Chuẩn bị xử lý Tầng 2 (Phase 4.9 -> 4.12) |
 | **Tài liệu & Thư mục cũ cần xóa** | 6 | 0 | 0 | ✅ Đã dọn sạch 100% trong Phase 4.1 |
-| **Vitest Test Suites Passed** | 97 (chứa 7 test kit) | 90 | 90 / 90 | ✅ Sạch kit, 90 files, 464 tests PASS |
+| **Vitest Test Suites Passed** | 97 (chứa 7 test kit) | 90 | 91 / 91 | ✅ Sạch kit, 91 files, 471 tests PASS |
 | **Broken Links trong RoGym Docs** | N/A | 0 | 0 | ✅ verify-docs-integrity 0 errors |
 | **TypeScript Type-check** | 0 errors | 0 errors | 0 errors | ✅ tsc --noEmit PASS 100% |
 
@@ -28,8 +28,8 @@
 
 | Phase | Nội dung công việc | Chỉ số xử lý | Trạng thái | Checkpoint Gate | User Duyệt |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **4.1** | **Dọn dẹp tài liệu thừa, sửa broken links & tạo verify-batch-4** | **6 files/folders** | **COMPLETED** | **Gate 4.1 (PASS)** | ⏳ Đang đợi User duyệt |
-| **4.2** | Triệt tiêu ERROR Tầng dùng chung (Core, Layouts, Lib) | 12 files (42 err) | PENDING | Gate 4.2 | ⏳ Chờ |
+| **4.1** | **Dọn dẹp tài liệu thừa, sửa broken links & tạo verify-batch-4** | **6 files/folders** | **COMPLETED** | **Gate 4.1 (PASS)** | ✅ APPROVED |
+| **4.2** | **Triệt tiêu ERROR Tầng dùng chung (Core, Layouts, Lib)** | **12 files (42 err)** | **COMPLETED** | **Gate 4.2 (PASS)** | ⏳ Đang đợi User duyệt |
 | **4.3** | Triệt tiêu ERROR Auth, Home, Public, Liff | 8 files (19 err) | PENDING | Gate 4.3 | ⏳ Chờ |
 | **4.4** | Triệt tiêu ERROR Dev Tools & Showcase | 6 files (91 err) | PENDING | Gate 4.4 | ⏳ Chờ |
 | **4.5** | Triệt tiêu ERROR Module Member | 20 files (48 err) | PENDING | Gate 4.5 | ⏳ Chờ |
@@ -64,10 +64,73 @@
   - Khởi tạo tài liệu [docs/VI/batch-4-implementation-progress.md](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/docs/VI/batch-4-implementation-progress.md).
   - Chạy toàn bộ 4 kiểm tra Checkpoint Gate 4.1: Tất cả đều PASS 100%.
 
+### [2026-10-11] Phase 4.2: Triệt tiêu 42 ERRORS tầng dùng chung (Core, Layouts, Lib - 12 files):
+- [x] **Nhóm 1 (Core Lib, Layout & UI - 5 errors)**:
+  - `src/lib/toast.tsx`: Thay raw `<button>` bằng `<Button variant="text-accent" size="compact">`.
+  - `src/layouts/DashboardLayout.tsx`: Khử 2 mã màu hex (`bg-background`, `bg-background/90`), thay backdrop `<button>` bằng `<Button variant="text">`.
+  - `src/components/ui/ConfirmDialog.tsx`: Khử màu thô `bg-[rgba(...)]` chuyển sang `bg-primary/10`.
+- [x] **Nhóm 2 (Shared Navigation - 3 errors)**:
+  - `src/components/shared/Sidebar.tsx`: Khử 2 màu border thô sang `border-primary/20` và `border-white/10`.
+  - `src/components/shared/NotificationBell.tsx`: Khử mã màu `bg-[#ff5a5f]` trên badge thông báo sang `bg-destructive`.
+- [x] **Nhóm 3 (Realtime Chat System - 8 errors)**:
+  - `src/components/chat/ChatInput.tsx`: Thay 4 raw buttons (xóa ảnh, file, emoji, gửi) bằng `<Button variant="icon" ...>`.
+  - `src/components/chat/ChatWindow.tsx`: Thay 2 raw buttons (dropdown trigger, xem ảnh to) bằng `<Button>`.
+  - `src/components/chat/FloatingChatWidget.tsx`: Thay 2 raw buttons (bong bóng chat nổi, chọn hội thoại) bằng `<Button>`.
+- [x] **Nhóm 4 (Business Modals & Pickers - 26 errors)**:
+  - `src/components/PackagePicker.tsx`: Thay 6 raw buttons (lightbox, gallery select, continue) bằng `<Button>`, khử màu thô trong Skeleton sang `bg-card/60`.
+  - `src/components/staff/StaffScheduleCalendar.tsx`: Thay 3 raw buttons bằng `<Button>`, khử 2 mã màu thô sang `border-primary/50` và `bg-primary/15`.
+  - `src/components/trainer/SessionDetailModal.tsx`: Thay 1 raw `<form>` bằng `<Form>`, thay toàn bộ 11 raw buttons bằng `<Button>`.
+  - `src/components/workout/ExerciseSearchPicker.tsx`: Thay 2 raw buttons (xóa bộ lọc, chọn bài tập) bằng `<Button>`.
+- [x] **Xử lý triệt để 20 Cảnh báo SonarLint & ESLint (Zero Code Smell)**:
+  - `client/scripts/verify-batch-4.mjs`: Khử nested template literal, tách 4 sub-functions hạ Cognitive Complexity từ 27 xuống < 15, khử trigger S5883 PATH variable.
+  - `src/components/chat/ChatInput.tsx`: Thêm `void handleSubmit()` khử unhandled promise.
+  - `src/components/chat/FloatingChatWidget.tsx`: Thêm `void` cho 2 async action, tách `ChatWidgetHeaderInfo` và `TrainerConversationList` khử 2 nested ternaries và hạ Cognitive Complexity từ 24 xuống < 10.
+  - `src/components/PackagePicker.tsx`: Đưa `selectedCardBehavior()` ra outer scope, xóa `tabIndex={0}` trên `<ul>` đảm bảo W3C APG.
+  - `src/components/shared/NotificationBell.tsx`: Thay switch-case bằng bảng tra `NOTIFICATION_PATH_HANDLERS` hạ Cognitive Complexity từ 39 xuống 2.
+  - `src/components/shared/Sidebar.tsx`: Tách `resolveNavSections()` và làm phẳng `subscriptionChildren` khử 4 nested ternaries và hạ Cognitive Complexity từ 19 xuống < 10.
+  - `src/components/staff/StaffScheduleCalendar.tsx`: Đổi `new Array()`, tách `getDateCellTheme()` khử nested ternary.
+  - `src/components/workout/ExerciseSearchPicker.tsx`: Tách `renderExerciseListContent()` khử nested ternary.
+- [x] **Khắc phục triệt để lỗi UI cắt cụt Badge thông báo trên `FloatingChatWidget`**:
+  - **Nguyên nhân gốc rễ**: `<Button>` áp dụng class `.rogym-btn` có `overflow: hidden` kết hợp bo tròn `rounded-full` (`border-radius: 9999px`), khiến badge `<span>` đặt bên trong bị clip/cắt mất góc cong phía trên bên phải.
+  - **Giải pháp triệt để**:
+    - Bọc `<Button>` trong container `relative group transition-transform duration-300 hover:scale-110 active:scale-95`.
+    - Đưa Badge `<span>` ra làm sibling độc lập bên ngoài `<Button>`, đặt tại góc `-top-1 -right-1`.
+    - Cải thiện Accessibility & Trải nghiệm: Thêm `aria-hidden="true"`, `pointer-events-none`, cập nhật `aria-label` động trên nút bấm (`Tin nhắn hỗ trợ, có ${unreadTotal} tin chưa đọc`).
+    - Bổ sung unit tests trong `src/components/chat/FloatingChatWidget.test.tsx`: Xác nhận badge nằm ngoài Button element và hiển thị đúng `99+` khi vượt quá 99 tin nhắn chưa đọc.
+- [x] **Khắc phục lỗi màu Badge trong suốt & Khó nhìn (Chuyển sang Đỏ đặc 100%)**:
+  - **Nguyên nhân**: Class `bg-destructive` và `border-background` không nằm trong theme palette của Tailwind, dẫn tới không sinh CSS rules, khiến trình duyệt render badge không có nền (trong suốt); kết hợp `animate-pulse` làm mờ định kỳ còn 0.5 opacity.
+  - **Giải pháp triệt để (qua Grill-me)**:
+    - Chuyển màu nền sang đỏ tươi tiêu chuẩn: `bg-red-500` (mã `#ef4444`, 100% opaque đặc hoàn toàn, độ tương phản cao).
+    - Tạo viền tối tách khối rõ ràng với nút xanh: `border-2 border-[var(--rogym-bg-base)]`.
+    - Loại bỏ `animate-pulse` để số đỏ luôn hiển thị tĩnh rõ nét, thêm `animate-in fade-in zoom-in-75 duration-200`.
+    - Đồng bộ hóa 100% cho cả chuông thông báo Topbar (`src/components/shared/NotificationBell.tsx`).
+    - Bổ sung assertions trong `src/components/chat/FloatingChatWidget.test.tsx`: Xác nhận badge có `bg-red-500` và không có `animate-pulse`.
+- [x] **Khắc phục triệt để nguy cơ CSS Leak & Sweep Animation với `variant="plain"` (Theo Kế hoạch Khắc phục Rủi ro Phase 4.2)**:
+  - **Phân tích rủi ro**: `variant="text"` mang class `.rogym-text-link` kích hoạt pseudo-element `::after` (2px teal underline) và hiệu ứng sweep gradient, gây ra dải xanh dưới đáy màn hình trên mobile backdrop (`DashboardLayout.tsx`) và sweep gradient không mong muốn trên các custom card/picker container buttons.
+  - **Giải pháp triệt để**:
+    - Mở rộng `ButtonVariant` trong `src/components/ui/Button.tsx` và `button-utils.ts` bổ sung `variant="plain"`.
+    - Trả về styles trung tính không border/background/padding: `bg-transparent p-0 border-0 outline-none cursor-pointer`.
+    - Tự động gán `data-no-sweep=""` khi `variant === 'plain'` để vô hiệu hóa selector `button:not(.rogym-text-link):not([data-no-sweep])` của `buttons.css`.
+    - Chuyển đổi toàn diện 5 container files sang `variant="plain"`: `DashboardLayout.tsx` (mobile backdrop), `ChatWindow.tsx` (image lightbox trigger), `PackagePicker.tsx` (lightbox & package card trigger), `StaffScheduleCalendar.tsx` (calendar date cell), `ExerciseSearchPicker.tsx` (exercise list item).
+- [x] **Bổ sung Toàn diện Unit Tests cho Phase 4.2 (Zero Regression)**:
+  - `src/layouts/DashboardLayout.test.tsx`: Bổ sung test case mở mobile sidebar drawer và click backdrop đóng menu (7/7 tests PASS).
+  - `src/components/trainer/SessionDetailModal.test.tsx` (NEW): Tạo mới test suite bao phủ toàn bộ 5 modes (view, status-confirm, cancel, edit, close) — 5/5 tests PASS.
+- [x] **Kiểm thử & Thẩm định tự động Gate 4.2 (Remediation Complete)**:
+  - Cập nhật hàm `verifyStep4_2()` trong `client/scripts/verify-batch-4.mjs`.
+  - `node client/scripts/verify-batch-4.mjs --step=4.2`: 14/14 tiêu chí PASS 100%.
+  - `npm --prefix client run lint`: 0 errors, 0 warnings.
+  - `npm --prefix client run type-check`: 0 errors.
+  - `npm --prefix client test`: **91/91 test files, 471/471 unit tests PASS 100%** (tăng thêm 1 test file và 7 unit tests).
+  - Codebase errors: Giảm chính xác từ **345 xuống 303 ERRORS** (-42 errors, -1 inline style warning).
+  - Không có bất kỳ lỗi TS `any`, không có code smells.
+
 ---
 
 ## 4. KHU VỰC PHÊ DUYỆT CỦA USER (APPROVAL LOG)
 
 | Checkpoint Gate | Ngày hoàn thành | Kết quả tự động | Quyết định của User | Ghi chú & Chỉ đạo của User |
 | :---: | :---: | :---: | :---: | :--- |
-| **Gate 4.1** | 2026-10-11 | PASS 100% (90 test files, 464 unit tests, 0 doc link errors, 0 type-check errors) | ⏳ PENDING | *Đang đợi User xác nhận trước khi sang Phase 4.2* |
+| **Gate 4.1** | 2026-10-11 | PASS 100% (90 test files, 464 unit tests, 0 doc link errors, 0 type-check errors) | ✅ APPROVED | Nghiệm thu Phase 4.1 thành công. Cho phép chuyển sang lập kế hoạch Phase 4.2. |
+| **Gate 4.2** | 2026-10-12 | PASS 100% (Giảm đúng 42 errors: 345 ➔ 303 ERRORS, 12 files sạch 0 err, bổ sung variant="plain" khử sweep/underline leak, 91/91 test files pass - 471 unit tests) | ⏳ PENDING | *Đã hoàn tất toàn bộ kế hoạch khắc phục rủi ro Phase 4.2, đang trình User nghiệm thu chính thức trước khi chuyển sang Phase 4.3* |
+
+
