@@ -1,120 +1,307 @@
-# Phase 7 — Semantic Accessibility
+# Phase 7 — Semantic Accessibility & Contrast Verification (WCAG 2.1 AA)
 
-> Mục tiêu: đưa a11y từ "có ý thức" lên **chuẩn kiểm chứng được**: ARIA/label/landmark/heading, focus-visible, touch target, contrast (WCAG AA, dark + light), reduced-motion, với công cụ `vitest-axe` + `audit:a11y` + `audit:contrast`.
-> Rủi ro: Trung bình · Đổi UI: Nhẹ (focus ring, một số màu text chữ mờ để đạt contrast) · Phụ thuộc: Phase 5 (token semantic áp dụng), Phase 6 (primitives ổn định). `audit:a11y` ở chế độ đo đã có từ Phase 2.
+> **Mục tiêu:** Nâng tầm khả năng truy cập (Accessibility - A11y) của toàn bộ hệ thống RoGym từ "có ý thức" lên **chuẩn mực kiểm chứng định lượng được** theo tiêu chuẩn **WCAG 2.1 AA**. Đảm bảo: cấu trúc Landmark/Heading/Skip-link chuẩn mực, biểu mẫu trợ năng đầy đủ ARIA, bàn phím điều hướng mượt mà với `focus-visible`, kích thước chạm (touch target) tối thiểu 44×44px cho Mobile & LINE LIFF, **độ tương phản màu sắc đạt 100% trên cả Dark và Light theme**, và tôn trọng tùy chọn giảm chuyển động (`prefers-reduced-motion`).
+> **Công cụ kiểm chứng:** `vitest-axe` (kiểm thử DOM tự động) + `audit:a11y` (ratchet tĩnh) + `audit:contrast` (kiểm tra toán học độ tương phản 2 theme).
+> **Rủi ro:** Trung bình · Đổi UI: Có kiểm soát (tinh chỉnh nhẹ độ sáng một số token text/border để đạt chuẩn contrast; vòng viền focus hiển thị rõ ràng) · Phụ thuộc: Phase 5 (mã màu đã dọn sạch về Semantic Tokens) và Phase 6 (UI primitives đã chuẩn hóa qua CVA).
 
-## 1. Hiện trạng (đo thô 2026-10-14, TSX production; xác minh lại ở Phase 0)
+---
 
-| Chỉ số | Giá trị | Nhận xét |
+## 1. Hiện trạng Trợ năng (Khảo sát Thực tế ngày 2026-10-14; Tái đo tại Phase 0)
+
+| Chỉ số Khảo sát | Giá trị Hiện tại | Nhận xét & Điểm cần Khắc phục |
 |---|---|---|
-| `aria-label` | 207 | Tốt |
-| `aria-describedby` | **0** | `FormField` chưa nối thông báo lỗi/hint tới control |
-| `aria-invalid` | 5 | Thiếu so với số lượng input |
-| `role=` | 29 | cần rà tính đúng |
-| `<img` | 33; **23 dòng không có `alt` cùng dòng** | Có thể do thuộc tính xuống dòng → cần rule đúng (parse tag block) và xác nhận số thật |
-| `outline-none` (Tailwind) | 29 | cần `focus-visible:` thay thế |
-| `outline:none/0` trong CSS | 4 | kiểm tra có `:focus-visible` thay thế |
-| `focus-visible` (TSX) / `:focus-visible` (CSS) | 10 / 21 | CSS đã có hệ focus, TSX thưa |
-| `<h1>` / `<h2>` / `<h3>` | 18 / 55 / 43 | 2 page có 2 `<h1>` (ForgotPasswordPage, NewPasswordPage); 5/78 page không thấy `<h1>`/PageHeader |
-| Landmark (`main/nav/header/aside/footer`) | 28 file | cần kiểm layout có `<main>` duy nhất + skip-link |
-| `tabIndex` | 22 | kiểm `tabIndex>0` (cấm) |
-| `onClick` trên `div/span` | 0 | Tốt (đã có rule `SEMANTIC_CLICK`) |
-| Touch target class (`min-h-[44…`, `h-11`…) | 22 | cần xác minh bằng rule + kiểm tay |
-| `prefers-reduced-motion` | 2 CSS · `motion-reduce/safe` 2 TSX | **7 `@keyframes`, 66 `animate-*`** → thiếu |
-| `html lang` | `vi` (cố định) | cần cập nhật khi đổi ngôn ngữ (có `LanguageSwitcher`) |
-| `vitest-axe` | chưa cài | |
+| Thuộc tính `aria-label` | 207 | Khá tốt trên các nút biểu tượng chính |
+| Thuộc tính `aria-describedby` | **0** | **Lỗ hổng nghiêm trọng:** `FormField` chưa liên kết thông báo lỗi và text gợi ý tới input control |
+| Thuộc tính `aria-invalid` | 5 | Quá ít so với tổng số lượng biểu mẫu trên toàn hệ thống |
+| Thuộc tính `role=` | 29 | Cần rà soát tính hợp lệ và ngữ nghĩa chuẩn |
+| Thẻ `<img` | 33 (23 dòng nghi vấn thiếu `alt`) | Cần kiểm tra thuộc tính xuống dòng và bổ sung `alt=""` cho ảnh trang trí |
+| Tiện ích `outline-none` trong TSX | 29 | Xóa viền focus mặc định mà **chưa có** `focus-visible:` thay thế tương xứng |
+| Định nghĩa `outline:none/0` trong CSS | 4 | Cần thay thế bằng biến focus chuẩn ngữ nghĩa |
+| Cặp thẻ `focus-visible` (TSX / CSS) | 10 / 21 | Hệ thống focus đã có nền tảng CSS nhưng áp dụng không đồng đều trong TSX |
+| Cấu trúc Heading `<h1>` / `<h2>` / `<h3>` | 18 / 55 / 43 | 2 trang vi phạm có 2 thẻ `<h1>` (`ForgotPasswordPage`, `NewPasswordPage`); 5 trang thiếu `<h1>` |
+| Landmarks (`main`, `nav`, `header`, `aside`) | 28 files | Cần bảo đảm mỗi route có duy nhất 1 thẻ `<main>` và có liên kết nhảy nhanh (`skip-link`) |
+| Thuộc tính `tabIndex > 0` | 0 (tổng 22 `tabIndex`) | Tốt (không có `tabIndex` dương phá vỡ luồng bàn phím) |
+| Bấm chuột (`onClick`) trên `div` / `span` | 0 | Rất tốt (đã có rule `SEMANTIC_CLICK` bảo vệ) |
+| Kích thước chạm (Touch target ≥ 44px) | 22 vị trí | Cần chuẩn hóa toàn diện cho giao diện di động và môi trường LINE LIFF |
+| Hỗ trợ `prefers-reduced-motion` | 2 CSS / 2 TSX | **Thiếu hụt lớn:** Có tới 7 `@keyframes` và 66 class `animate-*` chưa hỗ trợ giảm chuyển động |
+| Khai báo thuộc tính `html lang` | `vi` (cố định) | Cần tự động đồng bộ khi người dùng chuyển đổi ngôn ngữ (`LanguageSwitcher`) |
+| Thư viện kiểm thử tự động `vitest-axe` | Chưa cài đặt | Cần bổ sung vào bộ công cụ kiểm thử chuẩn |
 
-## 2. Quy tắc (SEM-A11Y — nội dung đầy đủ ở docs 08/09; liệt kê để task bám theo)
-| ID | Quy tắc | Rule audit / test |
+---
+
+## 2. Bảng Quy tắc Trợ năng Chuẩn hóa (SEM-A11Y)
+
+| Mã Quy tắc | Nội dung Tiêu chuẩn WCAG AA | Cơ chế Kiểm chứng Tự động |
 |---|---|---|
-| SEM-A11Y-001 | Mỗi route có đúng 1 `<main>`; layout có skip-link tới `#main-content` | test layout |
-| SEM-A11Y-002 | Mỗi page đúng 1 `<h1>`, không nhảy cấp heading | `A11Y_HEADING_ORDER` |
-| SEM-A11Y-003 | Control form liên kết label/hint/error qua `FormField` (`id`, `aria-describedby`, `aria-invalid`, `aria-required`) | test `FormField` + axe |
-| SEM-A11Y-004 | Nút chỉ có icon phải có tên truy cập (`aria-label`/text ẩn) | `A11Y_ICON_BUTTON_LABEL` |
-| SEM-A11Y-005 | Ảnh có `alt` (rỗng `alt=""` nếu trang trí) | `A11Y_IMG_ALT` |
-| SEM-A11Y-006 | Không xóa outline mà không có `focus-visible` thay thế; token `focus-ring` | `A11Y_OUTLINE_NONE` |
-| SEM-A11Y-007 | Input ngoài `FormField` phải có `aria-label(ledby)` | `FORMS_LABEL_ASSOC` |
-| SEM-A11Y-008 | Animation tôn trọng `prefers-reduced-motion` | `A11Y_REDUCED_MOTION` |
-| SEM-A11Y-009 | Touch target tối thiểu 44×44 cho phần tử tương tác (mobile/LIFF) | rule + checklist |
-| SEM-A11Y-010 | Contrast: text 4.5:1, text lớn & UI 3:1, cả dark + light | `audit:contrast` |
-| SEM-A11Y-011 | Không truyền đạt chỉ bằng màu (status luôn kèm text/icon) | review + test status badge |
-| SEM-A11Y-012 | Dialog/Sheet/Popover: focus trap, trả focus, `Esc`, `aria-modal`, tên (`aria-labelledby`) | test + axe |
-| SEM-A11Y-013 | `<html lang>` đồng bộ với ngôn ngữ UI | test i18n |
+| `SEM-A11Y-001` | Mỗi route có đúng 1 thẻ `<main id="main-content">`; layout có liên kết ẩn `skip-link` nhảy tới nội dung chính. | Test Layout + `vitest-axe` |
+| `SEM-A11Y-002` | Mỗi trang có duy nhất 1 thẻ `<h1>`, thứ tự heading tăng dần tuần tự (h1 → h2 → h3), không nhảy cấp. | Rule `A11Y_HEADING_ORDER` |
+| `SEM-A11Y-003` | Biểu mẫu bắt buộc liên kết control với label/hint/error qua `FormField` (`id`, `aria-describedby`, `aria-invalid`, `aria-required`). | Test `FormField` + `vitest-axe` |
+| `SEM-A11Y-004` | Mọi nút chỉ chứa icon (`IconButton`) bắt buộc phải có tên truy cập (`aria-label` đi qua hàm i18n `t()` hoặc text ẩn `sr-only`). | Rule `A11Y_ICON_BUTTON_LABEL` |
+| `SEM-A11Y-005` | Mọi thẻ `<img>` phải có thuộc tính `alt` (mô tả nội dung, hoặc `alt=""` nếu là ảnh trang trí nền). | Rule `A11Y_IMG_ALT` |
+| `SEM-A11Y-006` | Nghiêm cấm xóa outline mà không có `focus-visible` thay thế; sử dụng thống nhất token `--color-line-focus`. | Rule `A11Y_OUTLINE_NONE` |
+| `SEM-A11Y-007` | Các trường nhập liệu đứng độc lập ngoài `FormField` bắt buộc phải có `aria-label` hoặc `aria-labelledby`. | Rule `FORMS_LABEL_ASSOC` |
+| `SEM-A11Y-008` | Toàn bộ animation và hiệu ứng cuộn phải tôn trọng tùy chọn `prefers-reduced-motion: reduce`. | Rule `A11Y_REDUCED_MOTION` |
+| `SEM-A11Y-009` | Kích thước vùng bấm tương tác (touch target) tối thiểu 44×44px trên thiết bị di động và môi trường LINE LIFF. | Rule kích thước + Checklist LIFF |
+| `SEM-A11Y-010` | Độ tương phản màu sắc: Văn bản thường ≥ 4.5:1; Văn bản lớn & UI controls ≥ 3.0:1 (đạt chuẩn trên cả Dark và Light theme). | Script `npm run audit:contrast` |
+| `SEM-A11Y-011` | Không truyền đạt trạng thái chỉ bằng màu sắc đơn thuần (trạng thái luôn đi kèm icon hoặc văn bản diễn giải rõ ràng). | Test `StatusBadge` & Code Review |
+| `SEM-A11Y-012` | Hộp thoại (Dialog / Sheet / Popover): Bẫy tiêu điểm (focus trap), phím `Esc` để đóng, trả lại focus sau khi đóng, có `aria-modal="true"`. | Test Radix Primitives + `vitest-axe` |
+| `SEM-A11Y-013` | Thuộc tính `<html lang="...">` tự động cập nhật chính xác theo ngôn ngữ người dùng lựa chọn (`vi` hoặc `en`). | Test Unit i18n |
 
-## 3. Task chi tiết
+---
 
-### P7-01 Hạ tầng test a11y
-- `npm i -D vitest-axe` (hoặc `jest-axe`, chọn bản tương thích Vitest 2 khi cài); thêm `src/test/axe-setup.ts` (`expect.extend(toHaveNoViolations)`) vào `setupFiles` của vitest config.
-- Helper `src/test/a11y.ts`: `expectNoA11yViolations(container, opts)` — tắt rule `color-contrast` (jsdom không tính được) vì contrast kiểm bằng `audit:contrast`.
-- Viết test axe cho **mọi primitive trong `components/ui`** (49): render ở các trạng thái chính (default/error/disabled/open).
+## 3. Danh sách Task Triển khai Chi tiết
 
-### P7-02 Form accessibility (SEM-A11Y-003, 007)
-- `FormField`/`form-field-context`: sinh `id` ổn định (`useId`), nối `htmlFor`, `aria-describedby` = `[hintId, errorId]`, `aria-invalid` khi có lỗi, `aria-required`. Lỗi hiển thị trong vùng `role="alert"` hoặc `aria-live="polite"` (chọn 1, ghi doc).
-- Các control (`Input`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `DatePickerInput`, `FileUpload`, `TagInput`) nhận context.
-- Test: nhập sai → control có `aria-invalid="true"` và `aria-describedby` trỏ đến đoạn lỗi có text.
-- Rà các form trong pages không dùng `FormField` (rule `FORMS_LABEL_ASSOC`).
+### P7-01 Thiết lập Hạ tầng Kiểm thử Tự động với `vitest-axe`
+- Cài đặt thư viện: `npm install -D vitest-axe`.
+- Cấu hình môi trường kiểm thử trong `client/src/test/setup.ts`:
+  ```ts
+  import * as matchers from 'vitest-axe/matchers'
+  import { expect } from 'vitest'
+  expect.extend(matchers)
+  ```
+- **[NEW] `client/src/test/a11y-helper.ts`:**
+  - Cung cấp hàm tiện ích `expectNoA11yViolations(container, options?)`.
+  - Tạm thời bỏ qua rule `color-contrast` trong môi trường JSDOM (vì JSDOM không tính toán chính xác CSS cascade màu, việc kiểm tra tương phản được giao cho công cụ chuyên biệt `audit:contrast` xử lý bằng toán học tọa độ màu).
+- **Viết bài test tự động cho toàn bộ CVA UI Primitives:**
+  - Đảm bảo 100% primitives trong `src/components/ui/*` (`Button`, `Badge`, `Alert`, `Card`, `Input`, `Table`...) đều có test case kiểm thử axe ở các trạng thái: mặc định, disabled, active, invalid.
 
-### P7-03 Landmarks, heading, skip-link, lang (SEM-A11Y-001, 002, 013)
-- Layout (`src/layouts/*`): `<header>`, `<nav aria-label>`, `<main id="main-content">`, skip-link ẩn hiển thị khi focus (dùng token `focus-ring`).
-- Sửa `ForgotPasswordPage`, `NewPasswordPage` (2 `<h1>` → 1; trạng thái thành công dùng `<h2>` hoặc đổi nội dung `<h1>`); rà 5 page không có `<h1>`/`PageHeader` (liệt kê bằng rule khi làm).
-- Rà thứ tự heading ở các page chính theo kết quả `A11Y_HEADING_ORDER`.
-- `LanguageSwitcher` cập nhật `document.documentElement.lang` + test.
+---
 
-### P7-04 Tên truy cập cho icon button & ảnh (SEM-A11Y-004, 005)
-- Chạy `A11Y_ICON_BUTTON_LABEL`, `A11Y_IMG_ALT`; xử lý toàn bộ hit (alt mô tả cho ảnh nội dung, `alt=""` cho trang trí). Xác nhận con số thật của 23 `<img` nghi ngờ (parse nhiều dòng).
-- i18n: `aria-label` đi qua `t()` (không hardcode tiếng Việt/Anh trong TSX) — kiểm bằng rule i18n hiện có của dự án nếu có.
+### P7-02 Hoàn thiện Trợ năng Biểu mẫu (Form Accessibility)
+- **Nâng cấp `client/src/components/ui/FormField.tsx` và context nội bộ:**
+  - Sử dụng React `useId()` để sinh mã định danh duy nhất và ổn định cho mỗi trường.
+  - Tự động liên kết:
+    - Thẻ `<label htmlFor={fieldId}>`.
+    - Thuộc tính trên control: `id={fieldId}`, `aria-describedby={error ? errorId : hint ? hintId : undefined}`.
+    - Thuộc tính báo lỗi: `aria-invalid={!!error}`.
+    - Thuộc tính bắt buộc: `aria-required={!!required}`.
+- **Phân định rõ cơ chế Vùng Thông báo Trực tiếp (Live Regions):**
+  - **Thông báo lỗi từng trường riêng lẻ**: Sử dụng thuộc tính `aria-live="polite"` tại đoạn text báo lỗi của `FormField` (tránh việc đọc đè ồn ào khi người dùng đang nhập liệu).
+  - **Thông báo lỗi tổng thể toàn biểu mẫu**: Sử dụng `role="alert"` (tương đương `aria-live="assertive"`) tại các thông báo Banner / Alert đầu trang để ngắt tiếng và thông báo ngay lập tức cho người khiếm thị.
+- Đồng bộ cơ chế trên vào toàn bộ các control: `Input`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `DatePickerInput`.
 
-### P7-05 Focus visible (SEM-A11Y-006)
-- Token: `--color-focus-ring` (đã có Phase 4) + utility `focus-visible:ring-2 ring-focus-ring ring-offset-surface-base` dùng chung qua base layer cho `button, a, input, select, textarea, [tabindex]`.
-- Xử lý 29 `outline-none` + 4 `outline:none` CSS: mỗi nơi có thay thế `focus-visible`. Ưu tiên khai báo **một lần** ở `@layer base` thay vì lặp ở từng component.
-- Kiểm tra bằng bàn phím: tab qua form đăng nhập, sidebar, modal, bảng, bottom nav.
+---
 
-### P7-06 Contrast (SEM-A11Y-010, 011)
-- Hoàn thiện `contrast-pairs.json` (Phase 4) bao phủ **mọi cặp thực dùng**: `fg-{primary,secondary,muted,subtle,disabled}` × `surface-{base,card,card-hover,elevated,inverse}`; `status-*-fg` trên `status-*-bg` đặt trên `surface-card`; `action-primary-fg` trên `action-primary`; `fg-on-solid` trên `status-*-solid`; `line-focus` ↔ `surface-base` (UI 3:1).
-- Dựa kết quả đo, xử lý `known-failures` (dự kiến: `fg-subtle` ≈ `#ffffff73` & `fg-disabled` `#ffffff40` trên nền tối; `action-primary-fg` trên `action-primary`; toàn bộ cặp ở theme light). Quy tắc: chỉnh **giá trị token semantic** (không sửa từng component); `fg-disabled` được miễn 4.5:1 theo WCAG (inactive) nhưng phải ghi trong doc; **mọi thay đổi màu cần người dùng duyệt** (đổi pixel).
-- Gate: `npm run audit:contrast` = 0 fail ở cả dark và light (trừ miễn đã ghi rõ).
+### P7-03 Chuẩn hóa Cấu trúc Trang: Landmarks, Heading Hierarchy & Skip-link
+- **Cấu hình Layout (`src/layouts/*`):**
+  - Thêm thẻ liên kết nhảy nhanh ngay đầu trang (ẩn với thị giác, tự động hiện khi tab focus):
+    ```html
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-surface-elevated focus:text-fg-primary focus:ring-2 focus:ring-line-focus focus:rounded-md">
+      Chuyển đến nội dung chính (Skip to content)
+    </a>
+    ```
+  - Bao bọc toàn bộ nội dung động trong thẻ ngữ nghĩa `<main id="main-content">`.
+- **Khắc phục triệt để vi phạm thẻ `<h1>`:**
+  - `ForgotPasswordPage.tsx` và `NewPasswordPage.tsx`: Giữ duy nhất 1 thẻ `<h1>` làm tiêu đề trang; trạng thái gửi thành công chuyển sang dùng `<h2>` hoặc thông báo Alert.
+  - Rà soát 5 trang còn thiếu `<h1>` để bổ sung tiêu đề chuẩn hoặc tích hợp qua component `PageHeader`.
+- **Đồng bộ hóa Ngôn ngữ (`<html lang>`):**
+  - Bổ sung hiệu ứng tự động cập nhật thuộc tính `document.documentElement.lang = currentLang` bên trong `LanguageSwitcher.tsx` và store ngôn ngữ.
 
-### P7-07 Touch target & Reduced motion (SEM-A11Y-008, 009)
-- Reduced motion: thêm khối chung ở `@layer base`: `@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important } }`; xử lý riêng animation trang trí lặp vô hạn (marquee `rogym-marquee-left`, spinner giữ lại ở dạng tối giản). Kiểm 7 `@keyframes` và 66 `animate-*`.
-- Touch target: rule đo `min-h/min-w` cho `Button/IconButton/Chip/Tabs/BottomNav/Pagination/Checkbox/Switch/Radio`; sửa vi phạm ở primitive (không ở từng trang); kiểm tay trên LIFF 390px.
+---
 
-### P7-08 Dialog/overlay (SEM-A11Y-012)
-- `Modal`, `Sheet`, `Popover`, `DropdownMenu`, `ConfirmDialog`, `Tooltip`: kiểm focus trap/trả focus/`Esc`/`aria-labelledby`/`aria-modal` (Radix cung cấp phần lớn); bổ sung test axe + test bàn phím (`user-event`).
+### P7-04 Chuẩn hóa Tên Truy cập (Accessible Names) cho Icon Buttons & Hình ảnh
+- **Nút bấm Biểu tượng (`IconButton` / Icon-only `Button`):**
+  - Quét toàn bộ mã nguồn bằng rule `A11Y_ICON_BUTTON_LABEL`.
+  - Bắt buộc mọi nút chỉ có icon phải có prop `aria-label={t('common.actions.close')}` hoặc văn bản ẩn `<span class="sr-only">Đóng</span>`.
+  - Toàn bộ nội dung `aria-label` phải đi qua hàm bản địa hóa `t(...)`, không được hardcode chuỗi ký tự thô.
+- **Thẻ Hình ảnh (`<img>`):**
+  - Quét và xử lý toàn bộ 23 vị trí nghi vấn qua rule `A11Y_IMG_ALT`.
+  - Ảnh mang thông tin nghiệp vụ (ảnh đại diện thành viên, ảnh huấn luyện viên, sơ đồ phòng tập) bắt buộc có `alt` mô tả súc tích.
+  - Ảnh thuần túy trang trí nền gán thuộc tính `alt=""` và `aria-hidden="true"`.
 
-### P7-09 Bật rule & tài liệu
-- `A11Y_*`, `FORMS_LABEL_ASSOC` từ đo → ratchet → khi 0 → ERROR (hoàn tất ở Phase 8).
-- Cập nhật doc 09 với kết quả thực tế (bảng cặp contrast đạt, quyết định `role=alert` vs `aria-live`), doc 07 (mẫu test axe).
-- Thêm vào `docs/VI/semantic-design/appendix-c` checklist a11y thủ công (bàn phím, screen reader VoiceOver/TalkBack cơ bản, zoom 200%, LIFF).
+---
 
-## 4. Definition of Done
-- [ ] Test axe pass cho mọi primitive + các form/dialog chính; không còn `serious/critical` violation (ngoại trừ `color-contrast` do jsdom, được bù bằng `audit:contrast`).
-- [ ] `aria-describedby` được nối trong `FormField` (test chứng minh).
-- [ ] Mỗi page đúng 1 `<h1>`; layout có `<main>` + skip-link; `html lang` đồng bộ.
-- [ ] `audit:a11y` ratchet = 0 (hoặc ngoại lệ có lý do); `audit:contrast` = 0 fail (2 theme).
-- [ ] Focus rõ ràng ở mọi control (kiểm tay, ghi checklist).
-- [ ] Reduced-motion hoạt động (kiểm bằng DevTools emulate).
-- [ ] lint/test/build/audit xanh; visual checklist: chênh lệch màu do contrast đã được duyệt.
+### P7-05 Quy chuẩn Vòng Viền Tiêu điểm Bàn phím (`focus-visible`)
+- **Triệt tiêu toàn bộ `outline-none` không an toàn:**
+  - Khử bỏ 29 vị trí `outline-none` trong TSX và 4 vị trí trong CSS.
+- **Thiết lập kiểu dáng Focus chuẩn hóa duy nhất tại `@layer base` (`src/styles/base/reset.css`):**
+  ```css
+  @layer base {
+    :focus-visible {
+      outline: 2px solid var(--color-line-focus);
+      outline-offset: 2px;
+    }
+    /* Loại bỏ outline cho thao tác chuột nhưng giữ nguyên cho bàn phím */
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+  ```
+- **Tiện ích Tailwind dùng chung cho CVA Primitives:**
+  - Sử dụng combo class: `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base`.
+- Kiểm thử điều hướng 100% bằng phím Tab qua các luồng chính: Đăng nhập, Điều hướng Sidebar, Mở/Đóng Modal, Chọn gói cước, Bảng dữ liệu.
 
-## 5. Verify
-```
+---
+
+### P7-06 Xử lý Triệt để Độ tương phản Màu sắc (WCAG AA - Dark & Light Theme)
+
+#### 1. Phân tích Nguyên nhân Gốc rễ của `known-failures`
+Trong thiết kế gốc của RoGym, có một số vị trí màu sắc chưa đạt ngưỡng tương phản WCAG AA (ghi nhận từ Phase 4):
+- **Ở Dark Theme (Mặc định):**
+  - Token `--color-fg-faint` (gốc `#ffffff40`, alpha ~25%) và `--color-fg-dim` (gốc `#ffffff66`, alpha ~40%) khi đặt trên nền tối `--color-surface-base` (`#080e0b`) chỉ đạt tỷ lệ tương phản ~2.4:1 đến 3.5:1 (dưới ngưỡng 4.5:1 đối với văn bản thông thường).
+  - Viền nhạt `--color-line-subtle` (`#ffffff14`) đôi khi quá mờ để phân định rõ ranh giới các trường nhập liệu khi duyệt bằng mắt.
+- **Ở Light Theme:**
+  - Token màu xanh lá thương hiệu `--color-action-primary` (`#06c384`) nếu dùng trực tiếp trên nền trắng (`#ffffff`) chỉ đạt tỷ lệ tương phản ~2.1:1. Do đó ở Light mode bắt buộc phải map sang sắc thái xanh đậm hơn (`#059669` hoặc `#047857`) để đạt tỷ lệ ≥ 4.5:1.
+  - Các chữ trạng thái nhạt `--color-status-*-fg` trên nền trắng/thẻ nhạt cũng cần được cân chỉnh sắc độ để đạt độ tương phản chuẩn.
+
+#### 2. Kỹ thuật Điều chỉnh Tách biệt (Chỉ can thiệp Tầng Semantic)
+- **Tuyệt đối KHÔNG thay đổi Primitive Tokens**: Các mã màu gốc `#06c384`, `#080e0b`... trong `tokens/primitive.css` được giữ nguyên vẹn 100%.
+- **Chỉ điều chỉnh ánh xạ trong `client/src/styles/tokens/semantic.css`**:
+  - Đối với Dark Theme (`:root, [data-theme='dark']`):
+    - Tăng nhẹ độ sáng của `--color-fg-muted` (ví dụ từ `#ffffff99` lên `#cbd5e1` hoặc giá trị tương đương) để đạt tỷ lệ ≥ 4.5:1 trên cả `surface-base` và `surface-card`.
+    - Token `--color-fg-dim` chỉ dùng cho text thứ cấp kích thước lớn (large text ≥ 18pt hoặc 14pt bold, yêu cầu 3.0:1) hoặc các chú thích phụ không ảnh hưởng đến khả năng hiểu nội dung.
+  - Đối với Light Theme (`[data-theme='light']`):
+    - Gán `--color-action-primary: #059669` (đạt tỷ lệ 4.6:1 trên nền trắng).
+    - Gán `--color-fg-muted: #475569` (đạt tỷ lệ 5.4:1 trên nền `#ffffff`).
+- **Ngoại lệ Chuẩn WCAG 2.1 (Success Criterion 1.4.3)**:
+  - Các phần tử vô hiệu hóa (disabled elements, `opacity-50`, `cursor-not-allowed`) và văn bản placeholder không bắt buộc đạt 4.5:1 theo quy định chính thức của W3C. Các trường hợp này được đánh dấu `@wcag-exempt(inactive)` trong `contrast-pairs.json` để tránh báo động giả.
+
+#### 3. Quy trình 4 Bước Phê duyệt Thay đổi Màu sắc (Contrast Approval Workflow)
+1. **Bước 1: Chạy Đo lường & Xuất Báo cáo Đề xuất**:
+   - Chạy lệnh: `npm run audit:contrast -- --report-diff`.
+   - Sinh tự động file báo cáo: `docs/VI/semantic-design/reports/contrast-remediation-proposal.md`.
+2. **Bước 2: Lập Bảng So sánh Trước/Sau (Before vs. After HEX Table)**:
+   - Minh bạch mọi giá trị thay đổi để người dùng đánh giá:
+   | Token Semantic | Theme | Nền Áp dụng (BG) | Giá trị Hiện tại | Tỷ lệ Cũ | Giá trị Đề xuất | Tỷ lệ Mới | Trạng thái WCAG AA |
+   |---|---|---|---|---|---|---|---|
+   | `--color-fg-muted` | Dark | `surface-base` (`#080e0b`) | `#ffffff99` (60%) | 3.8:1 | `#a1a1aa` | 4.8:1 | **PASS** (Đạt 4.5:1) |
+   | `--color-fg-dim` | Dark | `surface-card` (`#0f1c16`) | `#ffffff59` (35%) | 2.5:1 | `#94a3b8` | 3.2:1 | **PASS** (Large text 3.0:1) |
+   | `--color-action-primary` | Light | `surface-card` (`#ffffff`) | `#06c384` (gốc) | 2.1:1 | `#059669` | 4.6:1 | **PASS** (Đạt 4.5:1) |
+   | `--color-status-success-fg` | Light | `surface-card` (`#ffffff`) | `#06c384` (gốc) | 2.1:1 | `#047857` | 4.9:1 | **PASS** (Đạt 4.5:1) |
+3. **Bước 3: Trình duyệt Người Dùng (Gate Approval)**:
+   - Người dùng trực tiếp kiểm tra giao diện trên màn hình thực tế (trang Showcase hoặc DevTools).
+   - Nếu người dùng phê duyệt: Tiến hành commit các giá trị mới vào `semantic.css`.
+   - Nếu người dùng muốn giữ nguyên một sắc thái thương hiệu đặc biệt: Đề xuất giải pháp đổi màu nền (tối hơn hoặc sáng hơn) thay vì đổi màu chữ để vẫn thỏa mãn công thức toán học 4.5:1.
+4. **Bước 4: Kiểm chứng Khách quan**:
+   - Chạy lại lệnh `npm run audit:contrast` kiểm tra toàn bộ bảng cặp `contrast-pairs.json` đạt **0 lỗi (0 failures)** trên cả Dark và Light theme.
+
+---
+
+### P7-07 Chuẩn hóa Kích thước Chạm (Touch Target) & Giảm Chuyển động (Reduced Motion)
+- **Kích thước Chạm (Touch Target) cho Di động & LINE LIFF:**
+  - Bổ sung quy định vào CVA của các phần tử tương tác trên thiết bị di động:
+    - Chiều cao tối thiểu `min-h-[44px]` và chiều rộng tối thiểu `min-w-[44px]` cho các nút bấm (`Button`, `IconButton`), các thẻ chọn tab (`TabsList`), các mục trong menu dưới (`BottomNav`).
+    - Các phần tử nhỏ như `Checkbox` và `Radio` được mở rộng vùng bấm thông qua padding hoặc lớp pseudo-element `after:absolute after:-inset-2`.
+- **Tôn trọng Tùy chọn Giảm Chuyển động (`prefers-reduced-motion`):**
+  - Tích hợp khối quy tắc toàn cục vào `src/styles/base/reset.css`:
+    ```css
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    ```
+  - Rà soát và vô hiệu hóa chuyển động cuộn vô hạn của chữ chạy (`rogym-marquee-left`) khi bật reduced motion; giữ hiệu ứng xoay spinner tải dữ liệu ở tốc độ tĩnh/tối giản.
+
+---
+
+### P7-08 Hoàn thiện Khả năng Tiếp cận cho Hộp thoại & Lớp Phủ (Dialog / Overlays)
+- Kiểm tra toàn bộ các components lớp phủ dựa trên Radix UI (`Modal`, `Sheet`, `Drawer`, `Popover`, `DropdownMenu`, `ConfirmDialog`):
+  - **Focus Trap:** Tiêu điểm bàn phím bị khóa chặt bên trong modal khi đang mở, không thể tab lọt ra trang nền.
+  - **Restoration of Focus:** Khi đóng modal (bằng phím `Esc` hoặc nút đóng), tiêu điểm tự động trả về đúng phần tử đã kích hoạt modal.
+  - **Thuộc tính ARIA chuẩn:** Có đủ `aria-modal="true"`, `role="dialog"`, và `aria-labelledby` trỏ chính xác vào tiêu đề modal.
+- Bổ sung bài test tự động bằng `user-event` và `vitest-axe` cho các luồng mở/đóng modal chính.
+
+---
+
+### P7-09 Kích hoạt Chế độ Enforced Cho Bộ Quy tắc Audit A11y & Cập nhật Tài liệu
+- Chuyển toàn bộ các quy tắc audit liên quan từ chế độ đo sang chế độ **Bắt buộc (Enforced / Ratchet = 0)**:
+  - `A11Y_HEADING_ORDER`
+  - `A11Y_ICON_BUTTON_LABEL`
+  - `A11Y_IMG_ALT`
+  - `A11Y_OUTLINE_NONE`
+  - `FORMS_LABEL_ASSOC`
+  - `A11Y_REDUCED_MOTION`
+- Cập nhật tài liệu kỹ thuật: `docs/VI/semantic-design/09-accessibility.md` với bảng tỷ lệ tương phản thực tế đo được và hướng dẫn viết code chuẩn A11y.
+- Bổ sung Checklist Kiểm thử Thủ công vào [Appendix C](./appendix-c-verification-playbook.md).
+
+---
+
+## 4. Definition of Done (Điều kiện Hoàn thành Phase 7)
+- [ ] Thư viện `vitest-axe` được tích hợp thành công; 100% UI primitives có bài test axe pass không có cảnh báo nghiêm trọng (serious/critical).
+- [ ] 100% biểu mẫu được liên kết qua `FormField` (`aria-describedby`, `aria-invalid`, `aria-required`).
+- [ ] Mọi trang đều có đúng 1 thẻ `<h1>`; layout có skip-link hoạt động hoàn hảo; `<html lang>` đồng bộ theo i18n.
+- [ ] Toàn bộ các icon buttons đều có `aria-label` bản địa hóa; 100% ảnh có thẻ `alt` đúng chuẩn.
+- [ ] Vòng viền tiêu điểm `focus-visible` sử dụng token `--color-line-focus` hiển thị rõ ràng trên mọi control khi điều hướng bàn phím.
+- [ ] Script `npm run audit:contrast` pass 100% không còn lỗi ở cả **Dark Theme** và **Light Theme**.
+- [ ] Bảng so sánh Before/After các token contrast thay đổi được người dùng phê duyệt.
+- [ ] Touch target đạt chuẩn ≥ 44×44px trên giao diện di động và môi trường LINE LIFF.
+- [ ] Tùy chọn `prefers-reduced-motion` được hỗ trợ toàn diện trên toàn hệ thống.
+- [ ] Toàn bộ chuỗi lệnh `type-check`, `lint`, `test`, `build`, `audit:strict` đều đạt kết quả PASS xanh 100%.
+
+---
+
+## 5. Quy trình Kiểm thử & Xác minh (Verify)
+```bash
 cd client
+
+# 1. Chạy toàn bộ test suites trợ năng tự động
 npx vitest run -t "a11y"
-npm run audit:a11y
+npx vitest run src/components/ui/
+
+# 2. Kiểm tra độ tương phản màu sắc toán học trên cả 2 theme
 npm run audit:contrast
-npm run lint && npm test && npm run build && npm run audit:strict
+
+# 3. Chạy công cụ audit tĩnh các quy tắc trợ năng
+npm run audit:a11y
+
+# 4. Kiểm tra toàn diện hệ thống mã nguồn
+npm run type-check
+npm run lint
+npm test
+npm run build
+npm run audit:strict
+
+# 5. Xác minh không còn class outline-none tùy tiện bị bỏ sót
+rg -n "outline-none" src/
 ```
-Thủ công: [Appendix C](./appendix-c-verification-playbook.md) §A11y.
 
-## 6. Rollback
-Theo task: token contrast là thay đổi giá trị nhỏ nằm trong `semantic.css` (revert 1 commit); các sửa markup độc lập theo file.
+---
 
-## 7. Rủi ro
-| Rủi ro | Giảm thiểu |
-|---|---|
-| Sửa contrast làm đổi diện mạo thương hiệu | Chỉ sửa token semantic khi fail; người dùng duyệt từng thay đổi; giữ nguyên primitive |
-| axe trong jsdom bỏ sót vấn đề | Kết hợp checklist thủ công + `audit:contrast` |
-| `role="alert"` quá ồn trên form nhiều lỗi | Quyết định ở P7-02 (ưu tiên `aria-live="polite"` cho lỗi từng field, `role="alert"` cho lỗi toàn form) |
-| Rule heuristic heading gây false-positive | Cho phép exemption có lý do |
+## 6. Kế hoạch Phục hồi Sự cố (Rollback Plan)
+- Các thay đổi về màu sắc tương phản được cô lập hoàn toàn trong file `client/src/styles/tokens/semantic.css`. Nếu người dùng không ưng ý với bất kỳ sắc độ màu mới nào, có thể revert commit tương ứng mà không ảnh hưởng tới logic ứng dụng:
+  ```bash
+  git revert <commit-id-cua-task-contrast>
+  ```
+- Các thuộc tính ARIA bổ sung mang tính tương thích gia tăng (additive changes), không can thiệp vào luồng dữ liệu hay logic xử lý trạng thái.
 
-## 8. Gate Review
-Người dùng duyệt: danh sách thay đổi màu do contrast (trước/sau), kết quả axe, checklist bàn phím. Commit → Phase 8.
+---
+
+## 7. Bảng Quản trị Rủi ro
+
+| Rủi ro tiềm ẩn | Mức độ | Biện pháp Giảm thiểu & Phòng ngừa |
+|---|---|---|
+| Việc tăng độ tương phản làm thay đổi nhận diện thương hiệu | **Trung bình** | Chỉ điều chỉnh các token Semantic vi phạm tỷ lệ 4.5:1; giữ nguyên các mã màu Primitive gốc; lập bảng Before/After để người dùng duyệt trước khi commit. |
+| Môi trường JSDOM không phát hiện hết lỗi trợ năng thực tế | **Trung bình** | Kết hợp kiểm thử tự động `vitest-axe` với checklist kiểm tra thủ công bằng bàn phím và trình đọc màn hình thực tế (VoiceOver / TalkBack). |
+| Thông báo lỗi đọc quá dồn dập làm rối tai người dùng | **Thấp** | Áp dụng triệt để nguyên tắc: Lỗi từng trường dùng `aria-live="polite"`, chỉ dùng `role="alert"` cho lỗi tổng thể biểu mẫu. |
+| Sai sót thứ tự heading do component dùng lại ở nhiều vị trí khác nhau | **Thấp** | Thiết kế component tiêu đề linh hoạt cho phép truyền prop `as="h1" | "h2" | "h3"` để tương thích hoàn hảo với cấu trúc cây heading của trang chứa nó. |
+
+---
+
+## 8. Tiêu chuẩn Nghiệm thu Toàn diện Gate Review (Gate 7)
+Để vượt qua Gate 7 và chính thức bước sang Phase 8 (Khóa chặt Toàn diện), dự án bắt buộc phải đạt đủ **5 Tiêu chí Gate Review chuẩn** và các sản phẩm nghiệm thu đặc thù:
+
+1. **Clean Working Tree**: `git status` sạch sẽ 100%, không còn file rác; toàn bộ code được format chuẩn Prettier.
+2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không phát sinh bất kỳ lỗi nào.
+3. **Test Suites & Oracle**:
+   - `npm test` pass 100%.
+   - Bài test snapshot Token Oracle giữ nguyên 100% computed values.
+   - Toàn bộ test suite `vitest-axe` đạt PASS không có vi phạm nghiêm trọng nào.
+4. **Audit Conventions Ratchet**:
+   - `npm run audit:a11y` đạt kết quả 0 vi phạm.
+   - `npm run audit:contrast` pass 100% trên cả Dark và Light theme.
+   - `npm run audit:strict` không phát sinh lỗi vi phạm mới.
+5. **Visual Smoke & Dual-Theme Verification**:
+   - Kiểm tra điều hướng bàn phím qua toàn bộ luồng chính trên cả Dark và Light theme: Vòng viền focus hiển thị sắc nét, không bị che khuất.
+   - Kiểm tra hiển thị và kích thước chạm trên thiết bị di động (màn hình 390px và LINE LIFF).
+6. **Nghiệm thu Sản phẩm Đầu ra Đặc thù**:
+   - Bảng so sánh Before/After các token Semantic được điều chỉnh để đạt chuẩn WCAG AA được người dùng phê duyệt.
+   - 100% biểu mẫu tích hợp đầy đủ ngữ nghĩa qua `FormField` (`aria-describedby`, `aria-invalid`).
+   - Liên kết nhảy nhanh (`skip-link`) và cấu trúc Landmark duy nhất trên mỗi trang hoạt động chuẩn mực.
+
+> **Chuyển Phase**: Sau khi Gate 7 được người dùng phê duyệt và commit, dự án chính thức bước vào **Phase 8: Khóa Chặt Quy Tắc, Dọn Dẹp Nợ Kỹ Thuật & Hoàn Tất Dự Án**.

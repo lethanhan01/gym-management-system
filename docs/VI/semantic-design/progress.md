@@ -1,25 +1,34 @@
 # Tiến Độ Triển Khai — Semantic Design
 
 > Cập nhật sau **mỗi Gate Review** (người dùng tự commit + duyệt). Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong. Task ID khớp từng `phase-*.md`.
+>
+> **5 Tiêu chí Gate Review chuẩn (bắt buộc trước khi đánh dấu [x] Gate duyệt):**
+> 1. *Clean Working Tree*: `git status` sạch, code được định dạng chuẩn Prettier.
+> 2. *TypeScript & Build*: `npm run type-check` và `npm run build` thành công 100% không cảnh báo lỗi type.
+> 3. *Test Suites & Oracle*: `npm test` pass toàn bộ; test snapshot token computed giữ nguyên giá trị không sai lệch.
+> 4. *Audit Conventions*: `npm run audit:strict` không tăng số lượng vi phạm mới so với baseline của phase.
+> 5. *Visual Smoke & Playbook Verification*: Đạt checklist nghiệm thu thị giác theo [Appendix C](./appendix-c-verification-playbook.md) được người dùng xác nhận đạt.
 
 ## Trạng thái tổng
 
-| Phase | Tên | Trạng thái | Gate duyệt | Commit |
-|---|---|---|---|---|
-| 0 | Baseline & Đo đạc | Chưa bắt đầu | – | – |
-| 1 | Tài liệu Semantic | Chưa bắt đầu | – | – |
-| 2 | Refactor Audit | Chưa bắt đầu | – | – |
-| 3 | Tailwind v4 | Chưa bắt đầu | – | – |
-| 4 | Semantic Tokens | Chưa bắt đầu | – | – |
-| 5 | Migrate CSS/Token | Chưa bắt đầu | – | – |
-| 6 | Semantic Props | Chưa bắt đầu | – | – |
-| 7 | A11y | Chưa bắt đầu | – | – |
-| 8 | Khóa chặt | Chưa bắt đầu | – | – |
+| Phase | Tên | Trạng thái | Gate duyệt | Commit | Phụ thuộc trực tiếp |
+|---|---|---|---|---|---|
+| 0 | Baseline & Đo đạc | Chưa bắt đầu | – | – | Không |
+| 1 | Tài liệu Semantic | Chưa bắt đầu | – | – | Phase 0 |
+| 2 | Refactor Audit | Chưa bắt đầu | – | – | Phase 0, Phase 1 |
+| 3 | Tailwind v4 | Chưa bắt đầu | – | – | Phase 2 (**Hard-blocking** với P4) |
+| 4 | Semantic Tokens | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
+| 5 | Migrate CSS/Token | Chưa bắt đầu | – | – | Phase 4 |
+| 6 | Semantic Props | Chưa bắt đầu | – | – | Phase 5 |
+| 7 | A11y | Chưa bắt đầu | – | – | Phase 6 (Kế thừa CVA primitives) |
+| 8 | Khóa chặt | Chưa bắt đầu | – | – | Phase 7 |
 
 ## Baseline số liệu (điền ở P0-01/P0-03)
 | Chỉ số | Giá trị Phase 0 | Hiện tại | Mục tiêu |
 |---|---|---|---|
-| Test pass | _ | _ | giữ xanh |
+| Test pass (Vitest) | _ | _ | giữ xanh (100%) |
+| TypeScript errors (`type-check`) | 0 | 0 | 0 |
+| ESLint errors (`lint`) | 0 | 0 | 0 |
 | Vi phạm audit (19 rule cũ) | _ | _ | không tăng |
 | HEX trong TSX | ~45 (thô) | _ | 0 |
 | Class palette raw trong TSX | ~1.441 (thô) | _ | 0 |
@@ -28,21 +37,24 @@
 | HEX phân biệt trong `components/*.css` | 158 | _ | 0 |
 | Alias deprecated còn dùng | n/a | _ | 0 |
 | Contrast fail (dark / light) | _ | _ | 0 / 0 |
+| A11y violations (`vitest-axe` P7) | n/a | _ | 0 |
+| CSS bundle size (kB gzip) | _ | _ | kiểm soát (±20%) |
 
 ## Nợ có sẵn (lỗi đã tồn tại trước dự án — không sửa trong phase)
 - _(điền ở P0-01)_
 
 ## Câu hỏi mở cần chốt
-| ID | Câu hỏi | Chốt trước | Quyết định |
+| ID | Câu hỏi | Chốt trước | Quyết định / Trạng thái |
 |---|---|---|---|
-| OQ1 | Hai giá trị danger (`#ff6b6b` text / `#ef4444` solid) | Phase 4 | _ |
-| OQ2 | Tone `accent` cho tím (`#8b5cf6`)? Hay thêm `highlight` | Phase 4 | _ |
-| OQ3 | Giữ alias shadcn trỏ semantic | Phase 4 | _ |
-| OQ4 | `generated.css` (`rogym-sx-*`) giữ ngoài phạm vi | Phase 5 | _ |
-| OQ5 | `pages/dev/*` migrate hay exempt có hạn | Gate P5-13 | _ |
-| OQ6 | Ánh xạ `primary/purple/teal` của Badge-ProgressBar; Button `dark/elevated`, `nav` | Phase 6 | _ |
-| OQ7 | Go/No-Go Tailwind v4 theo phiên bản WebView LINE tối thiểu | Phase 3 (P3-01) | _ |
-| OQ8 | `success-solid` badge vs toast thống nhất? (P5-U3) | Phase 5 | _ |
+| OQ1 | Hai giá trị danger (`#ff6b6b` text / `#ef4444` solid) | Phase 4 | Mặc định: Giữ cả 2 (`danger-fg` = `#ff6b6b`, `danger-solid` = `#ef4444`) |
+| OQ2 | Tone `accent` cho tím (`#8b5cf6`)? Hay thêm `highlight` | Phase 4 | Mặc định: Thêm tone `accent` (vai trò: nhấn/đặc biệt) |
+| OQ3 | Giữ alias shadcn trỏ semantic | Phase 4 | **Đã chốt (D1)**: Giữ nguyên lớp tương thích `tokens/shadcn.css` trỏ vào semantic |
+| OQ4 | `generated.css` (`rogym-sx-*`) và file thừa `third-party.css` | Phase 3–5 | **Đã chốt (D15)**: Xóa ngay `third-party.css` ở Phase 3; lập lộ trình giải thể và xóa sổ hoàn toàn `generated.css` ở Phase 5 chuyển dịch sang Tailwind utilities |
+| OQ5 | `pages/dev/*` migrate hay exempt có hạn | Gate P5-13 | Mặc định: Ưu tiên cuối, exempt có thời hạn |
+| OQ6 | Ánh xạ `primary/purple/teal` của Badge-ProgressBar; Button `dark/elevated`, `nav` | Phase 6 | Xem bảng §2.1 phase-6 |
+| OQ7 | Go/No-Go Tailwind v4 theo phiên bản WebView LINE tối thiểu | Phase 3 (P3-01) | **Đã chốt (Hard-blocking)**: Nếu P3-01 No-Go, dừng toàn bộ kế hoạch để xử lý môi trường, không đi tiếp P4 |
+| OQ8 | `success-solid` badge vs toast thống nhất? (P5-U3) | Phase 5 | Giữ cả hai ở Phase 4, hợp nhất ở P5-U3 nếu được duyệt |
+
 
 ---
 
@@ -89,15 +101,18 @@
 
 ## Phase 4
 - [ ] P4-01 Chốt tên & giá trị semantic (OQ1–OQ3)
-- [ ] P4-02 Tách `tokens/*`
-- [ ] P4-03 `semantic.css` (dark + light)
-- [ ] P4-04 `theme.css` phơi semantic cho Tailwind
-- [ ] P4-05 `compat.css` alias deprecated
-- [ ] P4-06 `contrast-pairs.json` + báo cáo
-- [ ] P4-07 Test semantic tokens
-- [ ] P4-08 `audit:deprecated`
-- [ ] P4-09 Doc + rule path + `token-values.ts`
+- [ ] P4-02 Tách `tokens.css` → `primitive.css`, `non-color.css`, update test drift
+- [ ] P4-03a `tokens/semantic.css` (dual-theme dark/light đối xứng)
+- [ ] P4-03b Khởi tạo state runtime theme management (`themeStore.ts`)
+- [ ] P4-04 `theme.css` phơi semantic cho Tailwind v4 (@theme inline)
+- [ ] P4-05a `tokens/compat.css` alias deprecated (chuẩn bị số liệu ratchet)
+- [ ] P4-05b `tokens/shadcn.css` lớp tương thích shadcn trỏ semantic
+- [ ] P4-06 `contrast-pairs.json` + `audit:contrast` (dark & light)
+- [ ] P4-07 Test suite `semantic-tokens.test.ts`
+- [ ] P4-08 Script `audit:deprecated` + báo cáo baseline
+- [ ] P4-09 Đồng bộ `token-values.ts`, audit rules & docs
 - [ ] **Gate 4** duyệt
+
 
 ## Phase 5
 - [ ] P5-00 Công cụ `migrate-suggest`, báo cáo tiến độ
@@ -107,16 +122,17 @@
 - [ ] P5-04 `auth.css`
 - [ ] P5-05 `buttons.css` + `cards.css` + `sidebar.css`
 - [ ] P5-06 `forms/tables/checkout/package-picker/layout.css`
-- [ ] P5-07 `date-picker/third-party/utilities/reset.css`
-- [ ] P5-08 `components/ui` + `shared` + `layouts`
-- [ ] P5-09 `pages/member` (workout, subscription, feedback, chat, components, progress, check-in, attendance, register)
+- [ ] P5-07 Chuẩn hóa `date-picker.css`, `utilities.css`, `reset.css`
+- [ ] P5-07b Thiết lập lộ trình giải thể `generated.css` (đếm và chuẩn bị thay thế rogym-sx-*)
+- [ ] P5-08 `components/ui` + `shared` + `layouts` (ưu tiên gốc nền tảng)
+- [ ] P5-09 `pages/member` (chia 5 đợt Batch a→e: components/reg, tiện ích, tương tác/gói, workout, Dashboard)
 - [ ] P5-10 `pages/trainer`
 - [ ] P5-11 `pages/staff`
-- [ ] P5-12 `pages/owner` (31 HEX)
-- [ ] P5-13 `pages/auth/home/liff` + `components/{chat,workout,staff,trainer,home,profile}`
-- [ ] P5-14 `pages/dev` (hoặc exempt có hạn)
+- [ ] P5-12 `pages/owner` (xử lý triệt để 31 HEX ở Recharts/reports)
+- [ ] P5-13 `pages/auth/home/liff` + business components + **xóa vĩnh viễn `generated.css`**
+- [ ] P5-14 `pages/dev` (chốt exemption có thời hạn theo OQ5)
 - [ ] P5-U1…U4 Hợp nhất giá trị (có duyệt)
-- [ ] **Gate 5** duyệt (mỗi sub-phase có Gate riêng)
+- [ ] **Gate 5** duyệt (mỗi sub-phase có Sub-Gate riêng; tổng duyệt Gate 5)
 
 ## Phase 6
 - [ ] P6-01 `class-variance-authority`, `lib/variants.ts`, `lib/tone-styles.ts`
@@ -161,4 +177,12 @@
 ## Nhật ký quyết định & thay đổi kế hoạch
 | Ngày | Nội dung | Ảnh hưởng |
 |---|---|---|
-| 2026-10-14 | Khởi tạo bộ tài liệu theo quyết định D1–D12 | – |
+| 2026-10-14 | Khởi tạo bộ tài liệu theo quyết định D1–D12 | Thiết lập khung 9 phase & 3 phụ lục |
+| 2026-10-14 | Chốt chính sách Hard-blocking Tailwind v4 (OQ7) | Phase 3 chặn cứng Phase 4 nếu khảo sát WebView ra No-Go |
+| 2026-10-14 | Chốt thứ tự thực thi tuần tự Phase 6 → Phase 7 (D13) | P6 chuẩn hóa CVA primitives trước, P7 kế thừa bổ sung A11y |
+| 2026-10-14 | Bổ sung 5 tiêu chí Gate Review chuẩn & mở rộng chỉ số đo Baseline | Định lượng điều kiện nghiệm thu từng Gate; thêm TS, ESLint, vitest-axe, Bundle size |
+| 2026-10-14 | Kiến trúc CSS 4 tầng Doanh nghiệp & Xóa file thừa (D15) | Xóa ngay `third-party.css` ở P3; gom nhóm components/ và lộ trình xóa bỏ `generated.css` ở P5 |
+| 2026-10-14 | Thống nhất 100% Spacing & Layout theo chuẩn Tailwind (D16) | Dùng bội số 4px và utility layout chuẩn; cấm arbitrary pixels bằng SEM-TOKEN-011 |
+| 2026-10-14 | Nâng cấp kiến trúc Dual-Theme & State Runtime (D8) | Chuẩn bị đầy đủ `tokens/semantic.css` đối xứng dark/light và `themeStore.ts` (Zustand + localStorage) |
+
+
