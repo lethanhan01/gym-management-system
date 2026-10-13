@@ -9,6 +9,13 @@
     --rogym-green-dark: #00492f;
     --rogym-green-deeper: #003d28;
 
+    /* Soft tints (8-digit HEX) — Tailwind v3 opacity modifiers do not work on var() colors */
+    --rogym-green-soft: #06c38414;
+    --rogym-green-soft-border: #06c38438;
+    --rogym-teal-soft: #42e09e1f;
+    --rogym-amber-soft: #f59e0b14;
+    --rogym-amber-soft-border: #f59e0b38;
+
     /* Backgrounds */
     --rogym-bg-base: #080e0b;
     --rogym-bg-deep: #030907;

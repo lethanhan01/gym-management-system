@@ -15,6 +15,7 @@ import {
   Modal,
   ConfirmDialog,
   FormField,
+  Form,
   Input,
   DatePickerInput,
   StatusBadge,
@@ -357,7 +358,7 @@ export default function EquipmentPage() {
           </>
         }
       >
-        <form id="equipment-form" className="space-y-4" onSubmit={handleSubmit}>
+        <Form id="equipment-form" className="space-y-4" onSubmit={handleSubmit}>
           {formError && (
             <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
               {formError}
@@ -416,7 +417,7 @@ export default function EquipmentPage() {
               </Select>
             </FormField>
           )}
-        </form>
+        </Form>
       </Modal>
 
       {/* Modal xác nhận xóa */}

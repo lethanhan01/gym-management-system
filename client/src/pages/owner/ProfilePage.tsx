@@ -1,12 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { KeyRound, LoaderCircle, LogOut, User } from 'lucide-react'
+import { KeyRound, LogOut, User } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { authService } from '@/services/auth.service'
 import { ownerService, type OwnerProfile } from '@/services/owner.service'
 import { useAuthStore } from '@/stores/authStore'
 import { OwnerPage, OwnerPageHeader, OwnerSkeleton, OwnerErrorState } from '@/components/OwnerUI'
+import { Button, Form } from '@/components/ui'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
@@ -22,7 +23,6 @@ export default function OwnerProfilePage() {
   const [isEditing, setIsEditing] = useState(false)
   const [editName, setEditName] = useState('')
   const [editPhone, setEditPhone] = useState('')
-  const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const [currentPw, setCurrentPw] = useState('')
@@ -44,24 +44,19 @@ export default function OwnerProfilePage() {
       .finally(() => setLoading(false))
   }, [t])
 
-  async function handleSave(e: FormEvent) {
+  // NOTE: Backend hiện chỉ có GET /auth/me, chưa có API cập nhật hồ sơ Owner.
+  // Thay đổi chỉ áp dụng cục bộ trên UI (technical debt backend đã ghi nhận).
+  function handleSave(e: FormEvent) {
     e.preventDefault()
     if (!editName.trim()) {
       setSaveError(t('profile.nameRequired'))
       return
     }
-    setSaving(true)
     setSaveError(null)
-    try {
-      setProfile((prev) =>
-        prev ? { ...prev, fullName: editName.trim(), phone: editPhone.trim() || null } : prev
-      )
-      setIsEditing(false)
-    } catch (err) {
-      setSaveError(getApiError(err, t('profile.saveFailed')))
-    } finally {
-      setSaving(false)
-    }
+    setProfile((prev) =>
+      prev ? { ...prev, fullName: editName.trim(), phone: editPhone.trim() || null } : prev
+    )
+    setIsEditing(false)
   }
 
   async function handleChangePassword(e: FormEvent) {
@@ -120,7 +115,7 @@ export default function OwnerProfilePage() {
         {/* Card 1: Personal Info */}
         <div className="rogym-card rogym-card--compact p-6 flex flex-col">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
               <User size={22} />
             </div>
             <h2 className="rogym-eyebrow">{t('profile.personalInfo')}</h2>
@@ -133,7 +128,7 @@ export default function OwnerProfilePage() {
           )}
 
           {isEditing ? (
-            <form onSubmit={handleSave} className="flex flex-col flex-1">
+            <Form onSubmit={handleSave} className="flex flex-col flex-1">
               <div className="space-y-4">
                 <div>
                   <label className="rogym-field-label mb-1.5 block">{t('profile.fullName')}</label>
@@ -157,9 +152,10 @@ export default function OwnerProfilePage() {
                 </div>
               </div>
               <div className="mt-auto pt-6 flex gap-3">
-                <button
+                <Button
                   type="button"
-                  className="rogym-btn rogym-btn--outline-white flex-1"
+                  variant="outline-white"
+                  className="flex-1"
                   onClick={() => {
                     setIsEditing(false)
                     setEditName(profile?.fullName ?? '')
@@ -168,20 +164,16 @@ export default function OwnerProfilePage() {
                   }}
                 >
                   {tCommon('button.cancel')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
-                  className="rogym-btn rogym-btn--primary flex-1"
-                  disabled={saving}
+                  variant="primary"
+                  className="flex-1"
                 >
-                  {saving ? (
-                    <LoaderCircle size={16} className="animate-spin" />
-                  ) : (
-                    tCommon('button.save')
-                  )}
-                </button>
+                  {tCommon('button.save')}
+                </Button>
               </div>
-            </form>
+            </Form>
           ) : (
             <>
               <ProfileInfoRow label={t('profile.fullName')} value={profile?.fullName ?? '—'} />
@@ -189,20 +181,22 @@ export default function OwnerProfilePage() {
               <ProfileInfoRow label={t('profile.phone')} value={profile?.phone ?? '—'} />
               <ProfileInfoRow label={t('profile.role')} value={t('profile.roleOwner')} />
               <div className="mt-auto pt-6 flex flex-col gap-3 sm:flex-row">
-                <button
+                <Button
                   type="button"
-                  className="rogym-btn rogym-btn--outline-white flex-1 whitespace-nowrap"
+                  variant="outline-white"
+                  className="flex-1 whitespace-nowrap"
                   onClick={() => setIsEditing(true)}
                 >
                   {tCommon('button.edit')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
-                  className="rogym-btn rogym-btn--outline-white flex-1 whitespace-nowrap"
+                  variant="outline-white"
+                  className="flex-1 whitespace-nowrap"
                   onClick={handleLogout}
                 >
                   <LogOut size={16} /> {tCommon('nav.logout')}
-                </button>
+                </Button>
               </div>
             </>
           )}
@@ -211,7 +205,7 @@ export default function OwnerProfilePage() {
         {/* Card 2: Change Password */}
         <div className="rogym-card rogym-card--compact p-6 flex flex-col">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
               <KeyRound size={22} />
             </div>
             <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
@@ -228,7 +222,7 @@ export default function OwnerProfilePage() {
             </div>
           )}
 
-          <form onSubmit={handleChangePassword} className="flex flex-col flex-1">
+          <Form onSubmit={handleChangePassword} className="flex flex-col flex-1">
             <div className="space-y-4">
               <ProfilePasswordField
                 label={t('profile.currentPassword')}
@@ -247,19 +241,16 @@ export default function OwnerProfilePage() {
               />
             </div>
             <div className="mt-auto pt-4">
-              <button
+              <Button
                 type="submit"
-                className="rogym-btn rogym-btn--primary w-full"
-                disabled={pwSaving}
+                variant="primary"
+                className="w-full"
+                loading={pwSaving}
               >
-                {pwSaving ? (
-                  <LoaderCircle size={16} className="animate-spin" />
-                ) : (
-                  t('profile.changePasswordBtn')
-                )}
-              </button>
+                {t('profile.changePasswordBtn')}
+              </Button>
             </div>
-          </form>
+          </Form>
         </div>
       </div>
     </OwnerPage>

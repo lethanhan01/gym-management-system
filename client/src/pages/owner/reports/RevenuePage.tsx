@@ -5,10 +5,12 @@ import {
   DollarSign,
   UserPlus,
   RefreshCw,
-  LoaderCircle,
   Info,
 } from 'lucide-react'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui'
+import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/lib/currency'
 import { todayInput } from '@/lib/date'
@@ -115,7 +117,7 @@ function buildWeeks(from: string, to: string): (string | null)[][] {
     cur.setDate(cur.getDate() + 1)
   }
   const firstDow = (new Date(from + 'T00:00:00').getDay() + 6) % 7
-  const padded: (string | null)[] = [...Array(firstDow).fill(null), ...dates]
+  const padded: (string | null)[] = [...new Array(firstDow).fill(null), ...dates]
   const weeks: (string | null)[][] = []
   for (let i = 0; i < padded.length; i += 7) {
     const week = padded.slice(i, i + 7)
@@ -144,6 +146,60 @@ function formatVndShort(amount: number): string {
   return String(amount)
 }
 
+function getRevenueTabLabel(m: FilterMode, t: TFunction<'owner'>): string {
+  if (m === 'week') return t('reports.revenue.tabs.week')
+  if (m === 'month') return t('reports.revenue.tabs.month')
+  if (m === 'quarter') return t('reports.revenue.tabs.quarter')
+  return t('reports.revenue.tabs.custom')
+}
+
+function getWeekCellBackground(
+  date: string | null,
+  isFuture: boolean,
+  amount: number,
+  maxAmount: number
+): string {
+  if (!date) return 'transparent'
+  if (isFuture) return 'rgba(255,255,255,0.03)'
+  return getCellColor(amount, maxAmount)
+}
+
+function getMonthQuarterCellBackground(
+  date: string | null,
+  isFuture: boolean,
+  amount: number,
+  maxAmount: number
+): string {
+  if (!date) return 'transparent'
+  if (isFuture) return 'rgba(255,255,255,0.02)'
+  return getCellColor(amount, maxAmount)
+}
+
+function renderWeekCellAmount(
+  isFuture: boolean,
+  hasRevenue: boolean,
+  amount: number,
+  emptyLabel: string
+) {
+  if (isFuture) {
+    return <span className="text-[10px] rogym-text-dim">—</span>
+  }
+  if (hasRevenue) {
+    return (
+      <span className="text-xs font-semibold rogym-text-green leading-tight text-center">
+        {formatVndShort(amount)}
+      </span>
+    )
+  }
+  return <span className="text-[10px] rogym-text-dim">{emptyLabel}</span>
+}
+
+function formatGrowthValue(growth: number | null): string {
+  if (growth === null) return '—'
+  const sign = growth >= 0 ? '+' : ''
+  return `${sign}${growth.toFixed(1)}%`
+}
+
 // ─── Tooltip ──────────────────────────────────────────────────────────────────
 
 function GridTooltip({
@@ -159,7 +215,7 @@ function GridTooltip({
 }>) {
   return (
     <div
-      className="fixed z-50 rounded-xl border border-white/10 bg-[#1a2d22] px-3 py-2 text-sm shadow-xl pointer-events-none"
+      className="fixed z-50 rounded-xl border border-white/10 bg-[var(--rogym-bg-elevated-green)] px-3 py-2 text-sm shadow-xl pointer-events-none"
       style={{ left: x + 14, top: y - 58 }}
     >
       <p className="text-xs rogym-text-dim">
@@ -224,11 +280,7 @@ function RevenueDayGrid({
                 key={date ? `rev-day-${date}` : `empty-day-${di}`}
                 className="rounded-xl flex flex-col items-center justify-center gap-1 min-h-[84px] px-1 py-3 transition-colors"
                 style={{
-                  backgroundColor: date
-                    ? isFuture
-                      ? 'rgba(255,255,255,0.03)'
-                      : getCellColor(amount, maxAmount)
-                    : 'transparent',
+                  backgroundColor: getWeekCellBackground(date, isFuture, amount, maxAmount),
                   border: '1px solid rgba(255,255,255,0.06)',
                 }}
                 onMouseMove={
@@ -243,16 +295,11 @@ function RevenueDayGrid({
                     <span className="text-sm font-bold text-white">
                       {d!.getDate()}/{d!.getMonth() + 1}
                     </span>
-                    {isFuture ? (
-                      <span className="text-[10px] rogym-text-dim">—</span>
-                    ) : hasRevenue ? (
-                      <span className="text-xs font-semibold rogym-text-green leading-tight text-center">
-                        {formatVndShort(amount)}
-                      </span>
-                    ) : (
-                      <span className="text-[10px] rogym-text-dim">
-                        {t('reports.revenue.gridEmpty')}
-                      </span>
+                    {renderWeekCellAmount(
+                      isFuture,
+                      hasRevenue,
+                      amount,
+                      t('reports.revenue.gridEmpty')
                     )}
                   </>
                 )}
@@ -315,11 +362,12 @@ function RevenueDayGrid({
                       key={date ? `rev-cell-${date}` : `empty-cell-${wi}-${di}`}
                       className={`rounded-lg ${cellH} flex flex-col items-center justify-center gap-0.5 px-1`}
                       style={{
-                        backgroundColor: !date
-                          ? 'transparent'
-                          : isFuture
-                            ? 'rgba(255,255,255,0.02)'
-                            : getCellColor(amount, maxAmount),
+                        backgroundColor: getMonthQuarterCellBackground(
+                          date,
+                          isFuture,
+                          amount,
+                          maxAmount
+                        ),
                       }}
                       onMouseMove={
                         hasRevenue
@@ -499,6 +547,183 @@ export default function RevenuePage() {
 
   const isPositive = growth === null || growth >= 0
 
+  function renderChartCard() {
+    if (data.length === 0 && !loading) {
+      return (
+        <OwnerEmptyState
+          title={t('reports.revenue.noData')}
+          description={t('reports.revenue.tryOtherPeriod')}
+        />
+      )
+    }
+    if (!loadedDisplay) return null
+    return (
+      <div className="rogym-card rogym-card--compact p-6 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h2 className="text-base font-bold text-white">
+            {t('reports.revenue.chartTitle')}
+          </h2>
+          {isPartial && (
+            <div className="flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-1.5">
+              <Info size={13} className="text-amber-400 shrink-0" />
+              <span className="text-xs text-amber-300">
+                {t('reports.revenue.partialNote', {
+                  from: new Date(loadedDisplay.from + 'T00:00:00').toLocaleDateString(
+                    'vi-VN',
+                    { day: 'numeric', month: 'numeric' }
+                  ),
+                  to: new Date(todayStr + 'T00:00:00').toLocaleDateString('vi-VN', {
+                    day: 'numeric',
+                    month: 'numeric',
+                    year: 'numeric',
+                  }),
+                })}
+              </span>
+            </div>
+          )}
+        </div>
+        <RevenueDayGrid
+          data={data}
+          displayFrom={loadedDisplay.from}
+          displayTo={loadedDisplay.to}
+          mode={mode}
+          todayStr={todayStr}
+        />
+      </div>
+    )
+  }
+
+  function renderTopPackages() {
+    if (topPackages.length === 0) return null
+    return (
+      <div className="rogym-card rogym-card--compact p-6 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-white">
+            {t('reports.revenue.topPackages')}
+          </h2>
+          {topPackages.length > 3 && (
+            <Button
+              type="button"
+              variant="plain"
+              className="text-xs rogym-text-dim hover:text-white transition-colors p-0 h-auto"
+              onClick={() => setShowAllPackages((prev) => !prev)}
+            >
+              {showAllPackages
+                ? t('reports.revenue.collapse')
+                : t('reports.revenue.showMore', { count: topPackages.length - 3 })}
+            </Button>
+          )}
+        </div>
+        <div className="space-y-3">
+          {(showAllPackages ? topPackages : topPackages.slice(0, 3)).map((pkg, index) => {
+            const maxCount = topPackages[0].count
+            const barWidth = maxCount > 0 ? (pkg.count / maxCount) * 100 : 0
+            return (
+              <div key={pkg.packageId} className="flex items-center gap-4">
+                <span className="w-5 shrink-0 text-center text-sm font-bold rogym-text-dim">
+                  {index + 1}
+                </span>
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-sm font-semibold text-white">
+                      {pkg.name}
+                    </span>
+                    <span className="shrink-0 text-xs rogym-text-dim">
+                      {t('reports.revenue.packageSalesCount', { count: pkg.count })}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${barWidth}%`,
+                          backgroundColor: OWNER_ACCENT,
+                          opacity:
+                            index === 0 ? 1 : 0.5 + 0.15 * (1 - index / topPackages.length),
+                        }}
+                      />
+                    </div>
+                    <span className="shrink-0 text-xs rogym-text-secondary">
+                      {t('reports.revenue.packageDurationPrice', {
+                        days: pkg.durationDays,
+                        price: formatVnd(Number(pkg.price)),
+                      })}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  function renderKpiCards() {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+        <OwnerStatCard
+          icon={<DollarSign size={18} />}
+          label={t('reports.revenue.kpi.totalRevenue')}
+          value={formatVndCompact(total, i18n.language)}
+          hint={t('reports.revenue.transactionDays', { count: uniqueDays })}
+          accent
+        />
+        <OwnerStatCard
+          icon={<UserPlus size={18} />}
+          label={t('reports.revenue.kpi.newMembers')}
+          value={String(newMembers)}
+          hint={t('reports.revenue.newSubscriptions')}
+          accent={false}
+        />
+        <OwnerStatCard
+          icon={<RefreshCw size={18} />}
+          label={t('reports.revenue.kpi.renewalRate')}
+          value={renewals?.renewalRate != null ? `${renewals.renewalRate.toFixed(1)}%` : '—'}
+          hint={
+            renewals
+              ? t('reports.revenue.renewalHint', {
+                  renewed: renewals.renewed,
+                  churned: renewals.churned,
+                })
+              : t('reports.revenue.noDataYet')
+          }
+          accent={false}
+        />
+        <OwnerStatCard
+          icon={
+            <span className={!isPositive ? 'text-red-400' : ''}>
+              {isPositive ? <TrendingUp size={18} /> : <TrendingDown size={18} />}
+            </span>
+          }
+          label={t('reports.revenue.kpi.vsLastPeriod')}
+          value={formatGrowthValue(growth)}
+          hint={t('reports.revenue.prevPeriod', {
+            amount: formatVndCompact(Number(prevTotal), i18n.language),
+          })}
+          accent={isPositive}
+        />
+      </div>
+    )
+  }
+
+  function renderContent() {
+    if (loading && data.length === 0) {
+      return <OwnerSkeleton rows={4} />
+    }
+    if (error) {
+      return <OwnerErrorState message={error} onRetry={handleLoad} />
+    }
+    return (
+      <>
+        {renderKpiCards()}
+        {renderChartCard()}
+        {renderTopPackages()}
+      </>
+    )
+  }
+
   return (
     <OwnerPage>
       <OwnerPageHeader
@@ -512,24 +737,22 @@ export default function RevenuePage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-1 rounded-xl bg-white/[0.04] p-1">
             {(['week', 'month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
-              <button
+              <Button
                 key={m}
+                variant="plain"
+                type="button"
                 onClick={() => {
                   if (m === 'custom') setData([])
                   setMode(m)
                 }}
-                className={`rogym-filter-chip rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap ${
-                  mode === m ? 'is-active' : ''
-                }`}
+                aria-pressed={mode === m}
+                className={cn(
+                  'rogym-filter-chip rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap border border-white/10',
+                  mode === m && 'is-active'
+                )}
               >
-                {m === 'week'
-                  ? t('reports.revenue.tabs.week')
-                  : m === 'month'
-                    ? t('reports.revenue.tabs.month')
-                    : m === 'quarter'
-                      ? t('reports.revenue.tabs.quarter')
-                      : t('reports.revenue.tabs.custom')}
-              </button>
+                {getRevenueTabLabel(m, t)}
+              </Button>
             ))}
           </div>
           <OwnerSelect
@@ -648,174 +871,20 @@ export default function RevenuePage() {
                   className="rogym-input"
                 />
               </div>
-              <button
-                className="rogym-btn rogym-btn--primary self-end"
+              <Button
+                variant="primary"
+                className="self-end"
                 onClick={handleLoad}
-                disabled={loading}
+                loading={loading}
               >
-                {loading && <LoaderCircle size={15} className="animate-spin" />}
                 {t('reports.revenue.viewReport')}
-              </button>
+              </Button>
             </>
           )}
         </div>
       </div>
 
-      {loading && data.length === 0 ? (
-        <OwnerSkeleton rows={4} />
-      ) : error ? (
-        <OwnerErrorState message={error} onRetry={handleLoad} />
-      ) : (
-        <>
-          {/* KPI cards — 2 cột từ mobile, 4 cột ở desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-            <OwnerStatCard
-              icon={<DollarSign size={18} />}
-              label={t('reports.revenue.kpi.totalRevenue')}
-              value={formatVndCompact(total, i18n.language)}
-              hint={t('reports.revenue.transactionDays', { count: uniqueDays })}
-              accent
-            />
-            <OwnerStatCard
-              icon={<UserPlus size={18} />}
-              label={t('reports.revenue.kpi.newMembers')}
-              value={String(newMembers)}
-              hint={t('reports.revenue.newSubscriptions')}
-              accent={false}
-            />
-            <OwnerStatCard
-              icon={<RefreshCw size={18} />}
-              label={t('reports.revenue.kpi.renewalRate')}
-              value={renewals?.renewalRate != null ? `${renewals.renewalRate.toFixed(1)}%` : '—'}
-              hint={
-                renewals
-                  ? t('reports.revenue.renewalHint', {
-                      renewed: renewals.renewed,
-                      churned: renewals.churned,
-                    })
-                  : t('reports.revenue.noDataYet')
-              }
-              accent={false}
-            />
-            <OwnerStatCard
-              icon={
-                <span className={!isPositive ? 'text-red-400' : ''}>
-                  {isPositive ? <TrendingUp size={18} /> : <TrendingDown size={18} />}
-                </span>
-              }
-              label={t('reports.revenue.kpi.vsLastPeriod')}
-              value={growth === null ? '—' : `${growth >= 0 ? '+' : ''}${growth.toFixed(1)}%`}
-              hint={t('reports.revenue.prevPeriod', { amount: formatVndCompact(Number(prevTotal), i18n.language) })}
-              accent={isPositive}
-            />
-          </div>
-
-          {/* Chart card */}
-          {data.length === 0 && !loading ? (
-            <OwnerEmptyState
-              title={t('reports.revenue.noData')}
-              description={t('reports.revenue.tryOtherPeriod')}
-            />
-          ) : loadedDisplay ? (
-            <div className="rogym-card rogym-card--compact p-6 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <h2 className="text-base font-bold text-white">
-                  {t('reports.revenue.chartTitle')}
-                </h2>
-                {isPartial && (
-                  <div className="flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-1.5">
-                    <Info size={13} className="text-amber-400 shrink-0" />
-                    <span className="text-xs text-amber-300">
-                      {t('reports.revenue.partialNote', {
-                        from: new Date(loadedDisplay.from + 'T00:00:00').toLocaleDateString(
-                          'vi-VN',
-                          { day: 'numeric', month: 'numeric' }
-                        ),
-                        to: new Date(todayStr + 'T00:00:00').toLocaleDateString('vi-VN', {
-                          day: 'numeric',
-                          month: 'numeric',
-                          year: 'numeric',
-                        }),
-                      })}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <RevenueDayGrid
-                data={data}
-                displayFrom={loadedDisplay.from}
-                displayTo={loadedDisplay.to}
-                mode={mode}
-                todayStr={todayStr}
-              />
-            </div>
-          ) : null}
-
-          {/* Top gói tập bán chạy */}
-          {topPackages.length > 0 && (
-            <div className="rogym-card rogym-card--compact p-6 space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-bold text-white">
-                  {t('reports.revenue.topPackages')}
-                </h2>
-                {topPackages.length > 3 && (
-                  <button
-                    type="button"
-                    className="text-xs rogym-text-dim hover:text-white transition-colors"
-                    onClick={() => setShowAllPackages((prev) => !prev)}
-                  >
-                    {showAllPackages
-                      ? t('reports.revenue.collapse')
-                      : t('reports.revenue.showMore', { count: topPackages.length - 3 })}
-                  </button>
-                )}
-              </div>
-              <div className="space-y-3">
-                {(showAllPackages ? topPackages : topPackages.slice(0, 3)).map((pkg, index) => {
-                  const maxCount = topPackages[0].count
-                  const barWidth = maxCount > 0 ? (pkg.count / maxCount) * 100 : 0
-                  return (
-                    <div key={pkg.packageId} className="flex items-center gap-4">
-                      <span className="w-5 shrink-0 text-center text-sm font-bold rogym-text-dim">
-                        {index + 1}
-                      </span>
-                      <div className="flex-1 min-w-0 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-sm font-semibold text-white">
-                            {pkg.name}
-                          </span>
-                          <span className="shrink-0 text-xs rogym-text-dim">
-                            {t('reports.revenue.packageSalesCount', { count: pkg.count })}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all duration-500"
-                              style={{
-                                width: `${barWidth}%`,
-                                backgroundColor: OWNER_ACCENT,
-                                opacity:
-                                  index === 0 ? 1 : 0.5 + 0.15 * (1 - index / topPackages.length),
-                              }}
-                            />
-                          </div>
-                          <span className="shrink-0 text-xs rogym-text-secondary">
-                            {t('reports.revenue.packageDurationPrice', {
-                              days: pkg.durationDays,
-                              price: formatVnd(Number(pkg.price)),
-                            })}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-        </>
-      )}
+      {renderContent()}
     </OwnerPage>
   )
 }

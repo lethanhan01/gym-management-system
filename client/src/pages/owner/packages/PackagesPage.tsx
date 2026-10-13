@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { formatVnd } from '@/lib/currency'
@@ -20,6 +21,7 @@ import {
   Modal,
   ConfirmDialog,
   FormField,
+  Form,
   Input,
   Textarea,
   Badge,
@@ -27,6 +29,13 @@ import {
 } from '@/components/ui'
 
 const PAGE_SIZE = 20
+
+function getPackageStatusLabel(pkg: Package, t: TFunction<'owner'>): string {
+  if (pkg.deletedAt) return t('packages.deleted')
+  if (pkg.status === 'active') return t('packages.status.active')
+  if (pkg.status === 'inactive') return t('packages.status.inactive')
+  return pkg.status
+}
 
 function PackageModal({
   pkg,
@@ -119,7 +128,7 @@ function PackageModal({
         </>
       }
     >
-      <form id="pkg-form" onSubmit={handleSubmit} className="space-y-5">
+      <Form id="pkg-form" onSubmit={handleSubmit} className="space-y-5">
         {error && (
           <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
             {error}
@@ -200,7 +209,7 @@ function PackageModal({
             </Select>
           </FormField>
         )}
-      </form>
+      </Form>
     </Modal>
   )
 }
@@ -246,7 +255,7 @@ export default function PackagesPage() {
   )
 
   useEffect(() => {
-    fetchPackages(page)
+    void fetchPackages(page)
   }, [fetchPackages, page])
 
   function handleFilterChange<T extends string>(setter: (v: T) => void, val: T) {
@@ -275,7 +284,7 @@ export default function PackagesPage() {
       }
       setPackages((prev) => prev.filter((p) => p.packageId !== deletingPkg.packageId))
       setDeletingPkg(undefined)
-      fetchPackages(page)
+      void fetchPackages(page)
     } catch (err) {
       if (isApiConflict(err)) {
         setError(t('packages.deleteModal.conflictError'))
@@ -330,13 +339,7 @@ export default function PackagesPage() {
             color: pkg.deletedAt ? '#6b7280' : (PACKAGE_STATUS_COLOR[pkg.status] ?? '#6b7280'),
           }}
         >
-          {pkg.deletedAt
-            ? t('packages.deleted')
-            : pkg.status === 'active'
-              ? t('packages.status.active')
-              : pkg.status === 'inactive'
-                ? t('packages.status.inactive')
-                : pkg.status}
+          {getPackageStatusLabel(pkg, t)}
         </Badge>
       ),
     },

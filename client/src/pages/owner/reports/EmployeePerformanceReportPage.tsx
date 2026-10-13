@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from 'react'
-import { LoaderCircle } from 'lucide-react'
 import { PieChart, Pie, Cell, Tooltip, Label } from 'recharts'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
+import { Button, Modal } from '@/components/ui'
+import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatTime, todayInput } from '@/lib/date'
 import {
@@ -12,7 +14,6 @@ import {
 import {
   OwnerEmptyState,
   OwnerErrorState,
-  OwnerModal,
   OwnerPage,
   OwnerPageHeader,
   OwnerSkeleton,
@@ -73,6 +74,12 @@ function getQuarterRange(year: number, quarter: number): { from: string; to: str
 
 function minutesToHours(minutes: number): string {
   return (minutes / 60).toFixed(1)
+}
+
+function getPerformanceTabLabel(m: FilterMode, t: TFunction<'owner'>): string {
+  if (m === 'month') return t('reports.performance.tabs.month')
+  if (m === 'quarter') return t('reports.performance.tabs.quarter')
+  return t('reports.performance.tabs.custom')
 }
 
 function PerfTooltipContent({
@@ -148,13 +155,12 @@ function PerformancePieCard({
           <Cell fill="rgba(255,255,255,0.08)" />
         </Pie>
         <Tooltip
-          content={({ active }) => (
+          content={
             <PerfTooltipContent
-              active={active}
               actualMinutes={emp.actualMinutes}
               expectedMinutes={emp.expectedMinutes}
             />
-          )}
+          }
         />
       </PieChart>
 
@@ -185,12 +191,14 @@ function PerformancePieCard({
         />
       )}
 
-      <button
-        className="rogym-btn rogym-btn--secondary w-full text-xs"
+      <Button
+        variant="secondary"
+        size="sm"
+        className="w-full text-xs"
         onClick={() => onViewDetail(emp.staffId)}
       >
         {t('reports.performance.viewDetail')}
-      </button>
+      </Button>
     </div>
   )
 }
@@ -313,22 +321,22 @@ export default function EmployeePerformanceReportPage() {
       <div className="rogym-card rogym-card--compact space-y-4 p-5">
         <div className="flex gap-1 rounded-xl bg-white/[0.04] p-1 w-fit">
           {(['month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
-            <button
+            <Button
               key={m}
+              variant="plain"
+              type="button"
               onClick={() => {
                 if (m === 'custom') setData([])
                 setMode(m)
               }}
-              className={`rogym-filter-chip rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-                mode === m ? 'is-active' : ''
-              }`}
+              aria-pressed={mode === m}
+              className={cn(
+                'rogym-filter-chip rounded-lg px-4 py-1.5 text-sm font-medium transition-colors border border-white/10',
+                mode === m && 'is-active'
+              )}
             >
-              {m === 'month'
-                ? t('reports.performance.tabs.month')
-                : m === 'quarter'
-                  ? t('reports.performance.tabs.quarter')
-                  : t('reports.performance.tabs.custom')}
-            </button>
+              {getPerformanceTabLabel(m, t)}
+            </Button>
           ))}
         </div>
 
@@ -419,14 +427,14 @@ export default function EmployeePerformanceReportPage() {
                   className="rogym-input"
                 />
               </div>
-              <button
-                className="rogym-btn rogym-btn--primary self-end"
+              <Button
+                variant="primary"
+                className="self-end"
                 onClick={handleLoad}
-                disabled={loading}
+                loading={loading}
               >
-                {loading && <LoaderCircle size={15} className="animate-spin" />}
                 {t('reports.performance.filter.view')}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -467,7 +475,7 @@ export default function EmployeePerformanceReportPage() {
       )}
 
       {/* Modal chi tiết hiệu suất */}
-      <OwnerModal
+      <Modal
         open={detailOpen}
         title={t('reports.performance.detailModal', { name: detailStaffName })}
         onClose={() => setDetailOpen(false)}
@@ -570,7 +578,7 @@ export default function EmployeePerformanceReportPage() {
             </section>
           </div>
         ) : null}
-      </OwnerModal>
+      </Modal>
     </OwnerPage>
   )
 }

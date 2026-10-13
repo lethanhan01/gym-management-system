@@ -1,4 +1,4 @@
-import { FormEvent, memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { FormEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Form } from '@/components/ui/Form'
@@ -60,6 +60,12 @@ export default function TrainerPlanBuilderPage() {
     exercise: WorkoutPlanExercise
   } | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null)
+  const dayNameInputRef = useRef<HTMLInputElement>(null)
+
+  // Focus có kiểm soát vào ô "Tên buổi tập" khi modal ngày mở (thay cho autoFocus)
+  useEffect(() => {
+    if (dayOpen) dayNameInputRef.current?.focus()
+  }, [dayOpen])
 
   // DAY_LABELS moved inside component so t() runs in React context
   const DAY_LABELS = [
@@ -525,11 +531,11 @@ export default function TrainerPlanBuilderPage() {
           <label className="block space-y-2">
             <span className="rogym-field-label">{t('plans.builder.dayModal.fieldName')}</span>
             <input
+              ref={dayNameInputRef}
               className="rogym-input"
               value={dayName}
               onChange={(event) => setDayName(event.target.value)}
               maxLength={100}
-              autoFocus
               required
             />
           </label>

@@ -27,6 +27,7 @@ import {
   ButtonLink,
   Badge,
   ConfirmDialog,
+  Form,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
 
@@ -132,7 +133,7 @@ export default function UserDetailPage() {
       }
     } catch (err) {
       toast.error(getApiError(err, t('staffManagement.detail.saveFailed')), {
-        action: { label: tCommon('button.retry', { defaultValue: 'Thử lại' }), onClick: () => handleSave(e) },
+        action: { label: tCommon('button.retry', { defaultValue: 'Thử lại' }), onClick: () => { void handleSave(e) } },
       })
     } finally {
       setSaving(false)
@@ -147,7 +148,7 @@ export default function UserDetailPage() {
       navigate('/owner/staff', { replace: true })
     } catch (err) {
       toast.error(getApiError(err, t('staffManagement.detail.terminateFailed')), {
-        action: { label: tCommon('button.retry', { defaultValue: 'Thử lại' }), onClick: handleDelete },
+        action: { label: tCommon('button.retry', { defaultValue: 'Thử lại' }), onClick: () => { void handleDelete() } },
       })
       setDeleting(false)
       setShowDeleteConfirm(false)
@@ -193,7 +194,12 @@ export default function UserDetailPage() {
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           <Card variant="compact">
-            <form onSubmit={handleSave} className="space-y-5">
+            <Form
+              onSubmit={(e) => {
+                void handleSave(e)
+              }}
+              className="space-y-5"
+            >
               <h2 className="text-base font-bold text-white">
                 {isNew
                   ? t('staffManagement.detail.newInfoTitle')
@@ -273,7 +279,7 @@ export default function UserDetailPage() {
                   {isNew ? t('staffManagement.detail.createBtn') : tCommon('button.save')}
                 </Button>
               </div>
-            </form>
+            </Form>
           </Card>
 
           {!isNew && (

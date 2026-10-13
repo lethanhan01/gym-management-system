@@ -2,14 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { staffService, type ScheduleWithStaff, type StaffProfile } from '@/services/staff.service'
+import { Button, Form, Modal } from '@/components/ui'
+import { toast } from '@/lib/toast'
 import {
   OwnerErrorState,
-  OwnerModal,
   OwnerPage,
   OwnerPageHeader,
   OwnerSelect,
   OwnerSkeleton,
-  OwnerSubmitButton,
 } from '@/components/OwnerUI'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
 import {
@@ -54,7 +54,7 @@ export default function OwnerSchedulePage() {
 
   useEffect(() => {
     if (staffList.length > 0) return
-    staffService
+    void staffService
       .list({ pageSize: 200, position: 'staff' })
       .then((res) => setStaffList(res.data.filter((staff) => staff.position === 'staff')))
       .catch(() => {})
@@ -102,7 +102,7 @@ export default function OwnerSchedulePage() {
       await staffService.deleteSchedule(schedule.staffId, schedule.scheduleId)
       setSchedules((prev) => prev.filter((item) => item.scheduleId !== schedule.scheduleId))
     } catch (err) {
-      alert(getApiError(err, t('staffManagement.schedule.deleteFailed')))
+      toast.error(getApiError(err, t('staffManagement.schedule.deleteFailed')))
     } finally {
       setDeleting((prev) => {
         const next = new Set(prev)
@@ -147,48 +147,55 @@ export default function OwnerSchedulePage() {
         detailEyebrow={t('staffManagement.schedule.detailEyebrow')}
         emptyDayMessage={t('staffManagement.schedule.emptyDayMessage')}
         emptyDayAction={
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--outline-white text-xs"
+            variant="outline-white"
+            size="sm"
+            className="text-xs"
             onClick={openAdd}
           >
             <Plus size={13} /> {t('staffManagement.schedule.addStaffBtn')}
-          </button>
+          </Button>
         }
         emptyShiftMessage={t('staffManagement.schedule.emptyShiftMessage')}
         headerAction={
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--primary rogym-btn--sm text-xs"
+            variant="primary"
+            size="sm"
+            className="text-xs"
             onClick={openAdd}
           >
             <Plus size={13} /> {tCommon('button.add')}
-          </button>
+          </Button>
         }
         renderEntry={(schedule) => (
-          <div className="group flex items-center justify-between gap-2 rounded-lg bg-[rgba(66,224,158,0.08)] px-3 py-2">
+          <div className="group flex items-center justify-between gap-2 rounded-lg bg-[var(--rogym-teal-soft)] px-3 py-2">
             <div>
               <span className="text-sm font-medium text-white">{schedule.fullName}</span>
               {schedule.staffCode && (
                 <span className="ml-2 text-xs rogym-text-dim">{schedule.staffCode}</span>
               )}
             </div>
-            <button
+            <Button
+              variant="plain"
               type="button"
-              onClick={() => handleDelete(schedule)}
+              onClick={() => {
+                void handleDelete(schedule)
+              }}
               disabled={deleting.has(schedule.scheduleId)}
-              className="shrink-0 text-white/30 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-400 disabled:opacity-50"
+              className="shrink-0 p-1 text-white/30 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-400 disabled:opacity-50"
               aria-label={t('staffManagement.schedule.removeAriaLabel', {
                 name: schedule.fullName,
               })}
             >
               <X size={13} />
-            </button>
+            </Button>
           </div>
         )}
       />
 
-      <OwnerModal
+      <Modal
         open={addOpen}
         title={(() => {
           if (!selectedDate) return t('staffManagement.schedule.addStaffBtn')
@@ -201,27 +208,34 @@ export default function OwnerSchedulePage() {
           return t('staffManagement.schedule.modalTitle', { date: dateStr })
         })()}
         onClose={() => setAddOpen(false)}
+        size="md"
         footer={
           <>
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               onClick={() => setAddOpen(false)}
             >
               {tCommon('button.cancel')}
-            </button>
-            <OwnerSubmitButton form="add-schedule-form" loading={adding} disabled={!addStaffId}>
+            </Button>
+            <Button
+              type="submit"
+              form="add-schedule-form"
+              variant="primary"
+              loading={adding}
+              disabled={!addStaffId}
+            >
               {tCommon('button.add')}
-            </OwnerSubmitButton>
+            </Button>
           </>
         }
       >
-        <form
+        <Form
           id="add-schedule-form"
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault()
-            handleAdd()
+            void handleAdd()
           }}
         >
           {addError && (
@@ -264,9 +278,8 @@ export default function OwnerSchedulePage() {
               </label>
             </>
           )}
-          <button type="submit" className="hidden" />
-        </form>
-      </OwnerModal>
+        </Form>
+      </Modal>
     </OwnerPage>
   )
 }
