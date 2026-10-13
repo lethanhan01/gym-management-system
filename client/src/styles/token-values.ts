@@ -13,6 +13,13 @@ export const TOKEN_COLORS = {
   greenDark: '#00492f', // --rogym-green-dark
   greenDeeper: '#003d28', // --rogym-green-deeper
 
+  // Soft tints
+  greenSoft: '#06c38414', // --rogym-green-soft
+  greenSoftBorder: '#06c38438', // --rogym-green-soft-border
+  tealSoft: '#42e09e1f', // --rogym-teal-soft
+  amberSoft: '#f59e0b14', // --rogym-amber-soft
+  amberSoftBorder: '#f59e0b38', // --rogym-amber-soft-border
+
   // Backgrounds
   bgBase: '#080e0b', // --rogym-bg-base
   bgDeep: '#030907', // --rogym-bg-deep
@@ -57,6 +64,11 @@ export const TOKEN_COLOR_CSS_VARS: Record<TokenColorKey, string> = {
   teal: '--rogym-teal',
   greenDark: '--rogym-green-dark',
   greenDeeper: '--rogym-green-deeper',
+  greenSoft: '--rogym-green-soft',
+  greenSoftBorder: '--rogym-green-soft-border',
+  tealSoft: '--rogym-teal-soft',
+  amberSoft: '--rogym-amber-soft',
+  amberSoftBorder: '--rogym-amber-soft-border',
   bgBase: '--rogym-bg-base',
   bgDeep: '--rogym-bg-deep',
   bgDeepAlt: '--rogym-bg-deep-alt',

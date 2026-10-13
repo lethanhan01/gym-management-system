@@ -938,7 +938,14 @@ const PHASE_4_7_D_FILES = [
   'src/pages/owner/reports/RevenuePage.tsx',
   'src/pages/owner/reports/EmployeePerformanceReportPage.tsx',
 ]
-// NOTE: PHASE_4_7_E_FILES & PHASE_4_7_ALL_FILES sẽ được khai báo khi triển khai từng Sub-Phase tương ứng.
+const PHASE_4_7_E_FILES = ['src/pages/owner/reports/TransactionInvoicesPage.tsx']
+const PHASE_4_7_ALL_FILES = [
+  ...PHASE_4_7_A_FILES,
+  ...PHASE_4_7_B_FILES,
+  ...PHASE_4_7_C_FILES,
+  ...PHASE_4_7_D_FILES,
+  ...PHASE_4_7_E_FILES,
+]
 
 // Tailwind v3 config không khai báo màu `primary` -> các class này không sinh CSS (lỗi hiển thị im lặng).
 const UNDEFINED_PRIMARY_CLASS_RE = /\b(?:bg|border|text|ring)-primary(?:\/\d+)?\b/
@@ -1125,6 +1132,53 @@ function verifyStep4_7_D() {
   runTscCheck(step)
 }
 
+function verifyStep4_8_A() {
+  console.log('\n[SUB-PHASE 4.8.A] Đang kiểm tra 5 ERRORS TransactionInvoicesPage (Hoàn tất 10/10 files Owner)...')
+  const step = '4.8.a'
+
+  let violations
+  try {
+    violations = runAuditJson()
+  } catch (err) {
+    addResult('Audit Engine Execution', step, 'FAIL', `Lỗi khi chạy audit: ${errorDetail(err)}`)
+    return
+  }
+
+  // 1. Kiểm tra toàn bộ 10 files Owner sạch 100% ERROR
+  const fileErrors = checkFilesClean(violations, PHASE_4_7_ALL_FILES, step)
+
+  // 2. Tổng số lỗi ERROR toàn dự án giảm về 82
+  checkTotalErrors(violations, {
+    step,
+    expected: 82,
+    fileErrors,
+    passMsg: 'Chính xác 82 errors (giảm 5 errors từ 87, hoàn tất 10/10 files Owner Module)',
+  })
+
+  // 3. Không dùng class Tailwind *-primary không tồn tại
+  checkNoUndefinedPrimaryClasses(
+    [...PHASE_4_7_E_FILES, ...PHASE_4_7_D_FILES, ...PHASE_4_7_C_FILES, ...PHASE_4_7_B_FILES, 'src/pages/owner/ProfilePage.tsx'],
+    step
+  )
+
+  // 4. Unit Test toàn bộ 5 test suites Owner (26 tests)
+  runTestCheck(
+    [
+      'src/pages/owner/reports/TransactionInvoicesPage.test.tsx',
+      'src/pages/owner/reports/RevenuePage.test.tsx',
+      'src/pages/owner/staff-management/SchedulePage.test.tsx',
+      'src/pages/owner/rbac/GroupsPage.test.tsx',
+      'src/pages/owner/ProfilePage.test.tsx',
+    ],
+    step,
+    'Unit Test Owner (5 suites: Invoices, Revenue, Schedule, Groups, Profile)',
+    '26/26 tests PASS 100%'
+  )
+
+  // 5. Kiểm tra TypeScript strict
+  runTscCheck(step)
+}
+
 // -------------------------------------------------------------
 // SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.4 -> 4.13)
 // -------------------------------------------------------------
@@ -1150,8 +1204,8 @@ if (stepArg === '4.7.a') verifyStep4_7_A()
 if (stepArg === '4.7.b') verifyStep4_7_B()
 if (stepArg === '4.7.c') verifyStep4_7_C()
 if (stepArg === '4.7.d') verifyStep4_7_D()
-if (stepArg === '4.7.e') verifyStepStub('4.7.e', 'Triệt tiêu 5 errors Invoices & Excel Export')
-if (stepArg === '4.7' || isAll) verifyStepStub('4.7', 'Triệt tiêu 47 errors Module Owner -> 0 ERRORS')
+if (stepArg === '4.7.e' || stepArg === '4.7' || stepArg === '4.8.a') verifyStep4_8_A()
+if (stepArg === '4.8.b') verifyStepStub('4.8.b', 'Triệt tiêu 82 errors LineMockInboxPage')
 if (stepArg === '4.8' || isAll) verifyStepStub('4.8', 'Quét tổng thể Tầng 1, Đóng cổng 0 ERRORS Milestone')
 if (stepArg === '4.9' || isAll) verifyStepStub('4.9', 'Triệt tiêu 24 warnings Dữ liệu & Types')
 if (stepArg === '4.10' || isAll) verifyStepStub('4.10', 'Triệt tiêu 133 warnings Design System & Z-Index')

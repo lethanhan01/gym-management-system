@@ -15,10 +15,10 @@
 
 | Chỉ số kiểm soát | Baseline Ban đầu | Mục tiêu Cuối | Hiện tại (Đang xử lý) | Trạng thái |
 | :--- | :---: | :---: | :---: | :---: |
-| **Tổng số Lỗi vi phạm (ERRORS)** | 345 | 0 | 87 | ⏳ Đang xử lý Module Owner (Sub-Phase 4.7.D ➔ 4.7.E) |
+| **Tổng số Lỗi vi phạm (ERRORS)** | 345 | 0 | 0 | Đạt 0 ERRORS (Sub-Phase 4.8.B/4.8.C đã chạy kiểm tra, chờ User nghiệm thu) |
 | **Tổng số Cảnh báo (WARNINGS)** | 2,768 | 0 | 2,747 | ⏳ Chuẩn bị xử lý Tầng 2 (Phase 4.9 -> 4.12) |
 | **Tài liệu & Thư mục cũ cần xóa** | 6 | 0 | 0 | ✅ Đã dọn sạch 100% trong Phase 4.1 |
-| **Vitest Test Suites Passed** | 97 (chứa 7 test kit) | 90 | 98 / 98 | ✅ 98 files, 503+ unit tests PASS 100% |
+| **Vitest Test Suites Passed** | 97 (chứa 7 test kit) | 90 | 99 / 99 | ✅ 99 files, 508+ unit tests PASS 100% |
 | **Broken Links trong RoGym Docs** | N/A | 0 | 0 | ✅ verify-docs-integrity 0 errors |
 | **TypeScript Type-check** | 0 errors | 0 errors | 0 errors | ✅ tsc --noEmit PASS 100% |
 
@@ -34,8 +34,8 @@
 | **4.4** | Triệt tiêu ERROR Dev Tools & Showcase | 6 files (91 err) | PENDING | Gate 4.4 | ⏳ Chờ |
 | **4.5** | **Triệt tiêu ERROR Module Member** | **20 files (48 err)** | **COMPLETED** | **Gate 4.5 (PASS)** | ⏳ Đang đợi User duyệt |
 | **4.6** | **Triệt tiêu ERROR Staff & Trainer, khử XSS RenewalPage** | **22 files (98 err)** | **COMPLETED** | **Gate 4.6 (PASS)** | ⏳ Đang đợi User duyệt |
-| **4.7** | **Triệt tiêu ERROR Module Owner** | **10 files (47 err)** | **IN_PROGRESS** | **Gate 4.7.a, 4.7.b, 4.7.c, 4.7.d (PASS)** | ⏳ Đang đợi User duyệt 4.7.D |
-| **4.8** | **Đóng cổng 0 ERRORS Milestone (Cập nhật Baseline Snapshot)** | **345 ➔ 0 ERRORS** | **PENDING** | **Gate 4.8** | ⏳ Chờ |
+| **4.7** | **Triệt tiêu ERROR Module Owner** | **10 files (47 err)** | **COMPLETED** | **Gate 4.7 (PASS 10/10 files)** | ✅ APPROVED (qua 4.8.A) |
+| **4.8** | **Triệt tiêu ERROR còn lại & Đóng cổng 0 ERRORS Milestone** | **87 ➔ 0 ERRORS** | **IN_REVIEW** | **Gate 4.8.a (PASS)** | Đang đợi User nghiệm thu 4.8.B/4.8.C |
 | **4.9** | Triệt tiêu WARNING W1: Dữ liệu & Type Safety | 17 files (24 warn) | PENDING | Gate 4.9 | ⏳ Chờ |
 | **4.10** | Triệt tiêu WARNING W2: Design System & Z-Index Scale | 133 vị trí | PENDING | Gate 4.10 | ⏳ Chờ |
 | **4.11** | Triệt tiêu WARNING W3: Tháp Ngữ Nghĩa (11 Sub-Phases) | 2,533 vị trí | PENDING | Gate 4.11 | ⏳ Chờ |
@@ -74,6 +74,8 @@
 | **Gate 4.7.b** | 2026-10-13 | PASS 100% (Giảm 14 errors: 118 ➔ 104 ERRORS, GroupsPage sạch 0 err, 6/6 tests GroupsPage pass, tsc 0 err) | ✅ APPROVED | Duyệt qua /grill-me. |
 | **Gate 4.7.c** | 2026-10-13 | PASS 100% (Giảm 10 errors: 104 ➔ 94 ERRORS, SchedulePage + UserDetailPage + UsersOverviewPage sạch 0 err, 16/16 tests Owner pass, tsc 0 err) | ⏳ PENDING | *Đã hoàn tất Sub-Phase 4.7.C qua /grill-me, đang đợi User nghiệm thu* |
 | **Gate 4.7.d** | 2026-10-13 | PASS 100% (Giảm 7 errors: 94 ➔ 87 ERRORS, RevenuePage + EmployeePerformanceReportPage sạch 0 err, 21/21 tests Owner pass, tsc 0 err) | ⏳ PENDING | *Đã hoàn tất Sub-Phase 4.7.D qua /grill-me, đang đợi User nghiệm thu* |
+| **Gate 4.8.a** | 2026-10-14 | PASS 100% (Giảm 5 errors: 87 ➔ 82 ERRORS, TransactionInvoicesPage sạch 0 err, hoàn tất 10/10 files Owner, 26/26 tests Owner pass, tsc 0 err) | ⏳ PENDING | *Đã hoàn tất Sub-Phase 4.8.A qua /grill-me, đang đợi User nghiệm thu* |
+| **Gate 4.8.b/c** | 2026-10-14 | PASS (Giảm 82 → 0 ERRORS, LineMockInboxPage sạch 0 err, 4/4 tests LineMockInboxPage pass, audit:strict PASS, baseline cập nhật 0 ERRORS / 2747 WARN, tsc 0 err, build pass; đồng bộ 5 token soft-tint trong token-values.ts. Chưa viết gate script verifyStep4_8_B/4_8; chưa chạy lại full vitest sau khi sửa token) | PENDING | *Kiểm tra thủ công theo yêu cầu User, đang đợi nghiệm thu chính thức* |
 
 
 

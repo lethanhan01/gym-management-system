@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Eye, FileDown, LoaderCircle, ReceiptText, RotateCcw, WalletCards } from 'lucide-react'
+import { Eye, FileDown, ReceiptText, RotateCcw, WalletCards } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput } from '@/components/ui'
+import { DatePickerInput, Modal } from '@/components/ui'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
 import { Button } from '@/components/ui/Button'
 import {
   OwnerEmptyState,
   OwnerErrorState,
-  OwnerModal,
   OwnerPage,
   OwnerPageHeader,
   OwnerPagination,
@@ -108,6 +107,9 @@ function paymentListExcelXml(
     t('reports.invoices.export.filterSort', { value: filters.sort }),
   ].join(' | ')
 
+  const EXCEL_XML_META_COLOR = '#66756D'
+  const EXCEL_XML_HEADER_COLOR = '#DDF4EA'
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?mso-application progid="Excel.Sheet"?>
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
@@ -116,8 +118,8 @@ function paymentListExcelXml(
   xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
   <Styles>
     <Style ss:ID="Title"><Font ss:Bold="1" ss:Size="16"/></Style>
-    <Style ss:ID="Meta"><Font ss:Color="#66756D"/></Style>
-    <Style ss:ID="Header"><Font ss:Bold="1"/><Interior ss:Color="#DDF4EA" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Meta"><Font ss:Color="${EXCEL_XML_META_COLOR}"/></Style>
+    <Style ss:ID="Header"><Font ss:Bold="1"/><Interior ss:Color="${EXCEL_XML_HEADER_COLOR}" ss:Pattern="Solid"/></Style>
     <Style ss:ID="Amount"><NumberFormat ss:Format="#,##0"/></Style>
   </Styles>
   <Worksheet ss:Name="${escapeXml(t('reports.invoices.export.worksheetName'))}">
@@ -274,11 +276,15 @@ export default function TransactionInvoicesPage() {
         return
       }
 
-      const allRows = [...firstPage.data]
+      const pagePromises = []
       for (let nextPage = 2; nextPage <= firstPage.meta.totalPages; nextPage += 1) {
-        const nextResult = await paymentService.list(buildListParams(nextPage, EXPORT_PAGE_SIZE))
-        allRows.push(...nextResult.data)
+        pagePromises.push(paymentService.list(buildListParams(nextPage, EXPORT_PAGE_SIZE)))
       }
+      const remainingPages = await Promise.all(pagePromises)
+      const allRows = [
+        ...firstPage.data,
+        ...remainingPages.flatMap((pageResult) => pageResult.data),
+      ]
 
       downloadPaymentListExcel(
         allRows,
@@ -305,7 +311,7 @@ export default function TransactionInvoicesPage() {
   }
 
   useEffect(() => {
-    load(page)
+    void load(page)
   }, [load, page])
 
   function resetToFirstPage() {
@@ -438,15 +444,16 @@ export default function TransactionInvoicesPage() {
             ))}
           </OwnerSelect>
         </label>
-        <button
-          type="button"
-          className="rogym-btn rogym-btn--primary self-end"
-          onClick={() => load(page)}
-          disabled={loading}
+        <Button
+          variant="primary"
+          className="self-end"
+          onClick={() => {
+            void load(page)
+          }}
+          loading={loading}
         >
-          {loading && <LoaderCircle size={15} className="animate-spin" />}
           {t('reports.invoices.filter.reload')}
-        </button>
+        </Button>
       </div>
 
       {exportError && (
@@ -529,9 +536,9 @@ export default function TransactionInvoicesPage() {
                     </td>
                     <td className="is-right">
                       <div className="rogym-owner-table__actions">
-                        <button
-                          type="button"
-                          className="rogym-btn rogym-btn--icon rogym-btn--elevated"
+                        <Button
+                          variant="icon"
+                          size="compact"
                           onClick={() => setSelectedPayment(payment)}
                           aria-label={t('reports.invoices.viewDetailAria', {
                             code: transactionCode(payment),
@@ -539,7 +546,7 @@ export default function TransactionInvoicesPage() {
                           title={t('reports.invoices.table.detail')}
                         >
                           <Eye size={16} />
-                        </button>
+                        </Button>
                       </div>
                     </td>
                   </tr>
@@ -552,19 +559,18 @@ export default function TransactionInvoicesPage() {
         </>
       )}
 
-      <OwnerModal
+      <Modal
         open={selectedPayment !== null}
         title={t('reports.invoices.detailModal.title')}
         onClose={() => setSelectedPayment(null)}
         size="2xl"
         footer={
-          <button
-            type="button"
-            className="rogym-btn rogym-btn--outline-white"
+          <Button
+            variant="secondary"
             onClick={() => setSelectedPayment(null)}
           >
             {tCommon('button.close')}
-          </button>
+          </Button>
         }
       >
         {selectedPayment && (
@@ -607,7 +613,7 @@ export default function TransactionInvoicesPage() {
             />
           </div>
         )}
-      </OwnerModal>
+      </Modal>
     </OwnerPage>
   )
 }

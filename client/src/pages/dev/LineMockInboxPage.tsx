@@ -40,6 +40,8 @@ import {
 } from 'lucide-react'
 import api from '@/services/api'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Form } from '@/components/ui/Form'
 
 type MockMessage = {
   id: string
@@ -111,7 +113,7 @@ function QuickReply({
     const label = stringValue(action?.label) ?? 'Action'
     const uri = stringValue(action?.uri)
     return uri ? (
-      <button
+      <Button variant="plain"
         key={`${label}-${index}`}
         type="button"
         onClick={() => onSelectUrl(uri)}
@@ -119,7 +121,7 @@ function QuickReply({
       >
         <span>{label}</span>
         <Smartphone size={12} className="opacity-70 group-hover:opacity-100" />
-      </button>
+      </Button>
     ) : (
       <span
         key={`${label}-${index}`}
@@ -278,7 +280,7 @@ function FlexButtonComponent({
   const style = stringValue(component.style) ?? 'primary'
 
   return (
-    <button
+    <Button variant="plain"
       type="button"
       onClick={() => {
         if (uri && onSelectUrl) {
@@ -287,12 +289,12 @@ function FlexButtonComponent({
       }}
       className={`w-full rounded-xl py-2.5 px-3 text-center text-xs sm:text-sm font-extrabold transition-all active:scale-[0.98] cursor-pointer shadow-md ${
         style === 'primary'
-          ? 'bg-[#06c384] text-[#00492f] hover:bg-[#08d891] hover:shadow-emerald-500/20'
-          : 'border border-[#42e09e]/50 bg-[#42e09e]/10 text-[#42e09e] hover:bg-[#42e09e]/20'
+          ? 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400 hover:shadow-emerald-500/20'
+          : 'border border-emerald-400/50 bg-emerald-400/10 text-emerald-400 hover:bg-emerald-400/20'
       }`}
     >
       {label}
-    </button>
+    </Button>
   )
 }
 
@@ -367,11 +369,11 @@ function FlexPreview({
     return (
       <div
         key={index}
-        className="min-w-[17rem] max-w-sm overflow-hidden rounded-2xl border border-[#1a2520] bg-[#0f1c16] shadow-xl ring-1 ring-white/5"
+        className="min-w-[17rem] max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-card shadow-xl ring-1 ring-white/5"
       >
         {/* Header section */}
         {isRecord(bubble.header) && (
-          <div className="border-b border-[#1a2520] px-4 py-3" style={{ backgroundColor: headerBg }}>
+          <div className="border-b border-white/10 px-4 py-3" style={{ backgroundColor: headerBg }}>
             <FlexComponent component={bubble.header} onSelectUrl={onSelectUrl} />
           </div>
         )}
@@ -392,7 +394,7 @@ function FlexPreview({
 
         {/* Footer section */}
         {isRecord(bubble.footer) && (
-          <div className="border-t border-[#1a2520] p-3" style={{ backgroundColor: footerBg }}>
+          <div className="border-t border-white/10 p-3" style={{ backgroundColor: footerBg }}>
             <FlexComponent component={bubble.footer} onSelectUrl={onSelectUrl} />
           </div>
         )}
@@ -437,7 +439,7 @@ function MessagePreview({
           return (
             <div
               key={msgKey}
-              className="max-w-lg rounded-2xl rounded-tl-sm border border-white/10 bg-[#0c241d] px-4 py-3.5 shadow-md"
+              className="max-w-lg rounded-2xl rounded-tl-sm border border-white/10 bg-emerald-950/80 px-4 py-3.5 shadow-md"
             >
               <div className="flex items-start gap-2.5">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
@@ -567,7 +569,7 @@ function InteractiveRichMenuGrid({
         const IconComponent = meta.icon
 
         return (
-          <button
+          <Button variant="plain"
             key={meta.badge}
             type="button"
             onClick={() => uri && onSelectUrl(uri, label, index + 1)}
@@ -612,7 +614,7 @@ function InteractiveRichMenuGrid({
                 <span>Mở mô phỏng</span> →
               </span>
             )}
-          </button>
+          </Button>
         )
       })}
     </div>
@@ -631,9 +633,9 @@ function RichMenuPreview({
   return (
     <div className="space-y-4">
       {/* Visual Interactive Rich Menu Mockup */}
-      <div className="overflow-hidden rounded-2xl border-2 border-[var(--rogym-border-teal-dim)] bg-[#051612] shadow-xl">
+      <div className="overflow-hidden rounded-2xl border-2 border-[var(--rogym-border-teal-dim)] bg-card shadow-xl">
         {/* Rich Menu Header Banner */}
-        <div className="flex items-center justify-between border-b border-emerald-500/20 bg-gradient-to-r from-[#07241c] via-[#0b362a] to-[#07241c] px-4 py-2 text-xs">
+        <div className="flex items-center justify-between border-b border-emerald-500/20 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 px-4 py-2 text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold tracking-widest text-[var(--rogym-accent)]">ROGYM OFFICIAL</span>
             <Badge tone="success" size="xs">
@@ -670,14 +672,14 @@ function RichMenuPreview({
                   <td className="p-2.5 font-mono text-[11px] text-emerald-400 break-all">{uri}</td>
                   <td className="p-2.5 text-right whitespace-nowrap">
                     {uri !== '—' && (
-                      <button
+                      <Button variant="plain"
                         type="button"
                         onClick={() => onSelectUrl(uri)}
                         className="inline-flex items-center gap-1 rounded-md bg-[var(--rogym-accent)]/15 px-2 py-1 font-semibold text-[var(--rogym-accent)] transition-colors hover:bg-[var(--rogym-accent)] hover:text-black"
                       >
                         <Smartphone size={12} />
                         <span>Mô phỏng</span>
-                      </button>
+                      </Button>
                     )}
                   </td>
                 </tr>
@@ -724,17 +726,17 @@ function MobilePhoneSimulator({
   return (
     <div className="sticky top-6 flex flex-col items-center">
       {/* Smartphone Device Frame */}
-      <div className="relative w-[360px] sm:w-[380px] rounded-[48px] border-4 border-[#334155] bg-[#090d16] p-3 shadow-2xl ring-1 ring-white/20">
+      <div className="relative w-[360px] sm:w-[380px] rounded-[48px] border-4 border-slate-700 bg-slate-950 p-3 shadow-2xl ring-1 ring-white/20">
         {/* Dynamic Island / Speaker Pill */}
         <div className="absolute left-1/2 top-4 -translate-x-1/2 z-20 flex h-5 w-24 items-center justify-center rounded-full bg-black">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#1e293b] ring-1 ring-white/10" />
-          <div className="ml-2 h-1.5 w-1.5 rounded-full bg-[#0ea5e9]/40" />
+          <div className="h-2.5 w-2.5 rounded-full bg-slate-800 ring-1 ring-white/10" />
+          <div className="ml-2 h-1.5 w-1.5 rounded-full bg-sky-500/40" />
         </div>
 
         {/* Screen Bezel Container */}
-        <div className="relative flex flex-col h-[650px] w-full overflow-hidden rounded-[36px] bg-[#020806]">
+        <div className="relative flex flex-col h-[650px] w-full overflow-hidden rounded-[36px] bg-neutral-950">
           {/* Simulator Status Bar & Address Bar */}
-          <div className="z-10 flex flex-col border-b border-white/10 bg-[#081814] px-3 pt-6 pb-2">
+          <div className="z-10 flex flex-col border-b border-white/10 bg-neutral-900 px-3 pt-6 pb-2">
             {/* Status indicators */}
             <div className="flex items-center justify-between text-[10px] text-white/60 font-semibold px-2 mb-1.5">
               <span>9:41</span>
@@ -750,55 +752,55 @@ function MobilePhoneSimulator({
               <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-white/80">
                 {normalizedUrl}
               </span>
-              <button
+              <Button variant="plain"
                 type="button"
                 onClick={handleReload}
                 title="Tải lại trang"
                 className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <RefreshCw size={12} />
-              </button>
-              <button
+              </Button>
+              <Button variant="plain"
                 type="button"
                 onClick={() => void handleCopy()}
                 title="Sao chép liên kết"
                 className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-              </button>
-              <button
+              </Button>
+              <Button variant="plain"
                 type="button"
                 onClick={handleOpenNewTab}
                 title="Mở trong tab mới"
                 className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <ExternalLink size={12} />
-              </button>
-              <button
+              </Button>
+              <Button variant="plain"
                 type="button"
                 onClick={onClose}
                 title="Đóng simulator"
                 className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-red-400"
               >
                 <X size={12} />
-              </button>
+              </Button>
             </div>
           </div>
 
           {/* Embedded Webview (iframe) */}
-          <div className="relative flex-1 w-full bg-[#05130f]">
+          <div className="relative flex-1 w-full bg-neutral-950">
             <iframe
               key={key}
               ref={iframeRef}
               src={normalizedUrl}
               title="LIFF Mobile Preview"
-              className="h-full w-full border-0 bg-[#05130f]"
+              className="h-full w-full border-0 bg-neutral-950"
               allow="clipboard-read; clipboard-write; camera"
             />
           </div>
 
           {/* Bottom Home Indicator Bar */}
-          <div className="flex h-5 w-full items-center justify-center bg-[#081814]">
+          <div className="flex h-5 w-full items-center justify-center bg-neutral-950">
             <div className="h-1 w-28 rounded-full bg-white/40" />
           </div>
         </div>
@@ -903,17 +905,17 @@ function LineMobileChatMessageBubble({
             return (
               <div key={bubbleKey} className="flex items-end gap-1.5 min-w-0">
                 {/* Bubble Container */}
-                <div className="rounded-2xl rounded-tl-xs bg-[#262626] px-3.5 py-2.5 text-xs sm:text-sm text-white leading-relaxed shadow-md border border-white/5 max-w-[82%] break-words">
+                <div className="rounded-2xl rounded-tl-xs bg-neutral-800 px-3.5 py-2.5 text-xs sm:text-sm text-white leading-relaxed shadow-md border border-white/5 max-w-[82%] break-words">
                   <p className="whitespace-pre-wrap font-normal text-white/90">
                     {rawText}
                   </p>
 
                   {/* LIFF Link Preview Card if message contains LIFF link */}
                   {hasLiffUrl && (
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => onSelectUrl('/liff?redirect=/member/profile')}
-                      className="mt-2.5 w-full text-left cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#1d1d1d] p-2.5 transition-all hover:bg-[#222]"
+                      className="mt-2.5 w-full text-left cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2.5 transition-all hover:bg-neutral-800"
                     >
                       <div className="flex items-center gap-1.5 text-xs font-bold text-white">
                         <span>Gym Management</span>
@@ -922,7 +924,7 @@ function LineMobileChatMessageBubble({
                       <p className="mt-1 text-[11px] text-white/60">
                         Chạm vào đây để mở liên kết này.
                       </p>
-                    </button>
+                    </Button>
                   )}
 
                   {quickReply.length > 0 && (
@@ -1037,17 +1039,17 @@ function LineChatRoomSimulator({
   return (
     <div className="flex flex-col items-center">
       {/* Smartphone Device Frame for LINE Chat Room */}
-      <div className="relative w-[360px] sm:w-[380px] rounded-[48px] border-4 border-[#334155] bg-[#090d16] p-3 shadow-2xl ring-1 ring-white/20">
+      <div className="relative w-[360px] sm:w-[380px] rounded-[48px] border-4 border-slate-700 bg-slate-950 p-3 shadow-2xl ring-1 ring-white/20">
         {/* Dynamic Island / Speaker Pill */}
         <div className="absolute left-1/2 top-4 -translate-x-1/2 z-20 flex h-5 w-24 items-center justify-center rounded-full bg-black">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#1e293b] ring-1 ring-white/10" />
-          <div className="ml-2 h-1.5 w-1.5 rounded-full bg-[#0ea5e9]/40" />
+          <div className="h-2.5 w-2.5 rounded-full bg-slate-800 ring-1 ring-white/10" />
+          <div className="ml-2 h-1.5 w-1.5 rounded-full bg-sky-500/40" />
         </div>
 
         {/* Screen Bezel Container */}
-        <div className="relative flex flex-col h-[660px] w-full overflow-hidden rounded-[36px] bg-[#191919]">
+        <div className="relative flex flex-col h-[660px] w-full overflow-hidden rounded-[36px] bg-neutral-900">
           {/* Status Bar */}
-          <div className="z-10 flex items-center justify-between bg-[#111111] px-5 pt-3 pb-1 text-[10px] text-white/70 font-semibold border-b border-white/5">
+          <div className="z-10 flex items-center justify-between bg-neutral-950 px-5 pt-3 pb-1 text-[10px] text-white/70 font-semibold border-b border-white/5">
             <span>4:37</span>
             <div className="flex items-center gap-1.5">
               <span className="text-[9px] px-1 rounded bg-white/10">VoLTE</span>
@@ -1057,33 +1059,33 @@ function LineChatRoomSimulator({
           </div>
 
           {/* LINE Chat Room Header (Matching Screenshot) */}
-          <div className="z-10 flex items-center justify-between border-b border-white/10 bg-[#161616] px-3.5 py-2.5 shadow-md">
+          <div className="z-10 flex items-center justify-between border-b border-white/10 bg-neutral-900 px-3.5 py-2.5 shadow-md">
             <div className="flex items-center gap-2 min-w-0">
-              <button type="button" className="text-white hover:opacity-70 p-0.5">
+              <Button variant="plain" type="button" className="text-white hover:opacity-70 p-0.5">
                 <ChevronLeft size={22} />
-              </button>
+              </Button>
               <div className="min-w-0 leading-tight">
                 <h3 className="text-sm font-extrabold text-white tracking-wide truncate uppercase">ROGYM</h3>
-                <p className="text-[10px] text-[#4183d7] font-semibold truncate">
+                <p className="text-[10px] text-sky-400 font-semibold truncate">
                   Phản hồi từ nhà cung cấp
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3 text-white">
-              <button type="button" title="Tìm kiếm" className="hover:opacity-70 p-1">
+              <Button variant="plain" type="button" title="Tìm kiếm" className="hover:opacity-70 p-1">
                 <Search size={18} />
-              </button>
-              <button type="button" title="Menu" className="hover:opacity-70 p-1">
+              </Button>
+              <Button variant="plain" type="button" title="Menu" className="hover:opacity-70 p-1">
                 <Menu size={20} />
-              </button>
+              </Button>
             </div>
           </div>
 
           {/* Chat Messages Timeline Stream */}
-          <div className="relative flex-1 overflow-y-auto p-3 space-y-3 bg-[#191919] scrollbar-thin scrollbar-thumb-white/10">
+          <div className="relative flex-1 overflow-y-auto p-3 space-y-3 bg-neutral-900 scrollbar-thin scrollbar-thumb-white/10">
             {/* Centered Date Badge */}
             <div className="my-1.5 flex justify-center">
-              <span className="rounded-full bg-[#262626] px-3.5 py-0.5 text-[10px] font-semibold text-white/70 shadow-sm border border-white/5">
+              <span className="rounded-full bg-neutral-800 px-3.5 py-0.5 text-[10px] font-semibold text-white/70 shadow-sm border border-white/5">
                 {formatLineDateBadge(allEvents[0]?.timestamp)}
               </span>
             </div>
@@ -1112,7 +1114,7 @@ function LineChatRoomSimulator({
                       <span className="text-[10px] text-white/40 font-medium shrink-0 self-end mb-0.5">
                         {timeStr}
                       </span>
-                      <div className="max-w-[82%] rounded-2xl rounded-tr-xs bg-[#06C755] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-md">
+                      <div className="max-w-[82%] rounded-2xl rounded-tr-xs bg-emerald-500 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-md">
                         {evt.userText}
                       </div>
                     </div>
@@ -1140,21 +1142,21 @@ function LineChatRoomSimulator({
             <div ref={chatEndRef} />
 
             {/* Floating Scroll Down Arrow Button */}
-            <button
+            <Button variant="plain"
               type="button"
               onClick={() => chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })}
-              className="absolute right-3 bottom-3 z-20 flex h-7 w-7 items-center justify-center rounded-lg bg-[#262626]/90 text-white shadow-xl border border-white/10 hover:bg-[#333] transition-all active:scale-95"
+              className="absolute right-3 bottom-3 z-20 flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-800/90 text-white shadow-xl border border-white/10 hover:bg-neutral-700 transition-all active:scale-95"
               title="Cuộn xuống tin nhắn mới nhất"
             >
               <ArrowDown size={14} />
-            </button>
+            </Button>
           </div>
 
           {/* Sticky Bottom LINE Chat Bar & Toolbar */}
-          <div className="border-t border-white/10 bg-[#161616]">
+          <div className="border-t border-white/10 bg-neutral-900">
             {/* Chat Bar Toggle Header Strip */}
             <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-3 py-1 text-[11px]">
-              <button
+              <Button variant="plain"
                 type="button"
                 onClick={() => setShowRichMenu((prev) => !prev)}
                 className="group flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-bold text-white transition-all hover:bg-[var(--rogym-accent)] hover:text-black active:scale-95"
@@ -1172,7 +1174,7 @@ function LineChatRoomSimulator({
                     <ChevronUp size={12} />
                   </>
                 )}
-              </button>
+              </Button>
 
               <span className="text-[10px] font-medium text-white/50">
                 {showRichMenu ? '📌 Rich Menu 4 Vùng' : '⌨ Bàn phím LINE'}
@@ -1182,7 +1184,7 @@ function LineChatRoomSimulator({
             {/* Content area based on showRichMenu state */}
             {showRichMenu ? (
               /* Fixed 4-Zone Rich Menu Bar */
-              <div className="bg-[#0f0f0f] p-1.5">
+              <div className="bg-neutral-950 p-1.5">
                 <div className="rounded-lg border border-white/10 overflow-hidden shadow-inner">
                   <InteractiveRichMenuGrid
                     areas={areas}
@@ -1199,21 +1201,21 @@ function LineChatRoomSimulator({
               </div>
             ) : (
               /* Authentic LINE Toolbar Input Form */
-              <form onSubmit={handleSendUserMessage} className="flex items-center gap-2 p-2.5 bg-[#161616]">
+              <Form onSubmit={handleSendUserMessage} className="flex items-center gap-2 p-2.5 bg-neutral-900">
                 <div className="flex items-center gap-2 text-white/70">
-                  <button type="button" title="Menu" className="hover:text-white transition-colors">
+                  <Button variant="plain" type="button" title="Menu" className="hover:text-white transition-colors">
                     <Plus size={18} />
-                  </button>
-                  <button type="button" title="Camera" className="hover:text-white transition-colors">
+                  </Button>
+                  <Button variant="plain" type="button" title="Camera" className="hover:text-white transition-colors">
                     <Camera size={18} />
-                  </button>
-                  <button type="button" title="Bộ sưu tập" className="hover:text-white transition-colors">
+                  </Button>
+                  <Button variant="plain" type="button" title="Bộ sưu tập" className="hover:text-white transition-colors">
                     <ImageIcon size={18} />
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Pill Input */}
-                <div className="relative flex flex-1 items-center rounded-full border border-white/10 bg-[#262626] px-3 py-1.5">
+                <div className="relative flex flex-1 items-center rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5">
                   <input
                     type="text"
                     placeholder="Nhập tin nhắn..."
@@ -1221,30 +1223,30 @@ function LineChatRoomSimulator({
                     onChange={(e) => setInputText(e.target.value)}
                     className="w-full bg-transparent text-xs text-white placeholder-white/40 focus:outline-none"
                   />
-                  <button type="button" title="Biểu cảm Emoji" className="ml-1 text-white/60 hover:text-white">
+                  <Button variant="plain" type="button" title="Biểu cảm Emoji" className="ml-1 text-white/60 hover:text-white">
                     <Smile size={16} />
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="flex items-center gap-1.5">
                   {inputText.trim() ? (
-                    <button
+                    <Button variant="plain"
                       type="submit"
                       className="rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all active:scale-95"
                     >
                       <Send size={12} />
-                    </button>
+                    </Button>
                   ) : (
-                    <button type="button" title="Ghi âm" className="text-white/70 hover:text-white p-1">
+                    <Button variant="plain" type="button" title="Ghi âm" className="text-white/70 hover:text-white p-1">
                       <Mic size={18} />
-                    </button>
+                    </Button>
                   )}
                 </div>
-              </form>
+              </Form>
             )}
 
             {/* Bottom Home Indicator Bar */}
-            <div className="flex h-4 w-full items-center justify-center bg-[#111111]">
+            <div className="flex h-4 w-full items-center justify-center bg-neutral-950">
               <div className="h-1 w-28 rounded-full bg-white/40" />
             </div>
           </div>
@@ -1280,7 +1282,7 @@ function renderOutboxList(
     return (
       <article
         key={message.id}
-        className="rounded-2xl border border-white/10 bg-[#081814] p-5 shadow-lg space-y-3.5"
+        className="rounded-2xl border border-white/10 bg-neutral-950 p-5 shadow-lg space-y-3.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2.5 text-xs">
           <div className="flex items-center gap-2">
@@ -1320,14 +1322,14 @@ function renderOutboxList(
         {/* LIFF URL Action link */}
         {message.liffUrl && (
           <div className="flex items-center gap-3 pt-1">
-            <button
+            <Button variant="plain"
               type="button"
               onClick={() => handleSelectUrl(message.liffUrl!)}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--rogym-accent)] hover:underline"
             >
               <Smartphone size={13} />
               <span>Mở trên Mobile Simulator</span>
-            </button>
+            </Button>
           </div>
         )}
 
@@ -1409,7 +1411,7 @@ export default function LineMockInboxPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050f0c] px-4 py-8 text-white sm:px-8">
+    <main className="min-h-screen bg-background px-4 py-8 text-white sm:px-8">
       <div
         className={`mx-auto transition-all ${
           simulatorOpen ? 'max-w-7xl' : 'max-w-5xl'
@@ -1433,7 +1435,7 @@ export default function LineMockInboxPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            <Button variant="plain"
               type="button"
               onClick={() => setSimulatorOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
@@ -1444,20 +1446,20 @@ export default function LineMockInboxPage() {
             >
               <Smartphone size={15} />
               <span>{simulatorOpen ? 'Đóng Simulator' : 'Mở Mobile Simulator'}</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="plain"
               className="rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold hover:bg-white/10"
               onClick={() => void refresh()}
               disabled={loading}
             >
               Làm mới
-            </button>
-            <button
+            </Button>
+            <Button variant="plain"
               className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/20"
               onClick={() => void clearMessages()}
             >
               Xóa inbox
-            </button>
+            </Button>
           </div>
         </header>
 
@@ -1470,7 +1472,7 @@ export default function LineMockInboxPage() {
           {/* Main Controls & Outbox */}
           <div className="space-y-6 min-w-0">
             {/* Simulation Controls Panel */}
-            <section className="rounded-2xl border border-white/10 bg-[#081814] p-5 shadow-lg space-y-5">
+            <section className="rounded-2xl border border-white/10 bg-card p-5 shadow-lg space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -1488,7 +1490,7 @@ export default function LineMockInboxPage() {
                 <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 p-1 text-xs">
                   <Globe size={13} className="text-white/50 ml-1.5" />
                   <span className="text-white/50 text-[11px] font-medium">Ngôn ngữ:</span>
-                  <button
+                  <Button variant="plain"
                     type="button"
                     onClick={() => setSelectedLocale('vi')}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
@@ -1498,8 +1500,8 @@ export default function LineMockInboxPage() {
                     }`}
                   >
                     Tiếng Việt (vi)
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="plain"
                     type="button"
                     onClick={() => setSelectedLocale('ja')}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
@@ -1509,7 +1511,7 @@ export default function LineMockInboxPage() {
                     }`}
                   >
                     日本語 (ja)
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -1529,7 +1531,7 @@ export default function LineMockInboxPage() {
                     <Badge tone="success" size="xs">6 Mẫu</Badge>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-booking-created')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2 text-left transition-all hover:bg-emerald-500/20 active:scale-95 cursor-pointer"
@@ -1539,8 +1541,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Đặt lịch mới</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.created</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-booking-updated')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-sky-500/25 bg-sky-500/10 p-2 text-left transition-all hover:bg-sky-500/20 active:scale-95 cursor-pointer"
@@ -1550,8 +1552,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Đổi lịch</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.updated</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-booking-cancelled')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-rose-500/25 bg-rose-500/10 p-2 text-left transition-all hover:bg-rose-500/20 active:scale-95 cursor-pointer"
@@ -1561,8 +1563,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Hủy lịch</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.cancelled</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-reminder-30m')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-amber-500/25 bg-amber-500/10 p-2 text-left transition-all hover:bg-amber-500/20 active:scale-95 cursor-pointer"
@@ -1572,8 +1574,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Nhắc 30p</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.reminder</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-session-starting')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2 text-left transition-all hover:bg-emerald-500/20 active:scale-95 cursor-pointer"
@@ -1583,8 +1585,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Tới giờ tập</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.starting</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('pt-training-completed')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-teal-500/25 bg-teal-500/10 p-2 text-left transition-all hover:bg-teal-500/20 active:scale-95 cursor-pointer"
@@ -1594,7 +1596,7 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Hoàn thành</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">training.completed</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -1612,7 +1614,7 @@ export default function LineMockInboxPage() {
                     <Badge tone="info" size="xs">2 Mẫu</Badge>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('attendance-checkin')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-sky-500/25 bg-sky-500/10 p-2.5 text-left transition-all hover:bg-sky-500/20 active:scale-95 cursor-pointer"
@@ -1622,8 +1624,8 @@ export default function LineMockInboxPage() {
                         <span className="text-xs font-bold">Check-in QR</span>
                       </div>
                       <span className="text-[10px] text-white/50">attendance.checkin</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('subscription-expiring')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-amber-500/25 bg-amber-500/10 p-2.5 text-left transition-all hover:bg-amber-500/20 active:scale-95 cursor-pointer"
@@ -1633,7 +1635,7 @@ export default function LineMockInboxPage() {
                         <span className="text-xs font-bold">Gói sắp hết hạn</span>
                       </div>
                       <span className="text-[10px] text-white/50">subscription.expiring</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -1651,7 +1653,7 @@ export default function LineMockInboxPage() {
                     <Badge tone="purple" size="xs">2 Mẫu</Badge>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('payment-success')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-purple-500/25 bg-purple-500/10 p-2.5 text-left transition-all hover:bg-purple-500/20 active:scale-95 cursor-pointer"
@@ -1661,8 +1663,8 @@ export default function LineMockInboxPage() {
                         <span className="text-xs font-bold">Biên lai thanh toán</span>
                       </div>
                       <span className="text-[10px] text-white/50">payment.success</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('feedback-responded')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-sky-500/25 bg-sky-500/10 p-2.5 text-left transition-all hover:bg-sky-500/20 active:scale-95 cursor-pointer"
@@ -1672,7 +1674,7 @@ export default function LineMockInboxPage() {
                         <span className="text-xs font-bold">Phản hồi góp ý</span>
                       </div>
                       <span className="text-[10px] text-white/50">feedback.responded</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -1690,7 +1692,7 @@ export default function LineMockInboxPage() {
                     <Badge tone="warning" size="xs">3 Mẫu</Badge>
                   </div>
                   <div className="grid grid-cols-3 gap-1.5">
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('welcome')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2 text-left transition-all hover:bg-emerald-500/20 active:scale-95 cursor-pointer"
@@ -1700,8 +1702,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Chào mừng</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">webhook.follow</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('help')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-amber-500/25 bg-amber-500/10 p-2 text-left transition-all hover:bg-amber-500/20 active:scale-95 cursor-pointer"
@@ -1711,8 +1713,8 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Trợ giúp</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">webhook.help</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain"
                       type="button"
                       onClick={() => void createSample('rich-menu')}
                       className="group flex flex-col items-start gap-1 rounded-lg border border-[var(--rogym-accent)]/30 bg-[var(--rogym-accent)]/10 p-2 text-left transition-all hover:bg-[var(--rogym-accent)]/20 active:scale-95 cursor-pointer"
@@ -1722,7 +1724,7 @@ export default function LineMockInboxPage() {
                         <span className="text-[11px] font-bold">Rich Menu</span>
                       </div>
                       <span className="text-[9px] text-white/50 line-clamp-1">4 Vùng</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -1733,28 +1735,28 @@ export default function LineMockInboxPage() {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
                     Giả lập Webhook OA:
                   </span>
-                  <button
+                  <Button variant="plain"
                     type="button"
                     className="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer"
                     onClick={() => void simulateEvent('follow')}
                   >
                     Follow Event
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="plain"
                     type="button"
                     className="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer"
                     onClick={() => void simulateEvent('unfollow')}
                   >
                     Unfollow Event
-                  </button>
+                  </Button>
                 </div>
-                <button
+                <Button variant="plain"
                   type="button"
                   className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white/60 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                   onClick={() => void createSample('flex')}
                 >
                   Mẫu Flex chuẩn (Fallback)
-                </button>
+                </Button>
               </div>
             </section>
 
@@ -1767,7 +1769,7 @@ export default function LineMockInboxPage() {
             {/* View Mode Tab Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
-                <button
+                <Button variant="plain"
                   type="button"
                   onClick={() => setViewMode('chat')}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition-all cursor-pointer ${
@@ -1778,8 +1780,8 @@ export default function LineMockInboxPage() {
                 >
                   <MessageSquare size={15} />
                   <span>💬 LINE Chat Room Simulator</span>
-                </button>
-                <button
+                </Button>
+                <Button variant="plain"
                   type="button"
                   onClick={() => setViewMode('logs')}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition-all cursor-pointer ${
@@ -1790,7 +1792,7 @@ export default function LineMockInboxPage() {
                 >
                   <List size={15} />
                   <span>🛠 Admin Outbox Logs ({messages.length})</span>
-                </button>
+                </Button>
               </div>
               <span className="hidden sm:inline text-xs text-white/40">
                 {viewMode === 'chat' ? 'Khung Chat Giả Lập Ứng Dụng LINE' : 'Danh sách Raw JSON Payload'}

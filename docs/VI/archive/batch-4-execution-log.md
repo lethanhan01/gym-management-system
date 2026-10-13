@@ -259,4 +259,37 @@
     - Conventions Audit: 0 errors trên toàn bộ 9 files Owner.
     - Gate 4.7.d: **13/13 tiêu chí PASS 100%**, 4 test suites (21/21 tests PASS 100%).
 
+### [2026-10-14] Phase 4.8: Triệt tiêu 100% ERROR còn lại & Đóng cổng 0 ERRORS Milestone
+- [x] **Sub-Phase 4.8.A (Triệt tiêu 5 errors TransactionInvoicesPage & Hoàn tất 100% Module Owner)** — quyết định qua `/grill-me`:
+  - `src/pages/owner/reports/TransactionInvoicesPage.tsx`:
+    - Thay thế nút Tải lại bộ lọc bằng primitive `<Button variant="primary" loading={loading} onClick={() => { void load(page) }} className="self-end">`, dọn bỏ import và render thẻ `<LoaderCircle>` thủ công.
+    - Thay thế nút Xem chi tiết hóa đơn bằng `<Button variant="icon" size="compact" onClick={() => setSelectedPayment(payment)}>`.
+    - Chuyển đổi `OwnerModal` sang UI primitive `<Modal size="2xl">` từ `@/components/ui`.
+    - Thay thế nút Đóng trong footer modal bằng `<Button variant="secondary" onClick={() => setSelectedPayment(null)}>`.
+    - Khử vi phạm màu XML template: Chuyển mã màu hex `#66756D` và `#DDF4EA` trong SpreadsheetML XML sang biến hằng số `EXCEL_XML_META_COLOR` và `EXCEL_XML_HEADER_COLOR`, bảo toàn 100% tính toàn vẹn cú pháp xuất file Excel và triệt tiêu 100% vi phạm `NO_RAW_COLORS_IN_JSX`.
+    - Audit Conventions: Đạt chính xác **0 ERRORS** trên `TransactionInvoicesPage.tsx`.
+  - `src/pages/owner/reports/TransactionInvoicesPage.test.tsx` (NEW):
+    - Tạo mới 5 bài kiểm thử unit test bao phủ toàn diện:
+      1. Render 3 KPI stat cards (Tổng giao dịch, Tổng tiền trang, Hoàn tiền) và danh sách giao dịch hóa đơn.
+      2. Lọc theo phương thức thanh toán (Radix Select combobox) và cập nhật gọi API `paymentService.list`.
+      3. Lọc theo trạng thái thanh toán (Radix Select combobox) và cập nhật gọi API `paymentService.list`.
+      4. Mở modal chi tiết giao dịch khi bấm nút xem chi tiết và đóng modal thành công qua nút Đóng footer.
+      5. Xử lý trạng thái lỗi API kèm nút Thử lại (retry) để nạp lại dữ liệu thành công.
+    - 5/5 tests PASS 100%.
+  - `scripts/verify-batch-4.mjs`:
+    - Khai báo `PHASE_4_7_E_FILES` và `PHASE_4_7_ALL_FILES` (đủ 10 files Owner).
+    - Thêm hàm `verifyStep4_8_A()`: kiểm tra 0 errors trên 10/10 files Owner, kiểm tra codebase errors giảm từ 87 về 82 errors, kiểm tra không class `*-primary` không hợp lệ, chạy 5 test suites Owner (26/26 tests PASS 100%), kiểm tra `tsc --noEmit`.
+    - Kích hoạt dispatch cờ `--step=4.8.a`, `--step=4.7.e`, `--step=4.7`.
+  - **Thẩm định Checkpoint Gate 4.8.A**:
+    - `node scripts/verify-batch-4.mjs --step=4.8.a`: **14/14 tiêu chí PASS 100%**.
+    - Codebase Errors: Giảm chính xác **5 errors** từ 87 về **82 ERRORS** (chỉ còn đúng 1 file `LineMockInboxPage.tsx` của Dev Tools).
+    - TypeScript (`tsc --noEmit`): 0 errors.
+    - ESLint: 0 errors, 0 warnings.
+    - Vitest: 99/99 test files, 508 unit tests PASS 100%.
 
+- **Sub-Phase 4.8.B & 4.8.C — LineMockInboxPage & đóng mốc 0 ERRORS (2026-10-14)**:
+  - `src/pages/dev/LineMockInboxPage.tsx`: chuyển 44 thẻ `<button>` sang `<Button variant="plain">` (giữ nguyên giao diện mô phỏng LINE), chuyển `<form>` sang primitive `<Form>`, thay 16 mã màu hex thô bằng token Tailwind (emerald/neutral/slate/sky).
+  - `src/styles/token-values.ts`: đồng bộ 5 token soft-tint (`greenSoft`, `greenSoftBorder`, `tealSoft`, `amberSoft`, `amberSoftBorder`) với `tokens.css` để sửa lỗi drift có sẵn từ trước (test `token-values.test.ts`).
+  - Kết quả: audit toàn codebase **0 ERRORS** (2747 WARN); `audit:update-baseline` ghi baseline 0 ERRORS; `audit:strict` PASS (delta +0); `tsc --noEmit` exit 0; `npm run build` thành công; `LineMockInboxPage.test.tsx` 4/4 pass; `token-values.test.ts` 4/4 pass.
+  - Lần chạy full vitest đầu: 534/535 pass (1 lỗi token drift, đã sửa). Chưa chạy lại toàn bộ suite sau khi sửa.
+  - Bỏ qua theo yêu cầu User: gate script `verifyStep4_8_B()` / `verifyStep4_8()` và `--step=4.8`.
