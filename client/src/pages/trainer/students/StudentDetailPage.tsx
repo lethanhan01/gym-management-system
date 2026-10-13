@@ -4,7 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, CalendarPlus, ClipboardList, MessageSquare, Plus, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput, TabsBar, ProgressBar, CardTitle } from '@/components/ui'
+import { DatePickerInput, Form, TabsBar, ProgressBar, CardTitle } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, todayInput } from '@/lib/date'
 import {
@@ -394,7 +394,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
         ) : (
           <div className="grid gap-3">
             {sessions.map((session) => (
-              <button
+              <Button
+                variant="plain"
                 key={session.sessionId}
                 type="button"
                 onClick={() => setOpenedSessionId(session.sessionId)}
@@ -409,7 +410,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                   </div>
                 </div>
                 <TrainerStatusBadge status={session.status} />
-              </button>
+              </Button>
             ))}
           </div>
         ))}
@@ -594,7 +595,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           </>
         }
       >
-        <form id="assign-plan-form" className="space-y-4" onSubmit={handleAssign}>
+        <Form id="assign-plan-form" className="space-y-4" noValidate onSubmit={handleAssign}>
           <label className="block space-y-2">
             <span className="rogym-field-label">{t('students.detail.assignModal.fieldPlan')}</span>
             <TrainerSelect value={assignPlanId} onValueChange={setAssignPlanId} required>
@@ -621,8 +622,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           <p className="text-xs leading-5 text-amber-200">
             {t('students.detail.assignModal.warning')}
           </p>
-          <button type="submit" className="hidden" />
-        </form>
+          <Button type="submit" variant="plain" className="hidden" aria-hidden="true" tabIndex={-1} />
+        </Form>
       </TrainerModal>
 
       <TrainerModal

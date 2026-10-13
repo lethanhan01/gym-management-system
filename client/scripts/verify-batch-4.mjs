@@ -414,6 +414,514 @@ function verifyStep4_5() {
 }
 
 // -------------------------------------------------------------
+// STEP 4.6: TRIỆT TIÊU 98 ERRORS MODULE STAFF & TRAINER (22 FILES)
+// -------------------------------------------------------------
+const PHASE_4_6_A_FILES = [
+  'src/pages/staff/DashboardPage.tsx',
+  'src/pages/staff/ProfilePage.tsx',
+  'src/pages/staff/SchedulePage.tsx',
+  'src/pages/staff/attendance/AttendancePage.tsx',
+  'src/pages/staff/facility/FacilityPage.tsx',
+  'src/pages/staff/check-in/CheckInPage.tsx',
+]
+
+const PHASE_4_6_B_FILES = [
+  'src/pages/staff/feedback/FeedbackPage.tsx',
+  'src/pages/staff/equipment/EquipmentPage.tsx',
+  'src/pages/staff/members/MemberRegisterPage.tsx',
+  'src/pages/staff/members/MembersPage.tsx',
+]
+
+const PHASE_4_6_C_FILES = [
+  'src/pages/staff/renewal/RenewalPage.tsx',
+]
+
+const PHASE_4_6_D_FILES = [
+  'src/pages/trainer/DashboardPage.tsx',
+  'src/pages/trainer/ProfilePage.tsx',
+  'src/pages/trainer/chat/TrainerChatPage.tsx',
+  'src/pages/trainer/exercises/ExercisesPage.tsx',
+]
+
+const PHASE_4_6_E_FILES = [
+  'src/pages/trainer/plans/PlanBuilderPage.tsx',
+  'src/pages/trainer/plans/WorkoutPlansPage.tsx',
+  'src/pages/trainer/sessions/CalendarPage.tsx',
+  'src/pages/trainer/sessions/CreateSessionPage.tsx',
+  'src/pages/trainer/students/AddProgressPage.tsx',
+  'src/pages/trainer/students/StudentDetailPage.tsx',
+  'src/pages/trainer/students/StudentsListPage.tsx',
+]
+
+const PHASE_4_6_ALL_FILES = [
+  ...PHASE_4_6_A_FILES,
+  ...PHASE_4_6_B_FILES,
+  ...PHASE_4_6_C_FILES,
+  ...PHASE_4_6_D_FILES,
+  ...PHASE_4_6_E_FILES,
+]
+
+function verifyStep4_6_A() {
+  console.log('\n[SUB-PHASE 4.6.A] Đang kiểm tra 20 ERRORS Staff Core & Điểm danh (6 files)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 6 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_6_A_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.6.a', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.6.a',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 207
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 207 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.a',
+        'PASS',
+        `Chính xác 207 errors (giảm 20 errors từ 227)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.a',
+        'FAIL',
+        `Kỳ vọng 207 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra Unit Test CheckInPage
+    try {
+      safeExecSync('npm test -- --run src/pages/staff/check-in/CheckInPage.test.tsx', {
+        cwd: clientRoot,
+        stdio: 'pipe',
+      })
+      addResult('Unit Test CheckInPage', '4.6.a', 'PASS', '3/3 tests PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('Unit Test CheckInPage', '4.6.a', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 4. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.6.a', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.6.a', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6.a', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+function verifyStep4_6_B() {
+  console.log('\n[SUB-PHASE 4.6.B] Đang kiểm tra 17 ERRORS Staff Quản lý & Vận hành (4 files)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 4 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_6_B_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.6.b', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.6.b',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 190
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 190 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.b',
+        'PASS',
+        `Chính xác 190 errors (giảm 17 errors từ 207)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.b',
+        'FAIL',
+        `Kỳ vọng 190 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra Unit Test FeedbackPage
+    try {
+      safeExecSync('npm test -- --run src/pages/staff/feedback/FeedbackPage.test.tsx', {
+        cwd: clientRoot,
+        stdio: 'pipe',
+      })
+      addResult('Unit Test FeedbackPage', '4.6.b', 'PASS', '3/3 tests PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('Unit Test FeedbackPage', '4.6.b', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 4. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.6.b', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.6.b', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6.b', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+function verifyStep4_6_C() {
+  console.log('\n[SUB-PHASE 4.6.C] Đang kiểm tra 30 ERRORS Staff Renewal & Khử XSS (1 file)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra RenewalPage.tsx sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_6_C_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.6.c', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.6.c',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra khử sạch lỗi XSS (NO_DANGEROUS_HTML)
+    const xssViolations = (auditData.violations || []).filter(
+      (v) => v.ruleId === 'NO_DANGEROUS_HTML' && v.file === 'src/pages/staff/renewal/RenewalPage.tsx'
+    )
+    if (xssViolations.length === 0) {
+      addResult('Eliminate XSS (NO_DANGEROUS_HTML)', '4.6.c', 'PASS', 'Triệt tiêu hoàn toàn dangerouslySetInnerHTML bằng Trans component')
+    } else {
+      addResult('Eliminate XSS (NO_DANGEROUS_HTML)', '4.6.c', 'FAIL', `Còn sót ${xssViolations.length} lỗi XSS!`)
+    }
+
+    // 3. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 160
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 160 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.c',
+        'PASS',
+        `Chính xác 160 errors (giảm 30 errors từ 190)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.c',
+        'FAIL',
+        `Kỳ vọng 160 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 4. Kiểm tra Unit Test RenewalPage
+    try {
+      safeExecSync('npm test -- --run src/pages/staff/renewal/RenewalPage.test.tsx', {
+        cwd: clientRoot,
+        stdio: 'pipe',
+      })
+      addResult('Unit Test RenewalPage', '4.6.c', 'PASS', '3/3 tests PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('Unit Test RenewalPage', '4.6.c', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 5. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.6.c', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.6.c', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6.c', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+function verifyStep4_6_D() {
+  console.log('\n[SUB-PHASE 4.6.D] Đang kiểm tra 11 ERRORS Trainer Core & Chat (4 files)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 4 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_6_D_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.6.d', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.6.d',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 149
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 149 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.d',
+        'PASS',
+        `Chính xác 149 errors (giảm 11 errors từ 160)`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.d',
+        'FAIL',
+        `Kỳ vọng 149 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra Unit Tests Trainer
+    try {
+      safeExecSync('npm test -- --run src/pages/trainer/ProfilePage.test.tsx src/pages/trainer/chat/TrainerChatPage.test.tsx', {
+        cwd: clientRoot,
+        stdio: 'pipe',
+      })
+      addResult('Unit Tests Trainer Core & Chat', '4.6.d', 'PASS', '7/7 tests PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('Unit Tests Trainer Core & Chat', '4.6.d', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 4. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.6.d', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.6.d', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6.d', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+function verifyStep4_6_E() {
+  console.log('\n[SUB-PHASE 4.6.E] Đang kiểm tra 20 ERRORS Trainer Plans, Sessions & Students (7 files)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+
+    // 1. Kiểm tra 7 files sạch 100% ERROR
+    let fileErrorsCount = 0
+    for (const relFile of PHASE_4_6_E_FILES) {
+      const errs = (auditData.violations || []).filter(
+        (v) => v.severity === 'ERROR' && v.file === relFile
+      )
+      if (errs.length === 0) {
+        addResult(`Errors: ${path.basename(relFile)}`, '4.6.e', 'PASS', '0 errors')
+      } else {
+        fileErrorsCount += errs.length
+        addResult(
+          `Errors: ${path.basename(relFile)}`,
+          '4.6.e',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra tổng số lỗi ERROR toàn dự án giảm về 129
+    const totalErrorsInCodebase = (auditData.violations || []).filter(
+      (v) => v.severity === 'ERROR'
+    ).length
+    if (totalErrorsInCodebase === 129 && fileErrorsCount === 0) {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.e',
+        'PASS',
+        `Chính xác 129 errors (giảm 20 errors từ 149) — Phase 4.6 HOÀN TẤT`
+      )
+    } else {
+      addResult(
+        'Codebase Errors Reduction',
+        '4.6.e',
+        'FAIL',
+        `Kỳ vọng 129 errors nhưng hiện tại là ${totalErrorsInCodebase} errors`
+      )
+    }
+
+    // 3. Kiểm tra Unit Tests (SessionDetailModal — anti-regression cho CalendarPage)
+    try {
+      safeExecSync(
+        'npm test -- --run src/components/trainer/SessionDetailModal.test.tsx',
+        { cwd: clientRoot, stdio: 'pipe' }
+      )
+      addResult('Unit Tests SessionDetailModal (anti-regression CalendarPage)', '4.6.e', 'PASS', '5/5 tests PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('Unit Tests SessionDetailModal', '4.6.e', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 4. Kiểm tra TypeScript strict
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check', '4.6.e', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check', '4.6.e', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6.e', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+function verifyStep4_6() {
+  console.log('\n[PHASE 4.6 — CỔNG TỔNG THỂ] Kiểm tra toàn bộ 22 files Staff & Trainer (98 errors đã khử)...')
+
+  try {
+    const auditOutput = safeExecSync(`"${process.execPath}" scripts/audit-conventions.mjs --format=json`, {
+      cwd: clientRoot,
+      encoding: 'utf-8',
+      maxBuffer: 20 * 1024 * 1024,
+    })
+    const auditData = JSON.parse(auditOutput)
+    const violations = auditData.violations || []
+
+    // 1. Kiểm tra 22/22 files đạt 0 ERRORS
+    let totalFileErrors = 0
+    for (const relFile of PHASE_4_6_ALL_FILES) {
+      const errs = violations.filter((v) => v.severity === 'ERROR' && v.file === relFile)
+      if (errs.length === 0) {
+        addResult(`0 Errors: ${path.basename(relFile)}`, '4.6', 'PASS', '0 errors')
+      } else {
+        totalFileErrors += errs.length
+        addResult(
+          `0 Errors: ${path.basename(relFile)}`,
+          '4.6',
+          'FAIL',
+          `Còn sót ${errs.length} errors: ${errs.map((e) => e.ruleId).join(', ')}`
+        )
+      }
+    }
+
+    // 2. Kiểm tra NO_DANGEROUS_HTML toàn codebase = 0
+    const xssViolations = violations.filter((v) => v.ruleId === 'NO_DANGEROUS_HTML')
+    if (xssViolations.length === 0) {
+      addResult('NO_DANGEROUS_HTML (XSS-Free)', '4.6', 'PASS', '0 violations toàn codebase')
+    } else {
+      addResult('NO_DANGEROUS_HTML (XSS-Free)', '4.6', 'FAIL', `Còn sót ${xssViolations.length} vi phạm XSS`)
+    }
+
+    // 3. Kiểm tra tổng lỗi về đúng 129
+    const totalErrors = violations.filter((v) => v.severity === 'ERROR').length
+    if (totalErrors === 129 && totalFileErrors === 0) {
+      addResult('Final Gate: 129 Errors', '4.6', 'PASS', `Phase 4.6 đóng cổng thành công — 129 errors còn lại`)
+    } else {
+      addResult('Final Gate: 129 Errors', '4.6', 'FAIL', `Kỳ vọng 129 nhưng hiện là ${totalErrors} errors`)
+    }
+
+    // 4. Chạy toàn bộ test suites Staff & Trainer
+    const testFiles = [
+      'src/pages/staff/check-in/CheckInPage.test.tsx',
+      'src/pages/staff/feedback/FeedbackPage.test.tsx',
+      'src/pages/staff/renewal/RenewalPage.test.tsx',
+      'src/pages/trainer/ProfilePage.test.tsx',
+      'src/pages/trainer/chat/TrainerChatPage.test.tsx',
+      'src/components/trainer/SessionDetailModal.test.tsx',
+    ].join(' ')
+    try {
+      safeExecSync(`npm test -- --run ${testFiles}`, { cwd: clientRoot, stdio: 'pipe' })
+      addResult('All Staff & Trainer Test Suites (6 suites)', '4.6', 'PASS', '6 suites PASS 100%')
+    } catch (testErr) {
+      const detail = testErr instanceof Error ? testErr.message : String(testErr)
+      addResult('All Staff & Trainer Test Suites', '4.6', 'FAIL', `Test thất bại: ${detail}`)
+    }
+
+    // 5. Kiểm tra TypeScript strict (final)
+    try {
+      safeExecSync('npx tsc --noEmit', { cwd: clientRoot, stdio: 'pipe' })
+      addResult('TypeScript Type Check (Final)', '4.6', 'PASS', '0 errors')
+    } catch (tscErr) {
+      const detail = tscErr instanceof Error ? tscErr.message : String(tscErr)
+      addResult('TypeScript Type Check (Final)', '4.6', 'FAIL', `TypeScript type-check thất bại: ${detail}`)
+    }
+  } catch (err) {
+    addResult('Audit Engine Execution', '4.6', 'FAIL', `Lỗi khi chạy audit: ${err.message}`)
+  }
+}
+
+// -------------------------------------------------------------
 // SKELETON HANDLERS CHO CÁC PHASES TIẾP THEO (4.4 -> 4.13)
 // -------------------------------------------------------------
 function verifyStepStub(stepName, desc) {
@@ -428,7 +936,12 @@ if (stepArg === '4.2' || isAll) verifyStep4_2()
 if (stepArg === '4.3' || isAll) verifyStep4_3()
 if (stepArg === '4.4' || isAll) verifyStepStub('4.4', 'Triệt tiêu 91 errors Dev Tools/Showcase')
 if (stepArg === '4.5' || isAll) verifyStep4_5()
-if (stepArg === '4.6' || isAll) verifyStepStub('4.6', 'Triệt tiêu 98 errors Staff/Trainer & khử XSS')
+if (stepArg === '4.6.a') verifyStep4_6_A()
+if (stepArg === '4.6.b') verifyStep4_6_B()
+if (stepArg === '4.6.c') verifyStep4_6_C()
+if (stepArg === '4.6.d') verifyStep4_6_D()
+if (stepArg === '4.6.e') verifyStep4_6_E()
+if (stepArg === '4.6' || isAll) verifyStep4_6()
 if (stepArg === '4.7' || isAll) verifyStepStub('4.7', 'Triệt tiêu 47 errors Module Owner -> 0 ERRORS')
 if (stepArg === '4.8' || isAll) verifyStepStub('4.8', 'Quét tổng thể Tầng 1, Đóng cổng 0 ERRORS Milestone')
 if (stepArg === '4.9' || isAll) verifyStepStub('4.9', 'Triệt tiêu 24 warnings Dữ liệu & Types')

@@ -404,7 +404,7 @@
     "renewFee": "更新料金",
     "renewExtend": "延長期間",
     "renewExtendDays": "{{days}}日間",
-    "packageInactiveWarning": "プラン「{{name}}」は販売終了のため更新できません。期限まで使用可能です。新プランを申し込む場合はこちら。",
+    "packageInactiveWarning": "プラン「<strong>{{name}}</strong>」は販売終了のため更新できません。期限まで使用可能です。新プランを申し込む場合はこちら。",
     "proceedRenew": "更新を進める",
     "subscribeNewPackage": "新プランを申し込む",
     "back": "戻る",

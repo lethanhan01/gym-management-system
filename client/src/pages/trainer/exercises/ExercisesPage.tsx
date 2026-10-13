@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState, useMemo } from 'react'
 import { Button } from '@/components/ui/Button'
+import { Form } from '@/components/ui/Form'
 import { useTranslation } from 'react-i18next'
 import { Pencil, Plus, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
@@ -267,7 +268,7 @@ export default function ExercisesPage() {
           </>
         }
       >
-        <form id="exercise-form" className="space-y-4" onSubmit={submit}>
+        <Form id="exercise-form" className="space-y-4" noValidate onSubmit={submit}>
           <label className="block space-y-2">
             <span className="rogym-field-label">{t('exercises.modal.fieldName')}</span>
             <input
@@ -390,7 +391,7 @@ export default function ExercisesPage() {
               placeholder="https://example.com/gifs/squat.gif"
             />
           </label>
-        </form>
+        </Form>
       </TrainerModal>
     </TrainerPage>
   )

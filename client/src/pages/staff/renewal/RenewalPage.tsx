@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AlertTriangle, Check, ChevronRight, RotateCcw, UserRound } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation, Trans } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
@@ -19,6 +19,7 @@ import {
   StaffSkeleton,
   StaffStatusBadge,
 } from '@/components/StaffUI'
+import { Button, Card } from '@/components/ui'
 
 type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
 type WizardStep =
@@ -225,13 +226,13 @@ function SelectMemberStep({
                     )}
                   </td>
                   <td className="px-5 py-4 text-right">
-                    <button
+                    <Button
                       type="button"
-                      className="rogym-text-link rogym-text-link--accent"
+                      variant="text-accent"
                       onClick={() => onSelect(m)}
                     >
                       {t('renewal.select')}
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -242,15 +243,15 @@ function SelectMemberStep({
         {/* Mobile cards */}
         <div className="grid gap-3 md:hidden">
           {members.map((m) => (
-            <button
+            <Card
               key={m.memberId}
-              type="button"
-              className="rogym-card rogym-card--compact rogym-card--interactive w-full p-5 text-left"
+              variant="interactive"
+              className="w-full p-5 text-left"
               onClick={() => onSelect(m)}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <UserRound size={19} />
                   </div>
                   <div>
@@ -278,31 +279,31 @@ function SelectMemberStep({
                   {t('renewal.selectArrow')}
                 </span>
               </div>
-            </button>
+            </Card>
           ))}
         </div>
 
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-3">
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
             >
               {t('renewal.prevPage')}
-            </button>
+            </Button>
             <span className="text-sm rogym-text-secondary">
               {page}/{totalPages}
             </span>
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
             >
               {t('renewal.nextPage')}
-            </button>
+            </Button>
           </div>
         )}
       </>
@@ -320,30 +321,27 @@ function SelectMemberStep({
         filters={
           <div className="flex items-center gap-1.5 flex-wrap">
             {STATUS_FILTERS.map((f) => (
-              <button
+              <Button
                 key={f.value}
                 type="button"
+                variant={statusFilter === f.value ? 'primary' : 'outline-white'}
+                size="xs"
                 onClick={() => changeStatus(f.value)}
-                className={[
-                  'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors border',
-                  statusFilter === f.value
-                    ? 'bg-[var(--rogym-green)] border-[var(--rogym-green)] text-white'
-                    : 'border-white/15 rogym-text-secondary hover:border-white/30 hover:text-white',
-                ].join(' ')}
               >
                 {f.label}
-              </button>
+              </Button>
             ))}
           </div>
         }
         actions={
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--primary h-11 px-4 text-sm"
+            variant="primary"
+            className="h-11 px-4 text-sm"
             onClick={applySearch}
           >
             {t('renewal.search')}
-          </button>
+          </Button>
         }
       />
 
@@ -413,7 +411,7 @@ function ReviewSubscriptionStep({
     <div className="space-y-4">
       {/* Member info card */}
       <div className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
         </div>
         <div>
@@ -433,9 +431,9 @@ function ReviewSubscriptionStep({
             <p className="font-medium text-white">{t('renewal.noRenewable')}</p>
             <p className="mt-1 text-sm rogym-text-dim">{t('renewal.noRenewableDesc')}</p>
           </div>
-          <button type="button" className="rogym-btn rogym-btn--primary" onClick={onProceedNew}>
+          <Button type="button" variant="primary" onClick={onProceedNew}>
             {t('renewal.subscribeNew')}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -472,7 +470,7 @@ function ReviewSubscriptionStep({
           </div>
 
           {subscription.package && (
-            <div className="flex items-center justify-between rounded-xl border border-[rgba(6,195,132,0.25)] bg-[rgba(6,195,132,0.06)] px-4 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
               <div>
                 <span className="rogym-text-secondary text-sm">{t('renewal.renewExtend')} </span>
                 <span className="font-semibold text-white">
@@ -490,37 +488,42 @@ function ReviewSubscriptionStep({
       {packageInactive && subscription && (
         <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
           <AlertTriangle size={16} className="shrink-0 mt-0.5" />
-          <span
-            dangerouslySetInnerHTML={{
-              __html: t('renewal.packageInactiveWarning', {
-                name: `<strong class="text-amber-200">${subscription.packageName}</strong>`,
-              }),
-            }}
-          />
+          <span>
+            <Trans
+              i18nKey="renewal.packageInactiveWarning"
+              ns="staff"
+              values={{ name: subscription.packageName }}
+              components={{
+                strong: <strong className="text-amber-200" />,
+              }}
+            />
+          </span>
         </div>
       )}
 
       <div className="flex justify-between">
-        <button type="button" className="rogym-btn rogym-btn--outline-white" onClick={onBack}>
+        <Button type="button" variant="outline-white" onClick={onBack}>
           {t('renewal.back')}
-        </button>
+        </Button>
         {subscription && !packageInactive && (
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--primary flex items-center gap-2"
+            variant="primary"
+            className="flex items-center gap-2"
             onClick={() => onProceed(subscription)}
           >
             {t('renewal.proceedRenew')} <ChevronRight size={16} />
-          </button>
+          </Button>
         )}
         {packageInactive && (
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--primary flex items-center gap-2"
+            variant="primary"
+            className="flex items-center gap-2"
             onClick={onProceedNew}
           >
             {t('renewal.subscribeNewPackage')} <ChevronRight size={16} />
-          </button>
+          </Button>
         )}
       </div>
     </div>
@@ -567,13 +570,13 @@ function SelectPackageStep({
         {packages.map((pkg) => {
           const isSelected = selected?.packageId === pkg.packageId
           return (
-            <button
+            <Card
               key={pkg.packageId}
-              type="button"
+              variant="interactive"
               onClick={() => setSelected(pkg)}
               className={[
-                'rogym-card rogym-card--interactive text-left p-5 space-y-2 transition-all',
-                isSelected ? 'border-[var(--rogym-green)] bg-[rgba(6,195,132,0.06)]' : '',
+                'text-left p-5 space-y-2 transition-all',
+                isSelected ? 'border-primary bg-primary/10' : '',
               ].join(' ')}
             >
               <div className="flex items-start justify-between gap-2">
@@ -599,7 +602,7 @@ function SelectPackageStep({
               {pkg.benefits && (
                 <p className="text-xs rogym-text-dim line-clamp-2">{pkg.benefits}</p>
               )}
-            </button>
+            </Card>
           )
         })}
       </div>
@@ -610,7 +613,7 @@ function SelectPackageStep({
     <div className="space-y-4">
       {/* Member info card */}
       <div className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
         </div>
         <div className="flex-1">
@@ -627,17 +630,18 @@ function SelectPackageStep({
       {packagesContent}
 
       <div className="flex justify-between">
-        <button type="button" className="rogym-btn rogym-btn--outline-white" onClick={onBack}>
+        <Button type="button" variant="outline-white" onClick={onBack}>
           {t('renewal.back')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--primary flex items-center gap-2"
+          variant="primary"
+          className="flex items-center gap-2"
           disabled={!selected}
           onClick={() => selected && onSelect(selected)}
         >
           {t('renewal.proceedPayment')} <ChevronRight size={16} />
-        </button>
+        </Button>
       </div>
     </div>
   )
@@ -685,13 +689,13 @@ function SelectTrainerStep({
         {trainers.map((trainer) => {
           const isSelected = selected?.staffId === trainer.staffId
           return (
-            <button
+            <Card
               key={trainer.staffId}
-              type="button"
+              variant="interactive"
               onClick={() => setSelected(trainer)}
               className={[
-                'rogym-card rogym-card--interactive text-left p-5 space-y-1 transition-all',
-                isSelected ? 'border-[var(--rogym-green)] bg-[rgba(6,195,132,0.06)]' : '',
+                'text-left p-5 space-y-1 transition-all',
+                isSelected ? 'border-primary bg-primary/10' : '',
               ].join(' ')}
             >
               <div className="flex items-center justify-between gap-2">
@@ -703,7 +707,7 @@ function SelectTrainerStep({
                 )}
               </div>
               <div className="text-sm rogym-text-secondary capitalize">{trainer.position}</div>
-            </button>
+            </Card>
           )
         })}
       </div>
@@ -713,7 +717,7 @@ function SelectTrainerStep({
   return (
     <div className="space-y-4">
       <div className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
         </div>
         <div className="flex-1">
@@ -732,17 +736,18 @@ function SelectTrainerStep({
       {trainersContent}
 
       <div className="flex justify-between">
-        <button type="button" className="rogym-btn rogym-btn--outline-white" onClick={onBack}>
+        <Button type="button" variant="outline-white" onClick={onBack}>
           {t('renewal.back')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--primary flex items-center gap-2"
+          variant="primary"
+          className="flex items-center gap-2"
           disabled={!selected}
           onClick={() => selected && onSelect(selected)}
         >
           {t('renewal.proceedPayment')} <ChevronRight size={16} />
-        </button>
+        </Button>
       </div>
     </div>
   )
@@ -862,7 +867,7 @@ function PaymentStep({
             </div>
           )}
         </div>
-        <div className="flex items-center justify-between rounded-xl border border-[rgba(6,195,132,0.25)] bg-[rgba(6,195,132,0.06)] px-4 py-3">
+        <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
           <span className="rogym-text-secondary font-medium">{t('renewal.totalPayment')}</span>
           <span className="text-lg font-bold text-[var(--rogym-teal)]">{formatVnd(price)}</span>
         </div>
@@ -874,19 +879,15 @@ function PaymentStep({
 
         <div className="flex gap-3 flex-wrap">
           {PAYMENT_METHODS.map((m) => (
-            <button
+            <Button
               key={m.value}
               type="button"
+              variant={method === m.value ? 'primary' : 'outline-white'}
+              size="compact"
               onClick={() => setMethod(m.value)}
-              className={[
-                'rogym-card rogym-card--interactive px-4 py-2.5 text-sm font-medium transition-all',
-                method === m.value
-                  ? 'border-[var(--rogym-green)] bg-[rgba(6,195,132,0.08)] text-[var(--rogym-teal)]'
-                  : 'rogym-text-secondary',
-              ].join(' ')}
             >
               {m.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -906,22 +907,22 @@ function PaymentStep({
       {error && <StaffErrorState message={error} />}
 
       <div className="flex justify-between">
-        <button
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--outline-white"
+          variant="outline-white"
           onClick={onBack}
           disabled={submitting}
         >
           {t('renewal.back')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="rogym-btn rogym-btn--primary"
+          variant="primary"
           onClick={handleConfirm}
           disabled={submitting}
         >
           {confirmBtnText}
-        </button>
+        </Button>
       </div>
     </div>
   )
@@ -964,14 +965,15 @@ function SuccessState({
           {t('renewal.successExpiry', { date: formatDate(newEndDate) })}
         </p>
       </div>
-      <button
+      <Button
         type="button"
-        className="rogym-btn rogym-btn--primary flex items-center gap-2"
+        variant="primary"
+        className="flex items-center gap-2"
         onClick={onReset}
       >
         <RotateCcw size={15} />
         {isNew ? t('renewal.resetNew') : t('renewal.resetRenew')}
-      </button>
+      </Button>
     </div>
   )
 }

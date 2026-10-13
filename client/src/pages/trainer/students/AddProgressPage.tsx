@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput } from '@/components/ui'
+import { DatePickerInput, Form } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/lib/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
@@ -104,7 +104,7 @@ export default function AddProgressPage() {
       ) : error && !student ? (
         <TrainerErrorState message={error} />
       ) : (
-        <form className="rogym-card rogym-card--compact space-y-5 p-6" onSubmit={handleSubmit}>
+        <Form className="rogym-card rogym-card--compact space-y-5 p-6" noValidate onSubmit={handleSubmit}>
           <div className="grid gap-5 md:grid-cols-2">
             <label className="space-y-2">
               <span className="rogym-field-label">{t('students.addProgress.fieldDate')}</span>
@@ -139,7 +139,7 @@ export default function AddProgressPage() {
                 onChange={(event) => setHeight(event.target.value)}
               />
             </label>
-            <div className="rounded-xl border border-[var(--rogym-border-teal-dim)] bg-[rgba(66,224,158,0.06)] p-4">
+            <div className="rounded-xl border border-[var(--rogym-border-teal-dim)] bg-primary/5 p-4">
               <div className="flex items-center gap-2 text-sm rogym-text-secondary">
                 <Calculator size={16} className="rogym-text-accent" /> {t('students.addProgress.bmiLabel')}
               </div>
@@ -179,7 +179,7 @@ export default function AddProgressPage() {
             </ButtonLink>
             <SubmitButton loading={saving}>{t('students.addProgress.submit')}</SubmitButton>
           </div>
-        </form>
+        </Form>
       )}
     </TrainerPage>
   )

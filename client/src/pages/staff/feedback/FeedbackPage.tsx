@@ -16,6 +16,7 @@ import {
   StaffStatusBadge,
   SubmitButton,
 } from '@/components/StaffUI'
+import { Button, Card, Form } from '@/components/ui'
 import { toast } from '@/lib/toast'
 
 export default function StaffFeedbackPage() {
@@ -153,6 +154,126 @@ export default function StaffFeedbackPage() {
     ? FEEDBACK_STATUS_OPTIONS.find((o) => o.value === status)?.label ?? status
     : null
 
+  let feedbackContent: React.ReactNode
+  if (loading) {
+    feedbackContent = <StaffSkeleton rows={6} />
+  } else if (error) {
+    feedbackContent = <StaffErrorState message={error} onRetry={load} />
+  } else if (data.length === 0) {
+    feedbackContent = (
+      <StaffEmptyState
+        title={t('feedback.noFeedback')}
+        description={t('feedback.noFeedbackDesc')}
+      />
+    )
+  } else {
+    feedbackContent = (
+      <div className="grid gap-3">
+        {data.map((fb) => {
+          const score = fb.rating ?? 5
+          return (
+            <Card
+              key={fb.feedbackId}
+              variant="interactive"
+              className="w-full p-5 text-left transition-all"
+              onClick={() => openDetail(fb)}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 gap-3">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <MessageSquare size={17} />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {/* Rating pill */}
+                      <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs">
+                        <Star size={12} className="fill-amber-400 text-amber-400" />
+                        <span>{score}/5</span>
+                      </div>
+
+                      {fb.isAnonymous && (
+                        <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded bg-white/5">
+                          <EyeOff size={11} />
+                          Ẩn danh
+                        </span>
+                      )}
+
+                      <span className="text-xs text-slate-400 font-medium">
+                        {fb.member?.fullName || 'Hội viên'}
+                      </span>
+                    </div>
+
+                    <p className="line-clamp-2 text-sm font-medium text-white">{fb.content}</p>
+
+                    {/* Quick Tags preview */}
+                    {fb.tags && fb.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {fb.tags.map((tag) => (
+                          <span key={tag} className="text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs rogym-text-dim">
+                      <span>{feedbackTypeLabel(fb.feedbackType)}</span>
+                      <span>·</span>
+                      <span>{formatDate(fb.createdAt)}</span>
+
+                      {fb.subjectStaffName && (
+                        <>
+                          <span>·</span>
+                          <span className="text-emerald-300 font-medium flex items-center gap-1">
+                            <User size={12} />
+                            HLV: {fb.subjectStaffName}
+                          </span>
+                        </>
+                      )}
+
+                      {fb.subjectRoomName && (
+                        <>
+                          <span>·</span>
+                          <span className="text-slate-300 flex items-center gap-1">
+                            <Building2 size={12} />
+                            {fb.subjectRoomName}
+                          </span>
+                        </>
+                      )}
+
+                      {fb.imageUrls && fb.imageUrls.length > 0 && (
+                        <>
+                          <span>·</span>
+                          <span className="text-sky-300 font-medium">📷 {fb.imageUrls.length} ảnh</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 flex-col items-end gap-2">
+                  <StaffStatusBadge status={fb.status} />
+                  <span
+                    className="rogym-tone-badge is-compact"
+                    data-tone={severityTone(fb.severity)}
+                  >
+                    {severityLabel(fb.severity)}
+                  </span>
+                </div>
+              </div>
+
+              {fb.response && (
+                <div className="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 text-xs rogym-text-secondary line-clamp-2">
+                  {t('feedback.responseLabel', { text: fb.response })}
+                </div>
+              )}
+            </Card>
+          )
+        })}
+      </div>
+    )
+  }
+
   return (
     <StaffPage>
       <StaffPageHeader
@@ -202,144 +323,31 @@ export default function StaffFeedbackPage() {
         </StaffSelect>
       </div>
 
-      {loading ? (
-        <StaffSkeleton rows={6} />
-      ) : error ? (
-        <StaffErrorState message={error} onRetry={load} />
-      ) : data.length === 0 ? (
-        <StaffEmptyState
-          title={t('feedback.noFeedback')}
-          description={t('feedback.noFeedbackDesc')}
-        />
-      ) : (
-        <div className="grid gap-3">
-          {data.map((fb) => {
-            const score = fb.rating ?? 5
-            return (
-              <button
-                key={fb.feedbackId}
-                type="button"
-                className="rogym-card rogym-card--compact rogym-card--interactive w-full p-5 text-left transition-all"
-                onClick={() => openDetail(fb)}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex min-w-0 gap-3">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.08)] rogym-text-accent">
-                      <MessageSquare size={17} />
-                    </div>
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {/* Rating pill */}
-                        <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs">
-                          <Star size={12} className="fill-amber-400 text-amber-400" />
-                          <span>{score}/5</span>
-                        </div>
-
-                        {fb.isAnonymous && (
-                          <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded bg-white/5">
-                            <EyeOff size={11} />
-                            Ẩn danh
-                          </span>
-                        )}
-
-                        <span className="text-xs text-slate-400 font-medium">
-                          {fb.member?.fullName || 'Hội viên'}
-                        </span>
-                      </div>
-
-                      <p className="line-clamp-2 text-sm font-medium text-white">{fb.content}</p>
-
-                      {/* Quick Tags preview */}
-                      {fb.tags && fb.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-0.5">
-                          {fb.tags.map((tag) => (
-                            <span key={tag} className="text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs rogym-text-dim">
-                        <span>{feedbackTypeLabel(fb.feedbackType)}</span>
-                        <span>·</span>
-                        <span>{formatDate(fb.createdAt)}</span>
-
-                        {fb.subjectStaffName && (
-                          <>
-                            <span>·</span>
-                            <span className="text-emerald-300 font-medium flex items-center gap-1">
-                              <User size={12} />
-                              HLV: {fb.subjectStaffName}
-                            </span>
-                          </>
-                        )}
-
-                        {fb.subjectRoomName && (
-                          <>
-                            <span>·</span>
-                            <span className="text-slate-300 flex items-center gap-1">
-                              <Building2 size={12} />
-                              {fb.subjectRoomName}
-                            </span>
-                          </>
-                        )}
-
-                        {fb.imageUrls && fb.imageUrls.length > 0 && (
-                          <>
-                            <span>·</span>
-                            <span className="text-sky-300 font-medium">📷 {fb.imageUrls.length} ảnh</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <StaffStatusBadge status={fb.status} />
-                    <span
-                      className="rogym-tone-badge is-compact"
-                      data-tone={severityTone(fb.severity)}
-                    >
-                      {severityLabel(fb.severity)}
-                    </span>
-                  </div>
-                </div>
-
-                {fb.response && (
-                  <div className="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 text-xs rogym-text-secondary line-clamp-2">
-                    {t('feedback.responseLabel', { text: fb.response })}
-                  </div>
-                )}
-              </button>
-            )
-          })}
-        </div>
-      )}
+      {feedbackContent}
 
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 mt-4">
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--icon rogym-btn--elevated"
+            variant="icon"
             disabled={page <= 1}
             onClick={() => updateParam('page', String(page - 1))}
             aria-label={tCommon('pagination.prev')}
           >
             <ChevronLeft size={17} />
-          </button>
+          </Button>
           <span className="text-sm rogym-text-secondary">
             {t('feedback.page', { page, total: totalPages })}
           </span>
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--icon rogym-btn--elevated"
+            variant="icon"
             disabled={page >= totalPages}
             onClick={() => updateParam('page', String(page + 1))}
             aria-label={tCommon('pagination.next')}
           >
             <ChevronRight size={17} />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -350,25 +358,25 @@ export default function StaffFeedbackPage() {
         footer={
           selected && NEXT_STATUS_OPTIONS[selected.status] ? (
             <>
-              <button
+              <Button
                 type="button"
-                className="rogym-btn rogym-btn--outline-white"
+                variant="outline-white"
                 onClick={closeDetail}
               >
                 {t('feedback.close')}
-              </button>
+              </Button>
               <SubmitButton form="feedback-handle-form" loading={saving} disabled={!nextStatus}>
                 {t('feedback.update')}
               </SubmitButton>
             </>
           ) : (
-            <button
+            <Button
               type="button"
-              className="rogym-btn rogym-btn--outline-white"
+              variant="outline-white"
               onClick={closeDetail}
             >
               {t('feedback.close')}
-            </button>
+            </Button>
           )
         }
       >
@@ -456,15 +464,16 @@ export default function StaffFeedbackPage() {
                   </span>
                   <div className="flex flex-wrap gap-2.5">
                     {selected.imageUrls.map((img) => (
-                      <button
+                      <Button
                         key={img}
                         type="button"
+                        variant="plain"
                         onClick={() => setPreviewImage(img)}
-                        className="relative h-20 w-32 rounded-lg overflow-hidden border border-white/10 hover:border-emerald-400 transition-all group"
+                        className="relative h-20 w-32 rounded-lg overflow-hidden border border-white/10 hover:border-emerald-400 transition-all group p-0"
                       >
                         <img src={img} alt="attachment" className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -488,7 +497,7 @@ export default function StaffFeedbackPage() {
             )}
 
             {NEXT_STATUS_OPTIONS[selected.status] && (
-              <form id="feedback-handle-form" className="space-y-4" onSubmit={handleUpdate}>
+              <Form id="feedback-handle-form" className="space-y-4" onSubmit={handleUpdate}>
                 <label className="block space-y-2">
                   <span className="rogym-field-label">{t('feedback.action')}</span>
                   <StaffSelect value={nextStatus} onValueChange={setNextStatus} required>
@@ -508,8 +517,8 @@ export default function StaffFeedbackPage() {
                     placeholder={t('feedback.responsePlaceholder')}
                   />
                 </label>
-                <button type="submit" className="hidden" />
-              </form>
+                <Button type="submit" variant="plain" className="hidden" aria-hidden="true" tabIndex={-1} />
+              </Form>
             )}
           </div>
         )}
@@ -517,8 +526,12 @@ export default function StaffFeedbackPage() {
 
       {/* Lightbox for staff */}
       {previewImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        <dialog
+          open
+          aria-modal="true"
+          aria-label="Xem ảnh đính kèm"
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm border-none m-0 max-w-none max-h-none w-full h-full"
           onClick={(e) => {
             if (e.target === e.currentTarget) setPreviewImage(null)
           }}
@@ -527,26 +540,24 @@ export default function StaffFeedbackPage() {
           }}
         >
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Xem ảnh đính kèm"
-            tabIndex={-1}
-            className="relative max-w-3xl max-h-[85vh] rounded-2xl overflow-hidden bg-[#181d28] border border-white/15 p-2 shadow-2xl"
+            className="relative max-w-3xl max-h-[85vh] rounded-2xl overflow-hidden bg-card border border-white/15 p-2 shadow-2xl"
           >
-            <button
+            <Button
               type="button"
+              variant="plain"
               onClick={() => setPreviewImage(null)}
               className="absolute top-4 right-4 p-1.5 rounded-full bg-black/60 text-white hover:bg-rose-600 transition-colors z-10"
+              aria-label="Đóng ảnh"
             >
               <X size={18} />
-            </button>
+            </Button>
             <img
               src={previewImage}
               alt="full preview"
               className="max-h-[75vh] w-auto rounded-xl object-contain"
             />
           </div>
-        </div>
+        </dialog>
       )}
     </StaffPage>
   )

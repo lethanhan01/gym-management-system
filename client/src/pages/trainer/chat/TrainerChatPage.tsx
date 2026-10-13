@@ -14,6 +14,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 import { Avatar } from '@/components/ui/Avatar'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -212,7 +213,8 @@ export default function TrainerChatPage() {
                 : ''
 
               return (
-                <button
+                <Button
+                  variant="plain"
                   key={conv.conversationId}
                   type="button"
                   onClick={() => handleSelectConversation(conv.conversationId)}
@@ -270,7 +272,7 @@ export default function TrainerChatPage() {
                       )}
                     </div>
                   </div>
-                </button>
+                </Button>
               )
             })
           )}
@@ -291,14 +293,16 @@ export default function TrainerChatPage() {
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 {/* Nút quay lại trên Mobile */}
                 <Tooltip content={t('studentList', 'Quay lại danh sách')}>
-                  <button
+                  <Button
+                    variant="icon"
+                    size="sm"
                     type="button"
                     onClick={() => setIsMobileChatOpen(false)}
                     className="md:hidden flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
                     aria-label={t('studentList', 'Quay lại danh sách')}
                   >
                     <ArrowLeft size={18} />
-                  </button>
+                  </Button>
                 </Tooltip>
 
                 <Avatar
@@ -325,7 +329,9 @@ export default function TrainerChatPage() {
               {/* Nút xem chi tiết học viên */}
               {currentConversation.participant.memberId && (
                 <Tooltip content={t('studentProfile', 'Hồ sơ học viên')} side="bottom">
-                  <button
+                  <Button
+                    variant="icon"
+                    size="sm"
                     type="button"
                     onClick={() =>
                       navigate(`/trainer/students/${currentConversation.participant.memberId}`)
@@ -334,7 +340,7 @@ export default function TrainerChatPage() {
                     aria-label={t('studentProfile', 'Hồ sơ học viên')}
                   >
                     <ExternalLink size={18} />
-                  </button>
+                  </Button>
                 </Tooltip>
               )}
             </div>

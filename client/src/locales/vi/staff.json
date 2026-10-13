@@ -405,7 +405,7 @@
     "renewFee": "Phí gia hạn",
     "renewExtend": "Gia hạn thêm",
     "renewExtendDays": "{{days}} ngày",
-    "packageInactiveWarning": "Gói {{name}} đã ngừng bán — không thể gia hạn. Hội viên vẫn sử dụng đến hết hạn. Nếu muốn, hãy đăng ký gói mới.",
+    "packageInactiveWarning": "Gói <strong>{{name}}</strong> đã ngừng bán — không thể gia hạn. Hội viên vẫn sử dụng đến hết hạn. Nếu muốn, hãy đăng ký gói mới.",
     "proceedRenew": "Tiến hành gia hạn",
     "subscribeNewPackage": "Đăng ký gói mới",
     "back": "Quay lại",

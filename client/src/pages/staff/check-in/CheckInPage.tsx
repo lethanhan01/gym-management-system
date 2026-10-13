@@ -15,6 +15,7 @@ import {
   StaffStatusBadge,
   SubmitButton,
 } from '@/components/StaffUI'
+import { Button, Form } from '@/components/ui'
 import { toast } from '@/lib/toast'
 
 export default function CheckInPage() {
@@ -109,6 +110,35 @@ attendanceService
     }
   }
 
+  let qrContent: React.ReactNode = null
+  if (loadingQr) {
+    qrContent = <StaffSkeleton rows={3} />
+  } else if (qrError) {
+    qrContent = <StaffErrorState message={qrError} onRetry={loadQrToken} />
+  } else if (qrToken) {
+    qrContent = (
+      <div className="space-y-4">
+        <div className="flex justify-center">
+          <div className="inline-flex rounded-2xl bg-white p-4">
+            <QRCodeCanvas value={qrToken.token} size={256} className="block h-[256px] w-[256px]" />
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div className="rogym-text-dim">{t('checkIn.qrValidDate')}</div>
+            <div className="mt-1 font-semibold text-white">
+              {formatDate(`${qrToken.validDate}T00:00:00+07:00`)}
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div className="rogym-text-dim">{t('checkIn.qrExpiresIn')}</div>
+            <div className="mt-1 font-semibold text-white">{getCountdown()}</div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <StaffPage>
       <StaffPageHeader
@@ -121,7 +151,7 @@ attendanceService
         <div className="space-y-5">
           <section className="rogym-card rogym-card--compact p-6">
             <h2 className="mb-5 text-base font-bold text-white">{t('checkIn.enterCode')}</h2>
-            <form className="space-y-4" onSubmit={handleCheckin}>
+            <Form className="space-y-4" noValidate onSubmit={handleCheckin}>
               <label className="block space-y-2">
                 <span className="rogym-field-label">{t('checkIn.memberCode')}</span>
                 <StaffSearchInput
@@ -135,7 +165,7 @@ attendanceService
               <SubmitButton loading={checking} disabled={!memberCode.trim()}>
                 <LogIn size={16} /> Check-in
               </SubmitButton>
-            </form>
+            </Form>
           </section>
 
           <section className="rogym-card rogym-card--compact p-6">
@@ -147,47 +177,25 @@ attendanceService
                 </h2>
                 <p className="mt-1 text-sm rogym-text-dim">{t('checkIn.qrDescription')}</p>
               </div>
-              <button
+              <Button
                 type="button"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+                variant="icon"
+                size="compact"
+                className="h-10 w-10 shrink-0 rounded-xl border border-white/10 text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={loadQrToken}
                 disabled={loadingQr}
                 aria-label={t('checkIn.qrRefresh')}
                 title={t('checkIn.qrRefresh')}
               >
                 <RefreshCcw size={17} className={loadingQr ? 'animate-spin' : ''} />
-              </button>
+              </Button>
             </div>
 
-            {loadingQr ? (
-              <StaffSkeleton rows={3} />
-            ) : qrError ? (
-              <StaffErrorState message={qrError} onRetry={loadQrToken} />
-            ) : qrToken ? (
-              <div className="space-y-4">
-                <div className="flex justify-center">
-                  <div className="inline-flex rounded-2xl bg-white p-4">
-                    <QRCodeCanvas value={qrToken.token} size={256} className="block h-[256px] w-[256px]" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                    <div className="rogym-text-dim">{t('checkIn.qrValidDate')}</div>
-                    <div className="mt-1 font-semibold text-white">
-                      {formatDate(`${qrToken.validDate}T00:00:00+07:00`)}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                    <div className="rogym-text-dim">{t('checkIn.qrExpiresIn')}</div>
-                    <div className="mt-1 font-semibold text-white">{getCountdown()}</div>
-                  </div>
-                </div>
-              </div>
-            ) : null}
+            {qrContent}
           </section>
 
           {lastCheckedIn && (
-            <section className="rogym-card rogym-card--compact border-[rgba(6,195,132,0.3)] p-6">
+            <section className="rogym-card rogym-card--compact border-primary/30 p-6">
               <div className="mb-3 flex items-center gap-3 rogym-text-accent">
                 <CheckCircle2 size={22} />
                 <span className="font-bold">{t('checkIn.checkInSuccess')}</span>
@@ -227,13 +235,14 @@ attendanceService
                 </span>
               )}
             </h2>
-            <button
+            <Button
               type="button"
-              className="rogym-text-link rogym-text-link--accent text-sm"
+              variant="text-accent"
+              size="compact"
               onClick={loadTodayLogs}
             >
               {t('checkIn.refresh')}
-            </button>
+            </Button>
           </div>
 
           {loadingLogs ? (

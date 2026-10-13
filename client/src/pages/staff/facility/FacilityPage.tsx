@@ -12,6 +12,7 @@ import {
   Card,
   Button,
   ButtonLink,
+  Form,
   Modal,
   FormField,
   Input,
@@ -135,7 +136,7 @@ export default function FacilityPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
             <Card key={room.roomId} variant="compact">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Building2 size={20} />
               </div>
               <div className="font-semibold text-white">{room.name}</div>
@@ -195,7 +196,7 @@ export default function FacilityPage() {
           </>
         }
       >
-        <form id="room-form" className="space-y-4" onSubmit={handleSubmit}>
+        <Form id="room-form" className="space-y-4" noValidate onSubmit={handleSubmit}>
           <FormField label={t('facility.roomName')} required>
             <Input
               value={formName}
@@ -231,7 +232,7 @@ export default function FacilityPage() {
               placeholder={t('facility.descriptionPlaceholder')}
             />
           </FormField>
-        </form>
+        </Form>
       </Modal>
     </Page>
   )

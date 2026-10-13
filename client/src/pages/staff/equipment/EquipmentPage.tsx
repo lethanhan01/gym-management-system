@@ -22,6 +22,7 @@ import {
   FormField,
   Textarea,
   StatusBadge,
+  Form,
   type ColumnDef,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
@@ -328,7 +329,7 @@ export default function EquipmentPage() {
                     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                     eq.status === 'broken'
                       ? 'bg-red-400/10 text-red-300'
-                      : 'bg-[rgba(66,224,158,0.12)] rogym-text-accent'
+                      : 'bg-primary/10 text-primary'
                   )}
                 >
                   <Wrench size={19} />
@@ -474,7 +475,7 @@ export default function EquipmentPage() {
           </>
         }
       >
-        <form id="report-form" className="space-y-4" onSubmit={handleReport}>
+        <Form id="report-form" className="space-y-4" onSubmit={handleReport}>
           <FormField label={t('equipment.incidentDesc')} required>
             <Textarea
               rows={4}
@@ -484,7 +485,7 @@ export default function EquipmentPage() {
               required
             />
           </FormField>
-        </form>
+        </Form>
       </Modal>
     </Page>
   )

@@ -37,6 +37,38 @@ export default function StaffSchedulePage() {
     loadSchedules()
   }, [loadSchedules])
 
+  let scheduleContent: React.ReactNode
+  if (loading) {
+    scheduleContent = <StaffSkeleton />
+  } else if (error) {
+    scheduleContent = <StaffErrorState message={error} onRetry={loadSchedules} />
+  } else {
+    scheduleContent = (
+      <StaffScheduleCalendar
+        schedules={schedules}
+        targetYear={targetYear}
+        targetMonth={targetMonth}
+        selectedDate={selectedDate}
+        onSelectedDateChange={setSelectedDate}
+        onPreviousMonth={() => setMonthOffset((offset) => offset - 1)}
+        onNextMonth={() => setMonthOffset((offset) => offset + 1)}
+        detailEyebrow={t('schedule.detailEyebrow')}
+        emptySelectionTitle={t('schedule.emptySelectionTitle')}
+        emptySelectionDescription={t('schedule.emptySelectionDescription')}
+        emptyDayMessage={t('schedule.emptyDayMessage')}
+        emptyShiftMessage={t('schedule.emptyShiftMessage')}
+        renderEntry={() => (
+          <div className="rounded-lg bg-primary/10 border border-primary/20 px-3 py-2">
+            <span className="text-sm font-medium text-white">{t('schedule.myShift')}</span>
+            {profile?.staffCode && (
+              <span className="ml-2 text-xs rogym-text-dim">{profile.staffCode}</span>
+            )}
+          </div>
+        )}
+      />
+    )
+  }
+
   return (
     <StaffPage>
       <StaffPageHeader
@@ -45,34 +77,7 @@ export default function StaffSchedulePage() {
         description={t('schedule.description')}
       />
 
-      {loading ? (
-        <StaffSkeleton />
-      ) : error ? (
-        <StaffErrorState message={error} onRetry={loadSchedules} />
-      ) : (
-        <StaffScheduleCalendar
-          schedules={schedules}
-          targetYear={targetYear}
-          targetMonth={targetMonth}
-          selectedDate={selectedDate}
-          onSelectedDateChange={setSelectedDate}
-          onPreviousMonth={() => setMonthOffset((offset) => offset - 1)}
-          onNextMonth={() => setMonthOffset((offset) => offset + 1)}
-          detailEyebrow={t('schedule.detailEyebrow')}
-          emptySelectionTitle={t('schedule.emptySelectionTitle')}
-          emptySelectionDescription={t('schedule.emptySelectionDescription')}
-          emptyDayMessage={t('schedule.emptyDayMessage')}
-          emptyShiftMessage={t('schedule.emptyShiftMessage')}
-          renderEntry={() => (
-            <div className="rounded-lg bg-[rgba(66,224,158,0.08)] px-3 py-2">
-              <span className="text-sm font-medium text-white">{t('schedule.myShift')}</span>
-              {profile?.staffCode && (
-                <span className="ml-2 text-xs rogym-text-dim">{profile.staffCode}</span>
-              )}
-            </div>
-          )}
-        />
-      )}
+      {scheduleContent}
     </StaffPage>
   )
 }

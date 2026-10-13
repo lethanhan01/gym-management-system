@@ -178,7 +178,8 @@ export default function TrainerSessionsPage() {
             </Button>
           </div>
           <div className="flex rounded-full bg-white/10 p-0.5 self-start sm:self-auto">
-            <button
+            <Button
+              variant="plain"
               type="button"
               onClick={() => setCalView('day')}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
@@ -188,8 +189,9 @@ export default function TrainerSessionsPage() {
               }`}
             >
               {t('sessions.calendar.dayView')}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="plain"
               type="button"
               onClick={() => setCalView('week')}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
@@ -199,7 +201,7 @@ export default function TrainerSessionsPage() {
               }`}
             >
               {t('sessions.calendar.weekView')}
-            </button>
+            </Button>
           </div>
         </div>
         <span className="text-sm font-semibold rogym-text-primary">
@@ -246,7 +248,8 @@ export default function TrainerSessionsPage() {
 
                 <div className="mt-3 space-y-2">
                   {daySessions.map((session) => (
-                    <button
+                    <Button
+                      variant="plain"
                       key={session.sessionId}
                       type="button"
                       onClick={() => setOpenedId(session.sessionId)}
@@ -266,8 +269,9 @@ export default function TrainerSessionsPage() {
                       <div className="mt-2">
                         <TrainerStatusBadge status={session.status} />
                       </div>
-                    </button>
+                    </Button>
                   ))}
+
                   {daySessions.length === 0 && (
                     <p className="py-6 text-center text-xs rogym-text-muted">
                       {t('sessions.calendar.noSession')}
@@ -379,7 +383,8 @@ export default function TrainerSessionsPage() {
 
             <div className="grid gap-4 md:hidden">
               {listData.map((session) => (
-                <button
+                <Button
+                  variant="plain"
                   key={session.sessionId}
                   type="button"
                   onClick={() => setOpenedId(session.sessionId)}
@@ -397,7 +402,7 @@ export default function TrainerSessionsPage() {
                   <div className="mt-4 flex items-center gap-2 text-sm rogym-text-dim">
                     <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           </>

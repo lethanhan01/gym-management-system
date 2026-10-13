@@ -35,6 +35,7 @@ import {
   ButtonLink,
   Modal,
   ConfirmDialog,
+  Form,
   FormField,
   Input,
   Textarea,
@@ -474,7 +475,7 @@ export default function WorkoutPlansPage() {
           </>
         }
       >
-        <form id="create-plan-form" className="space-y-4" onSubmit={createPlan}>
+        <Form id="create-plan-form" className="space-y-4" noValidate onSubmit={createPlan}>
           <FormField label={t('plans.workout.createModal.fieldName')} required>
             <Input
               value={name}
@@ -491,7 +492,7 @@ export default function WorkoutPlansPage() {
               onChange={(event) => setDescription(event.target.value)}
             />
           </FormField>
-        </form>
+        </Form>
       </Modal>
 
       {/* Assign student modal */}
@@ -516,7 +517,7 @@ export default function WorkoutPlansPage() {
           </>
         }
       >
-        <form id="assign-plan-list-form" className="space-y-4" onSubmit={assign}>
+        <Form id="assign-plan-list-form" className="space-y-4" noValidate onSubmit={assign}>
           <FormField label={t('plans.workout.assignModal.fieldStudent')} required>
             <StudentCombobox students={students} value={memberId} onChange={setMemberId} />
           </FormField>
@@ -533,7 +534,7 @@ export default function WorkoutPlansPage() {
           <p className="text-xs leading-5 text-amber-200">
             {t('plans.workout.assignModal.warning')}
           </p>
-        </form>
+        </Form>
       </Modal>
 
       {/* Archive / delete confirm dialog */}

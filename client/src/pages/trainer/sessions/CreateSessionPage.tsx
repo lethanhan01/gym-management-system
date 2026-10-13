@@ -23,12 +23,14 @@ import {
 import {
   Alert,
   Badge,
+  Button,
   ButtonLink,
   Card,
   CardContent,
   CardFooter,
   DatePickerInput,
   DateTimePickerInput,
+  Form,
   FormField,
   Input,
   Skeleton,
@@ -357,7 +359,7 @@ export default function CreateSessionPage() {
       )}
 
       <Card variant="compact" className="p-0">
-        <form onSubmit={handleSubmit}>
+        <Form noValidate onSubmit={handleSubmit}>
           <CardContent noPaddingTop className="p-6 space-y-6">
             {/* 1. Member Selection */}
             <FormField
@@ -533,7 +535,8 @@ export default function CreateSessionPage() {
                             timeZone: 'Asia/Ho_Chi_Minh',
                           })
                         return (
-                          <button
+                          <Button
+                            variant="plain"
                             key={slot.slotIndex}
                             type="button"
                             disabled={!slot.available}
@@ -561,7 +564,7 @@ export default function CreateSessionPage() {
                                   : t('sessions.create.slotBusy')}
                               </Badge>
                             )}
-                          </button>
+                          </Button>
                         )
                       })}
                     </div>
@@ -660,7 +663,7 @@ export default function CreateSessionPage() {
               {editing ? t('sessions.create.save') : t('sessions.create.submit')}
             </SubmitButton>
           </CardFooter>
-        </form>
+        </Form>
       </Card>
     </TrainerPage>
   )

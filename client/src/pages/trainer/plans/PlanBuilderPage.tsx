@@ -1,6 +1,7 @@
 import { FormEvent, memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
+import { Form } from '@/components/ui/Form'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Lock, Pencil, Plus, Trash2, Zap } from 'lucide-react'
 import { toast } from '@/lib/toast'
@@ -454,7 +455,7 @@ export default function TrainerPlanBuilderPage() {
           {groupedWeeks.map(({ week, days }) => (
             <div key={week} className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] font-bold rogym-text-accent">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 font-bold rogym-text-accent">
                   {week}
                 </div>
                 <div>
@@ -503,7 +504,7 @@ export default function TrainerPlanBuilderPage() {
           </>
         }
       >
-        <form id="plan-day-form" className="space-y-4" onSubmit={saveDay}>
+        <Form id="plan-day-form" className="space-y-4" noValidate onSubmit={saveDay}>
           <div className="grid gap-4 md:grid-cols-3">
             <NumberField label={t('plans.builder.dayModal.fieldWeek')} min={1} value={weekNumber} onChange={setWeekNumber} />
             <label className="block space-y-2">
@@ -540,7 +541,7 @@ export default function TrainerPlanBuilderPage() {
               onChange={(event) => setDayNotes(event.target.value)}
             />
           </label>
-        </form>
+        </Form>
       </TrainerModal>
 
       {/* Add exercise to day modal */}
@@ -566,7 +567,7 @@ export default function TrainerPlanBuilderPage() {
           </>
         }
       >
-        <form id="plan-exercise-form" className="space-y-4" onSubmit={addExercise}>
+        <Form id="plan-exercise-form" className="space-y-4" noValidate onSubmit={addExercise}>
           <div className="space-y-2">
             <span className="rogym-field-label">{t('plans.builder.exerciseModal.fieldExercise')}</span>
             <ExerciseSearchPicker
@@ -604,7 +605,7 @@ export default function TrainerPlanBuilderPage() {
           <p className="text-xs rogym-text-dim">
             {t('plans.builder.exerciseModal.hint')}
           </p>
-        </form>
+        </Form>
       </TrainerModal>
 
       {/* Edit exercise target modal */}
@@ -628,7 +629,7 @@ export default function TrainerPlanBuilderPage() {
           </>
         }
       >
-        <form id="edit-plan-exercise-form" className="space-y-4" onSubmit={updateExerciseTarget}>
+        <Form id="edit-plan-exercise-form" className="space-y-4" noValidate onSubmit={updateExerciseTarget}>
           <ExerciseTargetFields
             isCardio={editingPlanExercise?.exercise.exercise?.bodyPart?.name?.toLowerCase() === 'cardio'}
             durationMode="always"
@@ -655,7 +656,7 @@ export default function TrainerPlanBuilderPage() {
               onChange={(event) => setExerciseNotes(event.target.value)}
             />
           </label>
-        </form>
+        </Form>
       </TrainerModal>
 
       {/* Delete day / exercise modal */}
@@ -720,7 +721,8 @@ function PlanMetadataForm({
   }, [initialDescription, initialName])
 
   return (
-    <form
+    <Form
+      noValidate
       className="rogym-card rogym-card--compact grid gap-4 p-6 lg:grid-cols-[1fr_1.5fr_auto]"
       onSubmit={(event) => {
         event.preventDefault()
@@ -753,7 +755,7 @@ function PlanMetadataForm({
           </SubmitButton>
         </div>
       )}
-    </form>
+    </Form>
   )
 }
 
@@ -825,7 +827,7 @@ const PlanDayCard = memo(function PlanDayCard({
             key={item.planExerciseId}
             className="flex flex-col gap-3 rounded-xl border border-white/5 bg-white/[0.025] p-4 md:flex-row md:items-center"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(66,224,158,0.12)] text-sm font-bold rogym-text-accent">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold rogym-text-accent">
               {index + 1}
             </div>
             {(item.exercise?.gifUrl || item.exercise?.imageUrl) && (

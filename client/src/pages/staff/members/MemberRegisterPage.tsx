@@ -16,6 +16,7 @@ import {
   DatePickerInput,
   Button,
   Badge,
+  Form,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { cn } from '@/lib/utils'
@@ -138,7 +139,7 @@ function Step1({
   }
 
   return (
-    <form onSubmit={handleNext} className="space-y-4">
+    <Form onSubmit={handleNext} className="space-y-4">
       {error && <PageErrorState message={error} />}
 
       <Card variant="compact" className="space-y-4 p-6">
@@ -220,7 +221,7 @@ function Step1({
           {t('members.register.next')} <ChevronRight size={16} />
         </Button>
       </div>
-    </form>
+    </Form>
   )
 }
 
@@ -269,7 +270,7 @@ function Step2({
                 onClick={() => onSelect(pkg)}
                 className={cn(
                   isSelected &&
-                    'border-[var(--rogym-green)] bg-[rgba(6,195,132,0.08)] ring-1 ring-[var(--rogym-green)]'
+                    'border-primary bg-primary/10 ring-1 ring-primary'
                 )}
               >
                 <div className="mb-3 flex items-start justify-between gap-3">
@@ -379,7 +380,7 @@ function Step3({
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between rounded-xl border border-[rgba(6,195,132,0.25)] bg-[rgba(6,195,132,0.06)] px-4 py-3">
+        <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
           <span className="font-medium rogym-text-secondary">{t('members.register.totalPayment')}</span>
           <span className="text-lg font-bold text-[var(--rogym-teal)]">{formatPrice(pkg.price)}</span>
         </div>

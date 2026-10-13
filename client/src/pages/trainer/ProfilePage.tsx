@@ -17,7 +17,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { Avatar, Badge, Button, Card, ConfirmDialog } from '@/components/ui'
+import { Avatar, Badge, Button, Card, ConfirmDialog, Form } from '@/components/ui'
 import {
   SubmitButton,
   TrainerPage,
@@ -276,7 +276,7 @@ export default function TrainerProfilePage() {
               {/* Card Header & Edit toggle */}
               <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/5 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 rogym-text-accent">
                     <UserRound size={22} />
                   </div>
                   <div>
@@ -474,8 +474,9 @@ export default function TrainerProfilePage() {
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {SPECIALTY_SUGGESTIONS.map((item) => (
-                          <button
+                          <Button
                             key={item}
+                            variant="plain"
                             type="button"
                             onClick={() => setEditSpecialty(item)}
                             className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
@@ -485,7 +486,7 @@ export default function TrainerProfilePage() {
                             }`}
                           >
                             {localizeSpecialty(item)}
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </div>
@@ -726,7 +727,7 @@ export default function TrainerProfilePage() {
             {/* Card 2: Đổi mật khẩu */}
             <Card as="article" className="p-6 rogym-card flex flex-col justify-between">
               <div className="mb-5 flex items-center gap-3 border-b border-white/5 pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 rogym-text-accent">
                   <KeyRound size={20} />
                 </div>
                 <h3 className="font-semibold text-white text-sm">
@@ -734,7 +735,7 @@ export default function TrainerProfilePage() {
                 </h3>
               </div>
 
-              <form className="flex flex-col flex-1" onSubmit={changePassword}>
+              <Form noValidate className="flex flex-col flex-1" onSubmit={changePassword}>
                 <div className="space-y-4">
                   <ProfilePasswordField
                     label={t('profile.changePassword.currentPassword')}
@@ -757,7 +758,7 @@ export default function TrainerProfilePage() {
                     <KeyRound size={16} /> {t('profile.changePassword.submit')}
                   </SubmitButton>
                 </div>
-              </form>
+              </Form>
             </Card>
           </section>
         </div>

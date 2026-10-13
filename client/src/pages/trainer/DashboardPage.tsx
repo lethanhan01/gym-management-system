@@ -93,7 +93,8 @@ const TodaySessionRow = memo(function TodaySessionRow({
         {!isDone && (
           <>
             {canStart && (
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 aria-label={t('sessions.startWith', { name: session.memberName })}
                 disabled={isLoading}
@@ -105,10 +106,11 @@ const TodaySessionRow = memo(function TodaySessionRow({
               >
                 <Play size={12} />
                 {t('dashboard.actions.start')}
-              </button>
+              </Button>
             )}
             {canComplete && (
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 aria-label={t('sessions.completeWith', { name: session.memberName })}
                 disabled={isLoading}
@@ -120,7 +122,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
               >
                 <CheckCircle size={12} />
                 {t('dashboard.actions.complete')}
-              </button>
+              </Button>
             )}
           </>
         )}
@@ -145,7 +147,8 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
   onOpen: (sessionId: string) => void
 }) {
   return (
-    <button
+    <Button
+      variant="plain"
       type="button"
       onClick={() => onOpen(session.sessionId)}
       className="rogym-upcoming-session flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left"
@@ -161,7 +164,7 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
         </div>
       </div>
       <TrainerStatusBadge status={session.status} />
-    </button>
+    </Button>
   )
 })
 

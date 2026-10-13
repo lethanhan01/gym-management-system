@@ -26,6 +26,7 @@ import {
   StaffStatCard,
   StaffStatusBadge,
 } from '@/components/StaffUI'
+import { Button } from '@/components/ui/Button'
 
 // ── Staff attendance widget ────────────────────────────────────────────────────
 
@@ -125,32 +126,30 @@ const StaffAttendanceWidget = memo(function StaffAttendanceWidget({
       )}
 
       <div className="grid grid-cols-2 gap-2 mt-auto">
-        <button
+        <Button
           type="button"
+          variant="primary"
+          size="sm"
           onClick={onCheckIn}
           disabled={actionLoading || !!openLog}
-          className="rogym-btn rogym-btn--primary flex items-center justify-center gap-1.5 text-sm py-2 disabled:opacity-40"
+          loading={actionLoading && !openLog}
+          leftIcon={<LogIn size={14} />}
+          className="flex items-center justify-center gap-1.5 py-2 disabled:opacity-40"
         >
-          {actionLoading && !openLog ? (
-            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-          ) : (
-            <LogIn size={14} />
-          )}
           {t('dashboard.clockIn')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          variant="danger"
+          size="sm"
           onClick={onCheckOut}
           disabled={actionLoading || !openLog}
-          className="rogym-btn rogym-btn--danger flex items-center justify-center gap-1.5 text-sm py-2 disabled:opacity-40"
+          loading={actionLoading && !!openLog}
+          leftIcon={<LogOut size={14} />}
+          className="flex items-center justify-center gap-1.5 py-2 disabled:opacity-40"
         >
-          {actionLoading && !!openLog ? (
-            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-          ) : (
-            <LogOut size={14} />
-          )}
           {t('dashboard.clockOut')}
-        </button>
+        </Button>
       </div>
     </section>
   )

@@ -9,6 +9,7 @@ import {
   StaffSkeleton,
   StaffErrorState,
 } from '@/components/StaffUI'
+import { Button } from '@/components/ui/Button'
 import { getApiError } from '@/lib/api-error'
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -159,21 +160,27 @@ function AttendanceCalendarView({
   return (
     <div className="rogym-card rogym-card--compact p-5">
       <div className="mb-4 flex items-center justify-between">
-        <button
+        <Button
           type="button"
+          variant="icon"
+          size="compact"
           onClick={onPrevMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          className="h-8 w-8 rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          aria-label="Previous month"
         >
           <ChevronLeft size={16} />
-        </button>
+        </Button>
         <p className="text-sm font-bold text-white capitalize">{fmtMonthYear(month)}</p>
-        <button
+        <Button
           type="button"
+          variant="icon"
+          size="compact"
           onClick={onNextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          className="h-8 w-8 rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          aria-label="Next month"
         >
           <ChevronRight size={16} />
-        </button>
+        </Button>
       </div>
 
       {/* Wrapper scroll ngang cho mobile — calendar 7 cột cần tối thiểu ~350px */}
@@ -305,19 +312,17 @@ function CheckInCard({
             )}
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="danger"
             onClick={onCheckOut}
             disabled={loading}
-            className="rogym-btn rogym-btn--danger w-full flex items-center justify-center gap-2 disabled:opacity-50"
+            loading={loading}
+            leftIcon={<LogOut size={16} />}
+            className="w-full flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            {loading ? (
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-            ) : (
-              <LogOut size={16} />
-            )}
             {t('attendance.clockOut')}
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="space-y-4">
@@ -328,19 +333,17 @@ function CheckInCard({
             </div>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="primary"
             onClick={onCheckIn}
             disabled={loading}
-            className="rogym-btn rogym-btn--primary w-full flex items-center justify-center gap-2 disabled:opacity-50"
+            loading={loading}
+            leftIcon={<LogIn size={16} />}
+            className="w-full flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            {loading ? (
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-            ) : (
-              <LogIn size={16} />
-            )}
             {t('attendance.clockIn')}
-          </button>
+          </Button>
         </div>
       )}
     </section>
