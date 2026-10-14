@@ -1,0 +1,1708 @@
+{
+  "timestamp": "2026-10-14T04:18:52.834Z",
+  "scanTarget": "client/src/",
+  "totalFilesScanned": 280,
+  "filesWithStyleActivity": 188,
+  "totals": {
+    "hexCount": 714,
+    "rawPaletteCount": 2212,
+    "rogymTokenRefs": 3415,
+    "componentTokenDecls": 78,
+    "inlineStyleCount": 38,
+    "darkVariantCount": 2
+  },
+  "files": [
+    {
+      "file": "src/components/charts/MemberWeightChart.tsx",
+      "hexCount": 1,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/chat/ChatImageModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/chat/ChatInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 20,
+      "rogymTokenRefs": 11,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/chat/ChatWindow.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 21,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/chat/FloatingChatWidget.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 18,
+      "rogymTokenRefs": 21,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 2,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/chat/LazyEmojiPicker.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/home/HomeNavbar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 8,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/OwnerUI.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/PackagePicker.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 50,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/profile/ProfileInfoRow.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/BottomNav.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 12,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/ErrorBoundary.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 13,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/NotificationBell.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 21,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/NotificationUI.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 11,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/OwnerDateRangeFilter.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/Sidebar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 7,
+      "rogymTokenRefs": 24,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/Spinner.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 2,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/SubscriptionRequired.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/shared/Topbar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/staff/StaffScheduleCalendar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 12,
+      "rogymTokenRefs": 17,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/trainer/SessionDetailModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 18,
+      "rogymTokenRefs": 14,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Accordion.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 7,
+      "rogymTokenRefs": 10,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Alert.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 38,
+      "rogymTokenRefs": 18,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Avatar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 25,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/badge-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 16,
+      "rogymTokenRefs": 10,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Breadcrumb.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/button-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 26,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Card.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 33,
+      "rogymTokenRefs": 36,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/checkbox-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Checkbox.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Chip.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 38,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Combobox.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 19,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/ConfirmDialog.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/DatePickerInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 23,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/DateTimePickerInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 28,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/DropdownMenu.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 24,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/EmptyState.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/FileUpload.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 22,
+      "rogymTokenRefs": 10,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/FilterBar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/FilterDropdown.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/FormField.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/input-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Input.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/LanguageSwitcher.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Modal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/PageUI.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Pagination.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Popover.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/ProgressBar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/RadioGroup.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/ResponsiveTable.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/SearchInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/SearchToolbar.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/SegmentedControl.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Separator.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Sheet.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Skeleton.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/StatCard.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Stepper.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 12,
+      "rogymTokenRefs": 33,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/switch-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Switch.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Table.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Tabs.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 12,
+      "rogymTokenRefs": 21,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/TagInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 10,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/textarea-utils.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/TimeSlotPicker.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/ui/Tooltip.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/workout/ExerciseSearchPicker.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 16,
+      "rogymTokenRefs": 17,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/workout/ExerciseUI.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/components/workout/PlanBuilderUI.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/layouts/DashboardLayout.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/lib/liff.ts",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/lib/owner-constants.ts",
+      "hexCount": 13,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/lib/score-utils.ts",
+      "hexCount": 4,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/lib/toast.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/_authui.tsx",
+      "hexCount": 3,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 24,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/ForgotPasswordPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 8,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/LoginPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/NewPasswordPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/OtpInput.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/auth/ResetPasswordPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/DesignSystemShowcasePage.tsx",
+      "hexCount": 7,
+      "rawPaletteCount": 12,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 2,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/LineMockInboxPage.tsx",
+      "hexCount": 4,
+      "rawPaletteCount": 340,
+      "rogymTokenRefs": 29,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 6,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/components/QuickComponentFinder.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 27,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/ButtonsShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 30,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/FeedbackShowcase.tsx",
+      "hexCount": 1,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/FormsShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 21,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 66,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/NavigationShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 11,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/dev/showcase/sections/OverlaysShowcase.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/home/ContactPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 19,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/home/HomePage.tsx",
+      "hexCount": 2,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 76,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/home/PackagesPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 8,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/home/ProgramsPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/home/TrainersPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/attendance/AttendancePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 16,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/chat/MemberChatPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 31,
+      "rogymTokenRefs": 22,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/check-in/CheckInPage.tsx",
+      "hexCount": 1,
+      "rawPaletteCount": 10,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/ChooseTrainerPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 15,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/components/TrainerReviewsModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 28,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/DashboardPage.tsx",
+      "hexCount": 1,
+      "rawPaletteCount": 17,
+      "rogymTokenRefs": 22,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/feedback/MyFeedbackPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 40,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/feedback/SendFeedbackPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 58,
+      "rogymTokenRefs": 11,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/PaymentAccountsPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 8,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/ProfilePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 20,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/progress/ProgressPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 17,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/register/RegisterPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/register/RegisterSuccessPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 17,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/register/VerifyEmailPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/CurrentPackagePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 25,
+      "rogymTokenRefs": 24,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/PackageHistoryPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/PaymentPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 19,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/RenewPackagePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/SubscriptionCheckoutPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 14,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/subscription/SubscriptionSetupPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/BookPtSessionModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 72,
+      "rogymTokenRefs": 22,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/CancelPtBookingModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/create-session/SessionConfigModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/create-session/WorkoutFocusModal.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 49,
+      "rogymTokenRefs": 0,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 3,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/create-session/WorkoutPlanList.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 11,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/ExercisesPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/MyPlanPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 18,
+      "rogymTokenRefs": 27,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/PlanBuilderPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 28,
+      "rogymTokenRefs": 43,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/WorkoutHistoryPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 7,
+      "rogymTokenRefs": 14,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/WorkoutSchedulePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 35,
+      "rogymTokenRefs": 57,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/member/workout/WorkoutSessionPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/DashboardPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 15,
+      "rogymTokenRefs": 20,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/equipment/EquipmentPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/packages/PackagesPage.tsx",
+      "hexCount": 4,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/ProfilePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 9,
+      "rogymTokenRefs": 14,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/rbac/GroupsPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 23,
+      "rogymTokenRefs": 22,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/rbac/PermissionsPage.tsx",
+      "hexCount": 11,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/reports/EmployeePerformanceReportPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 29,
+      "rogymTokenRefs": 28,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 1,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/reports/RevenuePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 17,
+      "rogymTokenRefs": 32,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 5,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/reports/TransactionInvoicesPage.tsx",
+      "hexCount": 2,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 27,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/staff-management/SchedulePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 5,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/staff-management/UserDetailPage.tsx",
+      "hexCount": 4,
+      "rawPaletteCount": 7,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 2,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/staff-management/UsersPage.tsx",
+      "hexCount": 4,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 2,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 2,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/owner/users/UsersOverviewPage.tsx",
+      "hexCount": 6,
+      "rawPaletteCount": 4,
+      "rogymTokenRefs": 16,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 3,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/attendance/AttendancePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 10,
+      "rogymTokenRefs": 21,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/check-in/CheckInPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 20,
+      "rogymTokenRefs": 20,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/DashboardPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 13,
+      "rogymTokenRefs": 20,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/equipment/EquipmentPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/facility/FacilityPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 3,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/feedback/FeedbackPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 49,
+      "rogymTokenRefs": 14,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/members/MemberDetailPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 8,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/members/MemberRegisterPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 20,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/members/MembersPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 7,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/ProfilePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 10,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/renewal/RenewalPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 38,
+      "rogymTokenRefs": 70,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/staff/SchedulePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 1,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/chat/TrainerChatPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 20,
+      "rogymTokenRefs": 16,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/DashboardPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 21,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/exercises/ExercisesPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 13,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/plans/PlanBuilderPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 11,
+      "rogymTokenRefs": 30,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/plans/WorkoutPlansPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 11,
+      "rogymTokenRefs": 4,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/ProfilePage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 47,
+      "rogymTokenRefs": 35,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/sessions/CalendarPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 14,
+      "rogymTokenRefs": 28,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/sessions/CreateSessionPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 24,
+      "rogymTokenRefs": 11,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/students/AddProgressPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/students/ProgressListPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 7,
+      "rogymTokenRefs": 12,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/students/StudentDetailPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 46,
+      "rogymTokenRefs": 31,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/pages/trainer/students/StudentsListPage.tsx",
+      "hexCount": 0,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 6,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/auth.css",
+      "hexCount": 41,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 89,
+      "componentTokenDecls": 8,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/buttons.css",
+      "hexCount": 12,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 123,
+      "componentTokenDecls": 9,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/cards.css",
+      "hexCount": 23,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 125,
+      "componentTokenDecls": 1,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 2
+    },
+    {
+      "file": "src/styles/components/checkout.css",
+      "hexCount": 12,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 28,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/date-picker.css",
+      "hexCount": 2,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 43,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/forms.css",
+      "hexCount": 11,
+      "rawPaletteCount": 6,
+      "rogymTokenRefs": 51,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/layout.css",
+      "hexCount": 2,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 23,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/misc.css",
+      "hexCount": 67,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 136,
+      "componentTokenDecls": 24,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/notification.css",
+      "hexCount": 53,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 81,
+      "componentTokenDecls": 25,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/package-picker.css",
+      "hexCount": 16,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 59,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/sessions.css",
+      "hexCount": 41,
+      "rawPaletteCount": 5,
+      "rogymTokenRefs": 71,
+      "componentTokenDecls": 9,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/sidebar.css",
+      "hexCount": 28,
+      "rawPaletteCount": 1,
+      "rogymTokenRefs": 102,
+      "componentTokenDecls": 2,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/components/tables.css",
+      "hexCount": 7,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 48,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/generated.css",
+      "hexCount": 274,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 244,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/globals.css",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 9,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/reset.css",
+      "hexCount": 1,
+      "rawPaletteCount": 2,
+      "rogymTokenRefs": 13,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/third-party.css",
+      "hexCount": 19,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 69,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/token-values.ts",
+      "hexCount": 35,
+      "rawPaletteCount": 10,
+      "rogymTokenRefs": 70,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/tokens.css",
+      "hexCount": 0,
+      "rawPaletteCount": 8,
+      "rogymTokenRefs": 84,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/typography.css",
+      "hexCount": 0,
+      "rawPaletteCount": 0,
+      "rogymTokenRefs": 15,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    },
+    {
+      "file": "src/styles/utilities.css",
+      "hexCount": 2,
+      "rawPaletteCount": 3,
+      "rogymTokenRefs": 29,
+      "componentTokenDecls": 0,
+      "inlineStyleCount": 0,
+      "darkVariantCount": 0
+    }
+  ]
+}

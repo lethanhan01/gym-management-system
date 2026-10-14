@@ -26,22 +26,23 @@
 ## Baseline số liệu (điền ở P0-01/P0-03)
 | Chỉ số | Giá trị Phase 0 | Hiện tại | Mục tiêu |
 |---|---|---|---|
-| Test pass (Vitest) | _ | _ | giữ xanh (100%) |
+| Test pass (Vitest) | 535 passed (104 files) | 538 passed (105 files) | giữ xanh (100%) |
 | TypeScript errors (`type-check`) | 0 | 0 | 0 |
 | ESLint errors (`lint`) | 0 | 0 | 0 |
-| Vi phạm audit (19 rule cũ) | _ | _ | không tăng |
-| HEX trong TSX | ~45 (thô) | _ | 0 |
-| Class palette raw trong TSX | ~1.441 (thô) | _ | 0 |
-| Tham chiếu `rogym-` trong TSX | ~1.556 (thô) | _ | 0 |
-| Component-level token (HEX) | ~75 khai báo (thô) | _ | 0 |
-| HEX phân biệt trong `components/*.css` | 158 | _ | 0 |
-| Alias deprecated còn dùng | n/a | _ | 0 |
-| Contrast fail (dark / light) | _ | _ | 0 / 0 |
-| A11y violations (`vitest-axe` P7) | n/a | _ | 0 |
-| CSS bundle size (kB gzip) | _ | _ | kiểm soát (±20%) |
+| Vi phạm audit (19 rule cũ) | 0 error / 2.747 warn | 0 error / 2.747 warn | không tăng |
+| HEX trong TSX | ~45 (31 tại Recharts) | ~45 | 0 |
+| Class palette raw trong TSX | 2.212 | 2.212 | 0 |
+| Tham chiếu `rogym-` trong TSX/CSS | 3.415 | 3.415 | 0 |
+| Component-level token (HEX) | 78 khai báo | 78 khai báo | 0 |
+| HEX phân biệt trong `components/*.css` | 158 | 158 | 0 |
+| Alias deprecated còn dùng | n/a | n/a | 0 |
+| Contrast fail (dark / light) | _ (đo ở P4-06) | _ | 0 / 0 |
+| A11y violations (`vitest-axe` P7) | n/a | n/a | 0 |
+| CSS bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB | kiểm soát (±20%) |
 
 ## Nợ có sẵn (lỗi đã tồn tại trước dự án — không sửa trong phase)
-- _(điền ở P0-01)_
+- 2.747 cảnh báo WARN trong `audit-conventions.mjs` (được khóa trong `scripts/audit-baseline.json` gồm: NO_NONSEMANTIC_TAGS: 2519, NO_MAGIC_DIMENSIONS: 71, FILE_SIZE_LIMIT: 79, NO_INLINE_STYLE: 33, NO_EFFECT_FETCH: 19, NO_UNSTABLE_KEY: 12, NO_RAW_SVG_IN_JSX: 4, NO_HARDCODED_API_URL: 3, SEMANTIC_CLICK: 3, NO_MAGIC_Z_INDEX: 2, NO_TS_ANY: 2).
+- Zero lỗi cấp ERROR (0 errors).
 
 ## Câu hỏi mở cần chốt
 | ID | Câu hỏi | Chốt trước | Quyết định / Trạng thái |
@@ -59,13 +60,13 @@
 ---
 
 ## Phase 0
-- [ ] P0-01 Chạy gate nền (ghi baseline số liệu + nợ có sẵn)
-- [ ] P0-02 Test snapshot token computed
-- [ ] P0-03 Script `measure-styles` + báo cáo baseline
-- [ ] P0-04 Inventory token → Appendix A xác minh
-- [ ] P0-05 Danh sách màn hình visual checklist
-- [ ] P0-06 Phân loại exemption/baseline hiện có
-- [ ] **Gate 0** duyệt
+- [x] P0-01 Chạy gate nền (ghi baseline số liệu + nợ có sẵn)
+- [x] P0-02 Test snapshot token computed
+- [x] P0-03 Script `measure-styles` + báo cáo baseline
+- [x] P0-04 Inventory token → Appendix A xác minh
+- [x] P0-05 Danh sách màn hình visual checklist
+- [x] P0-06 Phân loại exemption/baseline hiện có
+- [ ] **Gate 0** duyệt (sẵn sàng nghiệm thu)
 
 ## Phase 1
 - [ ] P1-01 `08-semantic-design-system.md`

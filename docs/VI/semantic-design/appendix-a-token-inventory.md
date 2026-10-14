@@ -26,7 +26,7 @@
 | `components/date-picker.css` | 2 | 10 | `--rdp-accent-*`, `--rdp-background-*` | Ngoại lệ hợp lệ thư viện `react-day-picker` (Phase 5) |
 | `components/layout.css` | 2 | 13 | – | Thay thế bằng Tailwind utilities (Phase 5) |
 | `third-party.css` | 19 | – | Override thư viện ngoài không dùng | Xóa ngay ở Task P3-01 theo Quyết định D15 |
-| **Tổng HEX phân biệt trong `components/`** | **158** | – | ~75 khai báo cục bộ chứa HEX | **Tiêu trừ về 0 ở Phase 5; xóa sạch file ở Phase 8** |
+| **Tổng HEX phân biệt trong `components/`** | **158** | – | 78 khai báo cục bộ chứa HEX (đo đạc chính xác qua `measure:styles`) | **Tiêu trừ về 0 ở Phase 5; xóa sạch file ở Phase 8** |
 
 *Ghi chú bổ sung*:
 - Mã màu HEX hardcode trong mã TypeScript/TSX: ~45 vị trí (trong đó có 31 HEX tại các biểu đồ Recharts thuộc `pages/owner/reports`). Toàn bộ sẽ được chuyển sang sử dụng `TOKEN_COLORS` chuẩn hóa từ `client/src/styles/token-values.ts` (Quyết định D14).
