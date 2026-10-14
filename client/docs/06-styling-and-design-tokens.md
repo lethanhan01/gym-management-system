@@ -1,54 +1,50 @@
-# Chuyên Đề 06: Styling, Design Tokens 100% HEX & Mobile-First
+# Chuyên Đề 06: Styling, Design Tokens 100% HEX & Tailwind-First
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
-> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — Semantic Design Architecture)  
+> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này tập trung chuyên sâu vào **kỹ thuật CSS Primitives, kỷ luật 100% HEX cơ sở, thang Z-index & Spacing, và công cụ Tailwind**. Đối với toàn bộ kiến trúc ngữ nghĩa 4 trụ cột (Semantic HTML, Semantic Tokens, CVA Props, Accessibility), xem tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa](./08-semantic-design-system.md)** (Nguồn chân lý cao nhất).  
 > **Áp dụng cho:** Toàn bộ CSS Stylesheets (`src/styles/`), UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
-> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory) — Nguồn chân lý định hướng styling toàn bộ frontend
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Styling & Kiến Trúc CSS 3 Lớp Của RoGym](#1-tuyên-ngôn-triết-lý-styling--kiến-trúc-css-3-lớp-của-rogym)
-2. [Kỷ Luật Tuyệt Đối 100% HEX Tokens Trong CSS](#2-kỷ-luật-tuyệt-đối-100-hex-tokens-trong-css)
+1. [Tuyên Ngôn Triết Lý Styling & Kiến Trúc Tailwind-First Của RoGym](#1-tuyên-ngôn-triết-lý-styling--kiến-trúc-tailwind-first-của-rogym)
+2. [Kỷ Luật Tuyệt Đối 100% HEX Tokens Trong CSS Primitives (`SEM-TOKEN-001`)](#2-kỷ-luật-tuyệt-đối-100-hex-tokens-trong-css-primitives-sem-token-001)
    - [Bảng Tra Cứu Toàn Diện 19 Mức Độ Alpha Sang 2 Ký Tự Hex](#bảng-tra-cứu-toàn-diện-19-mức-độ-alpha-sang-2-ký-tự-hex)
    - [Công Thức Chuyển Đổi Alpha Toán Học](#công-thức-chuyển-đổi-alpha-toán-học)
-3. [Từ Điển Toàn Diện Hệ Thống Tokens `--rogym-*`](#3-từ-điển-toàn-diện-hệ-thống-tokens---rogym-)
+3. [Từ Điển Hệ Thống Primitive Tokens `--rogym-*`](#3-từ-điển-hệ-thống-primitive-tokens---rogym-)
    - [Nhóm 1: Brand Color Palette](#nhóm-1-brand-color-palette)
    - [Nhóm 2: Backgrounds & Surfaces (Bề Mặt Giao Diện)](#nhóm-2-backgrounds--surfaces-bề-mặt-giao-diện)
    - [Nhóm 3: Typography & Text Colors](#nhóm-3-typography--text-colors)
    - [Nhóm 4: Borders & Outlines (Đường Viền)](#nhóm-4-borders--outlines-đường-viền)
    - [Nhóm 5: Shadows & Glow Effects (Độ Đổ Bóng & Hiệu Ứng Phát Sáng)](#nhóm-5-shadows--glow-effects-độ-đổ-bóng--hiệu-ứng-phát-sáng)
    - [Nhóm 6: Typography Fonts, Motion Timing & Layout Metrics](#nhóm-6-typography-fonts-motion-timing--layout-metrics)
-   - [Nhóm 7: Semantic Aliases (Ánh Xạ Chuẩn Radix & Shadcn)](#nhóm-7-semantic-aliases-ánh-xạ-chuẩn-radix--shadcn)
-   - [3.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động](#38-đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests--chống-lệch-màu-tự-động)
-4. [Kiến Trúc Đặt Tên BEM (Block Element Modifier) & State Classes](#4-kiến-trúc-đặt-tên-bem-block-element-modifier--state-classes)
-   - [Cấu Trúc Cú Pháp BEM Doanh Nghiệp](#cấu-trúc-cú-pháp-bem-doanh-nghiệp)
-   - [Phân Tách Modifier Tĩnh vs State Động](#phân-tách-modifier-tĩnh-vs-state-động)
-   - [Ranh Giới Khi Nào Dùng BEM CSS vs Tailwind Utilities](#ranh-giới-khi-nào-dùng-bem-css-vs-tailwind-utilities)
-5. [Mô Hình Hybrid Semantic Token Utility Với Tailwind CSS 3.4](#5-mô-hình-hybrid-semantic-token-utility-với-tailwind-css-34)
-   - [Nguyên Tắc Ánh Xạ Semantic Utilities](#nguyên-tắc-ánh-xạ-semantic-utilities)
-   - [Cấm Tuyệt Đối Hardcode Mã Màu Hex Tùy Ý Trong JSX](#cấm-tuyệt-đối-hardcode-mã-màu-hex-tùy-ý-trong-jsx)
-   - [5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (Z-Index Scale)](#53-chuẩn-hóa-thang-5-tầng-z-index-hệ-thống-z-index-scale)
-   - [5.4. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide](#54-đóng-gói-ui-primitive-icon-chuẩn-doanh-nghiệp--tích-hợp-lucide)
-   - [5.5. Chuẩn Hóa Transitions & Elevation Shadows Hệ Thống](#55-chuẩn-hóa-transitions--elevation-shadows-hệ-thống)
+   - [Nhóm 7: Lớp Tương Thích (Compatibility Layer & Shadcn Aliases)](#nhóm-7-lớp-tương-thích-compatibility-layer--shadcn-aliases)
+   - [3.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Test Drift Tự Động](#38-đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests--test-drift-tự-động)
+4. [Kiến Trúc Styling Tailwind-First & Biến Thể CVA Primitives](#4-kiến-trúc-styling-tailwind-first--biến-thể-cva-primitives)
+   - [Nguyên Tắc Tailwind-First Trong JSX](#nguyên-tắc-tailwind-first-trong-jsx)
+   - [Đóng Gói Biến Thể Bằng CVA (Class Variance Authority)](#đóng-gói-biến-thể-bằng-cva-class-variance-authority)
+   - [Tiêu Trừ Stylesheet Cục Bộ BEM Sang Utilities](#tiêu-trừ-stylesheet-cục-bộ-bem-sang-utilities)
+5. [Hệ Thống Tiện Ích Tailwind & Chuẩn Bị Tailwind v4](#5-hệ-thống-tiện-ích-tailwind--chuẩn-bị-tailwind-v4)
+   - [Cấm Tuyệt Đối Hardcode Mã Màu Hex Tùy Ý Trong JSX (`SEM-TOKEN-002`)](#cấm-tuyệt-đối-hardcode-mã-màu-hex-tùy-ý-trong-jsx-sem-token-002)
+   - [5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (`SEM-TOKEN-010`)](#53-chuẩn-hóa-thang-5-tầng-z-index-hệ-thống-sem-token-010)
+   - [5.4. Kỷ Luật Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)](#54-kỷ-luật-spacing--kích-thước-bội-số-4px-sem-token-011)
+   - [5.5. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide](#55-đóng-gói-ui-primitive-icon-chuẩn-doanh-nghiệp--tích-hợp-lucide)
+   - [5.6. Chuẩn Hóa Transitions & Elevation Shadows Hệ Thống](#56-chuẩn-hóa-transitions--elevation-shadows-hệ-thống)
 6. [Phương Pháp Luận Mobile-First & Tối Ưu Cho LINE LIFF](#6-phương-pháp-luận-mobile-first--tối-ưu-cho-line-liff)
-   - [Hệ Thống Breakpoints & Tư Duy Mobile-First](#hệ-thống-breakpoints--tư-duy-mobile-first)
-   - [Tiêu Chuẩn Touch Target Tối Thiểu 44x44px](#tiêu-chuẩn-touch-target-tối-thiểu-44x44px)
-   - [Tối Ưu Trải Nghiệm LINE In-App Browser (Safe Area Insets)](#tối-ưu-trải-nghiệm-line-in-app-browser-safe-area-insets)
-   - [Công Thức Dark Glassmorphism Chuẩn RoGym](#công-thức-dark-glassmorphism-chuẩn-rogym)
 7. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#7-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-8. [Bảng Checklist Định Lượng 8 Điểm Review Styling Trước Khi Mở PR](#8-bảng-checklist-định-lượng-8-điểm-review-styling-trước-khi-mở-pr)
+8. [Bảng Checklist Định Lượng Review Styling Trước Khi Mở PR](#8-bảng-checklist-định-lượng-review-styling-trước-khi-mở-pr)
 9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Styling & Kiến Trúc CSS 3 Lớp Của RoGym
+## 1. Tuyên Ngôn Triết Lý Styling & Kiến Trúc Tailwind-First Của RoGym
 
 Hệ thống giao diện người dùng của RoGym được định hình bởi phong cách **Modern Athletic Dark Aesthetic** — kết hợp giữa sắc đen sâu thẳm (`#080e0b`), sắc xanh lá thương hiệu giàu năng lượng (`#06c384`, `#42e09e`) và hiệu ứng **Dark Glassmorphism** cao cấp.
 
-Để đảm bảo hiệu năng tối ưu, tính nhất quán trên hơn 30 màn hình nghiệp vụ và khả năng mở rộng lâu dài, kiến trúc CSS của RoGym được phân chia thành **3 lớp cấu trúc rõ ràng**:
+Theo Quyết định Kiến trúc D1, D5 và D15 trong Kế hoạch Semantic Design, RoGym đã chính thức chuyển dịch từ mô hình 3 lớp CSS truyền thống sang **Kiến trúc Tailwind-First kết hợp Semantic Design Tokens 2 Tầng (+ Lớp Tương Thích)**:
 
 ```mermaid
 flowchart TD
@@ -58,40 +54,45 @@ flowchart TD
     classDef twBox fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
     classDef pvBox fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:6,ry:6;
 
-    subgraph Layer1 ["LỚP 1: Foundation Tokens (tokens.css)"]
-        T1["Biến CSS tùy biến :root (--rogym-*)"]
-        T2["Kỷ luật 100% HEX (6 &amp; 8-digit)"]
-        T3["Ánh xạ Semantic Aliases (--primary, --card)"]
+    subgraph T1 ["TẦNG 1: Primitive Tokens (tokens/primitive.css)"]
+        P1["Biến cơ sở --rogym-*"]
+        P2["Kỷ luật 100% HEX (6 & 8-digit)"]
     end
-    Layer1:::l1Box
+    T1:::l1Box
 
-    subgraph Layer2 ["LỚP 2: Global Base &amp; Utilities"]
-        B1["reset.css (Box-sizing, Touch action)"]
-        B2["typography.css (Be Vietnam Pro &amp; Anton)"]
-        B3["utilities.css (Scrollbar, Safe area)"]
-        B4["third-party.css (Radix, DayPicker, Recharts)"]
+    subgraph T2 ["TẦNG 2: Semantic Tokens (tokens/semantic.css)"]
+        S1[":root (Dark Theme)"]
+        S2["[data-theme=light] (Light Theme)"]
+        S3["Quy ước --color-<category>-<role>"]
     end
-    Layer2:::l2Box
+    T2:::l2Box
 
-    subgraph Layer3 ["LỚP 3: Component Stylesheets (components/*.css)"]
-        C1["13 BEM Stylesheets (card.css, modal.css, button.css)"]
-        C2["Keyframe Animations chuyên biệt"]
-        C3["Quy tắc .rogym-* và .is-* state"]
+    subgraph COMPAT ["LỚP TƯƠNG THÍCH (Compatibility Layer)"]
+        C1["tokens/compat.css (Alias --rogym-* cũ, ratchet giảm dần)"]
+        C2["tokens/shadcn.css (Ánh xạ --primary, --card trỏ vào semantic)"]
     end
-    Layer3:::l3Box
+    COMPAT:::l3Box
 
-    T3 --> B1
-    B4 --> C1
-    T3 -. "Ánh xạ qua tailwind.config.js" .-> TW["Tailwind CSS 3.4 Utilities (bg-card, text-primary)"]:::twBox
-    TW --> PageViews["Màn hình nghiệp vụ &amp; UI Primitives (JSX/TSX)"]:::pvBox
-    C3 --> PageViews
+    subgraph TW ["CÔNG CỤ TIỆN ÍCH (Tailwind Utilities & CVA)"]
+        U1["Tailwind Utilities (bg-action-primary, text-status-danger-fg)"]
+        U2["UI Primitives CVA Variants (tone, emphasis, size)"]
+    end
+    TW:::twBox
+
+    T1 --> T2
+    T2 --> COMPAT
+    T2 --> TW
+    COMPAT --> TW
+    TW --> PageViews["Màn hình nghiệp vụ & UI Primitives (JSX/TSX)"]:::pvBox
 ```
 
-1. **Lớp 1 — Foundation Tokens ([`tokens.css`](../src/styles/tokens.css))**: Là nơi duy nhất khai báo toàn bộ thông số màu sắc, khoảng cách, font chữ, độ bóng và chuyển động của ứng dụng. Mọi token đều bắt buộc sử dụng tiền tố `--rogym-*`.
-2. **Lớp 2 — Global Base & Utilities ([`reset.css`](../src/styles/reset.css), [`typography.css`](../src/styles/typography.css), [`utilities.css`](../src/styles/utilities.css))**: Thiết lập môi trường hiển thị cơ bản, loại bỏ các sai lệch hiển thị giữa các trình duyệt (Cross-browser resets), tối ưu hóa cảm ứng cho thiết bị di động và khai báo font chữ.
-3. **Lớp 3 — Component Stylesheets (`src/styles/components/*.css`)**: Bao gồm 13 stylesheet theo phương pháp luận BEM phục vụ các UI Primitives và hiệu ứng phức tạp mà Tailwind utilities không thể hiện tối ưu hoặc gây rối mã nguồn JSX.
+1. **Tầng 1 — Primitive Tokens (`tokens/primitive.css`)**: Nơi duy nhất khai báo mã HEX nguyên bản (`--rogym-*`). Bắt buộc 100% HEX 6 hoặc 8 ký tự.
+2. **Tầng 2 — Semantic Tokens (`tokens/semantic.css`)**: Trừu tượng hóa giá trị màu theo vai trò ngữ nghĩa (`--color-action-primary`, `--color-surface-card`), định nghĩa đối xứng cho cả Dark theme và Light theme. Cho phép sử dụng `color-mix()` và `var()`.
+3. **Lớp Tương Thích (Compatibility Layer)**:
+   - `tokens/compat.css`: Lưu giữ các alias `--rogym-*` cũ để ratchet giảm dần nơi sử dụng theo từng file qua các phase migration.
+   - `tokens/shadcn.css`: Ánh xạ các biến shadcn (`--primary`, `--card`, `--border`) trỏ thẳng vào các biến Semantic Tokens.
+4. **Công Cụ Tiện Ích (Tailwind & CVA)**: 100% component giao diện sử dụng tiện ích Tailwind và bộ biến thể CVA (`class-variance-authority`), không viết thêm stylesheet CSS cục bộ riêng lẻ.
 
----
 
 ## 2. Kỷ Luật Tuyệt Đối 100% HEX Tokens Trong CSS
 
@@ -100,15 +101,17 @@ flowchart TD
 Trong toàn bộ hệ thống file `.css` tại thư mục `client/src/styles/`, quy chuẩn kỹ thuật bắt buộc áp dụng:
 
 > [!IMPORTANT]
-> **Quy định tuyệt đối về mã màu trong CSS:**  
-> - **Chỉ cho phép sử dụng mã màu HEX**:
->   - **6-digit HEX** (`#RRGGBB`, ví dụ `#06c384`) cho toàn bộ màu sắc đặc (solid colors).
->   - **8-digit HEX** (`#RRGGBBAA`, ví dụ `#0c1611d1`, `#ffffff12`) cho toàn bộ màu sắc có độ trong suốt (alpha channel).
+> **Quy định tuyệt đối về mã màu trong CSS (`SEM-TOKEN-001`):**  
+> - **Lớp Primitive Tokens (`tokens/primitive.css`)**:
+>   - Bắt buộc **100% mã màu HEX 6-digit** (`#RRGGBB`, ví dụ `#06c384`) cho toàn bộ màu sắc đặc (solid colors).
+>   - Bắt buộc **100% mã màu HEX 8-digit** (`#RRGGBBAA`, ví dụ `#0c1611d1`, `#ffffff12`) cho toàn bộ màu có độ trong suốt (alpha channel).
 >   - Cho phép 2 từ khóa đặc biệt theo chuẩn CSS: `transparent` và `currentColor`.
+> - **Lớp Semantic Tokens (`tokens/semantic.css`)**:
+>   - Cho phép sử dụng `var(--rogym-*)` trỏ về primitive và hàm `color-mix(in srgb, ...)` để tạo các biến thể sắc độ mềm (soft tint) an toàn.
 > - **CẤM TUYỆT ĐỐI**:
->   - Cấm `rgb(...)` và `rgba(...)`.
->   - Cấm `hsl(...)` và `hsla(...)`.
->   - Cấm hàm thử nghiệm `color-mix(...)`.
+>   - Cấm `rgb(...)`, `rgba(...)`, `hsl(...)`, `hsla(...)` trên toàn bộ hệ thống stylesheets.
+>   - Cấm mã HEX viết tắt 3 ký tự (`#fff`, `#000`) vì gây mất nhất quán khi phân tích tự động.
+>   - Cấm hardcode mã màu HEX trực tiếp trong các stylesheet nghiệp vụ ngoài `tokens/primitive.css`.
 
 ### Bảng Tra Cứu Toàn Diện 19 Mức Độ Alpha Sang 2 Ký Tự Hex
 
@@ -295,84 +298,54 @@ export function getTokenColor(key: TokenColorKey): string {
 
 ---
 
-## 4. Kiến Trúc Đặt Tên BEM (Block Element Modifier) & State Classes
+## 4. Kiến Trúc Styling Tailwind-First & Biến Thể CVA Primitives
 
-### Cấu Trúc Cú Pháp BEM Doanh Nghiệp
+### 4.1. Nguyên Tắc Tailwind-First Trong JSX
+Theo Quyết định Kiến trúc D5, RoGym loại bỏ hoàn toàn việc viết thêm các stylesheet BEM cục bộ. 100% component và trang giao diện được định dạng trực tiếp thông qua:
+1. **Tailwind Utilities Chuẩn**: Sử dụng thang màu Semantic Tokens (`bg-surface-card`, `text-surface-card-fg`, `border-surface-subtle`), thang spacing bội số 4px (`p-4`, `gap-4`), và layout flexbox/grid tiêu chuẩn.
+2. **CVA (Class Variance Authority)**: Đóng gói các biến thể giao diện (`variants`) và trạng thái nghiệp vụ (`tone`, `emphasis`, `size`) bên trong từng UI Primitive (`Badge`, `Button`, `Alert`, `Card`).
 
-Đối với các stylesheet độc lập tại `client/src/styles/components/*.css`, RoGym áp dụng chuẩn đặt tên BEM nghiêm ngặt kèm tiền tố thương hiệu `.rogym-`:
+### 4.2. Đóng Gói Biến Thể Bằng CVA (Class Variance Authority)
+Thay vì dùng modifier class BEM (`.rogym-card--glass`, `.rogym-button--danger`), mọi biến thể giao diện được định nghĩa tập trung qua CVA:
 
-```
-.rogym-[block]__[element]--[modifier]
-```
+```typescript
+import { cva, type VariantProps } from 'class-variance-authority'
 
-- **Block**: Khối thành phần logic độc lập (`.rogym-card`, `.rogym-modal`, `.rogym-topbar`, `.rogym-sidebar`).
-- **Element**: Phần tử con phụ thuộc vào khối, không tồn tại độc lập (`.rogym-card__header`, `.rogym-card__title`, `.rogym-card__content`, `.rogym-card__footer`).
-- **Modifier**: Biến thể giao diện tĩnh của khối hoặc phần tử (`.rogym-card--glass`, `.rogym-card--compact`, `.rogym-button--danger`).
-
-### Phân Tách Modifier Tĩnh vs State Động
-
-Một trong những lỗi phổ biến là nhầm lẫn giữa **Modifier** (thay đổi kiểu dáng cố định) và **State** (thay đổi trạng thái tương tác tạm thời do JavaScript điều khiển):
-
-| Phân Loại | Cú Pháp Chuẩn | Mục Đích & Trường Hợp Sử Dụng | Ví Dụ Minh Họa |
-| :--- | :--- | :--- | :--- |
-| **Modifier Tĩnh** | `--[modifier]` | Các biến thể thiết kế cố định được chọn thông qua props của component (`variant="glass"`, `size="compact"`). | `.rogym-card--glass`<br>`.rogym-card--compact` |
-| **State Động** | `.is-[state]` | Trạng thái tạm thời do người dùng kích hoạt hoặc JavaScript điều phối. | `.is-active`<br>`.is-loading`<br>`.is-open`<br>`.is-disabled` |
-| **ARIA State** | `[data-state="..."]` | Trạng thái đồng bộ với Accessibility Tree của Radix UI primitives. | `[data-state="open"]`<br>`[data-state="checked"]` |
-
-#### Ví dụ Thực Thi BEM Chuẩn Mực Trong CSS:
-
-```css
-/* Trích xuất cấu trúc BEM chuẩn mực tuân thủ 100% HEX trong components/card.css */
-.rogym-card {
-  background-color: var(--rogym-bg-card);
-  border: 1px solid var(--rogym-border-subtle);
-  border-radius: var(--radius);
-  transition: all var(--rogym-duration-button) var(--rogym-ease-standard);
-}
-
-.rogym-card--glass {
-  background-color: var(--rogym-bg-glass);
-  backdrop-filter: blur(12px);
-  border-color: #ffffff12;
-  box-shadow: var(--rogym-shadow-glass);
-}
-
-.rogym-card__header {
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--rogym-border-section);
-}
-
-.rogym-card__title {
-  color: var(--rogym-text-primary);
-  font-family: var(--rogym-font-body);
-  font-weight: 600;
-}
-
-/* State động do JavaScript kiểm soát */
-.rogym-card.is-active {
-  border-color: var(--rogym-teal);
-  box-shadow: var(--rogym-shadow-tone-sm);
-}
+export const cardVariants = cva(
+  'rounded-xl transition-all duration-200 border',
+  {
+    variants: {
+      variant: {
+        default: 'bg-surface-card border-surface-subtle text-surface-card-fg',
+        elevated: 'bg-surface-elevated border-surface-subtle shadow-lg',
+        glass: 'bg-surface-glass border-surface-subtle backdrop-blur-md shadow-glass',
+      },
+      padding: {
+        none: 'p-0',
+        sm: 'p-3',
+        md: 'p-5',
+        lg: 'p-8',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+      padding: 'md',
+    },
+  }
+)
 ```
 
-### Ranh Giới Khi Nào Dùng BEM CSS vs Tailwind Utilities
-
-Để tránh xung đột phong cách và lạm dụng CSS:
-1. **Sử dụng Tailwind CSS Utilities trực tiếp trong JSX**:
-   - Khi component có bố cục tiêu chuẩn ($\le 6$ utility classes trên mỗi thẻ).
-   - Layout phân phối: `flex`, `grid`, `items-center`, `justify-between`, `gap-4`.
-   - Khoảng đệm và lề: `p-4`, `px-6`, `my-2`.
-2. **Viết Stylesheet BEM riêng tại `src/styles/components/*.css`**:
-   - Khi component chứa hiệu ứng animation keyframes phức tạp (như hiệu ứng nhịp tim, sóng radar, thanh tiến độ xoay đa tầng).
-   - Khi có nhiều pseudo-elements phức tạp (`::before`, `::after` kết hợp gradient stops và clip-path).
-   - Khi cần tùy biến giao diện của thư viện thứ 3 (Recharts tooltip, React Day Picker, Radix ScrollArea).
+### 4.3. Tiêu Trừ Stylesheet Cục Bộ BEM Sang Utilities
+Toàn bộ 13 stylesheet BEM tại `src/styles/components/*.css` và class hardcode tại `generated.css` đang được tiêu trừ tuần tự theo lộ trình Phase 5:
+- Các animation phức tạp (sweep gradient, pulse) được chuyển thành Tailwind custom keyframes trong theme configuration.
+- Các style giao diện được chuyển sang CVA UI Primitives tương ứng.
+- Tuyệt đối cấm tạo thêm bất kỳ stylesheet `.css` mới nào trong `components/`.
 
 ---
 
-## 5. Mô Hình Hybrid Semantic Token Utility Với Tailwind CSS 3.4
+## 5. Hệ Thống Tiện Ích Tailwind & Chuẩn Bị Tailwind v4
 
-### Nguyên Tắc Ánh Xạ Semantic Utilities
-
+### 5.1. Nguyên Tắc Ánh Xạ Semantic Utilities
 Trong mã nguồn JSX/TSX của các trang và component, lập trình viên bắt buộc phải sử dụng các tiện ích ngữ nghĩa đã được liên kết với hệ thống tokens:
 
 ```tsx
@@ -381,12 +354,12 @@ import { Card, Button, Badge } from '@/components/ui'
 
 export function PricingHeader() {
   return (
-    <Card as="header" variant="compact" className="bg-card border-border p-6">
+    <Card as="header" variant="default" padding="lg">
       <Badge tone="accent">Gói Tập Hội Viên</Badge>
-      <h1 className="text-2xl font-bold text-foreground mt-2">
+      <h1 className="text-2xl font-bold text-surface-card-fg mt-2">
         Đăng Ký Tập Luyện RoGym
       </h1>
-      <p className="text-sm text-[var(--rogym-text-secondary)] mt-1">
+      <p className="text-sm text-surface-card-muted mt-1">
         Lựa chọn gói tập phù hợp với mục tiêu thể lực của bạn.
       </p>
     </Card>
@@ -394,14 +367,14 @@ export function PricingHeader() {
 }
 ```
 
-### Cấm Tuyệt Đối Hardcode Mã Màu Thô (HEX, RGB, RGBA, HSL) Trong JSX
+### 5.2. Cấm Tuyệt Đối Hardcode Mã Màu Thô (HEX, RGB, RGBA, HSL) Trong JSX (`SEM-TOKEN-002`)
 
 > [!CAUTION]
-> **Quy định nghiêm ngặt về màu sắc trong JSX/TSX:**  
+> **Quy định nghiêm ngặt về màu sắc trong JSX/TSX (`SEM-TOKEN-002`):**  
 > Tuyệt đối **CẤM** việc tự ý hardcode các mã màu thô (HEX, RGB, RGBA, HSL) vào trong className, inline style hoặc props của React component:  
-> - ❌ `className="bg-[#0f1c16]"` $\rightarrow$ Phải thay bằng `className="bg-card"` hoặc `className="bg-[var(--rogym-bg-card)]"`.  
-> - ❌ `className="text-[#06c384]"` hoặc `text-[rgb(6,195,132)]` $\rightarrow$ Phải thay bằng `className="text-primary"` hoặc `className="text-[var(--rogym-green)]"`.  
-> - ❌ `className="border-[#ffffff12]"` hoặc `border-[rgba(255,255,255,0.07)]` $\rightarrow$ Phải thay bằng `className="border-border"` hoặc `className="border-[var(--rogym-border-subtle)]"`.  
+> - ❌ `className="bg-[#0f1c16]"` $\rightarrow$ Phải thay bằng `className="bg-surface-card"`.  
+> - ❌ `className="text-[#06c384]"` hoặc `text-[rgb(6,195,132)]` $\rightarrow$ Phải thay bằng `className="text-action-primary"`.  
+> - ❌ `className="border-[#ffffff12]"` hoặc `border-[rgba(255,255,255,0.07)]` $\rightarrow$ Phải thay bằng `className="border-surface-subtle"`.  
 > - ❌ `style={{ color: '#06c384' }}` $\rightarrow$ Phải dùng class ngữ nghĩa hoặc CSS variable tone hợp lệ.  
 > - ❌ `fill="#06c384"` hoặc `stroke="#ffffff"` (trên SVG / Recharts) $\rightarrow$ Phải import từ `TOKEN_COLORS` (`client/src/styles/token-values.ts`).
 
@@ -409,7 +382,7 @@ export function PricingHeader() {
 > **Kỷ Luật Tái Sử Dụng Mã Màu Sẵn Có (REUSE_EXISTING_COLOR_TOKENS):**  
 > Tuyệt đối **CẤM** tạo thêm các class CSS hoặc token mới chỉ để lưu các mã màu đã có sẵn trong hệ thống (`tokens.css`, `token-values.ts`, hoặc các biến toàn cục).  
 > - Bắt buộc tái sử dụng các semantic tokens hiện hữu: `primary`, `accent`, `card`, `border`, `success`, `warning`, `destructive`.  
-> - Không tạo các utility classes màu cục bộ (như `.rogym-line-badge-*`) khi đã có sẵn semantic tokens hoặc biến màu thương hiệu toàn cục (`--line-brand-green`, token `primary`/`accent`), nhằm tránh làm phình to CSS bundle và gây cảnh báo vi phạm tương phản (WCAG AA Contrast).
+> - Không tạo các utility classes màu cục bộ khi đã có sẵn semantic tokens hoặc biến màu thương hiệu toàn cục, nhằm tránh làm phình to CSS bundle và gây cảnh báo vi phạm tương phản (WCAG AA Contrast).
 
 #### Quy Chuẩn Màu Cho Thư Viện Biểu Đồ & Đồ Họa (Recharts / Canvas)
 Khi truyền props màu cho các thư viện thứ ba không nhận CSS class (ví dụ Recharts `<Line stroke={...} />`, `<Bar fill={...} />`), **BẮT BUỘC** import trực tiếp từ file hằng số màu tập trung:
@@ -420,7 +393,7 @@ import { TOKEN_COLORS } from '@/styles/token-values'
 <Bar dataKey="sessions" fill={TOKEN_COLORS.teal} />
 ```
 
-### 5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (Z-Index Scale)
+### 5.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (`SEM-TOKEN-010`)
 
 Để ngăn chặn triệt để tình trạng "Z-Index War" (các component tự ý tranh chấp layer bằng `z-[9999]` hoặc `z-[1000]`), RoGym quy chuẩn hóa nghiêm ngặt **5 Tầng Z-Index Hệ Thống** được giám sát bởi Rule `NO_MAGIC_Z_INDEX`:
 
@@ -434,7 +407,13 @@ import { TOKEN_COLORS } from '@/styles/token-values'
 
 > ❌ **CẤM TUYỆT ĐỐI:** Sử dụng các giá trị arbitrary như `z-[999]`, `z-[1000]`, `z-[9999]`. Bất kỳ xung đột layer nào đều phải được giải quyết bằng cách đưa component về đúng tầng trong 5 mức độ trên.
 
-### 5.4. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide
+### 5.4. Kỷ Luật Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)
+Theo Quyết định Kiến trúc D16, toàn bộ layout và padding/margin trong RoGym phải tuân thủ nghiêm ngặt thang đo chuẩn của Tailwind dựa trên **bội số 4px**:
+- **Padding & Margin**: `p-1` (4px), `p-2` (8px), `p-3` (12px), `p-4` (16px), `p-5` (20px), `p-6` (24px), `p-8` (32px), `p-12` (48px).
+- **Gap & Grid**: `gap-1`, `gap-2`, `gap-3`, `gap-4`, `gap-6`.
+- **Cấm Tuyệt Đối Arbitrary Dimensions**: Cấm dùng `w-[320px]`, `h-[45px]`, `p-[15px]`. Được kiểm soát bởi rule `NO_MAGIC_DIMENSIONS`.
+
+### 5.5. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide
 
 Hệ thống cung cấp UI primitive chuẩn mực tại [`client/src/components/ui/Icon.tsx`](../src/components/ui/Icon.tsx) phục vụ nhu cầu render icon đồ họa:
 

@@ -35,7 +35,7 @@ flowchart TD
 
     HUB["client/FRONTEND_CONVENTIONS<br/>(MASTER HUB PORTAL)"]:::hubNode
 
-    subgraph Spokes ["7 CHUYÊN ĐỀ CHUYÊN SÂU (SPOKES)"]
+    subgraph Spokes ["9 CHUYÊN ĐỀ CHUYÊN SÂU (SPOKES)"]
         direction TB
         S1["<b>docs/01-ARCH & STRUCTURE</b><br/>12 thư mục, Co-location,<br/>Rule of Three & Anatomy"]:::spokeNode
         S2["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>Zustand & Derived State"]:::spokeNode
@@ -44,6 +44,8 @@ flowchart TD
         S5["<b>docs/05-FORMS & VALIDATION</b><br/>Form 2 Tầng, Bộ ba Primitive,<br/>Validation Schema Co-location"]:::spokeNode
         S6["<b>docs/06-STYLING & TOKENS</b><br/>100% Mã màu HEX, Tokens,<br/>BEM & Mobile-first"]:::spokeNode
         S7["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp kiểm thử Vitest 2.1, A11y Queries & PR Definition of Done"]:::qaNode
+        S8["<b>docs/08-SEMANTIC DESIGN</b><br/>4 Trụ Cột S1-S4, Token 2 Tầng,<br/>CVA Variants & Vòng Đời S5"]:::spokeNode
+        S9["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, Form a11y,<br/>Contrast Matrix & Touch Targets"]:::qaNode
     end
 
     HUB --> S1
@@ -52,11 +54,13 @@ flowchart TD
     HUB --> S4
     HUB --> S5
     HUB --> S6
-    S1 & S2 & S3 & S4 & S5 & S6 --> S7
+    HUB --> S8
+    HUB --> S9
+    S1 & S2 & S3 & S4 & S5 & S6 & S8 & S9 --> S7
 ```
 
 - **Master Hub Portal ([`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)):** Bản tuyên ngôn kỹ thuật đóng vai trò "Hiến pháp", tóm lược 4 trụ cột, công bố Tháp Phân Tầng Ngữ Nghĩa (Semantic Hierarchy) và Ma trận 19 Tiêu Chuẩn.
-- **7 Chuyên đề Chuyên sâu (Spokes trong `client/docs/`):** Khảo sát cặn kẽ từng khía cạnh kiến trúc, từ cấu trúc thư mục, state management, coding standards, design patterns, form architecture, styling cho đến testing QA.
+- **9 Chuyên đề Chuyên sâu (Spokes trong `client/docs/`):** Khảo sát cặn kẽ từng khía cạnh kiến trúc, từ cấu trúc thư mục, state management, coding standards, design patterns, form architecture, styling, testing QA, cho tới semantic design tokens và accessibility.
 
 ---
 
@@ -83,6 +87,8 @@ Dưới đây là danh mục chi tiết 7 chuyên đề kỹ thuật thuộc b�
 | **05** | [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Form Architecture Tầng 1 (Primitive `<Form>`, `<FormField>`, `<SubmitButton>`) và lộ trình nâng cấp Tầng 2. | [W3C Form Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/form.html) |
 | **06** | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Kỷ luật 100% mã màu HEX trong CSS (6-digit & 8-digit alpha), hệ thống tokens `--rogym-*`, kiến trúc BEM và Mobile-first. | RoGym Design Token Specification V1.0 |
 | **07** | [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Kim tự tháp kiểm thử Vitest 2.1 + React Testing Library, Accessibility-Driven Queries và PR Definition of Done. | [Testing Library](https://testing-library.com/) & [Vitest Docs](https://vitest.dev) |
+| **08** | [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Single Source of Truth cho Semantic Design System: 4 trụ cột S1–S4, Token naming `--color-<category>-<role>`, CVA variants, Quản trị vòng đời quy chuẩn `SEM-*`. | RoGym Semantic Design System V1.0 |
+| **09** | [`09-accessibility.md`](./09-accessibility.md) | Tiêu chuẩn Trợ năng W3C WAI-ARIA APG, Form a11y, Contrast Matrix AA, Touch target $\ge 44\text{px}$, Focus visibility, và tự động hóa với `vitest-axe`. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & WCAG 2.1 AA |
 
 ---
 
@@ -186,6 +192,8 @@ flowchart TD
 | [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
 | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Bắt buộc | Tham khảo | Bắt buộc | Tham khảo |
 | [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
+| [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
+| [`09-accessibility.md`](./09-accessibility.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
 
 ---
 

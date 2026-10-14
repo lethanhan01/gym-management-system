@@ -13,8 +13,8 @@
 
 | Phase | Tên | Trạng thái | Gate duyệt | Commit | Phụ thuộc trực tiếp |
 |---|---|---|---|---|---|
-| 0 | Baseline & Đo đạc | Chưa bắt đầu | – | – | Không |
-| 1 | Tài liệu Semantic | Chưa bắt đầu | – | – | Phase 0 |
+| 0 | Baseline & Đo đạc | Hoàn thành | [x] Đã duyệt | `84dba5c` | Không |
+| 1 | Tài liệu Semantic | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0 |
 | 2 | Refactor Audit | Chưa bắt đầu | – | – | Phase 0, Phase 1 |
 | 3 | Tailwind v4 | Chưa bắt đầu | – | – | Phase 2 (**Hard-blocking** với P4) |
 | 4 | Semantic Tokens | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
@@ -38,7 +38,7 @@
 | Alias deprecated còn dùng | n/a | n/a | 0 |
 | Contrast fail (dark / light) | _ (đo ở P4-06) | _ | 0 / 0 |
 | A11y violations (`vitest-axe` P7) | n/a | n/a | 0 |
-| CSS bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB | kiểm soát (±20%) |
+| CSS bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB (build 21s) | kiểm soát (±20%) |
 
 ## Nợ có sẵn (lỗi đã tồn tại trước dự án — không sửa trong phase)
 - 2.747 cảnh báo WARN trong `audit-conventions.mjs` (được khóa trong `scripts/audit-baseline.json` gồm: NO_NONSEMANTIC_TAGS: 2519, NO_MAGIC_DIMENSIONS: 71, FILE_SIZE_LIMIT: 79, NO_INLINE_STYLE: 33, NO_EFFECT_FETCH: 19, NO_UNSTABLE_KEY: 12, NO_RAW_SVG_IN_JSX: 4, NO_HARDCODED_API_URL: 3, SEMANTIC_CLICK: 3, NO_MAGIC_Z_INDEX: 2, NO_TS_ANY: 2).
@@ -66,16 +66,16 @@
 - [x] P0-04 Inventory token → Appendix A xác minh
 - [x] P0-05 Danh sách màn hình visual checklist
 - [x] P0-06 Phân loại exemption/baseline hiện có
-- [ ] **Gate 0** duyệt (sẵn sàng nghiệm thu)
+- [x] **Gate 0** duyệt (`commit 84dba5c`)
 
 ## Phase 1
-- [ ] P1-01 `08-semantic-design-system.md`
-- [ ] P1-02 `09-accessibility.md`
-- [ ] P1-03 Viết lại `06-styling-and-design-tokens.md`
-- [ ] P1-04 Cập nhật 03/04/05/07
-- [ ] P1-05 Cập nhật docs README + SKILL.md
-- [ ] P1-06 `verify-docs-integrity.mjs` (ID duy nhất, tham chiếu chéo)
-- [ ] **Gate 1** duyệt
+- [x] P1-01 `08-semantic-design-system.md`
+- [x] P1-02 `09-accessibility.md`
+- [x] P1-03 Viết lại `06-styling-and-design-tokens.md`
+- [x] P1-04 Cập nhật 03/04/05/07
+- [x] P1-05 Cập nhật docs README + SKILL.md
+- [x] P1-06 `verify-docs-integrity.mjs` (ID duy nhất, tham chiếu chéo)
+- [ ] **Gate 1** duyệt (Chờ người dùng xác nhận nghiệm thu)
 
 ## Phase 2
 - [ ] P2-01 Tách `audit/lib`

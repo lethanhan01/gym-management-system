@@ -16,9 +16,10 @@
 4. [Pattern 3: Multi-level Error Boundaries (Phân Tầng Bắt Lỗi 3 Cấp)](#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp)
 5. [Pattern 4: Polymorphic Component Pattern (Thành Phần Đa Hình với `as` Prop)](#5-pattern-4-polymorphic-component-pattern-thành-phần-đa-hình-với-as-prop)
 6. [Pattern 5: Controlled vs Uncontrolled Primitive Wrappers](#6-pattern-5-controlled-vs-uncontrolled-primitive-wrappers)
-7. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#7-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-8. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#8-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
-9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+7. [Pattern 6: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)](#7-pattern-6-biến-thể-cva--phân-tách-variant-vs-tone-sem-props-001-sem-props-002-sem-props-003)
+8. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#8-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
+9. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#9-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
+10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -581,7 +582,137 @@ SafeInput.displayName = 'SafeInput'
 
 ---
 
-## 7. Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
+## 7. Pattern 6: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)
+
+### 7.1. Bản chất & Triết lý phân tách Trục Trực quan vs Ngữ nghĩa
+Khi xây dựng UI Primitives trong hệ thống có quy mô lớn, sai lầm phổ biến là nhồi nhét màu sắc ngữ nghĩa và hình thái layout vào chung một prop `variant` (ví dụ `variant="danger-outline"` hay `variant="primary-compact"`). Cách tiếp cận này dẫn tới bùng nổ tổ hợp biến thể (combinatorial explosion) và phá vỡ hợp đồng ngữ nghĩa của Design System.
+
+RoGym chuẩn hóa kiến trúc biến thể component dựa trên 4 trục độc lập sử dụng `class-variance-authority` (CVA):
+
+```mermaid
+flowchart LR
+    classDef axisBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef semBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph CVA_Axes ["4 Trục Biến Thể Độc Lập"]
+        A1["Layout / Shape: variant<br/>(default | outline | ghost)"]:::axisBox
+        A2["Semantic Meaning: tone<br/>(success | warning | danger | info | neutral | accent)"]:::semBox
+        A3["Visual Weight: emphasis<br/>(solid | subtle | outline)"]:::axisBox
+        A4["Physical Scale: size<br/>(sm | md | lg)"]:::axisBox
+    end
+
+    A1 & A2 & A3 & A4 --> CVA["Class Variance Authority (CVA)<br/>Tự động ghép nối class ngữ nghĩa"]
+```
+
+### 7.2. Quy chuẩn Semantic Props tương ứng
+
+| Mã Quy Tắc | Tên Quy Tắc | Trạng Thái | Mô Tả & Ràng Buộc Kỹ Thuật |
+| :---: | :--- | :---: | :--- |
+| `SEM-PROPS-001` | **Hợp Đồng CVA Đa Trục** | `Planned` | 100% UI Primitives có biến thể bắt buộc triển khai qua CVA, tách bạch các trục `variant`, `tone`, `emphasis`, `size` tại `src/lib/variants.ts`. |
+| `SEM-PROPS-002` | **Cấm Prop Màu Tự Do** | `Planned` | Cấm định nghĩa hoặc truyền các props dạng `color`, `bgColor`, `textColor` nhận mã màu hoặc class tùy ý; mọi màu sắc phải bắt nguồn từ `tone` hoặc semantic tokens. |
+| `SEM-PROPS-003` | **Chuẩn Hóa Union Tone** | `Planned` | Prop `tone` bắt buộc dùng tập hợp chuẩn: `'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral' \| 'accent'`. Cấm dùng `error` (thay bằng `danger`) hoặc chuỗi tự do. |
+
+### 7.3. Mẫu triển khai chuẩn doanh nghiệp với CVA
+
+```tsx
+// src/components/ui/Badge/Badge.tsx
+import * as React from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
+
+export const badgeVariants = cva(
+  // Base classes: cấu trúc, layout, typography, transiton, focus
+  'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]',
+  {
+    variants: {
+      tone: {
+        neutral: '',
+        info: '',
+        success: '',
+        warning: '',
+        danger: '',
+        accent: '',
+      },
+      emphasis: {
+        solid: '',
+        subtle: '',
+        outline: 'border',
+      },
+      size: {
+        sm: 'px-2 py-0.5 text-xs min-h-[24px]',
+        md: 'px-2.5 py-1 text-sm min-h-[28px]',
+        lg: 'px-3 py-1.5 text-base min-h-[32px]',
+      },
+    },
+    // Compound variants phối hợp tone và emphasis qua Semantic Tokens
+    compoundVariants: [
+      // Solid emphasis
+      { tone: 'neutral', emphasis: 'solid', class: 'bg-[var(--color-bg-neutral-solid)] text-[var(--color-text-on-neutral-solid)]' },
+      { tone: 'success', emphasis: 'solid', class: 'bg-[var(--color-status-success-solid)] text-[var(--color-text-on-success-solid)]' },
+      { tone: 'danger', emphasis: 'solid', class: 'bg-[var(--color-status-danger-solid)] text-[var(--color-text-on-danger-solid)]' },
+      { tone: 'warning', emphasis: 'solid', class: 'bg-[var(--color-status-warning-solid)] text-[var(--color-text-on-warning-solid)]' },
+      { tone: 'info', emphasis: 'solid', class: 'bg-[var(--color-status-info-solid)] text-[var(--color-text-on-info-solid)]' },
+      { tone: 'accent', emphasis: 'solid', class: 'bg-[var(--color-brand-accent-solid)] text-[var(--color-text-on-accent-solid)]' },
+
+      // Subtle emphasis
+      { tone: 'neutral', emphasis: 'subtle', class: 'bg-[var(--color-bg-neutral-subtle)] text-[var(--color-text-neutral-subtle)]' },
+      { tone: 'success', emphasis: 'subtle', class: 'bg-[var(--color-status-success-subtle)] text-[var(--color-text-success-subtle)]' },
+      { tone: 'danger', emphasis: 'subtle', class: 'bg-[var(--color-status-danger-subtle)] text-[var(--color-text-danger-subtle)]' },
+      { tone: 'warning', emphasis: 'subtle', class: 'bg-[var(--color-status-warning-subtle)] text-[var(--color-text-warning-subtle)]' },
+      { tone: 'info', emphasis: 'subtle', class: 'bg-[var(--color-status-info-subtle)] text-[var(--color-text-info-subtle)]' },
+      { tone: 'accent', emphasis: 'subtle', class: 'bg-[var(--color-brand-accent-subtle)] text-[var(--color-text-accent-subtle)]' },
+
+      // Outline emphasis
+      { tone: 'neutral', emphasis: 'outline', class: 'border-[var(--color-border-neutral)] text-[var(--color-text-neutral)]' },
+      { tone: 'success', emphasis: 'outline', class: 'border-[var(--color-status-success-border)] text-[var(--color-text-success)]' },
+      { tone: 'danger', emphasis: 'outline', class: 'border-[var(--color-status-danger-border)] text-[var(--color-text-danger)]' },
+      { tone: 'warning', emphasis: 'outline', class: 'border-[var(--color-status-warning-border)] text-[var(--color-text-warning)]' },
+      { tone: 'info', emphasis: 'outline', class: 'border-[var(--color-status-info-border)] text-[var(--color-text-info)]' },
+      { tone: 'accent', emphasis: 'outline', class: 'border-[var(--color-brand-accent-border)] text-[var(--color-text-accent)]' },
+    ],
+    defaultVariants: {
+      tone: 'neutral',
+      emphasis: 'subtle',
+      size: 'md',
+    },
+  }
+)
+
+export interface BadgeProps
+  extends React.HTMLAttributes<HTMLSpanElement>,
+    VariantProps<typeof badgeVariants> {}
+
+export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
+  ({ className, tone, emphasis, size, children, ...props }, ref) => {
+    return (
+      <span
+        ref={ref}
+        className={cn(badgeVariants({ tone, emphasis, size }), className)}
+        {...props}
+      >
+        {children}
+      </span>
+    )
+  }
+)
+Badge.displayName = 'Badge'
+```
+
+### 7.4. Do & Don't khi thiết kế Props Component
+
+```tsx
+// ❌ DON'T: Gộp màu sắc vào variant hoặc nhận mã màu/class tùy ý (Vi phạm SEM-PROPS-001, SEM-PROPS-002, SEM-PROPS-003)
+<Badge variant="red-outline" color="#ef4444" bgColor="bg-red-500" />
+<StatusBadge tone="error" /> // Lỗi: 'error' không thuộc union chuẩn
+
+// ✅ DO: Tách bạch tone ngữ nghĩa, emphasis trực quan và size vật lý (Tuân thủ chuẩn)
+<Badge tone="danger" emphasis="outline" size="sm">Hết hạn gói</Badge>
+<Badge tone="success" emphasis="solid" size="md">Đang hoạt động</Badge>
+```
+
+---
+
+## 8. Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 
 | Tiêu Chí Kỹ Thuật | ❌ ANTI-PATTERN (CẤM HOÀN TOÀN) | ✅ RO-GYM CONVENTION (CHUẨN DOANH NGHIỆP) |
 | :--- | :--- | :--- |
@@ -590,12 +721,13 @@ SafeInput.displayName = 'SafeInput'
 | **Xử lý Sự Cố Runtime** | Chỉ có 1 Error Boundary toàn cục ngoài cùng; 1 widget hỏng làm trắng toàn bộ màn hình người dùng. | Triển khai Multi-level Error Boundaries: App Shell ➔ Route-level ➔ Widget-level kèm `<QueryErrorResetBoundary>`. |
 | **Thẻ Ngữ Nghĩa HTML** | Ép buộc render thẻ `<div>` cố định trong UI component hoặc dùng `as: any`. | Triển khai Polymorphic Pattern với `as` prop type-safe qua generics. |
 | **Quản lý Form Input** | Đổi trạng thái từ uncontrolled (`value={undefined}`) sang controlled giữa chừng. | Đảm bảo `value ?? ''` để giữ vững hợp đồng Controlled nhất quán. |
+| **Phân Tách Biến Thể UI** | Gộp màu sắc vào `variant="green-btn"` hoặc truyền `color="#22c55e"` tự do. | Dùng CVA tách 4 trục: `variant`, `tone`, `emphasis`, `size` với Semantic Tokens. |
 
 ---
 
-## 8. Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR
+## 9. Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR
 
-Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc phải đối soát định lượng theo 8 tiêu chí kiểm tra:
+Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc phải đối soát định lượng theo 9 tiêu chí kiểm tra:
 
 | STT | Tiêu Chí Đánh Giá Pattern | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -607,10 +739,11 @@ Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc ph�
 | **6** | **Type-Safe Polymorphic (`as` Prop)** | Tiêu chuẩn 11 | Định nghĩa polymorphic type an toàn qua generics; tuyệt đối không dùng `: any` hay `as any`. | `npm run type-check` | Bắt buộc |
 | **7** | **ForwardRef & DisplayName** | Tiêu chuẩn 15 | 100% UI primitives dùng `React.forwardRef` và gán `displayName` phục vụ React DevTools. | Code Review UI Primitives | Bắt buộc |
 | **8** | **Controlled Input Guard** | Tiêu chuẩn 10 | Bắt buộc gán fallback `value ?? ''` cho text inputs để ngăn ngừa cảnh báo uncontrolled sang controlled. | Component test suites | Bắt buộc |
+| **9** | **CVA Semantic Separation** | `SEM-PROPS-001..003` | Biến thể triển khai qua CVA với hợp đồng `tone`, `emphasis`, `size`; không nhận prop màu tự do. | `npm run type-check` & Snapshot test | Bắt buộc |
 
 ---
 
-## 9. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+## 10. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
 
 Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các pattern thông qua script kiểm toán tĩnh:
 
@@ -620,6 +753,7 @@ Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các pattern thông q
 | **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` và `<span>` thiếu chú thích | Chuyển sang UI Primitives (`Card`, `Page`) hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
 | **RULE-15** | `FORWARD_REF_REQUIRED` | 🟡 **WARNING** | Kiểm tra xuất khẩu UI Primitives thiếu `forwardRef` | Bọc component bằng `React.forwardRef` và khai báo `Component.displayName`. |
 | **RULE-11** | `NO_EXPLICIT_ANY` | 🔴 **ERROR** | Quét kiểu dữ liệu `: any` hoặc `as any` | Thay thế bằng Generic Types hoặc Union Types chặt chẽ. |
+| **SEM-P-02** | `PROPS_NO_COLOR_PROP` | 🟡 **WARNING** | Quét props nhận mã màu tự do (`color`, `bgColor`) | Chuyển sang prop `tone` hoặc `emphasis` kết hợp Semantic Tokens. |
 
 ```bash
 # Lệnh kiểm toán tĩnh toàn diện các pattern và quy chuẩn

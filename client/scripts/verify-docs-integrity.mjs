@@ -6,6 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CLIENT_DIR = path.resolve(__dirname, '..');
 const DOCS_DIR = path.resolve(CLIENT_DIR, 'docs');
+const APPENDIX_B_PATH = path.resolve(CLIENT_DIR, '../docs/VI/semantic-design/appendix-b-audit-rule-map.md');
 
 const TARGET_FILES = [
   path.resolve(CLIENT_DIR, 'FRONTEND_CONVENTIONS.md'),
@@ -17,6 +18,8 @@ const TARGET_FILES = [
   path.resolve(DOCS_DIR, '05-forms-and-validation.md'),
   path.resolve(DOCS_DIR, '06-styling-and-design-tokens.md'),
   path.resolve(DOCS_DIR, '07-testing-and-quality-assurance.md'),
+  path.resolve(DOCS_DIR, '08-semantic-design-system.md'),
+  path.resolve(DOCS_DIR, '09-accessibility.md'),
 ];
 
 const REQUIRED_KEYWORDS_BY_FILE = {
@@ -56,8 +59,20 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   '07-testing-and-quality-assurance.md': [
     'Vitest 2.1', 'Testing Library', 'Accessible Queries',
     'Mocking Boundaries', 'findBy', 'Definition of Done'
-  ]
+  ],
+  '08-semantic-design-system.md': [
+    'Trụ cột S1', 'Trụ cột S2', 'Trụ cột S3', 'Trụ cột S4',
+    'SEM-TOKEN-', 'color-mix', 'primitive.css', 'semantic.css'
+  ],
+  '09-accessibility.md': [
+    'W3C WAI-ARIA APG', 'vitest-axe', 'SEM-A11Y-', '44', 'Contrast'
+  ],
 };
+
+const VALID_MERMAID_TYPES = [
+  'flowchart', 'graph', 'sequenceDiagram', 'stateDiagram',
+  'classDiagram', 'erDiagram', 'gantt', 'pie', 'gitGraph'
+];
 
 function slugify(text) {
   return text
@@ -114,8 +129,9 @@ function verifyFiles() {
     while ((match = mermaidRegex.exec(content)) !== null) {
       mermaidCount++;
       const mermaidCode = match[1];
-      if (!mermaidCode.includes('flowchart') && !mermaidCode.includes('graph') && !mermaidCode.includes('sequenceDiagram')) {
-        console.error(`❌ [${fileName}] Khối Mermaid #${mermaidCount} thiếu chỉ định loại biểu đồ!`);
+      const hasValidType = VALID_MERMAID_TYPES.some(t => mermaidCode.includes(t));
+      if (!hasValidType) {
+        console.error(`❌ [${fileName}] Khối Mermaid #${mermaidCount} thiếu chỉ định loại biểu đồ hợp lệ!`);
         totalErrors++;
       }
     }
@@ -174,13 +190,67 @@ function verifyFiles() {
     }
   }
 
+  // Check SEM-* Rule Heading Uniqueness across docs
+  console.log('\n🔍 Kiểm tra tính duy nhất của các định nghĩa quy chuẩn SEM-*...');
+  const semHeadingDefinitions = new Map();
+  for (const filePath of TARGET_FILES) {
+    const fileName = path.basename(filePath);
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n');
+
+    lines.forEach((line, lineIndex) => {
+      // Matches heading with SEM ID like: #### `SEM-HTML-001` or ### SEM-TOKEN-001
+      const headingMatch = line.match(/^#{1,6}\s+`?(SEM-[A-Z0-9]+-\d+)`?/);
+      if (headingMatch) {
+        const semId = headingMatch[1];
+        if (semHeadingDefinitions.has(semId)) {
+          const prev = semHeadingDefinitions.get(semId);
+          console.error(`❌ Trùng lặp định nghĩa mã quy chuẩn [${semId}]:`);
+          console.error(`   - Định nghĩa trước tại: ${prev.fileName}:${prev.lineIndex}`);
+          console.error(`   - Định nghĩa trùng tại: ${fileName}:${lineIndex + 1}`);
+          totalErrors++;
+        } else {
+          semHeadingDefinitions.set(semId, { fileName, lineIndex: lineIndex + 1 });
+        }
+      }
+    });
+  }
+  console.log(`✅ Đã kiểm tra ${semHeadingDefinitions.size} định nghĩa heading quy chuẩn SEM-* (0 trùng lặp).`);
+
+  // Check Appendix B Ground Truth Sync
+  if (fs.existsSync(APPENDIX_B_PATH)) {
+    console.log('\n🔍 Đối chiếu với Ground Truth Appendix B (appendix-b-audit-rule-map.md)...');
+    const appendixContent = fs.readFileSync(APPENDIX_B_PATH, 'utf-8');
+    const appendixSemIds = [...new Set(appendixContent.match(/SEM-[A-Z0-9]+-\d+/g) || [])];
+
+    // Collect all SEM occurrences across all client/docs files
+    const allDocsSemIds = new Set();
+    for (const filePath of TARGET_FILES) {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const matches = content.match(/SEM-[A-Z0-9]+-\d+/g) || [];
+      for (const m of matches) allDocsSemIds.add(m);
+    }
+
+    const missingFromDocs = appendixSemIds.filter(id => !allDocsSemIds.has(id));
+    if (missingFromDocs.length > 0) {
+      console.error(`❌ [Appendix B Sync] Các mã SEM-* sau trong Appendix B chưa hiện diện trong client/docs/:`);
+      missingFromDocs.forEach(id => console.error(`   - ${id}`));
+      totalErrors++;
+    } else {
+      console.log(`✅ [Appendix B Sync] 100% (${appendixSemIds.length}/${appendixSemIds.length}) mã quy chuẩn SEM-* từ Appendix B đã hiện diện trong tài liệu client/docs/.`);
+    }
+  } else {
+    console.warn(`⚠️ Không tìm thấy tệp Appendix B tại: ${APPENDIX_B_PATH}`);
+    totalWarnings++;
+  }
+
   console.log('\n📊 Thống kê cấu trúc hiện tại:');
   console.table(fileStats);
 
   if (totalErrors === 0) {
-    console.log(`\n✅ Kiểm tra hoàn tất! Không có lỗi liên kết nghiêm trọng (Warnings: ${totalWarnings}).`);
+    console.log(`\n✅ Kiểm tra hoàn tất! Không có lỗi toàn vẹn nghiêm trọng (Warnings: ${totalWarnings}).`);
   } else {
-    console.error(`\n❌ Phát hiện ${totalErrors} lỗi liên kết nghiêm trọng! (Warnings: ${totalWarnings})`);
+    console.error(`\n❌ Phát hiện ${totalErrors} lỗi toàn vẹn nghiêm trọng! (Warnings: ${totalWarnings})`);
   }
 
   return { totalErrors, totalWarnings, fileStats };

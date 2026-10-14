@@ -2,13 +2,13 @@
 
 > **Dự án:** RoGym Management System  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/02-state-management.md`](./02-state-management.md)  
+> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/02-state-management.md`](./02-state-management.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [W3C WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/)  
 > - [Web Content Accessibility Guidelines (WCAG 2.2 AA)](https://www.w3.org/WAI/standards-guidelines/wcag/)  
 > - [React.dev - Documentation](https://react.dev)  
 > - [TypeScript Handbook](https://www.typescriptlang.org/docs/)  
-> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — Semantic Design Integration)  
 > **Áp dụng cho:** Toàn bộ kỹ sư và mã nguồn phát triển giao diện trong thư mục `client/src/`  
 
 ---
@@ -65,6 +65,9 @@ Mỗi tiêu chuẩn bắt buộc phải tuân theo **Khung Chuẩn Mực 4 Phầ
 ---
 
 ### Tiêu chuẩn 1: Semantic HTML First & Tháp Phân Tầng Ngữ Nghĩa
+
+> [!NOTE]
+> **Quy chuẩn Semantic Design tương ứng:** `SEM-HTML-001`, `SEM-HTML-002`, `SEM-HTML-003` (Semantic HTML & Primitives Boundary). Xem chi tiết tại [Chuyên Đề 08: Semantic Design System §2](./08-semantic-design-system.md#2-s1--semantic-html--primitives-boundary).
 
 #### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
 HTML Ngữ nghĩa (Semantic HTML) là nền tảng cốt lõi của khả năng tiếp cận (Accessibility - a11y), hiệu năng SEO và tính mạch lạc của cấu trúc DOM. RoGym cấm triệt để việc lạm dụng "Div Soup" (nhồi nhét các thẻ `<div>` vô nghĩa lồng nhau). Thay vào đó, mọi thành phần phải được định vị theo **Tháp Phân Tầng Ngữ Nghĩa (Semantic Hierarchy)**:

@@ -17,7 +17,7 @@
 5. [Cơ Chế Ngoại Lệ Có Cấu Trúc (Structured rogym-convention-exempt)](#5-cơ-chế-ngoại-lệ-có-cấu-trúc-structured-rogym-convention-exempt)
 6. [Hệ Thống Kiểm Toán Tự Động & Baseline Snapshot (Tooling Integration)](#6-hệ-thống-kiểm-toán-tự-động--baseline-snapshot-tooling-integration)
 7. [Quick Checklist 10 Điều Cần Nhớ Trước Khi Mở PR](#7-quick-checklist-10-điều-cần-nhớ-trước-khi-mở-pr)
-8. [Bản Đồ 7 Chuyên Đề Chuyên Sâu](#8-bản-đồ-7-chuyên-đề-chuyên-sâu)
+8. [Bản Đồ 9 Chuyên Đề Chuyên Sâu](#8-bản-đồ-9-chuyên-đề-chuyên-sâu)
 9. [Chỉ Dẫn Dành Cho AI Assistant (LLM Pair-Programming Rules)](#9-chỉ-dẫn-dành-cho-ai-assistant-llm-pair-programming-rules)
 
 ---
@@ -223,17 +223,19 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 ---
 
-## 8. Bản Đồ 7 Chuyên Đề Chuyên Sâu
+## 8. Bản Đồ 9 Chuyên Đề Chuyên Sâu
 
 Để nghiên cứu sâu từng lĩnh vực, vui lòng truy cập trực tiếp vào các tài liệu chuyên đề:
 
 1. **Kiến Trúc & Co-location:** [`docs/01-architecture-and-structure.md`](./docs/01-architecture-and-structure.md) — Bản đồ 12 thư mục, Bulletproof React, Rule of Three.  
 2. **Quản Lý State 4 Lớp:** [`docs/02-state-management.md`](./docs/02-state-management.md) — TanStack Query v5, Zustand, URL State, Derived State.  
 3. **19 Tiêu Chuẩn Coding Standards:** [`docs/03-coding-standards.md`](./docs/03-coding-standards.md) — 19 quy chuẩn kèm ví dụ Do/Don't, Bảng ánh xạ 1-1, và Bảng 19 Rules kiểm toán tĩnh.  
-4. **React Component Design Patterns:** [`docs/04-component-patterns.md`](./docs/04-component-patterns.md) — Compound Components, Error Boundaries phân cấp.  
-5. **Biểu Mẫu Nghiệp Vụ & Form Architecture:** [`docs/05-forms-and-validation.md`](./docs/05-forms-and-validation.md) — Primitive `<Form>`, `<FormField>`, Form Tầng 1 & Tầng 2.  
-6. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) — 100% mã màu HEX (6 & 8-digit), `--rogym-*` tokens, Từ điển `token-values.ts`, Thang 5 tầng Z-Index, và Primitive `<Icon>`.  
-7. **Kiểm Thử Vitest 2.1 & Definition of Done:** [`docs/07-testing-and-quality-assurance.md`](./docs/07-testing-and-quality-assurance.md) — Accessibility-Driven Queries, DoD PR.  
+4. **React Component Design Patterns:** [`docs/04-component-patterns.md`](./docs/04-component-patterns.md) — Compound Components, Error Boundaries phân cấp, CVA Multi-Axis Variants (`SEM-PROPS-001..003`).  
+5. **Biểu Mẫu Nghiệp Vụ & Form Architecture:** [`docs/05-forms-and-validation.md`](./docs/05-forms-and-validation.md) — Primitive `<Form>`, `<FormField>`, Form Tầng 1 & Tầng 2, ARIA wiring (`SEM-A11Y-003`).  
+6. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) — Kiến trúc Tailwind-first + Semantic Tokens 2 tầng, Primitive Tokens 100% HEX, Thang Z-Index & Spacing.  
+7. **Kiểm Thử Vitest 2.1 & Definition of Done:** [`docs/07-testing-and-quality-assurance.md`](./docs/07-testing-and-quality-assurance.md) — Accessibility Queries, `vitest-axe`, Contrast Matrix Engine, Token Snapshot Oracle.  
+8. **Semantic Design System & Token Architecture:** [`docs/08-semantic-design-system.md`](./docs/08-semantic-design-system.md) — 4 Trụ cột S1–S4, Quy chuẩn đặt tên Token `--color-<category>-<role>`, CVA Variants, và Vòng đời quản trị S5 (`SEM-*`).  
+9. **Tiêu Chuẩn Trợ Năng & WCAG 2.1 AA:** [`docs/09-accessibility.md`](./docs/09-accessibility.md) — W3C WAI-ARIA APG, Form A11y, Contrast Matrix AA, Touch Target $\ge 44\text{px}$, Focus Rings, Giảm chuyển động.  
 
 *(Xem tổng quan sơ đồ và hướng dẫn đọc tại [`docs/README.md`](./docs/README.md)).*
 

@@ -30,11 +30,15 @@
    - [Quy Ước Định Danh Mã Test Case: `TC-[MODULE]-[INDEX]`](#quy-ước-định-danh-mã-test-case-tc-module-index)
    - [Case Study 1: Component & UI Primitive Test (`SubmitButton.test.tsx`)](#case-study-1-component--ui-primitive-test-submitbuttontesttsx)
    - [Case Study 2: Integration & Server State Page Test (`ActivePackagesView.test.tsx`)](#case-study-2-integration--server-state-page-test-activepackagesviewtesttsx)
-7. [Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 8 Tiêu Chí)](#7-đo-lường-độ-phủ-coverage--pr-definition-of-done-dod-8-tiêu-chí)
+7. [Kiểm Thử Tiếp Cận (Accessibility `vitest-axe`), Ma Trận Tương Phản & Token Snapshot Oracle](#7-kiểm-thử-tiếp-cận-accessibility-vitest-axe-ma-trận-tương-phản--token-snapshot-oracle)
+   - [7.1. Kiểm thử Tự Động Tiếp Cận với `vitest-axe` (`SEM-A11Y-001..012`)](#71-kiểm-thử-tự-động-tiếp-cận-với-vitest-axe-sem-a11y-001012)
+   - [7.2. Kiểm Tra Tương Phản Tự Động `audit:contrast` (`SEM-A11Y-010`)](#72-kiểm-tra-tương-phản-tự-động-auditcontrast-sem-a11y-010)
+   - [7.3. Kiểm Thử Token Snapshot Oracle (`SEM-TOKEN-008`)](#73-kiểm-thử-token-snapshot-oracle-sem-token-008)
+8. [Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 10 Tiêu Chí)](#8-đo-lường-độ-phủ-coverage--pr-definition-of-done-dod-10-tiêu-chí)
    - [Ngưỡng Coverage V8 Bắt Buộc](#ngưỡng-coverage-v8-bắt-buộc)
-   - [Bảng 8 Tiêu Chí Definition of Done Bắt Buộc](#bảng-8-tiêu-chí-definition-of-done-bắt-buộc)
-8. [Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR](#8-bảng-checklist-định-lượng-10-điểm-tự-đánh-giá-test-suite-trước-khi-mở-pr)
-9. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#9-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+   - [Bảng 10 Tiêu Chí Definition of Done Bắt Buộc](#bảng-10-tiêu-chí-definition-of-done-bắt-buộc)
+9. [Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR](#9-bảng-checklist-định-lượng-10-điểm-tự-đánh-giá-test-suite-trước-khi-mở-pr)
+10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
@@ -545,7 +549,76 @@ describe('ActivePackagesView Integration Flow', () => {
 
 ---
 
-## 7. Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 8 Tiêu Chí)
+## 7. Kiểm Thử Tiếp Cận (Accessibility `vitest-axe`), Ma Trận Tương Phản & Token Snapshot Oracle
+
+Để đảm bảo các quy chuẩn Semantic Design System và Trợ năng WCAG 2.1 AA được kiểm chứng tự động liên tục, RoGym tích hợp 3 cơ chế kiểm thử chuyên biệt:
+
+```mermaid
+flowchart LR
+    classDef testBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+    classDef toolBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
+
+    subgraph A11y_Testing ["Bộ Ba Kiểm Chứng Ngữ Nghĩa & Trợ Năng Tự Động"]
+        T1["1. vitest-axe<br/>DOM Tree a11y audit"]:::testBox
+        T2["2. audit:contrast Engine<br/>Relative Luminance WCAG AA"]:::testBox
+        T3["3. Token Snapshot Oracle<br/>Computed CSS Token Regression"]:::testBox
+    end
+
+    T1 --> R1["Chặn 0 vi phạm axe-core"]:::toolBox
+    T2 --> R2["Text ≥ 4.5:1, UI ≥ 3.0:1"]:::toolBox
+    T3 --> R3["Phát hiện trôi giá trị token"]:::toolBox
+```
+
+### 7.1. Kiểm thử Tự Động Tiếp Cận với `vitest-axe` (`SEM-A11Y-001..012`)
+Mọi UI Primitive và Page Layout cốt lõi bắt buộc phải có test case chạy qua `vitest-axe` để khẳng định cây DOM không vi phạm bất kỳ tiêu chuẩn WCAG nào:
+
+```tsx
+// src/components/ui/FormField.test.tsx
+import { render } from '@testing-library/react'
+import { axe } from 'vitest-axe'
+import * as matchers from 'vitest-axe/matchers'
+import { FormField } from './FormField'
+import { Input } from './Input'
+
+expect.extend(matchers)
+
+describe('FormField Accessibility', () => {
+  it('TC-A11Y-FORM-01: renders without axe accessibility violations', async () => {
+    const { container } = render(
+      <FormField label="Email hội viên" required error="Email không hợp lệ">
+        <Input type="email" placeholder="member@rogym.vn" />
+      </FormField>
+    )
+
+    const results = await axe(container)
+    expect(results).toHaveNoViolations()
+  })
+})
+```
+
+### 7.2. Kiểm Tra Tương Phản Tự Động `audit:contrast` (`SEM-A11Y-010`)
+Độ tương phản màu sắc không phụ thuộc vào cảm tính. Hệ thống sử dụng engine tính toán Relative Luminance theo công thức chuẩn W3C để kiểm tra tự động ma trận các cặp màu văn bản và nền (`contrast-pairs.json`):
+
+- **Text thường (< 18pt hoặc < 14pt bold)**: Tỷ lệ tương phản tối thiểu $\ge 4.5:1$.
+- **Text lớn (≥ 18pt hoặc ≥ 14pt bold) & UI Primitives**: Tỷ lệ tương phản tối thiểu $\ge 3.0:1$.
+- **Kiểm tra song song cả hai theme**: Bắt buộc đạt chuẩn trên cả Dark Mode (`:root`) và Light Mode (`[data-theme=light]`).
+
+```bash
+# Lệnh kiểm tra tương phản tự động toàn bộ ma trận tokens
+npm run audit:contrast
+```
+
+### 7.3. Kiểm Thử Token Snapshot Oracle (`SEM-TOKEN-008`)
+Để ngăn chặn việc vô tình thay đổi giá trị biến CSS, phá vỡ fallback hoặc làm trôi computed value trong quá trình tái cấu trúc, bộ kiểm thử snapshot computed style (`token-computed-snapshot.test.ts`) đóng vai trò là "Thầy Bói Tiên Tri" (Oracle) ghi nhận chính xác 100% computed values:
+
+```bash
+# Lệnh chạy kiểm thử snapshot oracle cho token hệ thống
+npm test -- src/styles/__tests__/token-computed-snapshot.test.ts --run
+```
+
+---
+
+## 8. Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 10 Tiêu Chí)
 
 ### Ngưỡng Coverage V8 Bắt Buộc
 
@@ -558,9 +631,9 @@ Trong [`client/vitest.config.ts`](../vitest.config.ts), quy chuẩn bắt buộc
 
 Khi chạy lệnh `npm run test:coverage`, runner sẽ xuất bảng thống kê trực quan và tạo báo cáo `lcov.info` phục vụ phân tích tự động trên SonarQube Cloud.
 
-### Bảng 8 Tiêu Chí Definition of Done Bắt Buộc Trước Khi Mở PR
+### Bảng 10 Tiêu Chí Definition of Done Bắt Buộc Trước Khi Mở PR
 
-Trước khi một Pull Request được phép merge vào nhánh chính (`develop` hoặc `main`), lập trình viên bắt buộc phải đáp ứng đủ **8 tiêu chí Definition of Done (DoD)**:
+Trước khi một Pull Request được phép merge vào nhánh chính (`develop` hoặc `main`), lập trình viên bắt buộc phải đáp ứng đủ **10 tiêu chí Definition of Done (DoD)**:
 
 | STT | Tiêu Chí Definition of Done | Lệnh / Công Cụ Xác Minh | Yêu Cầu Chấp Thuận Tuyệt Đối |
 | :---: | :--- | :--- | :--- |
@@ -570,12 +643,14 @@ Trước khi một Pull Request được phép merge vào nhánh chính (`develo
 | **4** | **Chú Thích Ngoại Lệ Nonsemantic** | `audit-conventions.mjs` | 100% thẻ `<div>` và `<span>` ngoài UI Primitives bắt buộc có comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
 | **5** | **Kỷ Luật 100% CSS HEX** | `verify-batch-3.mjs` | 0 mã màu `rgba`, `rgb`, `hsl`, `hsla`, `color-mix` trong toàn bộ file CSS. |
 | **6** | **Accessibility (W3C APG)** | Vitest RTL queries | Mọi control tương tác đều có accessible name; form field liên kết chặt chẽ `label/id`. |
-| **7** | **Clean Code Hygiene** | `npm run lint` & audit | Không còn lệnh `console.log` sót lại; không dùng `dangerouslySetInnerHTML`. |
-| **8** | **Peer Review Phê Duyệt** | GitHub Code Review | Đạt ít nhất 1 phê duyệt (Approval) từ Senior Developer / Tech Lead. |
+| **7** | **A11y Automated Checks (`vitest-axe`)** | `vitest-axe` | 0 vi phạm khả năng tiếp cận WCAG trên các UI primitives cốt lõi (`SEM-A11Y-001..012`). |
+| **8** | **Độ Tương Phản WCAG AA** | `npm run audit:contrast` | 100% cặp màu đạt $\ge 4.5:1$ (text) và $\ge 3.0:1$ (UI) trên cả Dark và Light mode. |
+| **9** | **Token Computed Snapshot Oracle** | `token-computed-snapshot.test.ts` | 100% snapshot trùng khớp, không có hồi quy computed styles ngoài ý muốn. |
+| **10** | **Peer Review Phê Duyệt** | GitHub Code Review | Đạt ít nhất 1 phê duyệt (Approval) từ Senior Developer / Tech Lead. |
 
 ---
 
-## 8. Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR
+## 9. Bảng Checklist Định Lượng 10 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR
 
 Trước khi gửi Pull Request liên quan đến kiểm thử hoặc tính năng mới, lập trình viên bắt buộc phải tự đối soát bộ kiểm thử theo bảng định lượng 10 điểm sau:
 
@@ -594,7 +669,7 @@ Trước khi gửi Pull Request liên quan đến kiểm thử hoặc tính năn
 
 ---
 
-## 9. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+## 10. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
 
 Hệ thống CI Gatekeeper kiểm soát việc thực thi kiểm thử và quy chuẩn chất lượng thông qua:
 
@@ -604,3 +679,5 @@ Hệ thống CI Gatekeeper kiểm soát việc thực thi kiểm thử và quy c
 | **COVERAGE_GATE** | Độ phủ V8 Engine | Statements $\ge 90\%$, Branches $\ge 85\%$ | `npm run test:coverage` | Bổ sung test cases cho các nhánh điều kiện `if/else` còn thiếu. |
 | **CONVENTIONS_GATE**| Kiểm toán tĩnh 19 Rules | 0 Errors trên toàn dự án | `node client/scripts/audit-conventions.mjs` | Khắc phục vi phạm quy chuẩn theo mã lỗi trước khi commit. |
 | **TYPE_CHECK** | TypeScript Type Safety | 0 Errors, 0 `any` | `npm run type-check` | Khai báo kiểu tường minh cho toàn bộ props, return values và state. |
+| **CONTRAST_CHECK** | Độ tương phản WCAG AA | 0 Vi phạm contrast | `npm run audit:contrast` | Điều chỉnh token màu trong `tokens/semantic.css`. |
+| **TOKEN_ORACLE** | Snapshot Computed Tokens | Snapshot khớp 100% | `npm test -- token-computed-snapshot.test.ts` | Điều tra nguyên nhân thay đổi computed token hoặc cập nhật snapshot có chủ đích. |

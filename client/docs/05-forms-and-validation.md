@@ -79,20 +79,29 @@ Nằm tại [`client/src/components/ui/Form.tsx`](../src/components/ui/Form.tsx)
 4. **`forwardRef<HTMLFormElement, FormProps>`**: Chuyển tiếp ref hoàn chỉnh để các hook bên ngoài có thể reset hoặc đo kích thước DOM form khi cần.
 
 ### 2.2. Primitive `FormField.tsx` (Context-Driven Field Wrapper)
-Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/FormField.tsx), component này chịu trách nhiệm:
+Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/FormField.tsx), component này chịu trách nhiệm đóng gói toàn diện quy chuẩn tiếp cận biểu mẫu (`SEM-A11Y-003`):
 
-1. **Tự động liên kết trợ năng qua `FormFieldContext`**:
+1. **Tự động liên kết trợ năng qua `FormFieldContext` (`SEM-A11Y-003`)**:
    - Sử dụng `useId()` sinh định danh duy nhất (hoặc nhận `customId`/`htmlFor`).
    - Tự động sinh `errorId = `${id}-error`` và `hintId = `${id}-hint``.
+   - Tự động truyền xuống control con các thuộc tính: `id={id}`, `aria-describedby={error ? errorId : hint ? hintId : undefined}`, và `aria-invalid={Boolean(error)}`.
 2. **Accessible Labeling**:
    - Render thẻ `<label htmlFor={id}>` chuẩn HTML5, tự động đính kèm dấu hoa thị đỏ `*` có `aria-hidden="true"` khi `required={true}`.
-3. **Accessible Error & Hint**:
+3. **Hiển thị lỗi bằng Semantic Status Tokens (`SEM-TOKEN-008`, `SEM-A11Y-003`)**:
+   - Render thông báo lỗi với `role="alert"` và `id={errorId}`.
+   - Text lỗi và viền control khi có lỗi bắt buộc sử dụng Semantic Tokens:
+     - Màu chữ lỗi: `text-[var(--color-status-danger-text)]`
+     - Viền ô nhập lỗi: `border-[var(--color-status-danger-border)]`
+     - Nền badge/callout lỗi: `bg-[var(--color-status-danger-subtle)]`
+   - Tuyệt đối cấm dùng class màu cứng như `text-red-500` hay `border-red-600`.
+4. **Accessible Error & Hint**:
    - Render thông báo lỗi với `role="alert"` và hiệu ứng chuyển cảnh mượt mà `animate-in fade-in`.
 
 ### 2.3. Primitive `SubmitButton.tsx` (Nút Submit Chống Double-Click)
 Nằm tại [`client/src/components/ui/SubmitButton.tsx`](../src/components/ui/SubmitButton.tsx):
 - Tự động kích hoạt hiệu ứng xoay (loading spinner) khi prop `loading={true}`.
 - Tự động gán `disabled={disabled || loading}` để vô hiệu hóa hoàn toàn tương tác click của người dùng trong lúc API đang xử lý, triệt tiêu 100% rủi ro tạo bản ghi trùng lặp (duplicate transactions).
+- Áp dụng token trạng thái semantic focus-ring và min touch target $44 \times 44\text{px}$ (`SEM-A11Y-009`).
 
 ---
 
@@ -709,6 +718,8 @@ Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các quy chuẩn bi�
 | **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<SubmitButton>` hoặc `<Button>`. |
 | **RULE-10** | `FORM_ARCHITECTURE` | 🔴 **ERROR** | Quét thẻ native `<form>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Form>` (`@/components/ui`). |
 | **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` chia cột layout trong form thiếu chú thích | Bổ sung comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+| **SEM-A-03** | `FORM_A11Y_WIRING` | 🔴 **ERROR** | Kiểm tra liên kết `id`, `aria-describedby`, `aria-invalid` | Bọc input trong `<FormField>` hoặc truyền đầy đủ props a11y. |
+| **SEM-A-07** | `FORMS_LABEL_ASSOC` | 🟡 **WARNING** | Quét input độc lập ngoài `FormField` thiếu nhãn tiếp cận | Bổ sung `aria-label` hoặc `aria-labelledby`. |
 
 ```bash
 # Lệnh kiểm toán tĩnh toàn diện biểu mẫu & quy chuẩn
