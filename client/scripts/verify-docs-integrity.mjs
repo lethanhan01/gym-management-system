@@ -20,6 +20,12 @@ const TARGET_FILES = [
   path.resolve(DOCS_DIR, '07-testing-and-quality-assurance.md'),
   path.resolve(DOCS_DIR, '08-semantic-design-system.md'),
   path.resolve(DOCS_DIR, '09-accessibility.md'),
+  path.resolve(DOCS_DIR, '10-frontend-security-and-auth.md'),
+  path.resolve(DOCS_DIR, '11-performance-and-web-vitals.md'),
+  path.resolve(DOCS_DIR, '12-observability-and-telemetry.md'),
+  path.resolve(DOCS_DIR, '13-api-contracts-and-resilience.md'),
+  path.resolve(DOCS_DIR, '14-internationalization-and-localization.md'),
+  path.resolve(DOCS_DIR, '15-release-engineering-and-devops.md'),
 ];
 
 const REQUIRED_KEYWORDS_BY_FILE = {
@@ -67,11 +73,29 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   '09-accessibility.md': [
     'W3C WAI-ARIA APG', 'vitest-axe', 'SEM-A11Y-', '44', 'Contrast'
   ],
+  '10-frontend-security-and-auth.md': [
+    'OWASP', 'SEC-', 'DOMPurify', 'CSP', 'PII'
+  ],
+  '11-performance-and-web-vitals.md': [
+    'Core Web Vitals', 'PERF-', 'LCP', 'Bundle Budget', 'Virtualization'
+  ],
+  '12-observability-and-telemetry.md': [
+    'OBS-', 'Sentry', 'Trace Context', 'PII', 'Logging'
+  ],
+  '13-api-contracts-and-resilience.md': [
+    'API-', 'RFC 7807', 'AbortController', 'OpenAPI', 'Exponential Backoff'
+  ],
+  '14-internationalization-and-localization.md': [
+    'I18N-', 'Zero Hardcoded Strings', 'Intl', 'RTL', 'i18next'
+  ],
+  '15-release-engineering-and-devops.md': [
+    'OPS-', 'Zod', 'Docker', 'Cache-Busting', 'Semantic Versioning'
+  ],
 };
 
 const VALID_MERMAID_TYPES = [
   'flowchart', 'graph', 'sequenceDiagram', 'stateDiagram',
-  'classDiagram', 'erDiagram', 'gantt', 'pie', 'gitGraph'
+  'classDiagram', 'erDiagram', 'gantt', 'pie', 'gitGraph', 'mindmap'
 ];
 
 function slugify(text) {

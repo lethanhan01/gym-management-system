@@ -1,21 +1,21 @@
-# Bản Đồ Tài Liệu & Lộ Trình Đọc Bộ Quy Chuẩn RoGym Frontend
+# Bản Đồ Tài Liệu & Lộ Trình Đọc Bộ Quy Chuẩn Frontend Doanh Nghiệp (Enterprise Blueprint Roadmap)
 
-> **Dự án:** RoGym Management System  
-> **Phạm vi kỹ thuật:** Hệ sinh thái tài liệu quy chuẩn kỹ thuật `client/docs/`  
+> **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System Profile  
+> **Phạm vi kỹ thuật:** Hệ sinh thái tài liệu quy chuẩn kỹ thuật `client/docs/` (15 Chuyên đề Doanh nghiệp)  
 > **Cổng thông tin quy chuẩn trung tâm:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)  
-> **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth), [TkDodo's Practical React Query](https://tkdodo.eu/blog) (Dominik Dorfmeister), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [React.dev](https://react.dev), [Zustand Documentation](https://zustand.docs.pmnd.rs).  
-> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
-> **Áp dụng cho:** Kỹ sư Frontend, Kỹ sư Fullstack, QA / Test Engineers, Tech Leads và AI Assistants pair-programming.  
+> **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev](https://web.dev), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807).  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
+> **Áp dụng cho:** Kỹ sư Frontend, Kỹ sư Fullstack, QA / Test Engineers, Tech Leads, SecOps / DevOps và AI Assistants pair-programming.  
 
 ---
 
 ## MỤC LỤC
 1. [Giới Thiệu & Triết Lý Kiến Trúc Hub & Spokes](#1-giới-thiệu--triết-lý-kiến-trúc-hub--spokes)
 2. [Bối Cảnh Kỹ Thuật Dự Án RoGym Frontend](#2-bối-cảnh-kỹ-thuật-dự-án-rogym-frontend)
-3. [Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn](#3-sitemaps-toàn-bộ-hệ-thống-tài-liệu-quy-chuẩn)
+3. [Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (15 Chuyên Đề)](#3-sitemaps-toàn-bộ-hệ-thống-tài-liệu-quy-chuẩn-15-chuyên-đề)
 4. [Khung Cấu Trúc 6 Phần Doanh Nghiệp Của Bộ Chuyên Đề (Unified 6-Part Anatomy)](#4-khung-cấu-trúc-6-phần-doanh-nghiệp-của-bộ-chuyên-đề-unified-6-part-anatomy)
-5. [3 Lộ Trình Đọc Tài Liệu Theo Vai Trò](#5-3-lộ-trình-đọc-tài-liệu-theo-vai-trò)
-6. [Ma Trận Phân Phối Trách Nhiệm Theo Tài Liệu](#6-ma-trận-phân-phối-trách-nhiệm-theo-tài-liệu)
+5. [4 Lộ Trình Đọc Tài Liệu Theo Vai Trò](#5-4-lộ-trình-đọc-tài-liệu-theo-vai-trò)
+6. [Ma Trận Phân Phối Trách Nhiệm Theo Tài Liệu (RACI Matrix)](#6-ma-trận-phân-phối-trách-nhiệm-theo-tài-liệu-raci-matrix)
 7. [Quy Ước Đóng Góp & Cập Nhật Quy Chuẩn (RFC Governance Workflow)](#7-quy-ước-đóng-góp--cập-nhật-quy-chuẩn-rfc-governance-workflow)
 8. [Các Câu Hỏi Thường Gặp (FAQ) Cho Kỹ Sư Mới](#8-các-câu-hỏi-thường-gặp-faq-cho-kỹ-sư-mới)
 
@@ -23,44 +23,83 @@
 
 ## 1. Giới Thiệu & Triết Lý Kiến Trúc Hub & Spokes
 
-Hệ thống tài liệu quy chuẩn RoGym Frontend được cấu trúc theo mô hình **Foundation Code + Hub & Spokes** nhằm giải quyết hai bài toán kinh điển trong phát triển phần mềm doanh nghiệp:
+Hệ thống tài liệu quy chuẩn Frontend Doanh nghiệp được cấu trúc theo mô hình **Foundation Code + Hub & Spokes** nhằm giải quyết hai bài toán kinh điển trong phát triển phần mềm quy mô lớn:
 1. **Tránh quá tải thông tin:** Kỹ sư mới vào dự án không bị choáng ngợp bởi hàng chục trang quy chuẩn dài dòng, mà có thể tiếp cận theo từng lát cắt công việc cụ thể.
 2. **Loại bỏ sự phân mảnh & ảo giác:** Tất cả quy chuẩn đều quy tụ về một nguồn chân lý duy nhất (Single Source of Truth), có dẫn chiếu học thuật chuẩn quốc tế và liên kết chặt chẽ với codebase thực tế.
+
+### 1.1. Sơ Đồ Tư Duy Hệ Thống 15 Chuyên Đề
+
+```mermaid
+mindmap
+  root((HỆ THỐNG QUY CHUẨN<br/>FRONTEND DOANH NGHIỆP<br/>15 CHUYÊN ĐỀ))
+    Kiến Trúc & Nền Tảng
+      01. Cấu Trúc Thư Mục & Modular Architecture
+      02. Quản Trị Trạng Thái Đa Tầng & Cache
+      03. Coding Standards & TypeScript Strict
+      04. Enterprise Component Patterns & Headless
+    Giao Diện & Tương Tác
+      05. Form Architecture, Multi-step & Zod
+      06. Styling, Tokens 100% HEX & Theming
+      08. Semantic Design System & CVA
+      09. W3C WAI-ARIA & Accessibility WCAG 2.2
+    Vận Hành Doanh Nghiệp Thực Chiến
+      10. Frontend Security & Session Governance
+      11. Web Performance & Core Web Vitals
+      12. Observability, Telemetry & Logging
+      13. API Contracts, Resilience & Offline
+      14. Internationalization i18n & Localization l10n
+      15. Release Engineering, Multi-Env & DevOps Frontend
+    Đảm Bảo Chất Lượng
+      07. Kim Tự Tháp Kiểm Thử 4 Tầng & QA
+```
+
+### 1.2. Sơ Đồ Luồng Điều Hướng Hub & 15 Spokes
 
 ```mermaid
 flowchart TD
     classDef hubNode fill:#0f172a,stroke:#06c384,stroke-width:2.5px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-    classDef spokeNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef existNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef newNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#fef3c7,rx:6,ry:6;
     classDef qaNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
 
-    HUB["client/FRONTEND_CONVENTIONS<br/>(MASTER HUB PORTAL)"]:::hubNode
+    HUB["MASTER HUB PORTAL<br/>client/FRONTEND_CONVENTIONS.md"]:::hubNode
 
-    subgraph Spokes ["9 CHUYÊN ĐỀ CHUYÊN SÂU (SPOKES)"]
+    subgraph CoreFoundations ["NHÓM 1: KIẾN TRÚC & NỀN TẢNG CỐT LÕI"]
         direction TB
-        S1["<b>docs/01-ARCH & STRUCTURE</b><br/>12 thư mục, Co-location,<br/>Rule of Three & Anatomy"]:::spokeNode
-        S2["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>Zustand & Derived State"]:::spokeNode
-        S3["<b>docs/03-CODING STANDARDS</b><br/>19 Tiêu chuẩn, Ánh xạ 1-1,<br/>Quy chuẩn chú thích"]:::spokeNode
-        S4["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Presentational,<br/>3-level Error Boundary"]:::spokeNode
-        S5["<b>docs/05-FORMS & VALIDATION</b><br/>Form 2 Tầng, Bộ ba Primitive,<br/>Validation Schema Co-location"]:::spokeNode
-        S6["<b>docs/06-STYLING & TOKENS</b><br/>100% Mã màu HEX, Tokens,<br/>BEM & Mobile-first"]:::spokeNode
-        S7["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp kiểm thử Vitest 2.1, A11y Queries & PR Definition of Done"]:::qaNode
-        S8["<b>docs/08-SEMANTIC DESIGN</b><br/>4 Trụ Cột S1-S4, Token 2 Tầng,<br/>CVA Variants & Vòng Đời S5"]:::spokeNode
-        S9["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, Form a11y,<br/>Contrast Matrix & Touch Targets"]:::qaNode
+        S01["<b>docs/01-ARCH & STRUCTURE</b><br/>Modular Monolith, Co-location,<br/>Rule of Three & Asset Pipeline"]:::existNode
+        S02["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>BroadcastChannel & Persistent Cache"]:::existNode
+        S03["<b>docs/03-CODING STANDARDS</b><br/>TypeScript Strict, AbortController,<br/>UTC Discipline & Primitive Boundary"]:::existNode
+        S04["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Headless UI,<br/>Portal Stacking & Error Boundary"]:::existNode
     end
 
-    HUB --> S1
-    HUB --> S2
-    HUB --> S3
-    HUB --> S4
-    HUB --> S5
-    HUB --> S6
-    HUB --> S8
-    HUB --> S9
-    S1 & S2 & S3 & S4 & S5 & S6 & S8 & S9 --> S7
-```
+    subgraph DesignAndInterface ["NHÓM 2: GIAO DIỆN, DESIGN SYSTEM & TƯƠNG TÁC"]
+        direction TB
+        S05["<b>docs/05-FORMS & VALIDATION</b><br/>Bộ ba Primitive, Wizard Form,<br/>Dynamic useFieldArray & Async Zod"]:::existNode
+        S06["<b>docs/06-STYLING & TOKENS</b><br/>Tokens trung tính 100% HEX,<br/>Dark Mode chống FOUC, @container"]:::existNode
+        S08["<b>docs/08-SEMANTIC DESIGN</b><br/>Trụ cột S1-S4, CVA Multi-axis,<br/>Storybook Catalog & SEM-* Rules"]:::existNode
+        S09["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, WCAG 2.2 AA,<br/>Widget Navigation & Reduced Motion"]:::existNode
+    end
 
-- **Master Hub Portal ([`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)):** Bản tuyên ngôn kỹ thuật đóng vai trò "Hiến pháp", tóm lược 4 trụ cột, công bố Tháp Phân Tầng Ngữ Nghĩa (Semantic Hierarchy) và Ma trận 19 Tiêu Chuẩn.
-- **9 Chuyên đề Chuyên sâu (Spokes trong `client/docs/`):** Khảo sát cặn kẽ từng khía cạnh kiến trúc, từ cấu trúc thư mục, state management, coding standards, design patterns, form architecture, styling, testing QA, cho tới semantic design tokens và accessibility.
+    subgraph EnterpriseOps ["NHÓM 3: VẬN HÀNH DOANH NGHIỆP THỰC CHIẾN"]
+        direction TB
+        S10["<b>docs/10-SECURITY & AUTH</b><br/>OWASP Top 10, CSP, HttpOnly Cookie,<br/>Token Rotation & PII Masking"]:::newNode
+        S11["<b>docs/11-PERFORMANCE & VITALS</b><br/>Core Web Vitals, Bundle Budget,<br/>Code-splitting & Virtualization"]:::newNode
+        S12["<b>docs/12-OBSERVABILITY & LOGS</b><br/>Sentry/Datadog, RUM Metrics,<br/>Trace Context & Privacy Scrubbing"]:::newNode
+        S13["<b>docs/13-API CONTRACT & OFFLINE</b><br/>Contract Code-gen, RFC 7807 Errors,<br/>Exponential Backoff & MSW"]:::newNode
+        S14["<b>docs/14-I18N & LOCALIZATION</b><br/>Zero Hardcoded String, i18next,<br/>Intl API & Logical RTL Layout"]:::newNode
+        S15["<b>docs/15-DEVOPS & RELEASE</b><br/>Zod Env Schema, Docker Nginx SPA,<br/>Cache-Busting & Feature Flags"]:::newNode
+    end
+
+    subgraph QualityAssurance ["NHÓM 4: ĐẢM BẢO CHẤT LƯỢNG & KIỂM THỬ"]
+        direction TB
+        S07["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp 4 tầng: Vitest, RTL,<br/>MSW, Playwright & Visual Regression"]:::qaNode
+    end
+
+    HUB --> CoreFoundations
+    HUB --> DesignAndInterface
+    HUB --> EnterpriseOps
+    CoreFoundations & DesignAndInterface & EnterpriseOps --> QualityAssurance
+```
 
 ---
 
@@ -74,9 +113,9 @@ RoGym là nền tảng quản lý phòng tập thể hình quy mô doanh nghiệ
 
 ---
 
-## 3. Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn
+## 3. Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (15 Chuyên Đề)
 
-Dưới đây là danh mục chi tiết 7 chuyên đề kỹ thuật thuộc bộ quy chuẩn RoGym Frontend:
+Dưới đây là danh mục chi tiết 15 chuyên đề kỹ thuật thuộc bộ quy chuẩn Frontend Doanh nghiệp:
 
 | Chuyên đề | Tên tài liệu & Liên kết | Phạm vi kỹ thuật & Nội dung cốt lõi | Tài liệu tham chiếu chuẩn quốc tế |
 | :---: | :--- | :--- | :--- |
@@ -84,43 +123,49 @@ Dưới đây là danh mục chi tiết 7 chuyên đề kỹ thuật thuộc b�
 | **02** | [`02-state-management.md`](./02-state-management.md) | Phân tầng State 4 lớp (Server, Global, URL, Local UI), nguyên tắc Derived State "Compute, Don't Duplicate", State Decision Tree. | [TkDodo's Practical React Query](https://tkdodo.eu/blog) & [React.dev](https://react.dev/learn/you-might-not-need-an-effect) |
 | **03** | [`03-coding-standards.md`](./03-coding-standards.md) | Chi tiết 19 Tiêu chuẩn Coding Standards Doanh nghiệp, Bảng ánh xạ 1-1 Native sang Primitive và quy chuẩn chú thích ngoại lệ. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & [TypeScript Handbook](https://www.typescriptlang.org/docs/) |
 | **04** | [`04-component-patterns.md`](./04-component-patterns.md) | React Design Patterns: Compound Components, Container/Presentational, Error Boundaries phân cấp, Polymorphic UI Primitives (`as`). | [Patterns.dev](https://www.patterns.dev/react) |
-| **05** | [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Form Architecture Tầng 1 (Primitive `<Form>`, `<FormField>`, `<SubmitButton>`) và lộ trình nâng cấp Tầng 2. | [W3C Form Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/form.html) |
-| **06** | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Kỷ luật 100% mã màu HEX trong CSS (6-digit & 8-digit alpha), hệ thống tokens `--rogym-*`, kiến trúc BEM và Mobile-first. | RoGym Design Token Specification V1.0 |
-| **07** | [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Kim tự tháp kiểm thử Vitest 2.1 + React Testing Library, Accessibility-Driven Queries và PR Definition of Done. | [Testing Library](https://testing-library.com/) & [Vitest Docs](https://vitest.dev) |
+| **05** | [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Form Architecture Tầng 1 (Primitive `<Form>`, `<FormField>`, `<SubmitButton>`), Wizard Form nhiều bước, dynamic `useFieldArray`. | [W3C Form Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/form.html) |
+| **06** | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Kỷ luật 100% mã màu HEX trong CSS (6-digit & 8-digit alpha), hệ thống tokens trung tính, Container Queries `@container`. | RoGym Design Token Specification V1.0 |
+| **07** | [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Kim tự tháp kiểm thử 4 tầng: Vitest 2.1, RTL, MSW Mocking, Playwright E2E và PR Definition of Done 12 tiêu chí. | [Testing Library](https://testing-library.com/) & [Vitest Docs](https://vitest.dev) |
 | **08** | [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Single Source of Truth cho Semantic Design System: 4 trụ cột S1–S4, Token naming `--color-<category>-<role>`, CVA variants, Quản trị vòng đời quy chuẩn `SEM-*`. | RoGym Semantic Design System V1.0 |
-| **09** | [`09-accessibility.md`](./09-accessibility.md) | Tiêu chuẩn Trợ năng W3C WAI-ARIA APG, Form a11y, Contrast Matrix AA, Touch target $\ge 44\text{px}$, Focus visibility, và tự động hóa với `vitest-axe`. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & WCAG 2.1 AA |
+| **09** | [`09-accessibility.md`](./09-accessibility.md) | Tiêu chuẩn Trợ năng W3C WAI-ARIA APG, Form a11y, Contrast Matrix AA, Touch target $\ge 44\text{px}$, Focus visibility, và tự động hóa với `vitest-axe`. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & WCAG 2.2 AA |
+| **10** | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) | OWASP Client-Side Top 10, Cấu hình CSP headers, In-memory Access Token + HttpOnly Refresh Token Cookie, PII Masking. | [OWASP Foundation](https://owasp.org) & [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749) |
+| **11** | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) | Bộ ba chỉ số Core Web Vitals (LCP, INP, CLS), Bundle Budget $\le 180\text{KB}$, Route-based Lazy loading, Virtualization `@tanstack/react-virtual`. | [Google Web Vitals](https://web.dev/vitals/) & [Web.dev](https://web.dev) |
+| **12** | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) | Bắt lỗi tập trung Sentry/Datadog, Real User Monitoring (RUM), W3C Trace Context (`traceparent`), Structured Logger loại trừ PII. | [W3C Trace Context](https://www.w3.org/TR/trace-context/) & [Sentry](https://sentry.io) |
+| **13** | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) | Hợp đồng API OpenAPI codegen, Định dạng lỗi RFC 7807 Problem Details, Hủy request `AbortController`, Thử lại Exponential Backoff, MSW. | [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) & [MSW](https://mswjs.io) |
+| **14** | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) | Nguyên tắc Zero Hardcoded Strings, Khóa dịch phân cấp, Bản địa hóa tiền tệ/ngày giờ qua `Intl` API, CSS Logical Properties hỗ trợ RTL. | [i18next](https://www.i18next.com) & [MDN Intl API](https://developer.mozilla.org) |
+| **15** | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) | Xác thực biến môi trường qua Zod schema, Dockerfile multi-stage Nginx Alpine, Chiến lược Cache-Busting, Feature Flags, SemVer 2.0.0. | [12-Factor App](https://12factor.net) & [Docker](https://docker.com) |
 
 ---
 
 ## 4. Khung Cấu Trúc 6 Phần Doanh Nghiệp Của Bộ Chuyên Đề (Unified 6-Part Anatomy)
 
-Nhằm đảm bảo tính đồng bộ, dễ đọc, dễ hiểu, dễ áp dụng và dễ rà soát lỗi, toàn bộ 7 chuyên đề kỹ thuật (`01` đến `07`) đều được thiết kế nhất quán theo **Khung Cấu Trúc 6 Phần**:
+Nhằm đảm bảo tính đồng bộ, dễ đọc, dễ hiểu, dễ áp dụng và dễ rà soát lỗi, toàn bộ 15 chuyên đề kỹ thuật (`01` đến `15`) đều được thiết kế nhất quán theo **Khung Cấu Trúc 6 Phần**:
 
 ```mermaid
 flowchart TD
     classDef step fill:#1e293b,stroke:#06c384,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
     classDef gate fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
 
-    P1["<b>1. HEADER METADATA & REFERENCES</b><br/>Phiên bản 7.0, Cổng chính & Tham chiếu quốc tế"]:::step
+    P1["<b>1. HEADER METADATA & REFERENCES</b><br/>Phiên bản 8.0, Cổng chính & Tham chiếu quốc tế"]:::step
     P2["<b>2. TRIẾT LÝ & SƠ ĐỒ TƯ DUY</b><br/>Lý do tồn tại, Rủi ro vi phạm & Sơ đồ Mermaid"]:::step
-    P3["<b>3. ĐẶC TẢ KỸ THUẬT CHI TIẾT</b><br/>Toàn bộ nguyên lý, quy tắc & phân tầng cấu trúc"]:::step
+    P3["<b>3. ĐẶC TẢ KỸ THUẬT CHI TIẾT</b><br/>Toàn bộ nguyên lý, bảng mã quy chuẩn định lượng"]:::step
     P4["<b>4. THỰC CHIẾN DO'S & DON'TS</b><br/>Code Before/After, Bảng Anti-Patterns & Case Studies"]:::step
-    P5["<b>5. ÁNH XẠ TOOLING KIỂM TOÁN CI</b><br/>Liên kết 19 Rules script audit-conventions.mjs"]:::step
+    P5["<b>5. ÁNH XẠ TOOLING KIỂM TOÁN CI</b><br/>Liên kết công cụ kiểm toán tĩnh, ESLint & CI Gate"]:::step
     P6["<b>6. BẢNG CHECKLIST ĐỊNH LƯỢNG PR</b><br/>Review Gate: Mã tiêu chí, Lệnh CLI & Trọng tài duyệt PR"]:::gate
 
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
 
-1. **Phần 1: Header Metadata & Tài Liệu Tham Chiếu Quốc Tế:** Định danh phiên bản 7.0 chuẩn doanh nghiệp, ranh giới áp dụng và tài liệu quốc tế đối chiếu.
+1. **Phần 1: Header Metadata & Tài Liệu Tham Chiếu Quốc Tế:** Định danh phiên bản 8.0 chuẩn doanh nghiệp, ranh giới áp dụng và tài liệu quốc tế đối chiếu.
 2. **Phần 2: Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model):** Trình bày trực quan lý do quy chuẩn tồn tại và sơ đồ Mermaid định hướng luồng xử lý.
-3. **Phần 3: Đặc Tả Kỹ Thuật Chi Tiết:** Chi tiết hóa các quy tắc bất biến, phân tầng kiến trúc và tham số định lượng.
-4. **Phần 4: Thực Chiến Do's & Don'ts & Case Studies:** Phân tách rạch ròi ❌ Anti-Pattern (Don't) và ✅ Chuẩn Mực RoGym (Do) với ví dụ mã nguồn thực tế.
-5. **Phần 5: Ánh Xạ Tooling Kiểm Toán CI (Automation Integration):** Liên kết trực tiếp tới các Rule tương ứng trong script `client/scripts/audit-conventions.mjs`.
-6. **Phần 6: Bảng Checklist Định Lượng Trước Khi Mở PR (Review Gate):** Bảng kiểm tra nhanh gồm Mã tiêu chí, Mô tả và Lệnh CLI giúp Tech Lead / QA / Dev duyệt code trong 3 phút.
+3. **Phần 3: Đặc Tả Kỹ Thuật Chi Tiết:** Chi tiết hóa các quy tắc bất biến, phân tầng kiến trúc và bảng mã quy chuẩn định lượng (`STD-*`, `SEM-*`, `SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`).
+4. **Phần 4: Thực Chiến Do's & Don'ts & Case Studies:** Phân tách rạch ròi ❌ Anti-Pattern (Don't) và ✅ Chuẩn Mực Doanh Nghiệp (Do) với ví dụ mã nguồn thực tế.
+5. **Phần 5: Ánh Xạ Tooling Kiểm Toán CI (Automation Integration):** Liên kết trực tiếp tới các công cụ kiểm soát tự động và scripts kiểm toán.
+6. **Phần 6: Bảng Checklist Định Lượng Trước Khi Mở PR (Review Gate):** Bảng kiểm tra nhanh gồm Mã tiêu chí, Mô tả và Lệnh CLI giúp Tech Lead / QA / Dev duyệt code nhanh chóng.
 
 ---
 
-## 5. 3 Lộ Trình Đọc Tài Liệu Theo Vai Trò
+## 5. 4 Lộ Trình Đọc Tài Liệu Theo Vai Trò
 
 Nhằm đảm bảo hiệu suất tiếp thu cao nhất, các kỹ sư nên lựa chọn lộ trình đọc phù hợp với bối cảnh thực tế:
 
@@ -129,6 +174,7 @@ flowchart TD
     classDef onbNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
     classDef featNode fill:#1e293b,stroke:#06c384,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
     classDef leadNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
+    classDef opsNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
 
     subgraph T1 ["1. ONBOARDING (Kỹ sư mới)"]
         direction TB
@@ -152,9 +198,18 @@ flowchart TD
         direction TB
         L0["FRONTEND_CONVENTIONS"]:::leadNode
         L1["03-Coding Standards (19 Rules)"]:::leadNode
-        L2["07-Testing & QA (DoD)"]:::leadNode
-        L3["Tooling Audit (19 Rules)"]:::leadNode
+        L2["07-Testing & QA (12 DoD)"]:::leadNode
+        L3["Tooling Audit CLI"]:::leadNode
         L0 --> L1 --> L2 --> L3
+    end
+
+    subgraph T4 ["4. SECOPS & DEVOPS RELEASE"]
+        direction TB
+        P0["FRONTEND_CONVENTIONS"]:::opsNode
+        P1["10-Security & Auth"]:::opsNode
+        P2["15-Release & DevOps"]:::opsNode
+        P3["12-Observability & Logs"]:::opsNode
+        P0 --> P1 --> P2 --> P3
     end
 ```
 
@@ -163,14 +218,15 @@ flowchart TD
 - **Bước 1:** Đọc kỹ [`FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) để nắm 4 trụ cột kỹ thuật, Tháp Ngữ Nghĩa và Ma trận 19 Tiêu chuẩn.
 - **Bước 2:** Đọc [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) để hiểu cách tổ chức thư mục, co-location theo tính năng và mẫu cấu trúc component (Component Anatomy).
 - **Bước 3:** Đọc [`03-coding-standards.md`](./03-coding-standards.md) để nắm chắc 19 tiêu chuẩn, ghi nhớ Bảng ánh xạ 1-1 thẻ native sang primitive components và cú pháp chú thích ngoại lệ.
-- **Bước 4:** Đọc [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) để nắm được cách sử dụng hệ thống Design Token `--rogym-*` và quy chuẩn 100% màu HEX.
+- **Bước 4:** Đọc [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) để nắm được cách sử dụng hệ thống Design Token và quy chuẩn 100% màu HEX.
 
 ### 💻 Lộ trình 2: Lập Trình Viên Phát Triển Tính Năng / Màn Hình Nghiệp Vụ
 - **Mục tiêu:** Xây dựng màn hình nghiệp vụ mới tuân thủ đúng kiến trúc dữ liệu và khả năng tiếp cận.
 - **Bước 1:** Đọc [`02-state-management.md`](./02-state-management.md) để xác định rạch ròi trạng thái nào đưa vào TanStack Query, Zustand, URL hay `useState`.
 - **Bước 2:** Đọc [`04-component-patterns.md`](./04-component-patterns.md) để áp dụng các mẫu thiết kế phù hợp (Compound Components, Widget Error Boundaries).
 - **Bước 3:** Đọc [`05-forms-and-validation.md`](./05-forms-and-validation.md) khi xây dựng màn hình nhập liệu, đảm bảo 100% form được bọc bằng primitive `<Form>`.
-- **Bước 4:** Đối chiếu với checklist 10 điều tại [`FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) trước khi gửi PR.
+- **Bước 4:** Đọc [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) để tích hợp hủy request `AbortController` và xử lý lỗi mạng thích ứng.
+- **Bước 5:** Đối chiếu với checklist 12 tiêu chí DoD tại [`FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) trước khi gửi PR.
 
 ### 🛡️ Lộ trình 3: Tech Lead, Code Reviewer & Kỹ Sư QA
 - **Mục tiêu:** Thiết lập hàng rào kiểm duyệt chất lượng mã nguồn, đảm bảo tính nhất quán của toàn bộ dự án.
@@ -178,28 +234,41 @@ flowchart TD
 - **Bước 2:** Đọc [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) để áp dụng bộ tiêu chí Definition of Done (DoD) và kịch bản test a11y.
 - **Bước 3:** Chạy script kiểm tra tĩnh `node client/scripts/audit-conventions.mjs` trên local trước khi tiến hành review mã nguồn thủ công.
 
+### ⚙️ Lộ trình 4: Kỹ Sư SecOps, DevOps & Kỹ Sư Vận Hành Phát Hành (SecOps & Release Engineering)
+- **Mục tiêu:** Thiết lập hạ tầng phát hành an toàn, bảo vệ phiên làm việc và giám sát hệ thống production.
+- **Bước 1:** Đọc [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) để nắm quy chuẩn CSP headers, quản trị token an toàn và che giấu PII.
+- **Bước 2:** Đọc [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) để áp dụng schema kiểm tra biến môi trường Zod, cấu hình Docker Nginx đa tầng và chiến lược Cache-Busting.
+- **Bước 3:** Đọc [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) để cấu hình Sentry, Real User Monitoring (RUM) và liên kết W3C Trace Context.
+- **Bước 4:** Đọc [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) để giám sát ngân sách Bundle Budget trong pipeline CI.
+
 ---
 
-## 6. Ma Trận Phân Phối Trách Nhiệm Theo Tài Liệu
+## 6. Ma Trận Phân Phối Trách Nhiệm Theo Tài Liệu (RACI Matrix)
 
-| Tài liệu quy chuẩn | Kỹ sư Frontend | Kỹ sư Fullstack | Tech Lead / Reviewer | QA Engineer |
-| :--- | :---: | :---: | :---: | :---: |
-| [`FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
-| [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
-| [`02-state-management.md`](./02-state-management.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
-| [`03-coding-standards.md`](./03-coding-standards.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
-| [`04-component-patterns.md`](./04-component-patterns.md) | Bắt buộc | Tham khảo | Bắt buộc | Tham khảo |
-| [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
-| [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Bắt buộc | Tham khảo | Bắt buộc | Tham khảo |
-| [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
-| [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
-| [`09-accessibility.md`](./09-accessibility.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
+| Tài liệu quy chuẩn | Kỹ sư Frontend | Kỹ sư Fullstack | Tech Lead / Reviewer | QA Engineer | DevOps / SecOps |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| [`FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
+| [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Tham khảo |
+| [`02-state-management.md`](./02-state-management.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Tham khảo |
+| [`03-coding-standards.md`](./03-coding-standards.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`04-component-patterns.md`](./04-component-patterns.md) | Bắt buộc | Tham khảo | Bắt buộc | Tham khảo | Tham khảo |
+| [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Bắt buộc | Tham khảo | Bắt buộc | Tham khảo | Tham khảo |
+| [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`09-accessibility.md`](./09-accessibility.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Bắt buộc |
+| [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc |
+| [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Bắt buộc |
+| [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) | Bắt buộc | Tham khảo | Bắt buộc | Bắt buộc | Tham khảo |
+| [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Bắt buộc |
 
 ---
 
 ## 7. Quy Ước Đóng Góp & Cập Nhật Quy Chuẩn (RFC Governance Workflow)
 
-Bộ quy chuẩn RoGym Frontend là một tập tài liệu sống (Living Documentation). Khi dự án phát triển và có yêu cầu kỹ thuật mới phát sinh, quy trình cập nhật tuân theo 4 giai đoạn nghiêm ngặt:
+Bộ quy chuẩn Frontend Doanh nghiệp là một tập tài liệu sống (Living Documentation). Khi dự án phát triển và có yêu cầu kỹ thuật mới phát sinh, quy trình cập nhật tuân theo 4 giai đoạn nghiêm ngặt:
 
 1. **Giai đoạn 1: Đề xuất (Draft RFC)**
    - Kỹ sư mở GitHub Issue với nhãn `rfc:convention` mô tả: Lý do thay đổi, vấn đề gặp phải với quy chuẩn hiện tại, đề xuất phương án mới kèm ví dụ so sánh Before / After.
@@ -216,7 +285,7 @@ Bộ quy chuẩn RoGym Frontend là một tập tài liệu sống (Living Docum
 
 ## 8. Các Câu Hỏi Thường Gặp (FAQ) Cho Kỹ Sư Mới
 
-**Q1: Tại sao RoGym lại cấm dùng thẻ `<button>` và `<a>` trực tiếp trên các trang nghiệp vụ?**  
+**Q1: Tại sao hệ thống lại cấm dùng thẻ `<button>` và `<a>` trực tiếp trên các trang nghiệp vụ?**  
 *Trả lời:* Vì để đảm bảo 100% tính nhất quán về style, accessible state (focus-visible, loading, disabled) và an toàn liên kết (`rel="noopener noreferrer"`). Khi dùng `<Button>`, `<ButtonLink>` hoặc `<ButtonAnchor>`, bạn được bảo vệ tự động bởi Design System mà không cần nhớ viết lại từng thuộc tính ARIA.
 
 **Q2: Khi nào tôi được phép dùng thẻ `<div>` hoặc `<span>` trên trang?**  
