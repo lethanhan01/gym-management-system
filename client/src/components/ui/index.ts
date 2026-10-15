@@ -315,6 +315,6 @@ export {
 
 // Security & Data Optimization
 export { SanitizedHTML, type SanitizedHTMLProps } from './SanitizedHTML'
-export { VirtualDataTable, type VirtualDataTableProps, type ColumnDef } from './VirtualDataTable'
+export { VirtualDataTable, type VirtualDataTableProps, type ColumnDef as VirtualColumnDef } from './VirtualDataTable'
 
 

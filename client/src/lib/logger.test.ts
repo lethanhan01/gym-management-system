@@ -1,14 +1,22 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { StructuredLogger } from './logger'
 
+interface LogPayload {
+  level?: string
+  message?: string
+  context?: Record<string, unknown>
+  data?: Record<string, unknown>
+  error?: Record<string, unknown>
+  timestamp?: string
+}
+
 describe('Structured Logger (logger.ts)', () => {
-  let consoleDebugSpy: ReturnType<typeof vi.spyOn>
   let consoleInfoSpy: ReturnType<typeof vi.spyOn>
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>
   let consoleErrorSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
-    consoleDebugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {})
+    vi.spyOn(console, 'debug').mockImplementation(() => {})
     consoleInfoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
     consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -23,11 +31,11 @@ describe('Structured Logger (logger.ts)', () => {
     logger.info('User completed check-in', { branch: 'Hanoi' })
 
     expect(consoleInfoSpy).toHaveBeenCalledTimes(1)
-    const [msg, payload] = consoleInfoSpy.mock.calls[0]
+    const [msg, payload] = consoleInfoSpy.mock.calls[0] as [string, LogPayload]
     expect(msg).toBe('[INFO] User completed check-in')
     expect(payload.level).toBe('info')
-    expect(payload.context.userId).toBe('user-01')
-    expect(payload.data.branch).toBe('Hanoi')
+    expect(payload.context?.userId).toBe('user-01')
+    expect(payload.data?.branch).toBe('Hanoi')
     expect(payload.timestamp).toBeDefined()
   })
 
@@ -40,10 +48,10 @@ describe('Structured Logger (logger.ts)', () => {
     })
 
     expect(consoleWarnSpy).toHaveBeenCalledTimes(1)
-    const [, payload] = consoleWarnSpy.mock.calls[0]
-    expect(payload.data.username).toBe('admin')
-    expect(payload.data.password).toBe('[REDACTED]')
-    expect(payload.data.accessToken).toBe('[REDACTED]')
+    const [, payload] = consoleWarnSpy.mock.calls[0] as [string, LogPayload]
+    expect(payload.data?.username).toBe('admin')
+    expect(payload.data?.password).toBe('[REDACTED]')
+    expect(payload.data?.accessToken).toBe('[REDACTED]')
   })
 
   it('enriches error logs with stack trace and message', () => {
@@ -52,10 +60,10 @@ describe('Structured Logger (logger.ts)', () => {
     logger.error('Failed sync', err, { retryCount: 3 })
 
     expect(consoleErrorSpy).toHaveBeenCalledTimes(1)
-    const [, payload] = consoleErrorSpy.mock.calls[0]
-    expect(payload.error.message).toBe('Network timeout during sync')
-    expect(payload.error.name).toBe('Error')
-    expect(payload.data.retryCount).toBe(3)
+    const [, payload] = consoleErrorSpy.mock.calls[0] as [string, LogPayload]
+    expect(payload.error?.message).toBe('Network timeout during sync')
+    expect(payload.error?.name).toBe('Error')
+    expect(payload.data?.retryCount).toBe(3)
   })
 
   it('creates an immutable child logger with withContext', () => {
@@ -63,8 +71,8 @@ describe('Structured Logger (logger.ts)', () => {
     const childLogger = baseLogger.withContext({ route: '/dashboard' })
 
     childLogger.info('Route navigated')
-    const [, payload] = consoleInfoSpy.mock.calls[0]
-    expect(payload.context.service).toBe('client')
-    expect(payload.context.route).toBe('/dashboard')
+    const [, payload] = consoleInfoSpy.mock.calls[0] as [string, LogPayload]
+    expect(payload.context?.service).toBe('client')
+    expect(payload.context?.route).toBe('/dashboard')
   })
 })

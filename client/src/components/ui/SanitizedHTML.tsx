@@ -22,7 +22,7 @@ export const SanitizedHTML: React.FC<SanitizedHTMLProps> = ({
   const cleanHtml = useMemo(() => {
     if (!html) return ''
 
-    const config: DOMPurify.Config = {}
+    const config: Parameters<typeof DOMPurify.sanitize>[1] = {}
     if (allowedTags) {
       config.ALLOWED_TAGS = allowedTags
     }

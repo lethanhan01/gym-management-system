@@ -53,7 +53,7 @@
 | OQ4 | `generated.css` (`rogym-sx-*`) và file thừa `third-party.css` | Phase 3–5 | **Đã chốt (D15)**: Xóa ngay `third-party.css` ở Phase 3; lập lộ trình giải thể và xóa sổ hoàn toàn `generated.css` ở Phase 5 chuyển dịch sang Tailwind utilities |
 | OQ5 | `pages/dev/*` migrate hay exempt có hạn | Gate P5-13 | Mặc định: Ưu tiên cuối, exempt có thời hạn có `until: YYYY-MM-DD` |
 | OQ6 | Ánh xạ `primary/purple/teal` của Badge-ProgressBar; Button `dark/elevated`, `nav` | Phase 6 | Xem bảng §2.1 phase-6 |
-| OQ7 | Go/No-Go Tailwind v4 theo phiên bản WebView LINE tối thiểu | Phase 3 (P3-01) | **Đã chốt (Hard-blocking)**: Nếu P3-01 No-Go, dừng toàn bộ kế hoạch để xử lý môi trường, không đi tiếp P4 |
+| OQ7 | Go/No-Go Tailwind v4 theo phiên bản WebView LINE tối thiểu | Phase 3 (P3-01) | **Đã duyệt GO (P3-01)**: Môi trường người dùng & WebView LINE LIFF (iOS ≥ 16.4, Android WebView ≥ 111) đã được xác nhận bảo đảm 100% |
 | OQ8 | `success-solid` badge vs toast thống nhất? (P5-U3) | Phase 5 | Giữ cả hai ở Phase 4, hợp nhất ở P5-U3 nếu được duyệt |
 
 ---
@@ -89,7 +89,7 @@
 - [ ] **Gate 2** duyệt (diff `audit:summary` trước/sau = 0 với 19 rule cũ, đạt 12 tiêu chí DoD)
 
 ## Phase 3
-- [ ] P3-01 Chuẩn bị, tag `pre-tailwind-v4`, Go/No-Go WebView LINE LIFF (Hard-blocking)
+- [x] P3-01 Chuẩn bị, tag `pre-tailwind-v4`, Go/No-Go WebView LINE LIFF (Hard-blocking) [Đã duyệt GO]
 - [ ] P3-02 Chạy upgrade tool `@tailwindcss/upgrade`, duyệt diff có kiểm soát
 - [ ] P3-03 Chuyển toolchain (`@tailwindcss/vite`, bỏ autoprefixer/postcss cũ)
 - [ ] P3-04 Config → `@theme inline` (`src/styles/theme.css`), `globals.css` mới

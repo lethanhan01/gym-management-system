@@ -5,6 +5,7 @@ import { lazy, ComponentType, LazyExoticComponent } from 'react'
  * Wraps React.lazy with automatic retry when a dynamic chunk import fails
  * due to transient network drops or new version deployment invalidating older chunks.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function lazyWithRetry<T extends ComponentType<any>>(
   componentImport: () => Promise<{ default: T }>,
   maxRetries = 2,
