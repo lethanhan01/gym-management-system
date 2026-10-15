@@ -2,12 +2,12 @@
 
 > Cập nhật sau **mỗi Gate Review** (người dùng tự commit + duyệt). Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong. Task ID khớp từng `phase-*.md`.
 >
-> **5 Tiêu chí Gate Review chuẩn (bắt buộc trước khi đánh dấu [x] Gate duyệt):**
-> 1. *Clean Working Tree*: `git status` sạch, code được định dạng chuẩn Prettier.
-> 2. *TypeScript & Build*: `npm run type-check` và `npm run build` thành công 100% không cảnh báo lỗi type.
-> 3. *Test Suites & Oracle*: `npm test` pass toàn bộ; test snapshot token computed giữ nguyên giá trị không sai lệch.
-> 4. *Audit Conventions*: `npm run audit:strict` không tăng số lượng vi phạm mới so với baseline của phase.
-> 5. *Visual Smoke & Playbook Verification*: Đạt checklist nghiệm thu thị giác theo [Appendix C](./appendix-c-verification-playbook.md) được người dùng xác nhận đạt.
+> **5 Tiêu chí Gate Review chuẩn mở rộng (Bắt buộc trước khi đánh dấu [x] Gate duyệt):**
+> 1. *Clean Working Tree & Code Quality*: `git status` sạch, code được định dạng chuẩn Prettier, 0 `console.log`/`debugger` (`STD-CLEAN-001`).
+> 2. *TypeScript Strict & Build Budget*: `npm run type-check` (0 `any`, 0 `as unknown as` - `STD-TS-001`); `npm run build` thành công 100% với Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
+> 3. *Test Suites, Oracle & A11y*: `npm test` pass toàn bộ; test snapshot token computed giữ nguyên giá trị không sai lệch; không phát sinh hồi quy test (`vitest-axe` pass).
+> 4. *Audit Conventions (Boy Scout)*: `npm run audit:strict` đạt Exit Code 0, không tăng số lượng vi phạm mới so với baseline của phase (`SEM-GOV-001`).
+> 5. *Visual Smoke & 12 DoD Verification*: Đạt trọn vẹn 12 Tiêu chí Vàng DoD theo Chuyên đề 07/Quick Reference và checklist nghiệm thu thị giác theo [Appendix C](./appendix-c-verification-playbook.md) được người dùng xác nhận đạt.
 
 ## Trạng thái tổng
 
@@ -15,13 +15,13 @@
 |---|---|---|---|---|---|
 | 0 | Baseline & Đo đạc | Hoàn thành | [x] Đã duyệt | `84dba5c` | Không |
 | 1 | Tài liệu Semantic | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0 |
-| 2 | Refactor Audit | Chưa bắt đầu | – | – | Phase 0, Phase 1 |
+| 2 | Refactor Audit theo 8 domain | Chưa bắt đầu | – | – | Phase 0, Phase 1 |
 | 3 | Tailwind v4 | Chưa bắt đầu | – | – | Phase 2 (**Hard-blocking** với P4) |
-| 4 | Semantic Tokens | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
-| 5 | Migrate CSS/Token | Chưa bắt đầu | – | – | Phase 4 |
-| 6 | Semantic Props | Chưa bắt đầu | – | – | Phase 5 |
-| 7 | A11y | Chưa bắt đầu | – | – | Phase 6 (Kế thừa CVA primitives) |
-| 8 | Khóa chặt | Chưa bắt đầu | – | – | Phase 7 |
+| 4 | Semantic Tokens + Dual-Theme | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
+| 5 | Migrate CSS/Token (Pixel-preserving) | Chưa bắt đầu | – | – | Phase 4 |
+| 6 | CVA Props, Archetypes & Storybook 8 | Chưa bắt đầu | – | – | Phase 5 |
+| 7 | Semantic A11y (WCAG 2.2 AA) | Chưa bắt đầu | – | – | Phase 6 (Kế thừa CVA primitives) |
+| 8 | Khóa chặt & CI/CD Gatekeeper | Chưa bắt đầu | – | – | Phase 7 |
 
 ## Baseline số liệu (điền ở P0-01/P0-03)
 | Chỉ số | Giá trị Phase 0 | Hiện tại | Mục tiêu |
@@ -38,7 +38,7 @@
 | Alias deprecated còn dùng | n/a | n/a | 0 |
 | Contrast fail (dark / light) | _ (đo ở P4-06) | _ | 0 / 0 |
 | A11y violations (`vitest-axe` P7) | n/a | n/a | 0 |
-| CSS bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB (build 21s) | kiểm soát (±20%) |
+| Initial JS Bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB (build 21s) | $\le 180\text{KB}$ (PERF-002) |
 
 ## Nợ có sẵn (lỗi đã tồn tại trước dự án — không sửa trong phase)
 - 2.747 cảnh báo WARN trong `audit-conventions.mjs` (được khóa trong `scripts/audit-baseline.json` gồm: NO_NONSEMANTIC_TAGS: 2519, NO_MAGIC_DIMENSIONS: 71, FILE_SIZE_LIMIT: 79, NO_INLINE_STYLE: 33, NO_EFFECT_FETCH: 19, NO_UNSTABLE_KEY: 12, NO_RAW_SVG_IN_JSX: 4, NO_HARDCODED_API_URL: 3, SEMANTIC_CLICK: 3, NO_MAGIC_Z_INDEX: 2, NO_TS_ANY: 2).
@@ -51,11 +51,10 @@
 | OQ2 | Tone `accent` cho tím (`#8b5cf6`)? Hay thêm `highlight` | Phase 4 | Mặc định: Thêm tone `accent` (vai trò: nhấn/đặc biệt) |
 | OQ3 | Giữ alias shadcn trỏ semantic | Phase 4 | **Đã chốt (D1)**: Giữ nguyên lớp tương thích `tokens/shadcn.css` trỏ vào semantic |
 | OQ4 | `generated.css` (`rogym-sx-*`) và file thừa `third-party.css` | Phase 3–5 | **Đã chốt (D15)**: Xóa ngay `third-party.css` ở Phase 3; lập lộ trình giải thể và xóa sổ hoàn toàn `generated.css` ở Phase 5 chuyển dịch sang Tailwind utilities |
-| OQ5 | `pages/dev/*` migrate hay exempt có hạn | Gate P5-13 | Mặc định: Ưu tiên cuối, exempt có thời hạn |
+| OQ5 | `pages/dev/*` migrate hay exempt có hạn | Gate P5-13 | Mặc định: Ưu tiên cuối, exempt có thời hạn có `until: YYYY-MM-DD` |
 | OQ6 | Ánh xạ `primary/purple/teal` của Badge-ProgressBar; Button `dark/elevated`, `nav` | Phase 6 | Xem bảng §2.1 phase-6 |
 | OQ7 | Go/No-Go Tailwind v4 theo phiên bản WebView LINE tối thiểu | Phase 3 (P3-01) | **Đã chốt (Hard-blocking)**: Nếu P3-01 No-Go, dừng toàn bộ kế hoạch để xử lý môi trường, không đi tiếp P4 |
 | OQ8 | `success-solid` badge vs toast thống nhất? (P5-U3) | Phase 5 | Giữ cả hai ở Phase 4, hợp nhất ở P5-U3 nếu được duyệt |
-
 
 ---
 
@@ -78,100 +77,102 @@
 - [ ] **Gate 1** duyệt (Chờ người dùng xác nhận nghiệm thu)
 
 ## Phase 2
-- [ ] P2-01 Tách `audit/lib`
-- [ ] P2-02 Di chuyển 19 rule vào `rules/<domain>`
-- [ ] P2-03 Baseline theo domain
-- [ ] P2-04 CLI orchestrator + npm scripts
-- [ ] P2-05 Rule mới (13 rule, chế độ đo)
-- [ ] P2-06 Sửa `HEX_COLOR_ONLY_IN_CSS` (cho phép `color-mix` ở lớp semantic)
-- [ ] P2-07 Test cho audit
-- [ ] P2-08 Engine `audit:contrast`
-- [ ] P2-09 Cập nhật Appendix B + verify-docs-integrity
-- [ ] **Gate 2** duyệt (diff `audit:summary` trước/sau = 0 với 19 rule cũ)
+- [ ] P2-01 Tách `audit/lib` (args, files, mask, exemptions với until, baseline, report, rule-types)
+- [ ] P2-02 Di chuyển 19 rule vào `rules/<domain>.mjs` (8 domains)
+- [ ] P2-03 Baseline theo domain & cơ chế Dual-sync tự động ghi `audit-baseline.json`
+- [ ] P2-04 CLI orchestrator + npm scripts + cờ `--list-rules` in Canonical ID & DocRef
+- [ ] P2-05 Thêm 14 Rule mới (chế độ đo lường: severity `WARNING`, sinh baseline ban đầu)
+- [ ] P2-06 Sửa `HEX_COLOR_ONLY_IN_CSS` (cho phép `color-mix` ở lớp semantic tokens)
+- [ ] P2-07 Bộ kiểm thử audit test suite (`rules.test.mjs` + `audit-conventions.test.ts`)
+- [ ] P2-08 Engine `audit:contrast` (kiểm tra WCAG AA luminance trên ma trận cặp màu)
+- [ ] P2-09 Đồng bộ [Appendix B](./appendix-b-audit-rule-map.md) & [verify-docs-integrity.mjs](../../client/scripts/verify-docs-integrity.mjs)
+- [ ] **Gate 2** duyệt (diff `audit:summary` trước/sau = 0 với 19 rule cũ, đạt 12 tiêu chí DoD)
 
 ## Phase 3
-- [ ] P3-01 Chuẩn bị, tag `pre-tailwind-v4`, Go/No-Go WebView
-- [ ] P3-02 Chạy upgrade tool, duyệt diff
+- [ ] P3-01 Chuẩn bị, tag `pre-tailwind-v4`, Go/No-Go WebView LINE LIFF (Hard-blocking)
+- [ ] P3-02 Chạy upgrade tool `@tailwindcss/upgrade`, duyệt diff có kiểm soát
 - [ ] P3-03 Chuyển toolchain (`@tailwindcss/vite`, bỏ autoprefixer/postcss cũ)
-- [ ] P3-04 Config → `@theme` (`theme.css`), `globals.css` mới
-- [ ] P3-05 Xử lý breaking utility (outline/shadow/rounded/blur/ring/border default)
-- [ ] P3-06 Cân chỉnh cascade layer; `@custom-variant dark`
+- [ ] P3-04 Config → `@theme inline` (`src/styles/theme.css`), `globals.css` mới
+- [ ] P3-05 Xử lý breaking utilities (outline/shadow/rounded/blur/ring/border default)
+- [ ] P3-06 Cân chỉnh cascade layers; bọc `@layer components` cho `date-picker.css`; xóa `third-party.css`
 - [ ] P3-07 Cập nhật audit/doc liên quan
-- [ ] P3-08 Kiểm chứng token oracle + bundle + smoke
+- [ ] P3-08 Kiểm chứng token oracle + bundle size $\le 180\text{KB}$ (`PERF-002`) + visual smoke
 - [ ] **Gate 3** duyệt
 
 ## Phase 4
 - [ ] P4-01 Chốt tên & giá trị semantic (OQ1–OQ3)
-- [ ] P4-02 Tách `tokens.css` → `primitive.css`, `non-color.css`, update test drift
-- [ ] P4-03a `tokens/semantic.css` (dual-theme dark/light đối xứng)
-- [ ] P4-03b Khởi tạo state runtime theme management (`themeStore.ts`)
+- [ ] P4-02 Tách `tokens.css` → `tokens/primitive.css` (100% HEX), `tokens/non-color.css`, update test drift
+- [ ] P4-03a `tokens/semantic.css` (dual-theme dark/light đối xứng 100%)
+- [ ] P4-03b Khởi tạo state runtime theme management (`themeStore.ts` bằng Zustand + localStorage)
 - [ ] P4-04 `theme.css` phơi semantic cho Tailwind v4 (@theme inline)
-- [ ] P4-05a `tokens/compat.css` alias deprecated (chuẩn bị số liệu ratchet)
+- [ ] P4-05a `tokens/compat.css` alias deprecated (chuẩn bị số liệu ratchet giảm dần)
 - [ ] P4-05b `tokens/shadcn.css` lớp tương thích shadcn trỏ semantic
-- [ ] P4-06 `contrast-pairs.json` + `audit:contrast` (dark & light)
+- [ ] P4-06 `contrast-pairs.json` + `audit:contrast` (đạt chuẩn trên cả Dark & Light)
 - [ ] P4-07 Test suite `semantic-tokens.test.ts`
 - [ ] P4-08 Script `audit:deprecated` + báo cáo baseline
 - [ ] P4-09 Đồng bộ `token-values.ts`, audit rules & docs
 - [ ] **Gate 4** duyệt
 
-
 ## Phase 5
-- [ ] P5-00 Công cụ `migrate-suggest`, báo cáo tiến độ
-- [ ] P5-01 `misc.css`
-- [ ] P5-02 `notification.css`
+- [ ] P5-00 Công cụ `migrate-suggest.mjs`, `measure-styles.mjs` & báo cáo tiến độ ratchet
+- [ ] P5-01 `misc.css` (giữ vỏ non-color, khử sạch mã màu)
+- [ ] P5-02 `notification.css` (chuyển sang status tokens)
 - [ ] P5-03 `sessions.css` (bảng trạng thái → tone được duyệt)
 - [ ] P5-04 `auth.css`
 - [ ] P5-05 `buttons.css` + `cards.css` + `sidebar.css`
 - [ ] P5-06 `forms/tables/checkout/package-picker/layout.css`
 - [ ] P5-07 Chuẩn hóa `date-picker.css`, `utilities.css`, `reset.css`
-- [ ] P5-07b Thiết lập lộ trình giải thể `generated.css` (đếm và chuẩn bị thay thế rogym-sx-*)
-- [ ] P5-08 `components/ui` + `shared` + `layouts` (ưu tiên gốc nền tảng)
+- [ ] P5-07b Lộ trình giải thể `generated.css` (thống kê và chuẩn bị thay thế rogym-sx-*)
+- [ ] P5-08 `components/ui` + `shared` + `layouts` (ưu tiên gốc nền tảng, pixel-preserving)
 - [ ] P5-09 `pages/member` (chia 5 đợt Batch a→e: components/reg, tiện ích, tương tác/gói, workout, Dashboard)
 - [ ] P5-10 `pages/trainer`
 - [ ] P5-11 `pages/staff`
 - [ ] P5-12 `pages/owner` (xử lý triệt để 31 HEX ở Recharts/reports)
-- [ ] P5-13 `pages/auth/home/liff` + business components + **xóa vĩnh viễn `generated.css`**
-- [ ] P5-14 `pages/dev` (chốt exemption có thời hạn theo OQ5)
+- [ ] P5-13 `pages/auth/home/liff` + business components + **xóa sổ vĩnh viễn `generated.css`**
+- [ ] P5-14 `pages/dev` (chốt exemption có thời hạn theo OQ5 có until: YYYY-MM-DD)
 - [ ] P5-U1…U4 Hợp nhất giá trị (có duyệt)
-- [ ] **Gate 5** duyệt (mỗi sub-phase có Sub-Gate riêng; tổng duyệt Gate 5)
+- [ ] **Gate 5** duyệt (mỗi sub-phase có Sub-Gate riêng; tổng duyệt Gate 5 với 12 DoD & bundle $\le 180\text{KB}$)
 
 ## Phase 6
-- [ ] P6-01 `class-variance-authority`, `lib/variants.ts`, `lib/tone-styles.ts`
+- [ ] P6-01 `class-variance-authority`, `lib/variants.ts` (Tone, Emphasis, Size), `lib/tone-styles.ts`
 - [ ] P6-02a Badge/StatusBadge/status.ts
 - [ ] P6-02b Alert
 - [ ] P6-02c Chip/FilterBar
 - [ ] P6-02d ProgressBar
 - [ ] P6-02e Icon
 - [ ] P6-02f Avatar
-- [ ] P6-02g Card
+- [ ] P6-02g Card (Compound pattern, polymorphic as)
 - [ ] P6-02h Button/BackButton/ConfirmDialog
-- [ ] P6-02i Input & form controls (`size`, `aria-invalid`)
+- [ ] P6-02i Input & Form Controls: Chuẩn hóa Bộ ba Primitives `<Form>`, `<FormField>`, `<SubmitButton>` từ Chuyên đề 05
 - [ ] P6-02j NotificationUI
-- [ ] P6-03 Migrate nơi dùng (codemod có kiểm soát)
+- [ ] P6-03 Migrate nơi dùng (codemod có kiểm soát, hấp thụ toàn bộ vỏ non-color làm rỗng `styles/components/*.css`)
 - [ ] P6-04 Component nghiệp vụ semantic (`*StatusBadge`)
-- [ ] P6-05 Bật rule, gỡ lớp tương thích
-- [ ] **Gate 6** duyệt
+- [ ] P6-05 Bật rule, gỡ lớp tương thích props cũ
+- [ ] P6-06 Xây dựng 3 Enterprise Layout Archetypes (Dashboard Grid, Master-Detail Split Flow, Analytics Panel)
+- [ ] P6-07 Cài đặt & Cấu hình Storybook 8 Living Catalog (`.storybook/`, CSF 3.0, Dual-theme toolbar decorator)
+- [ ] P6-08 Xuất bản CSF 3.0 Stories & tích hợp `@storybook/addon-a11y` cho 100% UI Primitives
+- [ ] **Gate 6** duyệt (nghiệm thu Primitives, Archetypes & build Storybook 8 thành công)
 
 ## Phase 7
-- [ ] P7-01 `vitest-axe` + test primitives
-- [ ] P7-02 Form a11y (`FormField` nối `aria-describedby`…)
-- [ ] P7-03 Landmarks/heading/skip-link/`html lang`
-- [ ] P7-04 Icon button & ảnh (`aria-label`, `alt`)
-- [ ] P7-05 Focus visible (base layer, 29 `outline-none`)
-- [ ] P7-06 Contrast (dark + light) = 0 fail
-- [ ] P7-07 Touch target & reduced motion
-- [ ] P7-08 Dialog/overlay
-- [ ] P7-09 Bật rule + tài liệu + checklist thủ công
+- [ ] P7-01 Thiết lập hạ tầng `vitest-axe` + test suite cho 100% CVA primitives (0 violations)
+- [ ] P7-02 Form Accessibility toàn diện (`FormField` tự động nối `aria-describedby`, `aria-invalid`, `aria-required`)
+- [ ] P7-03 Landmarks/heading hierarchy tuyến tính/skip-link/đồng bộ `<html lang>`
+- [ ] P7-04 Icon button & ảnh (`aria-label`, `alt` đầy đủ)
+- [ ] P7-05 Focus visible (base layer, xử lý triệt để 29 `outline-none` bằng `--color-line-focus`)
+- [ ] P7-06 Contrast (Dark + Light) = 0 fail qua `npm run audit:contrast`
+- [ ] P7-07 Touch target $\ge 44\times 44\text{px}$ cho Mobile/LINE LIFF & hỗ trợ `prefers-reduced-motion`
+- [ ] P7-08 Dialog/Sheet/Popover focus trap & Escape handling
+- [ ] P7-09 Bật rule a11y + cập nhật tài liệu + checklist nghiệm thu thủ công WCAG 2.2 AA
 - [ ] **Gate 7** duyệt
 
 ## Phase 8
-- [ ] P8-01 Rule → ERROR, `audit:strict` toàn domain
-- [ ] P8-02 Xóa alias/token cũ, reset snapshot
-- [ ] P8-03 Siết cấu hình Tailwind (`--color-*: initial` nếu khả thi)
-- [ ] P8-04 Đồng bộ tài liệu (`Enforced`)
-- [ ] P8-05 CI & `verify:semantic`
-- [ ] P8-06 Báo cáo cuối & đo hiệu quả
-- [ ] **Gate 8** duyệt — đóng chiến lược
+- [ ] P8-01 Nâng 33 Static Rules sang cấp độ `ERROR` chặn cứng; làm rỗng toàn bộ `audit/baselines/*.json` = `[]`
+- [ ] P8-02 Xóa bỏ `tokens/compat.css`; giữ nguyên `tokens/shadcn.css`; xóa sạch thư mục `styles/components/`; reset snapshot Token Oracle
+- [ ] P8-03 Siết cấu hình compiler Tailwind v4 (`--color-*: initial` nếu khả thi)
+- [ ] P8-04 Đồng bộ tài liệu toàn hệ thống sang trạng thái `Enforced`
+- [ ] P8-05 Tích hợp CI/CD Pipeline GitHub Actions (`.github/workflows/ci.yml` kiểm tra audit:strict, type-check, test, bundle budget)
+- [ ] P8-06 Báo cáo tổng kết Retrospective, đo hiệu quả & bàn giao hệ thống
+- [ ] **Gate 8** duyệt — đóng chiến lược Semantic Design dài hạn
 
 ---
 
@@ -185,5 +186,7 @@
 | 2026-10-14 | Kiến trúc CSS 4 tầng Doanh nghiệp & Xóa file thừa (D15) | Xóa ngay `third-party.css` ở P3; gom nhóm components/ và lộ trình xóa bỏ `generated.css` ở P5 |
 | 2026-10-14 | Thống nhất 100% Spacing & Layout theo chuẩn Tailwind (D16) | Dùng bội số 4px và utility layout chuẩn; cấm arbitrary pixels bằng SEM-TOKEN-011 |
 | 2026-10-14 | Nâng cấp kiến trúc Dual-Theme & State Runtime (D8) | Chuẩn bị đầy đủ `tokens/semantic.css` đối xứng dark/light và `themeStore.ts` (Zustand + localStorage) |
-
-
+| 2026-10-15 | Cơ Chế Ánh Xạ Song Song (D17) | 9 tiền tố mới làm Canonical docRef; duy trì alias SEM-* trong Appendix B & metadata để verify-docs-integrity luôn xanh |
+| 2026-10-15 | Tích Hợp Storybook 8 & Layout Archetypes Vào Phase 6 (D18) | Mở rộng Phase 6 với P6-06 (3 Archetypes), P6-07 (Storybook setup & theme decorator), P6-08 (CSF 3.0 stories & addon-a11y) |
+| 2026-10-15 | Mở Rộng 5 Tiêu Chuẩn Gate Review Bằng 12 DoD (D19) | Tích hợp trực tiếp 12 Tiêu chí Vàng DoD từ Chuyên đề 07/Quick Reference và bổ sung ngân sách Bundle $\le 180\text{KB}$ gzip (PERF-002) |
+| 2026-10-15 | Phân Định Ranh Giới Nghiêm Ngặt Phase 5 vs Phase 6 (D20) | Phase 5 tập trung 100% vào Style & Token Migration (pixel-preserving); nhường toàn bộ tái cấu trúc Primitives, Form Trio và Component Patterns sang Phase 6 |

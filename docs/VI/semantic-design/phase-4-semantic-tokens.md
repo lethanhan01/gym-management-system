@@ -499,21 +499,21 @@ Vì Phase 4 chỉ thao tác nội bộ trong thư mục `src/styles/tokens/` và
 ---
 
 ## 9. Tiêu chuẩn Nghiệm thu Gate Review (Gate 4)
-Để vượt qua Gate 4 và chuyển sang Phase 5, cần được người dùng phê duyệt theo **5 Tiêu chí Gate Review chuẩn** và các sản phẩm nghiệm thu đặc thù:
+Để vượt qua Gate 4 và chuyển sang Phase 5, cần được người dùng phê duyệt theo **5 Tiêu chí Gate Review chuẩn mở rộng** và các sản phẩm nghiệm thu đặc thù:
 
-1. **Clean Working Tree**: `git status` sạch sẽ, không có file thừa; code format chuẩn Prettier.
-2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không có lỗi type.
+1. **Clean Working Tree & Code Quality**: `git status` sạch sẽ, không có file thừa; code format chuẩn Prettier, 0 debug log (`STD-CLEAN-001`).
+2. **TypeScript & Build Budget**: `npm run type-check` và `npm run build` thành công 100% không có lỗi type; Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle**:
    - `npm test` pass 100%.
    - Bài test Oracle snapshot giữ nguyên 100% giá trị so với baseline Phase 0.
    - Test suite `src/styles/__tests__/semantic-tokens.test.ts` đạt PASS.
-4. **Audit Conventions**: `npm run audit:strict` không phát sinh lỗi vi phạm mới.
-5. **Visual Smoke & Playbook Verification**: Kiểm tra nhanh 5 màn hình chính xác nhận giao diện không bị lệch 1 pixel.
+4. **Audit Conventions**: `npm run audit:strict` không phát sinh lỗi vi phạm mới so với baseline.
+5. **Visual Smoke & 12 DoD Verification**: Kiểm tra nhanh 5 màn hình chính xác nhận giao diện không bị lệch 1 pixel; đối soát đạt 12 Tiêu chí Vàng DoD từ Chuyên đề 07.
 6. **Nghiệm thu Sản phẩm Đầu ra Đặc thù**:
    - Bảng hợp đồng Semantic Tokens được phê duyệt.
-   - Báo cáo `audit:contrast` cho cả 2 theme được lưu vết.
+   - Báo cáo `audit:contrast` cho cả 2 theme được lưu vết (đạt WCAG AA).
    - Báo cáo kiểm kê `audit:deprecated` được ghi nhận vào [progress.md](./progress.md).
-   - Module [themeStore.ts](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/client/src/stores/themeStore.ts) hoạt động trơn tru trong DevTools.
+   - Module [themeStore.ts](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/client/src/stores/themeStore.ts) hoạt động trơn tru trong DevTools (Zustand runtime state).
 
 > **Chuyển Phase**: Sau khi Gate 4 được duyệt, người dùng tự tạo commit và bắt đầu chuyển sang **Phase 5: Di chuyển CSS & Token theo từng Module Nghiệp vụ**.
 

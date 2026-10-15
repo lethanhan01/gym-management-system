@@ -215,7 +215,11 @@ export type FgRole = 'primary' | 'secondary' | 'muted' | 'dim' | 'faint' | 'inhe
   - `fullWidth: boolean`
 - **Hấp thụ CSS then chốt:** Chuyển toàn bộ các biến kích thước `--btn-*` (`--btn-height`, `--btn-padding`, `--btn-font-size`) từ `styles/components/buttons.css` vào các nấc `size` chuẩn của Tailwind trong CVA. File `buttons.css` sạch bóng các biến kích thước.
 
-#### P6-02i `Input`, `Select`, `Textarea`, `Table`
+#### P6-02i `Input`, `Select`, `Textarea`, `Table` & Bộ Ba Form Primitives ([`Chuyên Đề 05`](../../client/docs/05-forms-and-validation.md))
+- **Chuẩn hóa Bộ Ba Form Primitives:**
+  - `<Form>`: Wrapper form chuẩn W3C APG, tự động gán `role="form"`, `noValidate`, liên kết `onSubmit` type-safe.
+  - `<FormField>`: Tự động quản lý context React `useId()`, sinh mã định danh duy nhất nối nhãn `<label htmlFor>`, `<Input id>`, gợi ý và thông báo lỗi qua `aria-describedby`, trạng thái `aria-invalid`.
+  - `<SubmitButton>`: Tích hợp loading spinner xoay, tự động disable khi form đang submit (`isSubmitting`), nhận prop `tone` và `emphasis`.
 - Thống nhất duy nhất prop `size: 'sm' | 'md' | 'lg'`. Xóa bỏ `inputSize`.
 - Trạng thái lỗi không dùng prop `error={true}` mà sử dụng thuộc tính trợ năng `aria-invalid={true}` kết hợp với style Semantic `border-status-danger-border focus-visible:ring-status-danger-solid`.
 - **Hấp thụ CSS:** Chuyển toàn bộ style từ `styles/components/forms.css` và `tables.css` vào CVA.
@@ -253,8 +257,8 @@ export type FgRole = 'primary' | 'secondary' | 'muted' | 'dim' | 'faint' | 'inhe
 
 ### P6-05 Kích hoạt Audit Rules & Gỡ bỏ Lớp Tương thích Tạm thời
 - Chuyển 2 quy tắc audit sang chế độ **Ratchet nghiêm ngặt (Enforced)**:
-  - `PROPS_NO_COLOR_PROP`: Bắt lỗi mọi prop mô tả màu sắc.
-  - `PROPS_TONE_ENUM`: Bắt lỗi mọi giá trị tone không thuộc enum `Tone`.
+  - `PROPS_NO_COLOR_PROP`: Bắt lỗi mọi prop mô tả màu sắc (`SEM-PROPS-002`).
+  - `PROPS_TONE_ENUM`: Bắt lỗi mọi giá trị tone không thuộc enum `Tone` (`SEM-PROPS-003`).
 - Khi số lượng cảnh báo giảm về **0**:
   - Gỡ bỏ lớp tương thích tạm (`console.warn`) khỏi các UI primitives.
   - Xóa bỏ các kiểu dữ liệu legacy đã đánh dấu `@deprecated`.
@@ -262,16 +266,59 @@ export type FgRole = 'primary' | 'secondary' | 'muted' | 'dim' | 'faint' | 'inhe
 
 ---
 
+### P6-06 Xây dựng 3 Enterprise Layout Archetypes ([`Chuyên Đề 08 §6`](../../client/docs/08-semantic-design-system.md))
+- **Archetype 1: Executive Dashboard Grid (`<DashboardLayout>`)**:
+  - Dựng layout bảng điều khiển tổng quan với lưới phản hồi đa chiều (1 cột mobile, 2 cột tablet, 4 cột desktop).
+  - Tích hợp cụm KPI cards, biểu đồ doanh thu Recharts bọc bằng Semantic Tokens và bảng danh sách hoạt động gần đây.
+- **Archetype 2: Master-Detail Split Flow (`<SplitPane>`)**:
+  - Bố cục chia 2 vùng độc lập: Vùng danh sách (Master List) có thanh cuộn riêng và vùng chi tiết (Detail Pane).
+  - Hỗ trợ responsive chuyển thành chế độ Fullscreen Drawer/Modal trên màn hình hẹp (LINE LIFF viewport 375px).
+- **Archetype 3: Data-Dense Analytics Panel (`<AnalyticsPanel>`)**:
+  - Bố cục bảng dữ liệu mật độ cao tích hợp thanh công cụ tìm kiếm, bộ lọc lọc nhiều tiêu chí, hành động hàng loạt (Batch actions) và phân trang chuẩn.
+
+---
+
+### P6-07 Cài đặt & Cấu hình Storybook 8 Living Catalog ([`Chuyên Đề 08 §7`](../../client/docs/08-semantic-design-system.md))
+- Cài đặt Storybook 8 cho Vite + React + TypeScript:
+  ```bash
+  cd client
+  npx storybook@latest init --type react_vite
+  ```
+- **Cấu hình `.storybook/main.ts`**:
+  - Tích hợp `@storybook/addon-links`, `@storybook/addon-essentials`, `@storybook/addon-interactions`, `@storybook/addon-a11y`.
+- **Cấu hình Theme Switcher Decorator (`.storybook/preview.ts`)**:
+  - Tạo decorator `withTheme`: Đồng bộ nút bấm chuyển đổi Dark/Light mode trên toolbar Storybook trực tiếp vào `document.documentElement.setAttribute('data-theme', theme)`.
+  - Nạp đầy đủ `src/styles/globals.css` để bảo đảm 100% tokens CSS và Tailwind utilities có hiệu lực trong Canvas.
+
+---
+
+### P6-08 Xuất bản CSF 3.0 Stories & Nghiệm thu Living Catalog với `@storybook/addon-a11y`
+- Viết story chuẩn Component Story Format 3.0 (`*.stories.tsx`) cho 100% UI Primitives:
+  - `Button.stories.tsx`: Biểu diễn ma trận variants $\times$ sizes $\times$ tones $\times$ states (default, hover, loading, disabled).
+  - `Badge.stories.tsx`: Biểu diễn 6 Tones $\times$ 3 Emphases.
+  - `Card.stories.tsx`: Biểu diễn các bố cục layout, tone và polymorphic `as`.
+  - `Form.stories.tsx`: Biểu diễn biểu mẫu hoàn chỉnh với `<Form>`, `<FormField>`, `<SubmitButton>` và Zod validation.
+  - `Modal.stories.tsx`, `Table.stories.tsx`, `Alert.stories.tsx`, `Icon.stories.tsx`.
+- **Kiểm tra trợ năng tự động trong Storybook:**
+  - Bật tab *Accessibility* trong Storybook, bảo đảm 100% stories đạt **0 vi phạm axe-core** (WCAG 2.1 AA).
+- Bổ sung lệnh npm script: `"build-storybook": "storybook build"`. Kiểm tra lệnh build hoàn tất không lỗi.
+
+---
+
 ## 6. Definition of Done (Điều kiện Hoàn thành Phase 6)
 - [ ] `client/src/lib/variants.ts` là nguồn chân lý enum duy nhất; không component nào tự định nghĩa union tone riêng biệt.
 - [ ] 10 UI primitives (`Badge`, `StatusBadge`, `Alert`, `Chip`, `ProgressBar`, `Icon`, `Avatar`, `Card`, `Button`, `Input`) đã được chuyển đổi 100% sang CVA.
+- [ ] Bộ ba Form Primitives (`<Form>`, `<FormField>`, `<SubmitButton>`) được chuẩn hóa và áp dụng hoàn chỉnh.
 - [ ] Toàn bộ "vỏ non-color" (kích thước, layout) từ các file trong `styles/components/*.css` đã được chuyển vào CVA; các file CSS này trở thành rỗng hoặc chỉ còn selector chờ xóa ở Phase 8.
 - [ ] Toàn bộ kích thước trong CVA tuân thủ 100% thang đo Tailwind tiêu chuẩn (bội số 4px, không có arbitrary pixels).
 - [ ] Không còn bất kỳ prop legacy nào (`muted`, `error`, `badgeSize`, `inputSize`, `outline-white`...) tồn tại trong toàn bộ `src/`.
 - [ ] Bộ components nghiệp vụ (`MemberStatusBadge`, `SessionStatusBadge`...) hoạt động đồng nhất, có unit tests bảo đảm.
+- [ ] 3 Enterprise Layout Archetypes được xây dựng hoàn chỉnh và trình diễn trực quan.
+- [ ] Storybook 8 Living Catalog được cấu hình thành công với Theme Decorator và 100% stories CSF 3.0 đạt 0 lỗi `@storybook/addon-a11y`.
+- [ ] Lệnh `npm run build-storybook` thành công 100%.
 - [ ] `npm run audit:props` và `npm run audit:strict` đều đạt kết quả PASS xanh.
+- [ ] Đạt trọn vẹn 12 Tiêu chí Vàng DoD từ Chuyên đề 07/Quick Reference.
 - [ ] Toàn bộ chuỗi lệnh `type-check`, `lint`, `test`, `build` đều thành công 100%.
-- [ ] Visual smoke test đạt yêu cầu trên cả hai chế độ **Dark** và **Light** theme.
 
 ---
 
@@ -291,7 +338,10 @@ rg -n "tone=\"(muted|error|default|teal|cyan|purple|primary)\"" src/
 rg -n "inputSize=|badgeSize=|checkboxSize=" src/
 rg -n "variant=\"(outline-(white|green)|dark|elevated|text-(muted|accent))\"" src/
 
-# 4. Kiểm tra toàn diện hệ thống mã nguồn
+# 4. Kiểm tra build Living Catalog Storybook 8
+npm run build-storybook
+
+# 5. Kiểm tra toàn diện hệ thống mã nguồn
 npm run type-check
 npm run lint
 npm test
@@ -316,16 +366,16 @@ npm run audit:strict
 |---|---|---|
 | Gộp các variant Button (`dark`, `elevated`, `outline-*`) gây lệch thị giác | **Trung bình** | Chụp ảnh kiểm chứng trước/sau tại 5 màn hình tiêu biểu; nếu cần độ nổi khối đặc biệt, định nghĩa variant theo vai trò (`secondary-elevated`) thay vì dùng class màu thô. |
 | Phạm vi ảnh hưởng lớn dẫn đến bỏ sót nơi gọi component | **Trung bình** | Sử dụng lớp tương thích tạm kết hợp với công cụ `props-migrate.mjs` và lệnh `rg` kiểm tra tự động. |
-| Gán nhầm ngữ nghĩa khi chuyển đổi `primary` (Badge) | **Thấp** | Rà soát thủ công từng vị trí trong số 8 điểm dùng `primary` để quyết định chuẩn xác giữa `accent` (nhấn mạnh) và `success` (thành công). |
+| Storybook 8 xung đột cấu hình toolchain Vite | **Trung bình** | Sử dụng type react_vite tích hợp tự nhiên với Vite 5.2 hiện có trong `vite.config.ts`. |
 | Gãy bài test do thay đổi class DOM sinh ra từ CVA | **Trung bình** | Cập nhật song song các file `*.test.tsx` trong từng task P6-02, tập trung kiểm tra vai trò trợ năng (role, text) thay vì phụ thuộc vào chuỗi class cụ thể. |
 
 ---
 
 ## 10. Tiêu chuẩn Nghiệm thu Toàn diện Gate Review (Gate 6)
-Để vượt qua Gate 6 và chuyển sang Phase 7, dự án phải được tổng nghiệm thu theo **5 Tiêu chí Gate Review chuẩn** và các sản phẩm nghiệm thu đặc thù:
+Để vượt qua Gate 6 và chuyển sang Phase 7, dự án phải được tổng nghiệm thu theo **5 Tiêu chí Gate Review chuẩn mở rộng** và các sản phẩm nghiệm thu đặc thù:
 
-1. **Clean Working Tree**: `git status` sạch sẽ 100%, không còn file rác; toàn bộ mã nguồn được định dạng chuẩn Prettier.
-2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không có bất kỳ lỗi type nào.
+1. **Clean Working Tree & Code Quality**: `git status` sạch sẽ 100%, không còn file rác; mã nguồn format chuẩn Prettier, 0 debug log (`STD-CLEAN-001`).
+2. **TypeScript & Build Budget**: `npm run type-check` và `npm run build` thành công 100% không có bất kỳ lỗi type nào; Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle**:
    - `npm test` pass 100%.
    - Bài test snapshot Token Oracle giữ nguyên 100% computed values.
@@ -334,11 +384,15 @@ npm run audit:strict
    - `npm run audit:props` đạt kết quả 0 vi phạm.
    - Các rule `PROPS_NO_COLOR_PROP`, `PROPS_TONE_ENUM` được chuyển sang chế độ Enforced.
    - `npm run audit:strict` không phát sinh lỗi vi phạm mới.
-5. **Visual Smoke & Dual-Theme Verification**:
-   - Kiểm tra giao diện các UI primitives (`Badge`, `Button`, `Alert`, `Card`, `Input`...) trên cả Dark và Light theme, bảo đảm màu sắc và độ tương phản hiển thị sắc nét.
+5. **Visual Smoke, Living Catalog & 12 DoD Verification**:
+   - Kiểm tra giao diện các UI primitives trên cả Dark và Light theme.
+   - Nghiệm thu thành công Storybook 8 Living Catalog (`npm run storybook`) với 100% stories CSF 3.0 đạt 0 lỗi accessibility addon.
+   - 3 Enterprise Layout Archetypes hoạt động trơn tru.
+   - Hoàn tất đối soát 12 Tiêu chí Vàng DoD từ Chuyên đề 07.
 6. **Nghiệm thu Sản phẩm Đầu ra Đặc thù**:
    - Module [variants.ts](file:///c:/Users/An/Documents/IT4549-ITSS/gym-management-system/client/src/lib/variants.ts) và `tone-styles.ts` trở thành nền tảng dùng chung duy nhất.
    - Toàn bộ 10 UI primitives được chuẩn hóa CVA với 100% Spacing Tailwind.
+   - Bộ ba Form Primitives (`<Form>`, `<FormField>`, `<SubmitButton>`) được tích hợp chuẩn hóa.
    - Toàn bộ "vỏ non-color" trong `styles/components/*.css` đã được chuyển vào CVA variants; các file CSS này trở thành rỗng hoặc đã sẵn sàng để xóa bỏ hoàn toàn ở Phase 8.
    - Các Semantic Business Badges (`MemberStatusBadge`, `SessionStatusBadge`...) được đưa vào sử dụng rộng rãi trên toàn bộ các trang nghiệp vụ.
 

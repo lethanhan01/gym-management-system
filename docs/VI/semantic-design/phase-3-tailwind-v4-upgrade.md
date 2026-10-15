@@ -188,19 +188,20 @@ Dựa trên đối chiếu mã nguồn thực tế, thực hiện codemod và r�
 
 ### P3-07 Cập nhật Audit Conventions & Đồng bộ Tài liệu
 - **Audit Rules:**
-  - Chế độ đo của rule `NO_OPACITY_MODIFIER_ON_PRIMITIVE` (SEM-TOKEN-007) tiếp tục theo dõi việc sử dụng opacity modifier (`/nn`) trên các primitive tokens (`bg-rogym-*/nn`).
+  - Chế độ đo của rule `NO_OPACITY_MODIFIER_ON_PRIMITIVE` (`SEM-TOKEN-007`) tiếp tục theo dõi việc sử dụng opacity modifier (`/nn`) trên các primitive tokens (`bg-rogym-*/nn`).
   - Kiểm tra bộ scanner audit không báo lỗi sai cú pháp CSS do xuất hiện `@theme` và `@custom-variant` trong `theme.css`.
 - **Đồng bộ tài liệu kiến trúc:**
-  - Cập nhật tài liệu `client/docs/06-styling-and-design-tokens.md` §5: Chuyển trạng thái từ "Hybrid Tailwind 3.4 (Planned v4)" thành "Tailwind CSS v4 (Active)".
-  - Chạy script kiểm tra toàn vẹn: `node scripts/audit/verify-docs-integrity.mjs`.
+  - Cập nhật tài liệu [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) §5 và [`client/docs/15-release-engineering-and-devops.md`](../../client/docs/15-release-engineering-and-devops.md): Chuyển trạng thái từ "Hybrid Tailwind 3.4 (Planned v4)" thành "Tailwind CSS v4 (Active)".
+  - Chạy script kiểm tra toàn vẹn: `node scripts/verify-docs-integrity.mjs`.
 
-### P3-08 Kiểm chứng Toàn diện bằng Token Oracle & Visual Smoke
+### P3-08 Kiểm chứng Toàn diện bằng Token Oracle, Bundle Budget & Visual Smoke
 - **Kiểm chứng Token Oracle (Snapshot computed CSS):**
   - Chạy test suite: `npx vitest run src/styles/__tests__`.
   - Cả hai bài test `token-values.test.ts` và snapshot `token-computed-snapshot.test.ts` (từ P0-02) **bắt buộc phải xanh 100% không đổi một giá trị nào**.
-- **Đo lường CSS Bundle Size:**
+- **Đo lường CSS & Initial JS Bundle Size (Ngân sách `PERF-002`):**
   - Chạy `npm run build`.
-  - Ghi nhận kích thước file CSS bundle trong `dist/assets/` trước và sau nâng cấp. Chênh lệch cho phép trong khoảng ±20%. Ghi số liệu vào [progress.md](./progress.md).
+  - Ghi nhận kích thước file CSS bundle và Initial JS Bundle trong `dist/assets/` trước và sau nâng cấp.
+  - Khẳng định Initial JS Bundle $\le 180\text{KB}$ gzip theo quy chuẩn `PERF-002`. CSS bundle size nằm trong biên độ cho phép $\pm 20\%$. Ghi số liệu vào [progress.md](./progress.md).
 - **Visual Smoke Test:**
   - Chạy smoke checklist theo [Appendix C](./appendix-c-verification-playbook.md) §Phase 3 trên 3 môi trường: Desktop Chrome/Safari, Mobile Responsive, và LINE LIFF Sandbox.
   - Xác nhận không có hiện tượng vỡ giao diện ở 5 khu vực trọng yếu: Auth, Dashboard các role, Bảng biểu, Modals, và DatePicker.
@@ -211,10 +212,12 @@ Dựa trên đối chiếu mã nguồn thực tế, thực hiện codemod và r�
 - [ ] Gỡ bỏ hoàn toàn `tailwindcss@3`, `autoprefixer`, `postcss`, `postcss.config.js`, và `tailwind.config.js`.
 - [ ] `client/package.json` và `vite.config.ts` tích hợp thành công `@tailwindcss/vite` và `tailwindcss@^4.0.0`.
 - [ ] File mới `src/styles/theme.css` khai báo đầy đủ 19 màu và 4 font qua `@theme inline`.
-- [ ] `globals.css` sạch sẽ, sử dụng `@import "tailwindcss"`, bảo toàn thứ tự cascade layers. File `date-picker.css` được bọc trong `@layer components`.
+- [ ] `globals.css` sạch sẽ, sử dụng `@import "tailwindcss"`, bảo toàn thứ tự cascade layers. File `date-picker.css` được bọc trong `@layer components`. File thừa `third-party.css` bị xóa bỏ vĩnh viễn (Quyết định D15).
 - [ ] Toàn bộ breaking utility classes đã được xử lý chính xác (30 `outline-hidden`, 20 `shadow-xs`, 3 `shadow-sm`, 42 `rounded-sm`, 1 `ring-3`).
 - [ ] Token oracle tests (`src/styles/__tests__`) xanh 100% không sai lệch.
-- [ ] Quyết định Go/No-Go WebView LINE được ghi nhận chính thức vào `progress.md`.
+- [ ] Quyết định Go/No-Go WebView LINE được ghi nhận chính thức vào `progress.md` (OQ7).
+- [ ] Initial JS Bundle đạt ngân sách $\le 180\text{KB}$ gzip theo quy chuẩn `PERF-002`.
+- [ ] Đạt trọn vẹn 12 Tiêu chí Vàng DoD từ Chuyên đề 07/Quick Reference.
 - [ ] Toàn bộ chuỗi lệnh `npm run type-check && npm run lint && npm test && npm run build && npm run audit:strict` đều đạt PASS không có lỗi.
 
 ---
@@ -284,16 +287,16 @@ Toàn bộ Phase 3 được thực hiện trên nhánh độc lập `feat/tailwi
 ---
 
 ## 8. Tiêu chuẩn Nghiệm thu Gate Review (Gate 3)
-Việc chuyển giao từ Phase 3 sang Phase 4 bắt buộc phải được người dùng phê duyệt theo **5 Tiêu chí Gate Review chuẩn** và **Điều kiện Hard-blocking đặc thù**:
+Việc chuyển giao từ Phase 3 sang Phase 4 bắt buộc phải được người dùng phê duyệt theo **5 Tiêu chí Gate Review chuẩn mở rộng** và **Điều kiện Hard-blocking đặc thù**:
 
-1. **Clean Working Tree**: `git status` sạch sẽ, không còn file tạm hoặc file cấu hình cũ (`postcss.config.js`, `tailwind.config.js`), code được format Prettier.
-2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không có bất kỳ lỗi hoặc cảnh báo nào.
+1. **Clean Working Tree & Code Quality**: `git status` sạch sẽ, không còn file tạm hoặc file cấu hình cũ (`postcss.config.js`, `tailwind.config.js`, `third-party.css`), code được format Prettier, 0 debug log (`STD-CLEAN-001`).
+2. **TypeScript & Build Budget**: `npm run type-check` và `npm run build` thành công 100% không cảnh báo lỗi type; Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle**:
    - `npm test` pass 100%.
    - Token snapshot computed (`token-computed-snapshot.test.ts` & `token-values.test.ts`) khớp 100%, không bị sai lệch giá trị HEX.
    - Test utility `cn()` và `tailwind-merge` hoạt động chính xác với class v4.
-4. **Audit Conventions**: `npm run audit:strict` pass, không sinh thêm vi phạm mới.
-5. **Visual Smoke & Playbook Verification**: Đạt toàn bộ danh mục kiểm tra thị giác theo [Appendix C](./appendix-c-verification-playbook.md) §Phase 3 trên cả Desktop, Mobile Responsive và LINE LIFF.
+4. **Audit Conventions**: `npm run audit:strict` pass, không sinh thêm vi phạm mới so với baseline.
+5. **Visual Smoke & 12 DoD Verification**: Đạt toàn bộ danh mục kiểm tra thị giác theo [Appendix C](./appendix-c-verification-playbook.md) §Phase 3 trên cả Desktop, Mobile Responsive và LINE LIFF; rà soát đạt 12 Tiêu chí Vàng DoD từ Chuyên đề 07.
 6. **Hard-Blocking Approval**: Quyết định Go WebView LINE đã được xác nhận chính thức và cập nhật vào [progress.md](./progress.md) tại mục `OQ7`.
 
 > **Chuyển Phase**: Sau khi Gate 3 được duyệt, người dùng tự tạo commit merge nhánh `feat/tailwind-v4` và chuyển sang thực hiện **Phase 4: Semantic Tokens & Compat Layer**.

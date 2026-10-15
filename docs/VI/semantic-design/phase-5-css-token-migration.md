@@ -49,19 +49,20 @@
 
 ## 2. Nguyên tắc Chuyển đổi Cốt lõi (Áp dụng cho Toàn bộ Sub-phases)
 
-1. **Pixel-preserving trước, Hợp nhất sau**: Giữ đúng 100% giá trị màu cũ đã được phân giải chính xác qua Semantic Tokens ở Phase 4. Tuyệt đối không tự ý đổi sắc độ hay alpha trong quá trình migrate code.
+1. **Pixel-preserving trước, Hợp nhất sau (Quyết định D20)**: Giữ đúng 100% giá trị màu cũ đã được phân giải chính xác qua Semantic Tokens ở Phase 4. Tuyệt đối không tự ý đổi sắc độ hay alpha trong quá trình migrate code. **Khẳng định ranh giới nghiêm ngặt**: Phase 5 chỉ thực hiện Style & Token Migration thuần túy (chuyển class palette thô và HEX sang Semantic Tailwind classes; không tái cấu trúc DOM hay thay đổi component; toàn bộ việc chuyển sang CVA primitives và bộ ba Form Primitives thuộc phạm vi Phase 6).
 2. **Quy chuẩn 100% Spacing & Layout theo Tailwind (D16)**:
    - Toàn bộ spacing vi mô (`padding`, `margin`, `gap`) khi migrate phải sử dụng 100% thang đo Tailwind tiêu chuẩn (bội số 4px: `0.5`=2px, `1`=4px, `2`=8px, `3`=12px, `4`=16px, `5`=20px, `6`=24px, `8`=32px...).
    - **Cấm tuyệt đối** arbitrary pixel classes (`p-[15px]`, `gap-[11px]`, `m-[7px]`) thông qua rule `NO_MAGIC_DIMENSIONS` (`SEM-TOKEN-011`).
    - Layout vĩ mô (`container`, `section`, `dashboard`) thống nhất dùng các combo class Tailwind chuẩn hóa: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`, `py-16 sm:py-24 lg:py-32`, `p-4 sm:p-6 lg:p-8`.
 3. **Mỗi lượt làm chỉ 1 Sub-phase duy nhất**: Mỗi sub-phase là một đơn vị commit độc lập, kết thúc bằng Sub-Gate đạt 100% (Clean tree, Build, Test, Audit ratchet giảm dần, Visual Smoke).
 4. **Chuyển class bán tự động có kiểm duyệt**: Không chạy codemod mù trên toàn repo. Công cụ CLI chỉ đưa ra gợi ý phân tích (diff), lập trình viên / agent trực tiếp xem xét ngữ cảnh nghiệp vụ trước khi áp dụng.
-5. **Quy tắc Cấm trong TSX & CSS**:
+5. **Kiểm soát dung lượng tệp (`STD-SIZE-001`)**: Khi migrate các tệp TSX lớn, chú ý không làm phình tệp vượt quá giới hạn 250 dòng vật lý; tuân thủ quy tắc chia tách component con khi cần thiết.
+6. **Quy tắc Cấm trong TSX & CSS**:
    - Cấm dùng modifier `dark:` để gán màu trong TSX (Dual-theme được xử lý tự động qua CSS variables ở `:root` và `[data-theme='light']`).
    - Cấm dùng opacity modifier trực tiếp trên primitive (`bg-primitive-green/50`).
    - Cấm thêm mới bất kỳ mã HEX hoặc `rgb()` trần nào vào TSX và CSS component.
-6. **Kiểm tra Xác minh Dual-Theme**: Mỗi màn hình/component sau khi migrate phải được kiểm tra hiển thị trên cả 2 chế độ: **Dark** (mặc định) và **Light** (thông qua themeStore.ts hoặc document.documentElement.setAttribute('data-theme', 'light')), đảm bảo không có hiện tượng nuốt chữ hay tương phản kém.
-7. **Lộ trình 3 Giai đoạn Xử lý Thư mục `styles/components/` (Phương án 1 - Bảo toàn & Vệ sinh cuốn chiếu)**:
+7. **Kiểm tra Xác minh Dual-Theme**: Mỗi màn hình/component sau khi migrate phải được kiểm tra hiển thị trên cả 2 chế độ: **Dark** (mặc định) và **Light** (thông qua `themeStore.ts` hoặc `document.documentElement.setAttribute('data-theme', 'light')`), đảm bảo không có hiện tượng nuốt chữ hay tương phản kém.
+8. **Lộ trình 3 Giai đoạn Xử lý Thư mục `styles/components/` (Phương án 1 - Bảo toàn & Vệ sinh cuốn chiếu)**:
    - **Giai đoạn 1 (Phase 5 - Dọn sạch 100% màu sắc, giữ vỏ non-color)**:
      - Khử sạch 100% mã màu HEX và component-level tokens (`--rogym-tone*`, `--rogym-session-*`...) ra khỏi toàn bộ 13 file trong `styles/components/`.
      - Tạm thời **giữ nguyên vỏ non-color** (kích thước `--btn-*`, layout flex/grid, transitions, animation) để đảm bảo không làm vỡ giao diện khi chưa có CVA primitives. **Không xóa vội file .css nào trong 13 file này ở Phase 5**.
@@ -336,17 +337,17 @@ Vì mỗi Sub-phase đại diện cho đúng **1 commit Git độc lập** do ng
 ---
 
 ## 11. Tiêu chuẩn Nghiệm thu Toàn diện Gate Review (Gate 5)
-Sau khi hoàn thành tất cả các Sub-phases từ P5-01 đến P5-14, Gate 5 sẽ được tổng nghiệm thu theo **5 Tiêu chí Gate Review chuẩn** trước khi chuyển sang Phase 6:
+Sau khi hoàn thành tất cả các Sub-phases từ P5-01 đến P5-14, Gate 5 sẽ được tổng nghiệm thu theo **5 Tiêu chí Gate Review chuẩn mở rộng** trước khi chuyển sang Phase 6:
 
-1. **Clean Working Tree**: `git status` sạch sẽ 100%, không còn file rác hay file tạm; toàn bộ code được format chuẩn Prettier.
-2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không phát sinh bất kỳ cảnh báo hay lỗi kiểu nào.
+1. **Clean Working Tree & Code Quality**: `git status` sạch sẽ 100%, không còn file rác hay file tạm; toàn bộ code được format chuẩn Prettier, 0 debug log (`STD-CLEAN-001`).
+2. **TypeScript & Build Budget**: `npm run type-check` và `npm run build` thành công 100% không phát sinh lỗi kiểu; Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle**:
    - `npm test` pass 100%.
    - Bài test snapshot Token Oracle giữ nguyên 100% giá trị so với baseline.
-4. **Audit Conventions Ratchet**:
-   - Các chỉ số `NO_COMPONENT_COLOR_TOKEN`, `NO_PRIMITIVE_IN_COMPONENT`, `NO_RAW_TAILWIND_PALETTE`, `HEX_COLOR_ONLY_IN_CSS` (ngoài primitive/semantic) đều giảm về **0** (hoặc chỉ còn các trường hợp ngoại lệ `@audit-exempt` đã được phê duyệt ở `pages/dev`).
+4. **Audit Conventions Ratchet (Boy Scout Rule)**:
+   - Các chỉ số `NO_COMPONENT_COLOR_TOKEN`, `NO_PRIMITIVE_IN_COMPONENT`, `NO_RAW_TAILWIND_PALETTE`, `HEX_COLOR_ONLY_IN_CSS` (ngoài primitive/semantic) đều giảm về **0** (hoặc chỉ còn các trường hợp ngoại lệ có hạn `until: YYYY-MM-DD` được phê duyệt ở `pages/dev` theo OQ5).
    - Baseline audit được cập nhật giảm thành công.
-5. **Visual Smoke & Playbook Verification**: Toàn bộ các module giao diện đã được kiểm tra và người dùng xác nhận đạt chuẩn thị giác trên cả Dark và Light theme.
+5. **Visual Smoke & 12 DoD Verification**: Toàn bộ các module giao diện đã được kiểm tra đạt chuẩn thị giác trên cả Dark và Light theme theo [Appendix C](./appendix-c-verification-playbook.md); đối soát hoàn thành 12 Tiêu chí Vàng DoD từ Chuyên đề 07.
 6. **Nghiệm thu Sản phẩm Đầu ra Đặc thù của Phase 5**:
    - File `client/src/styles/generated.css` đã được **xóa bỏ hoàn toàn** khỏi dự án.
    - Toàn bộ 13 file CSS trong `src/styles/components/*.css` đã được dọn sạch 100% mã màu HEX và token cục bộ (chỉ giữ lại vỏ non-color kích thước/layout để bàn giao cho Phase 6 đưa vào CVA primitives, chuẩn bị xóa sổ hoàn toàn ở Phase 8).

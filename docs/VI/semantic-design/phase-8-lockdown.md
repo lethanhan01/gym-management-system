@@ -1,6 +1,7 @@
 # Phase 8 — Khóa Chặt, Dọn Dẹp & Đóng Chiến Lược
 
 > **Mục tiêu:** Chuyển hóa toàn bộ hệ thống quy tắc Semantic Design từ chế độ "đo đạc/ratchet" sang **chặn cứng (Hard Lockdown - Severity ERROR)**; xóa bỏ vĩnh viễn các alias deprecated, lớp tương thích tạm thời và stylesheets cũ; cập nhật snapshot oracle token; đồng bộ toàn diện tài liệu sang trạng thái **Enforced**; tích hợp gate chặn cứng vào CI/CD pipeline (`.github/workflows/ci.yml`); và hoàn tất báo cáo tổng kết chuyển giao hệ thống. Kết thúc chiến lược dài hạn.
+> **Nguồn chân lý kỹ thuật:** [FRONTEND_CONVENTIONS.md](../../client/FRONTEND_CONVENTIONS.md) | [Chuyên Đề 15: CI/CD & Operations](../../client/docs/15-cicd-and-operations.md) | [Chuyên Đề 07: Kiểm Thử & Đảm Bảo Chất Lượng](../../client/docs/07-testing-and-quality-assurance.md) | [Appendix B](./appendix-b-audit-rule-map.md) | [Appendix C](./appendix-c-verification-playbook.md)
 > **Rủi ro:** Thấp (nếu Phase 5–7 đã qua Gate Review nghiêm ngặt) · **Đổi UI:** Không · **Phụ thuộc:** Toàn bộ Phase 0 đến Phase 7 đã hoàn tất và được người dùng duyệt Gate.
 
 ---
@@ -25,7 +26,7 @@ Trước khi kích hoạt Phase 8, toàn bộ các tiêu chí sau phải đạt 
    - File `client/src/styles/generated.css` (25KB `rogym-sx-*`) đã bị xóa sổ hoàn toàn ở Task P5-13 theo Quyết định D15 (`test ! -f src/styles/generated.css`).
    - File `client/src/styles/third-party.css` đã được xóa sạch từ Phase 3 (`P3-01`).
 5. **Hệ Thống Baseline Rỗng (Zero Debt)**:
-   - Các file baseline tại `client/scripts/audit/baselines/*.json` của các domain `css-tokens`, `react-props`, `a11y`, `forms` đã về 0 vi phạm (hoặc chỉ chứa các exemption hợp lệ có thời hạn được người dùng duyệt).
+   - File baseline `client/scripts/audit-baseline.json` đã về 0 vi phạm (hoặc chỉ chứa các exemption hợp lệ có thời hạn được người dùng duyệt).
 6. **Dual-Theme & A11y Xanh 100%**:
    - Bộ test `npm test -- src/styles` và `vitest-axe` pass 100%.
    - `npm run audit:contrast` trả về 0 lỗi contrast trên cả Dark theme và Light theme.
@@ -54,26 +55,34 @@ flowchart TD
 
 ---
 
-### P8-01 Chuyển Toàn Bộ Hệ Thống Rule Sang Chặn Cứng (Severity ERROR)
-- **Mục tiêu**: Loại bỏ hoàn toàn cơ chế dung thứ nợ kỹ thuật (warning/ratchet), biến toàn bộ 33 quy tắc kiểm toán thành rào chắn cứng (hard-blocking errors).
-- **Phạm vi tác động**: `client/scripts/audit/lib/config.mjs`, `client/scripts/audit/rules/**/*.mjs`, `client/scripts/audit/baselines/*.json`.
+### P8-01 Chuyển Toàn Bộ Hệ Thống 33 Static Rules Sang Chặn Cứng (Severity ERROR)
+- **Mục tiêu**: Loại bỏ hoàn toàn cơ chế dung thứ nợ kỹ thuật (warning/ratchet), biến toàn bộ 33 quy tắc kiểm toán tĩnh chuẩn hóa thành rào chắn cứng (hard-blocking errors) với baseline rỗng (`[]`).
+- **Phạm vi tác động**: `client/scripts/audit-conventions.mjs`, `client/scripts/audit-baseline.json`.
 - **Nội dung thực hiện**:
-  1. Nâng severity lên `ERROR` đối với toàn bộ 33 rules thuộc 8 domain (chi tiết ánh xạ tại [Appendix B](./appendix-b-audit-rule-map.md)):
-     - **Domain `html-semantic` (3 rules)**: `NO_RAW_INTERACTIVE_ELEMENTS` (`SEM-HTML-001`), `NO_NONSEMANTIC_TAGS` (`SEM-HTML-002`), `SEMANTIC_CLICK` (`SEM-HTML-003`) — *Duy trì ERROR*.
+  1. Nâng severity lên `ERROR` đối với toàn bộ 33 static rules thuộc 8 domain (chi tiết ánh xạ song song tại [Appendix B](./appendix-b-audit-rule-map.md) và [Phase 2](./phase-2-audit-refactor.md)):
+     - **Domain `html-semantic` (2 rules)**:
+       - `SEMANTIC_ELEMENTS` (Canonical: `SEM-HTML-001`, `HTML-001`) — *Duy trì ERROR*.
+       - `SEMANTIC_CLICK` (Canonical: `SEM-HTML-003`, `HTML-003`) — *Duy trì ERROR*.
      - **Domain `css-tokens` (10 rules)**:
-       - 5 rules nguyên bản: `NO_MAGIC_HEX` (`SEM-TOKEN-001`), `HEX_COLOR_ONLY_IN_CSS` (`SEM-TOKEN-002`), `NO_IMPORTANT_COLOR` (`SEM-TOKEN-003`), `HEX_LENGTH_CASE` (`SEM-TOKEN-004`), `NO_MAGIC_DIMENSIONS` (`SEM-TOKEN-011`) — *Nâng lên ERROR*.
-       - 5 rules mới: `NO_COMPONENT_COLOR_TOKEN` (`SEM-TOKEN-005`), `NO_PRIMITIVE_IN_COMPONENT` (`SEM-TOKEN-006`), `NO_RAW_TAILWIND_PALETTE` (`SEM-TOKEN-007`), `NO_OPACITY_MODIFIER_ON_PRIMITIVE` (`SEM-TOKEN-008`), `NO_DARK_VARIANT_COLOR` (`SEM-TOKEN-009`) — *Chuyển WARNING → ERROR*.
-     - **Domain `react-props` (6 rules)**:
-       - 4 rules nguyên bản: `BUTTON_TYPE_REQUIRED` (`SEM-PROPS-001`), `NO_EMPTY_ALT` (`SEM-PROPS-002`), `NO_INLINE_ONCLICK` (`SEM-PROPS-003`), `NO_MISSING_KEY_IN_MAP` (`SEM-PROPS-004`) — *Duy trì ERROR*.
-       - 2 rules mới: `PROPS_NO_COLOR_PROP` (`SEM-PROPS-005`), `PROPS_TONE_ENUM` (`SEM-PROPS-006`) — *Chuyển WARNING → ERROR*.
-     - **Domain `a11y` (5 rules)**: `A11Y_ICON_BUTTON_LABEL` (`SEM-A11Y-004`), `A11Y_IMG_ALT` (`SEM-A11Y-005`), `A11Y_OUTLINE_NONE` (`SEM-A11Y-006`), `A11Y_REDUCED_MOTION` (`SEM-A11Y-008`), `A11Y_HEADING_ORDER` (`SEM-A11Y-002`) — *Chuyển WARNING → ERROR*.
-     - **Domain `forms` (1 rule)**: `FORMS_LABEL_ASSOC` (`SEM-A11Y-007`) — *Chuyển WARNING → ERROR*.
-     - **Domain `architecture` (4 rules)**: `NO_INDEX_DEFAULT_EXPORT` (`SEM-ARCH-001`), `NO_RELATIVE_PARENT_IMPORTS` (`SEM-ARCH-002`), `NO_CIRCULAR_IMPORTS` (`SEM-ARCH-003`), `EXEMPTION_EXPIRED` (`SEM-GOV-001`) — *Chuyển WARNING → ERROR*.
-     - **Domain `security` (3 rules)**: `NO_DANGEROUSLY_SET_INNER_HTML` (`SEM-SEC-001`), `NO_HARDCODED_SECRETS` (`SEM-SEC-002`), `NO_DIRECT_LOCALSTORAGE` (`SEM-SEC-003`) — *Duy trì ERROR*.
-     - **Domain `state` (1 rule)**: `ZUSTAND_STATE_MUTATION` (`SEM-STATE-001`) — *Duy trì ERROR*.
-  2. Thiết lập cấu hình chạy `audit:strict`: Mặc định quét **toàn bộ 8 domain**. Bất kỳ vi phạm nào đều thoát với exit code `1`.
-  3. Làm rỗng baseline: Ghi đè toàn bộ các file `client/scripts/audit/baselines/<domain>.json` thành mảng rỗng `[]`. Đồng thời cơ chế Dual-sync cập nhật `client/scripts/audit-baseline.json` về trạng thái snapshot sạch `[]`.
-  4. Quản trị ngoại lệ nghiêm ngặt:
+       - 5 rules nguyên bản: `NO_MAGIC_HEX` (`SEM-TOKEN-001`, `TOK-001`), `HEX_COLOR_ONLY_IN_CSS` (`SEM-TOKEN-002`, `TOK-002`), `NO_IMPORTANT_COLOR` (`SEM-TOKEN-003`, `TOK-003`), `HEX_LENGTH_CASE` (`SEM-TOKEN-004`, `TOK-004`), `NO_MAGIC_DIMENSIONS` (`SEM-TOKEN-011`, `TOK-011`) — *Duy trì/Nâng lên ERROR*.
+       - 5 rules mới: `NO_COMPONENT_COLOR_TOKEN` (`SEM-TOKEN-005`, `TOK-005`), `NO_PRIMITIVE_IN_COMPONENT` (`SEM-TOKEN-006`, `TOK-006`), `NO_RAW_TAILWIND_PALETTE` (`SEM-TOKEN-007`, `TOK-007`), `NO_OPACITY_MODIFIER_ON_PRIMITIVE` (`SEM-TOKEN-008`, `TOK-008`), `NO_DARK_VARIANT_COLOR` (`SEM-TOKEN-009`, `TOK-009`) — *Chuyển WARNING → ERROR*.
+     - **Domain `a11y` (5 rules)**:
+       - `A11Y_HEADING_ORDER` (`SEM-A11Y-002`, `A11Y-004`), `A11Y_ICON_BUTTON_LABEL` (`SEM-A11Y-004`, `A11Y-008`), `A11Y_IMG_ALT` (`SEM-A11Y-005`, `A11Y-005`), `A11Y_OUTLINE_NONE` (`SEM-A11Y-006`, `A11Y-007`), `A11Y_REDUCED_MOTION` (`SEM-A11Y-008`, `A11Y-010`) — *Chuyển WARNING → ERROR*.
+     - **Domain `forms` (1 rule)**:
+       - `FORMS_LABEL_ASSOC` (`SEM-A11Y-007`, `A11Y-006`) — *Chuyển WARNING → ERROR*.
+     - **Domain `governance` (1 rule)**:
+       - `EXEMPTION_EXPIRED` (`SEM-GOV-001`, `GOV-001`) — *Duy trì ERROR*.
+     - **Domain `coding-standards` (7 rules - bổ sung từ Phase 2)**:
+       - `STD_FILE_NAMING` (`STD-NAME-001`), `STD_FILE_STRUCTURE` (`STD-SIZE-001`), `STD_SINGLE_EXPORT` (`STD-ARCH-001`), `STD_IMPORT_GROUPING` (`STD-ARCH-002`), `STD_STRICT_BOOLEAN_PROP` (`STD-CODE-002`), `STD_NO_SPREAD_PROPS` (`STD-CODE-003`), `STD_HOOK_DEPS` (`STD-HOOK-001`) — *Khóa cứng ERROR*.
+     - **Domain `testing` (2 rules - bổ sung từ Phase 2)**:
+       - `STD_TEST_CO_LOCATION` (`TST-001`), `STD_TEST_NAMING` (`TST-003`) — *Khóa cứng ERROR*.
+     - **Domain `security` (2 rules - bổ sung từ Phase 2)**:
+       - `SEC_NO_EVAL` (`SEC-004`), `SEC_XSS_ATTRS` (`SEC-001`) — *Khóa cứng ERROR*.
+     - **Domain `architecture` (3 rules - bổ sung từ Phase 2)**:
+       - `ARCH_NO_CROSS_FEATURE_IMPORT` (`ARCH-003`), `ARCH_LAYER_DEPENDENCY` (`ARCH-004`), `ARCH_CIRCULAR_IMPORTS` (`ARCH-006`) — *Khóa cứng ERROR*.
+  2. Thiết lập cấu hình chạy `audit:strict`: Mặc định quét **toàn bộ 8 domain / 33 static rules**. Bất kỳ vi phạm nào đều thoát với exit code `1`.
+  3. Làm rỗng baseline: Ghi đè toàn bộ baseline trong `client/scripts/audit-baseline.json` về trạng thái mảng rỗng `[]` (zero debt).
+  4. Quản trị ngoại lệ nghiêm ngặt theo chuẩn `STD-EXEMPT-001`:
      - Mọi ngoại lệ (nếu có lý do bất khả kháng, ví dụ `pages/dev` theo OQ5) bắt buộc phải có cú pháp:
        `// audit-exempt: <RULE_NAME> reason="<LÝ_DO>" expires="YYYY-MM-DD" author="<TÊN>"`
      - Rule `EXEMPTION_EXPIRED` (`SEM-GOV-001`) ở mức `ERROR` sẽ tự động chặn build và báo lỗi nếu ngày hiện tại vượt quá `expires`.
@@ -143,23 +152,26 @@ flowchart TD
 ---
 
 ### P8-04 Đồng Bộ Toàn Diện Hệ Thống Tài Liệu Sang Trạng Thái "Enforced"
-- **Mục tiêu**: Cập nhật toàn bộ các chuyên đề tài liệu, quy chuẩn frontend và kỹ năng Agent để phản ánh chính xác kiến trúc hiện thực, xóa sạch tàn dư BEM/legacy class.
-- **Phạm vi tác động**: `client/docs/*`, `client/FRONTEND_CONVENTIONS.md`, `.agents/skills/rogym-frontend-conventions/SKILL.md`, `docs/VI/semantic-design/*`.
+- **Mục tiêu**: Cập nhật toàn bộ các chuyên đề tài liệu trong hệ sinh thái `client/docs/*`, quy chuẩn frontend `client/FRONTEND_CONVENTIONS.md` và kỹ năng Agent để phản ánh chính xác kiến trúc hiện thực, xóa sạch tàn dư BEM/legacy class.
+- **Phạm vi tác động**: `client/docs/*` (15 chuyên đề v8.0), `client/FRONTEND_CONVENTIONS.md`, `.agents/skills/rogym-frontend-conventions/SKILL.md`, `docs/VI/semantic-design/*`.
 - **Nội dung thực hiện**:
-  1. **Cập nhật trạng thái Quy tắc trên 7 Chuyên đề Tài liệu**:
-     - Chuyển toàn bộ 33+ mã quy tắc `SEM-*` từ trạng thái `Planned`/`Audited` sang **`Enforced`** trong:
-       - `client/docs/03-component-design-system.md`
-       - `client/docs/04-forms-and-data-entry.md`
-       - `client/docs/05-state-management.md`
-       - `client/docs/06-styling-and-design-tokens.md` (Viết lại chuẩn Tailwind-first & Semantic tokens)
-       - `client/docs/07-navigation-and-routing.md`
-       - `client/docs/08-semantic-design-system.md` (Tài liệu kiến trúc Semantic Tokens & CVA)
-       - `client/docs/09-accessibility.md` (Tài liệu chuẩn mực WCAG 2.1 AA)
+  1. **Cập nhật trạng thái Quy tắc trên Hệ Sinh Thái Tài Liệu**:
+     - Đồng bộ trạng thái toàn bộ 106 quy tắc doanh nghiệp từ trạng thái `Planned`/`Audited` sang **`Enforced`** trong [Chuyên Đề 15: CI/CD & Operations](../../client/docs/15-cicd-and-operations.md) (`OPS-010`), bao gồm các chuyên đề nền tảng:
+       - [Chuyên Đề 01: Kiến Trúc Phân Tầng](../../client/docs/01-architecture-and-structure.md)
+       - [Chuyên Đề 03: Chuẩn Mực Codebase](../../client/docs/03-coding-standards.md)
+       - [Chuyên Đề 04: Component Patterns](../../client/docs/04-component-patterns.md)
+       - [Chuyên Đề 05: Biểu Mẫu Nhập Liệu](../../client/docs/05-forms-and-validation.md)
+       - [Chuyên Đề 06: Styling & Design Tokens](../../client/docs/06-styling-and-design-tokens.md)
+       - [Chuyên Đề 07: Kiểm Thử & Đảm Bảo Chất Lượng](../../client/docs/07-testing-and-quality-assurance.md)
+       - [Chuyên Đề 08: Semantic Design System](../../client/docs/08-semantic-design-system.md)
+       - [Chuyên Đề 09: Tiêu Chuẩn Trợ Năng WCAG 2.2 AA](../../client/docs/09-accessibility.md)
+       - [Chuyên Đề 12: Quản Lý Trạng Thái & Routing](../../client/docs/12-state-management-and-routing.md)
+       - [Chuyên Đề 14: Bảo Mật & Hiệu Năng Bundle](../../client/docs/14-security-and-performance.md)
   2. **Gỡ bỏ nội dung lỗi thời**:
      - Xóa bỏ toàn bộ nhãn `@deprecated`, các đoạn code ví dụ dùng class BEM cũ (`.rogym-btn`, `.rogym-card`), các tham chiếu tới `rogym-tone-*`.
      - Chuyển bảng ánh xạ token từ [Appendix A](./appendix-a-token-inventory.md) thành bảng tra cứu chính thức trong Doc 06 và Doc 08.
   3. **Đồng bộ File Quy chuẩn & Skill Agent**:
-     - Cập nhật `client/FRONTEND_CONVENTIONS.md` và `.agents/skills/rogym-frontend-conventions/SKILL.md`: Cập nhật cấu trúc 8 domains mới, danh sách 33 rules ở mức `ERROR`, bảng token semantic chuẩn, và các lệnh audit tương ứng.
+     - Cập nhật `client/FRONTEND_CONVENTIONS.md` và `.agents/skills/rogym-frontend-conventions/SKILL.md`: Cập nhật cấu trúc 8 domains mới, danh sách 33 static rules ở mức `ERROR`, bảng token semantic chuẩn, và các lệnh audit tương ứng.
   4. **Cập nhật Hồ sơ Kế hoạch (`docs/VI/semantic-design/`)**:
      - Cập nhật `docs/VI/semantic-design/README.md` và `docs/VI/semantic-design/progress.md`: Đánh dấu toàn bộ 100% các task từ Phase 0 đến Phase 8 là `[x]`. Chuyển trạng thái tổng của kế hoạch sang "Hoàn thành (Completed)".
   5. **Xác minh Tính Toàn vẹn Tài liệu**:
@@ -173,13 +185,13 @@ flowchart TD
 ---
 
 ### P8-05 Tích Hợp CI/CD Pipeline & Toolchain Chặn Cứng Toàn Diện
-- **Mục tiêu**: Biến quy chuẩn Semantic Design thành một chốt chặn tự động trong luồng tích hợp liên tục (CI), ngăn ngừa tuyệt đối tình trạng tái sinh nợ kỹ thuật khi có commit hoặc Pull Request mới.
+- **Mục tiêu**: Biến quy chuẩn Semantic Design và 15 chuyên đề thành một chốt chặn tự động trong luồng tích hợp liên tục (CI) theo quy tắc `OPS-010` từ [Chuyên Đề 15](../../client/docs/15-cicd-and-operations.md), ngăn ngừa tuyệt đối tình trạng tái sinh nợ kỹ thuật khi có commit hoặc Pull Request mới.
 - **Phạm vi tác động**: `client/package.json`, `.github/workflows/ci.yml`.
 - **Nội dung thực hiện**:
   1. **Bổ sung npm script tổng hợp `verify:semantic` vào `client/package.json`**:
      ```json
      "scripts": {
-       "verify:semantic": "npm run audit:strict && npm run audit:contrast && node scripts/verify-docs-integrity.mjs && vitest run src/styles scripts/audit"
+       "verify:semantic": "npm run audit:strict && npm run audit:contrast && node scripts/verify-docs-integrity.mjs && vitest run src/styles"
      }
      ```
   2. **Tích hợp vào GitHub Actions Workflow (`.github/workflows/ci.yml`)**:
@@ -191,8 +203,8 @@ flowchart TD
            CI: true
        ```
      - Dọn dẹp cấu hình job `codebase-metrics`: Loại bỏ cờ loại trừ `--not-match-f='^generated\.css$'` tại bước chạy `cloc` vì `generated.css` đã được loại bỏ vĩnh viễn khỏi repository.
-  3. **Pre-commit Hook (Tùy chọn)**:
-     - Nếu dự án sử dụng Husky / lint-staged, cấu hình hook chạy `npm run audit:strict -- --path <staged-files>` để lập trình viên nhận phản hồi ngay lập tức trước khi tạo commit.
+  3. **Pre-push Hook (Git Ops - `OPS-010`)**:
+     - Cấu hình hook pre-push chạy chuỗi kiểm tra bắt buộc: `type-check`, `audit:strict`, `test` trước khi push code lên remote repository.
 
 ---
 
@@ -218,8 +230,8 @@ flowchart TD
      | HEX phân biệt trong `components/*.css`| 158 | **0** | **Đã xóa bỏ toàn bộ stylesheets cũ** |
      | File CSS rác (`generated.css`, `third-party.css`) | 2 files (~25KB) | **0** | **Xóa sạch 100%** |
      | Alias deprecated còn tồn tại | n/a | **0** | **Xóa sạch khỏi hệ thống** |
-     | Số lỗi Contrast (Dark / Light) | Đo tại P0 | **0 / 0** | **Đạt chuẩn 100% WCAG 2.1 AA** |
-     | Vi phạm A11y (`vitest-axe`) | Đo tại P7 | **0** | **Đạt chuẩn 100% WCAG 2.1 AA** |
+     | Số lỗi Contrast (Dark / Light) | Đo tại P0 | **0 / 0** | **Đạt chuẩn 100% WCAG 2.2 AA** |
+     | Vi phạm A11y (`vitest-axe`) | Đo tại P7 | **0** | **Đạt chuẩn 100% WCAG 2.2 AA** |
      | Vi phạm Audit Conventions | Baseline ban đầu | **0** | **Chặn cứng ở mức ERROR** |
      | Kích thước CSS Bundle (kB gzip) | Đo tại P0 | Tối ưu hóa | Giảm thiểu nhờ loại bỏ CSS trùng lặp |
   3. **Xuất bản Báo cáo Tổng kết**:
@@ -232,22 +244,23 @@ flowchart TD
 
 ---
 
-## 3. Definition of Done (DoD) & 5 Tiêu Chí Gate Review Chuẩn
+## 3. Definition of Done (DoD) & 5 Tiêu Chuẩn Gate Review Mở Rộng
 
-Phase 8 chỉ được công nhận hoàn thành khi đáp ứng đầy đủ **5 Tiêu chí Gate Review Chuẩn**:
+Phase 8 chỉ được công nhận hoàn thành khi đáp ứng đầy đủ **5 Tiêu chuẩn Gate Review Mở Rộng** kết hợp cùng 12 Tiêu chí Vàng DoD từ [Chuyên Đề 07](../../client/docs/07-testing-and-quality-assurance.md):
 
 1. **Clean Working Tree**:
    - `git status` hoàn toàn sạch, không có file untracked hay thay đổi chưa commit.
    - 100% mã nguồn và tài liệu mới được format chuẩn Prettier (`npm run format`).
 2. **TypeScript & Build**:
    - `npm run type-check` vượt qua 100% với 0 lỗi.
-   - `npm run build` thành công, tạo ra production bundle hoàn chỉnh mà không có bất kỳ warning nghiêm trọng nào.
+   - `npm run build` thành công, tạo ra production bundle hoàn chỉnh; tuân thủ nghiêm ngặt ngân sách Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle Verification**:
    - `npm test` vượt qua 100% toàn bộ test suites của repo.
    - Snapshot token oracle đã được reset thành công, phản ánh đúng 100% token Semantic và xác nhận không còn bất kỳ biến deprecated `--rogym-*` nào.
-4. **Audit Conventions Chặn Cứng**:
-   - `npm run verify:semantic` (bao gồm `audit:strict` trên toàn bộ 8 domains và `audit:contrast`) đạt trạng thái XANH TUYỆT ĐỐI.
-   - Toàn bộ baseline rỗng `[]`, không có bất kỳ vi phạm nào ở mức ERROR, 0 exemption quá hạn.
+   - Toàn bộ test suite `vitest-axe` pass 100% (0 vi phạm nghiêm trọng) (`A11Y-012`).
+4. **Audit Conventions Chặn Cứng (Zero Debt)**:
+   - `npm run verify:semantic` (bao gồm `audit:strict` trên toàn bộ 8 domains / 33 static rules và `audit:contrast`) đạt trạng thái XANH TUYỆT ĐỐI.
+   - Toàn bộ baseline rỗng `[]`, không có bất kỳ vi phạm nào ở mức ERROR, 0 exemption quá hạn (`SEM-GOV-001`).
    - `node scripts/verify-docs-integrity.mjs` xác nhận 100% quy tắc hiển thị nhãn `Enforced` và đồng bộ hoàn hảo với code.
 5. **Visual Smoke & Playbook Verification**:
    - Thực hiện kiểm chứng thị giác theo [Appendix C](./appendix-c-verification-playbook.md) trên các màn hình trọng yếu đối chiếu với ảnh chụp màn hình ban đầu ở Phase 0: Giao diện hiển thị chuẩn xác, không bị vỡ layout, không sai lệch màu sắc.
@@ -255,30 +268,40 @@ Phase 8 chỉ được công nhận hoàn thành khi đáp ứng đầy đủ **
 
 ---
 
-## 4. Chuỗi Lệnh Kiểm Chứng (Verification Commands)
+## 4. Chuỗi Lệnh Kiểm Chứng 7 Bước (Verification Commands)
 
-Thực thi tuần tự toàn bộ chuỗi lệnh sau để nghiệm thu Phase 8:
+Thực thi tuần tự toàn bộ chuỗi 7 lệnh gate tiêu chuẩn từ [Appendix C](./appendix-c-verification-playbook.md) để nghiệm thu Phase 8:
 
 ```powershell
 # Di chuyển vào thư mục client
 cd client
 
-# 1. Kiểm tra tính toàn vẹn Semantic & Audit chặn cứng
-npm run verify:semantic
-
-# 2. Kiểm tra chất lượng mã nguồn tổng thể
-npm run lint
+# Gate 1: TypeScript type checking (0 errors)
 npm run type-check
+
+# Gate 2: ESLint verification (0 errors, 0 warnings)
+npm run lint
+
+# Gate 3: Vitest automated testing suite
 npm test
+
+# Gate 4: Production build & bundle budget check (Initial JS <= 180KB gzip)
 npm run build
 
-# 3. Quét sạch tàn dư mã cũ
+# Gate 5: Strict audit conventions checking (8 domains / 33 static rules)
+npm run audit:strict
+
+# Gate 6: Color contrast verification (WCAG AA across Dark and Light themes)
+npm run audit:contrast
+
+# Gate 7: Technical documentation integrity verification (0 broken links)
+node scripts/verify-docs-integrity.mjs
+
+# Bổ sung: Quét sạch tàn dư mã cũ và đo đạc số liệu cuối kỳ
 rg -n "rogym-tone|rogym-session|rogym-button-sweep|rogym-role" src/
 rg -n "tokens/compat\.css" src/
 test ! -f src/styles/generated.css
 test ! -f src/styles/third-party.css
-
-# 4. Đo đạc số liệu cuối kỳ và so sánh với baseline Phase 0
 npm run measure:styles
 ```
 

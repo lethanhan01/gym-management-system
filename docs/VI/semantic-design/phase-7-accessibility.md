@@ -1,6 +1,7 @@
-# Phase 7 — Semantic Accessibility & Contrast Verification (WCAG 2.1 AA)
+# Phase 7 — Semantic Accessibility & Contrast Verification (WCAG 2.1 / 2.2 AA)
 
-> **Mục tiêu:** Nâng tầm khả năng truy cập (Accessibility - A11y) của toàn bộ hệ thống RoGym từ "có ý thức" lên **chuẩn mực kiểm chứng định lượng được** theo tiêu chuẩn **WCAG 2.1 AA**. Đảm bảo: cấu trúc Landmark/Heading/Skip-link chuẩn mực, biểu mẫu trợ năng đầy đủ ARIA, bàn phím điều hướng mượt mà với `focus-visible`, kích thước chạm (touch target) tối thiểu 44×44px cho Mobile & LINE LIFF, **độ tương phản màu sắc đạt 100% trên cả Dark và Light theme**, và tôn trọng tùy chọn giảm chuyển động (`prefers-reduced-motion`).
+> **Mục tiêu:** Nâng tầm khả năng truy cập (Accessibility - A11y) của toàn bộ hệ thống RoGym từ "có ý thức" lên **chuẩn mực kiểm chứng định lượng được** theo tiêu chuẩn **WCAG 2.1 / 2.2 AA**. Đảm bảo: cấu trúc Landmark/Heading/Skip-link chuẩn mực, biểu mẫu trợ năng đầy đủ ARIA, bàn phím điều hướng mượt mà với `focus-visible`, kích thước chạm (touch target) tối thiểu 44×44px cho Mobile & LINE LIFF, **độ tương phản màu sắc đạt 100% trên cả Dark và Light theme**, và tôn trọng tùy chọn giảm chuyển động (`prefers-reduced-motion`).
+> **Nguồn chân lý kỹ thuật:** [Chuyên Đề 09: Tiêu Chuẩn Khả Năng Tiếp Cận & W3C WCAG 2.2 AA](../../client/docs/09-accessibility.md) | [Chuyên Đề 05: Biểu Mẫu Nhập Liệu](../../client/docs/05-forms-and-validation.md) | [FRONTEND_CONVENTIONS.md](../../client/FRONTEND_CONVENTIONS.md) | [Appendix B](./appendix-b-audit-rule-map.md) | [Appendix C](./appendix-c-verification-playbook.md)
 > **Công cụ kiểm chứng:** `vitest-axe` (kiểm thử DOM tự động) + `audit:a11y` (ratchet tĩnh) + `audit:contrast` (kiểm tra toán học độ tương phản 2 theme).
 > **Rủi ro:** Trung bình · Đổi UI: Có kiểm soát (tinh chỉnh nhẹ độ sáng một số token text/border để đạt chuẩn contrast; vòng viền focus hiển thị rõ ràng) · Phụ thuộc: Phase 5 (mã màu đã dọn sạch về Semantic Tokens) và Phase 6 (UI primitives đã chuẩn hóa qua CVA).
 
@@ -29,23 +30,25 @@
 
 ---
 
-## 2. Bảng Quy tắc Trợ năng Chuẩn hóa (SEM-A11Y)
+## 2. Bảng Đối Chiếu Quy Tắc Trợ Năng Song Song (Canonical A11Y-001..012 ↔ SEM-A11Y)
 
-| Mã Quy tắc | Nội dung Tiêu chuẩn WCAG AA | Cơ chế Kiểm chứng Tự động |
-|---|---|---|
-| `SEM-A11Y-001` | Mỗi route có đúng 1 thẻ `<main id="main-content">`; layout có liên kết ẩn `skip-link` nhảy tới nội dung chính. | Test Layout + `vitest-axe` |
-| `SEM-A11Y-002` | Mỗi trang có duy nhất 1 thẻ `<h1>`, thứ tự heading tăng dần tuần tự (h1 → h2 → h3), không nhảy cấp. | Rule `A11Y_HEADING_ORDER` |
-| `SEM-A11Y-003` | Biểu mẫu bắt buộc liên kết control với label/hint/error qua `FormField` (`id`, `aria-describedby`, `aria-invalid`, `aria-required`). | Test `FormField` + `vitest-axe` |
-| `SEM-A11Y-004` | Mọi nút chỉ chứa icon (`IconButton`) bắt buộc phải có tên truy cập (`aria-label` đi qua hàm i18n `t()` hoặc text ẩn `sr-only`). | Rule `A11Y_ICON_BUTTON_LABEL` |
-| `SEM-A11Y-005` | Mọi thẻ `<img>` phải có thuộc tính `alt` (mô tả nội dung, hoặc `alt=""` nếu là ảnh trang trí nền). | Rule `A11Y_IMG_ALT` |
-| `SEM-A11Y-006` | Nghiêm cấm xóa outline mà không có `focus-visible` thay thế; sử dụng thống nhất token `--color-line-focus`. | Rule `A11Y_OUTLINE_NONE` |
-| `SEM-A11Y-007` | Các trường nhập liệu đứng độc lập ngoài `FormField` bắt buộc phải có `aria-label` hoặc `aria-labelledby`. | Rule `FORMS_LABEL_ASSOC` |
-| `SEM-A11Y-008` | Toàn bộ animation và hiệu ứng cuộn phải tôn trọng tùy chọn `prefers-reduced-motion: reduce`. | Rule `A11Y_REDUCED_MOTION` |
-| `SEM-A11Y-009` | Kích thước vùng bấm tương tác (touch target) tối thiểu 44×44px trên thiết bị di động và môi trường LINE LIFF. | Rule kích thước + Checklist LIFF |
-| `SEM-A11Y-010` | Độ tương phản màu sắc: Văn bản thường ≥ 4.5:1; Văn bản lớn & UI controls ≥ 3.0:1 (đạt chuẩn trên cả Dark và Light theme). | Script `npm run audit:contrast` |
-| `SEM-A11Y-011` | Không truyền đạt trạng thái chỉ bằng màu sắc đơn thuần (trạng thái luôn đi kèm icon hoặc văn bản diễn giải rõ ràng). | Test `StatusBadge` & Code Review |
-| `SEM-A11Y-012` | Hộp thoại (Dialog / Sheet / Popover): Bẫy tiêu điểm (focus trap), phím `Esc` để đóng, trả lại focus sau khi đóng, có `aria-modal="true"`. | Test Radix Primitives + `vitest-axe` |
-| `SEM-A11Y-013` | Thuộc tính `<html lang="...">` tự động cập nhật chính xác theo ngôn ngữ người dùng lựa chọn (`vi` hoặc `en`). | Test Unit i18n |
+Hệ thống thiết lập cơ chế ánh xạ song song giữa bộ 12 quy tắc chuẩn doanh nghiệp quốc tế `A11Y-001..012` (quy định tại [Chuyên Đề 09](../../client/docs/09-accessibility.md)) và các mã alias `SEM-A11Y-*` nhằm đảm bảo tính toàn vẹn 100% với kịch bản kiểm tra `verify-docs-integrity.mjs`:
+
+| Mã Canonical (Chuyên đề 09) | Mã RoGym (Alias) | Tên Quy Tắc Doanh Nghiệp (WCAG 2.2 AA) | Mã Rule Static Audit / Test Tool | Mức Độ CI | Cơ Chế Kiểm Chứng Tự Động & Tiêu Chuẩn |
+| :---: | :---: | :--- | :---: | :---: | :--- |
+| **`A11Y-001`** | `SEM-A11Y-010` | Kỷ Luật Tương Phản Màu Sắc | `audit:contrast` engine | 🔴 **ERROR** | Văn bản thường $\ge 4.5:1$; Văn bản lớn & UI controls $\ge 3.0:1$ trên cả Dark và Light theme (SC 1.4.3 & 1.4.11). |
+| **`A11Y-002`** | `SEM-A11Y-009` | Kích Thước Vùng Chạm Mobile & LINE LIFF | Mobile Target Inspector | 🟡 **WARNING** | Vùng bấm cảm ứng $\ge 44 \times 44\text{px}$ (`min-h-[44px] min-w-[44px]`) trên mobile và webview LIFF (SC 2.5.8 mở rộng). |
+| **`A11Y-003`** | `SEM-A11Y-001` | Cấu Trúc Landmark HTML5 & Skip-Link | `vitest-axe` (Landmarks) | 🔴 **ERROR** | Mỗi route có duy nhất 1 thẻ `<main id="main-content">`; layout có liên kết ẩn `skip-link` nhảy tới nội dung chính (SC 1.3.1 & 2.4.1). |
+| **`A11Y-004`** | `SEM-A11Y-002` | Thứ Tự Cấp Bậc Heading Tuyến Tính | `A11Y_HEADING_ORDER` | 🟡 **WARNING** | Mỗi trang có duy nhất 1 thẻ `<h1>`, cấp bậc heading tăng tuyến tính (`h1` $\rightarrow$ `h2` $\rightarrow$ `h3`), không nhảy cóc (SC 1.3.1 & 2.4.6). |
+| **`A11Y-005`** | `SEM-A11Y-005` | Thuộc Tính Alt Cho Thẻ Hình Ảnh | `A11Y_IMG_ALT` | 🟡 **WARNING** | 100% thẻ `<img>` có thuộc tính `alt` (ảnh nghiệp vụ có mô tả chính xác, ảnh trang trí khai báo `alt=""` kèm `aria-hidden="true"`) (SC 1.1.1). |
+| **`A11Y-006`** | `SEM-A11Y-003`<br/>`SEM-A11Y-007` | Nối Dây Trợ Năng Form Controls | `FORMS_LABEL_ASSOC` | 🟡 **WARNING** | Biểu mẫu bắt buộc liên kết control với label/hint/error qua `FormField` (`id`, `aria-describedby`, `aria-invalid`, `aria-required`) (SC 1.3.1 & 3.3.2). |
+| **`A11Y-007`** | `SEM-A11Y-006` | Bảo Toàn Tiêu Điểm Visible Ring | `A11Y_OUTLINE_NONE` | 🔴 **ERROR** | Nghiêm cấm xóa outline mà không có `focus-visible` thay thế; sử dụng thống nhất token `--color-line-focus` $\ge 2\text{px}$ (SC 2.4.7 & 2.4.11). |
+| **`A11Y-008`** | `SEM-A11Y-004`<br/>`SEM-A11Y-012` | Điều Hướng Bàn Phím Không Bẫy | `A11Y_ICON_BUTTON_LABEL` | 🔴 **ERROR** | Mọi nút icon bắt buộc có `aria-label` bản địa hóa (`t()`) hoặc text ẩn `sr-only`; Modal dialog có focus trap và đóng bằng phím `Escape` (SC 2.1.1 & 2.1.2). |
+| **`A11Y-009`** | `SEM-A11Y-003` | ARIA Live Regions Cho Trạng Thái Động | RTL Assertions (`findByRole`) | 🟡 **WARNING** | Lỗi từng trường dùng `aria-live="polite"`; thông báo Banner toàn trang dùng `role="alert"` (`aria-live="assertive"`) (SC 4.1.3). |
+| **`A11Y-010`** | `SEM-A11Y-008` | Kỷ Luật Giảm Chuyển Động (Reduced Motion) | `A11Y_REDUCED_MOTION` | 🟡 **WARNING** | Toàn bộ animation và hiệu ứng cuộn phải tự động triệt tiêu hoặc giảm thời lượng $\le 0.01\text{ms}$ khi `prefers-reduced-motion: reduce` (SC 2.3.3). |
+| **`A11Y-011`** | `SEM-A11Y-011` | Không Dựa Duy Nhất Vào Màu Sắc | UI Primitive Standards | 🟡 **WARNING** | Không truyền đạt trạng thái duy nhất bằng màu sắc; bắt buộc đi kèm icon có nhãn hoặc văn bản giải thích rõ ràng (SC 1.4.1). |
+| **`A11Y-012`** | `SEM-A11Y-012`<br/>`SEM-GOV-003` | Kiểm Thử Tự Động Với vitest-axe | `vitest-axe` Test Runner | 🔴 **ERROR** | 100% UI primitives và trang layout cốt lõi bắt buộc pass kiểm thử tự động với `expect(results).toHaveNoViolations()` (SC 4.1.1 & 4.1.2). |
+| *(Mở rộng)* | `SEM-A11Y-013` | Tự Động Đồng Bộ `<html lang>` | i18n Verification Suite | 🟡 **WARNING** | Thuộc tính `<html lang="...">` tự động cập nhật chính xác theo ngôn ngữ người dùng lựa chọn (`vi` hoặc `en`) qua i18n store (SC 3.1.1). |
 
 ---
 
@@ -217,22 +220,23 @@ Trong thiết kế gốc của RoGym, có một số vị trí màu sắc chưa 
   - `A11Y_OUTLINE_NONE`
   - `FORMS_LABEL_ASSOC`
   - `A11Y_REDUCED_MOTION`
-- Cập nhật tài liệu kỹ thuật: `docs/VI/semantic-design/09-accessibility.md` với bảng tỷ lệ tương phản thực tế đo được và hướng dẫn viết code chuẩn A11y.
+- Cập nhật tài liệu kỹ thuật: [Chuyên Đề 09: Tiêu Chuẩn Khả Năng Tiếp Cận & W3C WCAG 2.2 AA](../../client/docs/09-accessibility.md) với bảng tỷ lệ tương phản thực tế đo được và hướng dẫn viết code chuẩn A11y.
 - Bổ sung Checklist Kiểm thử Thủ công vào [Appendix C](./appendix-c-verification-playbook.md).
 
 ---
 
 ## 4. Definition of Done (Điều kiện Hoàn thành Phase 7)
+Tuân thủ đầy đủ 12 Tiêu chí Vàng DoD từ [Chuyên Đề 07](../../client/docs/07-testing-and-quality-assurance.md) và các chuẩn mực trợ năng WCAG 2.2 AA:
 - [ ] Thư viện `vitest-axe` được tích hợp thành công; 100% UI primitives có bài test axe pass không có cảnh báo nghiêm trọng (serious/critical).
 - [ ] 100% biểu mẫu được liên kết qua `FormField` (`aria-describedby`, `aria-invalid`, `aria-required`).
-- [ ] Mọi trang đều có đúng 1 thẻ `<h1>`; layout có skip-link hoạt động hoàn hảo; `<html lang>` đồng bộ theo i18n.
-- [ ] Toàn bộ các icon buttons đều có `aria-label` bản địa hóa; 100% ảnh có thẻ `alt` đúng chuẩn.
+- [ ] Mọi trang đều có đúng 1 thẻ `<h1>`; layout có skip-link hoạt động hoàn hảo; `<html lang>` đồng bộ theo i18n store.
+- [ ] Toàn bộ các icon buttons đều có `aria-label` bản địa hóa (`t()`); 100% ảnh có thẻ `alt` đúng chuẩn.
 - [ ] Vòng viền tiêu điểm `focus-visible` sử dụng token `--color-line-focus` hiển thị rõ ràng trên mọi control khi điều hướng bàn phím.
 - [ ] Script `npm run audit:contrast` pass 100% không còn lỗi ở cả **Dark Theme** và **Light Theme**.
 - [ ] Bảng so sánh Before/After các token contrast thay đổi được người dùng phê duyệt.
-- [ ] Touch target đạt chuẩn ≥ 44×44px trên giao diện di động và môi trường LINE LIFF.
-- [ ] Tùy chọn `prefers-reduced-motion` được hỗ trợ toàn diện trên toàn hệ thống.
-- [ ] Toàn bộ chuỗi lệnh `type-check`, `lint`, `test`, `build`, `audit:strict` đều đạt kết quả PASS xanh 100%.
+- [ ] Touch target đạt chuẩn $\ge 44 \times 44\text{px}$ trên giao diện di động và môi trường LINE LIFF (`A11Y-002`).
+- [ ] Tùy chọn `prefers-reduced-motion` được hỗ trợ toàn diện trên toàn hệ thống (`A11Y-010`).
+- [ ] Toàn bộ chuỗi lệnh 7 bước tại [Appendix C](./appendix-c-verification-playbook.md) đều đạt kết quả PASS xanh 100%.
 
 ---
 
@@ -240,17 +244,17 @@ Trong thiết kế gốc của RoGym, có một số vị trí màu sắc chưa 
 ```bash
 cd client
 
-# 1. Chạy toàn bộ test suites trợ năng tự động
-npx vitest run -t "a11y"
-npx vitest run src/components/ui/
+# 1. Chạy toàn bộ test suites trợ năng tự động vitest-axe
+npm test -- -t "a11y"
+npm test -- src/components/ui/
 
-# 2. Kiểm tra độ tương phản màu sắc toán học trên cả 2 theme
+# 2. Kiểm tra độ tương phản màu sắc toán học trên cả 2 theme (WCAG AA 4.5:1)
 npm run audit:contrast
 
 # 3. Chạy công cụ audit tĩnh các quy tắc trợ năng
 npm run audit:a11y
 
-# 4. Kiểm tra toàn diện hệ thống mã nguồn
+# 4. Kiểm tra toàn diện hệ thống mã nguồn (7-gate chain)
 npm run type-check
 npm run lint
 npm test
@@ -284,24 +288,24 @@ rg -n "outline-none" src/
 ---
 
 ## 8. Tiêu chuẩn Nghiệm thu Toàn diện Gate Review (Gate 7)
-Để vượt qua Gate 7 và chính thức bước sang Phase 8 (Khóa chặt Toàn diện), dự án bắt buộc phải đạt đủ **5 Tiêu chí Gate Review chuẩn** và các sản phẩm nghiệm thu đặc thù:
+Để vượt qua Gate 7 và chính thức bước sang Phase 8 (Khóa chặt Toàn diện), dự án bắt buộc phải đạt đủ **5 Tiêu chuẩn Gate Review mở rộng** kết hợp cùng 12 Tiêu chí Vàng DoD từ [Chuyên Đề 07](../../client/docs/07-testing-and-quality-assurance.md) và ngân sách hiệu năng Initial JS Bundle:
 
 1. **Clean Working Tree**: `git status` sạch sẽ 100%, không còn file rác; toàn bộ code được format chuẩn Prettier.
-2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không phát sinh bất kỳ lỗi nào.
+2. **TypeScript & Build**: `npm run type-check` và `npm run build` thành công 100% không lỗi; tuân thủ nghiêm ngặt ngân sách Initial JS Bundle $\le 180\text{KB}$ gzip (`PERF-002`).
 3. **Test Suites & Oracle**:
    - `npm test` pass 100%.
    - Bài test snapshot Token Oracle giữ nguyên 100% computed values.
-   - Toàn bộ test suite `vitest-axe` đạt PASS không có vi phạm nghiêm trọng nào.
+   - Toàn bộ test suite `vitest-axe` đạt PASS không có vi phạm nghiêm trọng (serious/critical) nào (`A11Y-012`).
 4. **Audit Conventions Ratchet**:
    - `npm run audit:a11y` đạt kết quả 0 vi phạm.
-   - `npm run audit:contrast` pass 100% trên cả Dark và Light theme.
+   - `npm run audit:contrast` pass 100% trên cả Dark và Light theme (`A11Y-001`).
    - `npm run audit:strict` không phát sinh lỗi vi phạm mới.
 5. **Visual Smoke & Dual-Theme Verification**:
-   - Kiểm tra điều hướng bàn phím qua toàn bộ luồng chính trên cả Dark và Light theme: Vòng viền focus hiển thị sắc nét, không bị che khuất.
-   - Kiểm tra hiển thị và kích thước chạm trên thiết bị di động (màn hình 390px và LINE LIFF).
+   - Kiểm tra điều hướng bàn phím qua toàn bộ luồng chính trên cả Dark và Light theme: Vòng viền focus (`--color-line-focus`) hiển thị sắc nét, không bị che khuất (`A11Y-007`).
+   - Kiểm tra hiển thị và kích thước chạm ($\ge 44\text{px}$) trên thiết bị di động (màn hình 390px và LINE LIFF) (`A11Y-002`).
 6. **Nghiệm thu Sản phẩm Đầu ra Đặc thù**:
    - Bảng so sánh Before/After các token Semantic được điều chỉnh để đạt chuẩn WCAG AA được người dùng phê duyệt.
-   - 100% biểu mẫu tích hợp đầy đủ ngữ nghĩa qua `FormField` (`aria-describedby`, `aria-invalid`).
-   - Liên kết nhảy nhanh (`skip-link`) và cấu trúc Landmark duy nhất trên mỗi trang hoạt động chuẩn mực.
+   - 100% biểu mẫu tích hợp đầy đủ ngữ nghĩa qua `FormField` (`aria-describedby`, `aria-invalid`, `aria-required`).
+   - Liên kết nhảy nhanh (`skip-link`) và cấu trúc Landmark duy nhất trên mỗi trang hoạt động chuẩn mực (`A11Y-003`, `A11Y-004`).
 
 > **Chuyển Phase**: Sau khi Gate 7 được người dùng phê duyệt và commit, dự án chính thức bước vào **Phase 8: Khóa Chặt Quy Tắc, Dọn Dẹp Nợ Kỹ Thuật & Hoàn Tất Dự Án**.
