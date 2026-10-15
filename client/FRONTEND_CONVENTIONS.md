@@ -30,20 +30,15 @@ Mọi dòng mã nguồn được viết trên hệ thống Frontend đều phả
 
 ```mermaid
 flowchart TD
-    classDef titleBox fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-    classDef p1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef p2 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef p3 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef p4 fill:#1e293b,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
-    ROOT["4 TRỤ CỘT KỸ THUẬT FRONTEND DOANH NGHIỆP"]:::titleBox
+    ROOT["4 TRỤ CỘT KỸ THUẬT FRONTEND DOANH NGHIỆP"]
 
     subgraph Pillars ["BỐN TRỤ CỘT CỐT LÕI"]
         direction LR
-        P1["<b>1. PREDICTABILITY</b><br/><i>(Dự đoán được)</i><br/>─────────────<br/>• State rõ nguồn gốc<br/>• Luồng dữ liệu 1 chiều<br/>• Không side-effect ngầm"]:::p1
-        P2["<b>2. MODULARITY</b><br/><i>(Mô-đun hóa)</i><br/>─────────────<br/>• Co-location theo tính năng<br/>• Ranh giới Primitive rõ ràng<br/>• Tái sử dụng có kỷ luật"]:::p2
-        P3["<b>3. ACCESSIBILITY</b><br/><i>(Khả năng a11y)</i><br/>─────────────<br/>• Semantic HTML5 tự nhiên<br/>• Tuân thủ W3C ARIA APG<br/>• Trợ năng không cần vá víu"]:::p3
-        P4["<b>4. TESTABILITY</b><br/><i>(Dễ kiểm thử)</i><br/>─────────────<br/>• UI bóc tách side-effects<br/>• Test theo vai trò người dùng<br/>• Vitest 2.1 + Testing Library"]:::p4
+        P1["<b>1. PREDICTABILITY</b><br/><i>(Dự đoán được)</i><br/>─────────────<br/>• State rõ nguồn gốc<br/>• Luồng dữ liệu 1 chiều<br/>• Không side-effect ngầm"]
+        P2["<b>2. MODULARITY</b><br/><i>(Mô-đun hóa)</i><br/>─────────────<br/>• Co-location theo tính năng<br/>• Ranh giới Primitive rõ ràng<br/>• Tái sử dụng có kỷ luật"]
+        P3["<b>3. ACCESSIBILITY</b><br/><i>(Khả năng a11y)</i><br/>─────────────<br/>• Semantic HTML5 tự nhiên<br/>• Tuân thủ W3C ARIA APG<br/>• Trợ năng không cần vá víu"]
+        P4["<b>4. TESTABILITY</b><br/><i>(Dễ kiểm thử)</i><br/>─────────────<br/>• UI bóc tách side-effects<br/>• Test theo vai trò người dùng<br/>• Vitest 2.1 + Testing Library"]
     end
 
     ROOT --> P1
@@ -116,17 +111,14 @@ classDiagram
 
 ```mermaid
 flowchart TD
-    classDef l2 fill:#1e293b,stroke:#ef4444,stroke-width:2px,color:#f8fafc,rx:8,ry:8;
-    classDef l1 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef bnd fill:#0f172a,stroke:#f59e0b,stroke-width:2px,stroke-dasharray:5 5,color:#fbbf24,font-weight:bold,rx:6,ry:6;
 
     subgraph Hierarchy ["THÁP PHÂN TẦNG NGỮ NGHĨA (SEMANTIC HIERARCHY)"]
         direction TB
-        L2["<b>TẦNG 2: HIGH-LEVEL & PAGE COMPONENTS</b><br/><i>client/src/pages/ & layouts/</i><br/>───────────────────────────────────────<br/>[CẤM] 100% native &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CẤM] 100% &lt;div&gt;, &lt;span&gt;, &lt;b&gt;, &lt;i&gt;, &lt;u&gt; không chú thích ngoại lệ<br/>[CHUẨN] Dùng 100% Semantic HTML5 (&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;...)<br/>[BỌC] Bọc UI qua Primitives: &lt;Button&gt;, &lt;Page&gt;, &lt;Card as='...'&gt;"]:::l2
+        L2["<b>TẦNG 2: HIGH-LEVEL & PAGE COMPONENTS</b><br/><i>client/src/pages/ & layouts/</i><br/>───────────────────────────────────────<br/>[CẤM] 100% native &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CẤM] 100% &lt;div&gt;, &lt;span&gt;, &lt;b&gt;, &lt;i&gt;, &lt;u&gt; không chú thích ngoại lệ<br/>[CHUẨN] Dùng 100% Semantic HTML5 (&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;...)<br/>[BỌC] Bọc UI qua Primitives: &lt;Button&gt;, &lt;Page&gt;, &lt;Card as='...'&gt;"]
         
-        BND["PRIMITIVE BOUNDARY (RANH GIỚI BẤT KHẢ XÂM PHẠM)"]:::bnd
+        BND["PRIMITIVE BOUNDARY (RANH GIỚI BẤT KHẢ XÂM PHẠM)"]
 
-        L1["<b>TẦNG 1: UI PRIMITIVES & SHARED SHELLS</b><br/><i>client/src/components/ui/ & client/src/components/shared/</i><br/>───────────────────────────────────────<br/>[DUY NHẤT] Nơi DUY NHẤT được phép chứa thẻ native tương tác: &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CHUẨN] Đóng gói hoàn chỉnh W3C ARIA APG, focus rings & keyboard navigation"]:::l1
+        L1["<b>TẦNG 1: UI PRIMITIVES & SHARED SHELLS</b><br/><i>client/src/components/ui/ & client/src/components/shared/</i><br/>───────────────────────────────────────<br/>[DUY NHẤT] Nơi DUY NHẤT được phép chứa thẻ native tương tác: &lt;button&gt;, &lt;a&gt;, &lt;form&gt;<br/>[CHUẨN] Đóng gói hoàn chỉnh W3C ARIA APG, focus rings & keyboard navigation"]
 
         L2 --> BND --> L1
     end
@@ -213,9 +205,6 @@ Toàn bộ các quy tắc trong 15 chuyên đề được định danh chuẩn h
 
 ```mermaid
 flowchart LR
-    classDef t1 fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#ffffff;
-    classDef t2 fill:#4c1d95,stroke:#8b5cf6,stroke-width:2px,color:#ffffff;
-    classDef t3 fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#ffffff;
 
     subgraph T1 ["TUYẾN 1: LOCAL DEVELOPER IDE"]
         direction TB
@@ -223,7 +212,6 @@ flowchart LR
         E2["ESLint v9 Flat Config<br/>(Bắt buộc Primitive Boundary)"]
         E3["Prettier Code Formatter"]
     end
-    class T1 t1
 
     subgraph T2 ["TUYẾN 2: GIT HOOKS & LOCAL CLI"]
         direction TB
@@ -231,7 +219,6 @@ flowchart LR
         H2["lint-staged Check"]
         H3["Static Audit Tool CLI<br/>(Boy Scout Rule & Baseline)"]
     end
-    class T2 t2
 
     subgraph T3 ["TUYẾN 3: CI/CD QUALITY GATE & PR"]
         direction TB
@@ -240,7 +227,6 @@ flowchart LR
         C3["Playwright E2E Suite"]
         C4["PR Definition of Done (DoD)<br/>12 Tiêu chí Lượng hóa"]
     end
-    class T3 t3
 
     T1 --> T2 --> T3
 ```

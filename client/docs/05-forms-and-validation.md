@@ -1,46 +1,57 @@
-# Chuyên Đề 05: Kiến Trúc Form & Validation Doanh Nghiệp
+# Chuyên Đề 05: Kiến Trúc Biểu Mẫu & Xác Thực Dữ Liệu Doanh Nghiệp (Enterprise Forms, Wizard State & Zod Validation)
 
-> **Dự án:** RoGym Management System  
-> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
-> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
+> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
+> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
+> **Cơ sở tham chiếu quốc tế:**  
+> - [W3C WAI-ARIA Authoring Practices Guide (APG) - Form Validation](https://www.w3.org/WAI/ARIA/apg/patterns/)  
+> - [React Hook Form v7 - Documentation & Performance Architecture](https://react-hook-form.com/)  
+> - [Zod v3 - TypeScript-first Schema Validation with Static Type Inference](https://zod.dev/)  
+> - [RFC 9457 - Problem Details for HTTP APIs (Field-level Validation Errors)](https://datatracker.ietf.org/doc/html/rfc9457)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Áp dụng cho:** Toàn bộ biểu mẫu nhập liệu và bộ điều khiển form trong `client/src/`  
-> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form RoGym](#1-tuyên-ngôn--mô-hình-phân-tầng-kiến-trúc-form-rogym)
+1. [Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp](#1-tuyên-ngôn--mô-hình-phân-tầng-kiến-trúc-form-doanh-nghiệp)
 2. [Nền Tảng Form Tầng 1: Bộ Ba Primitives Bắt Buộc](#2-nền-tảng-form-tầng-1-bộ-ba-primitives-bắt-buộc)
-3. [Danh Mục Input Controls Trong Hệ Sinh Thái RoGym](#3-danh-mục-input-controls-trong-hệ-sinh-thái-rogym)
+3. [Danh Mục Input Controls Trong Hệ Sinh Thái Doanh Nghiệp](#3-danh-mục-input-controls-trong-hệ-sinh-thái-doanh-nghiệp)
 4. [Quy Chuẩn Semantic Layout & Khả Năng Tiếp Cận W3C Trong Form](#4-quy-chuẩn-semantic-layout--khả-năng-tiếp-cận-w3c-trong-form)
 5. [Chiến Lược Validation & Error UX Phân Tầng](#5-chiến-lược-validation--error-ux-phân-tầng)
+   - [5.1. Mô Hình Báo Lỗi 2 Tuyến](#51-mô-hình-báo-lỗi-2-tuyến)
+   - [5.2. Quy Tắc On-input Error Clearing](#52-quy-tắc-on-input-error-clearing)
+   - [5.3. Xác Thực Bất Đồng Bộ Có Debounce & AbortController](#53-xác-thực-bất-đồng-bộ-có-debounce--abortcontroller-async-debounced-validation)
 6. [Hai Case Studies Thực Chiến Chi Tiết (Production-Ready)](#6-hai-case-studies-thực-chiến-chi-tiết-production-ready)
-7. [Đặc Tả RFC Kiến Trúc Form Tầng 2 (React Hook Form & Zod)](#7-đặc-tả-rfc-kiến-trúc-form-tầng-2-react-hook-form--zod)
+7. [Kiến Trúc Form Tầng 2 Doanh Nghiệp (React Hook Form & Zod)](#7-kiến-trúc-form-tầng-2-doanh-nghiệp-react-hook-form--zod)
+   - [7.1. Ma Trận Quyết Định Nâng Cấp Lên Tầng 2](#71-ma-trận-quyết-định-khi-nào-nên-chuyển-đổi-lên-tầng-2)
+   - [7.2. Nguyên Tắc Tổ Chức File: Co-location Zod Schema](#72-nguyên-tắc-tổ-chức-file-co-location-zod-schema)
+   - [7.3. Hướng Tiếp Cận Tích Hợp Hybrid Primitives](#73-hướng-tiếp-cận-tích-hợp-hybrid-primitives)
+   - [7.4. Biểu Mẫu Wizard Nhiều Bước Có Tự Động Lưu Nháp (Multi-Step Form & Draft Persistence)](#74-biểu-mẫu-wizard-nhiều-bước-có-tự-động-lưu-nháp-multi-step-form--draft-persistence)
+   - [7.5. Quản Trị Mảng Trường Động Lồng Nhau (useFieldArray Workout Builder)](#75-quản-trị-mảng-trường-động-lồng-nhau-usefieldarray)
 8. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#8-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-9. [Bảng Checklist Định Lượng 10 Điểm Review Form Trước Khi Mở PR](#9-bảng-checklist-định-lượng-10-điểm-review-form-trước-khi-mở-pr)
+9. [Bảng Checklist Định Lượng 14 Tiêu Chí Review Form Trước Khi Mở PR](#9-bảng-checklist-định-lượng-14-tiêu-chí-review-form-trước-khi-mở-pr)
 10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
-## 1. Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form RoGym
+## 1. Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp
 
-Hệ thống quản lý phòng gym RoGym có tần suất tương tác form biểu mẫu rất cao: từ đăng ký hội viên, tạo hợp đồng gói tập, chấm công điểm danh cho tới đặt lịch huấn luyện viên cá nhân (PT). 
+Hệ thống quản lý doanh nghiệp và phòng gym RoGym có tần suất tương tác form biểu mẫu rất cao: từ đăng ký hội viên, tạo hợp đồng gói tập, chấm công điểm danh cho tới đặt lịch huấn luyện viên cá nhân (PT) và thiết kế lịch tập đa hiệp. 
 
-Để đảm bảo trải nghiệm người dùng mượt mà, ngăn chặn việc submit trùng lặp (double-submit) và bảo vệ khả năng tiếp cận (Accessibility), RoGym phân định rõ mô hình kiến trúc form 2 tầng:
+Để đảm bảo trải nghiệm người dùng mượt mà, ngăn chặn việc submit trùng lặp (double-submit) và bảo vệ khả năng tiếp cận (Accessibility), hệ thống phân định rõ mô hình kiến trúc form 2 tầng:
 
 ```mermaid
 flowchart TD
-    classDef t1 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef t2 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
-    subgraph FormArchitecture ["MÔ HÌNH PHÂN TẦNG KIẾN TRÚC FORM ROGYM"]
+    subgraph FormArchitecture ["MÔ HÌNH PHÂN TẦNG KIẾN TRÚC FORM DOANH NGHIỆP"]
         direction TB
-        F1["<b>TẦNG 1: FORM CƠ BẢN DOANH NGHIỆP (BẮT BUỘC HIỆN HÀNH - PRODUCTION)</b><br/>Primitive &lt;Form&gt; + &lt;FormField&gt; + &lt;SubmitButton&gt; + Controlled State<br/>─────────────<br/>[Áp dụng] 100% form trong dự án hiện tại<br/>[Mục tiêu] Chuẩn hóa Semantic HTML, chặn Enter submit vô ý, ARIA APG"]:::t1
+        F1["<b>TẦNG 1: FORM CƠ BẢN DOANH NGHIỆP (BẮT BUỘC HIỆN HÀNH)</b><br/>Primitive &lt;Form&gt; + &lt;FormField&gt; + &lt;SubmitButton&gt; + Controlled State<br/>─────────────<br/>[Áp dụng] 100% form đơn lẻ trong dự án hiện tại (&le; 5 fields)<br/>[Mục tiêu] Chuẩn hóa Semantic HTML, chặn Enter submit vô ý, ARIA APG"]
 
-        F2["<b>TẦNG 2: FORM NÂNG CAO &amp; VALIDATION SCHEMA (RFC ĐỊNH HƯỚNG NÂNG CẤP)</b><br/>React Hook Form + Zod Schema Validation + Hybrid Primitive Integration<br/>─────────────<br/>[Áp dụng] Wizard đa bước, danh sách bài tập động (Dynamic Sets)<br/>[Cấu trúc] Schema Co-location: <code>*.schema.ts</code> làm nguồn chân lý kiểu dữ liệu"]:::t2
+        F2["<b>TẦNG 2: FORM NÂNG CAO &amp; VALIDATION SCHEMA (RHF + ZOD + WIZARD)</b><br/>React Hook Form + Zod Schema + useFieldArray + State Machine Wizard + Draft Storage<br/>─────────────<br/>[Áp dụng] Wizard đa bước, danh sách mảng động (Dynamic Sets), async validation<br/>[Cấu trúc] Schema Co-location: <code>*.schema.ts</code> làm nguồn chân lý kiểu dữ liệu"]
 
-        F1 -- "Khi form vượt quá 5 fields hoặc có field array động" --> F2
+        F1 -- "Khi form vượt quá 5 fields, cần wizard đa bước hoặc mảng động" --> F2
     end
 ```
 
@@ -56,15 +67,13 @@ Mọi form trong RoGym bắt buộc phải được xây dựng dựa trên sự
 
 ```mermaid
 flowchart TD
-    classDef primNode fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef inputNode fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
-    F["<b>Primitive &lt;Form&gt;</b><br/><i>client/src/components/ui/Form.tsx</i>"]:::primNode
-    FF["<b>Primitive &lt;FormField&gt;</b><br/><i>client/src/components/ui/FormField.tsx</i>"]:::primNode
-    SB["<b>Primitive &lt;SubmitButton&gt;</b><br/><i>client/src/components/ui/SubmitButton.tsx</i>"]:::primNode
+    F["<b>Primitive &lt;Form&gt;</b><br/><i>client/src/components/ui/Form.tsx</i>"]
+    FF["<b>Primitive &lt;FormField&gt;</b><br/><i>client/src/components/ui/FormField.tsx</i>"]
+    SB["<b>Primitive &lt;SubmitButton&gt;</b><br/><i>client/src/components/ui/SubmitButton.tsx</i>"]
 
     F -- "noValidate, preventEnterSubmit, role=form" --> FF
-    FF -- "FormFieldContext: id, errorId, hintId, aria-*" --> Inputs["Input / Select / DatePicker"]:::inputNode
+    FF -- "FormFieldContext: id, errorId, hintId, aria-*" --> Inputs["Input / Select / DatePicker"]
     F -- "loading state, disable double-submit" --> SB
 ```
 
@@ -196,7 +205,7 @@ sequenceDiagram
     Form-->>User: Xóa ngay dòng báo lỗi đỏ để giao diện dễ chịu
 ```
 
-### Quy tắc On-input Error Clearing:
+### 5.2. Quy Tắc On-input Error Clearing
 Khi người dùng đang nhìn thấy dòng báo lỗi đỏ và bắt đầu sửa lại trường đó, giao diện phải **tự động xóa bỏ lỗi ngay lập tức** thay vì giữ nguyên lỗi cho đến lần submit tiếp theo:
 
 ```tsx
@@ -206,6 +215,109 @@ const handleFieldChange = (field: keyof FormValues, value: string) => {
   if (errors[field]) {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
+}
+```
+
+### 5.3. Xác Thực Bất Đồng Bộ Có Debounce & AbortController (Async Debounced Validation)
+
+Đối với các trường dữ liệu cần kiểm tra tính duy nhất với máy chủ (như mã hội viên, địa chỉ email, số điện thoại, hoặc tên đăng nhập), nếu gửi yêu cầu kiểm tra tại mỗi phím gõ (*keystroke*) sẽ gây quá tải hệ thống API và phát sinh race conditions nghiêm trọng.
+
+**Quy chuẩn kỹ thuật:**
+1. **Tách biệt 2 tầng validation:** Kiểm tra format đồng bộ bằng regex / Zod trước; chỉ khi định dạng hợp lệ mới kích hoạt kiểm tra bất đồng bộ qua API.
+2. **Kỷ luật Debounce 400ms:** Chờ người dùng ngừng gõ phím ít nhất 400ms mới phát lệnh HTTP request.
+3. **Kỷ luật Hủy yêu cầu (AbortController):** Nếu người dùng tiếp tục gõ ký tự mới trong khi yêu cầu trước đó đang chờ phản hồi, tín hiệu `AbortController.abort()` lập tức hủy bỏ request cũ.
+4. **Phản hồi thị giác trực quan:** Hiển thị icon trạng thái (Loading spinner khi đang kiểm tra $\rightarrow$ Checkmark xanh khi hợp lệ $\rightarrow$ Chữ đỏ khi bị trùng) ngay trong `<FormField>`.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Người Dùng
+    participant Input as Field Input
+    participant Debounce as Debounce Timer (400ms)
+    participant Abort as AbortController
+    participant API as Backend API
+
+    User->>Input: Gõ ký tự "admin"
+    Input->>Debounce: Kích hoạt đếm lùi 400ms
+    User->>Input: Gõ tiếp "_gym" (trước 400ms)
+    Input->>Debounce: Hủy timer cũ, đặt timer mới 400ms
+    Note over Debounce: Người dùng dừng gõ đủ 400ms
+    Debounce->>Abort: Tạo AbortController mới & lấy signal
+    Debounce->>API: GET /api/v1/members/check-duplicate?q=admin_gym (kèm signal)
+    alt Người dùng gõ thêm ký tự mới khi API chưa xong
+        User->>Input: Gõ thêm "01"
+        Input->>Abort: abort() hủy bỏ request "admin_gym" ngay lập tức
+    else API phản hồi thành công
+        API-->>Input: { available: false, message: "Tên đăng nhập đã tồn tại" }
+        Input-->>User: Hiển thị lỗi trùng lặp dưới FormField
+    end
+```
+
+```tsx
+// ✅ DO: Hook kiểm tra trùng lặp bất đồng bộ có debounce và AbortController
+import { useState, useEffect, useRef } from 'react'
+
+export interface AsyncValidationResult {
+  isValidating: boolean
+  asyncError: string | null
+  isAvailable: boolean | null
+}
+
+export function useAsyncFieldCheck(
+  value: string,
+  isSyncValid: boolean,
+  checkFn: (val: string, signal: AbortSignal) => Promise<boolean>,
+  debounceMs = 400
+): AsyncValidationResult {
+  const [isValidating, setIsValidating] = useState(false)
+  const [asyncError, setAsyncError] = useState<string | null>(null)
+  const [isAvailable, setIsAvailable] = useState<boolean | null>(null)
+  const abortControllerRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    // Nếu giá trị rỗng hoặc định dạng đồng bộ chưa hợp lệ -> Reset
+    if (!value.trim() || !isSyncValid) {
+      setIsValidating(false)
+      setAsyncError(null)
+      setIsAvailable(null)
+      abortControllerRef.current?.abort()
+      return
+    }
+
+    setIsValidating(true)
+    setAsyncError(null)
+    setIsAvailable(null)
+
+    // Hủy bỏ request đang bay trước đó
+    abortControllerRef.current?.abort()
+    const abortController = new AbortController()
+    abortControllerRef.current = abortController
+
+    const timer = setTimeout(async () => {
+      try {
+        const available = await checkFn(value.trim(), abortController.signal)
+        setIsAvailable(available)
+        if (!available) {
+          setAsyncError('Giá trị này đã được sử dụng. Vui lòng chọn giá trị khác.')
+        }
+      } catch (err: unknown) {
+        if ((err as Error).name !== 'AbortError' && (err as Error).name !== 'CanceledError') {
+          setAsyncError('Không thể kiểm tra tính khả dụng lúc này.')
+        }
+      } finally {
+        if (!abortController.signal.aborted) {
+          setIsValidating(false)
+        }
+      }
+    }, debounceMs)
+
+    return () => {
+      clearTimeout(timer)
+      abortController.abort()
+    }
+  }, [value, isSyncValid, checkFn, debounceMs])
+
+  return { isValidating, asyncError, isAvailable }
 }
 ```
 
@@ -574,20 +686,20 @@ export function WorkoutBookingForm({
 
 ---
 
-## 7. Đặc Tả RFC Kiến Trúc Form Tầng 2 (React Hook Form & Zod)
+## 7. Kiến Trúc Form Tầng 2 Doanh Nghiệp (React Hook Form & Zod)
 
 > [!NOTE]
 > **Trạng Thái Kỹ Thuật (Architecture Status)**:  
-> Đây là bản đặc tả **RFC (Request for Comments) Định Hướng Nâng Cấp Tương Lai**. Toàn bộ mã nguồn mới hiện nay bắt buộc phải dùng Form Tầng 1 làm nền tảng. Khi một form đáp ứng các tiêu chí nâng cấp (xem ma trận bên dưới), đội ngũ phát triển được phép áp dụng Form Tầng 2 theo đúng tiêu chuẩn sau đây.
+> Form Tầng 2 là **Quy Chuẩn Chính Thức (Official Production Architecture)** được kích hoạt khi form vượt quá 5 trường dữ liệu, có mảng trường động, logic phụ thuộc chéo hoặc quy trình nhập liệu Wizard đa bước.
 
 ### 7.1. Ma Trận Quyết Định: Khi Nào Nên Chuyển Đổi Lên Tầng 2?
 
 | Tiêu Chí Đánh Giá | Giữ Nguyên Form Tầng 1 (Controlled State) | Nâng Cấp Lên Form Tầng 2 (RHF + Zod) |
 | :--- | :--- | :--- |
 | **Quy mô số lượng fields** | Đơn giản, ngắn gọn ($\le 5$ fields). | Phức tạp, nhiều trường dữ liệu ($> 6$ fields). |
-| **Cấu trúc trường dữ liệu** | Danh sách trường cố định, tĩnh. | Có mảng trường động (Dynamic Field Array: Thêm/Xóa bài tập, Hiệp tập). |
+| **Cấu trúc trường dữ liệu** | Danh sách trường cố định, tĩnh. | Có mảng trường động (`useFieldArray`: Thêm/Xóa bài tập, Hiệp tập). |
 | **Logic phụ thuộc chéo** | Độc lập hoặc điều kiện đơn giản. | Phụ thuộc chéo phức tạp (Xác nhận mật khẩu `refine`, Khoảng ngày bắt đầu/kết thúc). |
-| **Tiến trình nhập liệu** | 1 bước duy nhất (Modal, Dialog, Card). | Wizard đa bước (Multi-step Stepper Form) cần lưu nháp qua từng bước. |
+| **Tiến trình nhập liệu** | 1 bước duy nhất (Modal, Dialog, Card). | Wizard đa bước (Multi-step Form) cần lưu nháp tự động qua `sessionStorage`. |
 
 ### 7.2. Nguyên Tắc Tổ Chức File: Co-location Zod Schema
 File schema Zod bắt buộc phải được đặt cùng thư mục với trang/feature tương ứng (`*.schema.ts`). TypeScript type cho toàn bộ form phải được suy diễn trực tiếp thông qua `z.infer<typeof schema>` để đảm bảo **Nguồn Chân Lý Duy Nhất (Single Source of Truth)**:
@@ -644,7 +756,6 @@ export function MemberRegisterFormRHF() {
   })
 
   const onSubmit = async (data: MemberRegisterSchemaValues) => {
-    // Xử lý gửi dữ liệu sạch đã qua validate lên Backend API
     toast.success(`Cập nhật thông tin hội viên ${data.fullName} thành công!`)
   }
 
@@ -675,6 +786,396 @@ export function MemberRegisterFormRHF() {
 }
 ```
 
+### 7.4. Biểu Mẫu Wizard Nhiều Bước Có Tự Động Lưu Nháp (Multi-Step Form & Draft Persistence)
+
+Đối với các quy trình kinh doanh kéo dài (ví dụ: Tạo hồ sơ hội viên $\rightarrow$ Đăng ký gói tập & dịch vụ $\rightarrow$ Thiết lập thanh toán), việc gom toàn bộ vào một màn hình gây quá tải nhận thức. Chúng ta chuẩn hóa mô hình **State Machine Wizard** kết hợp **Draft Persistence vào `sessionStorage`**:
+
+#### 7.4.1. Quy Chuẩn State Machine Điều Hướng 3 Bước
+- **Bước 1 (Profile):** Họ tên, số điện thoại, email, ngày sinh, giới tính.
+- **Bước 2 (Package):** Chọn gói tập, ngày kích hoạt, huấn luyện viên cá nhân (PT).
+- **Bước 3 (Review & Payment):** Tóm tắt chi phí, phương thức thanh toán, điều khoản hợp đồng.
+
+#### 7.4.2. Kỷ Luật Step-level Validation với Sub-schemas Zod
+- Phân tách Zod schema thành các sub-schemas: `step1Schema`, `step2Schema`, `step3Schema`.
+- Trước khi cho phép chuyển từ Bước $N$ sang Bước $N+1$, bắt buộc gọi `const isValid = await trigger(stepFields)`. Nếu không đạt, focus ngay vào trường lỗi đầu tiên và chặn chuyển bước.
+
+#### 7.4.3. Cơ Chế Draft Persistence Tự Động Lưu & Dọn Dẹp SessionStorage
+- Tự động lưu giá trị form vào `sessionStorage` (key: `draft_form_member_registration_v1`) mỗi khi form thay đổi (`watch()`).
+- Gắn thuộc tính thời gian hết hạn (TTL: 24 giờ) và Schema Version. Nếu người dùng vô tình reload trang, dữ liệu được tự động khôi phục 100%.
+- **Tự động dọn dẹp:** Xóa nháp ngay khi hoàn tất submit thành công (`sessionStorage.removeItem(...)`).
+
+```mermaid
+flowchart LR
+
+    S1["Bước 1: Hồ Sơ Cá Nhân"]
+    S2["Bước 2: Gói Tập & PT"]
+    S3["Bước 3: Thanh Toán"]
+
+    V1{"trigger(step1Fields)<br/>Zod Step 1"}
+    V2{"trigger(step2Fields)<br/>Zod Step 2"}
+
+    Draft[("sessionStorage<br/>draft_form_member_v1")]
+
+    S1 --> V1
+    V1 -- Hợp lệ --> S2
+    V1 -- Lỗi --> S1
+    S2 --> V2
+    V2 -- Hợp lệ --> S3
+    V2 -- Lỗi --> S2
+
+    S1 & S2 & S3 -. "watch() lưu tự động" .-> Draft
+    S3 -- "Submit Thành công 200" --> Clear["sessionStorage.removeItem()"]
+```
+
+```tsx
+// ✅ DO: Triển khai Code Blueprint hoàn chỉnh cho Multi-step Form có lưu nháp
+import React, { useEffect, useState } from 'react'
+import { useForm, type SubmitHandler } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Form, FormField, Input, Select, Button, SubmitButton, Card, CardHeader, CardTitle, CardContent } from '@/components/ui'
+import { toast } from '@/lib/toast'
+
+const STORAGE_KEY = 'rogym_draft_member_wizard_v1'
+
+export const step1Schema = z.object({
+  fullName: z.string().min(2, 'Họ và tên tối thiểu 2 ký tự'),
+  phone: z.string().regex(/(84|0[3|5|7|8|9])+([0-9]{8})\b/, 'Số điện thoại không hợp lệ'),
+  email: z.string().email('Email không đúng định dạng'),
+})
+
+export const step2Schema = z.object({
+  packageType: z.enum(['standard', 'premium', 'vip'], { required_error: 'Vui lòng chọn gói tập' }),
+  durationMonths: z.coerce.number().min(1, 'Thời hạn tối thiểu 1 tháng'),
+})
+
+export const step3Schema = z.object({
+  paymentMethod: z.enum(['cash', 'credit_card', 'bank_transfer']),
+  agreedToTerms: z.literal(true, { errorMap: () => ({ message: 'Bạn phải đồng ý với điều khoản hợp đồng' }) }),
+})
+
+export const wizardSchema = step1Schema.merge(step2Schema).merge(step3Schema)
+export type WizardFormValues = z.infer<typeof wizardSchema>
+
+const STEP_FIELDS: Record<number, (keyof WizardFormValues)[]> = {
+  1: ['fullName', 'phone', 'email'],
+  2: ['packageType', 'durationMonths'],
+  3: ['paymentMethod', 'agreedToTerms'],
+}
+
+export function MemberRegistrationWizard() {
+  const [currentStep, setCurrentStep] = useState<number>(1)
+
+  // Khôi phục nháp từ sessionStorage nếu có
+  const getSavedDraft = (): Partial<WizardFormValues> => {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  }
+
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<WizardFormValues>({
+    resolver: zodResolver(wizardSchema),
+    defaultValues: {
+      fullName: '',
+      phone: '',
+      email: '',
+      durationMonths: 1,
+      paymentMethod: 'cash',
+      ...getSavedDraft(),
+    },
+    mode: 'onTouched',
+  })
+
+  // Tự động lưu nháp khi form thay đổi
+  useEffect(() => {
+    const subscription = watch((values) => {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(values))
+    })
+    return () => subscription.unsubscribe()
+  }, [watch])
+
+  const nextStep = async () => {
+    const fieldsToValidate = STEP_FIELDS[currentStep]
+    const isStepValid = await trigger(fieldsToValidate)
+    if (isStepValid) {
+      setCurrentStep((prev) => Math.min(prev + 1, 3))
+    }
+  }
+
+  const prevStep = () => {
+    setCurrentStep((prev) => Math.max(prev - 1, 1))
+  }
+
+  const onSubmit: SubmitHandler<WizardFormValues> = async (data) => {
+    try {
+      // Gửi dữ liệu tạo hồ sơ và hợp đồng
+      await new Promise((res) => setTimeout(res, 1000))
+      sessionStorage.removeItem(STORAGE_KEY)
+      toast.success('Đăng ký hội viên và kích hoạt hợp đồng thành công!')
+    } catch (err: unknown) {
+      toast.error('Có lỗi xảy ra khi hoàn tất đăng ký.')
+    }
+  }
+
+  return (
+    <Card as="section" variant="default" className="max-w-2xl mx-auto">
+      <CardHeader>
+        <CardTitle>Quy Trình Đăng Ký Hội Viên Mới (Bước {currentStep}/3)</CardTitle>
+      </CardHeader>
+
+      <CardContent>
+        <Form onSubmit={handleSubmit(onSubmit)} preventEnterSubmit={true} noValidate={true}>
+          {currentStep === 1 && (
+            <fieldset className="space-y-4">
+              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
+                1. Thông Tin Cá Nhân
+              </legend>
+              <FormField label="Họ và tên" required error={errors.fullName?.message}>
+                <Input {...register('fullName')} placeholder="Nguyễn Văn A" />
+              </FormField>
+              <FormField label="Số điện thoại" required error={errors.phone?.message}>
+                <Input {...register('phone')} placeholder="0901234567" />
+              </FormField>
+              <FormField label="Địa chỉ Email" required error={errors.email?.message}>
+                <Input {...register('email')} type="email" placeholder="example@rogym.vn" />
+              </FormField>
+            </fieldset>
+          )}
+
+          {currentStep === 2 && (
+            <fieldset className="space-y-4">
+              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
+                2. Gói Tập & Thời Hạn
+              </legend>
+              <FormField label="Gói thành viên" required error={errors.packageType?.message}>
+                <Select {...register('packageType')}>
+                  <option value="standard">Standard Membership</option>
+                  <option value="premium">Premium Pro (Bao gồm Sauna & Locker)</option>
+                  <option value="vip">VIP Platinum (Full Access 24/7 + PT 1:1)</option>
+                </Select>
+              </FormField>
+              <FormField label="Thời hạn đăng ký (Tháng)" required error={errors.durationMonths?.message}>
+                <Input {...register('durationMonths')} type="number" min={1} max={36} />
+              </FormField>
+            </fieldset>
+          )}
+
+          {currentStep === 3 && (
+            <fieldset className="space-y-4">
+              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
+                3. Thanh Toán & Xác Nhận
+              </legend>
+              <FormField label="Phương thức thanh toán" required error={errors.paymentMethod?.message}>
+                <Select {...register('paymentMethod')}>
+                  <option value="cash">Tiền mặt tại quầy</option>
+                  <option value="bank_transfer">Chuyển khoản VietQR</option>
+                  <option value="credit_card">Thẻ tín dụng / Ghi nợ POS</option>
+                </Select>
+              </FormField>
+              <FormField error={errors.agreedToTerms?.message}>
+                <label className="flex items-center gap-2 cursor-pointer text-sm text-white">
+                  <input type="checkbox" {...register('agreedToTerms')} className="rounded border-white/20" />
+                  <span>Tôi đã đọc và đồng ý với Quy chế hoạt động & Hợp đồng dịch vụ RoGym</span>
+                </label>
+              </FormField>
+            </fieldset>
+          )}
+
+          <footer className="flex items-center justify-between pt-6 border-t border-[var(--rogym-border-subtle)] mt-6">
+            {currentStep > 1 ? (
+              <Button type="button" variant="outline-white" onClick={prevStep}>
+                Quay lại
+              </Button>
+            ) : <div />}
+
+            {currentStep < 3 ? (
+              <Button type="button" variant="primary" onClick={nextStep}>
+                Tiếp tục
+              </Button>
+            ) : (
+              <SubmitButton loading={isSubmitting}>
+                Hoàn tất & Kích hoạt
+              </SubmitButton>
+            )}
+          </footer>
+        </Form>
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+### 7.5. Quản Trị Mảng Trường Động Lồng Nhau (`useFieldArray`)
+
+Trong các tính năng như **Thiết kế Giáo án Thể hình (Workout Routine Builder)**, một bài tập có thể chứa nhiều hiệp tập (Sets), mỗi hiệp có số lần lặp (Reps), mức tạ (Weight kg), và chỉ số cảm nhận nỗ lực (RPE):
+
+#### 7.5.1. Kỷ Luật Key Identity (key={field.id}) & Tối Ưu Hiệu Năng Render
+Bắt buộc truyền `key={field.id}` sinh tự động bởi React Hook Form. Tuyệt đối không dùng `key={index}` vì khi xóa một hàng ở giữa danh sách, React sẽ tái sử dụng nhầm DOM state của hàng bên dưới.
+
+#### 7.5.2. Schema Validation Mảng Lồng Nhau Cho Giáo Án Thể Hình
+Xác thực tối thiểu 1 phần tử qua `.min(1, '...')`, kiểm tra số nguyên dương cho reps và số thập phân hợp lệ cho mức tạ. Cung cấp các hàm thao tác danh sách linh hoạt: `append()`, `remove(index)`, `move(from, to)`.
+
+```tsx
+// ✅ DO: Workout Routine Builder với useFieldArray lồng nhau chuẩn mực
+import React from 'react'
+import { useForm, useFieldArray, type SubmitHandler } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Form, FormField, Input, Button, SubmitButton, Card, CardHeader, CardTitle, CardContent } from '@/components/ui'
+import { Trash2, Plus } from 'lucide-react'
+import { toast } from '@/lib/toast'
+
+export const exerciseSetSchema = z.object({
+  setNumber: z.number().int().positive(),
+  reps: z.coerce.number().int().min(1, 'Số reps tối thiểu là 1'),
+  weightKg: z.coerce.number().min(0, 'Mức tạ không được âm'),
+  targetRpe: z.coerce.number().min(1).max(10, 'RPE từ 1 đến 10'),
+})
+
+export const workoutPlanSchema = z.object({
+  routineName: z.string().min(3, 'Tên giáo án tối thiểu 3 ký tự'),
+  targetMuscleGroup: z.string().min(2, 'Nhóm cơ mục tiêu bắt buộc'),
+  sets: z.array(exerciseSetSchema).min(1, 'Giáo án phải có ít nhất 1 hiệp tập'),
+})
+
+export type WorkoutPlanValues = z.infer<typeof workoutPlanSchema>
+
+export function WorkoutRoutineBuilderForm() {
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<WorkoutPlanValues>({
+    resolver: zodResolver(workoutPlanSchema),
+    defaultValues: {
+      routineName: '',
+      targetMuscleGroup: '',
+      sets: [{ setNumber: 1, reps: 10, weightKg: 20, targetRpe: 7 }],
+    },
+  })
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'sets',
+  })
+
+  const onSubmit: SubmitHandler<WorkoutPlanValues> = async (data) => {
+    toast.success(`Lưu giáo án "${data.routineName}" (${data.sets.length} hiệp) thành công!`)
+  }
+
+  return (
+    <Card as="section" variant="default" className="max-w-3xl mx-auto">
+      <CardHeader>
+        <CardTitle>Thiết Kế Giáo Án Tập Luyện Chi Tiết</CardTitle>
+      </CardHeader>
+
+      <CardContent>
+        <Form onSubmit={handleSubmit(onSubmit)} preventEnterSubmit={true} noValidate={true} className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField label="Tên bài tập / Giáo án" required error={errors.routineName?.message}>
+              <Input {...register('routineName')} placeholder="Ví dụ: Barbell Back Squat" />
+            </FormField>
+
+            <FormField label="Nhóm cơ mục tiêu" required error={errors.targetMuscleGroup?.message}>
+              <Input {...register('targetMuscleGroup')} placeholder="Ví dụ: Đùi trước (Quadriceps)" />
+            </FormField>
+          </div>
+
+          <fieldset className="rounded-xl border border-[var(--rogym-border-subtle)] p-4 space-y-3">
+            <legend className="px-2 text-xs font-bold text-[var(--rogym-teal)] uppercase tracking-wider">
+              Danh Sách Hiệp Tập (Sets Configuration)
+            </legend>
+
+            {errors.sets?.message && (
+              <p className="text-xs text-[var(--rogym-error)] font-medium">{errors.sets.message}</p>
+            )}
+
+            <div className="space-y-3">
+              {fields.map((field, index) => (
+                <div
+                  key={field.id}
+                  className="flex items-center gap-3 bg-[var(--rogym-bg-elevated)] p-3 rounded-lg border border-white/5"
+                >
+                  <span className="text-xs font-bold text-[var(--rogym-teal)] w-14 shrink-0">
+                    Set #{index + 1}
+                  </span>
+
+                  <div className="flex-1 grid grid-cols-3 gap-2">
+                    <FormField error={errors.sets?.[index]?.reps?.message}>
+                      <Input
+                        type="number"
+                        placeholder="Reps"
+                        {...register(`sets.${index}.reps` as const)}
+                      />
+                    </FormField>
+
+                    <FormField error={errors.sets?.[index]?.weightKg?.message}>
+                      <Input
+                        type="number"
+                        step="0.5"
+                        placeholder="Tạ (kg)"
+                        {...register(`sets.${index}.weightKg` as const)}
+                      />
+                    </FormField>
+
+                    <FormField error={errors.sets?.[index]?.targetRpe?.message}>
+                      <Input
+                        type="number"
+                        step="0.5"
+                        placeholder="RPE (1-10)"
+                        {...register(`sets.${index}.targetRpe` as const)}
+                      />
+                    </FormField>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline-white"
+                    size="sm"
+                    onClick={() => remove(index)}
+                    disabled={fields.length <= 1}
+                    aria-label={`Xóa hiệp tập ${index + 1}`}
+                  >
+                    <Trash2 className="h-4 w-4 text-red-400" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+
+            <Button
+              type="button"
+              variant="outline-white"
+              size="sm"
+              onClick={() => append({ setNumber: fields.length + 1, reps: 10, weightKg: 20, targetRpe: 7 })}
+              className="mt-2"
+            >
+              <Plus className="h-4 w-4 mr-1 text-[var(--rogym-teal)]" />
+              Thêm Hiệp Tập Mới
+            </Button>
+          </fieldset>
+
+          <footer className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--rogym-border-subtle)]">
+            <SubmitButton loading={isSubmitting}>
+              Lưu Giáo Án
+            </SubmitButton>
+          </footer>
+        </Form>
+      </CardContent>
+    </Card>
+  )
+}
+```
+
 ---
 
 ## 8. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
@@ -687,25 +1188,33 @@ export function MemberRegisterFormRHF() {
 | **Nút Submit** | Dùng thẻ `<button>` thường, không có loading spinner, người dùng click 3 lần tạo 3 đơn hàng trùng nhau. | Sử dụng `<SubmitButton loading={isSubmitting}>`, tự động vô hiệu hóa và hiển thị spinner chống double-submit. |
 | **Layout Nhóm Trường** | Dùng toàn thẻ `<div>` để phân chia các khối thông tin cá nhân/hợp đồng. | Sử dụng `<fieldset>` và `<legend>` chuẩn ngữ nghĩa W3C. Nếu dùng grid đa cột thì có comment exception. |
 | **UX Xóa Lỗi** | Giữ nguyên chữ báo lỗi đỏ khi người dùng đã bắt đầu gõ sửa lại ký tự mới. | Triển khai On-input Error Clearing: Tự động xóa lỗi của field ngay khi người dùng nhập dữ liệu mới. |
+| **Xác Thực Async** | Gọi API kiểm tra trùng lặp trên từng phím gõ không có debounce hoặc không hủy request cũ. | Tách biệt kiểm tra format; Debounce 400ms và gắn `AbortController` tự động hủy request cũ khi gõ tiếp. |
+| **Form Wizard Đa Bước**| Dùng 1 form dài dằng dặc hoặc gom chung state không kiểm tra validation theo từng bước. | State Machine phân tầng; xác thực độc lập từng bước qua `trigger(stepFields)` và sub-schemas Zod. |
+| **Lưu Nháp Form** | Người dùng vô tình reload trang là mất trắng toàn bộ dữ liệu form đã nhập 15 phút. | Cơ chế Draft Persistence lưu tự động vào `sessionStorage` có schema version & TTL; tự dọn dẹp khi submit thành công. |
+| **Mảng Trường Động** | Dùng `key={index}` trong danh sách động gây tráo đổi giá trị input khi xóa hàng ở giữa. | Sử dụng `useFieldArray` với `key={field.id}` đảm bảo tính toàn vẹn DOM và hiệu năng render tối ưu. |
 
 ---
 
-## 9. Bảng Checklist Định Lượng 10 Điểm Review Form Trước Khi Mở PR
+## 9. Bảng Checklist Định Lượng 14 Tiêu Chí Review Form Trước Khi Mở PR
 
-Trước khi tạo Pull Request chứa bất kỳ component biểu mẫu nào, lập trình viên và reviewer bắt buộc phải kiểm tra định lượng theo bảng 10 tiêu chuẩn sau:
+Trước khi tạo Pull Request chứa bất kỳ component biểu mẫu nào, lập trình viên và reviewer bắt buộc phải kiểm tra định lượng theo bảng 14 tiêu chuẩn sau:
 
-| STT | Tiêu Chí Kiểm Tra Biểu Mẫu | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| STT | Tiêu Chí Kiểm Tra Biểu Mẫu | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Mức Độ |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **1** | **Primitive Form Boundary** | Tiêu chuẩn 10 | Bắt buộc 100% dùng primitive `<Form>` (`@/components/ui`), cấm thẻ native `<form>` trần trên pages. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
-| **2** | **Thẻ FormField Chuẩn Mực** | Tiêu chuẩn 10 | 100% input controls bọc trong `<FormField>` với `label`, `required` và `error` rõ ràng. | Code Review JSX Structure | Bắt buộc |
-| **3** | **SubmitButton Chống Double-Click** | Tiêu chuẩn 10 | Nút hành động chính bắt buộc dùng `<SubmitButton loading={...}>`, tự vô hiệu hóa khi submit. | Code Review Form Actions | Bắt buộc |
-| **4** | **Ngăn Chặn Enter Submit** | Tiêu chuẩn 10 | Bật `preventEnterSubmit={true}` cho các form có nhiều trường nhập liệu để tránh submit vô ý. | Code Review props `<Form>` | Bắt buộc |
-| **5** | **Semantic Fieldset & Legend** | Tiêu chuẩn 01 | Các nhóm trường logic được phân tách bằng `<fieldset>` và `<legend>` chuẩn W3C a11y. | Code Review HTML semantics | Bắt buộc |
-| **6** | **Cú Pháp Miễn Trừ Nonsemantic** | Tiêu chuẩn 02 | 100% thẻ `<div>` grid chia cột trong form có chú thích `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [...] */}`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
-| **7** | **On-input Error Clearing** | Tiêu chuẩn 10 | Lỗi validation tự động biến mất ngay khi người dùng gõ ký tự mới vào trường đó. | Manual/Unit Test Form UX | Bắt buộc |
-| **8** | **Toast Notifications** | Tiêu chuẩn 13 | Tích hợp Sonner Toast (`toast.success`, `toast.error`) phản hồi kết quả thao tác API. | Code Review submission logic | Bắt buộc |
-| **9** | **Khả Năng Tiếp Cận ARIA** | Tiêu chuẩn 12 | Form có accessible name qua `aria-label` hoặc `aria-labelledby`; input liên kết `id/htmlFor`. | Testing Library `getByRole('form')` | Bắt buộc |
-| **10** | **Zod Schema Co-location (Tầng 2)** | Tiêu chuẩn 10 | Nếu dùng Tầng 2, file schema đặt tại `*.schema.ts` cùng feature và suy diễn type qua `z.infer`. | Code Review file structure | Bắt buộc |
+| **1** | **Primitive Form Boundary** | Tiêu chuẩn 10 | Bắt buộc 100% dùng primitive `<Form>` (`@/components/ui`), cấm thẻ native `<form>` trần trên pages. | `node client/scripts/audit-conventions.mjs` | `STRICT` |
+| **2** | **Thẻ FormField Chuẩn Mực** | Tiêu chuẩn 10 | 100% input controls bọc trong `<FormField>` với `label`, `required` và `error` rõ ràng. | Code Review JSX Structure | `STRICT` |
+| **3** | **SubmitButton Chống Double-Click** | Tiêu chuẩn 10 | Nút hành động chính bắt buộc dùng `<SubmitButton loading={...}>`, tự vô hiệu hóa khi submit. | Code Review Form Actions | `STRICT` |
+| **4** | **Ngăn Chặn Enter Submit** | Tiêu chuẩn 10 | Bật `preventEnterSubmit={true}` cho các form có nhiều trường nhập liệu để tránh submit vô ý. | Code Review props `<Form>` | `STRICT` |
+| **5** | **Semantic Fieldset & Legend** | Tiêu chuẩn 01 | Các nhóm trường logic được phân tách bằng `<fieldset>` và `<legend>` chuẩn W3C a11y. | Code Review HTML semantics | `STRICT` |
+| **6** | **Cú Pháp Miễn Trừ Nonsemantic** | Tiêu chuẩn 02 | 100% thẻ `<div>` grid chia cột trong form có chú thích `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [...] */}`. | `node client/scripts/audit-conventions.mjs` | `STRICT` |
+| **7** | **On-input Error Clearing** | Tiêu chuẩn 10 | Lỗi validation tự động biến mất ngay khi người dùng gõ ký tự mới vào trường đó. | Manual/Unit Test Form UX | `STRICT` |
+| **8** | **Toast Notifications** | Tiêu chuẩn 13 | Tích hợp Sonner Toast (`toast.success`, `toast.error`) phản hồi kết quả thao tác API. | Code Review submission logic | `STRICT` |
+| **9** | **Khả Năng Tiếp Cận ARIA** | Tiêu chuẩn 12 | Form có accessible name qua `aria-label` hoặc `aria-labelledby`; input liên kết `id/htmlFor`. | Testing Library `getByRole('form')` | `STRICT` |
+| **10** | **Zod Schema Co-location (Tầng 2)** | Tiêu chuẩn 10 | Nếu dùng Tầng 2, file schema đặt tại `*.schema.ts` cùng feature và suy diễn type qua `z.infer`. | Code Review file structure | `STRICT` |
+| **11** | **Wizard Step-level Validation** | Tiêu chuẩn 10 | Wizard đa bước kiểm tra hợp lệ từng bước bằng sub-schema Zod và `trigger()` trước khi bấm Next. | Unit Test chuyển bước | `STRICT` |
+| **12** | **Draft Persistence SessionStorage**| Tiêu chuẩn 10 | Form dài hoặc Wizard tự động lưu nháp vào `sessionStorage` và tự dọn dẹp khi submit thành công. | Kiểm tra Storage DevTools | `STRICT` |
+| **13** | **Dynamic Field Array Key Safety** | Tiêu chuẩn 19 | Danh sách trường động dùng `useFieldArray` bắt buộc gán `key={field.id}`; cấm dùng `key={index}`. | Code Review React keys | `STRICT` |
+| **14** | **Async Validation AbortController**| Tiêu chuẩn 20 | Kiểm tra trùng lặp qua API có debounce 400ms và tự động hủy request cũ bằng `AbortController`. | Network tab request abort | `STRICT` |
 
 ---
 

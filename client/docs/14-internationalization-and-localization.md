@@ -51,34 +51,29 @@ Triết lý nền tảng của hệ thống quốc tế hóa doanh nghiệp đư
 
 ```mermaid
 flowchart TD
-    classDef compNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef pipeNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef engineNode fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-    classDef domNode fill:#1e293b,stroke:#22c55e,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-
     subgraph PresentationLayer ["1. TẦNG TRÌNH DIỄN GIAO DIỆN (REACT UI)"]
-        KEY["Khóa Dịch Thuật Đã Định Kiểu<br/>t('member.registration.form.submitButton')"]:::compNode
-        RAW_NUM["Giá Trị Tiền Thô<br/>price: 15000000 (VND)"]:::compNode
-        RAW_DATE["Thời Gian Thô UTC ISO-8601<br/>createdAt: '2026-10-14T08:00:00Z'"]:::compNode
-        CSS_LAYOUT["Layout Bố Cục Đa Chiều<br/>margin-inline-start / padding-inline"]:::compNode
+        KEY["Khóa Dịch Thuật Đã Định Kiểu<br/>t('member.registration.form.submitButton')"]
+        RAW_NUM["Giá Trị Tiền Thô<br/>price: 15000000 (VND)"]
+        RAW_DATE["Thời Gian Thô UTC ISO-8601<br/>createdAt: '2026-10-14T08:00:00Z'"]
+        CSS_LAYOUT["Layout Bố Cục Đa Chiều<br/>margin-inline-start / padding-inline"]
     end
 
     subgraph Resolvers ["2. TẦNG BỘ LỌC CHUYỂN HÓA (LOCALIZATION ADAPTERS)"]
         direction TB
-        I18N_RES["i18next Translation Pipeline<br/>• Strict Type Lookup<br/>• Variable Interpolation<br/>• Pluralization (_one, _other)"]:::pipeNode
-        NUM_RES["Intl Memoized Number Cache<br/>• Singleton Map Instance<br/>• Currency: VND / USD / JPY<br/>• Compact notation (1.5 Tr)"]:::pipeNode
-        DATE_RES["Intl Memoized Date Cache<br/>• TimeZone: Asia/Ho_Chi_Minh<br/>• Day/Month/Year + 24h Clock"]:::pipeNode
-        DIR_SYNC["Directional Observer<br/>• html dir='ltr' | 'rtl'<br/>• html lang='vi' | 'ja' | 'en'"]:::pipeNode
+        I18N_RES["i18next Translation Pipeline<br/>• Strict Type Lookup<br/>• Variable Interpolation<br/>• Pluralization (_one, _other)"]
+        NUM_RES["Intl Memoized Number Cache<br/>• Singleton Map Instance<br/>• Currency: VND / USD / JPY<br/>• Compact notation (1.5 Tr)"]
+        DATE_RES["Intl Memoized Date Cache<br/>• TimeZone: Asia/Ho_Chi_Minh<br/>• Day/Month/Year + 24h Clock"]
+        DIR_SYNC["Directional Observer<br/>• html dir='ltr' | 'rtl'<br/>• html lang='vi' | 'ja' | 'en'"]
     end
 
     subgraph CoreEngine ["3. BỘ MÁY LÕI BẢN ĐỊA HÓA (I18N CORE ENGINE)"]
         direction TB
-        FALLBACK_CHAIN["Ma Trận Dự Phòng Đa Tầng<br/>[Current Locale] ➔ en-US ➔ vi-VN ➔ Fallback Key"]:::engineNode
-        V8_INTL["V8 Browser Native Intl API<br/>Không tốn dung lượng bundle JavaScript"]:::engineNode
+        FALLBACK_CHAIN["Ma Trận Dự Phòng Đa Tầng<br/>[Current Locale] ➔ en-US ➔ vi-VN ➔ Fallback Key"]
+        V8_INTL["V8 Browser Native Intl API<br/>Không tốn dung lượng bundle JavaScript"]
     end
 
     subgraph RenderedDOM ["4. KẾT QUẢ HIỂN THỊ DOM THỰC TẾ"]
-        DOM_OUT["Giao Diện Chuẩn Bản Địa Hoàn Hảo<br/>'Đăng ký hội viên' / '15.000.000 ₫' / '14/10/2026'"]:::domNode
+        DOM_OUT["Giao Diện Chuẩn Bản Địa Hoàn Hảo<br/>'Đăng ký hội viên' / '15.000.000 ₫' / '14/10/2026'"]
     end
 
     KEY --> I18N_RES
@@ -114,29 +109,20 @@ flowchart TD
 
 Doanh nghiệp hiện đại cần một chiến lược dự phòng nhiều lớp để đảm bảo hệ thống không bao giờ hiển thị văn bản trống rỗng (blank UI) khi một thị trường mới chưa hoàn tất dịch 100% từ điển:
 
-```
-[Người dùng chọn Locale] ──> [Kiểm tra Locale Hiện Tại]
-                                    │
-                                    ├── Đã dịch đủ? ──> [Hiển thị Bản dịch Chuẩn]
-                                    │
-                                    └── Thiếu khóa dịch?
-                                              │
-                                              ▼
-                                   [Fallback 1: en-US (Ngôn ngữ Quốc tế Chuẩn)]
-                                              │
-                                              ├── Có khóa dịch? ──> [Hiển thị Bản dịch Tiếng Anh]
-                                              │
-                                              └── Vẫn thiếu?
-                                                        │
-                                                        ▼
-                                             [Fallback 2: vi-VN (Ngôn ngữ Gốc Hệ Thống)]
-                                                        │
-                                                        ├── Có khóa dịch? ──> [Hiển thị Bản dịch Tiếng Việt]
-                                                        │
-                                                        └── Hoàn toàn không có?
-                                                                  │
-                                                                  ▼
-                                                      [Trả về Chuỗi Key Gốc + Ghi Log Warn]
+```mermaid
+flowchart TD
+    START["Người dùng chọn Locale"] --> CHECK_CURR["Kiểm tra Locale Hiện Tại"]
+    CHECK_CURR --> COND_CURR{"Đã dịch đủ từ điển?"}
+    COND_CURR -- Đã dịch đủ --> RENDER_CURR["Hiển thị Bản dịch Chuẩn"]
+    COND_CURR -- Thiếu khóa dịch --> FB1["Fallback 1: en-US<br/>(Ngôn ngữ Quốc tế Chuẩn)"]
+    
+    FB1 --> COND_FB1{"Có khóa dịch trong en-US?"}
+    COND_FB1 -- Có khóa dịch --> RENDER_EN["Hiển thị Bản dịch Tiếng Anh"]
+    COND_FB1 -- Vẫn thiếu --> FB2["Fallback 2: vi-VN<br/>(Ngôn ngữ Gốc Hệ Thống)"]
+    
+    FB2 --> COND_FB2{"Có khóa dịch trong vi-VN?"}
+    COND_FB2 -- Có khóa dịch --> RENDER_VI["Hiển thị Bản dịch Tiếng Việt"]
+    COND_FB2 -- Hoàn toàn không có --> FALLBACK_KEY["Trả về Chuỗi Key Gốc<br/>+ Ghi Log Warn"]
 ```
 
 #### Ma Trận Hỗ Trợ Đa Ngôn Ngữ Doanh Nghiệp (RoGym Profile Matrix):

@@ -1,21 +1,25 @@
-# Chuyên Đề 03: 19 Tiêu Chuẩn Coding Standards Doanh Nghiệp
+# Chuyên Đề 03: 22 Tiêu Chuẩn Coding Standards Doanh Nghiệp (Enterprise Coding Standards & TypeScript Strict)
 
-> **Dự án:** RoGym Management System  
-> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
+> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/02-state-management.md`](./02-state-management.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
+> - [MDN Web Docs - AbortController & AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)  
+> - [MDN Web Docs - Intl.DateTimeFormat Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)  
+> - [RFC 9457 - Problem Details for HTTP APIs (Thay thế RFC 7807)](https://datatracker.ietf.org/doc/html/rfc9457)  
+> - [TypeScript 5.x Handbook - Narrowing & Discriminated Unions](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions)  
 > - [W3C WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/)  
 > - [Web Content Accessibility Guidelines (WCAG 2.2 AA)](https://www.w3.org/WAI/standards-guidelines/wcag/)  
 > - [React.dev - Documentation](https://react.dev)  
-> - [TypeScript Handbook](https://www.typescriptlang.org/docs/)  
-> **Phiên bản:** 8.0 (Enterprise Quality Standard — Semantic Design Integration)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Áp dụng cho:** Toàn bộ kỹ sư và mã nguồn phát triển giao diện trong thư mục `client/src/`  
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
 1. [Triết Lý & Khung Chuẩn Mực 4 Phần](#1-triết-lý--khung-chuẩn-mực-4-phần)
-2. [Danh Mục 19 Tiêu Chuẩn Coding Standards Doanh Nghiệp](#2-danh-mục-19-tiêu-chuẩn-coding-standards-doanh-nghiệp)
+2. [Danh Mục 22 Tiêu Chuẩn Coding Standards Doanh Nghiệp](#2-danh-mục-19-tiêu-chuẩn-coding-standards-doanh-nghiệp)
    - [Tiêu chuẩn 1: Semantic HTML First & Tháp Phân Tầng Ngữ Nghĩa](#tiêu-chuẩn-1-semantic-html-first--tháp-phân-tầng-ngữ-nghĩa)
    - [Tiêu chuẩn 2: Quản Trị Ngoại Lệ Có Cấu Trúc (Structured rogym-convention-exempt)](#tiêu-chuẩn-2-quản-trị-ngoại-lệ-có-cấu-trúc-structured-rogym-convention-exempt)
    - [Tiêu chuẩn 3: Primitive Boundary Enforcement](#tiêu-chuẩn-3-primitive-boundary-enforcement)
@@ -35,6 +39,9 @@
    - [Tiêu chuẩn 17: Giới Hạn Kích Thước File (.tsx <= 250 dòng) & Cấu Trúc JSX](#tiêu-chuẩn-17-giới-hạn-kích-thước-file-tsx--250-dòng--cấu-trúc-jsx)
    - [Tiêu chuẩn 18: Anti-Magic Values, Đo Đạc Kích Thước & Thang Spacing Chuẩn](#tiêu-chuẩn-18-anti-magic-values-đo-đạc-kích-thước--thang-spacing-chuẩn)
    - [Tiêu chuẩn 19: Pure Render, Immutability & Naming Symmetry](#tiêu-chuẩn-19-pure-render-immutability--naming-symmetry)
+   - [Tiêu chuẩn 20: Kỷ Luật Hủy Yêu Cầu Bất Đồng Bộ (AbortController & Request Cancellation)](#tiêu-chuẩn-20-kỷ-luật-hủy-yêu-cầu-bất-đồng-bộ-abortcontroller--request-cancellation)
+   - [Tiêu chuẩn 21: Kỷ Luật Lưu Trữ Thời Gian UTC Server & Hiển Thị Đa Múi Giờ](#tiêu-chuẩn-21-kỷ-luật-lưu-trữ-thời-gian-utc-server--hiển-thị-đa-múi-giờ)
+   - [Tiêu chuẩn 22: Cây Phân Cấp Lỗi Miền Doanh Nghiệp (Domain Error Hierarchy & RFC 9457)](#tiêu-chuẩn-22-cây-phân-cấp-lỗi-miền-doanh-nghiệp-domain-error-hierarchy--rfc-9457)
 3. [Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags](#3-bảng-ánh-xạ-toàn-diện-1-1-native--nonsemantic-sang-primitives--semantic-tags)
    - [3.1. Bảng Ma Trận Ánh Xạ 19 Cặp Chuẩn Mực](#31-bảng-ma-trận-ánh-xạ-19-cặp-chuẩn-mực)
    - [3.2. Cú Pháp Chú Thích Ngoại Lệ Chuẩn Doanh Nghiệp (rogym-convention-exempt)](#32-cú-pháp-chú-thích-ngoại-lệ-chuẩn-doanh-nghiệp-rogym-convention-exempt)
@@ -44,7 +51,7 @@
    - [4.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)](#42-bộ-lọc-ngữ-cảnh-bảo-toàn-số-dòng-line-preserving-masking)
    - [4.3. Cơ Chế Baseline Snapshot & Boy Scout Rule (Per-Rule, Per-File)](#43-cơ-chế-baseline-snapshot--boy-scout-rule-per-rule-per-file)
    - [4.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper](#44-hướng-dẫn-vận-hành-cli--ci-gatekeeper)
-5. [Bảng Checklist Định Lượng 19 Tiêu Chuẩn Trước Khi Mở PR](#5-bảng-checklist-định-lượng-19-tiêu-chuẩn-trước-khi-mở-pr)
+5. [Bảng Checklist Định Lượng 22 Tiêu Chuẩn Trước Khi Mở PR](#5-bảng-checklist-định-lượng-19-tiêu-chuẩn-trước-khi-mở-pr)
 
 ---
 
@@ -2342,6 +2349,393 @@ export function MemberSessionList({
 
 ---
 
+### Tiêu chuẩn 20: Kỷ Luật Hủy Yêu Cầu Bất Đồng Bộ (AbortController & Request Cancellation - STD-020)
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Trong môi trường Single Page Application, người dùng liên tục tương tác (chuyển trang, gõ tìm kiếm, bấm phân trang). Nếu một tác vụ bất đồng bộ (API call, image loading) không có khả năng hủy bỏ:
+1. **Memory Leaks & Warning Treo:** Component đã bị unmount khỏi DOM nhưng Promise mạng vẫn tiếp tục chạy, khi giải quyết (resolve) sẽ cố gắng cập nhật vào state của component đã chết.
+2. **Race Conditions trong Tìm Kiếm:** Người dùng gõ "gym" (request 1), sau đó gõ tiếp "gym yoga" (request 2). Request 1 bị nghẽn mạng và phản hồi sau request 2, dẫn tới kết quả tìm kiếm của "gym" ghi đè lên "gym yoga" làm sai lệch hoàn toàn giao diện.
+3. **Lãng phí Băng thông:** Máy chủ và trình duyệt phải tiếp tục truyền tải và xử lý dữ liệu của các request mà người dùng không còn quan tâm.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Người dùng
+    participant Input as SearchInput Component
+    participant Ctrl as AbortController
+    participant API as Backend Server
+
+    User->>Input: Gõ ký tự 'g'
+    Input->>Ctrl: Khởi tạo Controller 1 (Signal 1)
+    Input->>API: GET /search?q=g (Signal 1)
+    
+    User->>Input: Gõ tiếp 'gym' (sau 200ms)
+    Input->>Ctrl: Gọi controller1.abort()
+    Note over Ctrl,API: Hủy bỏ ngay lập tức Request 1!
+    Input->>Ctrl: Khởi tạo Controller 2 (Signal 2)
+    Input->>API: GET /search?q=gym (Signal 2)
+
+    API-->>Input: Response cho 'gym' (200 OK)
+    Input->>Input: Render danh sách kết quả 'gym'
+    Note over Input: Không bao giờ bị request 'g' ghi đè kết quả!
+```
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ CẤM: Gọi async search không có signal hủy, ném toast lỗi khi request bị hủy
+export function BadSearchInput() {
+  const [query, setQuery] = useState('')
+  const [results, setResults] = useState<Item[]>([])
+
+  useEffect(() => {
+    if (!query) return
+
+    // SAI: Không truyền AbortSignal vào fetcher
+    fetch(`/api/items?q=${query}`)
+      .then((res) => res.json())
+      .then((data) => setResults(data))
+      .catch((err) => {
+        // SAI NGHIÊM TRỌNG: Hiển thị lỗi ra UI ngay cả khi request bị hủy có chủ đích!
+        toast.error('Lỗi tìm kiếm: ' + err.message)
+      })
+  }, [query])
+
+  return <input value={query} onChange={(e) => setQuery(e.target.value)} />
+}
+```
+
+#### ✅ Chuẩn Mực Doanh Nghiệp Bắt Buộc (Do Code)
+
+##### Mô hình 1: Tích hợp trong TanStack Query v5
+TanStack Query tự động quản lý `AbortSignal` thông qua tham số `context.signal`. Luôn chuyển tiếp `signal` vào hàm gọi service:
+```typescript
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
+import memberService from '@/services/member.service'
+
+export function useSearchMembers(keyword: string) {
+  return useQuery({
+    queryKey: queryKeys.members.list({ q: keyword }),
+    // ✅ DO: Truyền signal tự động từ TanStack Query v5
+    queryFn: ({ signal }) => memberService.searchMembers(keyword, signal),
+    enabled: keyword.trim().length >= 2,
+    staleTime: 30 * 1000,
+  })
+}
+```
+
+##### Mô hình 2: Custom Axios API Service với kiểm soát `axios.isCancel`
+```typescript
+import axios from 'axios'
+import apiClient from '@/services/api'
+import type { Member } from '@/types/member'
+
+export async function searchMembers(keyword: string, signal?: AbortSignal): Promise<Member[]> {
+  try {
+    const response = await apiClient.get<Member[]>('/members/search', {
+      params: { q: keyword },
+      signal, // ✅ Gắn signal vào cấu hình Axios
+    })
+    return response.data
+  } catch (error) {
+    // ✅ Bắt buộc: Bỏ qua lỗi nếu request bị hủy chủ động
+    if (axios.isCancel(error) || (error as Error).name === 'AbortError') {
+      return [] // Silent return, không hiện toast lỗi
+    }
+    throw error
+  }
+}
+```
+
+##### Mô hình 3: Custom Search Input có Debounce và AbortController
+```tsx
+import { useState, useEffect, useRef } from 'react'
+import { Input } from '@/components/ui'
+import memberService from '@/services/member.service'
+
+export function SearchMemberInput({ onSelect }: { onSelect: (m: Member) => void }) {
+  const [searchTerm, setSearchTerm] = useState('')
+  const [loading, setLoading] = useState(false)
+  const abortControllerRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    if (!searchTerm.trim()) return
+
+    // 1. Hủy bỏ request trước đó nếu còn đang chờ
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort()
+    }
+
+    // 2. Khởi tạo controller mới cho lượt tìm kiếm này
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+
+    const timer = setTimeout(async () => {
+      setLoading(true)
+      try {
+        const data = await memberService.searchMembers(searchTerm, controller.signal)
+        // Cập nhật state an toàn
+      } catch (err) {
+        // Bỏ qua lỗi Abort
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
+      }
+    }, 300)
+
+    // 3. Dọn dẹp khi unmount hoặc đổi term
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [searchTerm])
+
+  return <Input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+}
+```
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Các API call trong hooks hoặc typeahead search có tiếp nhận và chuyển tiếp `signal: AbortSignal` không?
+- [ ] Khối `catch` có kiểm tra `axios.isCancel(error)` hoặc `error.name === 'AbortError'` để tránh hiển thị toast lỗi giả mạo không?
+- [ ] Các `useEffect` có tác vụ async có thực hiện `controller.abort()` trong hàm cleanup return không?
+
+---
+
+### Tiêu chuẩn 21: Kỷ Luật Lưu Trữ Thời Gian UTC Server & Hiển Thị Đa Múi Giờ (STD-021)
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Trong các hệ thống phân tán đa chi nhánh hoặc người dùng di động, xử lý ngày giờ là cội nguồn của các lỗi tính toán tiền bạc, trùng lịch và dữ liệu ma:
+1. **Lỗi Lệch Múi Giờ (Timezone Skew):** Nếu máy khách gửi giờ cục bộ (ví dụ: `2026-10-15 09:00:00` theo múi giờ GMT+7) lên server chạy múi giờ UTC (GMT+0), máy chủ hiểu nhầm là 9h sáng UTC (tức 16h chiều tại Việt Nam), làm lệch lịch tập 7 tiếng.
+2. **Lỗi Cắt Chuỗi Thủ Công:** Dùng regex hoặc cắt chuỗi `dateStr.split('T')[0]` sẽ bị vỡ nếu server đổi định dạng hoặc khi người dùng ở bờ tây nước Mỹ xem dữ liệu của chi nhánh Tokyo.
+3. **Kỷ Luật Vàng:** Máy chủ **CHỈ LƯU TRỮ VÀ TRẢ VỀ** chuẩn ISO 8601 UTC. Máy khách **CHỈ PARSE VÀ FORMAT** theo locale/múi giờ của người dùng tại tầng hiển thị (Presentation Layer).
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```tsx
+// ❌ CẤM: Lưu ngày giờ không múi giờ, cắt chuỗi bằng split, dùng toLocaleDateString không tham số
+export function BadDateDisplay({ dateString }: { dateString: string }) {
+  // SAI 1: Cắt chuỗi thô thiển bỏ qua timezone
+  const onlyDate = dateString.split('T')[0]
+
+  // SAI 2: toLocaleDateString() không truyền locale khiến server SSR và client render khác nhau
+  const display = new Date(dateString).toLocaleDateString()
+
+  // SAI 3: Gửi ngày giờ cục bộ không có đuôi Z lên máy chủ
+  const handleSave = () => {
+    apiClient.post('/events', {
+      time: '2026-10-15 14:00:00' // SAI: Server không biết đây là múi giờ nào!
+    })
+  }
+
+  return <span>{display}</span>
+}
+```
+
+#### ✅ Chuẩn Mực Doanh Nghiệp Bắt Buộc (Do Code)
+1. **Giao tiếp với Server:** Luôn dùng chuỗi ISO 8601 kết thúc bằng `Z` (`toISOString()`):
+   ```typescript
+   // Payload gửi lên server: "2026-10-15T07:00:00.000Z"
+   const payload = {
+     startTime: new Date(selectedTimestamp).toISOString(),
+   }
+   ```
+2. **Hiển thị giao diện:** Sử dụng thư viện chuẩn hóa `@/lib/date` hoặc `Intl.DateTimeFormat`:
+   ```tsx
+   import { formatDate, formatDateTime, formatTimeSlot } from '@/lib/date'
+
+   export function BookingScheduleItem({ startTimeUtc, endTimeUtc }: BookingProps) {
+     // ✅ DO: Parse chuỗi UTC và format sang múi giờ người dùng
+     const dateLabel = formatDate(startTimeUtc, 'vi') // "15/10/2026"
+     const timeSlot = formatTimeSlot(startTimeUtc, endTimeUtc) // "14:00 - 15:30"
+
+     return (
+       <div className="flex items-center gap-2 text-sm text-white">
+         <time dateTime={startTimeUtc}>{dateLabel}</time>
+         <span>•</span>
+         <time dateTime={startTimeUtc}>{timeSlot}</time>
+       </div>
+     )
+   }
+   ```
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Toàn bộ payload gửi lên server có dùng `.toISOString()` với đuôi `Z` không?
+- [ ] Có cắt chuỗi ngày giờ bằng `.split('T')` hoặc `.substring()` không? (CẤM TUYỆT ĐỐI).
+- [ ] Việc hiển thị ngày tháng có đi qua tiện ích chuẩn hóa `@/lib/date` hoặc `Intl.DateTimeFormat` không?
+
+---
+
+### Tiêu chuẩn 22: Cây Phân Cấp Lỗi Miền Doanh Nghiệp (Domain Error Hierarchy & RFC 9457 - STD-022)
+
+#### 🎯 Mục Tiêu & Ý Nghĩa Kỹ Thuật
+Trong phần mềm doanh nghiệp, một lỗi không đơn thuần chỉ là "thất bại", mà mang bản chất nghiệp vụ sâu sắc:
+1. **Lỗi Xác Thực (HTTP 400 Validation Error):** Cần gắn lỗi vào từng trường cụ thể của Form (`errors.email = "Email đã tồn tại"`).
+2. **Lỗi Vi Phạm Quy Tắc Nghiệp Vụ (HTTP 409 / 422 Business Logic Error):** Ví dụ "Thẻ hội viên đã hết hạn", "Phòng tập đã đủ chỗ", cần hiển thị Action Button mời gia hạn thẻ.
+3. **Lỗi Mạng & Timeout (Network Timeout Error):** Cần nút "Thử lại kết nối".
+4. **Lỗi Phiên Làm Việc (HTTP 401 / 403 Authentication Error):** Cần kích hoạt quy trình chuyển hướng đăng nhập hoặc refresh token ngầm.
+5. **Tiêu Chuẩn Quốc Tế RFC 9457 (Thay thế RFC 7807):** Chuẩn hóa cấu trúc payload lỗi trả về từ API backend: `type`, `title`, `status`, `detail`, `instance`.
+
+```mermaid
+classDiagram
+    class AppError {
+        <<Abstract Base Class>>
+        +string name
+        +string message
+        +number status
+        +string code
+        +string? type
+        +string? detail
+        +string? instance
+        +toJSON()
+    }
+
+    class ValidationError {
+        +Record~string, string[]~ fieldErrors
+        +hasFieldError(field)
+    }
+
+    class BusinessLogicError {
+        +string domain
+        +Record~string, unknown~ context
+    }
+
+    class NetworkTimeoutError {
+        +boolean isTimeout
+        +boolean isOffline
+    }
+
+    class AuthenticationError {
+        +boolean isTokenExpired
+        +boolean isForbidden
+    }
+
+    AppError <|-- ValidationError : extends
+    AppError <|-- BusinessLogicError : extends
+    AppError <|-- NetworkTimeoutError : extends
+    AppError <|-- AuthenticationError : extends
+```
+
+#### ❌ Anti-Pattern Bị Cấm (Don't Code)
+```typescript
+// ❌ CẤM: Ném string thô, throw generic Error, catch không phân loại
+export async function badCheckout() {
+  try {
+    const res = await api.post('/checkout')
+  } catch (err: any) {
+    // SAI: Không phân biệt được lỗi thẻ hết tiền với lỗi sập server
+    alert('Lỗi: ' + (err.message || 'Thất bại'))
+  }
+}
+```
+
+#### ✅ Chuẩn Mực Doanh Nghiệp Bắt Buộc (Do Code)
+
+##### Định nghĩa Hệ Thống Lớp Lỗi Chuẩn Doanh Nghiệp
+```typescript
+// File: src/lib/errors/domain-errors.ts
+
+export abstract class AppError extends Error {
+  public abstract readonly code: string
+  public readonly status: number
+  public readonly type?: string
+  public readonly detail?: string
+  public readonly instance?: string
+
+  constructor(message: string, status: number = 500, options?: { type?: string; detail?: string; instance?: string }) {
+    super(message)
+    this.name = this.constructor.name
+    this.status = status
+    this.type = options?.type
+    this.detail = options?.detail
+    this.instance = options?.instance
+    Object.setPrototypeOf(this, new.target.prototype)
+  }
+}
+
+export class ValidationError extends AppError {
+  public readonly code = 'VALIDATION_ERROR' as const
+  public readonly fieldErrors: Record<string, string[]>
+
+  constructor(message: string, fieldErrors: Record<string, string[]> = {}, status: number = 400) {
+    super(message, status)
+    this.fieldErrors = fieldErrors
+  }
+}
+
+export class BusinessLogicError extends AppError {
+  public readonly code = 'BUSINESS_LOGIC_ERROR' as const
+  public readonly businessCode: string
+
+  constructor(message: string, businessCode: string, status: number = 422) {
+    super(message, status)
+    this.businessCode = businessCode
+  }
+}
+
+export class NetworkTimeoutError extends AppError {
+  public readonly code = 'NETWORK_TIMEOUT_ERROR' as const
+  public readonly isOffline: boolean
+
+  constructor(message: string = 'Kết nối mạng bị gián đoạn', isOffline: boolean = false) {
+    super(message, 503)
+    this.isOffline = isOffline
+  }
+}
+
+export class AuthenticationError extends AppError {
+  public readonly code = 'AUTHENTICATION_ERROR' as const
+
+  constructor(message: string = 'Phiên làm việc đã hết hạn', status: number = 401) {
+    super(message, status)
+  }
+}
+```
+
+##### Bộ Phân Tích Lỗi Tập Trung (RFC 9457 Parser)
+```typescript
+import axios from 'axios'
+
+export function parseApiError(error: unknown): AppError {
+  if (error instanceof AppError) return error
+
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status ?? 500
+    const data = error.response?.data as any
+
+    // 1. Phân loại 400 Validation Error (RFC 9457 invalid-params)
+    if (status === 400 && data?.fieldErrors) {
+      return new ValidationError(data.title || 'Dữ liệu không hợp lệ', data.fieldErrors, status)
+    }
+
+    // 2. Phân loại 401 / 403 Authentication Error
+    if (status === 401 || status === 403) {
+      return new AuthenticationError(data?.detail || 'Không có quyền truy cập', status)
+    }
+
+    // 3. Phân loại 409 / 422 Business Logic Error
+    if (status === 409 || status === 422) {
+      return new BusinessLogicError(data?.title || data?.detail || 'Vi phạm nghiệp vụ', data?.code || 'DOMAIN_VIOLATION', status)
+    }
+
+    // 4. Lỗi timeout / network
+    if (error.code === 'ECONNABORTED' || !error.response) {
+      return new NetworkTimeoutError('Máy chủ không phản hồi, vui lòng kiểm tra kết nối', !navigator.onLine)
+    }
+
+    return new BusinessLogicError(data?.detail || error.message, 'INTERNAL_SERVER_ERROR', status)
+  }
+
+  return new BusinessLogicError((error as Error)?.message || 'Đã xảy ra lỗi không xác định', 'UNKNOWN_ERROR', 500)
+}
+```
+
+#### 🔍 Checklist Tự Kiểm Tra (Self-Check)
+- [ ] Code có ném string hoặc generic `new Error()` tùy tiện không?
+- [ ] Các lỗi từ API có được bọc qua hàm `parseApiError()` để chuyển thành `AppError` phân cấp không?
+- [ ] Màn hình Form có khai thác `fieldErrors` từ `ValidationError` để hiển thị đúng trường nhập lỗi không?
+
+---
+
 ## 3. Bảng Ánh Xạ Toàn Diện 1-1: Native & Nonsemantic sang Primitives & Semantic Tags
 
 Để loại bỏ hoàn toàn tính "chung chung" và bảo đảm không có bất kỳ sự mơ hồ nào khi lập trình giao diện, bảng quy chuẩn dưới đây là **nguyên tắc bắt buộc 100%** cho toàn bộ kỹ sư và reviewer khi phát triển mã nguồn tại `client/src/pages/` và các component ngoài thư mục `ui/`/`shared/`.
@@ -2707,9 +3101,9 @@ node client/scripts/audit-conventions.mjs --path=src/components/ui
 
 ---
 
-## 5. Bảng Checklist Định Lượng 19 Tiêu Chuẩn Trước Khi Mở PR
+## 5. Bảng Checklist Định Lượng 22 Tiêu Chuẩn Trước Khi Mở PR
 
-Bảng đối soát 19 tiêu chuẩn phục vụ Developer tự kiểm tra và Tech Lead / Reviewer đối soát nhanh trước khi merge:
+Bảng đối soát 22 tiêu chuẩn phục vụ Developer tự kiểm tra và Tech Lead / Reviewer đối soát nhanh trước khi merge:
 
 | STT | Tiêu Chuẩn Lập Trình | Mã Rule Script CI | Tiêu Chí Kiểm Tra Cụ Thể | Lệnh CLI Kiểm Tra Nhanh | Mức Độ |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -2732,4 +3126,7 @@ Bảng đối soát 19 tiêu chuẩn phục vụ Developer tự kiểm tra và T
 | **17** | **Giới Hạn File Size & JSX** | `FILE_SIZE_LIMIT` | File `.tsx` <= 250 dòng vật lý; JSX depth <= 4; prop drilling <= 2; cấm falsy leakage. | `node client/scripts/audit-conventions.mjs --rule=FILE_SIZE_LIMIT` | `WARNING` |
 | **18** | **Anti-Magic Values & Thang Đo**| `NO_MAGIC_DIMENSIONS` | Cấm arbitrary pixel dimensions; thang 5 tầng Z-index (`z-0` -> `z-100`); duration chuẩn. | `node client/scripts/audit-conventions.mjs --rule=NO_MAGIC_DIMENSIONS` | `WARNING` |
 | **19** | **Pure Render & Immutability** | `PURE_RENDER_IMMUTABILITY` | Render body là pure function; immutability tuyệt đối; đối xứng naming `on*`/`handle*`. | Code Review + DoD | `STRICT` |
+| **20** | **Hủy Yêu Cầu Async (Abort)** | `ABORT_CONTROLLER_USAGE` | API search/async có nhận `signal: AbortSignal`; không ném toast lỗi khi cancel. | Code Review | `STRICT` |
+| **21** | **Thời Gian UTC & Intl Format** | `UTC_TIME_DISCIPLINE` | Server lưu 100% ISO 8601 UTC; hiển thị format qua `Intl.DateTimeFormat` / `@/lib/date`. | Code Review | `STRICT` |
+| **22** | **Cây Phân Cấp Lỗi RFC 9457** | `DOMAIN_ERROR_HIERARCHY` | Lỗi API được parse sang `AppError` phân cấp (`ValidationError`, `BusinessLogicError`); cấm throw raw error. | Code Review | `STRICT` |
 

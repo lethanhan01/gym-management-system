@@ -47,34 +47,30 @@ Quy trình tối ưu hóa hiệu năng được cấu trúc thành **Đường �
 
 ```mermaid
 flowchart TD
-    classDef step fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef gate fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-    classDef crit fill:#3b1e08,stroke:#f59e0b,stroke-width:2px,color:#fef3c7,rx:6,ry:6;
-
-    START["YÊU CẦU TRUY CẬP TRANG (HTTP REQUEST)"]:::gate
+    START["YÊU CẦU TRUY CẬP TRANG (HTTP REQUEST)"]
 
     subgraph Phase1 ["CHẶNG 1: NETWORK & BUNDLE BUDGET GATE"]
-        P1A["Tách mã nguồn theo tuyến đường (Route-based Code Splitting)"]:::step
-        P1B["Phân nhóm Vendor Chunks độc lập (React, Query, Charts)"]:::step
-        P1C["Kiểm soát nghiêm ngặt Initial JS Bundle &le; 180KB (gzip)"]:::crit
+        P1A["Tách mã nguồn theo tuyến đường (Route-based Code Splitting)"]
+        P1B["Phân nhóm Vendor Chunks độc lập (React, Query, Charts)"]
+        P1C["Kiểm soát nghiêm ngặt Initial JS Bundle &le; 180KB (gzip)"]
     end
 
     subgraph Phase2 ["CHẶNG 2: CRITICAL RENDERING PATH"]
-        P2A["Nạp trước font chữ hệ thống: link rel='preload' WOFF2"]:::step
-        P2B["Tối ưu hóa LCP Image: fetchpriority='high', explicit width/height"]:::step
-        P2C["Chống giật layout (CLS &le; 0.1) qua CSS aspect-ratio & Skeletons"]:::crit
+        P2A["Nạp trước font chữ hệ thống: link rel='preload' WOFF2"]
+        P2B["Tối ưu hóa LCP Image: fetchpriority='high', explicit width/height"]
+        P2C["Chống giật layout (CLS &le; 0.1) qua CSS aspect-ratio & Skeletons"]
     end
 
     subgraph Phase3 ["CHẶNG 3: RUNTIME DOM VIRTUALIZATION"]
-        P3A["Phát hiện danh sách/bảng vượt quá 100 phần tử"]:::step
-        P3B["Kích hoạt @tanstack/react-virtual: Chỉ render ~15-20 rows trong Viewport"]:::crit
-        P3C["Tái sử dụng DOM nodes (Recycling), giải phóng bộ nhớ RAM"]:::step
+        P3A["Phát hiện danh sách/bảng vượt quá 100 phần tử"]
+        P3B["Kích hoạt @tanstack/react-virtual: Chỉ render ~15-20 rows trong Viewport"]
+        P3C["Tái sử dụng DOM nodes (Recycling), giải phóng bộ nhớ RAM"]
     end
 
     subgraph Phase4 ["CHẶNG 4: INTERACTION & MAIN THREAD SCHEDULING"]
-        P4A["Debounce inputs tìm kiếm &ge; 300ms"]:::step
-        P4B["Bẻ nhỏ Long Tasks (> 50ms) qua scheduler.yield() / requestAnimationFrame"]:::step
-        P4C["Phản hồi tương tác tức thì: INP &le; 200ms"]:::crit
+        P4A["Debounce inputs tìm kiếm &ge; 300ms"]
+        P4B["Bẻ nhỏ Long Tasks (> 50ms) qua scheduler.yield() / requestAnimationFrame"]
+        P4C["Phản hồi tương tác tức thì: INP &le; 200ms"]
     end
 
     START --> Phase1 --> Phase2 --> Phase3 --> Phase4

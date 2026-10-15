@@ -53,32 +53,27 @@ Triết lý cốt lõi của kỹ thuật phát hành doanh nghiệp:
 
 ```mermaid
 flowchart TD
-    classDef devNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef gateNode fill:#0f172a,stroke:#f59e0b,stroke-width:1.5px,color:#fef3c7,rx:6,ry:6;
-    classDef buildNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef prodNode fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-
     subgraph CI_PIPELINE ["1. ĐƯỜNG ỐNG CI / CD (GITHUB ACTIONS QUALITY GATES)"]
         direction TB
-        G1["<b>Gate 1: Static Code Inspection</b><br/>ESLint + Prettier + Type-Check (tsc --noEmit)"]:::gateNode
-        G2["<b>Gate 2: Automated Testing & A11y</b><br/>Vitest (Coverage >= 80%) + Axe Core Accessibility"]:::gateNode
-        G3["<b>Gate 3: Dependency Security Audit</b><br/>npm audit --audit-level=high (Zero High/Critical)"]:::gateNode
-        G4["<b>Gate 4: Bundle Budget Enforcement</b><br/>Kiểm soát Vendor Chunks <= 250KB"]:::gateNode
+        G1["<b>Gate 1: Static Code Inspection</b><br/>ESLint + Prettier + Type-Check (tsc --noEmit)"]
+        G2["<b>Gate 2: Automated Testing & A11y</b><br/>Vitest (Coverage >= 80%) + Axe Core Accessibility"]
+        G3["<b>Gate 3: Dependency Security Audit</b><br/>npm audit --audit-level=high (Zero High/Critical)"]
+        G4["<b>Gate 4: Bundle Budget Enforcement</b><br/>Kiểm soát Vendor Chunks <= 250KB"]
         G1 --> G2 --> G3 --> G4
     end
 
     subgraph DOCKER_BUILD ["2. ĐÓNG GÓI DOCKER MULTI-STAGE (BUILD ONCE)"]
         direction TB
-        STAGE1["<b>Stage 1: Node.js 20 Builder</b><br/>• npm ci (frozen lockfile)<br/>• Zod Schema Env Verification<br/>• vite build (Sinh /dist có hash nội dung)"]:::buildNode
-        STAGE2["<b>Stage 2: Nginx Alpine Runner</b><br/>• Chỉ copy thư mục /dist<br/>• Nạp cấu hình nginx.conf chuẩn<br/>• Kích thước Image tối ưu (< 30MB)"]:::buildNode
+        STAGE1["<b>Stage 1: Node.js 20 Builder</b><br/>• npm ci (frozen lockfile)<br/>• Zod Schema Env Verification<br/>• vite build (Sinh /dist có hash nội dung)"]
+        STAGE2["<b>Stage 2: Nginx Alpine Runner</b><br/>• Chỉ copy thư mục /dist<br/>• Nạp cấu hình nginx.conf chuẩn<br/>• Kích thước Image tối ưu (< 30MB)"]
         STAGE1 --> STAGE2
     end
 
     subgraph RUNTIME_DEPLOY ["3. KHỞI CHẠY ĐA MÔI TRƯỜNG & PHỤC VỤ (SERVE & CACHE)"]
         direction TB
-        ENTRY["<b>Entrypoint Shell Script</b><br/>Tiêm biến môi trường container vào<br/>window.__RUNTIME_CONFIG__"]:::devNode
-        NGINX_SRV["<b>Nginx Web Server</b><br/>• SPA Fallback (try_files)<br/>• Gzip Compression (text/css/js)<br/>• Healthcheck Endpoint (/healthz)"]:::prodNode
-        CACHE_RULES["<b>Phân Định Bộ Đệm (Cache-Busting)</b><br/>• index.html ➔ no-cache, no-store<br/>• /assets/* ➔ max-age=31536000, immutable"]:::prodNode
+        ENTRY["<b>Entrypoint Shell Script</b><br/>Tiêm biến môi trường container vào<br/>window.__RUNTIME_CONFIG__"]
+        NGINX_SRV["<b>Nginx Web Server</b><br/>• SPA Fallback (try_files)<br/>• Gzip Compression (text/css/js)<br/>• Healthcheck Endpoint (/healthz)"]
+        CACHE_RULES["<b>Phân Định Bộ Đệm (Cache-Busting)</b><br/>• index.html ➔ no-cache, no-store<br/>• /assets/* ➔ max-age=31536000, immutable"]
         ENTRY --> NGINX_SRV --> CACHE_RULES
     end
 

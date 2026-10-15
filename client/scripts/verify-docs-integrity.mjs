@@ -40,38 +40,46 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   ],
   '01-architecture-and-structure.md': [
     'Bulletproof React', 'Co-location', 'Rule of Three',
-    'Component Anatomy', 'React.lazy', 'Circular Dependencies'
+    'Component Anatomy', 'React.lazy', 'Circular Dependencies',
+    'Monorepo', 'Modular Monolith', 'Static Assets'
   ],
   '02-state-management.md': [
     'TkDodo', 'TanStack Query', 'queryKeys', 'Zustand',
-    'useSearchParams', 'Derived State', 'Payment Flow'
+    'useSearchParams', 'Derived State', 'Payment Flow',
+    'BroadcastChannel', 'IndexedDB', 'Race Condition'
   ],
   '03-coding-standards.md': [
-    '19 Tiêu chuẩn', 'rogym-convention-exempt', 'Line-preserving Masking',
-    'Baseline Snapshot', 'Primitive Boundary'
+    '22 Tiêu chuẩn', 'rogym-convention-exempt', 'Line-preserving Masking',
+    'Baseline Snapshot', 'Primitive Boundary', 'AbortController', 'UTC', 'RFC 9457'
   ],
   '04-component-patterns.md': [
     'Compound Components', 'Container / Presentational',
-    'Error Boundaries', 'as prop', 'Controlled'
+    'Error Boundaries', 'as prop', 'Controlled',
+    'asChild', 'useControllableState', 'Stacking Context', 'Focus Trap', 'z-index'
   ],
   '05-forms-and-validation.md': [
     'Bộ Ba Primitives', 'FormField', 'SubmitButton',
-    'On-input', 'Zod', 'React Hook Form'
+    'On-input', 'Zod', 'React Hook Form',
+    'Wizard', 'useFieldArray', 'sessionStorage', 'debounce'
   ],
   '06-styling-and-design-tokens.md': [
     '100% HEX', '--rogym-', 'token-values.ts', 'BEM',
-    'Z-Index', 'Mobile-first', 'LINE LIFF'
+    'Z-Index', 'Mobile-first', 'LINE LIFF',
+    'Brand Namespacing', 'FOUC', 'Container Queries'
   ],
   '07-testing-and-quality-assurance.md': [
     'Vitest 2.1', 'Testing Library', 'Accessible Queries',
-    'Mocking Boundaries', 'findBy', 'Definition of Done'
+    'Mocking Boundaries', 'findBy', 'Definition of Done',
+    'MSW', 'Playwright', 'Visual Regression'
   ],
   '08-semantic-design-system.md': [
     'Trụ cột S1', 'Trụ cột S2', 'Trụ cột S3', 'Trụ cột S4',
-    'SEM-TOKEN-', 'color-mix', 'primitive.css', 'semantic.css'
+    'SEM-TOKEN-', 'color-mix', 'primitive.css', 'semantic.css',
+    'Archetype', 'Storybook'
   ],
   '09-accessibility.md': [
-    'W3C WAI-ARIA APG', 'vitest-axe', 'SEM-A11Y-', '44', 'Contrast'
+    'W3C WAI-ARIA APG', 'vitest-axe', 'SEM-A11Y-', '44', 'Contrast',
+    'A11Y-', 'prefers-reduced-motion', 'Widget'
   ],
   '10-frontend-security-and-auth.md': [
     'OWASP', 'SEC-', 'DOMPurify', 'CSP', 'PII'

@@ -57,42 +57,38 @@ mindmap
 
 ```mermaid
 flowchart TD
-    classDef hubNode fill:#0f172a,stroke:#06c384,stroke-width:2.5px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-    classDef existNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef newNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#fef3c7,rx:6,ry:6;
-    classDef qaNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
 
-    HUB["MASTER HUB PORTAL<br/>client/FRONTEND_CONVENTIONS.md"]:::hubNode
+    HUB["MASTER HUB PORTAL<br/>client/FRONTEND_CONVENTIONS.md"]
 
     subgraph CoreFoundations ["NHÓM 1: KIẾN TRÚC & NỀN TẢNG CỐT LÕI"]
         direction TB
-        S01["<b>docs/01-ARCH & STRUCTURE</b><br/>Modular Monolith, Co-location,<br/>Rule of Three & Asset Pipeline"]:::existNode
-        S02["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>BroadcastChannel & Persistent Cache"]:::existNode
-        S03["<b>docs/03-CODING STANDARDS</b><br/>TypeScript Strict, AbortController,<br/>UTC Discipline & Primitive Boundary"]:::existNode
-        S04["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Headless UI,<br/>Portal Stacking & Error Boundary"]:::existNode
+        S01["<b>docs/01-ARCH & STRUCTURE</b><br/>Modular Monolith, Co-location,<br/>Rule of Three & Asset Pipeline"]
+        S02["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>BroadcastChannel & Persistent Cache"]
+        S03["<b>docs/03-CODING STANDARDS</b><br/>TypeScript Strict, AbortController,<br/>UTC Discipline & Primitive Boundary"]
+        S04["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Headless UI,<br/>Portal Stacking & Error Boundary"]
     end
 
     subgraph DesignAndInterface ["NHÓM 2: GIAO DIỆN, DESIGN SYSTEM & TƯƠNG TÁC"]
         direction TB
-        S05["<b>docs/05-FORMS & VALIDATION</b><br/>Bộ ba Primitive, Wizard Form,<br/>Dynamic useFieldArray & Async Zod"]:::existNode
-        S06["<b>docs/06-STYLING & TOKENS</b><br/>Tokens trung tính 100% HEX,<br/>Dark Mode chống FOUC, @container"]:::existNode
-        S08["<b>docs/08-SEMANTIC DESIGN</b><br/>Trụ cột S1-S4, CVA Multi-axis,<br/>Storybook Catalog & SEM-* Rules"]:::existNode
-        S09["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, WCAG 2.2 AA,<br/>Widget Navigation & Reduced Motion"]:::existNode
+        S05["<b>docs/05-FORMS & VALIDATION</b><br/>Bộ ba Primitive, Wizard Form,<br/>Dynamic useFieldArray & Async Zod"]
+        S06["<b>docs/06-STYLING & TOKENS</b><br/>Tokens trung tính 100% HEX,<br/>Dark Mode chống FOUC, @container"]
+        S08["<b>docs/08-SEMANTIC DESIGN</b><br/>Trụ cột S1-S4, CVA Multi-axis,<br/>Storybook Catalog & SEM-* Rules"]
+        S09["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, WCAG 2.2 AA,<br/>Widget Navigation & Reduced Motion"]
     end
 
     subgraph EnterpriseOps ["NHÓM 3: VẬN HÀNH DOANH NGHIỆP THỰC CHIẾN"]
         direction TB
-        S10["<b>docs/10-SECURITY & AUTH</b><br/>OWASP Top 10, CSP, HttpOnly Cookie,<br/>Token Rotation & PII Masking"]:::newNode
-        S11["<b>docs/11-PERFORMANCE & VITALS</b><br/>Core Web Vitals, Bundle Budget,<br/>Code-splitting & Virtualization"]:::newNode
-        S12["<b>docs/12-OBSERVABILITY & LOGS</b><br/>Sentry/Datadog, RUM Metrics,<br/>Trace Context & Privacy Scrubbing"]:::newNode
-        S13["<b>docs/13-API CONTRACT & OFFLINE</b><br/>Contract Code-gen, RFC 7807 Errors,<br/>Exponential Backoff & MSW"]:::newNode
-        S14["<b>docs/14-I18N & LOCALIZATION</b><br/>Zero Hardcoded String, i18next,<br/>Intl API & Logical RTL Layout"]:::newNode
-        S15["<b>docs/15-DEVOPS & RELEASE</b><br/>Zod Env Schema, Docker Nginx SPA,<br/>Cache-Busting & Feature Flags"]:::newNode
+        S10["<b>docs/10-SECURITY & AUTH</b><br/>OWASP Top 10, CSP, HttpOnly Cookie,<br/>Token Rotation & PII Masking"]
+        S11["<b>docs/11-PERFORMANCE & VITALS</b><br/>Core Web Vitals, Bundle Budget,<br/>Code-splitting & Virtualization"]
+        S12["<b>docs/12-OBSERVABILITY & LOGS</b><br/>Sentry/Datadog, RUM Metrics,<br/>Trace Context & Privacy Scrubbing"]
+        S13["<b>docs/13-API CONTRACT & OFFLINE</b><br/>Contract Code-gen, RFC 7807 Errors,<br/>Exponential Backoff & MSW"]
+        S14["<b>docs/14-I18N & LOCALIZATION</b><br/>Zero Hardcoded String, i18next,<br/>Intl API & Logical RTL Layout"]
+        S15["<b>docs/15-DEVOPS & RELEASE</b><br/>Zod Env Schema, Docker Nginx SPA,<br/>Cache-Busting & Feature Flags"]
     end
 
     subgraph QualityAssurance ["NHÓM 4: ĐẢM BẢO CHẤT LƯỢNG & KIỂM THỬ"]
         direction TB
-        S07["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp 4 tầng: Vitest, RTL,<br/>MSW, Playwright & Visual Regression"]:::qaNode
+        S07["<b>docs/07-TESTING & QA</b><br/>Kim tự tháp 4 tầng: Vitest, RTL,<br/>MSW, Playwright & Visual Regression"]
     end
 
     HUB --> CoreFoundations
@@ -143,15 +139,13 @@ Nhằm đảm bảo tính đồng bộ, dễ đọc, dễ hiểu, dễ áp dụn
 
 ```mermaid
 flowchart TD
-    classDef step fill:#1e293b,stroke:#06c384,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef gate fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
 
-    P1["<b>1. HEADER METADATA & REFERENCES</b><br/>Phiên bản 8.0, Cổng chính & Tham chiếu quốc tế"]:::step
-    P2["<b>2. TRIẾT LÝ & SƠ ĐỒ TƯ DUY</b><br/>Lý do tồn tại, Rủi ro vi phạm & Sơ đồ Mermaid"]:::step
-    P3["<b>3. ĐẶC TẢ KỸ THUẬT CHI TIẾT</b><br/>Toàn bộ nguyên lý, bảng mã quy chuẩn định lượng"]:::step
-    P4["<b>4. THỰC CHIẾN DO'S & DON'TS</b><br/>Code Before/After, Bảng Anti-Patterns & Case Studies"]:::step
-    P5["<b>5. ÁNH XẠ TOOLING KIỂM TOÁN CI</b><br/>Liên kết công cụ kiểm toán tĩnh, ESLint & CI Gate"]:::step
-    P6["<b>6. BẢNG CHECKLIST ĐỊNH LƯỢNG PR</b><br/>Review Gate: Mã tiêu chí, Lệnh CLI & Trọng tài duyệt PR"]:::gate
+    P1["<b>1. HEADER METADATA & REFERENCES</b><br/>Phiên bản 8.0, Cổng chính & Tham chiếu quốc tế"]
+    P2["<b>2. TRIẾT LÝ & SƠ ĐỒ TƯ DUY</b><br/>Lý do tồn tại, Rủi ro vi phạm & Sơ đồ Mermaid"]
+    P3["<b>3. ĐẶC TẢ KỸ THUẬT CHI TIẾT</b><br/>Toàn bộ nguyên lý, bảng mã quy chuẩn định lượng"]
+    P4["<b>4. THỰC CHIẾN DO'S & DON'TS</b><br/>Code Before/After, Bảng Anti-Patterns & Case Studies"]
+    P5["<b>5. ÁNH XẠ TOOLING KIỂM TOÁN CI</b><br/>Liên kết công cụ kiểm toán tĩnh, ESLint & CI Gate"]
+    P6["<b>6. BẢNG CHECKLIST ĐỊNH LƯỢNG PR</b><br/>Review Gate: Mã tiêu chí, Lệnh CLI & Trọng tài duyệt PR"]
 
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
@@ -171,44 +165,40 @@ Nhằm đảm bảo hiệu suất tiếp thu cao nhất, các kỹ sư nên lự
 
 ```mermaid
 flowchart TD
-    classDef onbNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef featNode fill:#1e293b,stroke:#06c384,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef leadNode fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef opsNode fill:#1e293b,stroke:#8b5cf6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
 
     subgraph T1 ["1. ONBOARDING (Kỹ sư mới)"]
         direction TB
-        O0["FRONTEND_CONVENTIONS"]:::onbNode
-        O1["01-Architecture & Structure"]:::onbNode
-        O2["03-Coding Standards"]:::onbNode
-        O3["06-Styling & Tokens"]:::onbNode
+        O0["FRONTEND_CONVENTIONS"]
+        O1["01-Architecture & Structure"]
+        O2["03-Coding Standards"]
+        O3["06-Styling & Tokens"]
         O0 --> O1 --> O2 --> O3
     end
 
     subgraph T2 ["2. FEATURE DEV (Phát triển)"]
         direction TB
-        F0["FRONTEND_CONVENTIONS"]:::featNode
-        F1["02-State Management"]:::featNode
-        F2["04-Component Patterns"]:::featNode
-        F3["05-Forms & Validation"]:::featNode
+        F0["FRONTEND_CONVENTIONS"]
+        F1["02-State Management"]
+        F2["04-Component Patterns"]
+        F3["05-Forms & Validation"]
         F0 --> F1 --> F2 --> F3
     end
 
     subgraph T3 ["3. TECH LEAD / REVIEWER / QA"]
         direction TB
-        L0["FRONTEND_CONVENTIONS"]:::leadNode
-        L1["03-Coding Standards (19 Rules)"]:::leadNode
-        L2["07-Testing & QA (12 DoD)"]:::leadNode
-        L3["Tooling Audit CLI"]:::leadNode
+        L0["FRONTEND_CONVENTIONS"]
+        L1["03-Coding Standards (19 Rules)"]
+        L2["07-Testing & QA (12 DoD)"]
+        L3["Tooling Audit CLI"]
         L0 --> L1 --> L2 --> L3
     end
 
     subgraph T4 ["4. SECOPS & DEVOPS RELEASE"]
         direction TB
-        P0["FRONTEND_CONVENTIONS"]:::opsNode
-        P1["10-Security & Auth"]:::opsNode
-        P2["15-Release & DevOps"]:::opsNode
-        P3["12-Observability & Logs"]:::opsNode
+        P0["FRONTEND_CONVENTIONS"]
+        P1["10-Security & Auth"]
+        P2["15-Release & DevOps"]
+        P3["12-Observability & Logs"]
         P0 --> P1 --> P2 --> P3
     end
 ```

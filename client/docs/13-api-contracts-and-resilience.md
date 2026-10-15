@@ -49,31 +49,26 @@ Cây quyết định xử lý vòng đời một API Call được đặc tả n
 
 ```mermaid
 flowchart TD
-    classDef reqNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef errNode fill:#7f1d1d,stroke:#ef4444,stroke-width:1.5px,color:#fee2e2,rx:6,ry:6;
-    classDef okNode fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#dcfce7,rx:6,ry:6;
-    classDef retryNode fill:#3b1e08,stroke:#f59e0b,stroke-width:2px,color:#fef3c7,rx:6,ry:6;
-
-    START["KHỞI TẠO API REQUEST<br/>Gắn AbortController.signal & Timeout"]:::reqNode
+    START["KHỞI TẠO API REQUEST<br/>Gắn AbortController.signal & Timeout"]
 
     UNMOUNT{"Component Unmount<br/>hoặc người dùng hủy?"}
     START --> UNMOUNT
 
-    UNMOUNT -- Có --> ABORT["HỦY NGAY LẬP TỨC<br/>controller.abort() ➔ Tiết kiệm mạng"]:::errNode
-    UNMOUNT -- Không --> DISPATCH["Phát HTTP Request qua Axios Client"]:::reqNode
+    UNMOUNT -- Có --> ABORT["HỦY NGAY LẬP TỨC<br/>controller.abort() ➔ Tiết kiệm mạng"]
+    UNMOUNT -- Không --> DISPATCH["Phát HTTP Request qua Axios Client"]
 
     RESULT{"Kết quả phản hồi HTTP Status?"}
     DISPATCH --> RESULT
 
-    RESULT -- 2xx Thành công --> DTO["Xác thực Schema Zod / DTO Parser<br/>➔ Cập nhật State & Query Cache"]:::okNode
-    RESULT -- 4xx Lỗi nghiệp vụ --> RFC["Bóc tách lỗi chuẩn RFC 7807<br/>(title, detail, invalidParams)<br/>➔ Ánh xạ lỗi vào Form Field"]:::errNode
+    RESULT -- 2xx Thành công --> DTO["Xác thực Schema Zod / DTO Parser<br/>➔ Cập nhật State & Query Cache"]
+    RESULT -- 4xx Lỗi nghiệp vụ --> RFC["Bóc tách lỗi chuẩn RFC 7807<br/>(title, detail, invalidParams)<br/>➔ Ánh xạ lỗi vào Form Field"]
     RESULT -- 502/503/504 hoặc Mất mạng --> RETRY_CHECK{"Số lần thử lại &le; 3?"}
 
-    RETRY_CHECK -- Còn lượt --> BACKOFF["Thuật toán Exponential Backoff<br/>với Full Jitter ngẫu nhiên<br/>delay = random() * min(30s, base * 2^attempt)"]:::retryNode --> DISPATCH
+    RETRY_CHECK -- Còn lượt --> BACKOFF["Thuật toán Exponential Backoff<br/>với Full Jitter ngẫu nhiên<br/>delay = random() * min(30s, base * 2^attempt)"] --> DISPATCH
     RETRY_CHECK -- Hết lượt --> OFFLINE_CHECK{"Trạng thái mạng online?"}
 
-    OFFLINE_CHECK -- Đang Offline --> QUEUE["Xếp vào TanStack Offline Queue<br/>(Lưu mutation chờ kết nối lại)"]:::retryNode
-    OFFLINE_CHECK -- Đang Online --> NOTIFY["Báo lỗi hệ thống tạm thời<br/>Hiển thị nút 'Thử lại thủ công'"]:::errNode
+    OFFLINE_CHECK -- Đang Offline --> QUEUE["Xếp vào TanStack Offline Queue<br/>(Lưu mutation chờ kết nối lại)"]
+    OFFLINE_CHECK -- Đang Online --> NOTIFY["Báo lỗi hệ thống tạm thời<br/>Hiển thị nút 'Thử lại thủ công'"]
 ```
 
 ---

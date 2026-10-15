@@ -53,29 +53,25 @@ Kiến trúc viễn đo và nhật ký được tổ chức theo **Mô Hình X�
 
 ```mermaid
 flowchart TD
-    classDef clientNode fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc,rx:6,ry:6;
-    classDef filterNode fill:#3b1e08,stroke:#f59e0b,stroke-width:2px,color:#fef3c7,rx:6,ry:6;
-    classDef destNode fill:#0f172a,stroke:#06c384,stroke-width:2px,color:#ffffff,font-weight:bold,rx:8,ry:8;
-
     subgraph EventSources ["1. NGUỒN PHÁT SINH SỰ KIỆN TẠI CLIENT"]
-        E1["React Error Boundary<br/>(Render Exceptions)"]:::clientNode
-        E2["Window Global Handlers<br/>(unhandledrejection / error)"]:::clientNode
-        E3["Enterprise Logger Calls<br/>(logger.info / logger.error)"]:::clientNode
-        E4["Outgoing HTTP API Calls<br/>(Axios Request Interceptor)"]:::clientNode
+        E1["React Error Boundary<br/>(Render Exceptions)"]
+        E2["Window Global Handlers<br/>(unhandledrejection / error)"]
+        E3["Enterprise Logger Calls<br/>(logger.info / logger.error)"]
+        E4["Outgoing HTTP API Calls<br/>(Axios Request Interceptor)"]
     end
 
     subgraph EnrichmentLayer ["2. LÀM GIÀU NGỮ CẢNH & TRACE CONTEXT"]
-        CTX1["Sinh W3C Trace Context Header:<br/>traceparent: 00-traceId-spanId-01"]:::clientNode
-        CTX2["Gắn Metadata an toàn:<br/>release, env, route, role"]:::clientNode
+        CTX1["Sinh W3C Trace Context Header:<br/>traceparent: 00-traceId-spanId-01"]
+        CTX2["Gắn Metadata an toàn:<br/>release, env, route, role"]
     end
 
     subgraph ScrubbingGate ["3. CHỐT CHẶN BẢO VỆ DỮ LIỆU RIÊNG TƯ (PII GATE)"]
-        SCRUB["<b>PII & Secrets Scrubbing Engine</b><br/>Lọc bỏ Passwords, Bearer Tokens,<br/>Số CCCD, Số thẻ ngân hàng"]:::filterNode
+        SCRUB["<b>PII & Secrets Scrubbing Engine</b><br/>Lọc bỏ Passwords, Bearer Tokens,<br/>Số CCCD, Số thẻ ngân hàng"]
     end
 
     subgraph Dispatcher ["4. ĐIỀU PHỐI ĐA TẦNG HYBRID DISPATCHER"]
-        D_DEV["<b>Local Dev Console</b><br/>In màu, stacktrace, timestamp"]:::destNode
-        D_PROD["<b>Sentry / APM Server</b><br/>Errors, Breadcrumbs, RUM Vitals"]:::destNode
+        D_DEV["<b>Local Dev Console</b><br/>In màu, stacktrace, timestamp"]
+        D_PROD["<b>Sentry / APM Server</b><br/>Errors, Breadcrumbs, RUM Vitals"]
     end
 
     EventSources --> EnrichmentLayer --> ScrubbingGate

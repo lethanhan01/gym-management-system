@@ -394,23 +394,23 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
 ### BATCH 3: NÂNG CẤP & TRỪU TƯỢNG HÓA 9 CHUYÊN ĐỀ HIỆN HỮU (01 – 09)
 > **Mục tiêu:** Khử bỏ tính ghép nối hẹp (Tight Coupling), nâng cấp lên mô hình 2 tầng (Core Spec + Case Study), và bổ sung toàn bộ các khoảng trống kỹ thuật đã nhận diện trong Bảng Khoảng Cách ở Phần I.
 
-- [ ] **Task 3.1: Nâng cấp Chuyên Đề 01 ([`01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md))**
+- [x] **Task 3.1: Nâng cấp Chuyên Đề 01 ([`01-architecture-and-structure.md`](../../client/docs/01-architecture-and-structure.md))**
   - Mở rộng kiến trúc Monorepo vs Modular Monolith (quy chuẩn chia sẻ code giữa các ứng dụng bằng pnpm workspaces / Turborepo).
   - Chuẩn hóa quản lý Static Assets (SVG Sprites vs React SVG Component, định dạng WebP/AVIF).
   - Bổ sung quy định đặt tên file an toàn cho cả môi trường Linux CI lẫn Windows local dev (case-sensitive linting).
-- [ ] **Task 3.2: Nâng cấp Chuyên Đề 02 ([`02-state-management.md`](../../client/docs/02-state-management.md))**
+- [x] **Task 3.2: Nâng cấp Chuyên Đề 02 ([`02-state-management.md`](../../client/docs/02-state-management.md))**
   - Bổ sung quy chuẩn đồng bộ state giữa các trình duyệt tabs qua `BroadcastChannel` và Storage Events.
   - Chuẩn hóa lưu trữ Persistent Cache với IndexedDB cho các tác vụ tải dữ liệu nặng.
   - Ma trận giải quyết Race Conditions và Optimistic Updates trong kết nối mạng yếu hoặc không ổn định.
-- [ ] **Task 3.3: Nâng cấp Chuyên Đề 03 ([`03-coding-standards.md`](../../client/docs/03-coding-standards.md))**
+- [x] **Task 3.3: Nâng cấp Chuyên Đề 03 ([`03-coding-standards.md`](../../client/docs/03-coding-standards.md))**
   - Bổ sung quy chuẩn bắt buộc `AbortController` cho các hàm async kéo dài hoặc tìm kiếm tức thì.
   - Chuẩn hóa kỷ luật lưu trữ thời gian UTC trên Server và hiển thị qua `Intl.DateTimeFormat`.
   - Chuẩn hóa Domain Error Hierarchy (`DomainError`, `ValidationError`, `NetworkError`).
-- [ ] **Task 3.4: Nâng cấp Chuyên Đề 04 ([`04-component-patterns.md`](../../client/docs/04-component-patterns.md))**
+- [x] **Task 3.4: Nâng cấp Chuyên Đề 04 ([`04-component-patterns.md`](../../client/docs/04-component-patterns.md))**
   - Tích hợp nguyên lý Headless UI Primitives (Radix UI / Floating UI / React Aria).
   - Chuẩn hóa quy tắc đồng bộ Controlled vs Uncontrolled Props (`value` + `onChange` vs `defaultValue`).
   - Chuẩn hóa kiến trúc Portal, Focus Trap, Escape Lock và thang Z-Index Scale chuẩn doanh nghiệp.
-- [ ] **Task 3.5: Nâng cấp Chuyên Đề 05 ([`05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md))**
+- [x] **Task 3.5: Nâng cấp Chuyên Đề 05 ([`05-forms-and-validation.md`](../../client/docs/05-forms-and-validation.md))**
   - Bổ sung quy chuẩn cho Biểu mẫu Wizard nhiều bước (Multi-step Form) và lưu trữ bản nháp (Draft lưu trữ LocalStorage/SessionStorage).
   - Hướng dẫn quản trị mảng trường động (`useFieldArray`) cho hóa đơn/bảng biểu dữ liệu lồng nhau.
   - Cơ chế xác thực bất đồng bộ (Async validation với debounce kiểm tra trùng lặp email/username).

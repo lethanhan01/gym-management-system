@@ -1,54 +1,63 @@
-# Chuyên Đề 04: React Component Design Patterns Nâng Cao
+# Chuyên Đề 04: React Component Design Patterns Nâng Cao (Enterprise Component Architecture & Headless Patterns)
 
-> **Dự án:** RoGym Management System  
-> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Mục lục tài liệu](./README.md)  
-> **Phiên bản:** 7.0 (Enterprise Quality Standard — V1.2.0 Water-Tight)  
-> **Số lượng quy chuẩn cốt lõi:** 19 Coding Standards (Đồng bộ toàn diện hệ thống)  
+> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
+> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
+> **Cơ sở tham chiếu quốc tế:**  
+> - [W3C WAI-ARIA Authoring Practices Guide (APG) - Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/)  
+> - [Radix UI Primitives - Composition & Slot Pattern (asChild)](https://www.radix-ui.com/primitives/docs/guides/composition)  
+> - [Floating UI - Positioning & Stacking Context](https://floating-ui.com/)  
+> - [MDN Web Docs - The Stacking Context](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context)  
+> - [React.dev - Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Áp dụng cho:** Toàn bộ UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
-> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory)
+> **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Kiến Trúc Component RoGym](#1-tuyên-ngôn-triết-lý-kiến-trúc-component-rogym)
+1. [Tuyên Ngôn Triết Lý Kiến Trúc Component Doanh Nghiệp](#1-tuyên-ngôn-triết-lý-kiến-trúc-component-doanh-nghiệp)
 2. [Pattern 1: Compound Components (Thành Phần Phức Hợp)](#2-pattern-1-compound-components-thành-phần-phức-hợp)
 3. [Pattern 2: Container / Presentational Pattern (Phân Tách Điều Phối & Hiển Thị)](#3-pattern-2-container--presentational-pattern-phân-tách-điều-phối--hiển-thị)
 4. [Pattern 3: Multi-level Error Boundaries (Phân Tầng Bắt Lỗi 3 Cấp)](#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp)
 5. [Pattern 4: Polymorphic Component Pattern (Thành Phần Đa Hình với `as` Prop)](#5-pattern-4-polymorphic-component-pattern-thành-phần-đa-hình-với-as-prop)
-6. [Pattern 5: Controlled vs Uncontrolled Primitive Wrappers](#6-pattern-5-controlled-vs-uncontrolled-primitive-wrappers)
-7. [Pattern 6: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)](#7-pattern-6-biến-thể-cva--phân-tách-variant-vs-tone-sem-props-001-sem-props-002-sem-props-003)
-8. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#8-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-9. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#9-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
-10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+6. [Pattern 5: Headless UI Primitives & Composable Slot Pattern (`asChild`)](#6-pattern-5-headless-ui-primitives--composable-slot-pattern-aschild)
+7. [Pattern 6: Nâng Cấp Đồng Bộ Controlled vs Uncontrolled State (`useControllableState`)](#7-pattern-6-nâng-cấp-đồng-bộ-controlled-vs-uncontrolled-state-usecontrollablestate)
+8. [Pattern 7: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)](#8-pattern-7-biến-thể-cva--phân-tách-variant-vs-tone-sem-props-001-sem-props-002-sem-props-003)
+9. [Pattern 8: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-8-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap--thang-5-tầng-z-index)
+10. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#10-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
+11. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#11-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
+12. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#12-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Kiến Trúc Component RoGym
+## 1. Tuyên Ngôn Triết Lý Kiến Trúc Component Doanh Nghiệp
 
-Giao diện Single Page Application (SPA) của RoGym được xây dựng dựa trên 4 nguyên tắc cốt lõi:
+Giao diện Single Page Application (SPA) doanh nghiệp được xây dựng dựa trên 5 nguyên tắc cốt lõi:
 
 ```mermaid
 flowchart TD
-    classDef pBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef cBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
-    subgraph Pillars ["4 Trụ Cột Thiết Kế Component RoGym"]
-        P1["1. Composability (Tính Lắp Ghép)"]:::pBox
-        P2["2. Predictability (Tính Dự Đoán)"]:::pBox
-        P3["3. Semantic Fidelity (Độ Chuẩn Ngữ Nghĩa)"]:::pBox
-        P4["4. Fault Isolation (Cách Ly Sự Cố)"]:::pBox
+    subgraph Pillars ["5 Trụ Cột Thiết Kế Component Doanh Nghiệp"]
+        P1["1. Composability (Tính Lắp Ghép)"]
+        P2["2. Predictability (Tính Dự Đoán)"]
+        P3["3. Semantic Fidelity (Độ Chuẩn Ngữ Nghĩa)"]
+        P4["4. Inversion of Control (Đảo Ngược Điều Khiển)"]
+        P5["5. Fault & Stacking Isolation (Cách Ly Sự Cố & Xếp Tầng)"]
     end
 
-    P1 --> C1["Compound Components"]:::cBox
-    P2 --> C2["Container / Presentational"]:::cBox
-    P3 --> C3["Polymorphic as Prop"]:::cBox
-    P4 --> C4["Multi-level Error Boundaries"]:::cBox
+    P1 --> C1["Compound Components"]
+    P2 --> C2["Container / Presentational & useControllableState"]
+    P3 --> C3["Polymorphic as Prop & Strict HTML"]
+    P4 --> C4["Headless UI & Slot asChild"]
+    P5 --> C5["Multi-level Error Boundaries & Portal Stacking"]
 ```
 
 1. **Composability (Tính Lắp Ghép)**: Ưu tiên thiết kế các khối giao diện nhỏ, độc lập và có khả năng ghép nối linh hoạt thay vì xây dựng các component "toàn năng" (God Components) phụ thuộc vào hàng chục cờ boolean props.
 2. **Predictability (Tính Dự Đoán)**: Component chỉ nhận dữ liệu và phát sinh hành vi thông qua hợp đồng props rõ ràng, không ẩn giấu side-effects hoặc ép buộc consumers phải tuân theo cấu trúc DOM cứng nhắc.
 3. **Semantic Fidelity (Độ Chuẩn Ngữ Nghĩa)**: 100% component cấp cao phải tuân thủ Tháp Ngữ Nghĩa (Semantic Hierarchy) quy định tại [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md); cấm triệt để việc lạm dụng thẻ native tương tác (`<button>`, `<form>`) hoặc các thẻ nonsemantic (`<div>`, `<span>`) thiếu chú thích ngoại lệ.
-4. **Fault Isolation (Cách Ly Sự Cố)**: Lỗi runtime của một widget phụ (ví dụ biểu đồ thể lực hoặc danh sách thông báo realtime) tuyệt đối không được phép làm sập toàn bộ ứng dụng hay toàn trang nghiệp vụ.
+4. **Inversion of Control (Đảo Ngược Điều Khiển)**: Tách rời hoàn toàn trạng thái và hành vi khả năng tiếp cận (Accessibility APG) khỏi giao diện thị giác thông qua Headless UI và Slot Pattern (`asChild`).
+5. **Fault & Stacking Isolation (Cách Ly Sự Cố & Xếp Tầng)**: Lỗi runtime của một widget phụ tuyệt đối không được làm sập ứng dụng; đồng thời các thành phần overlay (Modal, Popover, Toast) bắt buộc phải thoát khỏi hạn chế Stacking Context của cha qua Portal.
 
 ---
 
@@ -373,17 +382,14 @@ Trong một ứng dụng phức tạp, lỗi runtime có thể xảy ra ở nhi�
 
 ```mermaid
 flowchart TD
-    classDef err1 fill:#1e293b,stroke:#ef4444,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef err2 fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef err3 fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
     subgraph ErrorHierarchy ["MULTI-LEVEL ERROR BOUNDARIES (PHÂN TẦNG BẮT LỖI 3 CẤP)"]
         direction TB
-        E1["<b>CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)</b><br/>Bọc quanh toàn bộ React App (<code>src/components/shared/ErrorBoundary.tsx</code>)<br/>[Chức năng] Bắt lỗi sập fatal, cung cấp nút 'Tải lại trang' &amp; 'Về trang chủ'"]:::err1
+        E1["<b>CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)</b><br/>Bọc quanh toàn bộ React App (<code>src/components/shared/ErrorBoundary.tsx</code>)<br/>[Chức năng] Bắt lỗi sập fatal, cung cấp nút 'Tải lại trang' &amp; 'Về trang chủ'"]
         
-        E2["<b>CẤP 2: ROUTE-LEVEL ERROR BOUNDARY (Layout-preserved Fallback)</b><br/>Bọc từng màn hình bên trong Outlet (giữ nguyên Topbar &amp; Sidebar)<br/>[Chức năng] Khi 1 trang crash, người dùng vẫn bấm menu chuyển trang khác được"]:::err2
+        E2["<b>CẤP 2: ROUTE-LEVEL ERROR BOUNDARY (Layout-preserved Fallback)</b><br/>Bọc từng màn hình bên trong Outlet (giữ nguyên Topbar &amp; Sidebar)<br/>[Chức năng] Khi 1 trang crash, người dùng vẫn bấm menu chuyển trang khác được"]
         
-        E3["<b>CẤP 3: WIDGET-LEVEL ERROR BOUNDARY (Isolated Fallback Card)</b><br/>Bọc từng Widget độc lập (Biometric Chart, Realtime Feed)<br/>[Chức năng] Kết hợp <code>&lt;QueryErrorResetBoundary&gt;</code> để retry riêng widget bị hỏng"]:::err3
+        E3["<b>CẤP 3: WIDGET-LEVEL ERROR BOUNDARY (Isolated Fallback Card)</b><br/>Bọc từng Widget độc lập (Biometric Chart, Realtime Feed)<br/>[Chức năng] Kết hợp <code>&lt;QueryErrorResetBoundary&gt;</code> để retry riêng widget bị hỏng"]
 
         E1 -- "Không bắt được ở widget/route" --> E2
         E2 -- "Cô lập cục bộ cấp widget" --> E3
@@ -531,88 +537,346 @@ export const PolymorphicSection = forwardRef(
   }
 )
 PolymorphicSection.displayName = 'PolymorphicSection'
+
+### 5.4. Ranh Giới Phân Định: Khi Nào Dùng `as` Prop vs Khi Nào Dùng `asChild` (Dual Strategy)
+
+Trong kiến trúc Component Doanh Nghiệp, chúng ta áp dụng **Chiến Lược Song Hành (Dual Strategy)** rõ ràng:
+
+| Tiêu Chí | Polymorphic `as` Prop | Composable Slot Pattern (`asChild`) |
+| :--- | :--- | :--- |
+| **Phạm vi áp dụng** | **Cấu trúc & Bố cục ngữ nghĩa:** `Box`, `Card as="section"`, `Text as="h2"`, `Heading as="h1"`. | **Hành vi & Tương tác phức tạp:** `Button asChild`, `ModalTrigger asChild`, `DropdownItem asChild`. |
+| **DOM Tree** | Render trực tiếp thẻ HTML chỉ định bởi prop `as`. | **Không sinh thẻ bao bọc (0 wrapper)**: Ghép trực tiếp props và hành vi vào con trực tiếp. |
+| **Tích hợp Router** | Yêu cầu ép kiểu phức tạp khi kết hợp với `<Link to="...">` từ React Router. | Hoàn hảo: `<Button asChild><Link to="/dashboard">Tổng quan</Link></Button>`. |
+| **Độ phức tạp TypeScript** | Yêu cầu Generic Types phức tạp (`PolymorphicComponentProps`). | Tinh gọn: Chỉ cần nhận `asChild?: boolean` và chuyển tiếp cho `Slot`. |
 ```
 
 ---
 
-## 6. Pattern 5: Controlled vs Uncontrolled Primitive Wrappers
+## 6. Pattern 5: Headless UI Primitives & Composable Slot Pattern (`asChild`)
 
-### 6.1. Hợp đồng Đồng Bộ Hai Chế Độ
-Tất cả các Input primitives trong RoGym (`Input`, `Select`, `Textarea`, `Checkbox`, `Switch`) bắt buộc phải hỗ trợ trơn tru cả hai chế độ:
-1. **Controlled Mode (Có kiểm soát)**: Quản lý bởi React State qua cặp props `value` và `onChange`.
-2. **Uncontrolled Mode (Không kiểm soát)**: Quản lý bởi DOM nội bộ qua `defaultValue` kết hợp `ref` chuyển tiếp.
+### 6.1. Bản Chất Đảo Ngược Quyền Điều Khiển (Inversion of Control - IoC)
+Khi xây dựng thư viện UI doanh nghiệp mở rộng, một sai lầm phổ biến là ép buộc component phải sở hữu cả logic tương tác lẫn thẻ DOM kết xuất thị giác. Ví dụ, component `<Button>` luôn render ra thẻ `<button>`, khiến cho việc tích hợp với thư viện điều hướng (như `Link` của React Router) dẫn đến hai tình huống sai lầm:
+1. Render lồng thẻ: `<button><Link to="...">Điều hướng</Link></button>` $\rightarrow$ Vi phạm nghiêm trọng chuẩn W3C HTML (thẻ interactive lồng thẻ interactive).
+2. Tạo ra biến thể component phân mảnh: `<ButtonLink>`, `<ButtonAnchor>`, `<ButtonNav>` $\rightarrow$ Bùng nổ mã nguồn và khó bảo trì đồng bộ.
 
-### 6.2. Kỹ Thuật Tránh Lỗi "Component is changing an uncontrolled input to be controlled"
-Lỗi phổ biến nhất trong React xảy ra khi `value` ban đầu là `undefined`, sau đó API trả về dữ liệu và gán thành string:
+**Giải pháp:** Áp dụng nguyên lý **Inversion of Control (IoC)** thông qua kiến trúc **Composable Slot Pattern (`asChild`)**: Component cấp cao cung cấp toàn bộ styles, biến thể CVA, hành vi sự kiện, trạng thái tương tác và thuộc tính khả năng tiếp cận (ARIA attributes), nhưng nhường quyền quyết định thẻ DOM kết xuất cho phần tử con trực tiếp.
+
+```mermaid
+flowchart LR
+
+    subgraph Consumer_Code ["Mã Nguồn Sử Dụng"]
+        Btn["&lt;Button asChild variant='primary'&gt;<br/>  &lt;Link to='/dashboard'&gt;Tổng quan&lt;/Link&gt;<br/>&lt;/Button&gt;"]
+    end
+
+    subgraph Slot_Engine ["Cơ Chế Slot Engine"]
+        MergeProps["1. Merge Event Handlers (onClick)<br/>2. Merge ClassNames (cn)<br/>3. Forward Refs (composeRefs)<br/>4. Transfer ARIA Attributes"]
+    end
+
+    subgraph Output_DOM ["Kết Quả DOM Thực Tế (0 Wrapper)"]
+        A_DOM["&lt;a href='/dashboard' class='btn-primary...'/&gt;"]
+    end
+
+    Btn --> MergeProps --> A_DOM
+```
+
+### 6.2. Cơ Chế Hoạt Động Của Slot & Slottable
+Cơ chế Slot thực hiện các nhiệm vụ hòa trộn (merging) tự động:
+1. **ClassName Merging:** Kết hợp `className` của cha và con thông qua hàm tiện ích `cn()` (Tailwind Merge + clsx).
+2. **Event Handler Chaining:** Nếu cả cha và con đều có handler (ví dụ `onClick`), handler của con sẽ chạy trước; nếu con không gọi `event.defaultPrevented`, handler của cha sẽ chạy tiếp.
+3. **Ref Composition:** Kết hợp `ref` được chuyển tiếp từ ngoài vào component cha với `ref` gắn sẵn trên component con thông qua helper `composeRefs`.
+4. **Zero-DOM Wrapper:** Hoàn toàn không tạo thêm bất kỳ thẻ `<div>` hay `<span>` nào bao bọc bên ngoài.
+
+### 6.3. Code Blueprint: Triển Khai Slot Primitive Type-Safe Không Dùng any
 
 ```tsx
-// ✅ DO: Đảm bảo fallback giá trị rỗng để duy trì trạng thái Controlled nhất quán
-import { forwardRef, type InputHTMLAttributes } from 'react'
+// src/components/ui/Slot/Slot.tsx
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-export interface SafeInputProps extends InputHTMLAttributes<HTMLInputElement> {
-  error?: string
+export type AsChildProps<DefaultElementProps> =
+  | ({ asChild?: false } & DefaultElementProps)
+  | { asChild: true; children: React.ReactNode }
+
+/**
+ * Kết hợp nhiều ref thành một callback ref duy nhất
+ */
+export function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
+  return (node: T) => {
+    refs.forEach((ref) => {
+      if (typeof ref === 'function') {
+        ref(node)
+      } else if (ref !== null && ref !== undefined) {
+        ;(ref as React.MutableRefObject<T>).current = node
+      }
+    })
+  }
 }
 
-export const SafeInput = forwardRef<HTMLInputElement, SafeInputProps>(
-  ({ value, defaultValue, error, className, ...props }, ref) => {
-    // Nếu có prop value, luôn đảm bảo giá trị không bao giờ là undefined để tránh warning React
-    const isControlled = value !== undefined
-    const resolvedValue = isControlled ? (value ?? '') : undefined
+/**
+ * Kết hợp hai event handlers sao cho handler của con chạy trước
+ */
+export function composeEventHandlers<E extends React.SyntheticEvent>(
+  originalHandler?: (event: E) => void,
+  ourHandler?: (event: E) => void,
+  { checkForDefaultPrevented = true } = {}
+) {
+  return function handleEvent(event: E) {
+    originalHandler?.(event)
+    if (!checkForDefaultPrevented || !event.defaultPrevented) {
+      return ourHandler?.(event)
+    }
+  }
+}
+
+export interface SlotProps extends React.HTMLAttributes<HTMLElement> {
+  children?: React.ReactNode
+}
+
+export const Slot = React.forwardRef<HTMLElement, SlotProps>((props, forwardedRef) => {
+  const { children, ...slotProps } = props
+
+  if (!React.isValidElement(children)) {
+    return null
+  }
+
+  const childProps = children.props as Record<string, unknown>
+  const childRef = (children as unknown as { ref?: React.Ref<HTMLElement> }).ref
+
+  // Hòa trộn các thuộc tính và sự kiện
+  const mergedProps: Record<string, unknown> = {
+    ...slotProps,
+    ...childProps,
+    className: cn(slotProps.className, childProps.className as string | undefined),
+  }
+
+  // Hòa trộn onClick nếu cả hai cùng định nghĩa
+  if (slotProps.onClick || childProps.onClick) {
+    mergedProps.onClick = composeEventHandlers(
+      childProps.onClick as React.MouseEventHandler<HTMLElement> | undefined,
+      slotProps.onClick as React.MouseEventHandler<HTMLElement> | undefined
+    )
+  }
+
+  return React.cloneElement(children, {
+    ...mergedProps,
+    ref: forwardedRef ? composeRefs(forwardedRef, childRef) : childRef,
+  } as React.Attributes & Record<string, unknown>)
+})
+Slot.displayName = 'Slot'
+```
+
+### 6.4. Áp Dụng Slot Pattern Vào Component `<Button>` Chuẩn Mực
+
+```tsx
+// src/components/ui/Button/Button.tsx
+import * as React from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { Slot } from './Slot'
+import { cn } from '@/lib/utils'
+
+export const buttonVariants = cva(
+  'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-[var(--rogym-teal)] text-black hover:bg-[var(--rogym-teal-hover)]',
+        secondary: 'bg-[var(--rogym-bg-elevated)] text-white hover:bg-[var(--rogym-border-subtle)]',
+        outline: 'border border-[var(--rogym-border-teal-dim)] text-white hover:border-[var(--rogym-teal)]',
+        ghost: 'text-white hover:bg-white/5',
+      },
+      size: {
+        sm: 'h-8 px-3 rounded-lg text-xs gap-1.5',
+        md: 'h-10 px-4 rounded-xl text-sm gap-2',
+        lg: 'h-12 px-6 rounded-xl text-base gap-2.5',
+        icon: 'h-10 w-10 rounded-xl p-0',
+      },
+    },
+    defaultVariants: {
+      variant: 'primary',
+      size: 'md',
+    },
+  }
+)
+
+export interface ButtonBaseProps extends VariantProps<typeof buttonVariants> {
+  asChild?: boolean
+  loading?: boolean
+}
+
+export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & ButtonBaseProps
+
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, loading = false, disabled, children, ...props }, ref) => {
+    const Component = asChild ? Slot : 'button'
+    const isActuallyDisabled = disabled || loading
 
     return (
-      <input
+      <Component
         ref={ref}
-        value={resolvedValue}
-        defaultValue={defaultValue}
-        className={cn(
-          'w-full rounded-xl border bg-[var(--rogym-bg-elevated)] px-4 py-2.5 text-sm text-white transition-colors',
-          'focus:border-[var(--rogym-teal)] focus:outline-none focus:ring-1 focus:ring-[var(--rogym-teal)]',
-          error ? 'border-[var(--rogym-error)]' : 'border-[var(--rogym-border-white-dim)]',
-          className
-        )}
-        aria-invalid={Boolean(error)}
+        type={asChild ? undefined : 'button'}
+        disabled={asChild ? undefined : isActuallyDisabled}
+        aria-disabled={isActuallyDisabled ? true : undefined}
+        className={cn(buttonVariants({ variant, size }), className)}
         {...props}
-      />
+      >
+        {children}
+      </Component>
     )
   }
 )
-SafeInput.displayName = 'SafeInput'
+Button.displayName = 'Button'
 ```
 
 ---
 
-## 7. Pattern 6: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)
+## 7. Pattern 6: Nâng Cấp Đồng Bộ Controlled vs Uncontrolled State (`useControllableState`)
 
-### 7.1. Bản chất & Triết lý phân tách Trục Trực quan vs Ngữ nghĩa
+### 7.1. Hợp Đồng Hai Chế Độ & Vấn Nạn Split-Brain State
+Trong React, một UI Primitive chất lượng doanh nghiệp (`Tabs`, `Accordion`, `Input`, `Dialog`, `ToggleSwitch`) cần phục vụ hai nhóm đối tượng:
+1. **Uncontrolled Consumer:** Cần tính tiện dụng cao ("Drop-in and works"), chỉ định trạng thái ban đầu qua `defaultValue` hoặc `defaultOpen` và để component tự quản lý state nội bộ.
+2. **Controlled Consumer:** Cần kiểm soát chặt chẽ trạng thái từ bên ngoài (đồng bộ vào URL Query Params qua `useSearchParams`, quản lý bởi React Hook Form hoặc Global Zustand Store) thông qua cặp props `value` và `onChange` (hoặc `open` và `onOpenChange`).
+
+**Vấn nạn Split-Brain State:** Nếu lập trình viên sao chép prop vào state cục bộ bằng `useState(props.value)` mà không có cơ chế đồng bộ, khi prop bên ngoài thay đổi, state nội bộ sẽ không phản ánh đúng, dẫn tới hiện tượng phân rã trạng thái (split-brain).
+
+### 7.2. Fallback Cơ Bản `value ?? ''` Cho Form Inputs
+Đối với các trường nhập liệu văn bản (`<input>`, `<textarea>`), lỗi phổ biến là khởi đầu với `value = undefined` khi dữ liệu API chưa tải xong, sau đó gán chuỗi khi API phản hồi. React sẽ ném cảnh báo nghiêm trọng: *"A component is changing an uncontrolled input to be controlled"*.
+
+```tsx
+// ✅ DO: Duy trì hợp đồng Controlled nhất quán bằng toán tử Nullish Coalescing
+const isControlled = value !== undefined
+const resolvedValue = isControlled ? (value ?? '') : undefined
+```
+
+### 7.3. Hook Mẫu Doanh Nghiệp `useControllableState`
+Đối với các primitives phức hợp có trạng thái phức tạp (như vị trí active tab, danh sách item đang mở trong accordion, trạng thái mở đóng modal), chúng ta chuẩn hóa hook `useControllableState`:
+
+```tsx
+// src/hooks/useControllableState.ts
+import { useCallback, useRef, useState, useEffect } from 'react'
+
+export interface UseControllableStateParams<T> {
+  value?: T
+  defaultValue?: T | (() => T)
+  onChange?: (value: T) => void
+}
+
+/**
+ * Quản trị trạng thái kép: Tự động phân giải giữa Controlled và Uncontrolled mode
+ * Đảm bảo 0 split-brain và hiệu năng render tối ưu.
+ */
+export function useControllableState<T>({
+  value: valueProp,
+  defaultValue,
+  onChange = () => {},
+}: UseControllableStateParams<T>): [T, (nextValue: T | ((prev: T) => T)) => void] {
+  const isControlled = valueProp !== undefined
+  const [internalState, setInternalState] = useState<T>(defaultValue as T)
+
+  // Lưu trữ callback onChange trong ref để tránh re-render không cần thiết
+  const onChangeRef = useRef(onChange)
+  useEffect(() => {
+    onChangeRef.current = onChange
+  }, [onChange])
+
+  // Giá trị hiện hành được ưu tiên từ controlled prop
+  const currentVal = isControlled ? (valueProp as T) : internalState
+
+  const setValue = useCallback(
+    (nextValue: T | ((prev: T) => T)) => {
+      const resolvedNextValue =
+        typeof nextValue === 'function'
+          ? (nextValue as (prev: T) => T)(currentVal)
+          : nextValue
+
+      if (!isControlled) {
+        setInternalState(resolvedNextValue)
+      }
+
+      if (resolvedNextValue !== currentVal) {
+        onChangeRef.current?.(resolvedNextValue)
+      }
+    },
+    [isControlled, currentVal]
+  )
+
+  return [currentVal, setValue]
+}
+```
+
+### 7.4. Case Study: Hệ Thống `Tabs` Hỗ Trợ Hoàn Hảo Cả Hai Chế Độ
+
+```tsx
+// src/components/ui/Tabs/Tabs.tsx
+import * as React from 'react'
+import { useControllableState } from '@/hooks/useControllableState'
+
+interface TabsContextValue {
+  selectedTab: string
+  onSelectTab: (value: string) => void
+}
+
+const TabsContext = React.createContext<TabsContextValue | null>(null)
+
+export interface TabsProps {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  children: React.ReactNode
+  className?: string
+}
+
+export function Tabs({
+  value,
+  defaultValue = '',
+  onValueChange,
+  children,
+  className,
+}: TabsProps) {
+  const [selectedTab, setSelectedTab] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  })
+
+  return (
+    <TabsContext.Provider value={{ selectedTab, onSelectTab: setSelectedTab }}>
+      <div className={className}>{children}</div>
+    </TabsContext.Provider>
+  )
+}
+```
+
+---
+
+## 8. Pattern 7: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)
+
+### 8.1. Bản chất & Triết lý phân tách Trục Trực quan vs Ngữ nghĩa
 Khi xây dựng UI Primitives trong hệ thống có quy mô lớn, sai lầm phổ biến là nhồi nhét màu sắc ngữ nghĩa và hình thái layout vào chung một prop `variant` (ví dụ `variant="danger-outline"` hay `variant="primary-compact"`). Cách tiếp cận này dẫn tới bùng nổ tổ hợp biến thể (combinatorial explosion) và phá vỡ hợp đồng ngữ nghĩa của Design System.
 
 RoGym chuẩn hóa kiến trúc biến thể component dựa trên 4 trục độc lập sử dụng `class-variance-authority` (CVA):
 
 ```mermaid
 flowchart LR
-    classDef axisBox fill:#1e293b,stroke:#06c384,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
-    classDef semBox fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc,rx:6,ry:6;
 
     subgraph CVA_Axes ["4 Trục Biến Thể Độc Lập"]
-        A1["Layout / Shape: variant<br/>(default | outline | ghost)"]:::axisBox
-        A2["Semantic Meaning: tone<br/>(success | warning | danger | info | neutral | accent)"]:::semBox
-        A3["Visual Weight: emphasis<br/>(solid | subtle | outline)"]:::axisBox
-        A4["Physical Scale: size<br/>(sm | md | lg)"]:::axisBox
+        A1["Layout / Shape: variant<br/>(default | outline | ghost)"]
+        A2["Semantic Meaning: tone<br/>(success | warning | danger | info | neutral | accent)"]
+        A3["Visual Weight: emphasis<br/>(solid | subtle | outline)"]
+        A4["Physical Scale: size<br/>(sm | md | lg)"]
     end
 
     A1 & A2 & A3 & A4 --> CVA["Class Variance Authority (CVA)<br/>Tự động ghép nối class ngữ nghĩa"]
 ```
 
-### 7.2. Quy chuẩn Semantic Props tương ứng
+### 8.2. Quy chuẩn Semantic Props tương ứng
 
 | Mã Quy Tắc | Tên Quy Tắc | Trạng Thái | Mô Tả & Ràng Buộc Kỹ Thuật |
 | :---: | :--- | :---: | :--- |
-| `SEM-PROPS-001` | **Hợp Đồng CVA Đa Trục** | `Planned` | 100% UI Primitives có biến thể bắt buộc triển khai qua CVA, tách bạch các trục `variant`, `tone`, `emphasis`, `size` tại `src/lib/variants.ts`. |
-| `SEM-PROPS-002` | **Cấm Prop Màu Tự Do** | `Planned` | Cấm định nghĩa hoặc truyền các props dạng `color`, `bgColor`, `textColor` nhận mã màu hoặc class tùy ý; mọi màu sắc phải bắt nguồn từ `tone` hoặc semantic tokens. |
-| `SEM-PROPS-003` | **Chuẩn Hóa Union Tone** | `Planned` | Prop `tone` bắt buộc dùng tập hợp chuẩn: `'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral' \| 'accent'`. Cấm dùng `error` (thay bằng `danger`) hoặc chuỗi tự do. |
+| `SEM-PROPS-001` | **Hợp Đồng CVA Đa Trục** | `Mandatory` | 100% UI Primitives có biến thể bắt buộc triển khai qua CVA, tách bạch các trục `variant`, `tone`, `emphasis`, `size` tại `src/lib/variants.ts`. |
+| `SEM-PROPS-002` | **Cấm Prop Màu Tự Do** | `Mandatory` | Cấm định nghĩa hoặc truyền các props dạng `color`, `bgColor`, `textColor` nhận mã màu hoặc class tùy ý; mọi màu sắc phải bắt nguồn từ `tone` hoặc semantic tokens. |
+| `SEM-PROPS-003` | **Chuẩn Hóa Union Tone** | `Mandatory` | Prop `tone` bắt buộc dùng tập hợp chuẩn: `'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral' \| 'accent'`. Cấm dùng `error` (thay bằng `danger`) hoặc chuỗi tự do. |
 
-### 7.3. Mẫu triển khai chuẩn doanh nghiệp với CVA
+### 8.3. Mẫu triển khai chuẩn doanh nghiệp với CVA
 
 ```tsx
 // src/components/ui/Badge/Badge.tsx
@@ -621,8 +885,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 export const badgeVariants = cva(
-  // Base classes: cấu trúc, layout, typography, transiton, focus
-  'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]',
+  'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)]',
   {
     variants: {
       tone: {
@@ -647,28 +910,28 @@ export const badgeVariants = cva(
     // Compound variants phối hợp tone và emphasis qua Semantic Tokens
     compoundVariants: [
       // Solid emphasis
-      { tone: 'neutral', emphasis: 'solid', class: 'bg-[var(--color-bg-neutral-solid)] text-[var(--color-text-on-neutral-solid)]' },
-      { tone: 'success', emphasis: 'solid', class: 'bg-[var(--color-status-success-solid)] text-[var(--color-text-on-success-solid)]' },
-      { tone: 'danger', emphasis: 'solid', class: 'bg-[var(--color-status-danger-solid)] text-[var(--color-text-on-danger-solid)]' },
-      { tone: 'warning', emphasis: 'solid', class: 'bg-[var(--color-status-warning-solid)] text-[var(--color-text-on-warning-solid)]' },
-      { tone: 'info', emphasis: 'solid', class: 'bg-[var(--color-status-info-solid)] text-[var(--color-text-on-info-solid)]' },
-      { tone: 'accent', emphasis: 'solid', class: 'bg-[var(--color-brand-accent-solid)] text-[var(--color-text-on-accent-solid)]' },
+      { tone: 'neutral', emphasis: 'solid', class: 'bg-[var(--rogym-bg-neutral-solid)] text-[var(--rogym-text-on-neutral-solid)]' },
+      { tone: 'success', emphasis: 'solid', class: 'bg-[var(--rogym-status-success-solid)] text-black font-semibold' },
+      { tone: 'danger', emphasis: 'solid', class: 'bg-[var(--rogym-status-danger-solid)] text-white' },
+      { tone: 'warning', emphasis: 'solid', class: 'bg-[var(--rogym-status-warning-solid)] text-black' },
+      { tone: 'info', emphasis: 'solid', class: 'bg-[var(--rogym-status-info-solid)] text-white' },
+      { tone: 'accent', emphasis: 'solid', class: 'bg-[var(--rogym-teal)] text-black' },
 
       // Subtle emphasis
-      { tone: 'neutral', emphasis: 'subtle', class: 'bg-[var(--color-bg-neutral-subtle)] text-[var(--color-text-neutral-subtle)]' },
-      { tone: 'success', emphasis: 'subtle', class: 'bg-[var(--color-status-success-subtle)] text-[var(--color-text-success-subtle)]' },
-      { tone: 'danger', emphasis: 'subtle', class: 'bg-[var(--color-status-danger-subtle)] text-[var(--color-text-danger-subtle)]' },
-      { tone: 'warning', emphasis: 'subtle', class: 'bg-[var(--color-status-warning-subtle)] text-[var(--color-text-warning-subtle)]' },
-      { tone: 'info', emphasis: 'subtle', class: 'bg-[var(--color-status-info-subtle)] text-[var(--color-text-info-subtle)]' },
-      { tone: 'accent', emphasis: 'subtle', class: 'bg-[var(--color-brand-accent-subtle)] text-[var(--color-text-accent-subtle)]' },
+      { tone: 'neutral', emphasis: 'subtle', class: 'bg-white/10 text-white/80' },
+      { tone: 'success', emphasis: 'subtle', class: 'bg-emerald-500/15 text-emerald-400' },
+      { tone: 'danger', emphasis: 'subtle', class: 'bg-red-500/15 text-red-400' },
+      { tone: 'warning', emphasis: 'subtle', class: 'bg-amber-500/15 text-amber-400' },
+      { tone: 'info', emphasis: 'subtle', class: 'bg-cyan-500/15 text-cyan-400' },
+      { tone: 'accent', emphasis: 'subtle', class: 'bg-[var(--rogym-teal-dim)] text-[var(--rogym-teal)]' },
 
       // Outline emphasis
-      { tone: 'neutral', emphasis: 'outline', class: 'border-[var(--color-border-neutral)] text-[var(--color-text-neutral)]' },
-      { tone: 'success', emphasis: 'outline', class: 'border-[var(--color-status-success-border)] text-[var(--color-text-success)]' },
-      { tone: 'danger', emphasis: 'outline', class: 'border-[var(--color-status-danger-border)] text-[var(--color-text-danger)]' },
-      { tone: 'warning', emphasis: 'outline', class: 'border-[var(--color-status-warning-border)] text-[var(--color-text-warning)]' },
-      { tone: 'info', emphasis: 'outline', class: 'border-[var(--color-status-info-border)] text-[var(--color-text-info)]' },
-      { tone: 'accent', emphasis: 'outline', class: 'border-[var(--color-brand-accent-border)] text-[var(--color-text-accent)]' },
+      { tone: 'neutral', emphasis: 'outline', class: 'border-white/20 text-white/80' },
+      { tone: 'success', emphasis: 'outline', class: 'border-emerald-500/30 text-emerald-400' },
+      { tone: 'danger', emphasis: 'outline', class: 'border-red-500/30 text-red-400' },
+      { tone: 'warning', emphasis: 'outline', class: 'border-amber-500/30 text-amber-400' },
+      { tone: 'info', emphasis: 'outline', class: 'border-cyan-500/30 text-cyan-400' },
+      { tone: 'accent', emphasis: 'outline', class: 'border-[var(--rogym-teal)] text-[var(--rogym-teal)]' },
     ],
     defaultVariants: {
       tone: 'neutral',
@@ -698,7 +961,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 Badge.displayName = 'Badge'
 ```
 
-### 7.4. Do & Don't khi thiết kế Props Component
+### 8.4. Do & Don't Khi Thiết Kế Props Component
 
 ```tsx
 // ❌ DON'T: Gộp màu sắc vào variant hoặc nhận mã màu/class tùy ý (Vi phạm SEM-PROPS-001, SEM-PROPS-002, SEM-PROPS-003)
@@ -712,47 +975,217 @@ Badge.displayName = 'Badge'
 
 ---
 
-## 8. Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
+## 9. Pattern 8: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)
+
+### 9.1. Bản Chất Stacking Context & Hiện Tượng Overlays Bị Cắt Khuất
+Một trong những lỗi hiển thị giao diện dai dẳng nhất là hiện tượng các thành phần overlay (Modal, Dialog, Dropdown, Tooltip, Drawer) bị che khuất hoặc bị cắt xén (clipping) bởi các phần tử cha.
+
+**Nguyên nhân kỹ thuật:** Theo đặc tả CSS, một phần tử sẽ tạo ra một **Stacking Context độc lập** nếu nó sở hữu một trong các thuộc tính sau:
+- `position: fixed` hoặc `position: sticky`.
+- `opacity` nhỏ hơn 1.
+- `transform`, `filter`, `perspective`, hoặc `clip-path` khác `none`.
+- `contain: paint` hoặc `contain: layout`.
+
+Khi một Stacking Context con được hình thành bên trong một khối cha có `overflow: hidden`, toàn bộ các phần tử bên trong khối con đó — cho dù được gán `z-index: 9999` hay `position: fixed` — đều **bị giới hạn trong không gian tọa độ và kích thước của khối cha**, không thể nổi lên trên toàn bộ trang màn hình.
+
+### 9.2. Chuẩn Hóa Portal Kết Xuất Vào `#portal-root`
+Để cách ly hoàn toàn khỏi Stacking Context cục bộ của các component cha, 100% overlay và dialog bắt buộc phải được kết xuất qua `createPortal` vào một container độc lập nằm trực tiếp dưới thẻ `<body>`:
+
+```tsx
+// src/components/ui/Portal/Portal.tsx
+import * as React from 'react'
+import { createPortal } from 'react-dom'
+
+export interface PortalProps {
+  children: React.ReactNode
+  containerId?: string
+}
+
+export function Portal({ children, containerId = 'portal-root' }: PortalProps) {
+  const [mounted, setMounted] = React.useState(false)
+  const containerRef = React.useRef<HTMLElement | null>(null)
+
+  React.useEffect(() => {
+    setMounted(true)
+    let container = document.getElementById(containerId)
+    if (!container) {
+      container = document.createElement('div')
+      container.id = containerId
+      document.body.appendChild(container)
+    }
+    containerRef.current = container
+
+    return () => {
+      // Cleanup nếu container rỗng sau khi unmount
+      if (container && container.childNodes.length === 0 && container.parentNode) {
+        container.parentNode.removeChild(container)
+      }
+    }
+  }, [containerId])
+
+  if (!mounted || !containerRef.current) {
+    return null
+  }
+
+  return createPortal(children, containerRef.current)
+}
+```
+
+### 9.3. Kiến Trúc Focus Trap, Phím Escape & Body Scroll Lock
+Theo chuẩn tiếp cận quốc tế W3C WAI-ARIA APG cho Modal Dialog, mọi cửa sổ phương thức bắt buộc phải thỏa mãn 4 tiêu chí tương tác bàn phím:
+1. **Focus Trap tuần hoàn:** Khi người dùng nhấn phím `Tab`, tiêu điểm chỉ di chuyển tuần hoàn bên trong Modal giữa các phần tử tương tác (`<button>`, `<input>`, `<a>`). Khi đến phần tử cuối cùng, nhấn `Tab` sẽ quay lại phần tử đầu tiên; nhấn `Shift + Tab` tại phần tử đầu tiên sẽ nhảy về phần tử cuối cùng.
+2. **Đóng bằng phím Escape:** Nhấn phím `Escape` sẽ đóng ngay lập tức Modal và hủy bỏ tác vụ.
+3. **Hoàn trả tiêu điểm (Focus Return):** Khi Modal đóng, tiêu điểm bàn phím phải tự động quay trở về nút kích hoạt ban đầu (trigger element), giúp người dùng khiếm thị hoặc điều hướng bằng bàn phím không bị mất dấu vị trí trên trang.
+4. **Khóa cuộn trang nền (Body Scroll Lock):** Khi Modal hiển thị, thẻ `document.body` được gán `overflow: hidden` để ngăn ngừa thanh cuộn trang chính bị cuộn ngầm khi người dùng lăn chuột.
+
+```tsx
+// src/hooks/useFocusTrap.ts
+import { useEffect, useRef } from 'react'
+
+export function useFocusTrap(active: boolean, onClose?: () => void) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const previousActiveElement = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (!active) return
+
+    // Lưu lại phần tử đang giữ focus trước khi mở modal
+    previousActiveElement.current = document.activeElement as HTMLElement
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const container = containerRef.current
+    if (!container) return
+
+    // Tìm tất cả các phần tử có khả năng nhận focus
+    const focusableElements = container.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+
+    if (focusableElements.length > 0) {
+      focusableElements[0].focus()
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && onClose) {
+        e.preventDefault()
+        onClose()
+        return
+      }
+
+      if (e.key !== 'Tab' || focusableElements.length === 0) return
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+
+      if (e.shiftKey) {
+        if (document.activeElement === firstElement) {
+          e.preventDefault()
+          lastElement.focus()
+        }
+      } else {
+        if (document.activeElement === lastElement) {
+          e.preventDefault()
+          firstElement.focus()
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = originalOverflow
+      // Hoàn trả focus về phần tử kích hoạt ban đầu
+      previousActiveElement.current?.focus()
+    }
+  }, [active, onClose])
+
+  return containerRef
+}
+```
+
+### 9.4. Sơ Đồ Kiến Trúc Stacking Context & Thang 5 Tầng Z-Index
+
+```mermaid
+flowchart TD
+
+    L0["Tầng 0: Base Content (z-0)<br/>Page Layout, Cards, Tables, Forms, Text"]
+    L1["Tầng 1: Sticky Navigation (z-10)<br/>Top Navbar, Sidebar, Sticky Table Headers, Filter Bars"]
+    L2["Tầng 2: Inline Popups (z-20)<br/>Dropdown Menu, Popover, DatePicker, Tooltip"]
+    L3["Tầng 3: Modal Overlays (z-50)<br/>Dialog Backdrop, Modal Windows, Drawer Sheets (via Portal)"]
+    L4["Tầng 4: Global Notifications (z-100)<br/>Toast Notifications, Critical Network Alerts, Disconnect Banner"]
+
+    L0 --> L1 --> L2 --> L3 --> L4
+```
+
+### 9.5. Ma Trận Thang 5 Tầng Z-Index Chuẩn Doanh Nghiệp
+
+Nhằm loại bỏ hoàn toàn cuộc chiến `z-index` (Z-Index War) với các giá trị ma thuật tùy tiện (`z-[9999]`, `z-[100]`), toàn bộ codebase tuân thủ nghiêm ngặt **Thang 5 Tầng Định Lượng**:
+
+| Tầng Z-Index | Class Tailwind | Giá Trị CSS | Thành Phần UI Được Phép Sử Dụng | Hành Vi Xếp Chồng |
+| :---: | :---: | :---: | :--- | :--- |
+| **Tầng 0** | `z-0` | `0` | Nội dung trang bình thường, Card, Table, Grid, Form fields. | Luồng render mặc định của DOM. |
+| **Tầng 1** | `z-10` | `10` | Sticky Top Header, Sidebar navigation, Floating action button, Sticky table columns. | Nổi trên nội dung cuộn của trang. |
+| **Tầng 2** | `z-20` | `20` | Dropdown Menu, Combobox popover, Date/Time picker picker, Tooltip. | Nổi trên header/sidebar khi mở ra. |
+| **Tầng 3** | `z-50` | `50` | Modal Dialog, Drawer / Sheet, Confirm Dialog, Backdrop overlay. | **Bắt buộc dùng Portal**; che phủ toàn màn hình, khóa tiêu điểm. |
+| **Tầng 4** | `z-100` | `100` | Toast notifications (Sonner/Hot-toast), Global offline banner, Loading overlay toàn trang. | Luôn nổi trên cùng, hiển thị ngay cả khi Modal đang mở. |
+
+> [!CAUTION]
+> **Quy tắc chặn nghiêm ngặt (RULE: `NO_MAGIC_Z_INDEX`):** Cấm tuyệt đối việc sử dụng các class giá trị tùy tiện như `z-[9999]`, `z-[1000]`, `z-[80]`, `z-[999]`. Mọi vi phạm sẽ bị phát hiện tự động bởi công cụ kiểm toán tĩnh `audit-conventions.mjs`.
+
+---
+
+## 10. Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 
 | Tiêu Chí Kỹ Thuật | ❌ ANTI-PATTERN (CẤM HOÀN TOÀN) | ✅ RO-GYM CONVENTION (CHUẨN DOANH NGHIỆP) |
 | :--- | :--- | :--- |
 | **Cấu trúc Component** | Nhồi nhét toàn bộ UI, logic fetch API và 20 props cờ hiệu vào 1 file duy nhất (`GodComponent.tsx`). | Áp dụng Container / Presentational và Compound Components (`Card`, `Tabs`). |
+| **Lồng Ghép Interactive** | Lồng thẻ interactive vào nhau: `<button><Link to="...">Xem</Link></button>`. | Dùng Slot Pattern: `<Button asChild><Link to="...">Xem</Link></Button>`. |
 | **Chia sẻ Trạng thái** | Truyền props qua 4-5 tầng component trung gian (Prop Drilling). | Sử dụng React Context nội bộ có kiểm tra `useContext()` an toàn. |
-| **Xử lý Sự Cố Runtime** | Chỉ có 1 Error Boundary toàn cục ngoài cùng; 1 widget hỏng làm trắng toàn bộ màn hình người dùng. | Triển khai Multi-level Error Boundaries: App Shell ➔ Route-level ➔ Widget-level kèm `<QueryErrorResetBoundary>`. |
-| **Thẻ Ngữ Nghĩa HTML** | Ép buộc render thẻ `<div>` cố định trong UI component hoặc dùng `as: any`. | Triển khai Polymorphic Pattern với `as` prop type-safe qua generics. |
+| **Đồng Bộ State Kép** | Gán `useState(props.value)` gây chia rẽ trạng thái (split-brain). | Dùng hook `useControllableState({ value, defaultValue, onChange })`. |
+| **Xử lý Sự Cố Runtime** | Chỉ có 1 Error Boundary ngoài cùng; 1 widget lỗi làm trắng toàn bộ màn hình. | Multi-level Error Boundaries: App Shell ➔ Route-level ➔ Widget-level kèm `<QueryErrorResetBoundary>`. |
+| **Thẻ Ngữ Nghĩa HTML** | Ép buộc render thẻ `<div>` cố định trong UI component hoặc dùng `as: any`. | Triển khai Polymorphic Pattern với `as` prop type-safe qua generics cho containers. |
 | **Quản lý Form Input** | Đổi trạng thái từ uncontrolled (`value={undefined}`) sang controlled giữa chừng. | Đảm bảo `value ?? ''` để giữ vững hợp đồng Controlled nhất quán. |
 | **Phân Tách Biến Thể UI** | Gộp màu sắc vào `variant="green-btn"` hoặc truyền `color="#22c55e"` tự do. | Dùng CVA tách 4 trục: `variant`, `tone`, `emphasis`, `size` với Semantic Tokens. |
+| **Kết Xuất Overlays** | Đặt Modal/Popover trực tiếp trong cây DOM cha có `overflow: hidden`. | Kết xuất qua `<Portal>` vào `#portal-root` (fallback `document.body`). |
+| **Kiểm Soát Xếp Chồng** | Đua thứ hạng z-index bằng các giá trị ma thuật `z-[9999]`, `z-[100]`. | Tuân thủ tuyệt đối Thang 5 Tầng Z-Index: `z-0` ➔ `z-10` ➔ `z-20` ➔ `z-50` ➔ `z-100`. |
 
 ---
 
-## 9. Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR
+## 11. Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR
 
-Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc phải đối soát định lượng theo 9 tiêu chí kiểm tra:
+Mọi Pull Request bổ sung hoặc tái cấu trúc component bắt buộc phải đối soát định lượng theo 12 tiêu chí kiểm tra:
 
-| STT | Tiêu Chí Đánh Giá Pattern | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
+| STT | Tiêu Chí Đánh Giá Pattern | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Mức Độ |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **1** | **Tách Biệt Container / Presentational** | Tiêu chuẩn 19 | Container chịu trách nhiệm server state & routing; Presentational nhận 100% dữ liệu qua props. | Code Review kiến trúc component | Bắt buộc |
-| **2** | **Tháp Ngữ Nghĩa Semantic** | Tiêu chuẩn 01 | Toàn bộ view cấp cao dùng thẻ ngữ nghĩa (`<article>`, `<section>`, `<header>`, `<footer>`). | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
-| **3** | **Cấm Thẻ Native Tương Tác Trần** | Tiêu chuẩn 02 | Tuyệt đối không dùng `<button>`, `<form>` native ngoài UI Primitives. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
-| **4** | **Compound Context Guard** | Tiêu chuẩn 13 | Sub-components của Compound Pattern ném error rõ ràng khi dùng ngoài Provider (`useContext`). | Unit test context guard | Bắt buộc |
-| **5** | **Cách Ly Bắt Lỗi 3 Cấp** | Tiêu chuẩn 13 | Mọi widget độc lập (chart, floating chat, calendar) bọc trong `WidgetErrorBoundary`. | Code Review fault isolation | Bắt buộc |
-| **6** | **Type-Safe Polymorphic (`as` Prop)** | Tiêu chuẩn 11 | Định nghĩa polymorphic type an toàn qua generics; tuyệt đối không dùng `: any` hay `as any`. | `npm run type-check` | Bắt buộc |
-| **7** | **ForwardRef & DisplayName** | Tiêu chuẩn 15 | 100% UI primitives dùng `React.forwardRef` và gán `displayName` phục vụ React DevTools. | Code Review UI Primitives | Bắt buộc |
-| **8** | **Controlled Input Guard** | Tiêu chuẩn 10 | Bắt buộc gán fallback `value ?? ''` cho text inputs để ngăn ngừa cảnh báo uncontrolled sang controlled. | Component test suites | Bắt buộc |
-| **9** | **CVA Semantic Separation** | `SEM-PROPS-001..003` | Biến thể triển khai qua CVA với hợp đồng `tone`, `emphasis`, `size`; không nhận prop màu tự do. | `npm run type-check` & Snapshot test | Bắt buộc |
+| **1** | **Tách Biệt Container / Presentational** | Tiêu chuẩn 19 | Container chịu trách nhiệm server state & routing; Presentational nhận 100% dữ liệu qua props. | Code Review kiến trúc | `STRICT` |
+| **2** | **Tháp Ngữ Nghĩa Semantic** | Tiêu chuẩn 01 | Toàn bộ view cấp cao dùng thẻ ngữ nghĩa (`<article>`, `<section>`, `<header>`, `<footer>`). | `node client/scripts/audit-conventions.mjs` | `STRICT` |
+| **3** | **Cấm Thẻ Native Tương Tác Trần** | Tiêu chuẩn 02 | Tuyệt đối không dùng `<button>`, `<form>` native ngoài UI Primitives. | `node client/scripts/audit-conventions.mjs` | `STRICT` |
+| **4** | **Slot Pattern Cho Interactive Elements**| Tiêu chuẩn 02 | Nút liên kết hoặc trigger tùy biến dùng `<Button asChild>` kết hợp Router `<Link>`. | Code Review DOM inspect | `STRICT` |
+| **5** | **Đồng Bộ useControllableState** | Tiêu chuẩn 10 | Primitives có trạng thái (Tabs, Accordion, Modal) hỗ trợ cả controlled & uncontrolled mode. | Unit Test cả 2 chế độ | `STRICT` |
+| **6** | **Controlled Input Guard** | Tiêu chuẩn 10 | Bắt buộc gán fallback `value ?? ''` cho text inputs ngăn chặn cảnh báo uncontrolled sang controlled. | Component test suites | `STRICT` |
+| **7** | **Cách Ly Bắt Lỗi 3 Cấp** | Tiêu chuẩn 13 | Mọi widget độc lập (chart, floating chat, calendar) bọc trong `WidgetErrorBoundary`. | Code Review fault isolation | `STRICT` |
+| **8** | **Type-Safe Polymorphic (`as` Prop)** | Tiêu chuẩn 11 | Định nghĩa polymorphic type an toàn qua generics; tuyệt đối không dùng `: any` hay `as any`. | `npm run type-check` | `STRICT` |
+| **9** | **ForwardRef & DisplayName** | Tiêu chuẩn 15 | 100% UI primitives dùng `React.forwardRef` và gán `displayName` phục vụ React DevTools. | Code Review UI Primitives | `STRICT` |
+| **10**| **CVA Semantic Separation** | `SEM-PROPS-001..003` | Biến thể triển khai qua CVA với hợp đồng `tone`, `emphasis`, `size`; không nhận prop màu tự do. | `npm run type-check` | `STRICT` |
+| **11**| **Portal & Focus Trap Cho Overlays** | Tiêu chuẩn 12 | 100% Modal/Dialog kết xuất qua Portal, hỗ trợ bẫy phím Tab, phím Escape, focus return & scroll lock. | Vitest RTL a11y tests | `STRICT` |
+| **12**| **Tuân Thủ Thang 5 Tầng Z-Index** | `NO_MAGIC_Z_INDEX` | 100% z-index thuộc tập `{z-0, z-10, z-20, z-50, z-100}`; cấm tùy tiện `z-[9999]`. | `node client/scripts/audit-conventions.mjs` | `WARNING` |
 
 ---
 
-## 10. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
+## 12. Ánh Xạ Tooling Kiểm Toán CI & Static Rules
 
 Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các pattern thông qua script kiểm toán tĩnh:
 
-| Mã Rule | Tên Quy Tắc Kiểm Toán | Loại Vi Phạm | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
+| Mã Rule | Tên Quy Tắc Kiểm Toán | Mức Độ | Cơ Chế Kiểm Tra | Hành Động Khắc Phục Khi Bị Báo Lỗi |
 | :---: | :--- | :---: | :--- | :--- |
-| **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Button>`, `<SubmitButton>` hoặc `<ButtonLink>`. |
+| **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Button>`, `<SubmitButton>` hoặc `<Button asChild>`. |
 | **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` và `<span>` thiếu chú thích | Chuyển sang UI Primitives (`Card`, `Page`) hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
 | **RULE-15** | `FORWARD_REF_REQUIRED` | 🟡 **WARNING** | Kiểm tra xuất khẩu UI Primitives thiếu `forwardRef` | Bọc component bằng `React.forwardRef` và khai báo `Component.displayName`. |
 | **RULE-11** | `NO_EXPLICIT_ANY` | 🔴 **ERROR** | Quét kiểu dữ liệu `: any` hoặc `as any` | Thay thế bằng Generic Types hoặc Union Types chặt chẽ. |
+| **RULE-18** | `NO_MAGIC_Z_INDEX` | 🟡 **WARNING** | Quét class magic z-index `z-[9999]`, `z-[1000]`, `z-[80]` | Thay bằng Thang 5 Tầng Z-Index chuẩn (`z-0`, `z-10`, `z-20`, `z-50`, `z-100`). |
+| **RULE-17** | `NO_MAGIC_DIMENSIONS` | 🟡 **WARNING** | Quét arbitrary dimensions pixel `w-[320px]`, `h-[45px]` | Dùng Spacing Scale chuẩn của Tailwind hoặc Layout Tokens. |
 | **SEM-P-02** | `PROPS_NO_COLOR_PROP` | 🟡 **WARNING** | Quét props nhận mã màu tự do (`color`, `bgColor`) | Chuyển sang prop `tone` hoặc `emphasis` kết hợp Semantic Tokens. |
 
 ```bash
@@ -761,4 +1194,8 @@ node client/scripts/audit-conventions.mjs
 
 # Lệnh kiểm tra type safety cho toàn bộ component
 npm run type-check
+
+# Lệnh kiểm tra tính toàn vẹn liên kết và từ khóa tài liệu
+node client/scripts/verify-docs-integrity.mjs
 ```
+
