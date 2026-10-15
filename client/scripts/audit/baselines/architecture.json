@@ -1,0 +1,251 @@
+{
+  "src/App.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/chat/ChatInput.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/chat/ChatWindow.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/chat/FloatingChatWidget.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/PackagePicker.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/shared/NotificationBell.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/shared/Sidebar.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/staff/StaffScheduleCalendar.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/trainer/SessionDetailModal.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/Accordion.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/Breadcrumb.tsx": {
+    "NO_TS_ANY": 1
+  },
+  "src/components/ui/Button.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/Card.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/DatePickerInput.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/DateTimePickerInput.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/FileUpload.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/Tabs.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/workout/ExerciseSearchPicker.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/hooks/useDebounce.ts": {
+    "NO_TS_ANY": 1
+  },
+  "src/lib/lazyWithRetry.ts": {
+    "NO_TS_ANY": 1
+  },
+  "src/lib/toast.tsx": {
+    "NO_TS_ANY": 1
+  },
+  "src/pages/auth/_authui.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/LineMockInboxPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/showcase/sections/NavigationShowcase.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/home/HomePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/attendance/AttendancePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/chat/MemberChatPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/check-in/CheckInPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/ChooseTrainerPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/components/TrainerReviewsModal.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/DashboardPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/feedback/MyFeedbackPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/feedback/SendFeedbackPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/PaymentAccountsPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/ProfilePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/progress/ProgressPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/subscription/CurrentPackagePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/subscription/PackageHistoryPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/subscription/PaymentPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/subscription/SubscriptionCheckoutPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/BookPtSessionModal.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/create-session/WorkoutFocusModal.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/ExercisesPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/MyPlanPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/PlanBuilderPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/WorkoutHistoryPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/member/workout/WorkoutSessionPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/DashboardPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/equipment/EquipmentPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/packages/PackagesPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/ProfilePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/rbac/GroupsPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/reports/RevenuePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/staff-management/SchedulePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/staff-management/UserDetailPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/staff-management/UsersPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/owner/users/UsersOverviewPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/attendance/AttendancePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/check-in/CheckInPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/DashboardPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/equipment/EquipmentPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/feedback/FeedbackPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/members/MemberRegisterPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/ProfilePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/staff/renewal/RenewalPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/chat/TrainerChatPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/DashboardPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/exercises/ExercisesPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/plans/PlanBuilderPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/ProfilePage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/sessions/CalendarPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/sessions/CreateSessionPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/pages/trainer/students/StudentDetailPage.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "src/components/chat/ChatImageModal.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/chat/ChatInput.tsx": {
+    "NO_MAGIC_DIMENSIONS": 3,
+    "NO_MAGIC_Z_INDEX": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/chat/ChatWindow.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2,
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 4
+  },
+  "src/components/chat/FloatingChatWidget.tsx": {
+    "NO_INLINE_STYLE": 2,
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 6,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/chat/LazyEmojiPicker.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/home/HomeNavbar.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/profile/ProfileInfoRow.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/shared/ErrorBoundary.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/components/shared/NotificationBell.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/components/shared/Sidebar.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/shared/Spinner.tsx": {
+    "NO_INLINE_STYLE": 2,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/staff/StaffScheduleCalendar.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/components/trainer/SessionDetailModal.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/components/ui/Accordion.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/Alert.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 13
+  },
+  "src/components/ui/Avatar.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 3,
+    "NO_RAW_TAILWIND_PALETTE": 9
+  },
+  "src/components/ui/Breadcrumb.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/ui/Card.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 8,
+    "NO_RAW_TAILWIND_PALETTE": 4
+  },
+  "src/components/ui/Checkbox.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/components/ui/Chip.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 8
+  },
+  "src/components/ui/Combobox.tsx": {
+    "NO_MAGIC_DIMENSIONS": 3,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/ConfirmDialog.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/components/ui/DropdownMenu.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/components/ui/FileUpload.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/ui/FilterDropdown.tsx": {
+    "NO_MAGIC_DIMENSIONS": 6,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/FormField.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/ui/Modal.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/PageUI.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/ui/Pagination.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/ui/Popover.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/components/ui/ProgressBar.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_RAW_TAILWIND_PALETTE": 4
+  },
+  "src/components/ui/ResponsiveTable.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/SearchToolbar.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/Separator.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/ui/Sheet.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 5
+  },
+  "src/components/ui/StatCard.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/ui/Stepper.tsx": {
+    "NO_MAGIC_DIMENSIONS": 3,
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/components/ui/Switch.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 3,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/ui/Table.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/Tabs.tsx": {
+    "NO_MAGIC_DIMENSIONS": 9,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/components/ui/TagInput.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2
+  },
+  "src/components/ui/Tooltip.tsx": {
+    "NO_MAGIC_Z_INDEX": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/components/ui/VirtualDataTable.tsx": {
+    "NO_INLINE_STYLE": 3
+  },
+  "src/components/workout/ExerciseSearchPicker.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/components/workout/ExerciseUI.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/layouts/DashboardLayout.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/pages/auth/LoginPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/pages/auth/NewPasswordPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/pages/dev/DesignSystemShowcasePage.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/pages/dev/LineMockInboxPage.tsx": {
+    "NO_INLINE_STYLE": 6,
+    "NO_MAGIC_DIMENSIONS": 4,
+    "NO_PRIMITIVE_IN_COMPONENT": 18,
+    "NO_RAW_TAILWIND_PALETTE": 63
+  },
+  "src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/dev/showcase/sections/ButtonsShowcase.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 4
+  },
+  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 9
+  },
+  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/pages/home/HomePage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/attendance/AttendancePage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2
+  },
+  "src/pages/member/chat/MemberChatPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 3,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/member/check-in/CheckInPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/ChooseTrainerPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/member/components/TrainerReviewsModal.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/member/DashboardPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/feedback/MyFeedbackPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 16
+  },
+  "src/pages/member/feedback/SendFeedbackPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 9
+  },
+  "src/pages/member/ProfilePage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/subscription/CurrentPackagePage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 7
+  },
+  "src/pages/member/subscription/PackageHistoryPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/workout/BookPtSessionModal.tsx": {
+    "NO_MAGIC_DIMENSIONS": 3,
+    "NO_PRIMITIVE_IN_COMPONENT": 13,
+    "NO_RAW_TAILWIND_PALETTE": 10
+  },
+  "src/pages/member/workout/CancelPtBookingModal.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/pages/member/workout/create-session/WorkoutFocusModal.tsx": {
+    "NO_INLINE_STYLE": 3,
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 12
+  },
+  "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/pages/member/workout/ExercisesPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/workout/MyPlanPage.tsx": {
+    "NO_INLINE_STYLE": 1
+  },
+  "src/pages/member/workout/PlanBuilderPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 4
+  },
+  "src/pages/member/workout/WorkoutHistoryPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 5
+  },
+  "src/pages/owner/DashboardPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/owner/equipment/EquipmentPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/owner/packages/PackagesPage.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/owner/ProfilePage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/pages/owner/rbac/GroupsPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2,
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 5
+  },
+  "src/pages/owner/rbac/PermissionsPage.tsx": {
+    "NO_INLINE_STYLE": 1
+  },
+  "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
+    "NO_INLINE_STYLE": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 6
+  },
+  "src/pages/owner/reports/RevenuePage.tsx": {
+    "NO_INLINE_STYLE": 5,
+    "NO_MAGIC_DIMENSIONS": 4,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
+  "src/pages/owner/staff-management/SchedulePage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/owner/staff-management/UserDetailPage.tsx": {
+    "NO_INLINE_STYLE": 2
+  },
+  "src/pages/owner/staff-management/UsersPage.tsx": {
+    "NO_INLINE_STYLE": 2
+  },
+  "src/pages/owner/users/UsersOverviewPage.tsx": {
+    "NO_INLINE_STYLE": 3
+  },
+  "src/pages/staff/attendance/AttendancePage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 4,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/staff/check-in/CheckInPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/staff/DashboardPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/staff/equipment/EquipmentPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/staff/feedback/FeedbackPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 19
+  },
+  "src/pages/staff/ProfilePage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/staff/renewal/RenewalPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/trainer/chat/TrainerChatPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 4,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/trainer/plans/PlanBuilderPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/trainer/ProfilePage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 5
+  },
+  "src/pages/trainer/sessions/CalendarPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/pages/trainer/sessions/CreateSessionPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/trainer/students/AddProgressPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/pages/trainer/students/ProgressListPage.tsx": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2,
+    "NO_RAW_TAILWIND_PALETTE": 1
+  },
+  "src/pages/trainer/students/StudentDetailPage.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 7
+  },
+  "src/styles/components/auth.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 9,
+    "NO_PRIMITIVE_IN_COMPONENT": 1
+  },
+  "src/styles/components/buttons.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 7,
+    "NO_PRIMITIVE_IN_COMPONENT": 4
+  },
+  "src/styles/components/cards.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 1,
+    "NO_PRIMITIVE_IN_COMPONENT": 17
+  },
+  "src/styles/components/date-picker.css": {
+    "NO_PRIMITIVE_IN_COMPONENT": 4
+  },
+  "src/styles/components/forms.css": {
+    "NO_PRIMITIVE_IN_COMPONENT": 10
+  },
+  "src/styles/components/layout.css": {
+    "NO_PRIMITIVE_IN_COMPONENT": 5
+  },
+  "src/styles/components/misc.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 23,
+    "NO_PRIMITIVE_IN_COMPONENT": 4
+  },
+  "src/styles/components/notification.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 24
+  },
+  "src/styles/components/package-picker.css": {
+    "NO_PRIMITIVE_IN_COMPONENT": 2
+  },
+  "src/styles/components/sessions.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 8,
+    "NO_PRIMITIVE_IN_COMPONENT": 6
+  },
+  "src/styles/components/sidebar.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 2,
+    "NO_PRIMITIVE_IN_COMPONENT": 3
+  },
+  "src/styles/components/tables.css": {
+    "NO_PRIMITIVE_IN_COMPONENT": 5
+  },
+  "src/styles/third-party.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 12
+  },
+  "src/styles/tokens.css": {
+    "NO_COMPONENT_COLOR_TOKEN": 35
+  }
+}

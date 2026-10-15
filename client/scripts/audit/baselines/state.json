@@ -1,0 +1,44 @@
+{
+  "src/components/shared/NotificationBell.tsx": {
+    "NO_EFFECT_FETCH": 2
+  },
+  "src/components/workout/ExerciseSearchPicker.tsx": {
+    "NO_EFFECT_FETCH": 3
+  },
+  "src/hooks/useSubscriptionExpiry.ts": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/hooks/useTrainerPlans.ts": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/member/PaymentAccountsPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/member/subscription/CurrentPackagePage.tsx": {
+    "NO_EFFECT_FETCH": 2
+  },
+  "src/pages/member/subscription/PackageHistoryPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/owner/DashboardPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/staff/DashboardPage.tsx": {
+    "NO_EFFECT_FETCH": 2
+  },
+  "src/pages/staff/equipment/EquipmentPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/staff/members/MemberDetailPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/staff/SchedulePage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/trainer/DashboardPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  },
+  "src/pages/trainer/sessions/CreateSessionPage.tsx": {
+    "NO_EFFECT_FETCH": 1
+  }
+}

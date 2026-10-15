@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|
 | 0 | Baseline & Đo đạc | Hoàn thành | [x] Đã duyệt | `84dba5c` | Không |
 | 1 | Tài liệu Semantic | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0 |
-| 2 | Refactor Audit theo 8 domain | Chưa bắt đầu | – | – | Phase 0, Phase 1 |
+| 2 | Refactor Audit theo 8 domain | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0, Phase 1 |
 | 3 | Tailwind v4 | Chưa bắt đầu | – | – | Phase 2 (**Hard-blocking** với P4) |
 | 4 | Semantic Tokens + Dual-Theme | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
 | 5 | Migrate CSS/Token (Pixel-preserving) | Chưa bắt đầu | – | – | Phase 4 |
@@ -77,15 +77,15 @@
 - [ ] **Gate 1** duyệt (Chờ người dùng xác nhận nghiệm thu)
 
 ## Phase 2
-- [ ] P2-01 Tách `audit/lib` (args, files, mask, exemptions với until, baseline, report, rule-types)
-- [ ] P2-02 Di chuyển 19 rule vào `rules/<domain>.mjs` (8 domains)
-- [ ] P2-03 Baseline theo domain & cơ chế Dual-sync tự động ghi `audit-baseline.json`
-- [ ] P2-04 CLI orchestrator + npm scripts + cờ `--list-rules` in Canonical ID & DocRef
-- [ ] P2-05 Thêm 14 Rule mới (chế độ đo lường: severity `WARNING`, sinh baseline ban đầu)
-- [ ] P2-06 Sửa `HEX_COLOR_ONLY_IN_CSS` (cho phép `color-mix` ở lớp semantic tokens)
-- [ ] P2-07 Bộ kiểm thử audit test suite (`rules.test.mjs` + `audit-conventions.test.ts`)
-- [ ] P2-08 Engine `audit:contrast` (kiểm tra WCAG AA luminance trên ma trận cặp màu)
-- [ ] P2-09 Đồng bộ [Appendix B](./appendix-b-audit-rule-map.md) & [verify-docs-integrity.mjs](../../client/scripts/verify-docs-integrity.mjs)
+- [x] P2-01 Tách `audit/lib` (args, files, mask, exemptions với until, baseline, report, rule-types)
+- [x] P2-02 Di chuyển 19 rule vào `rules/<domain>.mjs` (8 domains)
+- [x] P2-03 Baseline theo domain & cơ chế Dual-sync tự động ghi `audit-baseline.json`
+- [x] P2-04 CLI orchestrator + npm scripts + cờ `--list-rules` in Canonical ID & DocRef
+- [x] P2-05 Thêm 14 Rule mới (chế độ đo lường: severity `WARNING`, sinh baseline ban đầu)
+- [x] P2-06 Sửa `HEX_COLOR_ONLY_IN_CSS` (cho phép `color-mix` ở lớp semantic tokens)
+- [x] P2-07 Bộ kiểm thử audit test suite (`rules.test.mjs` + `audit-conventions.test.ts`)
+- [x] P2-08 Engine `audit:contrast` (kiểm tra WCAG AA luminance trên ma trận cặp màu)
+- [x] P2-09 Đồng bộ [Appendix B](./appendix-b-audit-rule-map.md) & [verify-docs-integrity.mjs](../../client/scripts/verify-docs-integrity.mjs)
 - [ ] **Gate 2** duyệt (diff `audit:summary` trước/sau = 0 với 19 rule cũ, đạt 12 tiêu chí DoD)
 
 ## Phase 3

@@ -1,0 +1,149 @@
+{
+  "src/components/chat/ChatInput.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/components/profile/ProfilePasswordField.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/components/shared/OwnerDateRangeFilter.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/components/trainer/SessionDetailModal.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/components/TrainerUI.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/components/workout/ExerciseUI.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/components/workout/PlanBuilderUI.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/auth/OtpInput.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/dev/LineMockInboxPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/dev/showcase/components/QuickComponentFinder.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/dev/showcase/sections/FeedbackShowcase.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
+    "FORMS_LABEL_ASSOC": 9
+  },
+  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
+    "FORMS_LABEL_ASSOC": 8
+  },
+  "src/pages/member/ChooseTrainerPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/components/TrainerReviewsModal.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/feedback/SendFeedbackPage.tsx": {
+    "FORMS_LABEL_ASSOC": 6
+  },
+  "src/pages/member/PaymentAccountsPage.tsx": {
+    "FORMS_LABEL_ASSOC": 5
+  },
+  "src/pages/member/ProfilePage.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/pages/member/progress/ProgressPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/member/subscription/SubscriptionCheckoutPage.tsx": {
+    "FORMS_LABEL_ASSOC": 6
+  },
+  "src/pages/member/workout/CancelPtBookingModal.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/workout/PlanBuilderPage.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/pages/member/workout/WorkoutHistoryPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/workout/WorkoutSessionPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/owner/equipment/EquipmentPage.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/owner/packages/PackagesPage.tsx": {
+    "FORMS_LABEL_ASSOC": 6
+  },
+  "src/pages/owner/ProfilePage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/owner/reports/RevenuePage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/owner/staff-management/UserDetailPage.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/owner/staff-management/UsersPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/owner/users/UsersOverviewPage.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/pages/staff/equipment/EquipmentPage.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/pages/staff/facility/FacilityPage.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/staff/feedback/FeedbackPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/staff/members/MemberRegisterPage.tsx": {
+    "FORMS_LABEL_ASSOC": 7
+  },
+  "src/pages/staff/members/MembersPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/staff/ProfilePage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/staff/renewal/RenewalPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/trainer/exercises/ExercisesPage.tsx": {
+    "FORMS_LABEL_ASSOC": 5
+  },
+  "src/pages/trainer/plans/PlanBuilderPage.tsx": {
+    "FORMS_LABEL_ASSOC": 6
+  },
+  "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/trainer/ProfilePage.tsx": {
+    "FORMS_LABEL_ASSOC": 6
+  },
+  "src/pages/trainer/sessions/CreateSessionPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/trainer/students/AddProgressPage.tsx": {
+    "FORMS_LABEL_ASSOC": 4
+  },
+  "src/pages/trainer/students/StudentDetailPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/trainer/students/StudentsListPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  }
+}
