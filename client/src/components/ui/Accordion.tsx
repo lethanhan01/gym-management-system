@@ -153,7 +153,7 @@ export interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const ITEM_VARIANT_CLASSES: Record<AccordionVariant, string> = {
-  card: 'rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] overflow-hidden transition-all duration-200 shadow-sm',
+  card: 'rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] overflow-hidden transition-all duration-200 shadow-xs',
   separated: 'rounded-xl border border-white/10 bg-black/20 overflow-hidden transition-all duration-200',
   flush: 'border-b border-white/10 transition-all duration-200 first:border-t',
 }
@@ -258,7 +258,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          'flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left font-semibold text-white transition-all hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] select-none',
+          'flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left font-semibold text-white transition-all hover:bg-white/[0.03] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] select-none',
           className
         )}
         {...props}

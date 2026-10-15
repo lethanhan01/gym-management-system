@@ -112,7 +112,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     const sizeCfg = SIZE_CLASSES[size]
     const roundedClass = shape === 'circle' ? 'rounded-full' : 'rounded-2xl'
     const toneClass = TONE_CLASSES[resolvedTone]
-    const borderClass = border ? 'border shadow-sm' : ''
+    const borderClass = border ? 'border shadow-xs' : ''
 
     return (
       <div
@@ -145,7 +145,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         {status && (
           <span
             className={cn(
-              'absolute bottom-0 right-0 rounded-full ring-[var(--rogym-bg-base)]',
+              'absolute bottom-0 right-0 rounded-full ring-3 ring-[var(--rogym-bg-base)]',
               sizeCfg.statusSize,
               STATUS_COLORS[status]
             )}

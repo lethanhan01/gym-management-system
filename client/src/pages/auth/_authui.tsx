@@ -207,7 +207,7 @@ export function Field({
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
           name={name}
-          className={`rogym-auth-field__input w-full rounded-xl py-3 text-sm outline-none transition-all duration-200 ${
+          className={`rogym-auth-field__input w-full rounded-xl py-3 text-sm outline-hidden transition-all duration-200 ${
             Icon ? 'has-icon' : ''
           } ${right ? 'has-action' : ''}`}
         />

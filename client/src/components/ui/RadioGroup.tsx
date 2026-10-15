@@ -31,7 +31,7 @@ export const RadioGroupItem = React.forwardRef<
     <RadixRadioGroup.Item
       ref={ref}
       className={cn(
-        'aspect-square h-4 w-4 rounded-full border border-white/30 text-[var(--rogym-teal)] ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 data-[state=checked]:border-[var(--rogym-teal)] data-[state=checked]:bg-[var(--rogym-teal)]/20 transition-all flex items-center justify-center',
+        'aspect-square h-4 w-4 rounded-full border border-white/30 text-[var(--rogym-teal)] ring-offset-background focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 data-[state=checked]:border-[var(--rogym-teal)] data-[state=checked]:bg-[var(--rogym-teal)]/20 transition-all flex items-center justify-center',
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ export const RadioCard = React.forwardRef<
       className={cn(
         'group relative flex w-full items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition-all duration-150',
         'hover:border-white/25 hover:bg-white/[0.05]',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-1',
+        'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-1',
         'data-[state=checked]:border-[var(--rogym-teal)] data-[state=checked]:bg-[var(--rogym-teal)]/[0.07] data-[state=checked]:shadow-[0_0_15px_rgba(6,195,132,0.15)]',
         'disabled:cursor-not-allowed disabled:opacity-40',
         className

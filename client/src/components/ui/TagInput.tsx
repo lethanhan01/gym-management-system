@@ -121,7 +121,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
             onKeyDown={handleKeyDown}
             onBlur={() => addTag(inputVal)}
             placeholder={effectiveTags.length === 0 ? placeholder : ''}
-            className="flex-1 min-w-[120px] bg-transparent py-1 px-1 text-xs text-white placeholder:text-white/30 focus:outline-none"
+            className="flex-1 min-w-[120px] bg-transparent py-1 px-1 text-xs text-white placeholder:text-white/30 focus:outline-hidden"
           />
         )}
       </div>

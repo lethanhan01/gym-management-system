@@ -289,7 +289,7 @@ export function FloatingChatWidget() {
               size="lg"
               data-no-sweep
               onClick={toggleFloating}
-              className="flex h-14 w-14 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)] ring-offset-2 ring-offset-[var(--rogym-bg-base)] p-0 border-0"
+              className="flex h-14 w-14 items-center justify-center rounded-full focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)] ring-offset-2 ring-offset-[var(--rogym-bg-base)] p-0 border-0"
               style={{
                 backgroundColor: 'var(--rogym-teal)',
                 color: 'var(--rogym-green-dark)',

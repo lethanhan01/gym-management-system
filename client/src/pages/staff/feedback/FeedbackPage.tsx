@@ -192,7 +192,7 @@ export default function StaffFeedbackPage() {
                       </div>
 
                       {fb.isAnonymous && (
-                        <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded bg-white/5">
+                        <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded-sm bg-white/5">
                           <EyeOff size={11} />
                           Ẩn danh
                         </span>
@@ -209,7 +209,7 @@ export default function StaffFeedbackPage() {
                     {fb.tags && fb.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-0.5">
                         {fb.tags.map((tag) => (
-                          <span key={tag} className="text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300">
+                          <span key={tag} className="text-[11px] px-2 py-0.5 rounded-sm bg-white/5 text-slate-300">
                             {tag}
                           </span>
                         ))}

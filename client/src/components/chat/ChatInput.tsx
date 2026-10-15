@@ -231,7 +231,7 @@ export function ChatInput({
   return (
     <div
       className={cn(
-        'relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:p-2 transition-all shadow-sm focus-within:border-[var(--rogym-teal)]/40 focus-within:bg-white/[0.06]',
+        'relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:p-2 transition-all shadow-xs focus-within:border-[var(--rogym-teal)]/40 focus-within:bg-white/[0.06]',
         disabled ? 'opacity-60 pointer-events-none' : '',
         className
       )}
@@ -336,7 +336,7 @@ export function ChatInput({
           placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
           disabled={disabled || isSending || isUploading}
           rows={1}
-          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-[var(--rogym-text-dim)] focus:outline-none min-h-[38px] h-[38px] max-h-[120px] leading-5"
+          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-[var(--rogym-text-dim)] focus:outline-hidden min-h-[38px] h-[38px] max-h-[120px] leading-5"
         />
 
         {/* Nút gửi */}

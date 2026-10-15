@@ -243,7 +243,7 @@ export function ChatWindow({
             {/* Phân cách ngày */}
             {group.dateKey !== 'unknown' && (
               <div className="flex items-center justify-center my-4">
-                <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-[var(--rogym-text-secondary)] shadow-sm">
+                <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-[var(--rogym-text-secondary)] shadow-xs">
                   {formatDateSeparator(group.dateKey)}
                 </span>
               </div>

@@ -238,7 +238,7 @@ const CalendarCell = memo(function CalendarCell({
           onSelectDate(dateObj)
         }
       }}
-      className={`rogym-calendar-cell is-interactive flex flex-col justify-between aspect-square p-1 transition-all outline-none sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${
+      className={`rogym-calendar-cell is-interactive flex flex-col justify-between aspect-square p-1 transition-all outline-hidden sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${
         isSelected ? 'is-selected' : isToday ? 'is-today' : ''
       }`}
     >

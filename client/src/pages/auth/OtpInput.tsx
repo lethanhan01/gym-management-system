@@ -42,7 +42,7 @@ export function OtpInput({ value, onChange }: Readonly<{ value: string[]; onChan
           onKeyDown={(event) => handleKeyDown(index, event)}
           onPaste={handlePaste}
           onFocus={(event) => event.currentTarget.select()}
-          className={`rogym-otp-input rounded-xl text-center text-lg font-bold outline-none transition-all duration-150 ${value[index] ? "has-value" : ""}`}
+          className={`rogym-otp-input rounded-xl text-center text-lg font-bold outline-hidden transition-all duration-150 ${value[index] ? "has-value" : ""}`}
         />
       ))}
     </div>

@@ -73,7 +73,7 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         {loading ? (
           <div className="space-y-2 animate-pulse" aria-busy="true">
             <div className="h-8 w-24 rounded-lg bg-white/10" />
-            <div className="h-4 w-32 rounded bg-white/5" />
+            <div className="h-4 w-32 rounded-sm bg-white/5" />
           </div>
         ) : (
           <div>

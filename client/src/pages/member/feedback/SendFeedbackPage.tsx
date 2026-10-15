@@ -271,7 +271,7 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
                 onClick={() => onRatingSelect(star)}
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
-                className="p-1 sm:p-1.5 transition-transform hover:scale-110 active:scale-95 focus:outline-none touch-manipulation"
+                className="p-1 sm:p-1.5 transition-transform hover:scale-110 active:scale-95 focus:outline-hidden touch-manipulation"
                 aria-label={t('feedback.send.starAria', { count: star })}
               >
                 <Star

@@ -111,7 +111,7 @@ export function TimeSlotPicker({
             className={cn(
               'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
               isSelected
-                ? 'border-2 border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/20 text-white shadow-sm ring-1 ring-[var(--rogym-teal)]/40'
+                ? 'border-2 border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/20 text-white shadow-xs ring-1 ring-[var(--rogym-teal)]/40'
                 : slot.available
                   ? 'border border-white/10 bg-white/[0.02] text-white hover:border-[var(--rogym-teal)]/40 hover:bg-white/[0.05]'
                   : 'cursor-not-allowed border border-white/5 bg-white/[0.01] text-white/30 opacity-50',

@@ -66,7 +66,7 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
           <span className="text-white/80 font-medium">Tìm nhanh Component / Flow...</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-white/20 bg-black/40 px-2 py-0.5 text-[10px] font-mono text-white/60">
+          <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded-sm border border-white/20 bg-black/40 px-2 py-0.5 text-[10px] font-mono text-white/60">
             <span>⌘ / Ctrl</span>
             <span>+ K</span>
           </kbd>
@@ -89,7 +89,7 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
             aria-label="Đóng tìm kiếm"
             tabIndex={-1}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 -z-10 h-full w-full cursor-default bg-transparent p-0 border-0 outline-none"
+            className="fixed inset-0 -z-10 h-full w-full cursor-default bg-transparent p-0 border-0 outline-hidden"
           />
           <div className="relative z-10 w-[92vw] max-w-2xl rounded-2xl border border-white/15 bg-card p-4 shadow-2xl shadow-black/80 animate-in zoom-in-95 duration-150 text-white">
             <div className="relative mb-3">
@@ -144,10 +144,10 @@ export function QuickComponentFinder({ onSelectComponent }: Readonly<QuickCompon
             <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-white/50">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
-                  <kbd className="rounded bg-black/40 px-1 py-0.5 font-mono border border-white/10">Esc</kbd> Đóng
+                  <kbd className="rounded-sm bg-black/40 px-1 py-0.5 font-mono border border-white/10">Esc</kbd> Đóng
                 </span>
                 <span className="flex items-center gap-1">
-                  <kbd className="rounded bg-black/40 px-1 py-0.5 font-mono border border-white/10">↵</kbd> Chọn
+                  <kbd className="rounded-sm bg-black/40 px-1 py-0.5 font-mono border border-white/10">↵</kbd> Chọn
                 </span>
               </div>
               <span className="text-[var(--rogym-teal)] font-medium">RoGym Design System Quick Finder</span>

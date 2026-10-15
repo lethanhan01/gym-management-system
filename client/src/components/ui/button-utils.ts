@@ -20,7 +20,7 @@ export function getButtonClasses({
 }: BaseButtonProps & { className?: string }) {
   if (variant === 'plain') {
     return cn(
-      'bg-transparent p-0 border-0 outline-none cursor-pointer',
+      'bg-transparent p-0 border-0 outline-hidden cursor-pointer',
       truncate && 'truncate',
       className
     )

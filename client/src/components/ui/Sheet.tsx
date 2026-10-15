@@ -62,7 +62,7 @@ export const SheetContent = React.forwardRef<
       <RadixDialog.Content
         ref={ref}
         className={cn(
-          'fixed z-[86] flex flex-col gap-4 bg-[var(--rogym-bg-card)] p-6 text-white shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-none overflow-y-auto',
+          'fixed z-[86] flex flex-col gap-4 bg-[var(--rogym-bg-card)] p-6 text-white shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-hidden overflow-y-auto',
           sideVariants[side],
           className
         )}

@@ -100,7 +100,7 @@ export function DataDisplayShowcase() {
           type="checkbox"
           checked={selectedRowIds.includes(row.id)}
           onChange={() => toggleSelectRow(row.id)}
-          className="rounded border-white/20 bg-black/40 text-[var(--rogym-teal)] focus:ring-0"
+          className="rounded-sm border-white/20 bg-black/40 text-[var(--rogym-teal)] focus:ring-0"
         />
       ),
     },
@@ -403,8 +403,8 @@ export function DataDisplayShowcase() {
             <div className="flex items-center gap-3 pt-2">
               <SkeletonCircle size="md" />
               <div className="flex-1 space-y-2">
-                <Skeleton className="h-3 w-3/4 rounded" />
-                <Skeleton className="h-2.5 w-1/2 rounded" />
+                <Skeleton className="h-3 w-3/4 rounded-sm" />
+                <Skeleton className="h-2.5 w-1/2 rounded-sm" />
               </div>
             </div>
           </div>

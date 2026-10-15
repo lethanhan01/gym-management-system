@@ -19,7 +19,7 @@ export const DropdownMenuSubTrigger = React.forwardRef<
   <RadixDropdownMenu.SubTrigger
     ref={ref}
     className={cn(
-      'flex cursor-default select-none items-center rounded-lg px-2.5 py-2 text-sm text-white/90 outline-none transition-colors focus:bg-white/10 focus:text-white data-[state=open]:bg-white/10',
+      'flex cursor-default select-none items-center rounded-lg px-2.5 py-2 text-sm text-white/90 outline-hidden transition-colors focus:bg-white/10 focus:text-white data-[state=open]:bg-white/10',
       inset && 'pl-8',
       className
     )}
@@ -75,7 +75,7 @@ export const DropdownMenuItem = React.forwardRef<
   <RadixDropdownMenu.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-white/90 outline-none transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+      'relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-white/90 outline-hidden transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
       inset && 'pl-8',
       destructive &&
         'text-red-400 focus:bg-red-500/15 focus:text-red-300 data-[highlighted]:bg-red-500/15 data-[highlighted]:text-red-300',
@@ -93,7 +93,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
   <RadixDropdownMenu.CheckboxItem
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-sm text-white/90 outline-none transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+      'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-sm text-white/90 outline-hidden transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
       className
     )}
     checked={checked}
@@ -117,7 +117,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
   <RadixDropdownMenu.RadioItem
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-sm text-white/90 outline-none transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+      'relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-sm text-white/90 outline-hidden transition-colors focus:bg-white/10 focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
       className
     )}
     {...props}

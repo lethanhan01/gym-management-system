@@ -221,7 +221,7 @@ export default function TrainerChatPage() {
                   className={cn(
                     'flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all border',
                     isSelected
-                      ? 'border-[var(--rogym-teal)]/40 bg-[var(--rogym-green)]/10 text-white shadow-sm'
+                      ? 'border-[var(--rogym-teal)]/40 bg-[var(--rogym-green)]/10 text-white shadow-xs'
                       : 'border-transparent hover:bg-white/5 text-[var(--rogym-text-secondary)]',
                     conv.unreadCount > 0 && !isSelected && 'bg-white/[0.04]'
                   )}
@@ -266,7 +266,7 @@ export default function TrainerChatPage() {
                         {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
                       </p>
                       {conv.unreadCount > 0 && (
-                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shrink-0 shadow-sm">
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shrink-0 shadow-xs">
                           {conv.unreadCount}
                         </span>
                       )}

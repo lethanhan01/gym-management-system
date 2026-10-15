@@ -1,4 +1,5 @@
 import { createLogger, defineConfig, loadEnv, type Plugin } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 
@@ -64,6 +65,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     customLogger,
     plugins: [
+      tailwindcss(),
       react(),
       ...(command === 'serve' && usesDevProxy ? [waitForBackend(proxyTarget)] : []),
     ],

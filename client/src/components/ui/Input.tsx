@@ -119,7 +119,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type="button"
             tabIndex={-1}
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
             aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -129,7 +129,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type="button"
             tabIndex={-1}
             onClick={onClear}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
             aria-label="Xóa nội dung"
           >
             <X size={15} />

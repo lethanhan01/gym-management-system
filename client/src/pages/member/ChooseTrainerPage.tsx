@@ -249,7 +249,7 @@ export default function ChooseTrainerPage() {
                             {trainer.topTags.slice(0, 2).map((tg) => (
                               <span
                                 key={tg}
-                                className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-white/70 border border-white/10"
+                                className="text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-white/70 border border-white/10"
                               >
                                 #{localizeTag(tg)}
                               </span>

@@ -93,7 +93,7 @@ export function Modal({
     >
       <div
         className={cn(
-          `max-h-[92vh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-y-auto rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)] outline-none animate-in zoom-in-95 duration-200`,
+          `max-h-[92vh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-y-auto rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)] outline-hidden animate-in zoom-in-95 duration-200`,
           contentClassName
         )}
       >

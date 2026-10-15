@@ -343,7 +343,7 @@ function FlexComponent({
   if (type === 'spacer') return <div className="h-2" />
 
   return (
-    <p className="rounded bg-white/10 px-2 py-1 text-xs text-white/60">
+    <p className="rounded-sm bg-white/10 px-2 py-1 text-xs text-white/60">
       Component Flex chưa hỗ trợ: {type ?? 'unknown'}
     </p>
   )
@@ -756,7 +756,7 @@ function MobilePhoneSimulator({
                 type="button"
                 onClick={handleReload}
                 title="Tải lại trang"
-                className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
+                className="rounded-sm p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <RefreshCw size={12} />
               </Button>
@@ -764,7 +764,7 @@ function MobilePhoneSimulator({
                 type="button"
                 onClick={() => void handleCopy()}
                 title="Sao chép liên kết"
-                className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
+                className="rounded-sm p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
               </Button>
@@ -772,7 +772,7 @@ function MobilePhoneSimulator({
                 type="button"
                 onClick={handleOpenNewTab}
                 title="Mở trong tab mới"
-                className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
+                className="rounded-sm p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <ExternalLink size={12} />
               </Button>
@@ -780,7 +780,7 @@ function MobilePhoneSimulator({
                 type="button"
                 onClick={onClose}
                 title="Đóng simulator"
-                className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-red-400"
+                className="rounded-sm p-1 text-white/60 hover:bg-white/10 hover:text-red-400"
               >
                 <X size={12} />
               </Button>
@@ -887,7 +887,7 @@ function LineMobileChatMessageBubble({
   return (
     <div className="flex items-start gap-2 max-w-[92%]">
       {/* Bot Circular Avatar */}
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white font-extrabold shadow border border-emerald-400/30">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white font-extrabold shadow-sm border border-emerald-400/30">
         <Dumbbell size={16} />
       </div>
 
@@ -1052,7 +1052,7 @@ function LineChatRoomSimulator({
           <div className="z-10 flex items-center justify-between bg-neutral-950 px-5 pt-3 pb-1 text-[10px] text-white/70 font-semibold border-b border-white/5">
             <span>4:37</span>
             <div className="flex items-center gap-1.5">
-              <span className="text-[9px] px-1 rounded bg-white/10">VoLTE</span>
+              <span className="text-[9px] px-1 rounded-sm bg-white/10">VoLTE</span>
               <span>4G</span>
               <span className="inline-block h-2 w-3.5 rounded-sm border border-white/60 bg-white/40" />
             </div>
@@ -1085,7 +1085,7 @@ function LineChatRoomSimulator({
           <div className="relative flex-1 overflow-y-auto p-3 space-y-3 bg-neutral-900 scrollbar-thin scrollbar-thumb-white/10">
             {/* Centered Date Badge */}
             <div className="my-1.5 flex justify-center">
-              <span className="rounded-full bg-neutral-800 px-3.5 py-0.5 text-[10px] font-semibold text-white/70 shadow-sm border border-white/5">
+              <span className="rounded-full bg-neutral-800 px-3.5 py-0.5 text-[10px] font-semibold text-white/70 shadow-xs border border-white/5">
                 {formatLineDateBadge(allEvents[0]?.timestamp)}
               </span>
             </div>
@@ -1124,7 +1124,7 @@ function LineChatRoomSimulator({
                 if (evt.type === 'system-tap' && evt.tapDetails) {
                   return (
                     <div key={evt.id} className="my-1.5 flex justify-center">
-                      <div className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shadow-sm">
+                      <div className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shadow-xs">
                         <Sparkles size={11} />
                         <span>
                           {evt.tapDetails.zoneIndex > 0 ? `[Zone ${evt.tapDetails.zoneIndex}] ` : ''}
@@ -1221,7 +1221,7 @@ function LineChatRoomSimulator({
                     placeholder="Nhập tin nhắn..."
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
-                    className="w-full bg-transparent text-xs text-white placeholder-white/40 focus:outline-none"
+                    className="w-full bg-transparent text-xs text-white placeholder-white/40 focus:outline-hidden"
                   />
                   <Button variant="plain" type="button" title="Biểu cảm Emoji" className="ml-1 text-white/60 hover:text-white">
                     <Smile size={16} />
@@ -1421,7 +1421,7 @@ export default function LineMockInboxPage() {
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-400">
+              <span className="rounded-sm bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-400">
                 Development Only
               </span>
               <span className="text-xs text-white/40">RoGym LINE Messaging & LIFF Sandbox</span>
@@ -1495,7 +1495,7 @@ export default function LineMockInboxPage() {
                     onClick={() => setSelectedLocale('vi')}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                       selectedLocale === 'vi'
-                        ? 'bg-[var(--rogym-accent)] text-black shadow'
+                        ? 'bg-[var(--rogym-accent)] text-black shadow-sm'
                         : 'text-white/60 hover:text-white'
                     }`}
                   >
@@ -1506,7 +1506,7 @@ export default function LineMockInboxPage() {
                     onClick={() => setSelectedLocale('ja')}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                       selectedLocale === 'ja'
-                        ? 'bg-[var(--rogym-accent)] text-black shadow'
+                        ? 'bg-[var(--rogym-accent)] text-black shadow-sm'
                         : 'text-white/60 hover:text-white'
                     }`}
                   >

@@ -191,7 +191,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
               className={cn(
                 'group flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors duration-150',
                 isSelected
-                  ? 'border border-[var(--rogym-teal)]/60 bg-[var(--rogym-teal)]/15 text-white shadow-sm'
+                  ? 'border border-[var(--rogym-teal)]/60 bg-[var(--rogym-teal)]/15 text-white shadow-xs'
                   : 'border border-transparent text-white/90 hover:border-white/10 hover:bg-white/[0.05]'
               )}
             >

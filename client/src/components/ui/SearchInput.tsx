@@ -134,7 +134,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             tabIndex={-1}
             onClick={handleClear}
             disabled={disabled}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation active:scale-95"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation active:scale-95"
             aria-label={t('search.clear')}
           >
             <X size={effectiveSize === 'sm' ? 13 : 15} />

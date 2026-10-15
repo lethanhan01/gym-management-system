@@ -378,7 +378,7 @@ export default function NotificationBell() {
       >
         <Bell size={18} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-red-500 border-2 border-[var(--rogym-bg-base)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm">
+          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-red-500 border-2 border-[var(--rogym-bg-base)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-xs">
             {countLabel}
           </span>
         )}

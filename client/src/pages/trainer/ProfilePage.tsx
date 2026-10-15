@@ -440,7 +440,7 @@ export default function TrainerProfilePage() {
                 <ProfileInfoRow
                   label={t('profile.personalInfo.staffCode')}
                   value={
-                    <span className="font-mono text-sm px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/90">
+                    <span className="font-mono text-sm px-2 py-0.5 rounded-sm bg-white/5 border border-white/10 text-white/90">
                       {profile?.staffCode ?? '--'}
                     </span>
                   }
@@ -671,7 +671,7 @@ export default function TrainerProfilePage() {
                       {liveFullName || '--'}
                     </h4>
                     {isEditing && (
-                      <span className="inline-flex items-center text-[10px] text-amber-400 font-mono bg-amber-400/10 px-1.5 py-0.5 rounded border border-amber-400/20">
+                      <span className="inline-flex items-center text-[10px] text-amber-400 font-mono bg-amber-400/10 px-1.5 py-0.5 rounded-sm border border-amber-400/20">
                         Live Preview
                       </span>
                     )}

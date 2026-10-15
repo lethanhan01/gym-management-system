@@ -123,7 +123,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             onClick={onClose}
             aria-label={closeAriaLabel}
-            className="shrink-0 p-1 -m-1 text-white/50 hover:text-white rounded-lg hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30"
+            className="shrink-0 p-1 -m-1 text-white/50 hover:text-white rounded-lg hover:bg-white/10 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-white/30"
           >
             <X size={15} />
           </button>

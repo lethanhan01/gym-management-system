@@ -348,7 +348,7 @@ export function BookPtSessionModal({
                     type="button"
                     onClick={() => setSelectedDate(dateStr)}
                     className={`flex min-w-[68px] flex-1 shrink-0 flex-col items-center justify-center rounded-xl py-2 px-2 text-center transition-all ${isSelected
-                        ? 'border border-[var(--rogym-accent)] bg-[var(--rogym-accent)]/15 text-white shadow-sm'
+                        ? 'border border-[var(--rogym-accent)] bg-[var(--rogym-accent)]/15 text-white shadow-xs'
                         : 'border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/20 hover:bg-white/[0.06]'
                       }`}
                   >

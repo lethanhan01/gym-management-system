@@ -134,7 +134,7 @@ export function Combobox({
             className={cn(
               'group flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] font-normal text-white transition-colors duration-150',
               'hover:border-[var(--rogym-teal)]/50 hover:bg-white/[0.06]',
-              'focus:border-[var(--rogym-teal)] focus:outline-none focus:ring-1 focus:ring-[var(--rogym-teal)]/30',
+              'focus:border-[var(--rogym-teal)] focus:outline-hidden focus:ring-1 focus:ring-[var(--rogym-teal)]/30',
               'disabled:pointer-events-none disabled:opacity-40 disabled:bg-white/[0.02]',
               hasError &&
                 'border-red-500/80 focus:border-red-400 focus:ring-1 focus:ring-red-400/30',
@@ -193,7 +193,7 @@ export function Combobox({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-lg bg-white/[0.05] py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[var(--rogym-teal)]/50"
+                className="w-full rounded-lg bg-white/[0.05] py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-white/30 focus:outline-hidden focus:ring-1 focus:ring-[var(--rogym-teal)]/50"
               />
             </div>
 

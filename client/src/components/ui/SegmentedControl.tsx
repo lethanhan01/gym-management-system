@@ -85,7 +85,7 @@ export function SegmentedControl({
           className={cn(
             'inline-flex items-center justify-center font-medium text-white/70 transition-all duration-150 select-none',
             'hover:text-white hover:bg-white/[0.05]',
-            'focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--rogym-teal)]',
+            'focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[var(--rogym-teal)]',
             'data-[state=on]:bg-[var(--rogym-teal)] data-[state=on]:text-[var(--rogym-green-dark)] data-[state=on]:font-semibold data-[state=on]:shadow-[0_2px_8px_rgba(0,0,0,0.3)]',
             'disabled:pointer-events-none disabled:opacity-40',
             styles.item,

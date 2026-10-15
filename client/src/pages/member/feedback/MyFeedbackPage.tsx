@@ -134,7 +134,7 @@ function FeedbackCard({
               type="button"
               aria-label={t('feedback.list.viewAttachment', 'Xem ảnh đính kèm')}
               onClick={() => onPreviewImage(img)}
-              className="relative h-16 w-24 rounded-xl overflow-hidden border border-white/10 hover:border-emerald-400/50 transition-all group shadow-sm p-0"
+              className="relative h-16 w-24 rounded-xl overflow-hidden border border-white/10 hover:border-emerald-400/50 transition-all group shadow-xs p-0"
             >
               <img src={img} alt="attachment" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />

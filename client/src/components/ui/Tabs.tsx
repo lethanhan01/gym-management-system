@@ -182,7 +182,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         : 'text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/5'
     } else if (variant === 'segmented') {
       variantStyle = isActive
-        ? 'bg-[var(--rogym-tone,var(--rogym-green))]/15 text-[var(--rogym-tone,var(--rogym-green))] border border-[var(--rogym-tone,var(--rogym-green))]/30 font-bold shadow-sm'
+        ? 'bg-[var(--rogym-tone,var(--rogym-green))]/15 text-[var(--rogym-tone,var(--rogym-green))] border border-[var(--rogym-tone,var(--rogym-green))]/30 font-bold shadow-xs'
         : 'text-[var(--rogym-text-dim)] hover:text-white hover:bg-white/5'
     } else if (variant === 'underline') {
       variantStyle = isActive
@@ -241,7 +241,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] disabled:pointer-events-none disabled:opacity-40 select-none',
+          'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] disabled:pointer-events-none disabled:opacity-40 select-none',
           sizeClass,
           variantStyle,
           className
@@ -290,7 +290,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
         id={panelId}
         aria-labelledby={tabId}
         tabIndex={0}
-        className={cn('focus-visible:outline-none animate-in fade-in duration-200', className)}
+        className={cn('focus-visible:outline-hidden animate-in fade-in duration-200', className)}
         {...props}
       >
         {children}

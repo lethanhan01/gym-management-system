@@ -1,0 +1,31 @@
+@theme inline {
+  /* 19 Màu thương hiệu RoGym hiện có */
+  --color-rogym-green: var(--rogym-green);
+  --color-rogym-green-hover: var(--rogym-green-hover);
+  --color-rogym-green-dark: var(--rogym-green-dark);
+  --color-rogym-green-deeper: var(--rogym-green-deeper);
+  --color-rogym-teal: var(--rogym-teal);
+  --color-rogym-error: var(--rogym-error);
+  --color-rogym-bg-base: var(--rogym-bg-base);
+  --color-rogym-bg-deep: var(--rogym-bg-deep);
+  --color-rogym-bg-deep-alt: var(--rogym-bg-deep-alt);
+  --color-rogym-bg-card: var(--rogym-bg-card);
+  --color-rogym-bg-card-hover: var(--rogym-bg-card-hover);
+  --color-rogym-bg-card-darker: var(--rogym-bg-card-darker);
+  --color-rogym-bg-elevated: var(--rogym-bg-elevated);
+  --color-rogym-bg-elevated-green: var(--rogym-bg-elevated-green);
+  --color-rogym-bg-light: var(--rogym-bg-light);
+  --color-rogym-text-primary: var(--rogym-text-primary);
+  --color-rogym-text-secondary: var(--rogym-text-secondary);
+  --color-rogym-text-muted: var(--rogym-text-muted);
+  --color-rogym-text-on-light: var(--rogym-text-on-light);
+
+  /* 4 Phông chữ chuẩn RoGym */
+  --font-vietnam: "Be Vietnam Pro", sans-serif;
+  --font-anton: Anton, sans-serif;
+  --font-body: var(--rogym-font-body);
+  --font-display: var(--rogym-font-display);
+}
+
+/* Định nghĩa variant dark theo class & data-theme để tránh phụ thuộc prefers-color-scheme */
+@custom-variant dark (&:where(.dark, [data-theme="dark"], .dark *));

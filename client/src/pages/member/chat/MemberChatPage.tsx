@@ -418,7 +418,7 @@ export default function MemberChatPage() {
                 aria-label={`${t('previousTrainers', 'HLV trước đây')} (${archivedConversations.length})`}
               >
                 <History size={18} />
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--rogym-teal)] text-[9px] font-bold text-black px-1 shadow-sm">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--rogym-teal)] text-[9px] font-bold text-black px-1 shadow-xs">
                   {archivedConversations.length}
                 </span>
               </Button>

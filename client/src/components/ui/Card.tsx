@@ -26,9 +26,9 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   default:
     'rogym-card rounded-2xl md:rounded-[24px] border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-md transition-all duration-200',
   compact:
-    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-sm transition-all duration-200',
+    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-xs transition-all duration-200',
   interactive:
-    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--rogym-border-teal-hover)] hover:bg-[var(--rogym-bg-card-hover)] hover:shadow-[var(--rogym-shadow-card)] active:scale-[0.99] cursor-pointer touch-manipulation group',
+    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[var(--rogym-border-teal-hover)] hover:bg-[var(--rogym-bg-card-hover)] hover:shadow-[var(--rogym-shadow-card)] active:scale-[0.99] cursor-pointer touch-manipulation group',
   glass:
     'rounded-2xl md:rounded-[24px] border border-white/10 bg-[var(--rogym-bg-glass)] shadow-[var(--rogym-shadow-glass)] backdrop-blur-xl transition-all duration-200',
   bordered:
@@ -38,9 +38,9 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   accent:
     'rounded-2xl md:rounded-[24px] border border-[var(--rogym-teal)]/40 bg-[var(--rogym-teal)]/[0.04] shadow-[0_0_24px_rgba(66,224,158,0.12)] transition-all duration-200',
   warning:
-    'rounded-2xl md:rounded-[24px] border border-amber-400/30 bg-amber-400/[0.04] shadow-sm transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-amber-400/30 bg-amber-400/[0.04] shadow-xs transition-all duration-200',
   danger:
-    'rounded-2xl md:rounded-[24px] border border-red-400/30 bg-red-400/[0.04] shadow-sm transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-red-400/30 bg-red-400/[0.04] shadow-xs transition-all duration-200',
 }
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
@@ -96,7 +96,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(
       disabled && 'opacity-50 pointer-events-none cursor-not-allowed',
       loading && 'pointer-events-none',
       isClickable &&
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rogym-bg-base)]',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rogym-bg-base)]',
       className
     )
 
@@ -537,7 +537,7 @@ export function CardSkeleton({
         {hasHeader && (
           <div className="space-y-2">
             <div className="h-5 w-2/3 rounded-lg bg-white/10" />
-            <div className="h-3.5 w-1/3 rounded bg-white/5" />
+            <div className="h-3.5 w-1/3 rounded-sm bg-white/5" />
           </div>
         )}
         <div className="space-y-2 pt-2">
@@ -545,7 +545,7 @@ export function CardSkeleton({
             <div
               key={lineKey}
               className={cn(
-                'h-3.5 rounded bg-white/5',
+                'h-3.5 rounded-sm bg-white/5',
                 i === lines - 1 ? 'w-4/5' : 'w-full'
               )}
             />
