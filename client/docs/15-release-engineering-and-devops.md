@@ -10,8 +10,8 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn OPS-001 đến OPS-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-ops-001-đến-ops-010)
    - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Phát Hành & DevOps Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-phát-hành--devops-doanh-nghiệp)
    - 3.2. [Ma Trận Phân Định Chiến Lược Bộ Đệm (Cache-Busting Matrix)](#32-ma-trận-phân-định-chiến-lược-bộ-đệm-cache-busting-matrix)
@@ -118,26 +118,31 @@ flowchart TD
 
 ### 3.3. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="ops-001"></a>
 #### `OPS-001`: Xác Thực Biến Môi Trường Chặt Chẽ Với Zod (Fail-Fast Env Schema)
 * **Yêu cầu kỹ thuật:** Toàn bộ biến môi trường của ứng dụng Frontend (tiền tố `VITE_`) phải được định nghĩa tường minh trong một schema Zod tại tệp `src/env.ts`.
 * **Cơ chế Fail-Fast:** Khi chạy lệnh biên dịch `npm run build` hoặc khởi động `npm run dev`, nếu thiếu bất kỳ biến môi trường bắt buộc nào (ví dụ: `VITE_API_URL` chưa khai báo), schema Zod sẽ ném ra ngoại lệ có định dạng rõ ràng và tiến trình phải dừng lại ngay lập tức (Exit Code khác 0). Không cho phép ứng dụng khởi động trong trạng thái cấu hình không hoàn chỉnh.
 
+<a id="ops-002"></a>
 #### `OPS-002`: Đóng Gói Docker SPA Đa Tầng Tiêu Chuẩn (Multi-Stage Build)
 * **Yêu cầu kỹ thuật:** Dockerfile phải được chia tách làm 2 tầng rõ rệt:
   1. **Tầng 1 (Build Stage):** Sử dụng base image `node:20-alpine`. Chạy `npm ci` để nạp chính xác các gói từ `package-lock.json`, chạy lệnh biên dịch `npm run build` để xuất ra thư mục sản phẩm `dist/`.
   2. **Tầng 2 (Production Runtime Stage):** Sử dụng base image `nginx:alpine` siêu nhẹ. Chỉ sao chép duy nhất thư mục `dist/` từ tầng 1 sang thư mục `/usr/share/nginx/html`. Toàn bộ `node_modules`, mã nguồn TypeScript và trình quản lý gói đều bị loại bỏ hoàn toàn khỏi image cuối cùng.
 * **Quy chuẩn độ phức tạp:** Nhằm đảm bảo tính thực tiễn và dễ tiếp cận cho đội ngũ kỹ sư, cấu hình container áp dụng mô hình Nginx tiêu chuẩn, tránh các cấu hình quá phức tạp (như read-only root filesystem) gây xung đột quyền ghi tệp tin.
 
+<a id="ops-003"></a>
 #### `OPS-003`: Cấu Hình Nginx SPA Fallback Routing & Nén Gzip
 * **Yêu cầu kỹ thuật:**
   * **SPA Fallback Routing:** Máy chủ Nginx bắt buộc phải cấu hình `try_files $uri $uri/ /index.html;` trong khối `location /`. Mọi yêu cầu HTTP trỏ vào các đường dẫn ảo của React Router (ví dụ: `/members/active`, `/trainer/classes`) khi không tìm thấy tệp vật lý tương ứng trên ổ đĩa sẽ tự động trả về tệp `index.html` với mã HTTP 200 để React Router tiếp quản việc điều hướng phía client.
   * **Nén dữ liệu mạng:** Bắt buộc kích hoạt `gzip on;` trong `nginx.conf` cho các định dạng văn bản: `text/plain`, `text/css`, `application/json`, `application/javascript`, `application/x-javascript`, `text/xml`, `application/xml`, `image/svg+xml`. Ngưỡng kích thước tối thiểu để nén là $1024\text{ bytes}$ (`gzip_min_length 1024;`).
 
+<a id="ops-004"></a>
 #### `OPS-004`: Chiến Lược Vô Hiệu Hóa Bộ Đệm Phân Tầng (Cache-Busting Matrix)
 * **Yêu cầu kỹ thuật:** Tuyệt đối không được gán header `Cache-Control: max-age` dài hạn cho tệp `index.html`. Trong khối cấu hình Nginx:
   * Khối `location = /index.html`: Gắn header `Cache-Control "no-cache, no-store, must-revalidate"`.
   * Khối `location /assets/`: Gắn header `Cache-Control "public, max-age=31536000, immutable"`.
 
+<a id="ops-005"></a>
 #### `OPS-005`: Thiết Lập Security Headers Bảo Vệ Ứng Dụng
 * **Yêu cầu kỹ thuật:** Máy chủ Nginx phải trả về các HTTP Security Headers sau trên mọi phản hồi:
   1. `X-Frame-Options: SAMEORIGIN`: Ngăn chặn website bị nhúng vào `<iframe>` của các tên miền lạ nhằm triệt tiêu nguy cơ tấn công Clickjacking.
@@ -145,10 +150,12 @@ flowchart TD
   3. `Referrer-Policy: strict-origin-when-cross-origin`: Bảo vệ tính riêng tư của người dùng khi điều hướng sang các liên kết bên ngoài.
   4. `Permissions-Policy: camera=(), microphone=(), geolocation=()`: Giới hạn các quyền truy cập phần cứng nhạy cảm trừ khi tính năng đó được kích hoạt có chủ đích (ví dụ: camera quét mã QR check-in).
 
+<a id="ops-006"></a>
 #### `OPS-006`: Quản Trị Cờ Tính Năng Linh Hoạt (Feature Flags)
 * **Yêu cầu kỹ thuật:** Triển khai một Store quản lý trạng thái cờ tính năng tập trung (sử dụng Zustand hoặc React Context).
 * **Cơ chế linh hoạt cho Dev/QA:** Cho phép ghi đè (override) cờ tính năng trực tiếp thông qua URL query parameters (ví dụ: `?ff_new_pos=true`) hoặc lưu trữ vào `localStorage`. Tính năng này cho phép đội ngũ kiểm thử (QA) và lập trình viên kiểm thử tính năng mới ngay trên môi trường Staging/Production mà không cần mở cờ cho toàn bộ khách hàng và không cần phải triển khai lại mã nguồn.
 
+<a id="ops-007"></a>
 #### `OPS-007`: Đánh Phiên Bản Ngữ Nghĩa SemVer & Commitlint
 * **Yêu cầu kỹ thuật:** Tuân thủ quy tắc Semantic Versioning 2.0.0:
   * `MAJOR` (x.0.0): Khi có các thay đổi phá vỡ tính tương thích ngược (Breaking Changes).
@@ -156,16 +163,19 @@ flowchart TD
   * `PATCH` (0.0.x): Khi sửa các lỗi kỹ thuật (Bug fixes) nhỏ mà không ảnh hưởng tới API hiện hữu.
 * **Quy ước Commit:** 100% commit message phải tuân thủ chuẩn Conventional Commits: `type(scope): subject` (với `type` gồm `feat`, `fix`, `chore`, `docs`, `refactor`, `perf`, `test`).
 
+<a id="ops-008"></a>
 #### `OPS-008`: Điểm Kiểm Tra Sức Khỏe Vận Hành (Healthcheck Endpoint)
 * **Yêu cầu kỹ thuật:** Cấu hình trong `nginx.conf` một endpoint `/healthz` trả về chuỗi văn bản thuần `healthy` kèm HTTP status code `200 OK` mà không ghi log truy cập (`access_log off;`).
 * **Khai báo Docker:** Trong Dockerfile, khai báo chỉ thị kiểm tra sức khỏe định kỳ:
   `HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -qO- http://localhost/healthz || exit 1`.
 
+<a id="ops-009"></a>
 #### `OPS-009`: Tách Biệt Cấu Hình Thời Gian Chạy (Hybrid 12-Factor Runtime Config)
 * **Yêu cầu kỹ thuật:** Để hiện thực hóa mục tiêu *Build một lần, chạy cho mọi môi trường*, ứng dụng hỗ trợ cơ chế nạp biến môi trường hỗn hợp (Hybrid):
   1. Khi chạy cục bộ (Local Dev): Tự động nạp từ `import.meta.env` thông qua Vite dev server.
   2. Khi chạy trong Docker Container (Production / Staging): Trước khi khởi động Nginx, một shell script `docker-entrypoint.sh` sẽ đọc các biến môi trường của container (như `API_URL`, `WS_URL`), sinh ra tệp tĩnh `runtime-config.js` chứa đối tượng toàn cục `window.__RUNTIME_CONFIG__`. Module `src/env.ts` sẽ ưu tiên đọc từ đối tượng này trước khi fallback về các giá trị biên dịch mặc định.
 
+<a id="ops-010"></a>
 #### `OPS-010`: Chốt Chặn Kiểm Toán Phụ Thuộc & Bundle Size CI
 * **Yêu cầu kỹ thuật:** Đường ống CI (GitHub Actions) phải kích hoạt 2 chốt chặn tự động:
   1. **Chốt chặn Bảo mật Phụ thuộc:** Chạy lệnh `npm audit --audit-level=high`. Nếu phát hiện bất kỳ phụ thuộc nào chứa lỗ hổng mức độ `High` hoặc `Critical`, tiến trình CI sẽ báo đỏ và chặn không cho phép merge PR.

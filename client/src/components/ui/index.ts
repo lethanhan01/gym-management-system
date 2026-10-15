@@ -313,3 +313,8 @@ export {
   type IconTone,
 } from './Icon'
 
+// Security & Data Optimization
+export { SanitizedHTML, type SanitizedHTMLProps } from './SanitizedHTML'
+export { VirtualDataTable, type VirtualDataTableProps, type ColumnDef } from './VirtualDataTable'
+
+

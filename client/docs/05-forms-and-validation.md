@@ -15,11 +15,11 @@
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp](#1-tuyên-ngôn--mô-hình-phân-tầng-kiến-trúc-form-doanh-nghiệp)
+1. [Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp](#1-tuyên-ngôn-mô-hình-phân-tầng-kiến-trúc-form-doanh-nghiệp)
 2. [Nền Tảng Form Tầng 1: Bộ Ba Primitives Bắt Buộc](#2-nền-tảng-form-tầng-1-bộ-ba-primitives-bắt-buộc)
 3. [Danh Mục Input Controls Trong Hệ Sinh Thái Doanh Nghiệp](#3-danh-mục-input-controls-trong-hệ-sinh-thái-doanh-nghiệp)
 4. [Quy Chuẩn Semantic Layout & Khả Năng Tiếp Cận W3C Trong Form](#4-quy-chuẩn-semantic-layout--khả-năng-tiếp-cận-w3c-trong-form)
-5. [Chiến Lược Validation & Error UX Phân Tầng](#5-chiến-lược-validation--error-ux-phân-tầng)
+5. [Chiến Lược Validation & Error UX Phân Tầng](#5-chiến-lược-validation-error-ux-phân-tầng)
    - [5.1. Mô Hình Báo Lỗi 2 Tuyến](#51-mô-hình-báo-lỗi-2-tuyến)
    - [5.2. Quy Tắc On-input Error Clearing](#52-quy-tắc-on-input-error-clearing)
    - [5.3. Xác Thực Bất Đồng Bộ Có Debounce & AbortController](#53-xác-thực-bất-đồng-bộ-có-debounce--abortcontroller-async-debounced-validation)
@@ -28,11 +28,11 @@
    - [7.1. Ma Trận Quyết Định Nâng Cấp Lên Tầng 2](#71-ma-trận-quyết-định-khi-nào-nên-chuyển-đổi-lên-tầng-2)
    - [7.2. Nguyên Tắc Tổ Chức File: Co-location Zod Schema](#72-nguyên-tắc-tổ-chức-file-co-location-zod-schema)
    - [7.3. Hướng Tiếp Cận Tích Hợp Hybrid Primitives](#73-hướng-tiếp-cận-tích-hợp-hybrid-primitives)
-   - [7.4. Biểu Mẫu Wizard Nhiều Bước Có Tự Động Lưu Nháp (Multi-Step Form & Draft Persistence)](#74-biểu-mẫu-wizard-nhiều-bước-có-tự-động-lưu-nháp-multi-step-form--draft-persistence)
+   - [7.4. Biểu Mẫu Wizard Nhiều Bước Có Tự Động Lưu Nháp (Multi-Step Form & Draft Persistence)](#74-biểu-mẫu-wizard-nhiều-bước-có-tự-động-lưu-nháp-multi-step-form-draft-persistence)
    - [7.5. Quản Trị Mảng Trường Động Lồng Nhau (useFieldArray Workout Builder)](#75-quản-trị-mảng-trường-động-lồng-nhau-usefieldarray)
 8. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#8-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 9. [Bảng Checklist Định Lượng 14 Tiêu Chí Review Form Trước Khi Mở PR](#9-bảng-checklist-định-lượng-14-tiêu-chí-review-form-trước-khi-mở-pr)
-10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+10. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#10-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
@@ -61,6 +61,7 @@ flowchart TD
 
 ---
 
+<a id="form-primitives"></a>
 ## 2. Nền Tảng Form Tầng 1: Bộ Ba Primitives Bắt Buộc
 
 Mọi form trong RoGym bắt buộc phải được xây dựng dựa trên sự kết hợp chặt chẽ của 3 primitives:
@@ -114,7 +115,8 @@ Nằm tại [`client/src/components/ui/SubmitButton.tsx`](../src/components/ui/S
 
 ---
 
-## 3. Danh Mục Input Controls Trong Hệ Sinh Thái RoGym
+<a id="input-controls"></a>
+## 3. Danh Mục Input Controls Trong Hệ Sinh Thái Doanh Nghiệp
 
 Tất cả các Input primitives trong RoGym đều tự động tương thích và nạp context từ `<FormField>`:
 
@@ -171,6 +173,8 @@ Khi một form chứa nhiều nhóm thông tin (ví dụ: Thông tin cá nhân, 
 ---
 
 ## 5. Chiến Lược Validation & Error UX Phân Tầng
+
+### 5.1. Mô Hình Báo Lỗi 2 Tuyến
 
 Để mang lại trải nghiệm nhập liệu tốt nhất, RoGym quy chuẩn mô hình xử lý lỗi 3 bước:
 

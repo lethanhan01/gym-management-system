@@ -10,8 +10,8 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn API-001 đến API-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-api-001-đến-api-010)
    - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Hợp Đồng API & Khả Năng Chống Chịu](#31-bảng-tổng-hợp-10-quy-chuẩn-hợp-đồng-api--khả-năng-chống-chịu)
    - 3.2. [Cấu Trúc Lỗi Chuẩn Hóa Theo RFC 7807 Problem Details](#32-cấu-trúc-lỗi-chuẩn-hóa-theo-rfc-7807-problem-details)
@@ -133,17 +133,20 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
 
 ### 3.3. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="api-001"></a>
 #### `API-001`: Phát Triển Contract-First Từ OpenAPI
 - **Mục tiêu:** Xóa bỏ sự thiếu đồng bộ giữa đội ngũ Frontend và Backend, phát hiện breaking changes ngay tại thời điểm build.
 - **Quy tắc thực thi:**
   - File schema `openapi.yaml` của Backend là nguồn sự thật duy nhất (Single Source of Truth).
   - Sử dụng công cụ sinh mã tự động (Orval hoặc Zodios) để sinh toàn bộ TypeScript interfaces, Query Keys và API hooks. Kỹ sư Frontend không viết tay các kiểu dữ liệu DTO.
 
+<a id="api-002"></a>
 #### `API-002`: Chuẩn Hóa Schema Lỗi Theo RFC 7807
 - **Mục tiêu:** Cung cấp thông báo lỗi có cấu trúc, cho phép tự động ánh xạ lỗi từ backend vào từng ô nhập liệu trên form (Field-level Error Mapping).
 - **Quy tắc thực thi:**
   - Tiện ích phân tích lỗi `getApiError()` phải bóc tách cấu trúc RFC 7807. Nếu mảng `invalidParams` có giá trị, tự động truyền lỗi vào hàm `setError(name, { message })` của React Hook Form.
 
+<a id="api-003"></a>
 #### `API-003`: Kỷ Luật Hủy Request Bắt Buộc (`AbortController`)
 - **Mục tiêu:** Tiết kiệm tài nguyên mạng và ngăn chặn Race Condition khi người dùng chuyển trang hoặc gõ tìm kiếm liên tục.
 - **Quy tắc thực thi:**
@@ -156,6 +159,7 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
     })
     ```
 
+<a id="api-004"></a>
 #### `API-004`: Thuật Toán Thử Lại Thích Ứng (Exponential Backoff with Full Jitter)
 - **Mục tiêu:** Tự động phục hồi khi gặp lỗi mạng tạm thời mà không làm sập máy chủ bằng hiện tượng Thundering Herd.
 - **Quy tắc thực thi:**
@@ -164,6 +168,7 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
     Trong đó: $B = 1000\text{ms}$ (Base delay), $M = 30000\text{ms}$ (Max delay), $\text{attempt} \in [1, 3]$.
   - Chỉ tự động retry đối với các lỗi tạm thời: HTTP 502 (Bad Gateway), 503 (Service Unavailable), 504 (Gateway Timeout), hoặc lỗi mất kết nối mạng. Cấm retry đối với các lỗi client 4xx (400, 401, 403, 404, 422).
 
+<a id="api-005"></a>
 #### `API-005`: Giám Sát Trạng Thái Kết Nối Mạng (`useNetworkStatus`)
 - **Mục tiêu:** Cải thiện trải nghiệm thực tế khi người dùng làm việc trong môi trường mạng không ổn định.
 - **Quy tắc thực thi:**
@@ -171,23 +176,27 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
   - Khi mất kết nối: hiển thị thông báo cố định (Offline Banner) và vô hiệu hóa các nút submit thanh toán nhằm bảo vệ dữ liệu.
   - Khi có mạng trở lại: hiển thị Toast xanh thông báo phục hồi kết nối và tự động kích hoạt `queryClient.resumePausedMutations()`.
 
+<a id="api-006"></a>
 #### `API-006`: Xếp Hàng Ngoại Tuyến (Offline Mutations Queue)
 - **Mục tiêu:** Không làm mất công sức nhập liệu của người dùng khi gặp sự cố mạng ngắt quãng.
 - **Quy tắc thực thi:**
   - Thiết lập thuộc tính `networkMode: 'offlineFirst'` cho các thao tác ghi dữ liệu nhạy cảm.
   - Các mutation bị treo do mất mạng sẽ được xếp vào hàng đợi bộ nhớ tạm và tự động chạy lại ngay khi sự kiện `online` được kích hoạt.
 
+<a id="api-007"></a>
 #### `API-007`: Cấm Hardcode Endpoint URL Trong Components
 - **Mục tiêu:** Duy trì tính dễ bảo trì và khả năng quản lý phiên bản API tập trung.
 - **Quy tắc thực thi:**
   - Mọi lời gọi HTTP phải nằm trong các tệp dịch vụ chuyên trách (`src/services/*.service.ts`).
   - Tuyệt đối cấm import trực tiếp instance `api` hoặc `axios` vào trong thân của component hoặc layout.
 
+<a id="api-008"></a>
 #### `API-008`: Xác Thực Schema Dữ Liệu Phản Hồi Tại Tầng Service
 - **Mục tiêu:** Chặn đứng lỗi sai lệch kiểu dữ liệu tại ranh giới mạng trước khi rò rỉ vào luồng render của React.
 - **Quy tắc thực thi:**
   - Sử dụng Zod để parse payload phản hồi từ Backend. Nếu Backend gửi thiếu trường bắt buộc hoặc sai kiểu (ví dụ trả về `string` thay vì `number`), Zod sẽ ném ngoại lệ rõ ràng thay vì để ứng dụng sập ngầm khó hiểu.
 
+<a id="api-009"></a>
 #### `API-009`: Chiến Lược Đồng Bộ Cache-Control & StaleTime
 - **Mục tiêu:** Giảm 60–80% số lượng request trùng lặp gửi tới Backend.
 - **Quy tắc thực thi:**
@@ -196,6 +205,7 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
     - Danh sách hội viên, huấn luyện viên: `staleTime: 60 * 1000` (1 phút).
     - Dữ liệu điểm danh, trạng thái ra vào: `staleTime: 0` (luôn làm tươi).
 
+<a id="api-010"></a>
 #### `API-010`: Chuẩn Hóa Mock Service Worker (MSW 2.0)
 - **Mục tiêu:** Tạo môi trường kiểm thử thực tế và cho phép đội Frontend phát triển tính năng trước khi Backend hoàn thành API.
 - **Quy tắc thực thi:**

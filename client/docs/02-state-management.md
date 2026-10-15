@@ -21,21 +21,21 @@
 ---
 
 ## MỤC LỤC
-1. [Triết Lý Quản Lý Trạng Thái & Bối Cảnh Doanh Nghiệp](#1-triết-lý-quản-lý-trạng-thái--bối-cảnh-doanh-nghiệp)
+1. [Triết Lý Quản Lý Trạng Thái & Bối Cảnh Doanh Nghiệp](#1-triết-lý-quản-lý-trạng-thái-bối-cảnh-doanh-nghiệp)
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế)
 3. [TẦNG 1: Core Universal Spec — Mô Hình Phân Tầng State 4 Lớp](#3-tầng-1-core-universal-spec--mô-hình-phân-tầng-state-4-lớp)
    - [Bảng Ma Trận Phân Định Trách Nhiệm 4 Lớp](#bảng-ma-trận-phân-định-trách-nhiệm-4-lớp)
    - 3.1. [Đặc Tả Kỹ Thuật Từng Tầng](#31-đặc-tả-kỹ-thuật-từng-tầng)
-     - [A. Lớp 1: Server State — TanStack Query v5 Cơ Chế Vận Hành](#a-lớp-1-server-state--tanstack-query-v5-cơ-chế-vận-hành)
-     - [B. Lớp 2: Global Client State — Zustand Kiến Trúc Doanh Nghiệp](#b-lớp-2-global-client-state--zustand-kiến-trúc-doanh-nghiệp)
+     - [A. Lớp 1: Server State — TanStack Query v5 Cơ Chế Vận Hành](#a-lớp-1-server-state-tanstack-query-v5-cơ-chế-vận-hành)
+     - [B. Lớp 2: Global Client State — Zustand Kiến Trúc Doanh Nghiệp](#b-lớp-2-global-client-state-zustand-kiến-trúc-doanh-nghiệp)
 4. [TẦNG 1: Đồng Bộ Trạng Thái Đa Tab (Multi-Tab State Synchronization)](#4-tầng-1-đồng-bộ-trạng-thái-đa-tab-multi-tab-state-synchronization)
-   - 4.1. [Nguyên lý BroadcastChannel API & Giới hạn của LocalStorage](#41-nguyên-lý-broadcastchannel-api--giới-hạn-của-localstorage)
+   - 4.1. [Nguyên lý BroadcastChannel API & Giới hạn của LocalStorage](#41-nguyên-lý-broadcastchannel-api-giới-hạn-của-localstorage)
    - 4.2. [CrossTabSyncManager: Lớp Quản Trị Đồng Bộ Đa Tab Toàn Cục](#42-crosstabsyncmanager-lớp-quản-trị-đồng-bộ-đa-tab-toàn-cục)
    - 4.3. [Sơ Đồ Tương Tác Đồng Bộ Đăng Xuất Đa Tab (Cross-Tab Logout Flow)](#43-sơ-đồ-tương-tác-đồng-bộ-đăng-xuất-đa-tab-cross-tab-logout-flow)
 5. [TẦNG 1: Lưu Trữ Bộ Đệm Ngoại Tuyến Bền Vững Với IndexedDB (Persistent Offline Cache)](#5-tầng-1-lưu-trữ-bộ-đệm-ngoại-tuyến-bền-vững-với-indexeddb-persistent-offline-cache)
    - 5.1. [Khắc phục giới hạn 5MB và rào cản Main Thread của LocalStorage](#51-khắc-phục-giới-hạn-5mb-và-rào-cản-main-thread-của-localstorage)
    - 5.2. [Bộ Chuyển Đổi idbStorage với idb-keyval](#52-bộ-chuyển-đổi-idbstorage-với-idb-keyval)
-   - 5.3. [Cấu Hình Persister, Thời Gian Sống (gcTime) & Cache Buster](#53-cấu-hình-persister-thời-gian-sống-gctime--cache-buster)
+   - 5.3. [Cấu Hình Persister, Thời Gian Sống (gcTime) & Cache Buster](#53-cấu-hình-persister-thời-gian-sống-gctime-cache-buster)
 6. [TẦNG 1: Ma Trận Xử Lý Race Conditions & Cập Nhật Lạc Quan (Optimistic Updates)](#6-tầng-1-ma-trận-xử-lý-race-conditions--cập-nhật-lạc-quan-optimistic-updates)
    - 6.1. [Phân Tích Nguy Cơ Race Condition Khi Mạng Chậm hoặc Bấm Nhanh](#61-phân-tích-nguy-cơ-race-condition-khi-mạng-chậm-hoặc-bấm-nhanh)
    - 6.2. [Quy Trình 4 Bước Chuẩn TkDodo Với Snapshot Rollback](#62-quy-trình-4-bước-chuẩn-tkdodo-với-snapshot-rollback)
@@ -52,10 +52,10 @@
    - 9.2. [Lớp 2: Global Client State với Zustand & Atomic Selectors](#92-lớp-2-global-client-state-với-zustand--atomic-selectors)
    - 9.3. [Lớp 3: URL State với useSearchParams](#93-lớp-3-url-state-với-usesearchparams)
    - 9.4. [Lớp 4: Local UI State với Primitive Boundaries](#94-lớp-4-local-ui-state-với-primitive-boundaries)
-10. [Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)](#10-case-study-thực-chiến-đa-tầng-chọn--thanh-toán-gói-tập-payment-flow)
+10. [Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)](#10-case-study-thực-chiến-đa-tầng-chọn-thanh-toán-gói-tập-payment-flow)
 11. [Phân Tích Đối Sánh: Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#11-phân-tích-đối-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 12. [Bảng Checklist Định Lượng 10 Tiêu Chuẩn State Management Trước Khi Mở PR](#12-bảng-checklist-định-lượng-10-tiêu-chuẩn-state-management-trước-khi-mở-pr)
-13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
@@ -638,6 +638,7 @@ Khi một màn hình chuyển đổi giữa các thực thể khác nhau (ví d�
 
 ## 9. TẦNG 2: RoGym Implementation Profile — Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State
 
+<a id="server-state"></a>
 ### 9.1. Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains
 
 Toàn bộ các API queries trong `client/src` bắt buộc gọi khóa truy vấn thông qua tệp tập trung [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) bao phủ đủ 10 domains cốt lõi:
@@ -668,6 +669,7 @@ export const queryKeys = {
 }
 ```
 
+<a id="global-client-state"></a>
 ### 9.2. Lớp 2: Global Client State với Zustand & Atomic Selectors
 
 ```typescript
@@ -689,6 +691,7 @@ export function UserHeaderNav() {
 }
 ```
 
+<a id="url-state"></a>
 ### 9.3. Lớp 3: URL State với useSearchParams
 
 ```typescript

@@ -10,11 +10,11 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn PERF-001 đến PERF-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-perf-001-đến-perf-010)
    - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Hiệu Năng Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-hiệu-năng-doanh-nghiệp)
-   - 3.2. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#32-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
+   - 3.2. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
 4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
@@ -111,6 +111,7 @@ flowchart TD
 
 ### 3.3. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="perf-001"></a>
 #### `PERF-001`: Ngưỡng Chuẩn Mực Core Web Vitals
 - **Mục tiêu:** Định lượng trải nghiệm thực tế của người dùng theo tiêu chuẩn đánh giá của Google Chrome Core Team.
 - **Tiêu chuẩn kỹ thuật chi tiết:**
@@ -118,6 +119,7 @@ flowchart TD
   - **INP (Interaction to Next Paint) $\le 200\text{ms}$:** Thời gian phản hồi giao diện khi người dùng click nút, mở menu hoặc gõ phím. Cấm chạy các vòng lặp tính toán nặng kéo dài quá $50\text{ms}$ trên Main Thread (Long Tasks).
   - **CLS (Cumulative Layout Shift) $\le 0.1$:** Điểm số dịch chuyển bố cục bất thình lình. 100% hình ảnh, video, banner và khung skeleton phải có kích thước cố định (`aspect-ratio` hoặc `width`/`height` tường minh).
 
+<a id="perf-002"></a>
 #### `PERF-002`: Ngân Sách Bundle Budget Ban Đầu
 - **Mục tiêu:** Ngăn chặn hiện tượng phình to kích thước gói tải qua các chu kỳ phát triển sản phẩm.
 - **Quy tắc thực thi:**
@@ -125,18 +127,21 @@ flowchart TD
   - Mỗi Route Chunk nạp động theo sau **không được vượt quá $50\text{KB}$** nén gzip.
   - Kích thước tổng file CSS ban đầu **$\le 50\text{KB}$** gzip.
 
+<a id="perf-003"></a>
 #### `PERF-003`: Phân Tách Mã Tuyến Đường & Khả Năng Tự Phục Hồi (`lazyWithRetry`)
 - **Mục tiêu:** Loại bỏ việc tải mã nguồn của các trang mà người dùng chưa truy cập, đồng thời xử lý triệt để lỗi mạng `ChunkLoadError` khi deploy phiên bản mới.
 - **Quy tắc thực thi:**
   - 100% Route trong Router bắt buộc bọc qua `React.lazy()` và nằm dưới `<Suspense fallback={<PageSkeleton />}>`.
   - Sử dụng hàm tiện ích `lazyWithRetry()` thay vì `React.lazy` trần trụi. Khi một file chunk tĩnh bị thay đổi mã băm (hash) do vừa deploy phiên bản mới lên server, `lazyWithRetry` sẽ tự động thử nạp lại tối đa 3 lần hoặc reload trang an toàn một lần để lấy mã nguồn mới nhất thay vì báo lỗi trắng màn hình.
 
+<a id="perf-004"></a>
 #### `PERF-004`: Ảo Hóa Danh Sách Lớn (List & Table Virtualization)
 - **Mục tiêu:** Duy trì số lượng DOM nodes trên toàn trang luôn dưới $1500$, ngăn ngừa hiện tượng rò rỉ bộ nhớ và giật khung hình khi cuộn bảng dữ liệu lớn.
 - **Quy tắc thực thi:**
   - Khi một mảng dữ liệu có khả năng vượt quá **100 phần tử** (ví dụ danh sách hội viên, lịch sử gói tập, log điểm danh), bắt buộc phải tích hợp thư viện ảo hóa `@tanstack/react-virtual`.
   - Chỉ render các hàng/cột nằm trong vùng nhìn thấy (Viewport) cộng thêm một khoảng đệm an toàn (`overscan: 5`). Các phần tử ngoài màn hình được chuyển đổi thành khoảng trống đệm (`paddingTop`, `paddingBottom`) bằng CSS `transform: translateY()`.
 
+<a id="perf-005"></a>
 #### `PERF-005`: Tối Ưu Hóa Hình Ảnh & Tài Nguyên Đa Phương Tiện
 - **Mục tiêu:** Giảm dung lượng tải ảnh tới 70% và triệt tiêu giật layout.
 - **Quy tắc thực thi:**
@@ -144,6 +149,7 @@ flowchart TD
   - Ảnh nằm dưới nếp gấp màn hình (Below the fold) bắt buộc khai báo `loading="lazy"` và `decoding="async"`.
   - 100% thẻ `<img>` phải có thuộc tính `width` và `height` hoặc style CSS `aspect-ratio` để trình duyệt giữ chỗ trước khi ảnh nạp xong, triệt tiêu chỉ số CLS.
 
+<a id="perf-006"></a>
 #### `PERF-006`: Kỷ Luật Sử Dụng `useMemo` & `useCallback`
 - **Mục tiêu:** Tránh việc lạm dụng memoization gây phản tác dụng (tăng chi phí bộ nhớ và CPU cho việc so sánh dependency mảng).
 - **Quy tắc thực thi:**
@@ -152,6 +158,7 @@ flowchart TD
     2. Giá trị tính toán là một object/array được truyền vào dependency list của một hook khác (`useEffect`, `useCallback`) hoặc truyền cho component con được bọc `React.memo`.
   - **KHÔNG DÙNG `useMemo` KHI:** Phép toán nguyên thủy đơn giản (`a + b`, format chuỗi string, regex đơn giản).
 
+<a id="perf-007"></a>
 #### `PERF-007`: Nạp Trước Font Chữ Hệ Thống (Font Preloading)
 - **Mục tiêu:** Ngăn chặn hiện tượng chớp văn bản vô hình (FOIT - Flash of Invisible Text) và chớp font hệ thống (FOUT).
 - **Quy tắc thực thi:**
@@ -162,18 +169,21 @@ flowchart TD
     ```
   - Khai báo `@font-face` luôn có chỉ thị `font-display: swap;`.
 
+<a id="perf-008"></a>
 #### `PERF-008`: Chống Layout Thrashing & Forced Synchronous Reflows
 - **Mục tiêu:** Duy trì tốc độ khung hình ổn định 60fps khi thực hiện hiệu ứng hoặc kéo thả.
 - **Quy tắc thực thi:**
   - Tránh việc đọc các thuộc tính hình học của DOM (`offsetTop`, `scrollTop`, `getBoundingClientRect()`) ngay sau khi vừa gán thuộc tính thay đổi kích thước (`element.style.height`).
   - Phải gom toàn bộ lệnh đọc DOM lên trước, sau đó mới thực thi các lệnh ghi DOM, hoặc đưa các lệnh ghi vào callback của `window.requestAnimationFrame()`.
 
+<a id="perf-009"></a>
 #### `PERF-009`: Phân Tách Context & Zustand Atomic Selectors
 - **Mục tiêu:** Ngăn ngừa hiện tượng Re-render dây chuyền ngoài ý muốn (Wasted Renders).
 - **Quy tắc thực thi:**
   - Không gom toàn bộ trạng thái của ứng dụng vào một React Context duy nhất. Tách riêng Context cho dữ liệu ít thay đổi (Theme, Config) và dữ liệu đổi liên tục (Realtime Chat, Notifications).
   - Khi sử dụng Zustand, luôn dùng **Atomic Selector** (`useAuthStore(s => s.user)`) thay vì destruct trực tiếp (`const { user, token } = useAuthStore()`).
 
+<a id="perf-010"></a>
 #### `PERF-010`: Kỷ Luật Quản Lý Kích Thước Third-party Dependencies
 - **Mục tiêu:** Giữ cho mã nguồn ứng dụng luôn tinh gọn và không phụ thuộc vào các thư viện monolithic lỗi thời.
 - **Quy tắc thực thi:**

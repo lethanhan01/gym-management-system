@@ -23,10 +23,10 @@
 2. [S1 – Semantic HTML & Primitives Boundary](#2-s1--semantic-html--primitives-boundary)
    - [2.1. Nguyên Tắc Ranh Giới Thẻ Thô (Primitive Boundary)](#21-nguyên-tắc-ranh-giới-thẻ-thô-primitive-boundary)
    - [2.2. Danh Mục Quy Chuẩn S1 (`SEM-HTML-001..003`)](#22-danh-mục-quy-chuẩn-s1-sem-html-001003)
-   - [2.3. Bảng Ma Trận Ánh Xạ Toàn Diện 1-1: Native sang Primitives & Semantic Tags](#23-bảng-ma-trận-ánh-xạ-toàn-diện-1-1-native-sang-primitives--semantic-tags)
+   - [2.3. Bảng Ma Trận Ánh Xạ Toàn Diện 1-1: Native sang Primitives & Semantic Tags](#23-bảng-ma-trận-ánh-xạ-toàn-diện-1-1-native-sang-primitives-semantic-tags)
    - [2.4. Cú Pháp Chú Thích Ngoại Lệ Chuẩn Doanh Nghiệp (rogym-convention-exempt)](#24-cú-pháp-chú-thích-ngoại-lệ-chuẩn-doanh-nghiệp-rogym-convention-exempt)
 3. [S2 – Semantic Design Tokens & Theme Management](#3-s2--semantic-design-tokens--theme-management)
-   - [3.1. Kiến Trúc Token 2 Tầng Cốt Lõi (+ Lớp Tương Thích)](#31-kiến-trúc-token-2-tầng-cốt-lõi--lớp-tương-thích)
+   - [3.1. Kiến Trúc Token 2 Tầng Cốt Lõi (+ Lớp Tương Thích)](#31-kiến-trúc-token-2-tầng-cốt-lõi-lớp-tương-thích)
    - [3.2. Quy Ước Đặt Tên Token Semantic](#32-quy-ước-đặt-tên-token-semantic)
    - [3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)](#33-danh-mục-quy-chuẩn-s2-sem-token-001011)
 4. [S3 – Semantic Component Props & CVA Patterns](#4-s3--semantic-component-props--cva-patterns)
@@ -37,19 +37,19 @@
    - [5.1. Tóm Tắt 13 Tiêu Chuẩn Trợ Năng S4 (`SEM-A11Y-001..013`)](#51-tóm-tắt-13-tiêu-chuẩn-trợ-năng-s4-sem-a11y-001013)
 6. [Trừu Tượng Hóa Các Archetype Giao Diện Doanh Nghiệp Mẫu (Enterprise Layout Archetypes)](#6-trừu-tượng-hóa-các-archetype-giao-diện-doanh-nghiệp-mẫu-enterprise-layout-archetypes)
    - [6.1. Archetype 1: Executive Dashboard Grid (Bố Cục Bảng Điều Khiển Tổng Quan)](#61-archetype-1-executive-dashboard-grid-bố-cục-bảng-điều-khiển-tổng-quan)
-   - [6.2. Archetype 2: Master-Detail Split Flow (Bố Cục Tách 2 Vùng Danh Sách & Chi Tiết)](#62-archetype-2-master-detail-split-flow-bố-cục-tách-2-vùng-danh-sách--chi-tiết)
+   - [6.2. Archetype 2: Master-Detail Split Flow (Bố Cục Tách 2 Vùng Danh Sách & Chi Tiết)](#62-archetype-2-master-detail-split-flow-bố-cục-tách-2-vùng-danh-sách-chi-tiết)
    - [6.3. Archetype 3: Data-Dense Analytics Panel (Bố Cục Bảng Dữ Liệu Mật Độ Cao)](#63-archetype-3-data-dense-analytics-panel-bố-cục-bảng-dữ-liệu-mật-độ-cao)
 7. [Quy Chuẩn Xuất Bản Storybook 8 Làm Living Design System Catalog](#7-quy-chuẩn-xuất-bản-storybook-8-làm-living-design-system-catalog)
-   - [7.1. Cấu Trúc Thư Mục `.storybook/` & Cấu Hình Type-Safe](#71-cấu-trúc-thư-mục-storybook--cấu-hình-type-safe)
+   - [7.1. Cấu Trúc Thư Mục `.storybook/` & Cấu Hình Type-Safe](#71-cấu-trúc-thư-mục-storybook-cấu-hình-type-safe)
    - [7.2. Chuẩn Viết Story CSF 3.0 (`*.stories.tsx`)](#72-chuẩn-viết-story-csf-30-storiestsx)
    - [7.3. Tích Hợp Addon Kiểm Tra Trợ Năng Tự Động (`@storybook/addon-a11y`)](#73-tích-hợp-addon-kiểm-tra-trợ-năng-tự-động-storybookaddon-a11y)
    - [7.4. Theme Switcher Decorator Đồng Bộ Hai Tầng Tokens](#74-theme-switcher-decorator-đồng-bộ-hai-tầng-tokens)
 8. [S5 – Quản Trị & Vòng Đời Quy Tắc (Governance)](#8-s5--quản-trị--vòng-đời-quy-tắc-governance)
    - [8.1. Vòng Đời Quy Tắc (State Machine)](#81-vòng-đời-quy-tắc-state-machine)
    - [8.2. Danh Mục Quy Chuẩn S5 (`SEM-GOV-001..003`)](#82-danh-mục-quy-chuẩn-s5-sem-gov-001003)
-9. [Bảng Tổng Hợp Ma Trận Tra Cứu Quy Chuẩn (`SEM-*`)](#9-bảng-tổng-hợp-ma-trận-tra-cứu-quy-chuẩn-sem-)
+9. [Bảng Tổng Hợp Ma Trận Tra Cứu Toàn Diện Quy Chuẩn (`SEM-*`)](#9-bảng-tổng-hợp-ma-trận-tra-cứu-toàn-diện-quy-chuẩn-sem-)
 10. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#10-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
-11. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#11-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+11. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#11-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
@@ -107,6 +107,7 @@ Toàn bộ các thẻ HTML tương tác (`<button>`, `<a>`, `<form>`, `<input>`,
 
 ### 2.2. Danh Mục Quy Chuẩn S1 (`SEM-HTML-001..003`)
 
+<a id="sem-html-001"></a>
 #### `SEM-HTML-001` Cấm Thẻ Tương Tác Thô Ngoài Thư Mục UI & Shared
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `ERROR` (`NO_RAW_INTERACTIVE_ELEMENTS`)
@@ -116,6 +117,7 @@ Toàn bộ các thẻ HTML tương tác (`<button>`, `<a>`, `<form>`, `<input>`,
   - ❌ *Vi phạm:* `<button className="p-2" onClick={handleSave}>Lưu</button>`
   - ✅ *Chuẩn:* `<Button tone="success" onClick={handleSave}>Lưu</Button>`
 
+<a id="sem-html-002"></a>
 #### `SEM-HTML-002` Hạn Chế Thẻ Phi Ngữ Nghĩa Thiếu Giải Trình
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_NONSEMANTIC_TAGS`)
@@ -125,6 +127,7 @@ Toàn bộ các thẻ HTML tương tác (`<button>`, `<a>`, `<form>`, `<input>`,
   - ❌ *Vi phạm:* `<div className="flex justify-between items-center"><div className="text-xl">Tiêu đề</div></div>`
   - ✅ *Chuẩn:* `<header className="flex justify-between items-center"><h2 className="text-xl">Tiêu đề</h2></header>`
 
+<a id="sem-html-003"></a>
 #### `SEM-HTML-003` Gắn Role ARIA Khi Thẻ Non-Interactive Nhận onClick
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`SEMANTIC_CLICK`)
@@ -242,57 +245,68 @@ Mọi token ngữ nghĩa tuân theo định dạng:
 
 ### 3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)
 
+<a id="sem-token-001"></a>
 #### `SEM-TOKEN-001` Kỷ Luật 100% HEX Cho Lớp Primitive
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `ERROR` (`HEX_COLOR_ONLY_IN_CSS`)
 - **Mô tả:** Mọi khai báo giá trị màu trong `tokens/primitive.css` bắt buộc phải sử dụng mã HEX 6 hoặc 8 ký tự. Lớp `semantic.css` được phép sử dụng `color-mix()` hoặc `var()`. Cấm `rgb()`, `hsl()`, hoặc mã HEX viết tắt 3 ký tự.
 - **Lý do:** Đảm bảo độ chính xác tuyệt đối của bảng màu và hỗ trợ kiểm thử tự động.
 
+<a id="sem-token-002"></a>
 #### `SEM-TOKEN-002` Cấm Hardcode Mã Màu Thô Trong JSX/TSX
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `ERROR` (`NO_RAW_COLORS_IN_JSX`)
 - **Mô tả:** Cấm hardcode trực tiếp các chuỗi HEX, RGB, HSL trong mã TSX. Bắt buộc sử dụng `TOKEN_COLORS` từ `token-values.ts` hoặc class Tailwind ngữ nghĩa.
 
+<a id="sem-token-003"></a>
 #### `SEM-TOKEN-003` Cấm Inline Style Trong JSX/TSX
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_INLINE_STYLE`)
 - **Mô tả:** Cấm sử dụng thuộc tính `style={{...}}` trong component TSX, ngoại trừ trường hợp gán biến động `--rogym-tone` hoặc tính toán kích thước động từ server đã có comment giải trình.
 
+<a id="sem-token-004"></a>
 #### `SEM-TOKEN-004` Cấm Khai Báo Component-Level Tokens Chứa Màu
 - **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_COMPONENT_COLOR_TOKEN`)
 - **Mô tả:** Cấm khai báo các biến CSS màu cục bộ dạng `--rogym-<tone|session|button-sweep|...>: #HEX` trong `styles/components/*.css`.
 
+<a id="sem-token-005"></a>
 #### `SEM-TOKEN-005` Cấm Sử Dụng Primitive Token Trong Component
 - **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_PRIMITIVE_IN_COMPONENT`)
 - **Mô tả:** Cấm sử dụng trực tiếp `var(--rogym-*)` hoặc class `*-rogym-*` trong component UI; bắt buộc sử dụng Semantic Tokens tương ứng (`--color-action-primary`).
 
+<a id="sem-token-006"></a>
 #### `SEM-TOKEN-006` Cấm Class Bảng Màu Thô Tailwind Trong TSX
 - **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_RAW_TAILWIND_PALETTE`)
 - **Mô tả:** Cấm sử dụng các class màu mặc định của Tailwind (`bg-red-500`, `text-green-600`, `bg-white`, `text-black`) trong mã nguồn TSX; thay thế 100% bằng semantic utilities.
 
+<a id="sem-token-007"></a>
 #### `SEM-TOKEN-007` Cấm Opacity Modifier Trên Primitive Tokens
 - **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_OPACITY_MODIFIER_ON_PRIMITIVE`)
 - **Mô tả:** Cấm sử dụng cú pháp slash modifier (như `bg-rogym-green/20`) trên các biến CSS primitive.
 
+<a id="sem-token-008"></a>
 #### `SEM-TOKEN-008` Bắt Buộc Đối Xứng Dual-Theme (Dark & Light)
 - **Trạng thái:** `Planned` (Phase 4) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** Test Suite `semantic-tokens.test.ts`
 - **Mô tả:** Mọi Semantic Token khai báo tại `:root` (dark theme) bắt buộc phải có khai báo đối xứng tại `[data-theme=light]` (light theme) với độ tương phản đạt chuẩn WCAG AA.
 
+<a id="sem-token-009"></a>
 #### `SEM-TOKEN-009` Cấm Sử Dụng Biến Thể `dark:` Thủ Công Cho Màu Sắc
 - **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_DARK_VARIANT_COLOR`)
 - **Mô tả:** Cấm sử dụng các class gắn tiền tố `dark:` để đảo màu thủ công trong TSX (vd: `text-black dark:text-white`).
 
+<a id="sem-token-010"></a>
 #### `SEM-TOKEN-010` Kỷ Luật Thang Z-Index 5 Tầng Chuẩn
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_Z_INDEX`)
 - **Mô tả:** Bắt buộc sử dụng đúng thang 5 tầng chuẩn: `z-0` (Base), `z-10` (Sticky), `z-20` (Dropdown/Popover), `z-50` (Modal/Dialog), `z-100` (Toast Notification).
 
+<a id="sem-token-011"></a>
 #### `SEM-TOKEN-011` Kỷ Luật Spacing & Kích Thước Bội Số 4px
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_DIMENSIONS`)
@@ -354,14 +368,14 @@ export const badgeVariants = cva(
 
 | Mã Quy Chuẩn | Tên Tiêu Chuẩn | Trạng Thái | Mô Tả Tóm Tắt |
 | :--- | :--- | :---: | :--- |
-| `SEM-PROPS-001` | Hợp đồng Enum chung | Planned | Tái sử dụng `Tone`, `Emphasis`, `Size` từ `src/lib/variants.ts`. |
-| `SEM-PROPS-002` | Cấm prop color thô | Planned | Cấm nhận các prop `color`, `bgColor`, `textColor` tự do. |
-| `SEM-PROPS-003` | Chuẩn hóa enum tone | Planned | `tone` bắt buộc thuộc `{success, warning, danger, info, neutral, accent}`. |
-| `SEM-PROPS-004` | Component theo vai trò | Planned | Đóng gói ánh xạ trạng thái sang `tone`, cấm phụ thuộc class màu từ cha. |
-| `SEM-PROPS-010` | DisplayName cho forwardRef | **Enforced** | Bắt buộc gán `Component.displayName` khi dùng `React.forwardRef`. |
-| `SEM-PROPS-011` | Cấm key={index} | Audited | Cấm dùng index mảng làm `key` khi render danh sách trong JSX. |
-| `SEM-PROPS-012` | Cấm rò rỉ ký tự số 0 | **Enforced** | Cấm `items.length && <List />`; dùng `items.length > 0 ? <List /> : null`. |
-| `SEM-PROPS-013` | Cấm raw `<svg>` trong trang | Audited | Cấm nhúng `<svg>` trần trên pages; dùng primitive `<Icon>` hoặc Lucide. |
+| <a id="sem-props-001"></a>`SEM-PROPS-001` | Hợp đồng Enum chung | Planned | Tái sử dụng `Tone`, `Emphasis`, `Size` từ `src/lib/variants.ts`. |
+| <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm prop color thô | Planned | Cấm nhận các prop `color`, `bgColor`, `textColor` tự do. |
+| <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum tone | Planned | `tone` bắt buộc thuộc `{success, warning, danger, info, neutral, accent}`. |
+| <a id="sem-props-004"></a>`SEM-PROPS-004` | Component theo vai trò | Planned | Đóng gói ánh xạ trạng thái sang `tone`, cấm phụ thuộc class màu từ cha. |
+| <a id="sem-props-010"></a>`SEM-PROPS-010` | DisplayName cho forwardRef | **Enforced** | Bắt buộc gán `Component.displayName` khi dùng `React.forwardRef`. |
+| <a id="sem-props-011"></a>`SEM-PROPS-011` | Cấm key={index} | Audited | Cấm dùng index mảng làm `key` khi render danh sách trong JSX. |
+| <a id="sem-props-012"></a>`SEM-PROPS-012` | Cấm rò rỉ ký tự số 0 | **Enforced** | Cấm `items.length && <List />`; dùng `items.length > 0 ? <List /> : null`. |
+| <a id="sem-props-013"></a>`SEM-PROPS-013` | Cấm raw `<svg>` trong trang | Audited | Cấm nhúng `<svg>` trần trên pages; dùng primitive `<Icon>` hoặc Lucide. |
 
 ---
 
@@ -708,6 +722,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 
 ### 8.2. Danh Mục Quy Chuẩn S5 (`SEM-GOV-001..003`)
 
+<a id="sem-gov-001"></a>
 #### `SEM-GOV-001` Quản Trị Ngoại Lệ & Hạn Sử Dụng (`until`)
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`EXEMPTION_EXPIRED`)
@@ -715,11 +730,13 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
   `{/* rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể | until: YYYY-MM-DD] */}`
   Nếu ngày hiện tại vượt quá ngày hẹn, script kiểm tra sẽ lập tức báo lỗi và chặn build.
 
+<a id="sem-gov-002"></a>
 #### `SEM-GOV-002` Tính Toàn Vẹn Của Hệ Thống Tài Liệu
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** Script `client/scripts/verify-docs-integrity.mjs`
 - **Mô tả:** 100% ID `SEM-*` trong tài liệu phải là duy nhất. Mọi liên kết nội bộ phải hợp lệ và sơ đồ Mermaid phải có cú pháp chuẩn.
 
+<a id="sem-gov-003"></a>
 #### `SEM-GOV-003` Kỷ Luật Không Hồi Quy Baseline (No Regression)
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `npm run audit:strict`
@@ -727,6 +744,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 
 ---
 
+<a id="sem-matrix"></a>
 ## 9. Bảng Tổng Hợp Ma Trận Tra Cứu Toàn Diện Quy Chuẩn (`SEM-*`)
 
 | Mã Quy Chuẩn | Tên Tiêu Chuẩn | Trụ Cột | Rule Code Audit | Trạng Thái Hiện Tại | Phase Thực Thi |
@@ -745,37 +763,37 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-TOKEN-009` | Cấm `dark:` thủ công | S2 | `NO_DARK_VARIANT_COLOR` | Planned | Phase 2 |
 | `SEM-TOKEN-010` | Thang Z-index 5 tầng | S2 | `NO_MAGIC_Z_INDEX` | Audited | Phase 2 |
 | `SEM-TOKEN-011` | Thang spacing bội số 4px | S2 | `NO_MAGIC_DIMENSIONS` | Audited | Phase 2 |
-| `SEM-PROPS-001` | Enum chung từ variants.ts | S3 | Type check & tests | Planned | Phase 6 |
-| `SEM-PROPS-002` | Cấm props color/bgColor | S3 | `PROPS_NO_COLOR_PROP` | Planned | Phase 2 |
-| `SEM-PROPS-003` | Chuẩn hóa enum `tone` | S3 | `PROPS_TONE_ENUM` | Planned | Phase 2 |
-| `SEM-PROPS-004` | Component nghiệp vụ theo role | S3 | Snapshot tests | Planned | Phase 6 |
-| `SEM-PROPS-010` | DisplayName cho forwardRef | S3 | `FORWARD_REF_NAME` | **Enforced** | Phase 0 |
-| `SEM-PROPS-011` | Cấm key={index} | S3 | `NO_UNSTABLE_KEY` | Audited | Phase 2 |
-| `SEM-PROPS-012` | Cấm rò rỉ số 0 qua && | S3 | `NO_FALSY_LEAKAGE` | **Enforced** | Phase 0 |
-| `SEM-PROPS-013` | Cấm raw SVG trong trang | S3 | `NO_RAW_SVG_IN_JSX` | Audited | Phase 2 |
-| `SEM-A11Y-001` | Landmark & skip-link | S4 | `vitest-axe` | Planned | Phase 7 |
-| `SEM-A11Y-002` | Thứ tự cấp bậc Heading | S4 | `A11Y_HEADING_ORDER` | Planned | Phase 2 |
-| `SEM-A11Y-003` | Nối dây form accessibility | S4 | `vitest-axe` | Planned | Phase 7 |
-| `SEM-A11Y-004` | Aria-label cho icon button | S4 | `A11Y_ICON_BUTTON_LABEL` | Planned | Phase 2 |
-| `SEM-A11Y-005` | Alt cho thẻ ảnh | S4 | `A11Y_IMG_ALT` | Planned | Phase 2 |
-| `SEM-A11Y-006` | Cấm outline-none thiếu focus | S4 | `A11Y_OUTLINE_NONE` | Planned | Phase 2 |
-| `SEM-A11Y-007` | Aria-label cho input độc lập | S4 | `FORMS_LABEL_ASSOC` | Planned | Phase 2 |
-| `SEM-A11Y-008` | Prefers-reduced-motion | S4 | `A11Y_REDUCED_MOTION` | Planned | Phase 2 |
-| `SEM-A11Y-009` | Touch target $\ge 44\text{px}$ | S4 | Mobile Playbook | Planned | Phase 7 |
-| `SEM-A11Y-010` | Tương phản WCAG AA | S4 | `npm run audit:contrast` | Planned | Phase 2 |
-| `SEM-A11Y-011` | Non-color indicator | S4 | Component tests | Planned | Phase 7 |
-| `SEM-A11Y-012` | Dialog focus trap & Escape | S4 | `vitest-axe` | Planned | Phase 7 |
-| `SEM-A11Y-013` | Đồng bộ `<html lang>` | S4 | i18n tests | Planned | Phase 7 |
-| `SEM-GOV-001` | Ngoại lệ có hạn `until` | S5 | `EXEMPTION_EXPIRED` | Planned | Phase 2 |
-| `SEM-GOV-002` | Toàn vẹn hệ tài liệu | S5 | `verify-docs-integrity.mjs` | **Enforced** | Phase 1 |
-| `SEM-GOV-003` | Ratchet baseline không tăng | S5 | `audit:strict` | **Enforced** | Phase 0 |
-| `SEM-ARCH-001` | Giới hạn file .tsx <= 250 dòng | S5 | `FILE_SIZE_LIMIT` | Audited | Phase 2 |
-| `SEM-ARCH-002` | Cấm console.log sót lại | S5 | `NO_CONSOLE_LOG` | Audited | Phase 2 |
-| `SEM-ARCH-003` | Cấm TypeScript any | S5 | `NO_TS_ANY` | Audited | Phase 2 |
-| `SEM-SEC-001` | Cấm dangerouslySetInnerHTML | S5 | `NO_DANGEROUS_HTML` | **Enforced** | Phase 0 |
-| `SEM-SEC-002` | rel="noopener noreferrer" cho _blank | S5 | `NO_UNSAFE_TARGET_BLANK` | **Enforced** | Phase 0 |
-| `SEM-SEC-003` | Cấm hardcode API URL trong JSX | S5 | `NO_HARDCODED_API_URL` | Audited | Phase 2 |
-| `SEM-STATE-001` | Cấm gọi API trong useEffect | S5 | `NO_EFFECT_FETCH` | Audited | Phase 2 |
+| <a id="sem-props-001"></a>`SEM-PROPS-001` | Enum chung từ variants.ts | S3 | Type check & tests | Planned | Phase 6 |
+| <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm props color/bgColor | S3 | `PROPS_NO_COLOR_PROP` | Planned | Phase 2 |
+| <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum `tone` | S3 | `PROPS_TONE_ENUM` | Planned | Phase 2 |
+| <a id="sem-props-004"></a>`SEM-PROPS-004` | Component nghiệp vụ theo role | S3 | Snapshot tests | Planned | Phase 6 |
+| <a id="sem-props-010"></a>`SEM-PROPS-010` | DisplayName cho forwardRef | S3 | `FORWARD_REF_NAME` | **Enforced** | Phase 0 |
+| <a id="sem-props-011"></a>`SEM-PROPS-011` | Cấm key={index} | S3 | `NO_UNSTABLE_KEY` | Audited | Phase 2 |
+| <a id="sem-props-012"></a>`SEM-PROPS-012` | Cấm rò rỉ số 0 qua && | S3 | `NO_FALSY_LEAKAGE` | **Enforced** | Phase 0 |
+| <a id="sem-props-013"></a>`SEM-PROPS-013` | Cấm raw SVG trong trang | S3 | `NO_RAW_SVG_IN_JSX` | Audited | Phase 2 |
+| `SEM-A11Y-001` | Landmark & skip-link (Alias [`A11Y-003`](./09-accessibility.md#a11y-003)) | S4 | `vitest-axe` | Planned | Phase 7 |
+| `SEM-A11Y-002` | Thứ tự cấp bậc Heading (Alias [`A11Y-004`](./09-accessibility.md#a11y-004)) | S4 | `A11Y_HEADING_ORDER` | Planned | Phase 2 |
+| `SEM-A11Y-003` | Nối dây form accessibility (Alias [`A11Y-006`](./09-accessibility.md#a11y-006)) | S4 | `vitest-axe` | Planned | Phase 7 |
+| `SEM-A11Y-004` | Aria-label cho icon button (Alias [`A11Y-008`](./09-accessibility.md#a11y-008)) | S4 | `A11Y_ICON_BUTTON_LABEL` | Planned | Phase 2 |
+| `SEM-A11Y-005` | Alt cho thẻ ảnh (Alias [`A11Y-005`](./09-accessibility.md#a11y-005)) | S4 | `A11Y_IMG_ALT` | Planned | Phase 2 |
+| `SEM-A11Y-006` | Cấm outline-none thiếu focus (Alias [`A11Y-007`](./09-accessibility.md#a11y-007)) | S4 | `A11Y_OUTLINE_NONE` | Planned | Phase 2 |
+| `SEM-A11Y-007` | Aria-label cho input độc lập (Alias [`A11Y-006`](./09-accessibility.md#a11y-006)) | S4 | `FORMS_LABEL_ASSOC` | Planned | Phase 2 |
+| `SEM-A11Y-008` | Prefers-reduced-motion (Alias [`A11Y-010`](./09-accessibility.md#a11y-010)) | S4 | `A11Y_REDUCED_MOTION` | Planned | Phase 2 |
+| `SEM-A11Y-009` | Touch target $\ge 44\text{px}$ (Alias [`A11Y-002`](./09-accessibility.md#a11y-002)) | S4 | Mobile Playbook | Planned | Phase 7 |
+| `SEM-A11Y-010` | Tương phản WCAG AA (Alias [`A11Y-001`](./09-accessibility.md#a11y-001)) | S4 | `npm run audit:contrast` | Planned | Phase 2 |
+| `SEM-A11Y-011` | Non-color indicator (Alias [`A11Y-011`](./09-accessibility.md#a11y-011)) | S4 | Component tests | Planned | Phase 7 |
+| `SEM-A11Y-012` | Dialog focus trap & Escape (Alias [`A11Y-008`](./09-accessibility.md#a11y-008)) | S4 | `vitest-axe` | Planned | Phase 7 |
+| `SEM-A11Y-013` | Đồng bộ `<html lang>` (Trợ năng quốc tế hóa) | S4 | i18n tests | Planned | Phase 7 |
+| <a id="sem-gov-001"></a>`SEM-GOV-001` | Ngoại lệ có hạn `until` | S5 | `EXEMPTION_EXPIRED` | Planned | Phase 2 |
+| <a id="sem-gov-002"></a>`SEM-GOV-002` | Toàn vẹn hệ tài liệu | S5 | `verify-docs-integrity.mjs` | **Enforced** | Phase 1 |
+| <a id="sem-gov-003"></a>`SEM-GOV-003` | Ratchet baseline không tăng | S5 | `audit:strict` | **Enforced** | Phase 0 |
+| `SEM-ARCH-001` | Giới hạn file .tsx <= 250 dòng (SSOT: [`STD-SIZE-001`](./03-coding-standards.md#std-size-001)) | S5 | `FILE_SIZE_LIMIT` | Audited | Phase 2 |
+| `SEM-ARCH-002` | Cấm console.log sót lại (SSOT: [`STD-CLEAN-001`](./03-coding-standards.md#std-clean-001)) | S5 | `NO_CONSOLE_LOG` | Audited | Phase 2 |
+| `SEM-ARCH-003` | Cấm TypeScript any (SSOT: [`STD-TS-001`](./03-coding-standards.md#std-ts-001)) | S5 | `NO_TS_ANY` | Audited | Phase 2 |
+| `SEM-SEC-001` | Cấm dangerouslySetInnerHTML (SSOT: [`SEC-001`](./10-frontend-security-and-auth.md#sec-001)) | S5 | `NO_DANGEROUS_HTML` | **Enforced** | Phase 0 |
+| `SEM-SEC-002` | rel="noopener noreferrer" cho _blank (SSOT: [`SEC-007`](./10-frontend-security-and-auth.md#sec-007)) | S5 | `NO_UNSAFE_TARGET_BLANK` | **Enforced** | Phase 0 |
+| `SEM-SEC-003` | Cấm hardcode API URL trong JSX (SSOT: [`02-state-management.md §13`](./02-state-management.md#13-ánh-xạ-tooling-kiểm-toán-ci--static-rules)) | S5 | `NO_HARDCODED_API_URL` | Audited | Phase 2 |
+| `SEM-STATE-001` | Cấm gọi API trong useEffect (SSOT: [`02-state-management.md §8.1`](./02-state-management.md#81-3-anti-patterns-phổ-biến-của-useeffect)) | S5 | `NO_EFFECT_FETCH` | Audited | Phase 2 |
 
 ---
 

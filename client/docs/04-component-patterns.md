@@ -27,7 +27,7 @@
 9. [Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-7-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap--thang-5-tầng-z-index)
 10. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#10-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 11. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#11-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
-12. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#12-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+12. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#12-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 

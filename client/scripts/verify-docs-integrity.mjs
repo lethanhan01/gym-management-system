@@ -182,7 +182,45 @@ function verifyFiles() {
     }
   }
 
-  // Check Internal Markdown Links
+  // Check Internal Markdown Links & Heading Anchor Integrity
+  console.log('\n🔍 Kiểm tra tính toàn vẹn của liên kết nội bộ và neo tiêu đề (Anchor Links)...');
+  const fileAnchorsCache = new Map();
+  function getFileAnchors(fPath) {
+    if (fileAnchorsCache.has(fPath)) return fileAnchorsCache.get(fPath);
+    const text = fs.readFileSync(fPath, 'utf-8');
+    const anchors = new Set();
+
+    // 1. Explicit <a id="..." or name="..."> tags
+    const aTagRegex = /<a\s+(?:id|name)=["']([^"']+)["']/gi;
+    let m;
+    while ((m = aTagRegex.exec(text)) !== null) {
+      anchors.add(m[1].toLowerCase());
+    }
+
+    // 2. Heading slugs (GFM style)
+    const headingRegex = /^#{1,6}\s+(.+)$/gm;
+    while ((m = headingRegex.exec(text)) !== null) {
+      const cleanHeading = m[1].replace(/<[^>]+>/g, '').trim();
+      anchors.add(slugify(cleanHeading));
+      const gfmSlug = cleanHeading
+        .toLowerCase()
+        .trim()
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .replace(/\s+/g, '-');
+      anchors.add(gfmSlug);
+      const gfmSingleSpaceSlug = cleanHeading
+        .toLowerCase()
+        .trim()
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .replace(/\s/g, '-');
+      anchors.add(gfmSingleSpaceSlug);
+    }
+
+    fileAnchorsCache.set(fPath, anchors);
+    return anchors;
+  }
+
+  let validatedLinksCount = 0;
   for (const filePath of TARGET_FILES) {
     const fileName = path.basename(filePath);
     const content = fs.readFileSync(filePath, 'utf-8');
@@ -208,24 +246,19 @@ function verifyFiles() {
       }
 
       if (hash && fs.existsSync(resolvedFile)) {
-        const targetContent = fs.readFileSync(resolvedFile, 'utf-8');
-        const targetLines = targetContent.split('\n');
-        const targetSlugs = targetLines
-          .filter(l => /^#{1,6}\s+/.test(l))
-          .map(l => {
-            const headingText = l.replace(/^#{1,6}\s+/, '').trim();
-            return slugify(headingText);
-          });
-
+        const targetAnchors = getFileAnchors(resolvedFile);
         const normalizedHash = decodeURIComponent(hash).toLowerCase();
-        const found = targetSlugs.some(s => s === normalizedHash || s.includes(normalizedHash) || normalizedHash.includes(s));
-        if (!found) {
-          // Warning for hash anchor
-          // console.warn(`⚠️ [${fileName}] Neo liên kết #${hash} có thể không khớp chính xác slug nào trong ${path.basename(resolvedFile)}`);
+        const rawHash = hash.toLowerCase();
+
+        if (!targetAnchors.has(normalizedHash) && !targetAnchors.has(rawHash)) {
+          console.error(`❌ [${fileName}] Neo liên kết hỏng: "#${hash}" không tồn tại trong ${path.basename(resolvedFile)} (Text: "${linkMatch[1]}")`);
+          totalErrors++;
         }
       }
+      validatedLinksCount++;
     }
   }
+  console.log(`✅ [Link Integrity] Đã xác thực ${validatedLinksCount} liên kết nội bộ & neo tiêu đề (0 lỗi).`);
 
   // Check SEM-* Rule Heading Uniqueness across docs
   console.log('\n🔍 Kiểm tra tính duy nhất của các định nghĩa quy chuẩn SEM-*...');

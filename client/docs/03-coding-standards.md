@@ -17,33 +17,33 @@
 ---
 
 ## MỤC LỤC
-1. [Triết Lý Coding Standards & Bảng Điều Hướng Quy Chuẩn Tập Trung (Master Standards Router)](#1-triết-lý-coding-standards--bảng-điều-hướng-quy-chuẩn-tập-trung-master-standards-router)
+1. [Triết Lý Coding Standards & Bảng Điều Hướng Quy Chuẩn Tập Trung (Master Standards Router)](#1-triết-lý-coding-standards-bảng-điều-hướng-quy-chuẩn-tập-trung-master-standards-router)
 2. [An Toàn Kiểu Tuyệt Đối (TypeScript Strict Discipline)](#2-an-toàn-kiểu-tuyệt-đối-typescript-strict-discipline)
    - [2.1. Tuyệt Đối Cấm Kiểu `any` (`STD-TS-001`)](#21-tuyệt-đối-cấm-kiểu-any-std-ts-001)
-   - [2.2. Discriminated Unions & Thu Hẹp Kiểu An Toàn (`STD-TS-002`)](#22-discriminated-unions--thu-hẹp-kiểu-an-toàn-std-ts-002)
-   - [2.3. Cấu Hình `noUncheckedIndexedAccess` & Truy Cập Mảng (`STD-TS-003`)](#23-cấu-hình-nouncheckedindexedaccess--truy-cập-mảng-std-ts-003)
-3. [Kỷ Luật Xử Lý Bất Đồng Bộ & Hủy Request Bắt Buộc (`AbortController`)](#3-kỷ-luật-xử-lý-bất-đồng-bộ--hủy-request-bắt-buộc-abortcontroller)
-   - [3.1. Rủi Ro Rò Rỉ Bộ Nhớ & Race Conditions](#31-rủi-ro-rò-rỉ-bộ-nhớ--race-conditions)
+   - [2.2. Discriminated Unions & Thu Hẹp Kiểu An Toàn (`STD-TS-002`)](#22-discriminated-unions-thu-hẹp-kiểu-an-toàn-std-ts-002)
+   - [2.3. Cấu Hình `noUncheckedIndexedAccess` & Truy Cập Mảng (`STD-TS-003`)](#23-cấu-hình-nouncheckedindexedaccess-truy-cập-mảng-std-ts-003)
+3. [Kỷ Luật Xử Lý Bất Đồng Bộ & Hủy Request Bắt Buộc (`AbortController`)](#3-kỷ-luật-xử-lý-bất-đồng-bộ-hủy-request-bắt-buộc-abortcontroller)
+   - [3.1. Rủi Ro Rò Rỉ Bộ Nhớ & Race Conditions](#31-rủi-ro-rò-rỉ-bộ-nhớ-race-conditions)
    - [3.2. Chuẩn Mực Liên Kết `AbortSignal` (`STD-ASYNC-001`)](#32-chuẩn-mực-liên-kết-abortsignal-std-async-001)
-4. [Kỷ Luật Thời Gian: UTC Server & Hiển Thị Đa Múi Giờ](#4-kỷ-luật-thời-gian-utc-server--hiển-thị-đa-múi-giờ)
+4. [Kỷ Luật Thời Gian: UTC Server & Hiển Thị Đa Múi Giờ](#4-kỷ-luật-thời-gian-utc-server-hiển-thị-đa-múi-giờ)
    - [4.1. Lưu Trữ Chuỗi ISO-8601 UTC Trên Server (`STD-TIME-001`)](#41-lưu-trữ-chuỗi-iso-8601-utc-trên-server-std-time-001)
    - [4.2. Định Dạng Hiển Thị Qua `Intl.DateTimeFormat` (`STD-TIME-002`)](#42-định-dạng-hiển-thị-qua-intldatetimeformat-std-time-002)
 5. [Cây Phân Cấp Lỗi Miền Doanh Nghiệp (RFC 9457 Problem Details)](#5-cây-phân-cấp-lỗi-miền-doanh-nghiệp-rfc-9457-problem-details)
    - [5.1. Phân Định Các Lớp Lỗi Miền (`STD-ERR-001`)](#51-phân-định-các-lớp-lỗi-miền-std-err-001)
    - [5.2. Chuẩn Hóa Schema Lỗi Problem Details RFC 9457](#52-chuẩn-hóa-schema-lỗi-problem-details-rfc-9457)
-6. [Kỷ Luật Clean Code, Pure Render & Giữ Gìn Mã Nguồn](#6-kỷ-luật-clean-code-pure-render--giữ-gìn-mã-nguồn)
-   - [6.1. Pure Render & Bất Biến Dữ Liệu (Immutability) (`STD-PURE-001`)](#61-pure-render--bất-biến-dữ-liệu-immutability-std-pure-001)
+6. [Kỷ Luật Clean Code, Pure Render & Giữ Gìn Mã Nguồn](#6-kỷ-luật-clean-code-pure-render-giữ-gìn-mã-nguồn)
+   - [6.1. Pure Render & Bất Biến Dữ Liệu (Immutability) (`STD-PURE-001`)](#61-pure-render-bất-biến-dữ-liệu-immutability-std-pure-001)
    - [6.2. Quy Ước Đặt Tên Đối Xứng (`STD-NAME-001`)](#62-quy-ước-đặt-tên-đối-xứng-std-name-001)
-   - [6.3. Giới Hạn Kích Thước File (.tsx <= 250 dòng) (`STD-SIZE-001`)](#63-giới-hạn-kích-thước-file-tsx--250-dòng-std-size-001)
+   - [6.3. Giới Hạn Kích Thước File (.tsx <= 250 dòng) (`STD-SIZE-001`)](#63-giới-hạn-kích-thước-file-tsx-250-dòng-std-size-001)
    - [6.4. Bắt Buộc `displayName` Khi Dùng `forwardRef` (`STD-REF-001`)](#64-bắt-buộc-displayname-khi-dùng-forwardref-std-ref-001)
    - [6.5. Khử Rác Debugging: Cấm `console.log`, `debugger` (`STD-CLEAN-001`)](#65-khử-rác-debugging-cấm-consolelog-debugger-std-clean-001)
    - [6.6. Chú Thích Ngoại Lệ Có Cấu Trúc (`rogym-convention-exempt`) (`STD-EXEMPT-001`)](#66-chú-thích-ngoại-lệ-có-cấu-trúc-rogym-convention-exempt-std-exempt-001)
    - [6.7. Tối Ưu Memoization Tỉnh Táo (`STD-MEMO-001`)](#67-tối-ưu-memoization-tỉnh-táo-std-memo-001)
-7. [Hệ Thống Kiểm Toán Tĩnh Tự Động & Quy Tắc Hướng Đạo Sinh (Boy Scout Rule)](#7-hệ-thống-kiểm-toán-tĩnh-tự-động--quy-tắc-hướng-đạo-sinh-boy-scout-rule)
+7. [Hệ Thống Kiểm Toán Tĩnh Tự Động & Quy Tắc Hướng Đạo Sinh (Boy Scout Rule)](#7-hệ-thống-kiểm-toán-tĩnh-tự-động-quy-tắc-hướng-đạo-sinh-boy-scout-rule)
    - [7.1. Cơ Chế Hoạt Động Của `audit-conventions.mjs`](#71-cơ-chế-hoạt-động-của-audit-conventionsmjs)
    - [7.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)](#72-bộ-lọc-ngữ-cảnh-bảo-toàn-số-dòng-line-preserving-masking)
-   - [7.3. Cơ Chế Baseline Snapshot (`audit-baseline.json`) & Boy Scout Rule](#73-cơ-chế-baseline-snapshot-audit-baselinejson--boy-scout-rule)
-   - [7.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper](#74-hướng-dẫn-vận-hành-cli--ci-gatekeeper)
+   - [7.3. Cơ Chế Baseline Snapshot (`audit-baseline.json`) & Boy Scout Rule](#73-cơ-chế-baseline-snapshot-audit-baselinejson-boy-scout-rule)
+   - [7.4. Hướng Dẫn Vận Hành CLI & CI Gatekeeper](#74-hướng-dẫn-vận-hành-cli-ci-gatekeeper)
 8. [Checklist Định Lượng Coding Standards Trước Khi Mở PR (12 Tiêu Chí)](#8-checklist-định-lượng-coding-standards-trước-khi-mở-pr-12-tiêu-chí)
 
 ---
@@ -60,18 +60,18 @@ Mục tiêu của tiêu chuẩn viết mã trong doanh nghiệp là đảm bảo
 | **02** | Quản Trị Ngoại Lệ Có Cấu Trúc | `STD-EXEMPT-001` | [Mục 6.6 Trong Tài Liệu Này](#66-chú-thích-ngoại-lệ-có-cấu-trúc-rogym-convention-exempt-std-exempt-001) | Cú pháp `rogym-convention-exempt: RULE_ID [Lý do]`. |
 | **03** | Primitive Boundary Enforcement | `SEM-HTML-001` | [`08-semantic-design-system.md §2`](./08-semantic-design-system.md#2-s1--semantic-html--primitives-boundary) | 100% thẻ tương tác đi qua `<Button>`, `<Input>`, `<Form>`. |
 | **04** | Performance & Memoization Tỉnh Táo | `STD-MEMO-001` | [Mục 6.7 Trong Tài Liệu Này](#67-tối-ưu-memoization-tỉnh-táo-std-memo-001) | Chỉ dùng `useMemo`, `useCallback` khi có tính toán nặng hoặc truyền callback. |
-| **05** | Server State qua TanStack Query v5 | `STATE-001..005` | [`02-state-management.md §2`](./02-state-management.md#2-tầng-1-server-state-với-tanstack-query-v5) | Query Key Factory, Stale Time, Optimistic Updates. |
-| **06** | Global Client State Tối Giản qua Zustand | `STATE-006..008` | [`02-state-management.md §3`](./02-state-management.md#3-tầng-2-global-client-state-với-zustand) | Atomic Selectors, cấm lưu server response vào Zustand. |
-| **07** | URL State First Cho Phân Trang & Lọc | `STATE-009..010` | [`02-state-management.md §4`](./02-state-management.md#4-tầng-3-url-state-với-usesearchparams) | Bộ lọc, trang hiện tại, tab đồng bộ qua URL params. |
+| **05** | Server State qua TanStack Query v5 | `Chuyên đề 02` | [`02-state-management.md §9.1`](./02-state-management.md#server-state) | Query Key Factory, Stale Time, Optimistic Updates. |
+| **06** | Global Client State Tối Giản qua Zustand | `Chuyên đề 02` | [`02-state-management.md §9.2`](./02-state-management.md#global-client-state) | Atomic Selectors, cấm lưu server response vào Zustand. |
+| **07** | URL State First Cho Phân Trang & Lọc | `Chuyên đề 02` | [`02-state-management.md §9.3`](./02-state-management.md#url-state) | Bộ lọc, trang hiện tại, tab đồng bộ qua URL params. |
 | **08** | Design Tokens & 100% Mã Màu HEX | `SEM-TOKEN-001` | [`06-styling-and-design-tokens.md §3`](./06-styling-and-design-tokens.md#3-kỷ-luật-tuyệt-đối-100-hex-tokens-trong-css-primitives-sem-token-001) | Mọi mã màu trong stylesheet bắt buộc là HEX 6/8 ký tự. |
 | **09** | Kỷ Luật Tailwind CSS & BEM Boundaries | `SEM-TOKEN-006` | [`06-styling-and-design-tokens.md §7`](./06-styling-and-design-tokens.md#7-kiến-trúc-styling-tailwind-first--biến-thể-cva-primitives) | Cấm arbitrary classes (`bg-[#...]`); dùng semantic classes. |
-| **10** | Form Architecture Chuẩn Mực Tầng 1 & 2 | `FORM-001..010` | [`05-forms-and-validation.md §2`](./05-forms-and-validation.md#2-kiến-trúc-form-2-tầng-2-tier-form-architecture) | Bộ ba `<Form>`, `<FormField>`, `<SubmitButton>` + Zod Schema. |
+| **10** | Form Architecture Chuẩn Mực Tầng 1 & 2 | `Chuyên đề 05` | [`05-forms-and-validation.md §2`](./05-forms-and-validation.md#form-primitives) | Bộ ba `<Form>`, `<FormField>`, `<SubmitButton>` + Zod Schema. |
 | **11** | Type Safety & TypeScript Strict | `STD-TS-001..003` | [Mục 2 Trong Tài Liệu Này](#2-an-toàn-kiểu-tuyệt-đối-typescript-strict-discipline) | Tuyệt đối cấm `any`, Discriminated Unions, Narrowing. |
 | **12** | Khả Năng Tiếp Cận Tự Nhiên (a11y) | `A11Y-001..012` | [`09-accessibility.md §2`](./09-accessibility.md) | Tương phản $\ge 4.5:1$, touch target $\ge 44\text{px}$, ARIA APG. |
-| **13** | Xử Lý Lỗi Tập Trung & Error Boundaries | `COMP-003` | [`04-component-patterns.md §4`](./04-component-patterns.md#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp) | Phân tầng Error Boundaries 3 cấp: App -> Page -> Widget. |
+| **13** | Xử Lý Lỗi Tập Trung & Error Boundaries | `Chuyên đề 04` | [`04-component-patterns.md §4`](./04-component-patterns.md#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp) | Phân tầng Error Boundaries 3 cấp: App -> Page -> Widget. |
 | **14** | Clean Code & Khử Rác Debugging | `STD-CLEAN-001` | [Mục 6.5 Trong Tài Liệu Này](#65-khử-rác-debugging-cấm-consolelog-debugger-std-clean-001) | Cấm `console.log`, `debugger`, comment rác. |
 | **15** | ForwardRef & DisplayName Bắt Buộc | `STD-REF-001` | [Mục 6.4 Trong Tài Liệu Này](#64-bắt-buộc-displayname-khi-dùng-forwardref-std-ref-001) | 100% Primitive dùng `forwardRef` phải có `displayName`. |
-| **16** | Kiểm Thử Vitest 2.1 & Testing Library | `TEST-001..010` | [`07-testing-and-quality-assurance.md §2`](./07-testing-and-quality-assurance.md#2-tầng-1--2-unit--integration-testing-với-vitest-21--rtl) | Accessible Queries (`getByRole`), vitest-axe, MSW mocking. |
+| **16** | Kiểm Thử Vitest 2.1 & Testing Library | `Chuyên đề 07` | [`07-testing-and-quality-assurance.md §2`](./07-testing-and-quality-assurance.md#testing-pyramid) | Accessible Queries (`getByRole`), vitest-axe, MSW mocking. |
 | **17** | Giới Hạn Kích Thước File (.tsx <= 250 dòng)| `STD-SIZE-001` | [Mục 6.3 Trong Tài Liệu Này](#63-giới-hạn-kích-thước-file-tsx--250-dòng-std-size-001) | Tách nhỏ component khi vượt quá 250 dòng code. |
 | **18** | Anti-Magic Values & Đo Đạc Kích Thước | `STD-MAGIC-001` | [Mục 6.3 Trong Tài Liệu Này](#63-giới-hạn-kích-thước-file-tsx--250-dòng-std-size-001) | Bội số 4px cho spacing; dùng biến Z-index từ Chuyên đề 06. |
 | **19** | Pure Render, Immutability & Naming | `STD-PURE-001` | [Mục 6.1 & 6.2 Trong Tài Liệu Này](#61-pure-render--bất-biến-dữ-liệu-immutability-std-pure-001) | Cấm mutate state/props; đặt tên đối xứng `is/has`, `handle/on`. |
@@ -83,6 +83,7 @@ Mục tiêu của tiêu chuẩn viết mã trong doanh nghiệp là đảm bảo
 
 ## 2. An Toàn Kiểu Tuyệt Đối (TypeScript Strict Discipline)
 
+<a id="std-ts-001"></a>
 ### 2.1. Tuyệt Đối Cấm Kiểu `any` (`STD-TS-001`)
 * **Quy định:** Tuyệt đối cấm khai báo biến, tham số hàm, hoặc giá trị trả về mang kiểu `any`. Khi chưa xác định rõ kiểu dữ liệu, bắt buộc dùng `unknown` và thu hẹp kiểu bằng Type Guards.
 * **Vì sao cần làm:** Kiểu `any` vô hiệu hóa hoàn toàn trình biên dịch TypeScript, lây lan rủi ro runtime crash (`Cannot read property of undefined`) sang toàn bộ codebase.
@@ -121,6 +122,7 @@ export function parseApiResponse(payload: unknown): ApiResponseItem[] {
 }
 ```
 
+<a id="std-ts-002"></a>
 ### 2.2. Discriminated Unions & Thu Hẹp Kiểu An Toàn (`STD-TS-002`)
 * **Quy định:** Khi xử lý các đối tượng có nhiều trạng thái khác nhau (ví dụ: kết quả request, phiên đăng nhập, giao dịch thanh toán), bắt buộc sử dụng **Discriminated Unions** với trường định danh `status` hoặc `type`. Cấm ép kiểu cưỡng bức `as unknown as Type`.
 * **Vì sao cần làm:** Giúp TypeScript tự động thu hẹp kiểu dữ liệu trong các nhánh `switch/case` hoặc `if/else`, đảm bảo không thể truy cập thuộc tính của trạng thái này khi đang ở trạng thái khác.
@@ -148,6 +150,7 @@ export function renderContent<T>(state: AsyncState<T>, renderData: (data: T) => 
 }
 ```
 
+<a id="std-ts-003"></a>
 ### 2.3. Cấu Hình `noUncheckedIndexedAccess` & Truy Cập Mảng (`STD-TS-003`)
 * **Quy định:** Hệ thống bật tùy chọn `noUncheckedIndexedAccess` trong `tsconfig.json`. Khi truy cập phần tử mảng bằng index (`arr[0]`) hoặc Record (`dict[key]`), kiểu trả về luôn kèm theo `| undefined`.
 * **Vì sao cần làm:** Ngăn chặn lỗi kinh điển khi mảng rỗng nhưng lập trình viên vẫn mặc định phần tử đầu tiên luôn tồn tại.
@@ -166,6 +169,7 @@ if (firstItem) {
 
 ---
 
+<a id="std-async-001"></a>
 ## 3. Kỷ Luật Xử Lý Bất Đồng Bộ & Hủy Request Bắt Buộc (`AbortController`)
 
 ### 3.1. Rủi Ro Rò Rỉ Bộ Nhớ & Race Conditions
@@ -218,12 +222,14 @@ useEffect(() => {
 
 ---
 
+<a id="std-time-001"></a>
 ## 4. Kỷ Luật Thời Gian: UTC Server & Hiển Thị Đa Múi Giờ
 
 ### 4.1. Lưu Trữ Chuỗi ISO-8601 UTC Trên Server (`STD-TIME-001`)
 * **Quy định:** Mọi dữ liệu thời gian lưu trữ trong database và truyền qua API payload bắt buộc phải sử dụng chuỗi định dạng chuẩn **ISO-8601 UTC** kết thúc bằng ký tự `Z` (ví dụ: `2026-10-15T08:30:00.000Z`).
 * **Vì sao cần làm:** Tránh hoàn toàn sự sai lệch thời gian khi người dùng và máy chủ nằm ở các múi giờ khác nhau. Tuyệt đối không lưu trữ chuỗi thời gian địa phương thiếu múi giờ (`2026-10-15 15:30:00`).
 
+<a id="std-time-002"></a>
 ### 4.2. Định Dạng Hiển Thị Qua `Intl.DateTimeFormat` (`STD-TIME-002`)
 * **Quy định:** Không tự format chuỗi ngày tháng bằng nối chuỗi thủ công (`date.getDate() + '/' + ...`). Bắt buộc sử dụng API chuẩn của trình duyệt `Intl.DateTimeFormat` thông qua tiện ích dùng chung `@/lib/formatters`.
 * **Cách thực hiện:**
@@ -251,6 +257,7 @@ export function SessionTimeDisplay({ sessionDate }: { sessionDate: string }) {
 
 ---
 
+<a id="std-err-001"></a>
 ## 5. Cây Phân Cấp Lỗi Miền Doanh Nghiệp (RFC 9457 Problem Details)
 
 ### 5.1. Phân Định Các Lớp Lỗi Miền (`STD-ERR-001`)
@@ -306,6 +313,7 @@ Toàn bộ phản hồi lỗi từ Backend được phân tích và chuẩn hóa
 
 ## 6. Kỷ Luật Clean Code, Pure Render & Giữ Gìn Mã Nguồn
 
+<a id="std-pure-001"></a>
 ### 6.1. Pure Render & Bất Biến Dữ Liệu (Immutability) (`STD-PURE-001`)
 * **Quy định:** React Component phải hoạt động như một Pure Function: Với cùng một tập hợp props và state, component luôn trả về cùng một kết quả JSX. Cấm tuyệt đối việc mutate trực tiếp biến props hoặc state.
 * **Cách thực hiện:**
@@ -323,17 +331,21 @@ function addItem(newItem: Item) {
 }
 ```
 
+<a id="std-name-001"></a>
 ### 6.2. Quy Ước Đặt Tên Đối Xứng (`STD-NAME-001`)
 * **Quy định:**
   - Biến và props kiểu boolean bắt buộc bắt đầu bằng: `is`, `has`, `should`, `can` (ví dụ: `isLoading`, `hasPermission`, `canEdit`).
   - Hàm xử lý sự kiện trong component bắt đầu bằng `handle` (ví dụ: `handleSubmit`, `handleSelectTab`).
   - Props nhận callback sự kiện từ cha truyền xuống bắt đầu bằng `on` (ví dụ: `onSubmit`, `onSelectTab`).
 
+<a id="std-size-001"></a>
+<a id="std-magic-001"></a>
 ### 6.3. Giới Hạn Kích Thước File (.tsx <= 250 dòng) (`STD-SIZE-001`)
 * **Quy định:** Mỗi tệp tin component `.tsx` không được vượt quá **250 dòng code**.
 * **Vì sao cần làm:** Khi một component vượt quá 250 dòng, nó thường đang ôm đồm quá nhiều trách nhiệm (God Component), gây khó khăn cho việc đọc hiểu, kiểm thử và tái sử dụng.
 * **Giải pháp:** Phân tách thành các sub-components cùng thư mục (Co-location) hoặc tách logic tính toán ra Custom Hooks.
 
+<a id="std-ref-001"></a>
 ### 6.4. Bắt Buộc `displayName` Khi Dùng `forwardRef` (`STD-REF-001`)
 * **Quy định:** 100% các UI Primitive Components sử dụng `React.forwardRef` bắt buộc phải gán thuộc tính `displayName`:
 ```tsx
@@ -343,6 +355,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>((props, ref)
 Input.displayName = 'Input' // Bắt buộc để React DevTools hiển thị tên linh kiện rõ ràng
 ```
 
+<a id="std-clean-001"></a>
 ### 6.5. Khử Rác Debugging: Cấm `console.log`, `debugger` (`STD-CLEAN-001`)
 * **Quy định:** Cấm để sót lại các câu lệnh `console.log()`, `debugger` hoặc các khối comment mã cũ không dùng trong mã nguồn production. Sử dụng tiện ích `logger` từ `@/lib/logger` khi cần ghi log hệ thống có phân cấp.
 
@@ -350,6 +363,7 @@ Input.displayName = 'Input' // Bắt buộc để React DevTools hiển thị t�
 * **Quy định:** Trong các trường hợp kỹ thuật đặc thù bắt buộc phải dùng thẻ thô (như container cho biểu đồ), bắt buộc sử dụng cú pháp:
 `{/* rogym-convention-exempt: RULE_ID [Lý do kỹ thuật cụ thể] */}`.
 
+<a id="std-memo-001"></a>
 ### 6.7. Tối Ưu Memoization Tỉnh Táo (`STD-MEMO-001`)
 * **Quy định:** Không lạm dụng `useMemo`, `useCallback` bừa bãi cho các phép tính đơn giản (như cộng trừ chuỗi, lọc mảng nhỏ < 50 items). Chỉ sử dụng khi:
   1. Phép tính toán chuyển đổi dữ liệu nặng ($>1000$ phần tử).
@@ -368,6 +382,7 @@ Công cụ kiểm toán tĩnh [`client/scripts/audit-conventions.mjs`](../../cli
 ### 7.2. Bộ Lọc Ngữ Cảnh Bảo Toàn Số Dòng (Line-preserving Masking)
 Trước khi quét lỗi, kịch bản tự động che giấu (masking) các vùng an toàn (như chuỗi template string, import statements, comments) bằng khoảng trắng giữ nguyên số dòng, đảm bảo vị trí dòng báo lỗi luôn trùng khớp 100% với file thực tế trên IDE.
 
+<a id="std-exempt-001"></a>
 ### 7.3. Cơ Chế Baseline Snapshot (`audit-baseline.json`) & Boy Scout Rule
 Để vừa đảm bảo nâng cao chất lượng code, vừa không làm tắc nghẽn tiến độ dự án, hệ thống áp dụng **Quy Tắc Hướng Đạo Sinh (Boy Scout Rule - "Luôn để khu cắm trại sạch hơn khi bạn đến")**:
 - Trạng thái lỗi kỹ thuật của toàn bộ dự án được chụp lại trong snapshot [`client/scripts/audit-baseline.json`](../../client/scripts/audit-baseline.json).

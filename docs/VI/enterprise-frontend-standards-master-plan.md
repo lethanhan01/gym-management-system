@@ -435,10 +435,10 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
 ### BATCH 4: RÀ SOÁT TOÀN DIỆN, VERIFICATION & STARTER TEMPLATE
 > **Mục tiêu:** Đảm bảo 100% tính toàn vẹn, không có liên kết gãy (broken links), vượt qua toàn bộ các bài kiểm tra tự động và đóng gói Starter Scaffold để nhân bản sang dự án tương lai trong 1 lệnh.
 
-- [ ] **Task 4.1: Đồng bộ hóa toàn bộ Anchor Links & Cross-references**
+- [x] **Task 4.1: Đồng bộ hóa toàn bộ Anchor Links & Cross-references**
   - Kiểm tra đối chiếu chéo giữa [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md), [`client/docs/README.md`](../../client/docs/README.md) và 15 chuyên đề.
   - Đảm bảo tất cả các đường dẫn tương đối (e.g., `./10-frontend-security-and-auth.md`) đều trỏ chính xác vào file thật.
-- [ ] **Task 4.2: Chạy Kiểm toán Toàn vẹn Tài liệu bằng CLI Tool**
+- [x] **Task 4.2: Chạy Kiểm toán Toàn vẹn Tài liệu bằng CLI Tool**
   - Chạy kịch bản `node client/scripts/verify-docs-integrity.mjs`.
   - Khắc phục triệt để mọi lỗi cú pháp Mermaid, lỗi thiếu từ khóa bắt buộc, hoặc lỗi định dạng tiêu đề.
 - [x] **Task 4.3: Xuất bản Bản Tóm Tắt Khung Tiêu Chuẩn Cho Kỹ Sư Mới (Quick Reference Sheet)**
@@ -450,7 +450,7 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
     - **Bộ ba UI Primitives mẫu:** `<Button>`, `<Form>`, `<FormField>` tối giản đạt chuẩn WCAG 2.2 AA và Semantic Boundary.
     - **Công cụ kiểm toán tĩnh trung tính:** Kịch bản `audit-conventions.mjs` độc lập không gắn phụ thuộc vào nghiệp vụ riêng.
     - **Tài liệu hướng dẫn:** `README.md` hướng dẫn 3 bước khởi tạo (`pnpm install -> pnpm dev -> pnpm audit`). Tuyệt đối không commit thư mục `node_modules`.
-- [ ] **Task 4.5: Hiện Thực Hóa Nền Tảng Mã Nguồn Cốt Lõi (Foundation Implementation Porting)**
+- [x] **Task 4.5: Hiện Thực Hóa Nền Tảng Mã Nguồn Cốt Lõi (Foundation Implementation Porting)**
   - Chuyển giao trực tiếp 15+ Core Blueprints từ 6 chuyên đề mới vào mã nguồn thực tế của dự án (`client/src/`):
     - **Security & PII:** `client/src/lib/pii-masker.ts`, `client/src/components/ui/SanitizedHTML.tsx`
     - **Performance:** `client/src/components/ui/VirtualDataTable.tsx`, `client/src/lib/lazyWithRetry.ts`, `client/src/hooks/useDebounce.ts`
@@ -459,7 +459,7 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
     - **i18n & Formatters:** `client/src/lib/formatters.ts` (Memoized Intl cache cho Currency & Date), `client/src/hooks/useLanguageSwitch.ts`
     - **Release Engineering:** `client/src/env.ts` (Zod validation fail-fast), `client/src/stores/feature-flag.store.ts`, `client/Dockerfile`, `client/nginx.conf`
   - Đảm bảo 100% các tiện ích mới đều có Unit Test bằng Vitest với độ phủ $\ge 90\%$ và vượt qua kiểm thử thành công.
-- 🎯 **Gate Nghiệm Thu Batch 4:** Script `verify-docs-integrity.mjs` trả về Exit Code 0, 0 lỗi, 0 cảnh báo; Starter Scaffold sẵn sàng clone; các Core Blueprints được tích hợp và kiểm thử thành công trong `client/src/`; toàn bộ hệ sinh thái 15 chuyên đề đạt trạng thái hoàn thiện tuyệt đối.
+- [x] 🎯 **Gate Nghiệm Thu Batch 4:** Script `verify-docs-integrity.mjs` trả về Exit Code 0, 0 lỗi, 0 cảnh báo; Starter Scaffold sẵn sàng clone; các Core Blueprints được tích hợp và kiểm thử thành công trong `client/src/`; toàn bộ hệ sinh thái 15 chuyên đề đạt trạng thái hoàn thiện tuyệt đối.
 
 ---
 
@@ -483,15 +483,15 @@ Hệ thống quy chuẩn doanh nghiệp thiết lập **2 cấp độ Định ng
 ### 9.1. Master Plan Project DoD (9 Tiêu Chí Nghiệm Thu Toàn Bộ Đợt Triển Khai)
 Một chuyên đề hoặc toàn bộ kế hoạch chỉ được công nhận là **Hoàn Thành (Done)** khi thỏa mãn đầy đủ **9 Tiêu Chí Nghiệm Thu Định Lượng**:
 
-1. [ ] **Đầy đủ 15 Chuyên đề:** Thư mục `client/docs/` sở hữu chính xác 15 file chuyên đề từ `01` đến `15` cộng với `README.md`.
-2. [ ] **Tuân thủ Khung 6 Phần Đồng Bộ:** 100% chuyên đề có đầy đủ 6 phần cấu trúc theo Unified 6-Part Anatomy.
-3. [ ] **Mã Quy Chuẩn Doanh Nghiệp Định Lượng:** Mọi quy tắc trong 15 chuyên đề đều sở hữu mã Rule ID rõ ràng (`STD-*`, `SEM-*`, `A11Y-*`, `SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`) kèm phân cấp lỗi (ERROR/WARN).
-4. [ ] **Mô hình 2 Tầng Rõ Rệt:** Phân tách rạch ròi giữa đặc tả nguyên lý phổ quát (*Core Universal Spec*) và case study minh họa bằng mã nguồn thực tế (*Reference Case Study*).
-5. [ ] **Code Do's & Don'ts Thực Chiến:** Mỗi quy tắc đều có ít nhất 1 cặp ví dụ so sánh ❌ Anti-Pattern (Don't) vs ✅ Best Practice (Do) được giải thích cặn kẽ lý do kỹ thuật.
-6. [ ] **Checklist PR Lượng Hóa:** Mỗi chuyên đề đều kết thúc bằng bảng Checklist định lượng giúp Tech Lead duyệt PR trong 3 phút.
-7. [ ] **Sơ Đồ Trực Quan Đồng Bộ:** Mỗi chuyên đề chứa ít nhất 1 sơ đồ Mermaid chuẩn xác mô tả kiến trúc hoặc luồng tư duy.
-8. [ ] **Toàn Vẹn Liên Kết 100%:** Lệnh `node client/scripts/verify-docs-integrity.mjs` chạy thành công với Exit Code 0, không có broken link nào trong toàn bộ hệ thống.
-9. [ ] **Starter Scaffold Sẵn Sàng:** Hoàn thành thư mục template mẫu chứa đầy đủ file cấu hình chuẩn để nhân bản dự án mới trong 1 bước.
+1. [x] **Đầy đủ 15 Chuyên đề:** Thư mục `client/docs/` sở hữu chính xác 15 file chuyên đề từ `01` đến `15` cộng với `README.md`.
+2. [x] **Tuân thủ Khung 6 Phần Đồng Bộ:** 100% chuyên đề có đầy đủ 6 phần cấu trúc theo Unified 6-Part Anatomy.
+3. [x] **Mã Quy Chuẩn Doanh Nghiệp Định Lượng:** Mọi quy tắc trong 15 chuyên đề đều sở hữu mã Rule ID rõ ràng (`STD-*`, `SEM-*`, `A11Y-*`, `SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`) kèm phân cấp lỗi (ERROR/WARN).
+4. [x] **Mô hình 2 Tầng Rõ Rệt:** Phân tách rạch ròi giữa đặc tả nguyên lý phổ quát (*Core Universal Spec*) và case study minh họa bằng mã nguồn thực tế (*Reference Case Study*).
+5. [x] **Code Do's & Don'ts Thực Chiến:** Mỗi quy tắc đều có ít nhất 1 cặp ví dụ so sánh ❌ Anti-Pattern (Don't) vs ✅ Best Practice (Do) được giải thích cặn kẽ lý do kỹ thuật.
+6. [x] **Checklist PR Lượng Hóa:** Mỗi chuyên đề đều kết thúc bằng bảng Checklist định lượng giúp Tech Lead duyệt PR trong 3 phút.
+7. [x] **Sơ Đồ Trực Quan Đồng Bộ:** Mỗi chuyên đề chứa ít nhất 1 sơ đồ Mermaid chuẩn xác mô tả kiến trúc hoặc luồng tư duy.
+8. [x] **Toàn Vẹn Liên Kết 100%:** Lệnh `node client/scripts/verify-docs-integrity.mjs` chạy thành công với Exit Code 0, không có broken link nào trong toàn bộ hệ thống.
+9. [x] **Starter Scaffold Sẵn Sàng:** Hoàn thành thư mục template mẫu chứa đầy đủ file cấu hình chuẩn để nhân bản dự án mới trong 1 bước.
 
 ---
 

@@ -19,32 +19,32 @@
 ## MỤC LỤC
 1. [Tuyên Ngôn Triết Lý Trợ Năng Doanh Nghiệp & Mô Hình 2 Tầng](#1-tuyên-ngôn-triết-lý-trợ-năng-doanh-nghiệp--mô-hình-2-tầng)
 2. [Chuẩn Hóa Toàn Diện 12 Quy Tắc Doanh Nghiệp `A11Y-001` Đến `A11Y-012` (WCAG 2.2 AA)](#2-chuẩn-hóa-toàn-diện-12-quy-tắc-doanh-nghiệp-a11y-001-đến-a11y-012-wcag-22-aa)
-3. [Bảng Đối Chiếu Song Song & Ánh Xạ Alias (Alias Mapping Table)](#3-bảng-đối-chiếu-song-song--ánh-xạ-alias-alias-mapping-table)
-4. [Cấu Trúc DOM Ngữ Nghĩa & Vùng Địa Tiêu Chuẩn (Landmarks & Heading Order)](#4-cấu-trúc-dom-ngữ-nghĩa--vùng-địa-tiêu-chuẩn-landmarks--heading-order)
+3. [Bảng Đối Chiếu Song Song & Ánh Xạ Alias (Alias Mapping Table)](#3-bảng-đối-chiếu-song-song-ánh-xạ-alias-alias-mapping-table)
+4. [Cấu Trúc DOM Ngữ Nghĩa & Vùng Địa Tiêu Chuẩn (Landmarks & Heading Order)](#4-cấu-trúc-dom-ngữ-nghĩa-vùng-địa-tiêu-chuẩn-landmarks-heading-order)
    - [4.1. Vùng Địa Tiêu Chuẩn (Landmark Regions)](#41-vùng-địa-tiêu-chuẩn-landmark-regions)
    - [4.2. Liên Kết Bỏ Qua (Skip-Link)](#42-liên-kết-bỏ-qua-skip-link)
    - [4.3. Thứ Tự Cấp Bậc Heading Tuyến Tính (`h1..h6`)](#43-thứ-tự-cấp-bậc-heading-tuyến-tính-h1h6)
-5. [Quản Lý Tiêu Điểm Bàn Phím & Khóa Bẫy Tiêu Điểm (Focus Trapping State Machine)](#5-quản-lý-tiêu-điểm-bàn-phím--khóa-bẫy-tiêu-điểm-focus-trapping-state-machine)
-   - [5.1. Token `focus-ring` & Pseudo-class `:focus-visible`](#51-token-focus-ring--pseudo-class-focus-visible)
+5. [Quản Lý Tiêu Điểm Bàn Phím & Khóa Bẫy Tiêu Điểm (Focus Trapping State Machine)](#5-quản-lý-tiêu-điểm-bàn-phím-khóa-bẫy-tiêu-điểm-focus-trapping-state-machine)
+   - [5.1. Token `focus-ring` & Pseudo-class `:focus-visible`](#51-token-focus-ring-pseudo-class-focus-visible)
    - [5.2. Cấm Xóa Bỏ Viền Tiêu Điểm Thiếu Thay Thế (`A11Y-007`)](#52-cấm-xóa-bỏ-viền-tiêu-điểm-thiếu-thay-thế-a11y-007)
    - [5.3. Máy Trạng Thái Khóa Bẫy Tiêu Điểm Trong Modal Dialog (Focus Trap)](#53-máy-trạng-thái-khóa-bẫy-tiêu-điểm-trong-modal-dialog-focus-trap)
 6. [Ma Trận Phím Tắt Điều Hướng Cho Các Widget Phức Tạp (W3C APG Widget Matrix)](#6-ma-trận-phím-tắt-điều-hướng-cho-các-widget-phức-tạp-w3c-apg-widget-matrix)
-   - [6.1. Widget 1: Data Grid & Bảng Dữ Liệu Chỉnh Sửa (Roving Tabindex)](#61-widget-1-data-grid--bảng-dữ-liệu-chỉnh-sửa-roving-tabindex)
-   - [6.2. Widget 2: Combobox & Autocomplete Dropdown](#62-widget-2-combobox--autocomplete-dropdown)
-   - [6.3. Widget 3: Modal Dialog & Slide-over Drawer](#63-widget-3-modal-dialog--slide-over-drawer)
+   - [6.1. Widget 1: Data Grid & Bảng Dữ Liệu Chỉnh Sửa (Roving Tabindex)](#61-widget-1-data-grid-bảng-dữ-liệu-chỉnh-sửa-roving-tabindex)
+   - [6.2. Widget 2: Combobox & Autocomplete Dropdown](#62-widget-2-combobox-autocomplete-dropdown)
+   - [6.3. Widget 3: Modal Dialog & Slide-over Drawer](#63-widget-3-modal-dialog-slide-over-drawer)
    - [6.4. Widget 4: Tabs Panel Navigation](#64-widget-4-tabs-panel-navigation)
-   - [6.5. Widget 5: Accordion & Collapsible Section](#65-widget-5-accordion--collapsible-section)
+   - [6.5. Widget 5: Accordion & Collapsible Section](#65-widget-5-accordion-collapsible-section)
 7. [Chuẩn Vùng Bấm Chạm Mobile $\ge 44\text{px}$ & Tối Ưu Cho LINE LIFF](#7-chuẩn-vùng-bấm-chạm-mobile-ge-44textpx--tối-ưu-cho-line-liff)
-8. [Kỷ Luật Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React](#8-kỷ-luật-giảm-chuyển-động-prefers-reduced-motion--custom-hook-react)
+8. [Kỷ Luật Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React](#8-kỷ-luật-giảm-chuyển-động-prefers-reduced-motion-custom-hook-react)
    - [8.1. Quy Tắc CSS Khử Gia Tốc Đột Ngột](#81-quy-tắc-css-khử-gia-tốc-đột-ngột)
    - [8.2. Custom Hook `usePrefersReducedMotion`](#82-custom-hook-useprefersreducedmotion)
 9. [Kỷ Luật Độ Tương Phản Màu Sắc WCAG 2.2 AA (Contrast Matrix)](#9-kỷ-luật-độ-tương-phản-màu-sắc-wcag-22-aa-contrast-matrix)
-   - [9.1. Tiêu Chuẩn Tương Phản Định Lượng Theo SC 1.4.3 & SC 1.4.11](#91-tiêu-chuẩn-tương-phản-định-lượng-theo-sc-143--sc-1411)
+   - [9.1. Tiêu Chuẩn Tương Phản Định Lượng Theo SC 1.4.3 & SC 1.4.11](#91-tiêu-chuẩn-tương-phản-định-lượng-theo-sc-143-sc-1411)
    - [9.2. Ma Trận Cặp Token Bắt Buộc Đạt Chuẩn (Contrast Pairs)](#92-ma-trận-cặp-token-bắt-buộc-đạt-chuẩn-contrast-pairs)
 10. [Trợ Năng Biểu Mẫu Nhập Liệu (Form Accessibility Wiring)](#10-trợ-năng-biểu-mẫu-nhập-liệu-form-accessibility-wiring)
 11. [Kiểm Thử Khả Năng Tiếp Cận Tự Động Với `vitest-axe` Trong CI/CD](#11-kiểm-thử-khả-năng-tiếp-cận-tự-động-với-vitest-axe-trong-cicd)
 12. [Bảng Checklist Định Lượng 12 Điểm Tự Đánh Giá Accessibility Trước Khi Mở PR](#12-bảng-checklist-định-lượng-12-điểm-tự-đánh-giá-accessibility-trước-khi-mở-pr)
-13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
@@ -89,40 +89,52 @@ flowchart TD
 
 12 Quy tắc doanh nghiệp phổ quát được xây dựng trực tiếp trên các điều khoản thành công (Success Criteria) của W3C WCAG 2.2 Cấp độ AA:
 
+<a id="a11y-001"></a>
 ### `A11Y-001`: Kỷ Luật Tương Phản Màu Sắc (WCAG 2.2 SC 1.4.3 & SC 1.4.11)
 - **Yêu cầu:** Tỷ lệ tương phản giữa màu chữ và màu nền đạt tối thiểu $\ge 4.5:1$ đối với văn bản thông thường, $\ge 3.0:1$ đối với văn bản lớn ($\ge 18\text{pt}$ hoặc $\ge 14\text{pt}$ đậm), và $\ge 3.0:1$ đối với các thành phần đồ họa giao diện người dùng (đường viền input, focus ring, icon chức năng).
 - **Phạm vi:** Bắt buộc đạt chuẩn độc lập trên cả Dark Theme (`:root`) và Light Theme (`[data-theme=light]`).
 
+<a id="a11y-002"></a>
 ### `A11Y-002`: Kích Thước Vùng Chạm Cảm Ứng Di Động (WCAG 2.2 SC 2.5.8 Mở Rộng)
 - **Yêu cầu:** Mọi nút bấm, tab điều hướng, switch và control tương tác trên thiết bị di động và môi trường nhúng LINE LIFF bắt buộc đạt kích thước vùng chạm tối thiểu **$44 \times 44\text{px}$** (`min-h-[44px] min-w-[44px]`). Tiêu chuẩn này vượt ngưỡng tối thiểu $24 \times 24\text{px}$ của WCAG 2.2 để phù hợp với ngón tay người dùng thực tế theo Apple HIG.
 
+<a id="a11y-003"></a>
 ### `A11Y-003`: Cấu Trúc Vùng Địa HTML5 Semantic (WCAG 2.2 SC 1.3.1 & SC 2.4.1)
 - **Yêu cầu:** Toàn bộ route giao diện phải có cấu trúc phân tầng rõ ràng qua các thẻ HTML5 Landmark: `<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`. Mỗi trang chỉ được phép có **duy nhất 1 thẻ `<main id="main-content">`** và bắt buộc có liên kết ẩn `skip-link` đầu trang.
 
+<a id="a11y-004"></a>
 ### `A11Y-004`: Phân Cấp Tiêu Đề Tuyến Tính Không Nhảy Cóc (WCAG 2.2 SC 1.3.1 & SC 2.4.6)
 - **Yêu cầu:** Mỗi trang chỉ có duy nhất 1 thẻ `<h1>`. Thứ tự các cấp bậc tiêu đề phải tăng tuần tự tuyến tính (`h1` $\rightarrow$ `h2` $\rightarrow$ `h3`). Tuyệt đối cấm nhảy cóc (ví dụ `h1` nhảy thẳng xuống `h4`) chỉ để lấy cỡ chữ nhỏ hơn.
 
+<a id="a11y-005"></a>
 ### `A11Y-005`: Văn Bản Thay Thế Cho Hình Ảnh Thông Tin (WCAG 2.2 SC 1.1.1)
 - **Yêu cầu:** 100% thẻ `<img>` phải có thuộc tính `alt`. Ảnh truyền tải thông tin (avatar, ảnh bài tập, sơ đồ phòng gym) phải có mô tả chính xác nội dung; ảnh trang trí nền bắt buộc khai báo rõ ràng `alt=""` kèm `aria-hidden="true"`.
 
+<a id="a11y-006"></a>
 ### `A11Y-006`: Liên Kết Trợ Năng Form Controls (WCAG 2.2 SC 1.3.1 & SC 3.3.2)
 - **Yêu cầu:** Mọi trường nhập liệu (`Input`, `Select`, `Textarea`) bắt buộc phải liên kết 2 chiều với thẻ `<label>` qua cặp thuộc tính `id` $\leftrightarrow$ `htmlFor`. Khi phát sinh lỗi, phải nối dây `aria-invalid="true"` và `aria-describedby` trỏ tới ID của thông báo lỗi.
 
+<a id="a11y-007"></a>
 ### `A11Y-007`: Hiển Thị Rõ Nét Tiêu Điểm Bàn Phím (WCAG 2.2 SC 2.4.7 & SC 2.4.11)
 - **Yêu cầu:** Cấm tuyệt đối việc sử dụng `outline: none` hoặc class `outline-none` mà không cung cấp viền tiêu điểm thay thế. Khi điều hướng bàn phím, phần tử phải hiển thị đường viền `:focus-visible` có độ dày $\ge 2\text{px}$ và tương phản $\ge 3.0:1$ so với nền xung quanh.
 
+<a id="a11y-008"></a>
 ### `A11Y-008`: Hỗ Trợ Đầy Đủ Tương Tác Bàn Phím Không Bẫy Chuột (WCAG 2.2 SC 2.1.1 & SC 2.1.2)
 - **Yêu cầu:** Toàn bộ tính năng tương tác được qua chuột đều phải tương tác được bằng bàn phím (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Arrows`, `Escape`). Tuyệt đối không tạo ra bẫy bàn phím (Keyboard Trap) khiến người dùng không thể thoát khỏi một vùng nội dung.
 
+<a id="a11y-009"></a>
 ### `A11Y-009`: Thông Báo Trạng Thái Động Bằng ARIA Live Regions (WCAG 2.2 SC 4.1.3)
 - **Yêu cầu:** Các thông báo cập nhật dữ liệu tự động, toast notifications hoặc kết quả lọc không làm tải lại trang phải được bao bọc trong ARIA Live Region (`role="status"`, `aria-live="polite"` cho thông tin thường; `role="alert"`, `aria-live="assertive"` cho lỗi nguy hiểm).
 
+<a id="a11y-010"></a>
 ### `A11Y-010`: Kỷ Luật Giảm Chuyển Động Cho Người Nhạy Cảm Tiền Đình (WCAG 2.2 SC 2.3.3)
 - **Yêu cầu:** Toàn bộ hiệu ứng hoạt họa (CSS animations, keyframes, transitions) phải tự động triệt tiêu hoặc giảm thời lượng xuống $\le 0.01\text{ms}$ khi phát hiện người dùng bật chế độ giảm chuyển động trong hệ điều hành (`prefers-reduced-motion: reduce`).
 
+<a id="a11y-011"></a>
 ### `A11Y-011`: Cấm Sử Dụng Màu Sắc Làm Phương Tiện Duy Nhất (WCAG 2.2 SC 1.4.1)
 - **Yêu cầu:** Không được dùng duy nhất màu sắc (ví dụ chấm đỏ, chữ xanh) để truyền đạt trạng thái (thành công, lỗi, cảnh báo). Mọi chỉ báo bắt buộc phải đi kèm biểu tượng (Icon) có nhãn hoặc văn bản giải thích rõ ràng.
 
+<a id="a11y-012"></a>
 ### `A11Y-012`: Kiểm Thử Khả Năng Tiếp Cận Tự Động Trong Pipeline CI (WCAG 2.2 SC 4.1.1 & 4.1.2)
 - **Yêu cầu:** 100% UI Primitives và các trang layout cốt lõi bắt buộc phải có unit test chạy qua engine `vitest-axe` với kết quả chấp nhận tuyệt đối `expect(results).toHaveNoViolations()`.
 

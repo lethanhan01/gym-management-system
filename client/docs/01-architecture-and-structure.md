@@ -17,7 +17,7 @@
 ---
 
 ## MỤC LỤC
-1. [Triết Lý Kiến Trúc & Bối Cảnh Doanh Nghiệp](#1-triết-lý-kiến-trúc--bối-cảnh-doanh-nghiệp)
+1. [Triết Lý Kiến Trúc & Bối Cảnh Doanh Nghiệp](#1-triết-lý-kiến-trúc-bối-cảnh-doanh-nghiệp)
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế)
 3. [TẦNG 1: Core Universal Spec — Kiến Trúc Monorepo vs Modular Monolith](#3-tầng-1-core-universal-spec--kiến-trúc-monorepo-vs-modular-monolith)
    - 3.1. [Cấu hình Không gian làm việc pnpm Workspaces](#31-cấu-hình-không-gian-làm-việc-pnpm-workspaces)
@@ -25,22 +25,22 @@
    - 3.3. [Phân định ranh giới gói chia sẻ (@repo/ui, @repo/utils, @repo/tsconfig)](#33-phân-định-ranh-giới-gói-chia-sẻ-repoui-repoutils-repotsconfig)
 4. [TẦNG 1: Đường Ống Quản Trị Tài Nguyên Tĩnh (Static Assets Pipeline)](#4-tầng-1-đường-ống-quản-trị-tài-nguyên-tĩnh-static-assets-pipeline)
    - 4.1. [Chiến lược SVG Sprites vs React SVG Component](#41-chiến-lược-svg-sprites-vs-react-svg-component)
-   - 4.2. [Định dạng ảnh thế hệ mới (WebP / AVIF) & Accessible Picture Tag](#42-định-dạng-ảnh-thế-hệ-mới-webp--avif--accessible-picture-tag)
-   - 4.3. [Chính sách Phân bổ thư mục & Caching vĩnh cửu](#43-chính-sách-phân-bổ-thư-mục--caching-vĩnh-cửu)
+   - 4.2. [Định dạng ảnh thế hệ mới (WebP / AVIF) & Accessible Picture Tag](#42-định-dạng-ảnh-thế-hệ-mới-webp-avif-accessible-picture-tag)
+   - 4.3. [Chính sách Phân bổ thư mục & Caching vĩnh cửu](#43-chính-sách-phân-bổ-thư-mục-caching-vĩnh-cửu)
 5. [TẦNG 1: Kỷ Luật Đặt Tên File Đa Nền Tảng (Cross-Platform Case-Sensitive Guard)](#5-tầng-1-kỷ-luật-đặt-tên-file-đa-nền-tảng-cross-platform-case-sensitive-guard)
 6. [TẦNG 2: RoGym Implementation Profile — Bản Đồ Thư Mục `client/src/`](#6-tầng-2-rogym-implementation-profile--bản-đồ-thư-mục-clientsrc)
 7. [Ranh Giới Quyền Hạn Tuyệt Đối Giữa `layouts/`, `components/shared/` và `pages/`](#7-ranh-giới-quyền-hạn-tuyệt-đối-giữa-layouts-componentsshared-và-pages)
 8. [Quy Tắc Co-location Theo Chuẩn Bulletproof React](#8-quy-tắc-co-location-theo-chuẩn-bulletproof-react)
 9. [Case Study Co-location Chuyên Sâu: Màn Hình Lịch Tập Phức Tạp](#9-case-study-co-location-chuyên-sâu-màn-hình-lịch-tập-phức-tạp)
 10. [Quy Tắc Thăng Cấp Thành Phần (Rule of Three)](#10-quy-tắc-thăng-cấp-thành-phần-rule-of-three)
-11. [Quy Ước Đặt Tên & Kỷ Luật Nhập Khẩu (Naming & Import Disciplines)](#11-quy-ước-đặt-tên--kỷ-luật-nhập-khẩu-naming--import-disciplines)
+11. [Quy Ước Đặt Tên & Kỷ Luật Nhập Khẩu (Naming & Import Disciplines)](#11-quy-ước-đặt-tên-kỷ-luật-nhập-khẩu-naming-import-disciplines)
 12. [Kỷ Luật Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)](#12-kỷ-luật-quản-lý-css-trong-cấu-trúc-co-location-tailwind-vs-bem)
 13. [Component Anatomy Chuẩn Mực 4 Khối](#13-component-anatomy-chuẩn-mực-4-khối)
 14. [Phân Tích So Sánh Thực Chiến: Anti-Pattern vs Chuẩn Mực Doanh Nghiệp](#14-phân-tích-so-sánh-thực-chiến-anti-pattern-vs-chuẩn-mực-doanh-nghiệp)
 15. [Kiểm Soát Vòng Lặp Phụ Thuộc (Circular Dependencies Guard)](#15-kiểm-soát-vòng-lặp-phụ-thuộc-circular-dependencies-guard)
 16. [Tích Hợp Router & Cơ Chế Code-Splitting Với React.lazy](#16-tích-hợp-router--cơ-chế-code-splitting-với-reactlazy)
 17. [Bảng Checklist Định Lượng Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR](#17-bảng-checklist-định-lượng-tự-kiểm-tra-cấu-trúc-trước-khi-mở-pr)
-18. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#18-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
+18. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#18-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 

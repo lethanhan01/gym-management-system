@@ -10,8 +10,8 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn OBS-001 đến OBS-008)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-obs-001-đến-obs-008)
    - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Viễn Đo & Nhật Ký Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-viễn-đo--nhật-ký-doanh-nghiệp)
    - 3.2. [Bảng Phân Định Mức Độ Log (Log Severity Matrix)](#32-bảng-phân-định-mức-độ-log-log-severity-matrix)
@@ -113,6 +113,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
 
 ### 3.3. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="obs-001"></a>
 #### `OBS-001`: Kiến Trúc Bắt Lỗi Tập Trung Toàn Cục
 - **Mục tiêu:** Không để bất kỳ lỗi nào bị "rơi rụng" mà không được nhận diện và báo cáo.
 - **Quy tắc thực thi:**
@@ -127,6 +128,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
     })
     ```
 
+<a id="obs-002"></a>
 #### `OBS-002`: Liên Kết W3C Trace Context Header (`traceparent`)
 - **Mục tiêu:** Thiết lập cầu nối viễn đo phân tán (Distributed Tracing) giữa giao diện người dùng và máy chủ backend.
 - **Quy tắc thực thi:**
@@ -134,6 +136,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
   - Axios Request Interceptor tự động sinh mã `trace_id` (32 ký tự hex) cho mỗi phiên tác vụ của người dùng và `span_id` (16 ký tự hex) cho mỗi request gọi API cụ thể.
   - Khi Backend gặp sự cố, mã lỗi trả về (RFC 7807) sẽ chứa cùng `trace_id` này, giúp kỹ sư tra cứu được hành vi tương ứng của người dùng trên Sentry.
 
+<a id="obs-003"></a>
 #### `OBS-003`: Cấu Hình Sentry Phân Cấp Theo Môi Trường
 - **Mục tiêu:** Tiết kiệm chi phí hạn ngạch sự kiện (Quota) và ngăn ngừa làm loãng dữ liệu thực tế.
 - **Quy tắc thực thi:**
@@ -143,6 +146,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
     - Môi trường Production: `tracesSampleRate: 0.1` (10% requests để tối ưu băng thông).
   - Tỷ lệ lấy mẫu lỗi (Errors Sample Rate): luôn đặt `1.0` (100% bắt giữ toàn bộ ngoại lệ).
 
+<a id="obs-004"></a>
 #### `OBS-004`: Lọc Bỏ Triệt Để PII Khỏi Telemetry Payload
 - **Mục tiêu:** Đảm bảo tuân thủ 100% các quy định bảo mật quyền riêng tư của khách hàng.
 - **Quy tắc thực thi:**
@@ -150,24 +154,28 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
   - Quét và thay thế bằng `[REDACTED]` đối với các khóa nhạy cảm: `password`, `token`, `accessToken`, `refreshToken`, `secret`, `idCard`, `cccd`, `cardNumber`, `cvv`, `pin`.
   - Bóc tách các tham số query nhạy cảm khỏi URL (ví dụ: `?token=xyz` $\rightarrow$ `?token=[REDACTED]`).
 
+<a id="obs-005"></a>
 #### `OBS-005`: Tiêu Chuẩn Custom Enterprise Logger
 - **Mục tiêu:** Thay thế hoàn toàn các lệnh `console.log` tự phát bằng một API ghi nhật ký chuẩn tắc.
 - **Quy tắc thực thi:**
   - Toàn bộ component và service chỉ tương tác qua đối tượng singleton `logger` xuất từ `@/lib/logger`.
   - Mỗi bản ghi log bắt buộc nhận tối thiểu 2 tham số: thông điệp dạng chuỗi mô tả sự kiện (`message`) và đối tượng ngữ cảnh bổ sung (`context` - optional POJO).
 
+<a id="obs-006"></a>
 #### `OBS-006`: Giám Sát Người Dùng Thực (Real User Monitoring - RUM)
 - **Mục tiêu:** Đo lường các chỉ số trải nghiệm người dùng thực tế tại hiện trường.
 - **Quy tắc thực thi:**
   - Lắng nghe sự kiện Core Web Vitals ($LCP, INP, CLS$) thông qua thư viện `web-vitals` chuẩn của Google.
   - Khi người dùng hoàn thành tải trang hoặc tương tác quan trọng, gửi số liệu về máy chủ thông qua API `navigator.sendBeacon()` để không làm chậm luồng đóng trang của trình duyệt.
 
+<a id="obs-007"></a>
 #### `OBS-007`: Cấm Log Đối Tượng Non-serializable
 - **Mục tiêu:** Bảo vệ độ bền bộ nhớ (Memory Hygiene) của trình duyệt.
 - **Quy tắc thực thi:**
   - Không truyền trực tiếp đối tượng DOM (`HTMLDivElement`), React Virtual DOM Element (`<Component />`), hoặc đối tượng có tham chiếu vòng (Circular Reference) vào hàm log.
   - Trước khi ghi log, tiện ích `EnterpriseLogger` sẽ tự động bọc việc serialize qua khối `try-catch` an toàn và cảnh báo nếu phát hiện đối tượng không hợp lệ.
 
+<a id="obs-008"></a>
 #### `OBS-008`: Khử Bỏ Console Debug Trong Production Build
 - **Mục tiêu:** Bảo vệ mã nguồn không bị phơi bày logic nội bộ ra F12 Console của khách hàng.
 - **Quy tắc thực thi:**

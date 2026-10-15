@@ -10,11 +10,11 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn I18N-001 đến I18N-008)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-i18n-001-đến-i18n-008)
    - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Quốc Tế Hóa & Bản Địa Hóa Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-quốc-tế-hóa--bản-địa-hóa-doanh-nghiệp)
-   - 3.2. [Ma Trận Phân Giải Locale & Chuỗi Ngôn Ngữ Dự Phòng (Fallback Matrix)](#32-ma-trận-phân-giải-locale--chuỗi-ngôn-ngữ-dự-phòng-fallback-matrix)
+   - 3.2. [Ma Trận Phân Giải Locale & Chuỗi Ngôn Ngữ Dự Phòng (Fallback Matrix)](#32-ma-trận-phân-giải-locale-chuỗi-ngôn-ngữ-dự-phòng-fallback-matrix)
    - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
 4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
@@ -138,11 +138,13 @@ flowchart TD
 
 ### 3.3. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="i18n-001"></a>
 #### `I18N-001`: Nguyên Tắc Zero Hardcoded Strings (Tuyệt Đối Không Chuỗi Cứng)
 * **Yêu cầu kỹ thuật:** Toàn bộ tiêu đề trang, nhãn nút bấm, placeholder ô nhập liệu, thông báo lỗi xác thực form, văn bản trong hộp thoại xác nhận (Modal / Toast) đều phải đi qua hook `useTranslation()` của `react-i18next`.
 * **Quy tắc xử lý văn bản động:** Trong trường hợp văn bản chứa biến số (tên người dùng, số ngày còn lại, phần trăm giảm giá), tuyệt đối không dùng phép cộng chuỗi JavaScript (`'Xin chào ' + userName`). Phải khai báo biến trong file JSON từ điển (`"greeting": "Xin chào {{name}}"`) và truyền đối số qua options của hàm `t()`.
 * **Ngoại lệ kỹ thuật:** Các giá trị chuỗi mang tính định danh kỹ thuật, ví dụ như mã HTTP header, query params URL, tên class CSS, `data-testid`, hoặc tên thuộc tính cơ sở dữ liệu không thuộc phạm vi của `I18N-001`.
 
+<a id="i18n-002"></a>
 #### `I18N-002`: Cấu Trúc Khóa Dịch Thuật Phân Cấp 4 Tầng (Key Hierarchy)
 * **Cấu trúc bắt buộc:** `[feature].[screen].[section].[element]`
   * `feature`: Phân hệ nghiệp vụ chính (`members`, `billing`, `equipment`, `auth`, `schedule`).
@@ -155,6 +157,7 @@ flowchart TD
   * ❌ `t('full_name')` (Quá mơ hồ, xung đột giữa các màn hình).
   * ❌ `t('btn_submit')` (Không rõ ngữ cảnh của nút bấm).
 
+<a id="i18n-003"></a>
 #### `I18N-003`: Bản Địa Hóa Tiền Tệ Qua `Intl.NumberFormat` (Currency Formatting)
 * **Yêu cầu kỹ thuật:** Bắt buộc sử dụng native `Intl.NumberFormat` kết hợp với ISO 4217 Currency Code. Tuyệt đối không tự viết thuật toán thêm dấu chấm phẩy hoặc nối chuỗi thủ công.
 * **Tối ưu hóa hiệu năng (Memoization):** Khởi tạo đối tượng `Intl.NumberFormat` tiêu tốn đáng kể tài nguyên CPU (khoảng $0.05\text{ms} - 0.2\text{ms}$ mỗi lần). Khi hiển thị danh sách 500 dòng giao dịch, nếu khởi tạo mới tại mỗi dòng sẽ gây đơ giao diện. Bắt buộc sử dụng cơ chế Singleton Cache (Map-based memoization) để tái sử dụng formatter instance.
@@ -163,6 +166,7 @@ flowchart TD
   * Đối với Yên Nhật (`JPY`): Không hiển thị phần thập phân (`maximumFractionDigits: 0`).
   * Đối với Đô la Mỹ (`USD`): Luôn hiển thị 2 chữ số thập phân (`minimumFractionDigits: 2`, `maximumFractionDigits: 2`).
 
+<a id="i18n-004"></a>
 #### `I18N-004`: Bản Địa Hóa Ngày Giờ Múi Giờ An Toàn (Safe Timezone Date Formatting)
 * **Yêu cầu kỹ thuật:** 
   1. Phía Server / Cơ sở dữ liệu: Luôn lưu trữ và gửi lên định dạng chuẩn quốc tế UTC ISO-8601 (`YYYY-MM-DDTHH:mm:ss.sssZ`).
@@ -172,6 +176,7 @@ flowchart TD
   * Ngày giờ: `dd/MM/yyyy HH:mm` (chuẩn 24 giờ).
   * Thời gian đầu vào (`<input type="date">`): Phải chuyển đổi về định dạng `YYYY-MM-DD` (ISO format, an toàn qua locale `en-CA`).
 
+<a id="i18n-005"></a>
 #### `I18N-005`: Bố Cục Đảo Chiều Đa Hướng (CSS Logical Properties)
 * **Yêu cầu kỹ thuật:** Để đảm bảo ứng dụng sẵn sàng mở rộng sang bất kỳ ngôn ngữ nào mà không cần viết lại CSS, toàn bộ stylesheets và component styles phải sử dụng CSS Logical Properties thay thế cho các thuộc tính vật lý truyền thống:
 
@@ -186,16 +191,19 @@ flowchart TD
 | `text-align: left` | `text-align: start` | Căn sang trái | Căn sang phải |
 | `text-align: right` | `text-align: end` | Căn sang phải | Căn sang trái |
 
+<a id="i18n-006"></a>
 #### `I18N-006`: Nạp Động Namespace Ngôn Ngữ (Lazy Namespaces Loading)
 * **Yêu cầu kỹ thuật:** Hệ thống không được nạp toàn bộ từ điển của tất cả các màn hình trong lần tải đầu tiên. Các màn hình chuyên biệt (ví dụ: Phân hệ Chủ phòng tập `owner.json`, Quản lý huấn luyện viên `trainer.json`, Báo cáo tài chính `finance.json`) phải được tách thành các file JSON độc lập và nạp động thông qua dynamic `import()` hoặc `i18next-http-backend` khi người dùng truy cập vào tuyến đường (route) tương ứng.
 * **Kích thước tối đa:** Mỗi file namespace JSON không vượt quá $50\text{KB}$ dữ liệu thô.
 
+<a id="i18n-007"></a>
 #### `I18N-007`: Xử Lý Số Nhiều & Nội Suy Biến An Toàn (Pluralization & Safe Interpolation)
 * **Quy chuẩn Pluralization:** Tuân thủ quy tắc số nhiều của ngôn ngữ đích theo chuẩn Unicode CLDR:
   * Trong tiếng Anh (`en`): Có 2 dạng `_one` (1 item) và `_other` (0 hoặc > 1 items).
   * Trong tiếng Việt (`vi`) và tiếng Nhật (`ja`): Không có biến thể ngữ pháp số nhiều phức tạp, nhưng vẫn cần hỗ trợ nội suy số lượng linh hoạt thông qua biến `{{count}}`.
 * **Phòng chống XSS trong nội suy:** Thuộc tính `escapeValue: false` của i18next chỉ an toàn khi React chịu trách nhiệm render biến nội suy vào DOM tree (React tự động escape ký tự HTML). Tuyệt đối không kết hợp chuỗi dịch đã nội suy với thuộc tính `dangerouslySetInnerHTML`.
 
+<a id="i18n-008"></a>
 #### `I18N-008`: Dự Phòng Khóa Dịch & TypeScript Strict Typing (Type-Safe i18n)
 * **Yêu cầu kỹ thuật:** Bắt buộc tích hợp TypeScript Module Augmentation cho `react-i18next` nhằm biến hàm `t()` trở thành Type-Safe. Trình biên dịch (TypeScript Compiler) phải tự động kiểm tra cú pháp và gợi ý (Intellisense Autocomplete) cho toàn bộ khóa dịch, đồng thời chặn đứng hành động build nếu một developer gõ sai tên khóa hoặc quên truyền tham số nội suy bắt buộc.
 

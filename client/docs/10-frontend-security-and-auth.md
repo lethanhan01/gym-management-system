@@ -10,8 +10,8 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng--cơ-sở-tham-chiếu-quốc-tế)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn SEC-001 đến SEC-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-sec-001-đến-sec-010)
 4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
@@ -122,10 +122,12 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
 
 ### 3.2. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật
 
+<a id="sec-001"></a>
 #### `SEC-001`: Cấm Render HTML Thô Không Sanitize
 - **Mục tiêu:** Ngăn chặn tuyệt đối lỗ hổng Stored XSS và Reflected XSS khi render nội dung mô tả, ghi chú hoặc bài viết do người dùng hoặc bên thứ ba cung cấp.
 - **Quy tắc thực thi:** Cấm sử dụng trực tiếp thuộc tính `dangerouslySetInnerHTML` nếu giá trị đầu vào chưa được đưa qua hàm `DOMPurify.sanitize()`. Khuyến khích tạo một component bọc duy nhất `<SanitizedHTML dirty={html} />` để quản lý tập trung thay vì bọc thủ công rải rác.
 
+<a id="sec-002"></a>
 #### `SEC-002`: Cấu Hình Content Security Policy (CSP) Chặt Chẽ
 - **Mục tiêu:** Hạn chế các nguồn tài nguyên script, style, image và frame có thể thực thi trong ứng dụng, giảm thiểu rủi ro khi có lỗ hổng XSS xảy ra.
 - **Quy tắc thực thi:** Cấu hình CSP thông qua thẻ `<meta http-equiv="Content-Security-Policy">` hoặc HTTP Response Header từ web server:
@@ -141,6 +143,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   base-uri 'self';
   ```
 
+<a id="sec-003"></a>
 #### `SEC-003`: Quản Trị Token An Toàn (In-Memory Access Token + HttpOnly Refresh Cookie)
 - **Mục tiêu:** Triệt tiêu hoàn toàn khả năng tin tặc sử dụng mã XSS để đọc trích xuất Refresh Token dài hạn.
 - **Quy tắc thực thi:**
@@ -148,6 +151,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   - Access Token chỉ được nắm giữ trong bộ nhớ (Zustand non-persisted store hoặc biến closure trong module API).
   - Refresh Token được gửi về từ Backend dưới dạng cookie có cờ `HttpOnly; Secure; SameSite=Strict` (hoặc `SameSite=Lax` nếu có tích hợp điều hướng OAuth SSO ngoài).
 
+<a id="sec-004"></a>
 #### `SEC-004`: Bảo Vệ Dữ Liệu Định Danh Cá Nhân (PII Masking)
 - **Mục tiêu:** Đảm bảo tuân thủ các quy định bảo vệ dữ liệu cá nhân (GDPR, Nghị định 13/2023/NĐ-CP tại Việt Nam), ngăn chặn việc nhân viên hoặc người quan sát chụp màn hình thấy toàn bộ thông tin nhạy cảm.
 - **Quy tắc thực thi:**
@@ -177,10 +181,12 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   }
   ```
 
+<a id="sec-005"></a>
 #### `SEC-005`: Phòng Chống Tấn Công Clickjacking
 - **Mục tiêu:** Ngăn chặn kẻ tấn công nhúng website của tổ chức vào một khung `<iframe>` trong suốt trên trang web lừa đảo để dụ dỗ người dùng click ngoài ý muốn.
 - **Quy tắc thực thi:** Web server bắt buộc cấu hình header `X-Frame-Options: DENY` hoặc CSP `frame-ancestors 'none'`. Nếu ứng dụng có trang nhúng bắt buộc (như LINE LIFF Webview hoặc Widget nhúng đối tác), chỉ cho phép frame-ancestors đối với các domain trong whitelist xác thực cụ thể (`frame-ancestors 'self' https://access.line.me`).
 
+<a id="sec-006"></a>
 #### `SEC-006`: Phòng Chống DOM Clobbering & Prototype Pollution
 - **Mục tiêu:** Ngăn chặn kẻ tấn công tiêm các phần tử HTML có `id` hoặc `name` trùng với các biến toàn cục của trình duyệt, hoặc can thiệp thuộc tính `__proto__` của Object prototype.
 - **Quy tắc thực thi:**
@@ -208,10 +214,12 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   }
   ```
 
+<a id="sec-007"></a>
 #### `SEC-007`: Bảo Mật Liên Kết Mở Tab Mới (`rel="noopener noreferrer"`)
 - **Mục tiêu:** Ngăn chặn trang đích mở trong tab mới chiếm quyền điều khiển trang gốc thông qua đối tượng `window.opener.location`.
 - **Quy tắc thực thi:** 100% thẻ link có `target="_blank"` bắt buộc phải có thuộc tính `rel="noopener noreferrer"`. Trong hệ thống RoGym, luôn sử dụng component UI Primitive chuẩn [`<ButtonAnchor>`](../src/components/ui/Button.tsx) để tự động hóa việc đính kèm các thuộc tính này.
 
+<a id="sec-008"></a>
 #### `SEC-008`: Cơ Chế Token Refresh Tự Động Chống Race Condition (Mutex Queue)
 - **Mục tiêu:** Ngăn chặn hiện tượng gián đoạn phiên khi một màn hình gửi 5-10 request API song song và Access Token đồng thời hết hạn.
 - **Quy tắc thực thi:** Trong interceptor xử lý mã lỗi 401:
@@ -220,6 +228,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   - Toàn bộ các request 401 tiếp theo sẽ đăng ký callback vào hàng đợi để chờ `refreshPromise` hoàn thành thay vì tự ý gọi thêm request `/auth/refresh`.
   - Khi refresh thành công, toàn bộ các request trong hàng đợi được thử lại (replay) với token mới.
 
+<a id="sec-009"></a>
 #### `SEC-009`: Kiểm Soát CORS & Headers Bảo Mật Chuẩn Doanh Nghiệp
 - **Mục tiêu:** Đảm bảo trình duyệt chỉ chấp nhận giao tiếp API từ các nguồn được ủy quyền và kích hoạt toàn bộ cơ chế tự vệ của trình duyệt.
 - **Quy tắc thực thi:**
@@ -227,6 +236,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
   - Phía máy chủ không được phép trả về header `Access-Control-Allow-Origin: *` khi client gửi request có credentials.
   - Phải cấu hình các headers phòng vệ: `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` và `X-Content-Type-Options: nosniff`.
 
+<a id="sec-010"></a>
 #### `SEC-010`: Quy Trình Hủy Phiên Sạch Sẽ (Session Purge) Khi Đăng Xuất
 - **Mục tiêu:** Đảm bảo khi người dùng bấm Đăng xuất, không còn bất kỳ dấu vết dữ liệu bảo mật nào sót lại trong bộ nhớ trình duyệt có thể bị người dùng tiếp theo trên cùng máy tính khai thác.
 - **Quy tắc thực thi:** Quy trình đăng xuất phải thực hiện đầy đủ 4 bước tuần tự:
