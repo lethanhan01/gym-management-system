@@ -308,7 +308,7 @@ Toàn bộ các quy tắc trong 15 chuyên đề được định danh chuẩn h
 
 > **Nguyên tắc Quản trị & Tương thích Tooling của Rule IDs:**
 > 1. **Khả năng tương thích ngược (Backward Compatibility):** Chuyên đề 09 chuẩn hóa tiền tố `A11Y-001` đến `A11Y-012`, đồng thời giữ bảng đối chiếu song song (Alias Map) với `SEM-A11Y-01` đến `SEM-A11Y-06` để bảo toàn tính tương thích với kịch bản `client/scripts/audit-conventions.mjs` và snapshot `audit-baseline.json` hiện hành.
-> 2. **Phân định phạm vi thực thi (Scope of Enforcement):** 6 nhóm quy tắc doanh nghiệp mới (`SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`) đóng vai trò là **Đặc tả quy chuẩn bắt buộc trong tài liệu** (*Specification*), phục vụ **Checklist nghiệm thu Pull Request (PR Review)** và cấu hình công cụ chuyên dụng (ESLint, Zod, Docker, Rollup-visualizer). Trong giai đoạn *Documentation-First* này, hệ sinh thái KHÔNG can thiệp sửa đổi mã nguồn script `audit-conventions.mjs` để tránh tạo ra 66 rule kiểm tra thô chưa được thử nghiệm làm gián đoạn luồng làm việc hiện tại.
+> 2. **Phân định phạm vi thực thi (Scope of Enforcement):** 6 nhóm quy tắc doanh nghiệp mới (`SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`) đóng vai trò là **Đặc tả quy chuẩn bắt buộc trong tài liệu** (*Specification*), phục vụ **Checklist nghiệm thu Pull Request (PR Review)** và cấu hình công cụ chuyên dụng (ESLint, Zod, Docker, Rollup-visualizer). Trong giai đoạn *Documentation-First* này, hệ sinh thái KHÔNG can thiệp sửa đổi mã nguồn script `audit-conventions.mjs` để tránh tạo ra 56 rule kiểm tra thô chưa được thử nghiệm làm gián đoạn luồng làm việc hiện tại.
 
 ---
 
@@ -319,75 +319,75 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
 ### BATCH 1: CỔNG QUY CHUẨN TRUNG TÂM & BẢN ĐỒ ĐIỀU HƯỚNG
 > **Mục tiêu:** Tái thiết lập bản đồ kiến trúc 15 chuyên đề, cập nhật bản hiến pháp trung tâm và cấu hình công cụ kiểm tra tính toàn vẹn tài liệu.
 
-- [ ] **Task 1.1: Tái cấu trúc Cổng quy chuẩn chính ([`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md))**
+- [x] **Task 1.1: Tái cấu trúc Cổng quy chuẩn chính ([`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md))**
   - Mở rộng mục lục từ 9 lên 15 chuyên đề.
   - Công bố mô hình 2 tầng (*Core Universal Specification* + *Reference Case Study*).
   - Tích hợp Hệ thống Thực thi 3 Tuyến Phòng Thủ (IDE, Pre-commit, CI Quality Gate).
   - Cập nhật ma trận định danh quy chuẩn bao gồm toàn bộ các tiền tố mới (`SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`).
   - Cập nhật định nghĩa PR Definition of Done (DoD) lên 12 tiêu chí bắt buộc.
-- [ ] **Task 1.2: Cập nhật Bản đồ Lộ trình & Hub điều hướng ([`client/docs/README.md`](../../client/docs/README.md))**
+- [x] **Task 1.2: Cập nhật Bản đồ Lộ trình & Hub điều hướng ([`client/docs/README.md`](../../client/docs/README.md))**
   - Bổ sung bảng sitemaps 15 chuyên đề kèm mô tả phạm vi kỹ thuật và tài liệu tham chiếu quốc tế.
   - Cập nhật sơ đồ Mermaid Hub & Spokes từ 9 spokes thành 15 spokes phân bổ theo 4 nhóm.
   - Mở rộng Ma trận Phân phối Trách nhiệm (RACI Matrix) cho đủ 15 chuyên đề.
   - Bổ sung lộ trình đọc tài liệu thứ 4 dành riêng cho Kỹ sư Vận hành & SecOps/DevOps.
-- [ ] **Task 1.3: Cập nhật Kịch bản Kiểm toán Toàn vẹn ([`client/scripts/verify-docs-integrity.mjs`](../../client/scripts/verify-docs-integrity.mjs))**
+- [x] **Task 1.3: Cập nhật Kịch bản Kiểm toán Toàn vẹn ([`client/scripts/verify-docs-integrity.mjs`](../../client/scripts/verify-docs-integrity.mjs))**
   - Bổ sung `'mindmap'` vào mảng `VALID_MERMAID_TYPES` để hỗ trợ sơ đồ tư duy trực quan mà không báo lỗi cú pháp.
   - Bổ sung 6 đường dẫn file mới (`10-frontend-security-and-auth.md` đến `15-release-engineering-and-devops.md`) vào mảng `TARGET_FILES`.
   - Bổ sung bộ từ khóa bắt buộc (`REQUIRED_KEYWORDS_BY_FILE`) tương ứng cho 6 file mới.
-- [ ] **Task 1.4: Khởi tạo 6 File Stubs Chuyên Đề Mới (Docs Skeletons / Khung Sườn 6 Phần)**
+- [x] **Task 1.4: Khởi tạo 6 File Stubs Chuyên Đề Mới (Docs Skeletons / Khung Sườn 6 Phần)**
   - Tạo sẵn 6 file tài liệu rỗng chuẩn mực từ `10-frontend-security-and-auth.md` đến `15-release-engineering-and-devops.md`.
   - Mỗi file stub được định hình sẵn Metadata, tiêu đề H1/H2 theo đúng **Khung Cấu Trúc 6 Phần Đồng Bộ (Unified 6-Part Anatomy)** và chứa sẵn các từ khóa bắt buộc ở trạng thái dàn ý (Draft Skeleton).
   - *Ý nghĩa then chốt:* Giải quyết triệt để rủi ro xung đột phụ thuộc (Chicken-and-Egg dependency), giúp kịch bản `verify-docs-integrity.mjs` chạy thành công 100% (Exit Code 0) ngay tại Gate nghiệm thu của Batch 1 trước khi Batch 2 điền nội dung chi tiết.
-- 🎯 **Gate Nghiệm Thu Batch 1:** File `FRONTEND_CONVENTIONS.md` và `client/docs/README.md` liên kết liền mạch 100%, 6 file stubs đã được khởi tạo trong `client/docs/`, sơ đồ Mermaid hiển thị chính xác, lệnh `node client/scripts/verify-docs-integrity.mjs` trả về Exit Code 0 trên toàn bộ 15 files mục tiêu.
+- [x] 🎯 **Gate Nghiệm Thu Batch 1:** File `FRONTEND_CONVENTIONS.md` và `client/docs/README.md` liên kết liền mạch 100%, 6 file stubs đã được khởi tạo trong `client/docs/`, sơ đồ Mermaid hiển thị chính xác, lệnh `node client/scripts/verify-docs-integrity.mjs` trả về Exit Code 0 trên toàn bộ 15 files mục tiêu.
 
 ---
 
 ### BATCH 2: BIÊN SOẠN 6 CHUYÊN ĐỀ DOANH NGHIỆP MỚI (10 – 15)
 > **Mục tiêu:** Xây dựng mới hoàn toàn 6 chuyên đề còn thiếu, tuân thủ nghiêm ngặt Khung Cấu Trúc 6 Phần Đồng Bộ (Unified 6-Part Anatomy) và hệ thống mã Rule IDs.
 
-- [ ] **Task 2.1: Biên soạn Chuyên Đề 10 — Bảo Mật Giao Diện & Quản Trị Phiên ([`client/docs/10-frontend-security-and-auth.md`](../../client/docs/10-frontend-security-and-auth.md))**
+- [x] **Task 2.1: Biên soạn Chuyên Đề 10 — Bảo Mật Giao Diện & Quản Trị Phiên ([`client/docs/10-frontend-security-and-auth.md`](../../client/docs/10-frontend-security-and-auth.md))**
   - *Phần 1:* Metadata, Tham chiếu OWASP Client-Side Top 10, Auth0 RFC 6749/6750.
   - *Phần 2:* Mental Model: Vòng đời Token an toàn (In-memory Access Token + HttpOnly Refresh Token Cookie) bằng sơ đồ Sequence Mermaid.
   - *Phần 3:* 10 Quy chuẩn `SEC-001` đến `SEC-010` (CSP headers, cấm `dangerouslySetInnerHTML`, lọc `DOMPurify`, chống Clickjacking qua `X-Frame-Options`, DOM Clobbering, Prototype Pollution, Masking PII).
   - *Phần 4:* Thực chiến Do's & Don'ts: Cấu hình Axios/Fetch Token Refresh Interceptor tự động chống race condition, Code masking số CCCD/thẻ ngân hàng.
   - *Phần 5:* Ánh xạ Tooling kiểm toán tĩnh (tự động phát hiện `dangerouslySetInnerHTML` và `localStorage.setItem('token')`).
   - *Phần 6:* Checklist định lượng 10 tiêu chí duyệt PR Bảo mật.
-- [ ] **Task 2.2: Biên soạn Chuyên Đề 11 — Kỹ Thuật Hiệu Năng & Web Vitals ([`client/docs/11-performance-and-web-vitals.md`](../../client/docs/11-performance-and-web-vitals.md))**
+- [x] **Task 2.2: Biên soạn Chuyên Đề 11 — Kỹ Thuật Hiệu Năng & Web Vitals ([`client/docs/11-performance-and-web-vitals.md`](../../client/docs/11-performance-and-web-vitals.md))**
   - *Phần 1:* Metadata, Tham chiếu Google Web Vitals Spec, Web.dev performance guidelines.
   - *Phần 2:* Mental Model: Luồng phân tích và tối ưu hóa tài nguyên (Critical Rendering Path) qua Mermaid Flowchart.
   - *Phần 3:* 10 Quy chuẩn `PERF-001` đến `PERF-010` (Ngưỡng LCP/INP/CLS, Ngân sách bundle $\le 180\text{KB}$, Route-based Lazy loading, Virtualization `@tanstack/react-virtual` cho danh sách $>100$ items, Image pipeline WebP/AVIF, font preload).
   - *Phần 4:* Thực chiến Do's & Don'ts: Bảng phân tích khi nào NÊN và KHÔNG NÊN dùng `useMemo`/`useCallback`, Code mẫu ảo hóa bảng dữ liệu 10,000 dòng.
   - *Phần 5:* Ánh xạ Tooling: Cấu hình rollup-plugin-visualizer, kiểm tra ngân sách gói bundle trong CI.
   - *Phần 6:* Checklist định lượng 10 tiêu chí duyệt PR Hiệu năng.
-- [ ] **Task 2.3: Biên soạn Chuyên Đề 12 — Giám Sát, Viễn Đo Trình Thấu Suốt & Ghi Nhật Ký ([`client/docs/12-observability-and-telemetry.md`](../../client/docs/12-observability-and-telemetry.md))**
+- [x] **Task 2.3: Biên soạn Chuyên Đề 12 — Giám Sát, Viễn Đo Trình Thấu Suốt & Ghi Nhật Ký ([`client/docs/12-observability-and-telemetry.md`](../../client/docs/12-observability-and-telemetry.md))**
   - *Phần 1:* Metadata, Tham chiếu OpenTelemetry W3C Trace Context, Sentry Best Practices.
   - *Phần 2:* Mental Model: Kiến trúc luồng viễn đo từ Frontend tới Backend APM qua Mermaid.
   - *Phần 3:* 8 Quy chuẩn `OBS-001` đến `OBS-008` (Cấu hình Sentry error capturing, Real User Monitoring - RUM, Gắn `traceparent` W3C header, Bộ lọc tự động loại trừ PII/passwords khỏi logs).
   - *Phần 4:* Thực chiến Do's & Don'ts: Code mẫu Custom Logger chuẩn doanh nghiệp phân cấp (Debug, Info, Warn, Error) có gắn ngữ cảnh User Session an toàn.
   - *Phần 5:* Ánh xạ Tooling: Cảnh báo `console.log` rác trong production build.
   - *Phần 6:* Checklist định lượng 8 tiêu chí duyệt PR Observability.
-- [ ] **Task 2.4: Biên soạn Chuyên Đề 13 — Hợp Đồng API, Khả Năng Chống Chịu & Xử Lý Ngoại Tuyến ([`client/docs/13-api-contracts-and-resilience.md`](../../client/docs/13-api-contracts-and-resilience.md))**
+- [x] **Task 2.4: Biên soạn Chuyên Đề 13 — Hợp Đồng API, Khả Năng Chống Chịu & Xử Lý Ngoại Tuyến ([`client/docs/13-api-contracts-and-resilience.md`](../../client/docs/13-api-contracts-and-resilience.md))**
   - *Phần 1:* Metadata, Tham chiếu RFC 7807 (Problem Details for HTTP APIs), OpenAPI v3.1, Mock Service Worker (MSW).
   - *Phần 2:* Mental Model: Cây quyết định xử lý lỗi mạng & Thử lại thích ứng (Exponential Backoff with Jitter).
   - *Phần 3:* 10 Quy chuẩn `API-001` đến `API-010` (Sinh code tự động từ OpenAPI qua Orval/Zodios, Tiêu chuẩn schema lỗi RFC 7807, Bắt buộc liên kết `AbortController.signal`, Xếp hàng mutation ngoại tuyến).
   - *Phần 4:* Thực chiến Do's & Don'ts: Code mẫu bọc API Service tự động sinh `AbortSignal`, Hook lắng nghe trạng thái kết nối `useNetworkStatus`.
   - *Phần 5:* Ánh xạ Tooling: Quy chuẩn Mock Service Worker (MSW) dùng chung cho cả Test suites lẫn Local Dev.
   - *Phần 6:* Checklist định lượng 10 tiêu chí duyệt PR Hợp đồng API.
-- [ ] **Task 2.5: Biên soạn Chuyên Đề 14 — Quốc Tế Hóa & Bản Địa Hóa ([`client/docs/14-internationalization-and-localization.md`](../../client/docs/14-internationalization-and-localization.md))**
+- [x] **Task 2.5: Biên soạn Chuyên Đề 14 — Quốc Tế Hóa & Bản Địa Hóa ([`client/docs/14-internationalization-and-localization.md`](../../client/docs/14-internationalization-and-localization.md))**
   - *Phần 1:* Metadata, Tham chiếu i18next Documentation, MDN Internationalization API (`Intl`).
   - *Phần 2:* Mental Model: Kiến trúc nạp động ngôn ngữ (Lazy Namespace Loading) và chuyển đổi bố cục LTR/RTL.
   - *Phần 3:* 8 Quy chuẩn `I18N-001` đến `I18N-008` (Nguyên tắc Zero Hardcoded Strings, Cấu trúc phân cấp key `[module].[screen].[component].[item]`, Chuẩn format tiền tệ/ngày giờ qua `Intl.NumberFormat` và `Intl.DateTimeFormat`, CSS Logical Properties).
   - *Phần 4:* Thực chiến Do's & Don'ts: Ví dụ sai lầm format tiền tệ thủ công vs Code chuẩn dùng `Intl.NumberFormat`, Code xử lý số nhiều (Pluralization).
   - *Phần 5:* Ánh xạ Tooling: Lệnh quét chuỗi chưa dịch tự động (`i18next-parser`).
   - *Phần 6:* Checklist định lượng 8 tiêu chí duyệt PR Đa ngôn ngữ.
-- [ ] **Task 2.6: Biên soạn Chuyên Đề 15 — Kỹ Thuật Phát Hành, Đa Môi Trường & CI/CD DevOps Frontend ([`client/docs/15-release-engineering-and-devops.md`](../../client/docs/15-release-engineering-and-devops.md))**
+- [x] **Task 2.6: Biên soạn Chuyên Đề 15 — Kỹ Thuật Phát Hành, Đa Môi Trường & CI/CD DevOps Frontend ([`client/docs/15-release-engineering-and-devops.md`](../../client/docs/15-release-engineering-and-devops.md))**
   - *Phần 1:* Metadata, Tham chiếu 12-Factor App (Config), Docker Best Practices, Semantic Versioning (SemVer 2.0.0).
   - *Phần 2:* Mental Model: Đường ống CI/CD 3 chốt chặn tự động (Pipeline Architecture) qua Mermaid.
   - *Phần 3:* 10 Quy chuẩn `OPS-001` đến `OPS-010` (Xác thực schema Zod cho biến môi trường, Dockerfile multi-stage Nginx Alpine, Cache-Busting headers, Feature Flagging, Semantic Versioning).
   - *Phần 4:* Thực chiến Do's & Don'ts: File mẫu `env.ts` kiểm tra biến môi trường nghiêm ngặt, File mẫu `Dockerfile` và `nginx.conf` tối ưu bảo mật và nén gzip/brotli.
   - *Phần 5:* Ánh xạ Tooling: Kịch bản CI GitHub Actions kiểm tra toàn diện trước khi phát hành.
   - *Phần 6:* Checklist định lượng 10 tiêu chí duyệt PR DevOps Frontend.
-- 🎯 **Gate Nghiệm Thu Batch 2:** 6 file chuyên đề mới (10–15) hoàn thành 100%, tuân thủ trọn vẹn Khung 6 phần, sở hữu đầy đủ mã quy chuẩn định lượng và code thực chiến.
+- [x] 🎯 **Gate Nghiệm Thu Batch 2:** 6 file chuyên đề mới (10–15) hoàn thành 100%, tuân thủ trọn vẹn Khung 6 phần, sở hữu đầy đủ mã quy chuẩn định lượng và code thực chiến.
 
 ---
 
@@ -450,7 +450,16 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
     - **Bộ ba UI Primitives mẫu:** `<Button>`, `<Form>`, `<FormField>` tối giản đạt chuẩn WCAG 2.2 AA và Semantic Boundary.
     - **Công cụ kiểm toán tĩnh trung tính:** Kịch bản `audit-conventions.mjs` độc lập không gắn phụ thuộc vào nghiệp vụ riêng.
     - **Tài liệu hướng dẫn:** `README.md` hướng dẫn 3 bước khởi tạo (`pnpm install -> pnpm dev -> pnpm audit`). Tuyệt đối không commit thư mục `node_modules`.
-- 🎯 **Gate Nghiệm Thu Batch 4:** Script `verify-docs-integrity.mjs` trả về Exit Code 0, 0 lỗi, 0 cảnh báo; Starter Scaffold sẵn sàng clone; toàn bộ hệ sinh thái 15 chuyên đề đạt trạng thái hoàn thiện tuyệt đối.
+- [ ] **Task 4.5: Hiện Thực Hóa Nền Tảng Mã Nguồn Cốt Lõi (Foundation Implementation Porting)**
+  - Chuyển giao trực tiếp 15+ Core Blueprints từ 6 chuyên đề mới vào mã nguồn thực tế của dự án (`client/src/`):
+    - **Security & PII:** `client/src/lib/pii-masker.ts`, `client/src/components/ui/SanitizedHTML.tsx`
+    - **Performance:** `client/src/components/ui/VirtualDataTable.tsx`, `client/src/lib/lazyWithRetry.ts`, `client/src/hooks/useDebounce.ts`
+    - **Observability:** `client/src/lib/logger.ts`, `client/src/lib/trace-context.ts`
+    - **API Resilience:** `client/src/lib/rfc7807-parser.ts`, `client/src/lib/backoff-retry.ts`, `client/src/hooks/useNetworkStatus.ts`
+    - **i18n & Formatters:** `client/src/lib/formatters.ts` (Memoized Intl cache cho Currency & Date), `client/src/hooks/useLanguageSwitch.ts`
+    - **Release Engineering:** `client/src/env.ts` (Zod validation fail-fast), `client/src/stores/feature-flag.store.ts`, `client/Dockerfile`, `client/nginx.conf`
+  - Đảm bảo 100% các tiện ích mới đều có Unit Test bằng Vitest với độ phủ $\ge 90\%$ và vượt qua kiểm thử thành công.
+- 🎯 **Gate Nghiệm Thu Batch 4:** Script `verify-docs-integrity.mjs` trả về Exit Code 0, 0 lỗi, 0 cảnh báo; Starter Scaffold sẵn sàng clone; các Core Blueprints được tích hợp và kiểm thử thành công trong `client/src/`; toàn bộ hệ sinh thái 15 chuyên đề đạt trạng thái hoàn thiện tuyệt đối.
 
 ---
 
