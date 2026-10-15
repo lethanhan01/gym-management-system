@@ -7,9 +7,14 @@
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Áp dụng cho:** Kỹ sư Frontend, Kỹ sư Fullstack, QA / Test Engineers, Tech Leads, SecOps / DevOps và AI Assistants pair-programming.  
 
+> [!TIP]
+> 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  
+> Truy cập ngay **[`QUICK_REFERENCE.md`](./QUICK_REFERENCE.md)** để nắm bắt Lộ trình đọc 3 giai đoạn, Checklist 12 tiêu chí DoD trước khi mở PR, Top 4 công thức code chuẩn mực và Ma trận 102 Rule IDs!
+
 ---
 
 ## MỤC LỤC
+0. [🚀 Quick Reference Sheet (Tra cứu nhanh 15 phút)](./QUICK_REFERENCE.md)
 1. [Giới Thiệu & Triết Lý Kiến Trúc Hub & Spokes](#1-giới-thiệu--triết-lý-kiến-trúc-hub--spokes)
 2. [Bối Cảnh Kỹ Thuật Dự Án RoGym Frontend](#2-bối-cảnh-kỹ-thuật-dự-án-rogym-frontend)
 3. [Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (15 Chuyên Đề)](#3-sitemaps-toàn-bộ-hệ-thống-tài-liệu-quy-chuẩn-15-chuyên-đề)

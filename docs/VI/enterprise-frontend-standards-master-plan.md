@@ -414,17 +414,17 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
   - Bổ sung quy chuẩn cho Biểu mẫu Wizard nhiều bước (Multi-step Form) và lưu trữ bản nháp (Draft lưu trữ LocalStorage/SessionStorage).
   - Hướng dẫn quản trị mảng trường động (`useFieldArray`) cho hóa đơn/bảng biểu dữ liệu lồng nhau.
   - Cơ chế xác thực bất đồng bộ (Async validation với debounce kiểm tra trùng lặp email/username).
-- [ ] **Task 3.6: Nâng cấp Chuyên Đề 06 ([`06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md))**
+- [x] **Task 3.6: Nâng cấp Chuyên Đề 06 ([`06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md))**
   - Trừu tượng hóa token theo nguyên tắc **Brand Namespacing**: Tầng 1 (Core Universal Spec) chuẩn hóa cú pháp `--{prefix}-*` với namespace trung tính `--color-*`, `--spacing-*`, `--radius-*` làm mẫu cho doanh nghiệp. Tầng 2 (Reference Case Study) minh chứng dự án RoGym hiện thực hóa cụ thể bằng namespace `--rogym-*`. Bảo toàn tuyệt đối mã nguồn CSS thực tế trong `client/src/styles` mà không gây nguy cơ hồi quy diện rộng.
   - Quy chuẩn Chuyển đổi Dark / Light / High-Contrast Mode chống chớp giao diện (FOUC).
   - Hướng dẫn sử dụng Container Queries (`@container`) cho thiết kế linh kiện đáp ứng vi mô.
-- [ ] **Task 3.7: Nâng cấp Chuyên Đề 07 ([`07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md))**
+- [x] **Task 3.7: Nâng cấp Chuyên Đề 07 ([`07-testing-and-quality-assurance.md`](../../client/docs/07-testing-and-quality-assurance.md))**
   - Mở rộng Kim tự tháp kiểm thử lên **4 Tầng đầy đủ**: Unit/Integration (Vitest + RTL), Network Mocking chuẩn quốc tế (Mock Service Worker - MSW), End-to-End Testing (Playwright), và Visual Regression Testing (Playwright screenshot / Storybook test).
   - Quy chuẩn kiểm toán suy giảm kích thước bundle trong CI pipeline (`bundlesize`).
-- [ ] **Task 3.8: Nâng cấp Chuyên Đề 08 ([`08-semantic-design-system.md`](../../client/docs/08-semantic-design-system.md))**
+- [x] **Task 3.8: Nâng cấp Chuyên Đề 08 ([`08-semantic-design-system.md`](../../client/docs/08-semantic-design-system.md))**
   - Trừu tượng hóa các domain phòng gym thành các thực thể giao diện doanh nghiệp mẫu (Dashboard, Master-Detail, Analytics).
   - Quy chuẩn phát hành Storybook làm Catalog tài liệu hóa sống cho component library.
-- [ ] **Task 3.9: Nâng cấp Chuyên Đề 09 ([`09-accessibility.md`](../../client/docs/09-accessibility.md))**
+- [x] **Task 3.9: Nâng cấp Chuyên Đề 09 ([`09-accessibility.md`](../../client/docs/09-accessibility.md))**
   - Đồng bộ hóa 12 quy tắc khả năng tiếp cận chuẩn doanh nghiệp `A11Y-001` đến `A11Y-012`, đồng thời tích hợp Bảng đối chiếu Alias song song với `SEM-A11Y-01` đến `SEM-A11Y-06` nhằm đảm bảo 100% tương thích ngược với script kiểm toán `audit-conventions.mjs` và baseline snapshot hiện hành.
   - Bổ sung ma trận phím tắt điều hướng cho các Widget phức tạp (Data Grid, Combobox, Tree View).
   - Bổ sung quy chuẩn hỗ trợ giảm chuyển động (`prefers-reduced-motion`) cho người dùng nhạy cảm tiền đình.
@@ -441,9 +441,9 @@ Toàn bộ quá trình thực thi được cấu trúc thành 4 Batches tuần t
 - [ ] **Task 4.2: Chạy Kiểm toán Toàn vẹn Tài liệu bằng CLI Tool**
   - Chạy kịch bản `node client/scripts/verify-docs-integrity.mjs`.
   - Khắc phục triệt để mọi lỗi cú pháp Mermaid, lỗi thiếu từ khóa bắt buộc, hoặc lỗi định dạng tiêu đề.
-- [ ] **Task 4.3: Xuất bản Bản Tóm Tắt Khung Tiêu Chuẩn Cho Kỹ Sư Mới (Quick Reference Sheet)**
-  - Đóng gói tài liệu tra cứu nhanh 1 trang tóm tắt ma trận quy tắc để onboarding kỹ sư mới trong 15 phút.
-- [ ] **Task 4.4: Xây dựng Thư mục Cấu trúc Mẫu (Starter Scaffold / Boilerplate Template)**
+- [x] **Task 4.3: Xuất bản Bản Tóm Tắt Khung Tiêu Chuẩn Cho Kỹ Sư Mới (Quick Reference Sheet)**
+  - Đóng gói tài liệu tra cứu nhanh 1 trang tóm tắt ma trận quy tắc để onboarding kỹ sư mới trong 15 phút ([`QUICK_REFERENCE.md`](../../client/docs/QUICK_REFERENCE.md)).
+- [x] **Task 4.4: Xây dựng Thư mục Cấu trúc Mẫu (Starter Scaffold / Boilerplate Template)**
   - Khởi tạo thư mục độc lập tại [`templates/enterprise-react-starter/`](../../templates/enterprise-react-starter/) sẵn sàng clone/kế thừa sang bất kỳ dự án mới nào trong 1 bước:
     - **Cấu hình chuẩn mực:** `.eslintrc.cjs` (Flat config nghiêm ngặt), `tsconfig.json` (Strict mode + `noUncheckedIndexedAccess`), `vite.config.ts`, `tailwind.config.js`, `vitest.config.ts`.
     - **Design Tokens trung tính:** `tokens.css` và `primitive.css` chuẩn 100% HEX, hỗ trợ Theming Dark/Light Mode.

@@ -7,9 +7,14 @@
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Trạng thái:** Bắt buộc tuân thủ 100% đối với toàn bộ kỹ sư, AI Assistant và quy trình Code Review / CI Scan  
 
+> [!TIP]
+> 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  
+> Không cần đọc toàn bộ hàng ngàn dòng tài liệu ngay ngày đầu! Hãy tra cứu nhanh tại **[`client/docs/QUICK_REFERENCE.md`](./docs/QUICK_REFERENCE.md)** để nắm ngay 12 tiêu chí nghiệm thu PR, 4 công thức viết code chuẩn và ma trận 102 quy chuẩn cốt lõi.
+
 ---
 
 ## MỤC LỤC
+0. [🚀 Quick Reference Sheet (Tra cứu nhanh 15 phút)](./docs/QUICK_REFERENCE.md)
 1. [Tuyên Ngôn 4 Trụ Cột Kỹ Thuật](#1-tuyên-ngôn-4-trụ-cột-kỹ-thuật)
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế (Authoritative References)](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế-authoritative-references)
 3. [Chiến Lược Tách Bạch 2 Lớp (Decoupling Architecture)](#3-chiến-lược-tách-bạch-2-lớp-decoupling-architecture)

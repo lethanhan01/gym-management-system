@@ -23,8 +23,8 @@
 5. [Pattern 4: Polymorphic Component Pattern (Thành Phần Đa Hình với `as` Prop)](#5-pattern-4-polymorphic-component-pattern-thành-phần-đa-hình-với-as-prop)
 6. [Pattern 5: Headless UI Primitives & Composable Slot Pattern (`asChild`)](#6-pattern-5-headless-ui-primitives--composable-slot-pattern-aschild)
 7. [Pattern 6: Nâng Cấp Đồng Bộ Controlled vs Uncontrolled State (`useControllableState`)](#7-pattern-6-nâng-cấp-đồng-bộ-controlled-vs-uncontrolled-state-usecontrollablestate)
-8. [Pattern 7: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)](#8-pattern-7-biến-thể-cva--phân-tách-variant-vs-tone-sem-props-001-sem-props-002-sem-props-003)
-9. [Pattern 8: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-8-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap--thang-5-tầng-z-index)
+8. [Tích Hợp CVA Vào Presentational Components](#8-tích-hợp-cva-vào-presentational-components)
+9. [Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-7-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap--thang-5-tầng-z-index)
 10. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#10-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 11. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#11-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
 12. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#12-ánh-xạ-tooling-kiểm-toán-ci--static-rules)
@@ -848,58 +848,39 @@ export function Tabs({
 
 ---
 
-## 8. Pattern 7: Biến Thể CVA & Phân Tách Variant vs Tone (`SEM-PROPS-001`, `SEM-PROPS-002`, `SEM-PROPS-003`)
+## 8. Tích Hợp CVA Vào Presentational Components
 
-### 8.1. Bản chất & Triết lý phân tách Trục Trực quan vs Ngữ nghĩa
-Khi xây dựng UI Primitives trong hệ thống có quy mô lớn, sai lầm phổ biến là nhồi nhét màu sắc ngữ nghĩa và hình thái layout vào chung một prop `variant` (ví dụ `variant="danger-outline"` hay `variant="primary-compact"`). Cách tiếp cận này dẫn tới bùng nổ tổ hợp biến thể (combinatorial explosion) và phá vỡ hợp đồng ngữ nghĩa của Design System.
+> [!NOTE]
+> **Nguồn Chân Lý Duy Nhất (SSOT):** Toàn bộ kiến trúc và quy chuẩn về hợp đồng CVA Multi-Axis (`variant`, `tone`, `emphasis`, `size`), định nghĩa kiểu dữ liệu trong `src/lib/variants.ts`, và các quy tắc `SEM-PROPS-001..013` được quy định chính thức tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa §4](./08-semantic-design-system.md#4-s3--semantic-component-props--cva-patterns)**.
 
-RoGym chuẩn hóa kiến trúc biến thể component dựa trên 4 trục độc lập sử dụng `class-variance-authority` (CVA):
+### 8.1. Nguyên Tắc Tích Hợp CVA Trong Component Doanh Nghiệp
+Khi xây dựng UI Primitives và Presentational Components, việc phân định rõ các trục biến thể là chìa khóa để ngăn chặn bùng nổ tổ hợp classes:
+1. **Tách biệt hình thái và ý nghĩa:** Trục `variant` (hình thái cấu trúc: `solid`, `subtle`, `outline`, `ghost`) hoàn toàn tách biệt khỏi trục `tone` (ngữ nghĩa nghiệp vụ: `neutral`, `primary`, `danger`, `success`, `warning`, `accent`) và trục `size` (kích thước: `sm`, `md`, `lg`).
+2. **Cấm nhận prop màu sắc tự do:** Component không được nhận các prop `color`, `bgColor`, `textColor` tùy tiện (`SEM-PROPS-002`). Mọi màu sắc đều phải bắt nguồn từ Design Tokens hoặc `tone` ngữ nghĩa.
 
-```mermaid
-flowchart LR
-
-    subgraph CVA_Axes ["4 Trục Biến Thể Độc Lập"]
-        A1["Layout / Shape: variant<br/>(default | outline | ghost)"]
-        A2["Semantic Meaning: tone<br/>(success | warning | danger | info | neutral | accent)"]
-        A3["Visual Weight: emphasis<br/>(solid | subtle | outline)"]
-        A4["Physical Scale: size<br/>(sm | md | lg)"]
-    end
-
-    A1 & A2 & A3 & A4 --> CVA["Class Variance Authority (CVA)<br/>Tự động ghép nối class ngữ nghĩa"]
-```
-
-### 8.2. Quy chuẩn Semantic Props tương ứng
-
-| Mã Quy Tắc | Tên Quy Tắc | Trạng Thái | Mô Tả & Ràng Buộc Kỹ Thuật |
-| :---: | :--- | :---: | :--- |
-| `SEM-PROPS-001` | **Hợp Đồng CVA Đa Trục** | `Mandatory` | 100% UI Primitives có biến thể bắt buộc triển khai qua CVA, tách bạch các trục `variant`, `tone`, `emphasis`, `size` tại `src/lib/variants.ts`. |
-| `SEM-PROPS-002` | **Cấm Prop Màu Tự Do** | `Mandatory` | Cấm định nghĩa hoặc truyền các props dạng `color`, `bgColor`, `textColor` nhận mã màu hoặc class tùy ý; mọi màu sắc phải bắt nguồn từ `tone` hoặc semantic tokens. |
-| `SEM-PROPS-003` | **Chuẩn Hóa Union Tone** | `Mandatory` | Prop `tone` bắt buộc dùng tập hợp chuẩn: `'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral' \| 'accent'`. Cấm dùng `error` (thay bằng `danger`) hoặc chuỗi tự do. |
-
-### 8.3. Mẫu triển khai chuẩn doanh nghiệp với CVA
+### 8.2. Ví Dụ Triển Khai Chuẩn Mực Với CVA
 
 ```tsx
-// src/components/ui/Badge/Badge.tsx
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 export const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)]',
+  'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2',
   {
     variants: {
       tone: {
-        neutral: '',
-        info: '',
-        success: '',
-        warning: '',
-        danger: '',
-        accent: '',
+        neutral: 'bg-status-neutral-bg text-status-neutral-fg border-status-neutral-border',
+        primary: 'bg-action-primary-soft text-action-primary border-action-primary-soft-border',
+        danger: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border',
+        success: 'bg-status-success-bg text-status-success-fg border-status-success-border',
+        warning: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border',
+        accent: 'bg-action-primary-soft text-action-primary border-action-primary-soft-border',
       },
       emphasis: {
-        solid: '',
-        subtle: '',
-        outline: 'border',
+        solid: 'border-transparent font-semibold shadow-sm',
+        subtle: 'border',
+        outline: 'bg-transparent border',
       },
       size: {
         sm: 'px-2 py-0.5 text-xs min-h-[24px]',
@@ -907,32 +888,6 @@ export const badgeVariants = cva(
         lg: 'px-3 py-1.5 text-base min-h-[32px]',
       },
     },
-    // Compound variants phối hợp tone và emphasis qua Semantic Tokens
-    compoundVariants: [
-      // Solid emphasis
-      { tone: 'neutral', emphasis: 'solid', class: 'bg-[var(--rogym-bg-neutral-solid)] text-[var(--rogym-text-on-neutral-solid)]' },
-      { tone: 'success', emphasis: 'solid', class: 'bg-[var(--rogym-status-success-solid)] text-black font-semibold' },
-      { tone: 'danger', emphasis: 'solid', class: 'bg-[var(--rogym-status-danger-solid)] text-white' },
-      { tone: 'warning', emphasis: 'solid', class: 'bg-[var(--rogym-status-warning-solid)] text-black' },
-      { tone: 'info', emphasis: 'solid', class: 'bg-[var(--rogym-status-info-solid)] text-white' },
-      { tone: 'accent', emphasis: 'solid', class: 'bg-[var(--rogym-teal)] text-black' },
-
-      // Subtle emphasis
-      { tone: 'neutral', emphasis: 'subtle', class: 'bg-white/10 text-white/80' },
-      { tone: 'success', emphasis: 'subtle', class: 'bg-emerald-500/15 text-emerald-400' },
-      { tone: 'danger', emphasis: 'subtle', class: 'bg-red-500/15 text-red-400' },
-      { tone: 'warning', emphasis: 'subtle', class: 'bg-amber-500/15 text-amber-400' },
-      { tone: 'info', emphasis: 'subtle', class: 'bg-cyan-500/15 text-cyan-400' },
-      { tone: 'accent', emphasis: 'subtle', class: 'bg-[var(--rogym-teal-dim)] text-[var(--rogym-teal)]' },
-
-      // Outline emphasis
-      { tone: 'neutral', emphasis: 'outline', class: 'border-white/20 text-white/80' },
-      { tone: 'success', emphasis: 'outline', class: 'border-emerald-500/30 text-emerald-400' },
-      { tone: 'danger', emphasis: 'outline', class: 'border-red-500/30 text-red-400' },
-      { tone: 'warning', emphasis: 'outline', class: 'border-amber-500/30 text-amber-400' },
-      { tone: 'info', emphasis: 'outline', class: 'border-cyan-500/30 text-cyan-400' },
-      { tone: 'accent', emphasis: 'outline', class: 'border-[var(--rogym-teal)] text-[var(--rogym-teal)]' },
-    ],
     defaultVariants: {
       tone: 'neutral',
       emphasis: 'subtle',
@@ -961,21 +916,21 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 Badge.displayName = 'Badge'
 ```
 
-### 8.4. Do & Don't Khi Thiết Kế Props Component
-
 ```tsx
-// ❌ DON'T: Gộp màu sắc vào variant hoặc nhận mã màu/class tùy ý (Vi phạm SEM-PROPS-001, SEM-PROPS-002, SEM-PROPS-003)
-<Badge variant="red-outline" color="#ef4444" bgColor="bg-red-500" />
-<StatusBadge tone="error" /> // Lỗi: 'error' không thuộc union chuẩn
+// ❌ Không nên (Anti-pattern): Gộp màu sắc vào variant hoặc nhận mã màu tùy ý
+<Badge variant="red-outline" color="#ef4444" />
 
-// ✅ DO: Tách bạch tone ngữ nghĩa, emphasis trực quan và size vật lý (Tuân thủ chuẩn)
-<Badge tone="danger" emphasis="outline" size="sm">Hết hạn gói</Badge>
-<Badge tone="success" emphasis="solid" size="md">Đang hoạt động</Badge>
+// ✅ Nên làm (Best practice): Tách bạch tone ngữ nghĩa và emphasis trực quan
+<Badge tone="danger" emphasis="outline" size="sm">Hết hạn</Badge>
+<Badge tone="success" emphasis="solid" size="md">Hoạt động</Badge>
 ```
 
 ---
 
-## 9. Pattern 8: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)
+## 9. Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)
+
+> [!NOTE]
+> **Nguồn Chân Lý Cho Biến CSS Z-Index:** Toàn bộ thang biến CSS `--z-*` (`--z-base`, `--z-sticky`, `--z-dropdown`, `--z-modal`, `--z-toast`) được định nghĩa chính thức tại **[Chuyên Đề 06: Styling & Design Tokens §4.4](./06-styling-and-design-tokens.md)**.
 
 ### 9.1. Bản Chất Stacking Context & Hiện Tượng Overlays Bị Cắt Khuất
 Một trong những lỗi hiển thị giao diện dai dẳng nhất là hiện tượng các thành phần overlay (Modal, Dialog, Dropdown, Tooltip, Drawer) bị che khuất hoặc bị cắt xén (clipping) bởi các phần tử cha.

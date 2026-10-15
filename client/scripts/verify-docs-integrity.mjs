@@ -11,6 +11,7 @@ const APPENDIX_B_PATH = path.resolve(CLIENT_DIR, '../docs/VI/semantic-design/app
 const TARGET_FILES = [
   path.resolve(CLIENT_DIR, 'FRONTEND_CONVENTIONS.md'),
   path.resolve(DOCS_DIR, 'README.md'),
+  path.resolve(DOCS_DIR, 'QUICK_REFERENCE.md'),
   path.resolve(DOCS_DIR, '01-architecture-and-structure.md'),
   path.resolve(DOCS_DIR, '02-state-management.md'),
   path.resolve(DOCS_DIR, '03-coding-standards.md'),
@@ -29,6 +30,10 @@ const TARGET_FILES = [
 ];
 
 const REQUIRED_KEYWORDS_BY_FILE = {
+  'QUICK_REFERENCE.md': [
+    'Cheat-Recipes', 'Definition of Done', 'STD-', 'SEM-',
+    'A11Y-', 'SEC-', 'PERF-', 'OBS-', 'API-', 'I18N-', 'OPS-'
+  ],
   'FRONTEND_CONVENTIONS.md': [
     'Predictability', 'Modularity', 'Accessibility', 'Testability',
     'Tháp Phân Tầng Ngữ Nghĩa', '19 Tiêu Chuẩn', 'rogym-convention-exempt',

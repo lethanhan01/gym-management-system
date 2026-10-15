@@ -124,3 +124,5 @@ docs/Design/API/*.postman_collection.json
 # Standalone Portable Design System Kit
 design-system-kit/
 client/design-system-kit/
+
+templates/*
