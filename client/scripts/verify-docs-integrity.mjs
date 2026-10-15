@@ -117,159 +117,194 @@ function slugify(text) {
     .trim()
     .replace(/[^\p{L}\p{N}\s-]/gu, '') // Keep unicode letters & digits
     .replace(/[\s_]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
 }
 
-function verifyFiles() {
-  console.log('🔍 Bắt đầu kiểm tra tính toàn vẹn và đối chiếu tài liệu RoGym...');
-  let totalErrors = 0;
-  let totalWarnings = 0;
+function validateTargetFile(filePath) {
+  if (!fs.existsSync(filePath)) {
+    console.error(`❌ File không tồn tại: ${filePath}`);
+    return null;
+  }
+  const content = fs.readFileSync(filePath, 'utf-8');
+  const lines = content.split('\n');
+  return { content, lines };
+}
 
-  const fileStats = {};
+function collectFileMetrics(lines) {
+  const headings = lines.filter(l => /^#{1,6}\s+/.test(l));
+  const codeBlocks = lines.filter(l => l.startsWith('```')).length / 2;
+  const tableRows = lines.filter(l => /^\|.*\|$/.test(l.trim())).length;
 
-  for (const filePath of TARGET_FILES) {
-    const fileName = path.basename(filePath);
-    if (!fs.existsSync(filePath)) {
-      console.error(`❌ File không tồn tại: ${filePath}`);
-      totalErrors++;
-      continue;
+  return {
+    lines: lines.length,
+    headings: headings.length,
+    codeBlocks: Math.floor(codeBlocks),
+    tableRows,
+  };
+}
+
+function checkDocKeywords(fileName, content) {
+  let warnings = 0;
+  const requiredKeywords = REQUIRED_KEYWORDS_BY_FILE[fileName] || [];
+  const lowerContent = content.toLowerCase();
+  for (const kw of requiredKeywords) {
+    if (!lowerContent.includes(kw.toLowerCase())) {
+      console.warn(`⚠️ [${fileName}] Thiếu từ khóa cốt lõi: "${kw}"`);
+      warnings++;
     }
+  }
+  return warnings;
+}
 
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const lines = content.split('\n');
+function extractMermaidBlocks(content) {
+  const blocks = [];
+  const lines = content.split('\n');
+  let inside = false;
+  let current = [];
 
-    // Metrics
-    const headings = lines.filter(l => /^#{1,6}\s+/.test(l));
-    const codeBlocks = lines.filter(l => /^```/.test(l)).length / 2;
-    const tableRows = lines.filter(l => /^\|.*\|$/.test(l.trim())).length;
-
-    fileStats[fileName] = {
-      lines: lines.length,
-      headings: headings.length,
-      codeBlocks: Math.floor(codeBlocks),
-      tableRows,
-    };
-
-    // Keyword check
-    const requiredKeywords = REQUIRED_KEYWORDS_BY_FILE[fileName] || [];
-    for (const kw of requiredKeywords) {
-      if (!content.toLowerCase().includes(kw.toLowerCase())) {
-        console.warn(`⚠️ [${fileName}] Thiếu từ khóa cốt lõi: "${kw}"`);
-        totalWarnings++;
-      }
+  for (const line of lines) {
+    if (!inside && line.trim().startsWith('```mermaid')) {
+      inside = true;
+      current = [];
+    } else if (inside && line.trim().startsWith('```')) {
+      inside = false;
+      blocks.push(current.join('\n'));
+    } else if (inside) {
+      current.push(line);
     }
+  }
 
-    // Mermaid syntax check
-    const mermaidRegex = /```mermaid\s*\n([\s\S]*?)```/g;
-    let match;
-    let mermaidCount = 0;
-    while ((match = mermaidRegex.exec(content)) !== null) {
-      mermaidCount++;
-      const mermaidCode = match[1];
-      const hasValidType = VALID_MERMAID_TYPES.some(t => mermaidCode.includes(t));
-      if (!hasValidType) {
-        console.error(`❌ [${fileName}] Khối Mermaid #${mermaidCount} thiếu chỉ định loại biểu đồ hợp lệ!`);
-        totalErrors++;
-      }
+  return blocks;
+}
+
+function checkMermaidSyntax(fileName, content) {
+  let errors = 0;
+  const blocks = extractMermaidBlocks(content);
+  blocks.forEach((code, idx) => {
+    const hasValidType = VALID_MERMAID_TYPES.some(t => code.includes(t));
+    if (!hasValidType) {
+      console.error(`❌ [${fileName}] Khối Mermaid #${idx + 1} thiếu chỉ định loại biểu đồ hợp lệ!`);
+      errors++;
     }
+  });
+  return errors;
+}
 
-    // Version check
-    if (fileName !== 'SKILL.md') {
-      if (!content.includes('Phiên bản:') && !content.includes('Version:')) {
-        console.warn(`⚠️ [${fileName}] Chưa có khai báo Header Version!`);
-        totalWarnings++;
+function checkDocVersion(fileName, content) {
+  if (fileName !== 'SKILL.md' && !content.includes('Phiên bản:') && !content.includes('Version:')) {
+    console.warn(`⚠️ [${fileName}] Chưa có khai báo Header Version!`);
+    return 1;
+  }
+  return 0;
+}
+
+function getFileAnchors(fPath, fileAnchorsCache) {
+  if (fileAnchorsCache.has(fPath)) return fileAnchorsCache.get(fPath);
+  const text = fs.readFileSync(fPath, 'utf-8');
+  const anchors = new Set();
+
+  // 1. Explicit <a id="..." or name="..."> tags
+  const aTagRegex = /<a\s+(?:id|name)=["']([^"']+)["']/gi;
+  let m;
+  while ((m = aTagRegex.exec(text)) !== null) {
+    anchors.add(m[1].toLowerCase());
+  }
+
+  // 2. Heading slugs (GFM style) - parsed line by line without backtracking
+  for (const line of text.split('\n')) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('#')) {
+      const match = trimmed.match(/^#{1,6}\s+(.+)$/);
+      if (match) {
+        const cleanHeading = match[1].replace(/<[^>]*>/g, '').trim();
+        anchors.add(slugify(cleanHeading));
+        const gfmSlug = cleanHeading
+          .toLowerCase()
+          .trim()
+          .replace(/[^\p{L}\p{N}\s-]/gu, '')
+          .replace(/\s+/g, '-');
+        anchors.add(gfmSlug);
+        const gfmSingleSpaceSlug = cleanHeading
+          .toLowerCase()
+          .trim()
+          .replace(/[^\p{L}\p{N}\s-]/gu, '')
+          .replace(/\s/g, '-');
+        anchors.add(gfmSingleSpaceSlug);
       }
     }
   }
 
-  // Check Internal Markdown Links & Heading Anchor Integrity
+  fileAnchorsCache.set(fPath, anchors);
+  return anchors;
+}
+
+function validateSingleLink(linkHref, linkText, filePath, fileName, fileAnchorsCache) {
+  const href = linkHref.trim();
+  if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
+    return { error: false, counted: false };
+  }
+
+  const [targetPath, hash] = href.split('#');
+  let resolvedFile = filePath;
+
+  if (targetPath) {
+    resolvedFile = path.resolve(path.dirname(filePath), targetPath);
+    if (!fs.existsSync(resolvedFile)) {
+      console.error(`❌ [${fileName}] Liên kết hỏng tới tệp: "${href}" (đích không tồn tại: ${resolvedFile})`);
+      return { error: true, counted: true };
+    }
+  }
+
+  if (hash && fs.existsSync(resolvedFile)) {
+    const targetAnchors = getFileAnchors(resolvedFile, fileAnchorsCache);
+    const normalizedHash = decodeURIComponent(hash).toLowerCase();
+    const rawHash = hash.toLowerCase();
+
+    if (!targetAnchors.has(normalizedHash) && !targetAnchors.has(rawHash)) {
+      console.error(`❌ [${fileName}] Neo liên kết hỏng: "#${hash}" không tồn tại trong ${path.basename(resolvedFile)} (Text: "${linkText}")`);
+      return { error: true, counted: true };
+    }
+  }
+
+  return { error: false, counted: true };
+}
+
+function checkDocLinksAndAnchors(targetFiles, fileAnchorsCache) {
   console.log('\n🔍 Kiểm tra tính toàn vẹn của liên kết nội bộ và neo tiêu đề (Anchor Links)...');
-  const fileAnchorsCache = new Map();
-  function getFileAnchors(fPath) {
-    if (fileAnchorsCache.has(fPath)) return fileAnchorsCache.get(fPath);
-    const text = fs.readFileSync(fPath, 'utf-8');
-    const anchors = new Set();
-
-    // 1. Explicit <a id="..." or name="..."> tags
-    const aTagRegex = /<a\s+(?:id|name)=["']([^"']+)["']/gi;
-    let m;
-    while ((m = aTagRegex.exec(text)) !== null) {
-      anchors.add(m[1].toLowerCase());
-    }
-
-    // 2. Heading slugs (GFM style)
-    const headingRegex = /^#{1,6}\s+(.+)$/gm;
-    while ((m = headingRegex.exec(text)) !== null) {
-      const cleanHeading = m[1].replace(/<[^>]+>/g, '').trim();
-      anchors.add(slugify(cleanHeading));
-      const gfmSlug = cleanHeading
-        .toLowerCase()
-        .trim()
-        .replace(/[^\p{L}\p{N}\s-]/gu, '')
-        .replace(/\s+/g, '-');
-      anchors.add(gfmSlug);
-      const gfmSingleSpaceSlug = cleanHeading
-        .toLowerCase()
-        .trim()
-        .replace(/[^\p{L}\p{N}\s-]/gu, '')
-        .replace(/\s/g, '-');
-      anchors.add(gfmSingleSpaceSlug);
-    }
-
-    fileAnchorsCache.set(fPath, anchors);
-    return anchors;
-  }
-
+  let errors = 0;
   let validatedLinksCount = 0;
-  for (const filePath of TARGET_FILES) {
+  const linkRegex = /\[([^[\]]*)\]\(([^()]*)\)/g;
+
+  for (const filePath of targetFiles) {
     const fileName = path.basename(filePath);
+    if (!fs.existsSync(filePath)) continue;
     const content = fs.readFileSync(filePath, 'utf-8');
-    const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
     let linkMatch;
 
     while ((linkMatch = linkRegex.exec(content)) !== null) {
-      const href = linkMatch[2].trim();
-      if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
-        continue;
-      }
-
-      const [targetPath, hash] = href.split('#');
-      let resolvedFile = filePath;
-
-      if (targetPath) {
-        resolvedFile = path.resolve(path.dirname(filePath), targetPath);
-        if (!fs.existsSync(resolvedFile)) {
-          console.error(`❌ [${fileName}] Liên kết hỏng tới tệp: "${href}" (đích không tồn tại: ${resolvedFile})`);
-          totalErrors++;
-          continue;
-        }
-      }
-
-      if (hash && fs.existsSync(resolvedFile)) {
-        const targetAnchors = getFileAnchors(resolvedFile);
-        const normalizedHash = decodeURIComponent(hash).toLowerCase();
-        const rawHash = hash.toLowerCase();
-
-        if (!targetAnchors.has(normalizedHash) && !targetAnchors.has(rawHash)) {
-          console.error(`❌ [${fileName}] Neo liên kết hỏng: "#${hash}" không tồn tại trong ${path.basename(resolvedFile)} (Text: "${linkMatch[1]}")`);
-          totalErrors++;
-        }
-      }
-      validatedLinksCount++;
+      const res = validateSingleLink(linkMatch[2], linkMatch[1], filePath, fileName, fileAnchorsCache);
+      if (res.error) errors++;
+      if (res.counted) validatedLinksCount++;
     }
   }
-  console.log(`✅ [Link Integrity] Đã xác thực ${validatedLinksCount} liên kết nội bộ & neo tiêu đề (0 lỗi).`);
 
-  // Check SEM-* Rule Heading Uniqueness across docs
+  console.log(`✅ [Link Integrity] Đã xác thực ${validatedLinksCount} liên kết nội bộ & neo tiêu đề (${errors} lỗi).`);
+  return errors;
+}
+
+function checkSemHeadingUniqueness(targetFiles) {
   console.log('\n🔍 Kiểm tra tính duy nhất của các định nghĩa quy chuẩn SEM-*...');
+  let errors = 0;
   const semHeadingDefinitions = new Map();
-  for (const filePath of TARGET_FILES) {
+
+  for (const filePath of targetFiles) {
     const fileName = path.basename(filePath);
+    if (!fs.existsSync(filePath)) continue;
     const content = fs.readFileSync(filePath, 'utf-8');
     const lines = content.split('\n');
 
     lines.forEach((line, lineIndex) => {
-      // Matches heading with SEM ID like: #### `SEM-HTML-001` or ### SEM-TOKEN-001
       const headingMatch = line.match(/^#{1,6}\s+`?(SEM-[A-Z0-9]+-\d+)`?/);
       if (headingMatch) {
         const semId = headingMatch[1];
@@ -278,41 +313,73 @@ function verifyFiles() {
           console.error(`❌ Trùng lặp định nghĩa mã quy chuẩn [${semId}]:`);
           console.error(`   - Định nghĩa trước tại: ${prev.fileName}:${prev.lineIndex}`);
           console.error(`   - Định nghĩa trùng tại: ${fileName}:${lineIndex + 1}`);
-          totalErrors++;
+          errors++;
         } else {
           semHeadingDefinitions.set(semId, { fileName, lineIndex: lineIndex + 1 });
         }
       }
     });
   }
+
   console.log(`✅ Đã kiểm tra ${semHeadingDefinitions.size} định nghĩa heading quy chuẩn SEM-* (0 trùng lặp).`);
+  return errors;
+}
 
-  // Check Appendix B Ground Truth Sync
-  if (fs.existsSync(APPENDIX_B_PATH)) {
-    console.log('\n🔍 Đối chiếu với Ground Truth Appendix B (appendix-b-audit-rule-map.md)...');
-    const appendixContent = fs.readFileSync(APPENDIX_B_PATH, 'utf-8');
-    const appendixSemIds = [...new Set(appendixContent.match(/SEM-[A-Z0-9]+-\d+/g) || [])];
-
-    // Collect all SEM occurrences across all client/docs files
-    const allDocsSemIds = new Set();
-    for (const filePath of TARGET_FILES) {
-      const content = fs.readFileSync(filePath, 'utf-8');
-      const matches = content.match(/SEM-[A-Z0-9]+-\d+/g) || [];
-      for (const m of matches) allDocsSemIds.add(m);
-    }
-
-    const missingFromDocs = appendixSemIds.filter(id => !allDocsSemIds.has(id));
-    if (missingFromDocs.length > 0) {
-      console.error(`❌ [Appendix B Sync] Các mã SEM-* sau trong Appendix B chưa hiện diện trong client/docs/:`);
-      missingFromDocs.forEach(id => console.error(`   - ${id}`));
-      totalErrors++;
-    } else {
-      console.log(`✅ [Appendix B Sync] 100% (${appendixSemIds.length}/${appendixSemIds.length}) mã quy chuẩn SEM-* từ Appendix B đã hiện diện trong tài liệu client/docs/.`);
-    }
-  } else {
+function checkAppendixBSync(targetFiles) {
+  if (!fs.existsSync(APPENDIX_B_PATH)) {
     console.warn(`⚠️ Không tìm thấy tệp Appendix B tại: ${APPENDIX_B_PATH}`);
-    totalWarnings++;
+    return { errors: 0, warnings: 1 };
   }
+
+  console.log('\n🔍 Đối chiếu với Ground Truth Appendix B (appendix-b-audit-rule-map.md)...');
+  const appendixContent = fs.readFileSync(APPENDIX_B_PATH, 'utf-8');
+  const appendixSemIds = [...new Set(appendixContent.match(/SEM-[A-Z0-9]+-\d+/g) || [])];
+
+  const allDocsSemIds = new Set();
+  for (const filePath of targetFiles) {
+    if (!fs.existsSync(filePath)) continue;
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const matches = content.match(/SEM-[A-Z0-9]+-\d+/g) || [];
+    for (const m of matches) allDocsSemIds.add(m);
+  }
+
+  const missingFromDocs = appendixSemIds.filter(id => !allDocsSemIds.has(id));
+  if (missingFromDocs.length > 0) {
+    console.error(`❌ [Appendix B Sync] Các mã SEM-* sau trong Appendix B chưa hiện diện trong client/docs/:`);
+    missingFromDocs.forEach(id => console.error(`   - ${id}`));
+    return { errors: missingFromDocs.length, warnings: 0 };
+  }
+
+  console.log(`✅ [Appendix B Sync] 100% (${appendixSemIds.length}/${appendixSemIds.length}) mã quy chuẩn SEM-* từ Appendix B đã hiện diện trong tài liệu client/docs/.`);
+  return { errors: 0, warnings: 0 };
+}
+
+function verifyFiles() {
+  console.log('🔍 Bắt đầu kiểm tra tính toàn vẹn và đối chiếu tài liệu RoGym...');
+  let totalErrors = 0;
+  let totalWarnings = 0;
+  const fileStats = {};
+
+  for (const filePath of TARGET_FILES) {
+    const fileData = validateTargetFile(filePath);
+    if (!fileData) {
+      totalErrors++;
+      continue;
+    }
+    const fileName = path.basename(filePath);
+    fileStats[fileName] = collectFileMetrics(fileData.lines);
+    totalWarnings += checkDocKeywords(fileName, fileData.content);
+    totalErrors += checkMermaidSyntax(fileName, fileData.content);
+    totalWarnings += checkDocVersion(fileName, fileData.content);
+  }
+
+  const fileAnchorsCache = new Map();
+  totalErrors += checkDocLinksAndAnchors(TARGET_FILES, fileAnchorsCache);
+  totalErrors += checkSemHeadingUniqueness(TARGET_FILES);
+
+  const appendixResult = checkAppendixBSync(TARGET_FILES);
+  totalErrors += appendixResult.errors;
+  totalWarnings += appendixResult.warnings;
 
   console.log('\n📊 Thống kê cấu trúc hiện tại:');
   console.table(fileStats);

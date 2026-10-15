@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const envSchema = z.object({
   VITE_API_URL: z
     .string()
-    .url('VITE_API_URL phải là một URL hợp lệ')
+    .url({ message: 'VITE_API_URL phải là một URL hợp lệ' })
     .optional()
     .or(z.literal('')),
   VITE_WS_URL: z.string().optional().default(''),
@@ -19,9 +19,7 @@ export const envSchema = z.object({
 export type Env = z.infer<typeof envSchema>
 
 export function validateEnv(
-  rawEnv: Record<string, unknown> = typeof import.meta !== 'undefined' && import.meta.env
-    ? (import.meta.env as Record<string, unknown>)
-    : {}
+  rawEnv: Record<string, unknown> = (import.meta?.env as Record<string, unknown>) ?? {}
 ): Env {
   const result = envSchema.safeParse(rawEnv)
   if (!result.success) {

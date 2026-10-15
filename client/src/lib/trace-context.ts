@@ -11,12 +11,8 @@ export interface TraceHeaderPayload {
 
 function randomHex(bytesLength: number): string {
   const bytes = new Uint8Array(bytesLength)
-  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
-    crypto.getRandomValues(bytes)
-  } else {
-    for (let i = 0; i < bytesLength; i++) {
-      bytes[i] = Math.floor(Math.random() * 256)
-    }
+  if (typeof globalThis !== 'undefined' && globalThis.crypto?.getRandomValues) {
+    globalThis.crypto.getRandomValues(bytes)
   }
   return Array.from(bytes)
     .map((b) => b.toString(16).padStart(2, '0'))

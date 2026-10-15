@@ -16,6 +16,15 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+function getSecureRandomRatio(): number {
+  if (typeof globalThis !== 'undefined' && globalThis.crypto?.getRandomValues) {
+    const uint32Array = new Uint32Array(1)
+    globalThis.crypto.getRandomValues(uint32Array)
+    return (uint32Array[0] ?? 0) / (0xffffffff + 1)
+  }
+  return 0.5
+}
+
 export async function retryWithBackoff<T>(
   operation: (attempt: number) => Promise<T>,
   options: RetryOptions = {}
@@ -29,11 +38,8 @@ export async function retryWithBackoff<T>(
     shouldRetry = () => true,
   } = options
 
-  let attempt = 0
-
-  while (true) {
+  async function executeAttempt(attempt: number): Promise<T> {
     try {
-      attempt++
       return await operation(attempt)
     } catch (error) {
       if (attempt > maxRetries || !shouldRetry(error, attempt)) {
@@ -44,10 +50,15 @@ export async function retryWithBackoff<T>(
       const calculatedDelay = initialDelayMs * Math.pow(factor, attempt - 1)
       const cappedDelay = Math.min(calculatedDelay, maxDelayMs)
 
-      // Apply Full Jitter: random between 0 and cappedDelay
-      const actualDelay = jitter ? Math.floor(Math.random() * cappedDelay) : cappedDelay
+      // Apply Full Jitter: random between 0 and cappedDelay using secure PRNG
+      const actualDelay = jitter
+        ? Math.floor(getSecureRandomRatio() * cappedDelay)
+        : cappedDelay
 
       await sleep(actualDelay)
+      return executeAttempt(attempt + 1)
     }
   }
+
+  return executeAttempt(1)
 }

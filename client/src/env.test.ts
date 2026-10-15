@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateEnv, envSchema } from './env'
+import { validateEnv } from './env'
 
 describe('Environment Validator (env.ts)', () => {
   it('parses valid environment with empty API URL (dev proxy)', () => {

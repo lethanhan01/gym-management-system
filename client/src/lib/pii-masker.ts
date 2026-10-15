@@ -29,7 +29,7 @@ export function maskEmail(email: string): string {
   }
 
   const firstChar = name[0]
-  const lastChar = name[name.length - 1]
+  const lastChar = name.at(-1) ?? ''
   return `${firstChar}***${lastChar}${domain}`
 }
 
