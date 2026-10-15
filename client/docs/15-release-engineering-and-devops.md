@@ -521,7 +521,7 @@ Phần này phân tích trực tiếp hiện trạng cơ sở hạ tầng phát 
   * **Điểm sáng:** Pipeline GitHub Actions được tổ chức rất bài bản với 3 luồng kiểm toán song song: `codebase-metrics` (cloc), `client` (lint, test:coverage, build, upload artifact), `server` (postgres container, test:coverage, build).
   * **Khoảng trống (Gap):** Luồng `client` đang dùng cờ `--if-present` cho test coverage. Chưa bổ sung bước `npm audit` tự động để chặn các lỗ hổng bảo mật cấp cao, và chưa có chốt chặn kiểm soát ngân sách kích thước gói bundle (Bundle Size Budget Gate).
 * [`client/vite.config.ts`](../vite.config.ts):
-  * **Điểm sáng:** Cấu hình plugin `waitForBackend` thông minh giúp tránh lỗi `ECONNREFUSED` trong lúc NestJS khởi động. Đã cấu hình phân tách `manualChunks` rất khoa học (`vendor-react`, `vendor-query`, `vendor-charts`, `vendor-ui`, `vendor-i18n`).
+  * **Điểm sáng:** Cấu hình plugin `waitForBackend` thông minh giúp tránh lỗi `ECONNREFUSED` trong lúc NestJS khởi động. Đã cấu hình phân tách `manualChunks` rất khoa học (`vendor-react`, `vendor-query`, `vendor-charts`, `vendor-ui`, `vendor-i18n`). Tích hợp plugin `@tailwindcss/vite` với engine Lightning CSS (Tailwind CSS v4 Active Standard), loại bỏ hoàn toàn PostCSS/Autoprefixer, tuân thủ nghiêm ngặt ngân sách bundle Initial JS $\le 180\text{KB}$ gzip (`PERF-002`).
 
 #### 2. Bảng Đối Chiếu Hồ Sơ RoGym vs Chuẩn Mực Doanh Nghiệp (RoGym Compliance Scorecard):
 

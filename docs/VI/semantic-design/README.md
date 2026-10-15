@@ -109,7 +109,7 @@ Theo dõi tiến độ: [progress.md](./progress.md)
 | Tham chiếu `rogym-` trong TSX | ~1.556 |
 | HEX trực tiếp trong TSX | ~45 (31 tại Recharts/Owner) |
 | Rule audit hiện có | 19 (`scripts/audit-conventions.mjs`, 1 baseline chung) $\rightarrow$ quy hoạch 33 rules 8 domains ở Phase 2 |
-| Tailwind | v3.4.3, `@tailwind base/components/utilities`, `tailwind.config.js` map `rogym.*` $\rightarrow$ `var()` |
+| Tailwind | v4.0.0, `@import "tailwindcss"`, `@theme inline` trong `theme.css` map `rogym.*` $\rightarrow$ `var()`, Lightning CSS qua `@tailwindcss/vite` |
 
 ---
 

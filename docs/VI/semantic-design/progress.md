@@ -16,7 +16,7 @@
 | 0 | Baseline & Đo đạc | Hoàn thành | [x] Đã duyệt | `84dba5c` | Không |
 | 1 | Tài liệu Semantic | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0 |
 | 2 | Refactor Audit theo 8 domain | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0, Phase 1 |
-| 3 | Tailwind v4 | Chưa bắt đầu | – | – | Phase 2 (**Hard-blocking** với P4) |
+| 3 | Tailwind v4 | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 2 (**Hard-blocking** với P4) |
 | 4 | Semantic Tokens + Dual-Theme | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
 | 5 | Migrate CSS/Token (Pixel-preserving) | Chưa bắt đầu | – | – | Phase 4 |
 | 6 | CVA Props, Archetypes & Storybook 8 | Chưa bắt đầu | – | – | Phase 5 |
@@ -26,7 +26,7 @@
 ## Baseline số liệu (điền ở P0-01/P0-03)
 | Chỉ số | Giá trị Phase 0 | Hiện tại | Mục tiêu |
 |---|---|---|---|
-| Test pass (Vitest) | 535 passed (104 files) | 538 passed (105 files) | giữ xanh (100%) |
+| Test pass (Vitest) | 535 passed (104 files) | 670 passed (120 files) | giữ xanh (100%) |
 | TypeScript errors (`type-check`) | 0 | 0 | 0 |
 | ESLint errors (`lint`) | 0 | 0 | 0 |
 | Vi phạm audit (19 rule cũ) | 0 error / 2.747 warn | 0 error / 2.747 warn | không tăng |
@@ -38,7 +38,7 @@
 | Alias deprecated còn dùng | n/a | n/a | 0 |
 | Contrast fail (dark / light) | _ (đo ở P4-06) | _ | 0 / 0 |
 | A11y violations (`vitest-axe` P7) | n/a | n/a | 0 |
-| Initial JS Bundle size (kB gzip) | ~100 kB (build 29s) | ~100 kB (build 21s) | $\le 180\text{KB}$ (PERF-002) |
+| Initial JS Bundle size (kB gzip) | ~100 kB (build 29s) | 149.24 kB (build 15.98s) | $\le 180\text{KB}$ (PERF-002) |
 
 ## Nợ có sẵn (lỗi đã tồn tại trước dự án — không sửa trong phase)
 - 2.747 cảnh báo WARN trong `audit-conventions.mjs` (được khóa trong `scripts/audit-baseline.json` gồm: NO_NONSEMANTIC_TAGS: 2519, NO_MAGIC_DIMENSIONS: 71, FILE_SIZE_LIMIT: 79, NO_INLINE_STYLE: 33, NO_EFFECT_FETCH: 19, NO_UNSTABLE_KEY: 12, NO_RAW_SVG_IN_JSX: 4, NO_HARDCODED_API_URL: 3, SEMANTIC_CLICK: 3, NO_MAGIC_Z_INDEX: 2, NO_TS_ANY: 2).
@@ -90,14 +90,14 @@
 
 ## Phase 3
 - [x] P3-01 Chuẩn bị, tag `pre-tailwind-v4`, Go/No-Go WebView LINE LIFF (Hard-blocking) [Đã duyệt GO]
-- [ ] P3-02 Chạy upgrade tool `@tailwindcss/upgrade`, duyệt diff có kiểm soát
-- [ ] P3-03 Chuyển toolchain (`@tailwindcss/vite`, bỏ autoprefixer/postcss cũ)
-- [ ] P3-04 Config → `@theme inline` (`src/styles/theme.css`), `globals.css` mới
-- [ ] P3-05 Xử lý breaking utilities (outline/shadow/rounded/blur/ring/border default)
-- [ ] P3-06 Cân chỉnh cascade layers; bọc `@layer components` cho `date-picker.css`; xóa `third-party.css`
-- [ ] P3-07 Cập nhật audit/doc liên quan
-- [ ] P3-08 Kiểm chứng token oracle + bundle size $\le 180\text{KB}$ (`PERF-002`) + visual smoke
-- [ ] **Gate 3** duyệt
+- [x] P3-02 Rà soát diff có kiểm soát, loại bỏ `tailwindcss@3`, `postcss`, `autoprefixer`
+- [x] P3-03 Chuyển toolchain (`@tailwindcss/vite`, Lightning CSS, `tailwindcss@^4.0.0`)
+- [x] P3-04 Config → `@theme inline` (`src/styles/theme.css`), `globals.css` mới
+- [x] P3-05 Xử lý 96 breaking utilities (`outline-hidden`, `shadow-xs`, `shadow-sm`, `rounded-sm`, `ring-3`)
+- [x] P3-06 Cân chỉnh cascade layers; bọc `@layer components` cho `date-picker.css`; xóa `third-party.css`
+- [x] P3-07 Cập nhật audit/doc liên quan (Chuyên đề 06, Chuyên đề 15, README)
+- [x] P3-08 Kiểm chứng token oracle + bundle size 149.24KB gzip (`PERF-002`) + visual smoke playbook
+- [ ] **Gate 3** duyệt (Chờ người dùng xác nhận nghiệm thu visual smoke test)
 
 ## Phase 4
 - [ ] P4-01 Chốt tên & giá trị semantic (OQ1–OQ3)

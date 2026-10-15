@@ -731,9 +731,26 @@ export function MemberWorkoutWidget() {
 ## 7. Kiến Trúc Styling Tailwind-First & Biến Thể CVA Primitives
 
 ### 7.1. Nguyên Tắc Tailwind-First Trong JSX
+
 Theo Quyết định Kiến trúc D5, RoGym loại bỏ hoàn toàn việc viết thêm các stylesheet BEM cục bộ. 100% component và trang giao diện được định dạng trực tiếp thông qua:
 1. **Tailwind Utilities Chuẩn**: Sử dụng thang màu Semantic Tokens (`bg-surface-card`, `text-surface-card-fg`, `border-surface-subtle`), thang spacing bội số 4px (`p-4`, `gap-4`), và layout flexbox/grid tiêu chuẩn.
 2. **CVA (Class Variance Authority)**: Đóng gói các biến thể giao diện (`variants`) và trạng thái nghiệp vụ (`tone`, `emphasis`, `size`) bên trong từng UI Primitive (`Badge`, `Button`, `Alert`, `Card`).
+
+#### Kiến Trúc Toolchain Tailwind CSS v4 (Active Standard)
+Hệ thống chính thức vận hành trên **Tailwind CSS v4** với engine Lightning CSS thông qua plugin `@tailwindcss/vite`:
+- **Loại bỏ PostCSS**: Không còn duy trì `postcss.config.js`, `autoprefixer` và `tailwind.config.js`. Toàn bộ cấu hình theme được chuyển đổi sang tệp nguồn CSS thuần túy.
+- **Khai báo `@theme inline` (`src/styles/theme.css`)**: 19 màu thương hiệu (`--color-rogym-*`) và 4 phông chữ chuẩn (`--font-*`) được phơi cho compiler thông qua directive `@theme inline`, bảo đảm các class tiện ích trỏ trực tiếp vào biến CSS runtime mà không bị resolve tĩnh. Hỗ trợ runtime theme switching qua `@custom-variant dark (&:where(.dark, [data-theme="dark"], .dark *));`.
+- **CSS Cascading Layers (W3C Level 5)**:
+  - `@layer base`: Chứa các biến gốc (`tokens.css`) và luật reset (`reset.css`, bảo tồn viền mặc định `border-color: var(--border)`).
+  - `@layer components`: Chứa typography và 13 component stylesheets (bao gồm `date-picker.css` đã được bọc trọn vẹn trong `@layer components` để tránh đè utility classes).
+  - `@layer utilities`: Chứa các utility tùy biến (`utilities.css`, `generated.css`).
+- **Quy Chuẩn Breaking Utilities v4**:
+  - `outline-hidden`: Thay thế cho `outline-none` để bảo toàn khả năng hiển thị viền focus trong Windows High Contrast Mode.
+  - `shadow-xs`: Thay thế cho `shadow-sm` v3 để bảo toàn chính xác giá trị đổ bóng nhẹ (`0 1px 2px 0 rgb(0 0 0 / 0.05)`).
+  - `shadow-sm`: Thay thế cho `shadow` trần v3.
+  - `rounded-sm`: Thay thế cho `rounded` trần v3 để bảo lưu chính xác bán kính 4px (0.25rem).
+  - `ring-3`: Thay thế cho `ring` trần v3 để bảo lưu độ dày 3px.
+
 
 ### 7.2. Đóng Gói Biến Thể Bằng CVA (Class Variance Authority)
 Thay vì dùng modifier class BEM (`.rogym-card--glass`, `.rogym-button--danger`), mọi biến thể giao diện được định nghĩa tập trung qua CVA:
