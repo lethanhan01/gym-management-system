@@ -183,7 +183,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
       <ButtonLink
         variant="text"
         to="/trainer/students"
-        className="mb-1 inline-flex items-center gap-1.5 text-xs rogym-text-dim hover:rogym-text-secondary"
+        className="mb-1 inline-flex items-center gap-1.5 text-xs text-fg-dim hover:text-fg-secondary"
       >
         <ArrowLeft size={13} /> {t('students.detail.backToList')}
       </ButtonLink>
@@ -266,8 +266,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               <span
                 className={`absolute right-5 top-5 rounded-full border px-3 py-1 text-xs font-medium ${
                   assignment.assignedByStaffId
-                    ? 'border-teal-400/25 bg-teal-400/10 text-teal-300'
-                    : 'border-amber-400/25 bg-amber-400/10 text-amber-300'
+                    ? 'border-action-accent-soft bg-action-accent-soft text-action-accent'
+                    : 'border-status-warning-border bg-status-warning-bg text-status-warning-fg'
                 }`}
               >
                 {assignment.assignedByStaffId
@@ -277,12 +277,12 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               <CardTitle as="h2" size="md" className="mb-2 pr-28">
                 {assignment.plan?.name ?? t('students.detail.plan.notFound')}
               </CardTitle>
-              <p className="mb-4 text-sm rogym-text-secondary">
+              <p className="mb-4 text-sm text-fg-secondary">
                 {assignment.plan?.description ?? t('students.detail.plan.noDescription')}
               </p>
 
               {assignment.progress && (
-                <div className="mb-4 rounded-xl border border-white/5 bg-white/[0.03] p-3.5">
+                <div className="mb-4 rounded-xl border border-line-subtle bg-surface-sunken p-3.5">
                   <ProgressBar
                     value={assignment.progress.percentage}
                     label={t('students.detail.plan.progressLabel')}
@@ -290,7 +290,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     tone="cyan"
                     size="sm"
                   />
-                  <div className="mt-2 flex items-center justify-between text-[11px] rogym-text-dim">
+                  <div className="mt-2 flex items-center justify-between text-[11px] text-fg-dim">
                     <span>
                       {t('students.detail.plan.progressSets', {
                         completed: assignment.progress.completedSets,
@@ -328,7 +328,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               </ButtonLink>
             </div>
             {progress.length === 0 ? (
-              <p className="text-sm rogym-text-secondary">{t('students.detail.progress.noData')}</p>
+              <p className="text-sm text-fg-secondary">{t('students.detail.progress.noData')}</p>
             ) : (
               <div className="h-64">
                 <Suspense fallback={<PageLoader minHeight="100%" />}>
@@ -344,28 +344,28 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-white/5">
-                      <th className="pb-2 text-left text-xs font-medium rogym-text-dim">{t('students.detail.progress.colDate')}</th>
-                      <th className="pb-2 text-right text-xs font-medium rogym-text-dim">{t('students.detail.progress.colWeight')}</th>
-                      <th className="pb-2 text-right text-xs font-medium rogym-text-dim">{t('students.detail.progress.colBmi')}</th>
-                      <th className="pb-2 pl-4 text-left text-xs font-medium rogym-text-dim">{t('students.detail.progress.colGoal')}</th>
-                      <th className="pb-2 pl-4 text-left text-xs font-medium rogym-text-dim">{t('students.detail.progress.colNotes')}</th>
+                    <tr className="border-b border-line-subtle">
+                      <th className="pb-2 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colDate')}</th>
+                      <th className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colWeight')}</th>
+                      <th className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colBmi')}</th>
+                      <th className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colGoal')}</th>
+                      <th className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colNotes')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {progress.map((item) => (
-                      <tr key={item.progressId} className="border-b border-white/5 last:border-0">
-                        <td className="py-2.5 text-white">{formatDate(item.recordedAt)}</td>
-                        <td className="py-2.5 text-right text-white">
+                      <tr key={item.progressId} className="border-b border-line-subtle last:border-0">
+                        <td className="py-2.5 text-fg-primary">{formatDate(item.recordedAt)}</td>
+                        <td className="py-2.5 text-right text-fg-primary">
                           {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '—'}
                         </td>
-                        <td className="py-2.5 text-right text-white">
+                        <td className="py-2.5 text-right text-fg-primary">
                           {item.bmi ? Number(item.bmi).toFixed(1) : '—'}
                         </td>
-                        <td className="py-2.5 pl-4 rogym-text-secondary">
+                        <td className="py-2.5 pl-4 text-fg-secondary">
                           {item.goal ?? '—'}
                         </td>
-                        <td className="py-2.5 pl-4 rogym-text-secondary">
+                        <td className="py-2.5 pl-4 text-fg-secondary">
                           {item.notes ?? '—'}
                         </td>
                       </tr>
@@ -399,13 +399,13 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                 key={session.sessionId}
                 type="button"
                 onClick={() => setOpenedSessionId(session.sessionId)}
-                className="rogym-card rogym-card--compact flex w-full items-center justify-between gap-4 p-5 text-left"
+                className="flex w-full items-center justify-between gap-4 rounded-2xl border border-border-default bg-surface-card p-5 text-left transition-colors hover:border-line-accent-subtle"
               >
                 <div>
-                  <div className="font-semibold text-white">
+                  <div className="font-semibold text-fg-primary">
                     {formatDateTime(session.startTime)}
                   </div>
-                  <div className="mt-1 text-sm rogym-text-secondary">
+                  <div className="mt-1 text-sm text-fg-secondary">
                     {session.roomName ?? t('students.detail.sessions.noRoom')}
                   </div>
                 </div>
@@ -431,11 +431,11 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               description={t('students.detail.workout.noActivePlanDesc')}
             />
           ) : (
-            <section className="rogym-card rogym-card--compact p-6">
+            <section className="rounded-2xl border border-border-default bg-surface-card p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-xl font-bold text-white">{activePlan.name}</h2>
-                  <p className="mt-2 text-sm rogym-text-secondary">
+                  <h2 className="text-xl font-bold text-fg-primary">{activePlan.name}</h2>
+                  <p className="mt-2 text-sm text-fg-secondary">
                     {activePlan.description ?? t('students.detail.plan.noDescription')}
                   </p>
                 </div>
@@ -444,8 +444,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     <span
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         activeAssignments[0].assignedByStaffId
-                          ? 'border-teal-400/25 bg-teal-400/10 text-teal-300'
-                          : 'border-amber-400/25 bg-amber-400/10 text-amber-300'
+                          ? 'border-action-accent-soft bg-action-accent-soft text-action-accent'
+                          : 'border-status-warning-border bg-status-warning-bg text-status-warning-fg'
                       }`}
                     >
                       {activeAssignments[0].assignedByStaffId
@@ -466,7 +466,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               </div>
 
               {activeAssignments[0]?.progress && (
-                <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="mt-5 rounded-2xl border border-line-subtle bg-surface-sunken p-4">
                   <ProgressBar
                     value={activeAssignments[0].progress.percentage}
                     label={t('students.detail.workout.progressTitle')}
@@ -475,27 +475,27 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     size="md"
                   />
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-lg bg-black/20 p-2">
-                      <p className="text-[11px] rogym-text-dim">Sets</p>
-                      <p className="mt-0.5 font-bold text-white">
+                    <div className="rounded-lg border border-line-subtle/50 bg-surface-sunken p-2">
+                      <p className="text-[11px] text-fg-dim">Sets</p>
+                      <p className="mt-0.5 font-bold text-fg-primary">
                         {t('students.detail.workout.progressSets', {
                           completed: activeAssignments[0].progress.completedSets,
                           total: activeAssignments[0].progress.totalTargetSets,
                         })}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-black/20 p-2">
-                      <p className="text-[11px] rogym-text-dim">Days</p>
-                      <p className="mt-0.5 font-bold text-white">
+                    <div className="rounded-lg border border-line-subtle/50 bg-surface-sunken p-2">
+                      <p className="text-[11px] text-fg-dim">Days</p>
+                      <p className="mt-0.5 font-bold text-fg-primary">
                         {t('students.detail.workout.progressDays', {
                           completed: activeAssignments[0].progress.completedDays,
                           total: activeAssignments[0].progress.totalDays,
                         })}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-black/20 p-2">
-                      <p className="text-[11px] rogym-text-dim">Sessions</p>
-                      <p className="mt-0.5 font-bold text-white">
+                    <div className="rounded-lg border border-line-subtle/50 bg-surface-sunken p-2">
+                      <p className="text-[11px] text-fg-dim">Sessions</p>
+                      <p className="mt-0.5 font-bold text-fg-primary">
                         {t('students.detail.workout.progressSessions', {
                           count: activeAssignments[0].progress.totalSessionsLogged,
                         })}
@@ -509,21 +509,21 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                 {activePlan.days?.map((day) => (
                   <div
                     key={day.planDayId}
-                    className="rounded-2xl border border-white/5 bg-white/[0.03] p-4"
+                    className="rounded-2xl border border-line-subtle bg-surface-sunken p-4"
                   >
-                    <div className="font-semibold text-white">
+                    <div className="font-semibold text-fg-primary">
                       {day.dayNumber}. {day.name}
                     </div>
                     <div className="mt-3 space-y-2">
                       {day.exercises?.map((item) => (
                         <div
                           key={item.planExerciseId}
-                          className="rounded-xl bg-black/15 p-3 text-sm"
+                          className="rounded-xl border border-line-subtle/40 bg-surface-sunken p-3 text-sm"
                         >
-                          <div className="font-medium text-white">
+                          <div className="font-medium text-fg-primary">
                             {item.exercise?.name ?? t('plans.builder.editExerciseModal.defaultName')}
                           </div>
-                          <div className="mt-1 text-xs rogym-text-dim">
+                          <div className="mt-1 text-xs text-fg-dim">
                             {item.targetSets} sets ·{' '}
                             {item.targetReps
                               ? `${item.targetReps} reps`
@@ -539,19 +539,19 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
             </section>
           )}
           {assignmentHistory.length > 0 && (
-            <section className="rogym-card rogym-card--compact p-6">
-              <h2 className="mb-4 text-lg font-bold text-white">{t('students.detail.workout.historyTitle')}</h2>
+            <section className="rounded-2xl border border-border-default bg-surface-card p-6">
+              <h2 className="mb-4 text-lg font-bold text-fg-primary">{t('students.detail.workout.historyTitle')}</h2>
               <div className="space-y-3">
                 {assignmentHistory.map((item) => (
                   <div
                     key={item.assignmentId}
-                    className="flex items-center justify-between gap-4 rounded-xl border border-white/5 p-3"
+                    className="flex items-center justify-between gap-4 rounded-xl border border-line-subtle p-3"
                   >
                     <div>
-                      <div className="text-sm font-medium text-white">
+                      <div className="text-sm font-medium text-fg-primary">
                         {item.plan?.name ?? t('students.detail.plan.notFound')}
                       </div>
-                      <div className="text-xs rogym-text-dim">
+                      <div className="text-xs text-fg-dim">
                         {t('students.detail.workout.startedOn', { date: formatDate(item.startDate) })}
                       </div>
                     </div>
@@ -559,8 +559,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                       <span
                         className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                           item.assignedByStaffId
-                            ? 'border-teal-400/25 bg-teal-400/10 text-teal-300'
-                            : 'border-amber-400/25 bg-amber-400/10 text-amber-300'
+                            ? 'border-action-accent-soft bg-action-accent-soft text-action-accent'
+                            : 'border-status-warning-border bg-status-warning-bg text-status-warning-fg'
                         }`}
                       >
                         {item.assignedByStaffId
@@ -619,7 +619,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               onChange={(event) => setAssignNotes(event.target.value)}
             />
           </label>
-          <p className="text-xs leading-5 text-amber-200">
+          <p className="text-xs leading-5 text-status-warning-fg">
             {t('students.detail.assignModal.warning')}
           </p>
           <Button type="submit" variant="plain" className="hidden" aria-hidden="true" tabIndex={-1} />
@@ -651,7 +651,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           </>
         }
       >
-        <p className="text-sm rogym-text-secondary">
+        <p className="text-sm text-fg-secondary">
           {t('students.detail.unassignModal.confirm', { name: activePlan?.name ?? '' })}
         </p>
       </TrainerModal>
@@ -667,9 +667,9 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
 
 function Info({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="flex items-start justify-between gap-5 border-b border-white/5 py-3 last:border-0">
-      <span className="text-sm rogym-text-dim">{label}</span>
-      <span className="text-right text-sm font-medium text-white">{value}</span>
+    <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
+      <span className="text-sm text-fg-dim">{label}</span>
+      <span className="text-right text-sm font-medium text-fg-primary">{value}</span>
     </div>
   )
 }

@@ -127,20 +127,20 @@ export default function TrainerChatPage() {
     : {}
 
   return (
-    <div className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)]">
+    <div className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass">
       {/* CỘT TRÁI: DANH SÁCH HỌC VIÊN */}
       <div
         className={cn(
-          'w-full md:w-80 lg:w-96 flex flex-col border-r border-white/5 bg-[var(--rogym-bg-card)]/90 backdrop-blur-md shrink-0 transition-all',
+          'w-full md:w-80 lg:w-96 flex flex-col border-r border-line-subtle bg-surface-card/90 backdrop-blur-md shrink-0 transition-all',
           isMobileChatOpen && currentConversation ? 'hidden md:flex' : 'flex'
         )}
       >
         {/* Header danh sách học viên */}
-        <div className="p-4 border-b border-white/5 space-y-3">
+        <div className="p-4 border-b border-line-subtle space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users size={18} className="text-[var(--rogym-teal)]" />
-              <h2 className="text-base font-bold text-white">
+              <Users size={18} className="text-action-accent" />
+              <h2 className="text-base font-bold text-fg-primary">
                 {t('studentMessages', 'Tin nhắn học viên')}
               </h2>
             </div>
@@ -221,9 +221,9 @@ export default function TrainerChatPage() {
                   className={cn(
                     'flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all border',
                     isSelected
-                      ? 'border-[var(--rogym-teal)]/40 bg-[var(--rogym-green)]/10 text-white shadow-xs'
-                      : 'border-transparent hover:bg-white/5 text-[var(--rogym-text-secondary)]',
-                    conv.unreadCount > 0 && !isSelected && 'bg-white/[0.04]'
+                      ? 'border-action-accent/40 bg-action-primary/10 text-fg-primary shadow-xs'
+                      : 'border-transparent hover:bg-surface-elevated text-fg-secondary',
+                    conv.unreadCount > 0 && !isSelected && 'bg-surface-elevated'
                   )}
                 >
                   <Avatar
@@ -234,16 +234,11 @@ export default function TrainerChatPage() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <h4
-                        className={cn(
-                          'text-sm font-semibold truncate',
-                          isSelected || conv.unreadCount > 0 ? 'text-white' : 'text-white/90'
-                        )}
-                      >
+                      <h4 className="text-sm font-semibold truncate text-fg-primary">
                         {conv.participant.fullName}
                       </h4>
                       {timeAgo ? (
-                        <span className="text-[10px] text-[var(--rogym-text-dim)] shrink-0">
+                        <span className="text-[10px] text-fg-dim shrink-0">
                           {timeAgo}
                         </span>
                       ) : isNewConversation ? (
@@ -257,16 +252,16 @@ export default function TrainerChatPage() {
                         className={cn(
                           'text-xs truncate',
                           conv.unreadCount > 0
-                            ? 'text-white font-medium'
+                            ? 'text-fg-primary font-medium'
                             : isNewConversation
-                            ? 'text-[var(--rogym-text-dim)] italic'
-                            : 'text-[var(--rogym-text-dim)]'
+                            ? 'text-fg-dim italic'
+                            : 'text-fg-dim'
                         )}
                       >
                         {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
                       </p>
                       {conv.unreadCount > 0 && (
-                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shrink-0 shadow-xs">
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0 shadow-xs">
                           {conv.unreadCount}
                         </span>
                       )}
@@ -282,14 +277,14 @@ export default function TrainerChatPage() {
       {/* CỘT PHẢI: KHUNG CHAT CHI TIẾT */}
       <div
         className={cn(
-          'flex-1 flex flex-col bg-black/10 overflow-hidden',
+          'flex-1 flex flex-col bg-surface-base/30 overflow-hidden',
           !isMobileChatOpen && !currentConversation ? 'hidden md:flex' : 'flex'
         )}
       >
         {currentConversation ? (
           <>
             {/* Header khung chat học viên */}
-            <div className="flex items-center justify-between border-b border-white/5 px-4 py-3 sm:px-6 bg-[var(--rogym-bg-card)]/90 backdrop-blur-md gap-3">
+            <div className="flex items-center justify-between border-b border-line-subtle px-4 py-3 sm:px-6 bg-surface-card/90 backdrop-blur-md gap-3">
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 {/* Nút quay lại trên Mobile */}
                 <Tooltip content={t('studentList', 'Quay lại danh sách')}>
@@ -298,7 +293,7 @@ export default function TrainerChatPage() {
                     size="sm"
                     type="button"
                     onClick={() => setIsMobileChatOpen(false)}
-                    className="md:hidden flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
+                    className="md:hidden flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0"
                     aria-label={t('studentList', 'Quay lại danh sách')}
                   >
                     <ArrowLeft size={18} />
@@ -313,14 +308,14 @@ export default function TrainerChatPage() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 min-w-0">
-                    <h3 className="text-sm sm:text-base font-bold text-white truncate">
+                    <h3 className="text-sm sm:text-base font-bold text-fg-primary truncate">
                       {currentConversation.participant.fullName}
                     </h3>
                     <Badge tone="muted" size="xs" className="shrink-0">
                       {t('student', 'Học viên')}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[var(--rogym-text-secondary)] truncate">
+                  <p className="text-xs text-fg-secondary truncate">
                     {t('managedStudent', 'Hội viên phụ trách')}
                   </p>
                 </div>
@@ -336,7 +331,7 @@ export default function TrainerChatPage() {
                     onClick={() =>
                       navigate(`/trainer/students/${currentConversation.participant.memberId}`)
                     }
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-teal)] hover:text-emerald-400 hover:bg-white/10 active:scale-95 transition-all shrink-0 ml-2"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-action-accent hover:text-action-accent hover:bg-surface-elevated active:scale-95 transition-all shrink-0 ml-2"
                     aria-label={t('studentProfile', 'Hồ sơ học viên')}
                   >
                     <ExternalLink size={18} />
@@ -364,7 +359,7 @@ export default function TrainerChatPage() {
             />
 
             {/* Ô nhập tin nhắn */}
-            <div className="p-3 sm:p-4 border-t border-white/5 bg-[var(--rogym-bg-card)]">
+            <div className="p-3 sm:p-4 border-t border-line-subtle bg-surface-card">
               <ChatInput
                 conversationId={currentConversation.conversationId}
                 isUploading={isUploading}

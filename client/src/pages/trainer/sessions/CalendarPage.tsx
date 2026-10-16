@@ -177,15 +177,15 @@ export default function TrainerSessionsPage() {
               <ChevronRight size={18} />
             </Button>
           </div>
-          <div className="flex rounded-full bg-white/10 p-0.5 self-start sm:self-auto">
+          <div className="flex rounded-full bg-surface-sunken border border-line-subtle p-0.5 self-start sm:self-auto">
             <Button
               variant="plain"
               type="button"
               onClick={() => setCalView('day')}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
                 calView === 'day'
-                  ? 'bg-[var(--rogym-green)] text-black'
-                  : 'text-white/60 hover:text-white/90'
+                  ? 'bg-action-primary text-action-primary-fg font-semibold'
+                  : 'text-fg-secondary hover:text-fg-primary'
               }`}
             >
               {t('sessions.calendar.dayView')}
@@ -196,15 +196,15 @@ export default function TrainerSessionsPage() {
               onClick={() => setCalView('week')}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
                 calView === 'week'
-                  ? 'bg-[var(--rogym-green)] text-black'
-                  : 'text-white/60 hover:text-white/90'
+                  ? 'bg-action-primary text-action-primary-fg font-semibold'
+                  : 'text-fg-secondary hover:text-fg-primary'
               }`}
             >
               {t('sessions.calendar.weekView')}
             </Button>
           </div>
         </div>
-        <span className="text-sm font-semibold rogym-text-primary">
+        <span className="text-sm font-semibold text-fg-primary">
           {formatDate(calRange.from)}
           {calView === 'week'
             ? ` – ${formatDate(new Date(calRange.to.getTime() - 1))}`
@@ -233,7 +233,7 @@ export default function TrainerSessionsPage() {
                   className={`border-b pb-3 text-sm font-semibold ${
                     isToday
                       ? 'rogym-today-col__header'
-                      : 'border-white/5 rogym-text-primary'
+                      : 'border-line-subtle text-fg-primary'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -257,13 +257,13 @@ export default function TrainerSessionsPage() {
                         toDateInput(session.startTime) === todayStr ? 'is-today' : ''
                       }`}
                     >
-                      <span className="text-xs font-semibold rogym-text-accent">
+                      <span className="text-xs font-semibold text-action-accent">
                         {formatTime(session.startTime)}
                       </span>
-                      <div className="mt-1 truncate text-sm font-medium rogym-text-primary">
+                      <div className="mt-1 truncate text-sm font-medium text-fg-primary">
                         {session.memberName}
                       </div>
-                      <div className="mt-1 truncate text-xs rogym-text-muted">
+                      <div className="mt-1 truncate text-xs text-fg-muted">
                         {session.roomName ?? t('sessions.calendar.noRoom')}
                       </div>
                       <div className="mt-2">
@@ -273,7 +273,7 @@ export default function TrainerSessionsPage() {
                   ))}
 
                   {daySessions.length === 0 && (
-                    <p className="py-6 text-center text-xs rogym-text-muted">
+                    <p className="py-6 text-center text-xs text-fg-muted">
                       {t('sessions.calendar.noSession')}
                     </p>
                   )}
@@ -286,7 +286,7 @@ export default function TrainerSessionsPage() {
 
       {/* List section */}
       <section className="rogym-card rogym-card--compact p-5 space-y-4">
-        <h2 className="text-base font-bold text-white">{t('sessions.calendar.list.title')}</h2>
+        <h2 className="text-base font-bold text-fg-primary">{t('sessions.calendar.list.title')}</h2>
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
           <StudentCombobox
@@ -338,9 +338,9 @@ export default function TrainerSessionsPage() {
           />
         ) : (
           <>
-            <div className="hidden overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] md:block">
+            <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
               <table className="w-full border-collapse text-left text-sm">
-                <thead className="bg-white/5 text-xs uppercase tracking-wider rogym-text-dim">
+                <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
                   <tr>
                     <th className="px-5 py-4">{t('sessions.calendar.list.colTime')}</th>
                     <th className="px-5 py-4">{t('sessions.calendar.list.colStudent')}</th>
@@ -353,15 +353,15 @@ export default function TrainerSessionsPage() {
                   {listData.map((session) => (
                     <tr
                       key={session.sessionId}
-                      className="border-t border-white/5 bg-[var(--rogym-bg-card)]"
+                      className="border-t border-line-subtle bg-surface-card"
                     >
-                      <td className="px-5 py-4 text-white">
+                      <td className="px-5 py-4 text-fg-primary">
                         {formatDateTime(session.startTime)}
                       </td>
-                      <td className="px-5 py-4 rogym-text-secondary">
+                      <td className="px-5 py-4 text-fg-secondary">
                         {session.memberName}
                       </td>
-                      <td className="px-5 py-4 rogym-text-secondary">
+                      <td className="px-5 py-4 text-fg-secondary">
                         {session.roomName ?? t('sessions.calendar.noRoom')}
                       </td>
                       <td className="px-5 py-4">
@@ -392,14 +392,14 @@ export default function TrainerSessionsPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="font-semibold text-white">{session.memberName}</div>
-                      <div className="mt-1 text-sm rogym-text-secondary">
+                      <div className="font-semibold text-fg-primary">{session.memberName}</div>
+                      <div className="mt-1 text-sm text-fg-secondary">
                         {formatDateTime(session.startTime)}
                       </div>
                     </div>
                     <TrainerStatusBadge status={session.status} />
                   </div>
-                  <div className="mt-4 flex items-center gap-2 text-sm rogym-text-dim">
+                  <div className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
                     <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}
                   </div>
                 </Button>
@@ -419,7 +419,7 @@ export default function TrainerSessionsPage() {
             >
               <ChevronLeft size={18} />
             </Button>
-            <span className="text-sm rogym-text-secondary">
+            <span className="text-sm text-fg-secondary">
               {t('sessions.calendar.list.page', { current: listPage, total: listTotalPages })}
             </span>
             <Button

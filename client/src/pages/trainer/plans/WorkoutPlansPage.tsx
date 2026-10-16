@@ -245,7 +245,7 @@ export default function WorkoutPlansPage() {
             title={t('plans.workout.filterTitle', 'Bộ lọc')}
           >
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/80">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-secondary">
                 {t('plans.workout.fieldStatus', 'Trạng thái')}
               </p>
               <Select value={draftStatus} onValueChange={setDraftStatus}>
@@ -284,8 +284,8 @@ export default function WorkoutPlansPage() {
               <Card key={plan.planId} variant="compact" className="p-4 sm:p-6">
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                   <div className="min-w-0">
-                    <h2 className="break-words text-lg font-bold text-white">{plan.name}</h2>
-                    <p className="mt-2 text-sm leading-6 rogym-text-secondary">
+                    <h2 className="break-words text-lg font-bold text-fg-primary">{plan.name}</h2>
+                    <p className="mt-2 text-sm leading-6 text-fg-secondary">
                       {plan.description ?? t('plans.workout.noDescription')}
                     </p>
                   </div>
@@ -294,7 +294,7 @@ export default function WorkoutPlansPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center sm:gap-3 sm:p-4 md:grid-cols-4">
+                <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-center sm:gap-3 sm:p-4 md:grid-cols-4">
                   <Metric value={plan.days?.length ?? 0} label={t('plans.workout.metrics.days')} />
                   <Metric value={exerciseCount} label={t('plans.workout.metrics.exercises')} />
                   <Metric value={plan._count?.assignments ?? 0} label={t('plans.workout.metrics.students')} />
@@ -329,7 +329,7 @@ export default function WorkoutPlansPage() {
                       data-no-sweep
                     >
                       {isLoadingExpand ? (
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-fg-muted/30 border-t-fg-primary" />
                       ) : isExpanded ? (
                         <ChevronUp size={15} />
                       ) : (
@@ -386,9 +386,9 @@ export default function WorkoutPlansPage() {
                 </div>
 
                 {isExpanded && (
-                  <div className="mt-4 border-t border-white/5 pt-4">
+                  <div className="mt-4 border-t border-line-subtle pt-4">
                     {assignments.length === 0 ? (
-                      <p className="py-3 text-center text-sm rogym-text-dim">
+                      <p className="py-3 text-center text-sm text-fg-dim">
                         {t('plans.workout.assignments.noStudents')}
                       </p>
                     ) : (
@@ -396,18 +396,18 @@ export default function WorkoutPlansPage() {
                         {assignments.map((a) => (
                           <div
                             key={a.assignmentId}
-                            className="flex flex-col gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                            className="flex flex-col gap-3 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                           >
                             <div className="min-w-0 w-full flex-1">
                               <div className="flex min-w-0 items-center gap-2">
-                                <span className="min-w-0 truncate font-semibold text-white">
+                                <span className="min-w-0 truncate font-semibold text-fg-primary">
                                   {a.memberName}
                                 </span>
                                 <span className="shrink-0">
                                   <StatusBadge status={a.status} />
                                 </span>
                               </div>
-                              <div className="mt-0.5 text-xs rogym-text-muted">
+                              <div className="mt-0.5 text-xs text-fg-muted">
                                 {t('plans.workout.assignments.startedOn', {
                                   date: formatDate(a.startDate),
                                 })}
@@ -531,7 +531,7 @@ export default function WorkoutPlansPage() {
               onChange={(event) => setAssignNotes(event.target.value)}
             />
           </FormField>
-          <p className="text-xs leading-5 text-amber-200">
+          <p className="text-xs leading-5 text-status-warning-fg">
             {t('plans.workout.assignModal.warning')}
           </p>
         </Form>
@@ -585,8 +585,8 @@ export default function WorkoutPlansPage() {
 function Metric({ value, label }: Readonly<{ value: string | number; label: string }>) {
   return (
     <div className="min-w-0">
-      <div className="truncate text-sm font-semibold text-white">{value}</div>
-      <div className="mt-1 text-xs rogym-text-dim">{label}</div>
+      <div className="truncate text-sm font-semibold text-fg-primary">{value}</div>
+      <div className="mt-1 text-xs text-fg-dim">{label}</div>
     </div>
   )
 }

@@ -1,14 +1,14 @@
 # Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet Tracker)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T17:52:23.299Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T19:24:33.682Z.
 > Báo cáo theo dõi tiến độ giải thể CSS cũ, khử raw palette, loại bỏ tham chiếu `rogym-*`, giải thể `generated.css` (`rogym-sx-*`) và làm sạch mã HEX theo từng module.
 
 ## 1. Tổng Hợp Tiến Độ Toàn Dự Án
 
 | Hạng mục Đo đạc | Hiện tại | Mục tiêu Gate 5 | Tình trạng |
 |---|:---:|:---:|:---:|
-| **Class raw palette trong TSX** | **1279** | **0** | Đang triển khai |
-| **Tham chiếu `rogym-*` (TSX & CSS)** | **2480** | **0** | Đang triển khai |
+| **Class raw palette trong TSX** | **1071** | **0** | Đang triển khai |
+| **Tham chiếu `rogym-*` (TSX & CSS)** | **2329** | **0** | Đang triển khai |
 | **Mã HEX hardcode (TSX & CSS)** | **500** | **0** | Đang triển khai |
 | **Class tĩnh `rogym-sx-*` (TSX)** | **89** | **0** | Chuẩn bị giải thể |
 | **Component token declarations** | **24** | **0** | Chuẩn bị dọn sạch |
@@ -24,7 +24,7 @@
 | **`styles/foundation`** | 10 | 20 | 171 | 187 | 0 | ⏳ Chưa migrate |
 | **`components/ui`** | 20 | 22 | 0 | 94 | 0 | ⏳ Chưa migrate |
 | **`components/shared`** | 8 | 0 | 0 | 66 | 0 | ⏳ Chưa migrate |
-| **`components/business`** | 15 | 126 | 1 | 169 | 1 | ⏳ Chưa migrate |
+| **`components/business`** | 15 | 108 | 1 | 161 | 1 | ⏳ Chưa migrate |
 | **`layouts`** | 1 | 0 | 0 | 2 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Batch a - Components/Reg)`** | 3 | 0 | 0 | 4 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Batch b - Utilities/Progress)`** | 3 | 0 | 0 | 13 | 0 | ⏳ Chưa migrate |
@@ -32,7 +32,7 @@
 | **`pages/member (Batch d - Workout Hotspot)`** | 2 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
 | **`pages/member (Batch e - Dashboard)`** | 1 | 17 | 1 | 22 | 3 | ⏳ Chưa migrate |
 | **`pages/member (Other)`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
-| **`pages/trainer`** | 14 | 190 | 0 | 222 | 0 | ⏳ Chưa migrate |
+| **`pages/trainer`** | 9 | 0 | 0 | 79 | 0 | ⏳ Chưa migrate |
 | **`pages/staff`** | 12 | 167 | 0 | 203 | 10 | ⏳ Chưa migrate |
 | **`pages/owner`** | 13 | 126 | 31 | 186 | 0 | ⏳ Chưa migrate |
 | **`pages/auth`** | 6 | 6 | 3 | 48 | 31 | ⏳ Chưa migrate |

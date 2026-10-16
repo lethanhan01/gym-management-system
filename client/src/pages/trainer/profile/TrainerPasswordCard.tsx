@@ -30,11 +30,11 @@ export function TrainerPasswordCard({
 
   return (
     <Card as="article" className="p-6 rogym-card flex flex-col justify-between">
-      <div className="mb-5 flex items-center gap-3 border-b border-white/5 pb-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 rogym-text-accent">
+      <div className="mb-5 flex items-center gap-3 border-b border-line-subtle pb-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-action-primary/10 text-action-accent">
           <KeyRound size={20} />
         </div>
-        <h3 className="font-semibold text-white text-sm">
+        <h3 className="font-semibold text-fg-primary text-sm">
           {t('profile.changePassword.title')}
         </h3>
       </div>

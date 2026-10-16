@@ -92,16 +92,16 @@ export function TrainerMainCard({
   return (
     <Card as="article" className="p-6 rogym-card flex flex-col justify-between">
       {/* Card Header & Edit toggle */}
-      <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/5 pb-4">
+      <div className="mb-6 flex items-center justify-between gap-3 border-b border-line-subtle pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 rogym-text-accent">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-action-primary/10 text-action-accent">
             <UserRound size={22} />
           </div>
           <div>
-            <h2 className="font-bold text-white text-base tracking-wide">
+            <h2 className="font-bold text-fg-primary text-base tracking-wide">
               {t('profile.personalInfo.title')}
             </h2>
-            <p className="text-xs rogym-text-muted">
+            <p className="text-xs text-fg-muted">
               {profile?.staffCode ? `#${profile.staffCode}` : '--'}
             </p>
           </div>
@@ -147,7 +147,7 @@ export function TrainerMainCard({
       </div>
 
       {/* Avatar Section */}
-      <div className="mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+      <div className="mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-surface-sunken border border-line-subtle">
         <div className="relative group">
           <Avatar
             src={avatarSrc}
@@ -155,11 +155,11 @@ export function TrainerMainCard({
             size="xl"
             shape="circle"
             tone="teal"
-            className="ring-2 ring-[var(--rogym-teal)]/30 shadow-lg"
+            className="ring-2 ring-action-accent/30 shadow-lg"
           />
           {avatarUploading && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/60 backdrop-blur-xs">
-              <LoaderCircle size={22} className="animate-spin text-[var(--rogym-teal)]" />
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-surface-overlay backdrop-blur-xs">
+              <LoaderCircle size={22} className="animate-spin text-action-accent" />
             </div>
           )}
         </div>
@@ -196,7 +196,7 @@ export function TrainerMainCard({
               </Button>
             )}
           </div>
-          <p className="text-[11px] rogym-text-muted leading-relaxed">
+          <p className="text-[11px] text-fg-muted leading-relaxed">
             {t('profile.avatar.hint')}
           </p>
         </div>
@@ -205,10 +205,10 @@ export function TrainerMainCard({
       {/* Basic info */}
       <div className="space-y-3">
         {isEditing ? (
-          <div className="border-b border-white/5 py-3">
+          <div className="border-b border-line-subtle py-3">
             <label className="mb-1.5 block rogym-field-label">
               {t('profile.personalInfo.fullName')}{' '}
-              <span className="text-red-400">*</span>
+              <span className="text-status-danger-fg">*</span>
             </label>
             <input
               type="text"
@@ -227,7 +227,7 @@ export function TrainerMainCard({
         )}
 
         {isEditing ? (
-          <div className="border-b border-white/5 py-3">
+          <div className="border-b border-line-subtle py-3">
             <label className="mb-1.5 block rogym-field-label">
               {t('profile.personalInfo.phone')}
             </label>
@@ -254,7 +254,7 @@ export function TrainerMainCard({
         <ProfileInfoRow
           label={t('profile.personalInfo.staffCode')}
           value={
-            <span className="font-mono text-sm px-2 py-0.5 rounded-sm bg-white/5 border border-white/10 text-white/90">
+            <span className="font-mono text-sm px-2 py-0.5 rounded-sm bg-surface-elevated border border-line-subtle text-fg-primary">
               {profile?.staffCode ?? '--'}
             </span>
           }
@@ -262,14 +262,14 @@ export function TrainerMainCard({
       </div>
 
       {/* Professional info */}
-      <div className="mt-6 pt-5 border-t border-white/5 space-y-4">
-        <div className="flex items-center gap-2 text-white font-semibold text-sm">
-          <Award size={16} className="text-[var(--rogym-teal)]" />
+      <div className="mt-6 pt-5 border-t border-line-subtle space-y-4">
+        <div className="flex items-center gap-2 text-fg-primary font-semibold text-sm">
+          <Award size={16} className="text-action-accent" />
           <span>{t('profile.professionalInfo.title')}</span>
         </div>
 
         {isEditing ? (
-          <div className="border-b border-white/5 pb-3">
+          <div className="border-b border-line-subtle pb-3">
             <label className="mb-1.5 block rogym-field-label">
               {t('profile.professionalInfo.specialty')}
             </label>
@@ -282,7 +282,7 @@ export function TrainerMainCard({
               maxLength={100}
             />
             <div className="space-y-1.5">
-              <span className="text-[11px] rogym-text-muted">
+              <span className="text-[11px] text-fg-muted">
                 {t('profile.professionalInfo.specialtySuggestions')}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -294,8 +294,8 @@ export function TrainerMainCard({
                     onClick={() => setEditSpecialty(item)}
                     className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
                       editSpecialty === item
-                        ? 'bg-[var(--rogym-teal)]/20 border-[var(--rogym-teal)] text-[var(--rogym-teal)] font-semibold'
-                        : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white'
+                        ? 'bg-action-accent/20 border-action-accent text-action-accent font-semibold'
+                        : 'bg-surface-elevated border-line-subtle text-fg-secondary hover:bg-surface-card hover:text-fg-primary'
                     }`}
                   >
                     {localizeSpecialty(item)}
@@ -309,7 +309,7 @@ export function TrainerMainCard({
             label={t('profile.professionalInfo.specialty')}
             value={
               liveSpecialty ? (
-                <span className="text-[var(--rogym-teal)] font-medium">
+                <span className="text-action-accent font-medium">
                   {localizeSpecialty(liveSpecialty)}
                 </span>
               ) : (
@@ -320,7 +320,7 @@ export function TrainerMainCard({
         )}
 
         {isEditing ? (
-          <div className="border-b border-white/5 pb-3">
+          <div className="border-b border-line-subtle pb-3">
             <label className="mb-1.5 block rogym-field-label">
               {t('profile.professionalInfo.experienceYears')} (0 - 50)
             </label>
@@ -338,7 +338,7 @@ export function TrainerMainCard({
                 }
                 placeholder={t('profile.professionalInfo.experienceYearsPlaceholder')}
               />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs rogym-text-muted">
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted">
                 {t('profile.professionalInfo.years')}
               </span>
             </div>
@@ -349,7 +349,7 @@ export function TrainerMainCard({
             value={
               liveExperience !== '' && Number(liveExperience) > 0 ? (
                 <span className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-white/50" />
+                  <Clock size={14} className="text-fg-muted" />
                   <span>
                     {liveExperience} {t('profile.professionalInfo.years')}
                   </span>
@@ -369,7 +369,7 @@ export function TrainerMainCard({
               </label>
               <span
                 className={`text-[11px] ${
-                  editBio.length > 900 ? 'text-amber-400 font-bold' : 'rogym-text-muted'
+                  editBio.length > 900 ? 'text-status-warning-fg font-bold' : 'text-fg-muted'
                 }`}
               >
                 {editBio.length} / 1000
@@ -386,16 +386,16 @@ export function TrainerMainCard({
           </div>
         ) : (
           <div className="pt-2 space-y-1.5">
-            <span className="text-xs rogym-text-secondary block">
+            <span className="text-xs text-fg-secondary block">
               {t('profile.professionalInfo.bio')}
             </span>
             {liveBio ? (
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs sm:text-sm text-white/80 leading-relaxed italic relative">
-                <Quote size={14} className="inline mr-1.5 text-white/30 -mt-1" />
+              <div className="p-3.5 rounded-xl bg-surface-sunken border border-line-subtle text-xs sm:text-sm text-fg-secondary leading-relaxed italic relative">
+                <Quote size={14} className="inline mr-1.5 text-fg-muted -mt-1" />
                 {liveBio}
               </div>
             ) : (
-              <p className="text-xs rogym-text-muted italic">
+              <p className="text-xs text-fg-muted italic">
                 {t('profile.professionalInfo.noBio')}
               </p>
             )}
@@ -404,7 +404,7 @@ export function TrainerMainCard({
       </div>
 
       {/* Action Buttons (Bottom) */}
-      <div className="mt-8 pt-5 border-t border-white/5 flex gap-3">
+      <div className="mt-8 pt-5 border-t border-line-subtle flex gap-3">
         {isEditing ? (
           <>
             <Button

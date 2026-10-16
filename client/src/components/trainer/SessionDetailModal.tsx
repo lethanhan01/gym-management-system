@@ -37,11 +37,11 @@ function DetailRow({
   value: string
 }>) {
   return (
-    <div className="flex gap-3 border-b border-white/5 py-3 last:border-0">
-      <div className="mt-0.5 shrink-0 rogym-text-accent">{icon}</div>
+    <div className="flex gap-3 border-b border-line-subtle py-3 last:border-0">
+      <div className="mt-0.5 shrink-0 text-action-accent">{icon}</div>
       <div>
-        <div className="text-xs uppercase tracking-wider rogym-text-dim">{label}</div>
-        <div className="mt-0.5 font-medium text-white">{value}</div>
+        <div className="text-xs uppercase tracking-wider text-fg-dim">{label}</div>
+        <div className="mt-0.5 font-medium text-fg-primary">{value}</div>
       </div>
     </div>
   )
@@ -180,17 +180,17 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
     modalTitle = fetchLoading ? t('sessionModal.titleLoading') : (error ?? t('sessionModal.titleError'))
     modalBody = fetchLoading ? (
       <div className="flex justify-center py-10">
-        <LoaderCircle size={26} className="animate-spin rogym-text-accent" />
+        <LoaderCircle size={26} className="animate-spin text-action-accent" />
       </div>
     ) : (
-      <p className="text-sm rogym-text-secondary">{error}</p>
+      <p className="text-sm text-fg-secondary">{error}</p>
     )
   } else if (mode === 'status-confirm') {
     modalTitle = statusTarget === 'in_progress'
       ? t('sessionModal.titleStartSession')
       : t('sessionModal.titleCompleteSession')
     modalBody = (
-      <p className="text-sm leading-6 rogym-text-secondary">
+      <p className="text-sm leading-6 text-fg-secondary">
         {statusTarget === 'in_progress'
           ? t('sessionModal.confirmStartBody', { name: session.memberName })
           : t('sessionModal.confirmCompleteBody', { name: session.memberName })}
@@ -228,7 +228,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
     modalBody = (
       <div className="space-y-4">
         {error && (
-          <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
             {error}
           </div>
         )}
@@ -279,7 +279,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
         className="space-y-4"
       >
         {error && (
-          <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
             {error}
           </div>
         )}
@@ -317,8 +317,8 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
             />
           </label>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.03] p-3 text-sm rogym-text-secondary">
-          <Clock3 size={15} className="shrink-0 rogym-text-accent" />
+        <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
+          <Clock3 size={15} className="shrink-0 text-action-accent" />
           {t('sessionModal.endTimePrefix')}{' '}
           {editEndTime ? toDateTimeLocalInput(editEndTime).replace('T', ' ') : t('sessionModal.endTimeUnknown')}
         </div>
@@ -365,7 +365,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
     modalBody = (
       <div>
         {error && (
-          <div className="mb-3 rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+          <div className="mb-3 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
             {error}
           </div>
         )}
@@ -443,7 +443,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-surface-overlay p-4"
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose()
       }}
@@ -456,10 +456,10 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
         aria-modal="true"
         aria-labelledby="session-detail-modal-title"
         tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[var(--rogym-bg-card)] shadow-2xl"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line-subtle bg-surface-card shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-white/5 px-6 py-4">
-          <h2 id="session-detail-modal-title" className="text-base font-bold text-white">{modalTitle}</h2>
+        <div className="flex items-center justify-between border-b border-line-subtle px-6 py-4">
+          <h2 id="session-detail-modal-title" className="text-base font-bold text-fg-primary">{modalTitle}</h2>
           <Button
             type="button"
             variant="icon"
@@ -473,7 +473,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
         </div>
         <div className="p-6">{modalBody}</div>
         {modalFooter && (
-          <div className="flex flex-wrap justify-end gap-3 border-t border-white/5 px-6 py-4">
+          <div className="flex flex-wrap justify-end gap-3 border-t border-line-subtle px-6 py-4">
             {modalFooter}
           </div>
         )}

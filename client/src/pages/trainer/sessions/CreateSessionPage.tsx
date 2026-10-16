@@ -379,20 +379,20 @@ export default function CreateSessionPage() {
             {editing ? (
               <div className="grid gap-4 md:grid-cols-2">
                 <FormField label={t('sessions.create.fieldWorkoutPlan')}>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white">
-                    <Dumbbell size={16} className="text-[var(--rogym-teal)] shrink-0" />
+                  <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+                    <Dumbbell size={16} className="text-action-accent shrink-0" />
                     <span className="truncate">{linkedPlanName ?? t('sessions.create.notLinked')}</span>
                   </div>
                 </FormField>
                 <FormField label={t('sessions.create.fieldPlanDay')}>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white">
-                    <CalendarIcon size={16} className="text-[var(--rogym-teal)] shrink-0" />
+                  <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+                    <CalendarIcon size={16} className="text-action-accent shrink-0" />
                     <span className="truncate">{linkedPlanDayName ?? t('sessions.create.noPlanDay')}</span>
                   </div>
                 </FormField>
               </div>
             ) : memberId ? (
-              <div className="space-y-4 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+              <div className="space-y-4 rounded-xl border border-line-subtle bg-surface-sunken p-4">
                 <FormField
                   label={t('sessions.create.fieldWorkoutPlan')}
                   required={!activeAssignment?.plan}
@@ -404,18 +404,18 @@ export default function CreateSessionPage() {
                     <Card
                       variant="glass"
                       padding="sm"
-                      className="border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.03]"
+                      className="border-line-accent-subtle bg-action-accent/5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1 min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <Dumbbell size={16} className="text-[var(--rogym-teal)] shrink-0" />
-                            <p className="text-sm font-semibold text-white truncate">
+                            <Dumbbell size={16} className="text-action-accent shrink-0" />
+                            <p className="text-sm font-semibold text-fg-primary truncate">
                               {activeAssignment.plan.name}
                             </p>
                           </div>
                           {activeAssignment.plan.description && (
-                            <p className="text-xs rogym-text-secondary line-clamp-2">
+                            <p className="text-xs text-fg-secondary line-clamp-2">
                               {activeAssignment.plan.description}
                             </p>
                           )}
@@ -440,7 +440,7 @@ export default function CreateSessionPage() {
                         ))}
                       </TrainerSelect>
                       {plans.length === 0 && (
-                        <p className="text-xs rogym-text-secondary mt-1">
+                        <p className="text-xs text-fg-secondary mt-1">
                           {t('sessions.create.noActivePlan')}
                         </p>
                       )}
@@ -510,9 +510,9 @@ export default function CreateSessionPage() {
                 </FormField>
 
                 <div className="space-y-2">
-                  <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-white/80 select-none">
+                  <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-primary select-none">
                     <span>{t('sessions.create.availableSlots')}</span>
-                    <span className="text-red-400 font-bold" aria-hidden="true">*</span>
+                    <span className="text-status-danger-fg font-bold" aria-hidden="true">*</span>
                   </span>
 
                   {slotsLoading ? (
@@ -544,10 +544,10 @@ export default function CreateSessionPage() {
                             className={cn(
                               'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
                               isSelected
-                                ? 'border-2 border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/20 text-white shadow-xs ring-1 ring-[var(--rogym-teal)]/40'
+                                ? 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
                                 : slot.available
-                                  ? 'border border-white/10 bg-white/[0.02] text-white hover:border-[var(--rogym-teal)]/40 hover:bg-white/[0.05]'
-                                  : 'cursor-not-allowed border border-white/5 bg-white/[0.01] text-white/30 opacity-50'
+                                  ? 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-action-accent/40 hover:bg-surface-elevated'
+                                  : 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-muted opacity-50'
                             )}
                           >
                             <span>
@@ -608,7 +608,7 @@ export default function CreateSessionPage() {
                     disabled={editBlocked}
                     required
                     trailingIcon={
-                      <span className="text-xs text-white/50">
+                      <span className="text-xs text-fg-muted">
                         {t('sessions.create.minutesUnit')}
                       </span>
                     }
@@ -621,11 +621,11 @@ export default function CreateSessionPage() {
             <Alert
               tone="info"
               variant="subtle"
-              icon={<Clock3 size={18} className="text-sky-400 shrink-0" />}
+              icon={<Clock3 size={18} className="text-status-info-fg shrink-0" />}
               title={t('sessions.create.summaryTitle')}
               description={
                 computedEndTime ? (
-                  <span className="font-medium text-white/90">
+                  <span className="font-medium text-fg-primary">
                     {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''}{' '}
                     &rarr; {formatDisplayDateTime(computedEndTime)}{' '}
                     ({effectiveDuration} {t('sessions.create.minutesUnit')})
@@ -641,7 +641,7 @@ export default function CreateSessionPage() {
           <CardFooter
             align="end"
             responsiveStack
-            className="px-6 py-4 border-t border-white/5 bg-white/[0.01]"
+            className="px-6 py-4 border-t border-line-subtle bg-surface-sunken"
           >
             <ButtonLink
               variant="outline-white"

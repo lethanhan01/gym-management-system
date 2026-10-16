@@ -1,17 +1,17 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T17:52:23.299Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T19:24:33.682Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án
 
 | Chỉ số | Giá trị Hiện tại | Mục tiêu Sau Dự án |
 |---|---|---|
-| **Tổng số files quét** | 305 | – |
-| **Số files có vết style/token** | 143 | – |
+| **Tổng số files quét** | 307 | – |
+| **Số files có vết style/token** | 138 | – |
 | **HEX hardcode (TSX & CSS ngoài tokens.css)** | **500** | **0** |
-| **Class raw palette Tailwind** | **1279** | **0** |
-| **Tham chiếu token cũ (`rogym-*`)** | **2480** | **0** |
+| **Class raw palette Tailwind** | **1071** | **0** |
+| **Tham chiếu token cũ (`rogym-*`)** | **2329** | **0** |
 | **Tham chiếu class tĩnh (`rogym-sx-*`)** | **329** | **0** |
 | **Khai báo token cục bộ trong `components/*.css`** | **24** | **0** |
 | **Inline styles (`style={{...}}`)** | 42 | Giảm thiểu |
@@ -40,7 +40,7 @@
 | `src/components/shared/SubscriptionRequired.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `src/components/shared/Topbar.tsx` | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | `src/components/staff/StaffScheduleCalendar.tsx` | 0 | 12 | 17 | 0 | 0 | 0 | 0 |
-| `src/components/trainer/SessionDetailModal.tsx` | 0 | 18 | 14 | 0 | 0 | 0 | 0 |
+| `src/components/trainer/SessionDetailModal.tsx` | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | `src/components/ui/button-utils.ts` | 0 | 0 | 27 | 0 | 0 | 0 | 0 |
 | `src/components/ui/Card.tsx` | 0 | 1 | 6 | 0 | 0 | 0 | 0 |
 | `src/components/ui/DatePickerInput.tsx` | 0 | 4 | 18 | 0 | 0 | 1 | 0 |
@@ -125,20 +125,15 @@
 | `src/pages/staff/ProfilePage.tsx` | 0 | 3 | 10 | 0 | 0 | 0 | 0 |
 | `src/pages/staff/renewal/RenewalPage.tsx` | 0 | 38 | 70 | 0 | 0 | 0 | 0 |
 | `src/pages/staff/SchedulePage.tsx` | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/chat/TrainerChatPage.tsx` | 0 | 20 | 16 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/DashboardPage.tsx` | 0 | 5 | 21 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/DashboardPage.tsx` | 0 | 0 | 14 | 0 | 0 | 0 | 0 |
 | `src/pages/trainer/exercises/ExercisesPage.tsx` | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/plans/PlanBuilderPage.tsx` | 0 | 11 | 30 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/plans/WorkoutPlansPage.tsx` | 0 | 11 | 4 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/profile/TrainerMainCard.tsx` | 0 | 27 | 26 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/profile/TrainerPasswordCard.tsx` | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/profile/TrainerPreviewCard.tsx` | 0 | 18 | 7 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/sessions/CalendarPage.tsx` | 0 | 14 | 28 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/sessions/CreateSessionPage.tsx` | 0 | 24 | 11 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/students/AddProgressPage.tsx` | 0 | 2 | 15 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/students/ProgressListPage.tsx` | 0 | 7 | 12 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/students/StudentDetailPage.tsx` | 0 | 46 | 31 | 0 | 0 | 0 | 0 |
-| `src/pages/trainer/students/StudentsListPage.tsx` | 0 | 3 | 6 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/plans/PlanBuilderPage.tsx` | 0 | 0 | 14 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/profile/TrainerMainCard.tsx` | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/profile/TrainerPasswordCard.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/profile/TrainerPreviewCard.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/sessions/CalendarPage.tsx` | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/students/AddProgressPage.tsx` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| `src/pages/trainer/students/StudentDetailPage.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `src/stores/themeStore.ts` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/styles/components/auth.css` | 0 | 0 | 74 | 0 | 0 | 0 | 0 |
 | `src/styles/components/buttons.css` | 0 | 3 | 123 | 0 | 9 | 0 | 0 |

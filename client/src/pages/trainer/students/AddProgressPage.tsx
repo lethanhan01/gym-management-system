@@ -104,7 +104,7 @@ export default function AddProgressPage() {
       ) : error && !student ? (
         <TrainerErrorState message={error} />
       ) : (
-        <Form className="rogym-card rogym-card--compact space-y-5 p-6" noValidate onSubmit={handleSubmit}>
+        <Form className="rounded-2xl border border-border-default bg-surface-card space-y-5 p-6" noValidate onSubmit={handleSubmit}>
           <div className="grid gap-5 md:grid-cols-2">
             <label className="space-y-2">
               <span className="rogym-field-label">{t('students.addProgress.fieldDate')}</span>
@@ -139,14 +139,14 @@ export default function AddProgressPage() {
                 onChange={(event) => setHeight(event.target.value)}
               />
             </label>
-            <div className="rounded-xl border border-[var(--rogym-border-teal-dim)] bg-primary/5 p-4">
-              <div className="flex items-center gap-2 text-sm rogym-text-secondary">
-                <Calculator size={16} className="rogym-text-accent" /> {t('students.addProgress.bmiLabel')}
+            <div className="rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4">
+              <div className="flex items-center gap-2 text-sm text-fg-secondary">
+                <Calculator size={16} className="text-action-accent" /> {t('students.addProgress.bmiLabel')}
               </div>
-              <div className="mt-2 text-2xl font-bold text-white">
+              <div className="mt-2 text-2xl font-bold text-fg-primary">
                 {bmi ? bmi.toFixed(2) : '--'}
               </div>
-              <div className="mt-1 text-xs rogym-text-dim">
+              <div className="mt-1 text-xs text-fg-dim">
                 {t('students.addProgress.bmiNote')}
               </div>
             </div>

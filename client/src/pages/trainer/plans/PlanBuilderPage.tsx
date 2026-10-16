@@ -412,7 +412,7 @@ export default function TrainerPlanBuilderPage() {
       />
       <div className="flex items-center gap-3">
         <TrainerStatusBadge status={plan.status} />
-        <span className="text-sm rogym-text-dim">
+        <span className="text-sm text-fg-dim">
           {t('plans.builder.weekSummary', {
             weeks: groupedWeeks.length,
             days: plan.days?.length ?? 0,
@@ -421,7 +421,7 @@ export default function TrainerPlanBuilderPage() {
         </span>
       </div>
       {readonly && (
-        <div className="flex items-center gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">
+        <div className="flex items-center gap-3 rounded-2xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-fg">
           <Lock size={18} /> {t('plans.builder.readonlyBanner')}
         </div>
       )}
@@ -434,7 +434,7 @@ export default function TrainerPlanBuilderPage() {
       />
 
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-bold text-white">{t('plans.builder.structureTitle')}</h2>
+        <h2 className="text-xl font-bold text-fg-primary">{t('plans.builder.structureTitle')}</h2>
         {!readonly && (
           <Button variant="primary" onClick={openCreateDay}>
             <Plus size={16} /> {t('plans.builder.addDay')}
@@ -461,14 +461,14 @@ export default function TrainerPlanBuilderPage() {
           {groupedWeeks.map(({ week, days }) => (
             <div key={week} className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 font-bold rogym-text-accent">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-action-accent-soft font-bold text-action-accent">
                   {week}
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-fg-primary">
                     {t('plans.builder.weekLabel', { number: week })}
                   </h2>
-                  <p className="text-xs rogym-text-dim">
+                  <p className="text-xs text-fg-dim">
                     {t('plans.builder.dayScheduled', { count: days.length })}
                   </p>
                 </div>
@@ -608,7 +608,7 @@ export default function TrainerPlanBuilderPage() {
               onChange={(event) => setExerciseNotes(event.target.value)}
             />
           </label>
-          <p className="text-xs rogym-text-dim">
+          <p className="text-xs text-fg-dim">
             {t('plans.builder.exerciseModal.hint')}
           </p>
         </Form>
@@ -688,7 +688,7 @@ export default function TrainerPlanBuilderPage() {
           </>
         }
       >
-        <p className="text-sm leading-6 rogym-text-secondary">
+        <p className="text-sm leading-6 text-fg-secondary">
           {deleteTarget?.type === 'day'
             ? t('plans.builder.deleteModal.confirmDay')
             : t('plans.builder.deleteModal.confirmExercise')}
@@ -729,7 +729,7 @@ function PlanMetadataForm({
   return (
     <Form
       noValidate
-      className="rogym-card rogym-card--compact grid gap-4 p-6 lg:grid-cols-[1fr_1.5fr_auto]"
+      className="rounded-2xl border border-border-default bg-surface-card grid gap-4 p-6 lg:grid-cols-[1fr_1.5fr_auto]"
       onSubmit={(event) => {
         event.preventDefault()
         void onSave(name, description)
@@ -801,14 +801,14 @@ const PlanDayCard = memo(function PlanDayCard({
   }
 
   return (
-    <section className="rogym-card rogym-card--compact p-5">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/5 pb-4">
+    <section className="rounded-2xl border border-border-default bg-surface-card p-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line-subtle pb-4">
         <div>
-          <div className="rogym-eyebrow">
+          <div className="text-xs font-semibold uppercase tracking-wider text-action-accent">
             {t('plans.builder.dayCard.dayLabel', { dayName: dayLabels[day.dayOfWeek], dayNumber: day.dayNumber })}
           </div>
-          <h3 className="mt-1 text-lg font-bold text-white">{day.name}</h3>
-          {day.notes && <p className="mt-2 text-sm rogym-text-secondary">{day.notes}</p>}
+          <h3 className="mt-1 text-lg font-bold text-fg-primary">{day.name}</h3>
+          {day.notes && <p className="mt-2 text-sm text-fg-secondary">{day.notes}</p>}
         </div>
         {!readonly && (
           <div className="flex gap-2">
@@ -831,13 +831,13 @@ const PlanDayCard = memo(function PlanDayCard({
         {sortedExercises.map((item, index) => (
           <div
             key={item.planExerciseId}
-            className="flex flex-col gap-3 rounded-xl border border-white/5 bg-white/[0.025] p-4 md:flex-row md:items-center"
+            className="flex flex-col gap-3 rounded-xl border border-line-subtle bg-surface-sunken p-4 md:flex-row md:items-center"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold rogym-text-accent">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-action-accent-soft text-sm font-bold text-action-accent">
               {index + 1}
             </div>
             {(item.exercise?.gifUrl || item.exercise?.imageUrl) && (
-              <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-white p-1 flex items-center justify-center">
+              <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-line-subtle bg-surface-elevated p-1 flex items-center justify-center">
                 <img
                   src={item.exercise.gifUrl || item.exercise.imageUrl || ''}
                   alt={t('plans.builder.exerciseModal.illustrationAlt', { name: item.exercise.name })}
@@ -847,10 +847,10 @@ const PlanDayCard = memo(function PlanDayCard({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-white">
+              <div className="font-semibold text-fg-primary">
                 {item.exercise?.name ?? t('plans.builder.editExerciseModal.defaultName')}
               </div>
-              <div className="mt-1 text-xs rogym-text-dim">
+              <div className="mt-1 text-xs text-fg-dim">
                 {item.targetReps
                   ? t('plans.builder.dayCard.setRepSummary', {
                       sets: item.targetSets,
@@ -867,11 +867,11 @@ const PlanDayCard = memo(function PlanDayCard({
                   ? t('plans.builder.dayCard.setWeightSummary', { weight: Number(item.targetWeightKg) })
                   : ''}
               </div>
-              <div className="mt-1 text-xs rogym-text-secondary">
+              <div className="mt-1 text-xs text-fg-secondary">
                 {item.exercise?.targetMuscle?.name ?? t('plans.builder.dayCard.bodyPart')} ·{' '}
                 {item.exercise?.equipment?.name ?? t('plans.builder.dayCard.noEquipment')}
               </div>
-              {item.notes && <div className="mt-2 text-xs rogym-text-secondary">{item.notes}</div>}
+              {item.notes && <div className="mt-2 text-xs text-fg-secondary">{item.notes}</div>}
             </div>
             {!readonly && (
               <div className="flex gap-2">
@@ -894,7 +894,7 @@ const PlanDayCard = memo(function PlanDayCard({
           </div>
         ))}
         {sortedExercises.length === 0 && (
-          <p className="py-3 text-sm rogym-text-dim">{t('plans.builder.dayCard.noDayExercise')}</p>
+          <p className="py-3 text-sm text-fg-dim">{t('plans.builder.dayCard.noDayExercise')}</p>
         )}
         {!readonly && (
           <Button

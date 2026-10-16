@@ -74,7 +74,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
     <div className="rogym-session-row is-today flex-col items-stretch">
       {/* Hàng 1: tên + badge */}
       <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 truncate font-semibold rogym-text-primary">
+        <p className="min-w-0 flex-1 truncate font-semibold text-fg-primary">
           {session.memberName}
         </p>
         <span className="shrink-0">
@@ -83,7 +83,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
       </div>
 
       {/* Hàng 2: ngày giờ + phòng */}
-      <p className="text-xs rogym-text-muted">
+      <p className="text-xs text-fg-muted">
         {formatDateTime(session.startTime)}
         {session.roomName ? ` · ${session.roomName}` : ''}
       </p>
@@ -153,12 +153,12 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
       onClick={() => onOpen(session.sessionId)}
       className="rogym-upcoming-session flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left"
     >
-      <span className="w-11 shrink-0 font-mono text-xs rogym-text-dim">
+      <span className="w-11 shrink-0 font-mono text-xs text-fg-dim">
         {formatDayMonth(session.startTime)}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate font-semibold rogym-text-primary">{session.memberName}</div>
-        <div className="text-xs rogym-text-muted">
+        <div className="truncate font-semibold text-fg-primary">{session.memberName}</div>
+        <div className="text-xs text-fg-muted">
           {formatTime(session.startTime)}
           {session.roomName ? ` · ${session.roomName}` : ''}
         </div>
@@ -179,7 +179,7 @@ const ExpiringStudentLink = memo(function ExpiringStudentLink({
       to={`/trainer/students/${student.memberId}`}
       className="rogym-upcoming-session block rounded-xl p-4"
     >
-      <div className="font-semibold rogym-text-primary">{student.fullName}</div>
+      <div className="font-semibold text-fg-primary">{student.fullName}</div>
       <div className="mt-1 text-xs rogym-tone-text" data-tone="warning">
         {t('dashboard.expiring.expiresOn', { date: formatDate(student.activeSubscription?.endDate) })}
       </div>
@@ -343,8 +343,8 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
           <section className="rogym-card rogym-card--compact p-6">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.todaySchedule.title')}</h2>
-                <p className="mt-0.5 text-sm rogym-text-dim">
+                <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.todaySchedule.title')}</h2>
+                <p className="mt-0.5 text-sm text-fg-dim">
                   {t('dashboard.todaySchedule.description')}
                 </p>
               </div>
@@ -375,7 +375,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
           <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.upcoming.title')}</h2>
+                <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.upcoming.title')}</h2>
                 <ButtonLink variant="text-accent" to="/trainer/sessions">
                   {t('dashboard.upcoming.viewAll')}
                 </ButtonLink>
@@ -386,7 +386,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
                 <div>
                   {groupedUpcoming.map((group, groupIdx) => (
                     <Fragment key={group.date}>
-                      {groupIdx > 0 && <hr className="my-1 border-white/5" />}
+                      {groupIdx > 0 && <hr className="my-1 border-line-subtle" />}
                       {group.sessions.map((session) => (
                         <UpcomingSessionButton
                           key={session.sessionId}
@@ -402,7 +402,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
 
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.expiring.title')}</h2>
+                <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.expiring.title')}</h2>
                 <ButtonLink variant="text-accent" to="/trainer/students">
                   {t('dashboard.expiring.students')}
                 </ButtonLink>
@@ -424,7 +424,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
 
       {openedSessionId && (
         <Suspense
-          fallback={<PageLoader className="fixed inset-0 z-50 bg-black/60" minHeight="100vh" size={40} />}
+          fallback={<PageLoader className="fixed inset-0 z-50 bg-surface-overlay" minHeight="100vh" size={40} />}
         >
           <SessionDetailModal
             sessionId={openedSessionId}

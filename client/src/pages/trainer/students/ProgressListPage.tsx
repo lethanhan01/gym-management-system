@@ -109,9 +109,9 @@ export default function ProgressListPage() {
         />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] md:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
             <table className="w-full text-left text-sm">
-              <thead className="bg-white/5 text-xs uppercase tracking-wider rogym-text-dim">
+              <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
                 <tr>
                   <th className="px-5 py-4">{t('students.progressList.colDate')}</th>
                   <th className="px-5 py-4">{t('students.progressList.colWeight')}</th>
@@ -125,26 +125,26 @@ export default function ProgressListPage() {
                 {progress.map((item) => (
                   <tr
                     key={item.progressId}
-                    className="border-t border-white/5 bg-[var(--rogym-bg-card)]"
+                    className="border-t border-line-subtle bg-surface-card"
                   >
-                    <td className="px-5 py-4 text-white">{formatDate(item.recordedAt)}</td>
-                    <td className="px-5 py-4 rogym-text-secondary">
+                    <td className="px-5 py-4 text-fg-primary">{formatDate(item.recordedAt)}</td>
+                    <td className="px-5 py-4 text-fg-secondary">
                       {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'}
                     </td>
-                    <td className="px-5 py-4 rogym-text-secondary">
+                    <td className="px-5 py-4 text-fg-secondary">
                       {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
                     </td>
-                    <td className="px-5 py-4 rogym-text-secondary">
+                    <td className="px-5 py-4 text-fg-secondary">
                       {item.goal ?? '--'}
                     </td>
-                    <td className="max-w-xs px-5 py-4 rogym-text-dim">
+                    <td className="max-w-xs px-5 py-4 text-fg-dim">
                       {item.notes ?? '--'}
                     </td>
                     <td className="px-5 py-4 text-right">
                       {canDelete(item) && (
                         <Button
                           variant="text"
-                          className="text-red-300"
+                          className="text-status-danger-fg"
                           onClick={() => setDeleting(item)}
                         >
                           {t('students.progressList.delete')}
@@ -158,11 +158,11 @@ export default function ProgressListPage() {
           </div>
           <div className="grid gap-4 md:hidden">
             {progress.map((item) => (
-              <article key={item.progressId} className="rogym-card rogym-card--compact p-5">
+              <article key={item.progressId} className="rounded-2xl border border-border-default bg-surface-card p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-white">{formatDate(item.recordedAt)}</div>
-                    <div className="mt-1 text-sm rogym-text-secondary">
+                    <div className="font-semibold text-fg-primary">{formatDate(item.recordedAt)}</div>
+                    <div className="mt-1 text-sm text-fg-secondary">
                       {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'} · BMI{' '}
                       {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
                     </div>
@@ -177,10 +177,10 @@ export default function ProgressListPage() {
                     </Button>
                   )}
                 </div>
-                <div className="mt-4 text-sm text-white">
+                <div className="mt-4 text-sm text-fg-primary">
                   {item.goal ?? t('students.progressList.noGoal')}
                 </div>
-                <p className="mt-2 text-sm rogym-text-dim">
+                <p className="mt-2 text-sm text-fg-dim">
                   {item.notes ?? t('students.progressList.noNotes')}
                 </p>
               </article>
@@ -214,7 +214,7 @@ export default function ProgressListPage() {
           </>
         }
       >
-        <p className="text-sm leading-6 rogym-text-secondary">
+        <p className="text-sm leading-6 text-fg-secondary">
           {t('students.progressList.deleteModal.confirm', {
             date: formatDate(deleting?.recordedAt),
           })}

@@ -55,8 +55,8 @@ export default function StudentsListPage() {
       header: t('students.list.colStudent'),
       render: (student) => (
         <div>
-          <div className="font-semibold text-white">{student.fullName}</div>
-          <div className="mt-1 text-xs rogym-text-dim">{student.memberCode}</div>
+          <div className="font-semibold text-fg-primary">{student.fullName}</div>
+          <div className="mt-1 text-xs text-fg-dim">{student.memberCode}</div>
         </div>
       ),
     },
@@ -64,7 +64,7 @@ export default function StudentsListPage() {
       key: 'package',
       header: t('students.list.colPackage'),
       render: (student) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {student.activeSubscription?.packageName ?? t('students.list.noPackage')}
         </span>
       ),
@@ -73,7 +73,7 @@ export default function StudentsListPage() {
       key: 'expiry',
       header: t('students.list.colExpiry'),
       render: (student) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {formatDate(student.activeSubscription?.endDate)}
         </span>
       ),
@@ -142,7 +142,7 @@ export default function StudentsListPage() {
             title={t('students.list.filterTitle', 'Bộ lọc')}
           >
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/80">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-secondary">
                 {t('students.list.colStatus')}
               </p>
               <Select
@@ -172,17 +172,17 @@ export default function StudentsListPage() {
           <Card variant="compact">
             <div className="flex items-start justify-between gap-3">
               <div className="flex gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 rogym-text-accent">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-accent-soft text-action-accent">
                   <UserRound size={19} />
                 </div>
                 <div>
-                  <div className="font-semibold text-white">{student.fullName}</div>
-                  <div className="text-xs rogym-text-dim">{student.memberCode}</div>
+                  <div className="font-semibold text-fg-primary">{student.fullName}</div>
+                  <div className="text-xs text-fg-dim">{student.memberCode}</div>
                 </div>
               </div>
               <StatusBadge status={student.activeSubscription?.status ?? 'inactive'} />
             </div>
-            <div className="mt-4 text-sm rogym-text-secondary">
+            <div className="mt-4 text-sm text-fg-secondary">
               {student.activeSubscription?.packageName ?? t('students.list.noPackageActive')}
             </div>
             <div className="mt-4 flex gap-3">

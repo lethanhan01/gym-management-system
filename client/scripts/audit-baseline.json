@@ -84,9 +84,7 @@
   "src/components/trainer/SessionDetailModal.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 25,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 3
+    "NO_NONSEMANTIC_TAGS": 25
   },
   "src/components/TrainerUI.tsx": {
     "FORMS_LABEL_ASSOC": 1
@@ -643,8 +641,6 @@
     "A11Y_HEADING_ORDER": 1,
     "FILE_SIZE_LIMIT": 1,
     "NO_NONSEMANTIC_TAGS": 22,
-    "NO_PRIMITIVE_IN_COMPONENT": 4,
-    "NO_RAW_TAILWIND_PALETTE": 1,
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/trainer/DashboardPage.tsx": {
@@ -660,20 +656,12 @@
   "src/pages/trainer/plans/PlanBuilderPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_NONSEMANTIC_TAGS": 35,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_NONSEMANTIC_TAGS": 35
   },
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 22,
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/trainer/profile/TrainerMainCard.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 2
-  },
-  "src/pages/trainer/profile/TrainerPreviewCard.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 3
+    "NO_NONSEMANTIC_TAGS": 22
   },
   "src/pages/trainer/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -682,33 +670,27 @@
   },
   "src/pages/trainer/sessions/CalendarPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 25,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "NO_NONSEMANTIC_TAGS": 25
   },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
     "NO_EFFECT_FETCH": 1,
     "NO_NONSEMANTIC_TAGS": 20,
-    "NO_RAW_TAILWIND_PALETTE": 2,
     "NO_UNSTABLE_KEY": 1,
     "PROPS_TONE_ENUM": 1
   },
   "src/pages/trainer/students/AddProgressPage.tsx": {
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 11,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_NONSEMANTIC_TAGS": 11
   },
   "src/pages/trainer/students/ProgressListPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 7,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/trainer/students/StudentDetailPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 44,
-    "NO_RAW_TAILWIND_PALETTE": 7
+    "NO_NONSEMANTIC_TAGS": 44
   },
   "src/pages/trainer/students/StudentsListPage.tsx": {
     "FORMS_LABEL_ASSOC": 1,
