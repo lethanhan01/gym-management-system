@@ -128,8 +128,8 @@ export default function TrainerReviewsModal({
             size={size}
             className={
               s <= rating
-                ? 'fill-amber-400 text-amber-400'
-                : 'fill-transparent text-white/20'
+                ? 'fill-status-warning-solid text-status-warning-fg'
+                : 'fill-transparent text-line-default'
             }
           />
         ))}
@@ -178,18 +178,18 @@ export default function TrainerReviewsModal({
     >
       <div className="flex flex-col gap-6">
         {/* Profile Header */}
-        <section className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+        <section className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-surface-card border border-line-subtle">
           <Avatar
             src={trainerAvatarSrc}
             name={activeTrainer.fullName}
             size="xl"
             shape="circle"
             tone="teal"
-            className="ring-2 ring-[var(--rogym-teal)]/40"
+            className="ring-2 ring-action-accent/40"
           />
           <div className="flex-1 text-center sm:text-left space-y-1.5">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <h3 className="text-lg font-bold text-white tracking-wide">
+              <h3 className="text-lg font-bold text-fg-primary tracking-wide">
                 {activeTrainer.fullName}
               </h3>
               {activeTrainer.staffCode && (
@@ -211,7 +211,7 @@ export default function TrainerReviewsModal({
             </div>
 
             {activeTrainer.specialty && (
-              <p className="text-xs text-[var(--rogym-teal)] font-medium flex items-center justify-center sm:justify-start gap-1">
+              <p className="text-xs text-action-accent font-medium flex items-center justify-center sm:justify-start gap-1">
                 <Award size={13} />
                 <span>
                   {t('chooseTrainer.specialtyLabel')}: {localizeSpecialty(activeTrainer.specialty)}
@@ -220,7 +220,7 @@ export default function TrainerReviewsModal({
             )}
 
             {activeTrainer.bio?.trim() ? (
-              <p className="text-xs rogym-text-secondary pt-1 leading-relaxed">
+              <p className="text-xs text-fg-secondary pt-1 leading-relaxed">
                 {activeTrainer.bio}
               </p>
             ) : null}
@@ -228,27 +228,27 @@ export default function TrainerReviewsModal({
         </section>
 
         {/* Rating Overview & Star Breakdown */}
-        <section className="grid sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+        <section className="grid sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-surface-card border border-line-subtle">
           {/* Overall score */}
-          <div className="flex flex-col items-center justify-center p-4 text-center rounded-xl bg-white/[0.02]">
+          <div className="flex flex-col items-center justify-center p-4 text-center rounded-xl bg-surface-sunken">
             {stats?.ratingAverage ? (
               <>
-                <div className="text-4xl font-extrabold text-white flex items-baseline gap-1">
+                <div className="text-4xl font-extrabold text-fg-primary flex items-baseline gap-1">
                   <span>{stats.ratingAverage.toFixed(1)}</span>
-                  <span className="text-base text-white/40 font-normal">/ 5.0</span>
+                  <span className="text-base text-fg-muted font-normal">/ 5.0</span>
                 </div>
                 <div className="mt-2">
                   {renderStars(Math.round(stats.ratingAverage), 20)}
                 </div>
-                <p className="mt-2 text-xs rogym-text-secondary">
+                <p className="mt-2 text-xs text-fg-secondary">
                   {t('chooseTrainer.reviewsCount', { count: stats.totalReviews })}
                 </p>
               </>
             ) : (
               <div className="py-2 text-center">
-                <Star size={36} className="mx-auto text-white/20 mb-2" />
+                <Star size={36} className="mx-auto text-fg-disabled mb-2" />
                 <Badge tone="muted">{t('chooseTrainer.noReviewsYet')}</Badge>
-                <p className="mt-2 text-xs rogym-text-secondary">
+                <p className="mt-2 text-xs text-fg-secondary">
                   {t('chooseTrainer.modal.emptyReviewsDesc')}
                 </p>
               </div>
@@ -263,8 +263,8 @@ export default function TrainerReviewsModal({
               const pct = total > 0 ? Math.round((count / total) * 100) : 0
               return (
                 <div key={s} className="flex items-center gap-2 text-xs">
-                  <span className="w-6 text-white/70 font-medium flex items-center gap-0.5">
-                    {s} <Star size={10} className="fill-amber-400 text-amber-400" />
+                  <span className="w-6 text-fg-secondary font-medium flex items-center gap-0.5">
+                    {s} <Star size={10} className="fill-status-warning-solid text-status-warning-fg" />
                   </span>
                   <div className="flex-1">
                     <ProgressBar
@@ -272,10 +272,10 @@ export default function TrainerReviewsModal({
                       max={100}
                       size="sm"
                       tone="warning"
-                      className="bg-white/10"
+                      className="bg-surface-sunken"
                     />
                   </div>
-                  <span className="w-8 text-right text-white/50">{pct}%</span>
+                  <span className="w-8 text-right text-fg-muted">{pct}%</span>
                 </div>
               )
             })}
@@ -285,8 +285,8 @@ export default function TrainerReviewsModal({
         {/* Popular Tags */}
         {stats?.topTags && stats.topTags.length > 0 && (
           <section className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider rogym-text-secondary flex items-center gap-1.5">
-              <Sparkles size={13} className="text-[var(--rogym-teal)]" />
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-fg-secondary flex items-center gap-1.5">
+              <Sparkles size={13} className="text-action-accent" />
               {t('chooseTrainer.modal.topTags')}
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -300,7 +300,7 @@ export default function TrainerReviewsModal({
         )}
 
         {/* Filter and Sort Toolbar */}
-        <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-line-subtle">
           <div className="flex flex-wrap items-center gap-1.5">
             <Chip
               size="sm"
@@ -340,7 +340,7 @@ export default function TrainerReviewsModal({
 
         {/* Reviews List */}
         <section className="space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider rogym-text-secondary flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-fg-secondary flex items-center gap-1.5">
             <MessageSquare size={13} />
             {t('chooseTrainer.modal.reviewsList')}
           </h4>
@@ -350,7 +350,7 @@ export default function TrainerReviewsModal({
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2"
+                  className="p-4 rounded-xl bg-surface-sunken border border-line-subtle/50 space-y-2"
                 >
                   <div className="flex items-center gap-3">
                     <Skeleton className="w-8 h-8 rounded-full" />
@@ -379,7 +379,7 @@ export default function TrainerReviewsModal({
               {reviews.map((r) => (
                 <article
                   key={r.feedbackId}
-                  className="p-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.04] border border-white/10 transition-colors space-y-2.5"
+                  className="p-4 rounded-xl bg-surface-card hover:bg-surface-card-hover border border-line-subtle transition-colors space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -399,11 +399,11 @@ export default function TrainerReviewsModal({
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="text-xs font-semibold text-white">
+                          <p className="text-xs font-semibold text-fg-primary">
                             {r.reviewerName || t('chooseTrainer.modal.anonymousUser')}
                           </p>
                         </div>
-                        <p className="text-[10px] rogym-text-secondary">
+                        <p className="text-[10px] text-fg-secondary">
                           {formatDate(r.createdAt)}
                         </p>
                       </div>
@@ -411,7 +411,7 @@ export default function TrainerReviewsModal({
                     {renderStars(r.rating, 13)}
                   </div>
 
-                  <p className="text-xs text-white/85 leading-relaxed">
+                  <p className="text-xs text-fg-primary leading-relaxed">
                     {r.content}
                   </p>
 
@@ -420,7 +420,7 @@ export default function TrainerReviewsModal({
                       {r.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-white/60 border border-white/10"
+                          className="text-[10px] px-2 py-0.5 rounded-md bg-surface-sunken text-fg-secondary border border-line-subtle"
                         >
                           #{localizeTag(tag)}
                         </span>

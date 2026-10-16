@@ -60,11 +60,11 @@ function FeedbackSuccessCard({ onReset }: Readonly<FeedbackSuccessCardProps>) {
   const { t } = useTranslation('member')
   return (
     <Card as="article" variant="compact" padding="md" className="flex flex-col items-center text-center">
-      <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-8 ring-emerald-500/10">
-        <CheckCircle2 size={40} className="text-emerald-400" />
+      <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle ring-8 ring-status-success-subtle">
+        <CheckCircle2 size={40} className="text-status-success-fg" />
       </div>
-      <h2 className="text-2xl font-bold text-white">{t('feedback.send.successTitle')}</h2>
-      <p className="mt-2 text-sm text-slate-300 max-w-md">
+      <h2 className="text-2xl font-bold text-fg-primary">{t('feedback.send.successTitle')}</h2>
+      <p className="mt-2 text-sm text-fg-secondary max-w-md">
         {t('feedback.send.successDesc')}
       </p>
       <footer className="mt-8 flex flex-col sm:flex-row gap-3 justify-center w-full max-w-xs sm:max-w-none">
@@ -111,10 +111,10 @@ function TrainerFeedbackFields({
   const hasAssigned = Boolean(trainers.assigned && trainers.assigned.length > 0)
 
   return (
-    <div className="space-y-4 rounded-xl border border-white/10 bg-white/[0.02] p-3.5 sm:p-5">
+    <div className="space-y-4 rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5">
       {hasAssigned && (
         <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
+          <span className="text-xs font-semibold uppercase tracking-wider text-fg-secondary">
             {t('feedback.send.selectTrainer')}
           </span>
           <SegmentedControl
@@ -208,7 +208,7 @@ function FacilityFeedbackFields({
   const { t } = useTranslation('member')
 
   return (
-    <div className="space-y-4 rounded-xl border border-white/10 bg-white/[0.02] p-3.5 sm:p-5">
+    <div className="space-y-4 rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5">
       <FormField label={t('feedback.send.selectRoom')} required>
         <Select
           value={selectedRoomId}
@@ -258,7 +258,7 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
 
   return (
     <FormField label={t('feedback.send.ratingTitle')} required>
-      <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl border border-white/10 bg-white/[0.02]">
+      <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl border border-border-default bg-surface-card">
         <div className="flex items-center gap-1.5 sm:gap-3">
           {[1, 2, 3, 4, 5].map((star) => {
             const active = star <= (hoverRating || rating)
@@ -278,8 +278,8 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
                   className={cn(
                     'w-7 h-7 sm:w-9 sm:h-9 transition-colors duration-150',
                     active
-                      ? 'fill-amber-400 text-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]'
-                      : 'fill-transparent text-slate-600 hover:text-slate-500'
+                      ? 'fill-status-warning-solid text-status-warning-fg drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]'
+                      : 'fill-transparent text-fg-muted hover:text-fg-secondary'
                   )}
                 />
               </Button>
@@ -289,11 +289,11 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
 
         <div className="mt-3 flex items-center gap-1.5 font-semibold text-xs sm:text-sm">
           {rating >= 4 ? (
-            <Sparkles size={16} className="text-emerald-400 shrink-0" />
+            <Sparkles size={16} className="text-status-success-fg shrink-0" />
           ) : (
-            <AlertTriangle size={16} className="text-amber-400 shrink-0" />
+            <AlertTriangle size={16} className="text-status-warning-fg shrink-0" />
           )}
-          <span className={rating >= 4 ? 'text-emerald-400' : 'text-amber-300'}>
+          <span className={rating >= 4 ? 'text-status-success-fg' : 'text-status-warning-fg'}>
             {descriptions[rating]}
           </span>
         </div>
@@ -538,24 +538,24 @@ export default function SendFeedbackPage() {
                   className={cn(
                     'group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl border text-center transition-all duration-150 touch-manipulation active:scale-[0.98]',
                     targetType === 'staff'
-                      ? 'border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/[0.08] text-white shadow-[0_0_15px_rgba(6,195,132,0.15)]'
-                      : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04] text-white/70 hover:text-white'
+                      ? 'border-action-accent bg-action-primary/10 text-fg-primary shadow-glow-sm'
+                      : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
                   )}
                 >
                   <div
                     className={cn(
                       'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
                       targetType === 'staff'
-                        ? 'bg-[var(--rogym-teal)] text-[var(--rogym-green-dark)] shadow-[0_2px_8px_rgba(0,0,0,0.3)]'
-                        : 'bg-white/5 text-white/70 group-hover:bg-white/10 group-hover:text-white'
+                        ? 'bg-action-accent text-fg-on-accent shadow-sm'
+                        : 'bg-surface-elevated text-fg-secondary group-hover:bg-surface-card group-hover:text-fg-primary'
                     )}
                   >
                     <Users size={20} />
                   </div>
-                  <span className="font-semibold text-sm leading-tight text-white line-clamp-1">
+                  <span className="font-semibold text-sm leading-tight text-fg-primary line-clamp-1">
                     {t('feedback.send.tabStaffShort', t('feedback.send.tabStaff'))}
                   </span>
-                  <span className="mt-1 text-[11px] text-white/50 line-clamp-1 hidden sm:block">
+                  <span className="mt-1 text-[11px] text-fg-muted line-clamp-1 hidden sm:block">
                     {t('feedback.send.tabStaffDesc', '')}
                   </span>
                 </Button>
@@ -574,24 +574,24 @@ export default function SendFeedbackPage() {
                   className={cn(
                     'group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl border text-center transition-all duration-150 touch-manipulation active:scale-[0.98]',
                     targetType === 'facility'
-                      ? 'border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/[0.08] text-white shadow-[0_0_15px_rgba(6,195,132,0.15)]'
-                      : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04] text-white/70 hover:text-white'
+                      ? 'border-action-accent bg-action-primary/10 text-fg-primary shadow-glow-sm'
+                      : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
                   )}
                 >
                   <div
                     className={cn(
                       'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
                       targetType === 'facility'
-                        ? 'bg-[var(--rogym-teal)] text-[var(--rogym-green-dark)] shadow-[0_2px_8px_rgba(0,0,0,0.3)]'
-                        : 'bg-white/5 text-white/70 group-hover:bg-white/10 group-hover:text-white'
+                        ? 'bg-action-accent text-fg-on-accent shadow-sm'
+                        : 'bg-surface-elevated text-fg-secondary group-hover:bg-surface-card group-hover:text-fg-primary'
                     )}
                   >
                     <Building2 size={20} />
                   </div>
-                  <span className="font-semibold text-sm leading-tight text-white line-clamp-1">
+                  <span className="font-semibold text-sm leading-tight text-fg-primary line-clamp-1">
                     {t('feedback.send.tabFacilityShort', t('feedback.send.tabFacility'))}
                   </span>
-                  <span className="mt-1 text-[11px] text-white/50 line-clamp-1 hidden sm:block">
+                  <span className="mt-1 text-[11px] text-fg-muted line-clamp-1 hidden sm:block">
                     {t('feedback.send.tabFacilityDesc', '')}
                   </span>
                 </Button>
@@ -682,7 +682,7 @@ export default function SendFeedbackPage() {
                 {images.map((imgUrl, idx) => (
                   <div
                     key={imgUrl}
-                    className="relative group aspect-square sm:aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/40"
+                    className="relative group aspect-square sm:aspect-video rounded-xl overflow-hidden border border-border-default bg-surface-card"
                   >
                     <img
                       src={imgUrl}
@@ -695,7 +695,7 @@ export default function SendFeedbackPage() {
                       type="button"
                       aria-label={t('feedback.send.removeImage', 'Xóa ảnh')}
                       onClick={() => removeImage(idx)}
-                      className="absolute top-1 right-1 p-1 rounded-full bg-black/70 text-white hover:bg-rose-600 transition-colors"
+                      className="absolute top-1 right-1 p-1 rounded-full bg-overlay-dark text-fg-primary hover:bg-status-danger-solid transition-colors"
                       title={t('feedback.send.removeImage')}
                     >
                       <X size={14} />
@@ -704,7 +704,7 @@ export default function SendFeedbackPage() {
                 ))}
 
                 {images.length < 3 && (
-                  <label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border-2 border-dashed border-white/15 hover:border-[var(--rogym-teal)]/50 bg-white/[0.02] hover:bg-[var(--rogym-teal)]/[0.03] cursor-pointer transition-all text-slate-400 hover:text-[var(--rogym-teal)] p-2">
+                  <label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border-2 border-dashed border-border-default hover:border-action-accent bg-surface-card hover:bg-surface-elevated cursor-pointer transition-all text-fg-muted hover:text-action-accent p-2">
                     <ImagePlus size={22} className="mb-1 shrink-0" />
                     <span className="text-xs font-medium text-center px-1 truncate max-w-full">
                       {t('feedback.send.uploadAdd', 'Thêm ảnh')}
@@ -722,14 +722,14 @@ export default function SendFeedbackPage() {
             </FormField>
 
             {/* 7. Anonymous Toggle with RoGym Switch */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-white/[0.02]">
+            <div className="p-3.5 rounded-xl border border-border-default bg-surface-card">
               <Switch
                 id="anonymousSwitch"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
                 label={
-                  <span className="flex items-center gap-1.5 font-semibold text-white text-sm">
-                    <EyeOff size={15} className="text-slate-400 shrink-0" />
+                  <span className="flex items-center gap-1.5 font-semibold text-fg-primary text-sm">
+                    <EyeOff size={15} className="text-fg-muted shrink-0" />
                     {t('feedback.send.anonymousLabel')}
                   </span>
                 }

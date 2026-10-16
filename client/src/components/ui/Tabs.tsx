@@ -218,8 +218,9 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         tabs[0]?.click()
       } else if (e.key === 'End') {
         e.preventDefault()
-        tabs[tabs.length - 1]?.focus()
-        tabs[tabs.length - 1]?.click()
+        const lastTab = tabs.at(-1)
+        lastTab?.focus()
+        lastTab?.click()
       }
     }
 

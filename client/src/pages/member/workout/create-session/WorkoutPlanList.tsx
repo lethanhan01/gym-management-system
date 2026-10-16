@@ -62,21 +62,21 @@ function WorkoutPlanCard({
                 {assignment.plan?.name ?? plan?.name ?? '—'}
               </CardTitle>
             </div>
-            {plan?.description && <p className="mt-1 text-xs rogym-sx-5e5c39ab">{plan.description}</p>}
-            <div className="mt-2 flex gap-3 text-xs rogym-sx-5e5c39ab">
+            {plan?.description && <p className="mt-1 text-xs text-fg-muted">{plan.description}</p>}
+            <div className="mt-2 flex gap-3 text-xs text-fg-muted">
               <span>
-                <span className="font-semibold text-white">{totalDays}</span> {t('workout.createSession.unitDays')}
+                <span className="font-semibold text-fg-primary">{totalDays}</span> {t('workout.createSession.unitDays')}
               </span>
               {totalExercises > 0 && (
                 <span>
-                  <span className="font-semibold text-white">{totalExercises}</span>{' '}
+                  <span className="font-semibold text-fg-primary">{totalExercises}</span>{' '}
                   {t('workout.createSession.unitExercises')}
                 </span>
               )}
               {avgMinPerDay > 0 && (
                 <span className="flex items-center gap-1">
                   <Clock size={11} />
-                  <span className="font-semibold text-white">{avgMinPerDay}</span>{' '}
+                  <span className="font-semibold text-fg-primary">{avgMinPerDay}</span>{' '}
                   {t('workout.createSession.unitMinPerDay')}
                 </span>
               )}
@@ -88,7 +88,7 @@ function WorkoutPlanCard({
           variant="plain"
           size="compact"
           type="button"
-          className="rogym-text-link rogym-text-link--accent mt-3 flex items-center gap-1 text-xs"
+          className="text-action-accent hover:underline mt-3 flex items-center gap-1 text-xs"
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
@@ -97,23 +97,23 @@ function WorkoutPlanCard({
       </div>
 
       {expanded && plan?.days && (
-        <div className="rogym-sx-8553bf9e">
+        <div className="border-t border-border-subtle/50">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
               <div
                 key={day.planDayId}
-                className="flex items-center justify-between gap-3 px-5 py-3 rogym-sx-6720cca7"
+                className="flex items-center justify-between gap-3 px-5 py-3 border-b border-border-subtle/40 last:border-b-0"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="break-words text-sm font-medium text-white">{day.name}</p>
-                  <p className="text-xs rogym-sx-5e5c39ab">
+                  <p className="break-words text-sm font-medium text-fg-primary">{day.name}</p>
+                  <p className="text-xs text-fg-muted">
                     {day.exercises?.length ?? 0} {t('workout.createSession.unitExercises')}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Button
-                    variant="outline-white"
+                    variant="secondary"
                     size="sm"
                     onClick={() => onEditDay(day, assignment)}
                     aria-label={t('workout.createSession.buttonEditDay', { name: day.name })}

@@ -224,21 +224,21 @@ export function BookPtSessionModal({
       <div className="space-y-4 sm:space-y-5">
         {/* Trainer & Quota Bar */}
         {availability?.trainer ? (
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--rogym-accent)]/15 text-[var(--rogym-accent)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-action-accent/15 text-action-accent">
                 <User size={20} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-white/50">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
                   {t('workout.schedule.fieldTrainer')}
                 </p>
-                <p className="truncate text-sm font-bold text-white">
+                <p className="truncate text-sm font-bold text-fg-primary">
                   {availability.trainer.fullName}
                 </p>
               </div>
             </div>
-            <div className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-white/80">
+            <div className="rounded-lg border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs font-medium text-fg-secondary">
               {t('workout.schedule.booking.activeQuota', { count: scheduledCount })}
             </div>
           </div>
@@ -251,10 +251,10 @@ export function BookPtSessionModal({
 
         {/* Subscription Without PT Warning */}
         {isNoPtBenefit && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 sm:p-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-danger-border bg-status-danger-subtle p-3.5 sm:p-4">
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />
-              <p className="text-xs sm:text-sm font-medium text-rose-300 leading-relaxed">
+              <AlertCircle className="h-5 w-5 shrink-0 text-status-danger-fg mt-0.5" />
+              <p className="text-xs sm:text-sm font-medium text-status-danger-fg leading-relaxed">
                 {t('workout.schedule.booking.noPtBenefitWarning')}
               </p>
             </div>
@@ -274,8 +274,8 @@ export function BookPtSessionModal({
 
         {/* Inactive Subscription Warning */}
         {isNoActiveSubscription && !isNoPtBenefit && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 sm:p-4">
-            <p className="text-xs sm:text-sm font-medium text-amber-300">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
+            <p className="text-xs sm:text-sm font-medium text-status-warning-fg">
               {t('workout.schedule.booking.noSubscriptionWarning')}
             </p>
             <Button
@@ -294,10 +294,10 @@ export function BookPtSessionModal({
 
         {/* No Active Plan Warning */}
         {isNoActivePlan && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 sm:p-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
             <div className="flex items-start gap-2.5">
-              <CalendarDays className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
-              <p className="text-xs sm:text-sm font-medium text-amber-300 leading-relaxed">
+              <CalendarDays className="h-5 w-5 shrink-0 text-status-warning-fg mt-0.5" />
+              <p className="text-xs sm:text-sm font-medium text-status-warning-fg leading-relaxed">
                 {t('workout.schedule.booking.noActivePlanWarning')}
               </p>
             </div>
@@ -326,7 +326,7 @@ export function BookPtSessionModal({
         {/* Horizontal 7-day Date Picker */}
         {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && (
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-white/60">
+            <label className="text-xs font-bold uppercase tracking-wider text-fg-secondary">
               {t('workout.schedule.booking.selectDate')}
             </label>
             <div className="flex gap-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar -mx-1 px-1">
@@ -348,14 +348,14 @@ export function BookPtSessionModal({
                     type="button"
                     onClick={() => setSelectedDate(dateStr)}
                     className={`flex min-w-[68px] flex-1 shrink-0 flex-col items-center justify-center rounded-xl py-2 px-2 text-center transition-all ${isSelected
-                        ? 'border border-[var(--rogym-accent)] bg-[var(--rogym-accent)]/15 text-white shadow-xs'
-                        : 'border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/20 hover:bg-white/[0.06]'
+                        ? 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-xs'
+                        : 'border border-border-subtle bg-bg-surface text-fg-secondary hover:border-border-default hover:bg-bg-elevated'
                       }`}
                   >
-                    <span className="text-[11px] font-medium capitalize text-white/60 whitespace-nowrap">
+                    <span className="text-[11px] font-medium capitalize text-fg-muted whitespace-nowrap">
                       {dayName}
                     </span>
-                    <span className={`mt-0.5 text-sm font-bold whitespace-nowrap ${isSelected ? 'text-[var(--rogym-accent)]' : 'text-white'}`}>
+                    <span className={`mt-0.5 text-sm font-bold whitespace-nowrap ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
                       {dayNum}
                     </span>
                   </Button>
@@ -369,11 +369,11 @@ export function BookPtSessionModal({
         {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-fg-muted">
                 {t('workout.schedule.booking.selectSlot')}
               </label>
               {loadingAvailability && (
-                <span className="flex items-center gap-1.5 text-xs text-white/50">
+                <span className="flex items-center gap-1.5 text-xs text-fg-muted">
                   <Loader2 className="animate-spin" size={14} />
                   {t('workout.myPlan.buttonProcessing')}
                 </span>
@@ -408,27 +408,27 @@ export function BookPtSessionModal({
                       disabled={!slot.available || scheduledCount >= 3}
                       onClick={() => setSelectedSlot(slot)}
                       className={`relative flex flex-col items-center justify-center rounded-xl p-2.5 text-center transition-all ${isSelected
-                          ? 'border border-[var(--rogym-accent)] bg-[var(--rogym-accent)]/20 text-white shadow-md'
+                          ? 'border border-action-accent bg-action-accent/20 text-fg-primary shadow-md'
                           : slot.available && scheduledCount < 3
-                            ? 'border border-white/10 bg-white/[0.02] text-white hover:border-[var(--rogym-accent)]/40 hover:bg-white/[0.05]'
-                            : 'cursor-not-allowed border border-white/5 bg-white/[0.01] text-white/25 opacity-50'
+                            ? 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
+                            : 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/40 opacity-50'
                         }`}
                     >
                       <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold whitespace-nowrap">
-                        <Clock size={12} className={isSelected ? 'text-[var(--rogym-accent)]' : 'text-white/40'} />
+                        <Clock size={12} className={isSelected ? 'text-action-accent' : 'text-fg-muted'} />
                         <span>
                           {startTimeFmt} - {endTimeFmt}
                         </span>
                       </div>
                       <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium whitespace-nowrap">
                         {slot.available ? (
-                          <span className={isSelected ? 'font-bold text-[var(--rogym-accent)]' : 'text-emerald-400'}>
+                          <span className={isSelected ? 'font-bold text-action-accent' : 'text-status-success-fg'}>
                             {t('workout.schedule.booking.slotAvailable')}
                           </span>
                         ) : slot.reason === 'PAST_TIME' ? (
-                          <span className="text-white/30">{t('workout.schedule.booking.slotPast')}</span>
+                          <span className="text-fg-muted">{t('workout.schedule.booking.slotPast')}</span>
                         ) : (
-                          <span className="text-rose-400/80">{t('workout.schedule.booking.slotOccupied')}</span>
+                          <span className="text-status-danger-fg">{t('workout.schedule.booking.slotOccupied')}</span>
                         )}
                       </span>
                     </Button>
@@ -436,7 +436,7 @@ export function BookPtSessionModal({
                 })}
               </div>
             ) : (
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-center text-sm text-white/50">
+              <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center text-sm text-fg-muted">
                 {t('workout.schedule.noUpcoming')}
               </div>
             )}
@@ -445,20 +445,20 @@ export function BookPtSessionModal({
 
         {/* Required Workout Plan Day Selection */}
         {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && planBookingData?.hasActivePlan && (
-          <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/[0.02] p-3 sm:p-3.5">
+          <div className="space-y-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
-                <Dumbbell size={14} className="text-[var(--rogym-accent)]" />
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-fg-secondary">
+                <Dumbbell size={14} className="text-action-accent" />
                 <span>{t('workout.schedule.booking.workoutPlanRequired')}</span>
-                <span className="text-rose-400 font-bold">*</span>
+                <span className="text-status-danger-fg font-bold">*</span>
               </div>
               {planBookingData.planName && (
-                <span className="truncate max-w-[220px] rounded-md border border-[var(--rogym-accent)]/20 bg-[var(--rogym-accent)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--rogym-accent)]">
+                <span className="truncate max-w-[220px] rounded-md border border-action-accent/20 bg-action-accent/10 px-2 py-0.5 text-[11px] font-semibold text-action-accent">
                   {planBookingData.planName}
                 </span>
               )}
             </div>
-            <p className="text-xs text-white/50">
+            <p className="text-xs text-fg-muted">
               {t('workout.schedule.booking.workoutPlanRequiredDesc')}
             </p>
 
@@ -486,26 +486,26 @@ export function BookPtSessionModal({
                       onClick={() => setSelectedPlanDayId(day.planDayId)}
                       className={`relative flex flex-col justify-between rounded-xl p-3 text-left transition-all ${
                         isSelected
-                          ? 'border border-[var(--rogym-accent)] bg-[var(--rogym-accent)]/15 text-white shadow-md ring-1 ring-[var(--rogym-accent)]'
+                          ? 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-md ring-1 ring-action-accent'
                           : isAvailable
-                            ? 'border border-white/10 bg-white/[0.02] text-white hover:border-[var(--rogym-accent)]/40 hover:bg-white/[0.05]'
+                            ? 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
                             : isCompleted
-                              ? 'cursor-not-allowed border border-white/5 bg-white/[0.01] text-white/40 opacity-60'
-                              : 'cursor-not-allowed border border-amber-500/20 bg-amber-500/[0.03] text-white/50 opacity-75'
+                              ? 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/60 opacity-60'
+                              : 'cursor-not-allowed border border-status-warning-border/50 bg-status-warning-subtle/30 text-fg-muted opacity-75'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`text-sm font-semibold truncate ${isSelected ? 'text-[var(--rogym-accent)]' : 'text-white'}`}>
+                        <span className={`text-sm font-semibold truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
                           {day.name || t('workout.schedule.dayWeek', { day: day.dayNumber, week: day.weekNumber })}
                         </span>
                         {isCompleted && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-400">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-success-border/50 bg-status-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-success-fg">
                             <CheckCircle2 size={11} />
                             {t('workout.schedule.booking.dayStatusCompleted')}
                           </span>
                         )}
                         {isScheduled && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-warning-border/50 bg-status-warning-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-warning-fg">
                             <Clock size={11} />
                             {t('workout.schedule.booking.dayStatusScheduled')}
                           </span>
@@ -513,20 +513,20 @@ export function BookPtSessionModal({
                         {isAvailable && (
                           <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
                             isSelected
-                              ? 'border-[var(--rogym-accent)]/40 bg-[var(--rogym-accent)]/20 text-[var(--rogym-accent)] font-bold'
-                              : 'border-sky-500/20 bg-sky-500/10 text-sky-400'
+                              ? 'border-action-accent/40 bg-action-accent/20 text-action-accent font-bold'
+                              : 'border-status-info-border bg-status-info-subtle text-status-info-fg'
                           }`}>
                             {t('workout.schedule.booking.dayStatusAvailable')}
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-2 flex items-center justify-between text-xs text-white/50">
+                      <div className="mt-2 flex items-center justify-between text-xs text-fg-muted">
                         <span>
                           {t('workout.schedule.booking.dayExercisesCount', { count: day.exerciseCount })}
                         </span>
                         {day.notes && (
-                          <span className="truncate max-w-[130px] italic text-white/40 text-[11px]">
+                          <span className="truncate max-w-[130px] italic text-fg-muted/70 text-[11px]">
                             {day.notes}
                           </span>
                         )}

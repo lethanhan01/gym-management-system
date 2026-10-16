@@ -46,12 +46,12 @@ export default function VerifyEmailPage() {
     <AuthShell backTo="/member/register" backLabel={t("verifyEmail.backLabel")}>
       <Form onSubmit={handleSubmit} noValidate aria-label={t("verifyEmail.title", "Xác thực email")} className="flex flex-col gap-6">
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center rogym-sx-cd8c4f95">
-            <Mail size={24} className="rogym-text-accent" strokeWidth={1.5} />
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-action-accent-soft border border-line-accent-subtle">
+            <Mail size={24} className="text-action-accent" strokeWidth={1.5} />
           </div>
           <div>
-            <h1 className="rogym-sx-4d6285f7">{t("verifyEmail.title")}</h1>
-            <p className="rogym-sx-a29e4e5b">{t("verifyEmail.subtitle")}</p>
+            <h1 className="font-heading text-xl md:text-2xl font-bold text-fg-primary leading-tight mb-1.5">{t("verifyEmail.title")}</h1>
+            <p className="font-body text-sm text-fg-muted leading-relaxed">{t("verifyEmail.subtitle")}</p>
             {email && <p className="rogym-verify-email">{email}</p>}
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function VerifyEmailPage() {
         {error && <ErrorMsg message={error} />}
         <BtnPrimary type="submit" disabled={!isFull || loading}>{loading ? t("verifyEmail.submitting") : t("verifyEmail.submit")}</BtnPrimary>
         <div className="flex items-center justify-center gap-1.5">
-          <span className="rogym-sx-a3c9452a">{t("verifyEmail.noCode")} </span>
+          <span className="font-body text-xs text-fg-disabled">{t("verifyEmail.noCode")} </span>
           <ResendOtpButton onResend={handleResend} />
         </div>
       </Form>

@@ -69,14 +69,14 @@ function SetComparison({ set }: Readonly<{ set: WorkoutLogSet }>) {
 
   return (
     <div
-      className="grid gap-2 py-2 text-xs rogym-sx-8dfe0cf6"
+      className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 py-2 text-xs border-b border-border-subtle/40 text-fg-secondary"
     >
-      <span className="rogym-sx-5e5c39ab">{set.setNumber}</span>
+      <span className="text-fg-muted">{set.setNumber}</span>
       <span>{targetVal}</span>
-      <span className={set.completed ? 'rogym-text-green' : ''}>{actualVal}</span>
+      <span className={set.completed ? 'text-status-success-fg' : ''}>{actualVal}</span>
       <span>{targetKg}</span>
-      <span className={set.completed ? 'rogym-text-green' : ''}>{actualKg}</span>
-      <span className={set.completed ? 'rogym-text-green' : 'text-red-500'}>{set.completed ? '✓' : '✗'}</span>
+      <span className={set.completed ? 'text-status-success-fg' : ''}>{actualKg}</span>
+      <span className={set.completed ? 'text-status-success-fg' : 'text-status-danger-fg'}>{set.completed ? '✓' : '✗'}</span>
     </div>
   )
 }
@@ -195,8 +195,8 @@ export default function WorkoutHistoryPage() {
         </section>
 
         {/* Filter */}
-        <div className="flex items-center gap-3 rogym-sx-58e694fd">
-          <label className="text-sm font-medium rogym-sx-d88f932f">
+        <div className="flex items-center gap-3 bg-bg-surface border border-action-accent/10 rounded-2xl p-4 sm:px-5 sm:py-4">
+          <label className="text-sm font-medium text-fg-secondary">
             {t('workout.history.filterLabel')}
           </label>
           <Select value={filterMonth} onValueChange={setFilterMonth} className="min-w-[160px]">
@@ -248,25 +248,25 @@ export default function WorkoutHistoryPage() {
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl rogym-sx-252b3c13"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-action-accent/10 text-action-accent"
                       >
                         <Dumbbell size={18} />
                       </div>
                       <div>
-                        <p className="font-semibold text-white">{log.planDay?.name ?? t('workout.history.defaultSessionName')}</p>
-                        <p className="text-xs rogym-sx-5e5c39ab">
+                        <p className="font-semibold text-fg-primary">{log.planDay?.name ?? t('workout.history.defaultSessionName')}</p>
+                        <p className="text-xs text-fg-muted">
                           {fmtDate(log.loggedAt)}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <p className="text-xs font-medium text-white">
+                        <p className="text-xs font-medium text-fg-primary">
                           {done}/{total} set
                         </p>
                         <MiniProgressBar done={done} total={total} />
                       </div>
-                      <span className="rogym-sx-5e5c39ab">
+                      <span className="text-fg-muted">
                         {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                       </span>
                     </div>
@@ -275,19 +275,19 @@ export default function WorkoutHistoryPage() {
                   {/* Detail */}
                   {expanded && (
                     <div
-                      className="px-4 pb-4 rogym-sx-8553bf9e"
+                      className="px-4 pb-4 border-t border-border-subtle/50"
                     >
                       {exercises.length === 0 ? (
-                        <p className="py-3 text-sm rogym-sx-5e5c39ab">
+                        <p className="py-3 text-sm text-fg-muted">
                           {t('workout.history.noSetData')}
                         </p>
                       ) : (
                         exercises.map((group) => (
                           <div key={group.name} className="mt-4">
-                            <p className="mb-2 text-sm font-semibold text-white">{group.name}</p>
+                            <p className="mb-2 text-sm font-semibold text-fg-primary">{group.name}</p>
                             {/* Column headers */}
                             <div
-                              className="grid gap-2 pb-1 text-xs font-medium uppercase rogym-sx-55da34ac"
+                              className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 pb-1 text-xs font-medium uppercase border-b border-border-subtle/50 text-fg-muted tracking-wider"
                             >
                               <span>#</span>
                               <span>Target</span>
@@ -303,7 +303,7 @@ export default function WorkoutHistoryPage() {
                         ))
                       )}
                       {log.notes && (
-                        <p className="mt-3 text-xs rogym-sx-5e5c39ab">
+                        <p className="mt-3 text-xs text-fg-muted">
                           {t('workout.history.notes', { notes: log.notes })}
                         </p>
                       )}

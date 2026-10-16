@@ -88,33 +88,33 @@ function PlanCard({
   }
 
   return (
-    <Card variant="compact" className={cn('p-5', isPT ? 'is-trainer-plan border-[var(--rogym-green)]/20' : '')}>
+    <Card variant="compact" className={cn('p-5', isPT ? 'border-status-success-border/40' : '')}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-col items-start gap-2">
             <Badge tone={isPT ? 'success' : 'accent'} size="xs">
               {isPT ? t('workout.myPlan.sourceTrainer') : t('workout.myPlan.sourcePersonal')}
             </Badge>
-            <h3 className="break-words font-bold text-white">
+            <h3 className="break-words font-bold text-fg-primary">
               {assignment.plan?.name ?? plan?.name ?? '—'}
             </h3>
           </div>
           {plan?.description && (
-            <p className="mt-1 text-xs rogym-sx-5e5c39ab">{plan.description}</p>
+            <p className="mt-1 text-xs text-fg-muted">{plan.description}</p>
           )}
-          <div className="mt-2 flex gap-3 text-xs rogym-sx-5e5c39ab">
+          <div className="mt-2 flex gap-3 text-xs text-fg-muted">
             <span>
-              <span className="font-semibold text-white">{totalDays}</span> {t('workout.myPlan.unitDays')}
+              <span className="font-semibold text-fg-primary">{totalDays}</span> {t('workout.myPlan.unitDays')}
             </span>
             {totalExercises > 0 && (
               <span>
-                <span className="font-semibold text-white">{totalExercises}</span> {t('workout.myPlan.unitExercises')}
+                <span className="font-semibold text-fg-primary">{totalExercises}</span> {t('workout.myPlan.unitExercises')}
               </span>
             )}
             {avgMinPerDay > 0 && (
               <span className="flex items-center gap-1">
                 <Clock size={11} />
-                <span className="font-semibold text-white">{avgMinPerDay}</span> {t('workout.myPlan.unitMinPerDay')}
+                <span className="font-semibold text-fg-primary">{avgMinPerDay}</span> {t('workout.myPlan.unitMinPerDay')}
               </span>
             )}
           </div>
@@ -156,18 +156,18 @@ function PlanCard({
       </div>
 
       {assignment.progress && (
-        <div className="mt-4 rounded-xl border border-white/5 bg-white/[0.03] p-3.5">
+        <div className="mt-4 rounded-xl border border-border-subtle/50 bg-bg-surface p-3.5">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-medium text-white/80">{t('workout.myPlan.progressLabel')}</span>
-            <span className="font-bold text-[var(--rogym-green)]">{assignment.progress.percentage}%</span>
+            <span className="font-medium text-fg-secondary">{t('workout.myPlan.progressLabel')}</span>
+            <span className="font-bold text-status-success-fg">{assignment.progress.percentage}%</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-bg-elevated">
             <div
-              className="h-full rounded-full bg-[var(--rogym-green)] transition-all duration-500"
+              className="h-full rounded-full bg-status-success-solid transition-all duration-500"
               style={{ width: `${Math.min(100, Math.max(0, assignment.progress.percentage))}%` }}
             />
           </div>
-          <div className="mt-2 flex items-center justify-between text-[11px] rogym-text-dim">
+          <div className="mt-2 flex items-center justify-between text-[11px] text-fg-muted">
             <span>
               {t('workout.myPlan.progressSets', {
                 completed: assignment.progress.completedSets,
@@ -195,17 +195,17 @@ function PlanCard({
       </Button>
 
       {expanded && plan?.days && (
-        <div className="rogym-sx-8553bf9e mt-3">
+        <div className="border-t border-border-subtle/50 mt-3">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
               <div
                 key={day.planDayId}
-                className="flex items-center justify-between gap-3 px-3 py-3 rogym-sx-6720cca7"
+                className="flex items-center justify-between gap-3 px-3 py-3 border-b border-border-subtle/40 last:border-b-0"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="break-words text-sm font-medium text-white">{day.name}</p>
-                  <p className="text-xs rogym-sx-5e5c39ab">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</p>
+                  <p className="break-words text-sm font-medium text-fg-primary">{day.name}</p>
+                  <p className="text-xs text-fg-muted">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</p>
                 </div>
                 <Button
                   variant="icon"
@@ -229,7 +229,7 @@ function PlanCard({
           onClose={() => setDetailDay(null)}
         >
           <div>
-            <p className="mb-4 text-xs rogym-text-secondary">
+            <p className="mb-4 text-xs text-fg-secondary">
               {t('workout.myPlan.exerciseCount', { count: detailDay.exercises?.length ?? 0 })}
             </p>
             <div className="space-y-2">
@@ -240,16 +240,16 @@ function PlanCard({
                   return (
                     <div
                       key={ex.planExerciseId}
-                      className="flex items-center gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 border border-border-subtle/40 opacity-75"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold rogym-sx-252b3c13">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold bg-action-accent/10 text-action-accent">
                         {i + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-white">
+                        <p className="truncate text-sm font-semibold text-fg-primary">
                           {ex.exercise?.name ?? t('workout.myPlan.exerciseFallback')}
                         </p>
-                        <p className="mt-0.5 text-xs rogym-sx-5e5c39ab">
+                        <p className="mt-0.5 text-xs text-fg-muted">
                           {ex.targetSets} sets ·{' '}
                           {isCardio
                             ? `${ex.targetDurationSec ?? 0} ${t('workout.myPlan.unitSeconds')}`
@@ -338,24 +338,24 @@ function SavedPlanCard({
                   ? t('workout.myPlan.savedPlanDraft')
                   : t('workout.myPlan.savedPlanPaused')}
             </Badge>
-            <h3 className="break-words font-bold text-white">{plan.name}</h3>
+            <h3 className="break-words font-bold text-fg-primary">{plan.name}</h3>
           </div>
           {plan.description && (
-            <p className="mt-1 text-xs rogym-sx-5e5c39ab">{plan.description}</p>
+            <p className="mt-1 text-xs text-fg-muted">{plan.description}</p>
           )}
-          <div className="mt-2 flex gap-3 text-xs rogym-sx-5e5c39ab">
+          <div className="mt-2 flex gap-3 text-xs text-fg-muted">
             <span>
-              <span className="font-semibold text-white">{totalDays}</span> {t('workout.myPlan.unitDays')}
+              <span className="font-semibold text-fg-primary">{totalDays}</span> {t('workout.myPlan.unitDays')}
             </span>
             {totalExercises > 0 && (
               <span>
-                <span className="font-semibold text-white">{totalExercises}</span> {t('workout.myPlan.unitExercises')}
+                <span className="font-semibold text-fg-primary">{totalExercises}</span> {t('workout.myPlan.unitExercises')}
               </span>
             )}
             {avgMinPerDay > 0 && (
               <span className="flex items-center gap-1">
                 <Clock size={11} />
-                <span className="font-semibold text-white">{avgMinPerDay}</span> {t('workout.myPlan.unitMinPerDay')}
+                <span className="font-semibold text-fg-primary">{avgMinPerDay}</span> {t('workout.myPlan.unitMinPerDay')}
               </span>
             )}
           </div>
@@ -373,7 +373,7 @@ function SavedPlanCard({
           )}
           {isArchived ? (
             <Button
-              variant="outline-white"
+              variant="secondary"
               size="xs"
               leftIcon={<Eye size={13} />}
               onClick={() => navigate(`/member/workout/builder/${plan.planId}`)}
@@ -414,24 +414,24 @@ function SavedPlanCard({
       </Button>
 
       {expanded && plan.days && (
-        <div className="rogym-sx-8553bf9e mt-3">
+        <div className="border-t border-border-subtle/50 mt-3">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
-              <div key={day.planDayId} className="px-3 py-3 rogym-sx-6720cca7">
-                <p className="text-sm font-medium text-white">{day.name}</p>
-                <p className="text-xs rogym-sx-5e5c39ab">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</p>
+              <div key={day.planDayId} className="px-3 py-3 border-b border-border-subtle/40 last:border-b-0">
+                <p className="text-sm font-medium text-fg-primary">{day.name}</p>
+                <p className="text-xs text-fg-muted">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</p>
                 {[...(day.exercises ?? [])]
                   .sort((a, b) => a.orderIndex - b.orderIndex)
                   .map((ex, i) => {
                     const isCardio = ex.exercise?.bodyPart?.name?.toLowerCase() === 'cardio'
                     return (
                       <div key={ex.planExerciseId} className="mt-1 flex items-center gap-2 py-1">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold rogym-sx-252b3c13">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold bg-action-accent/10 text-action-accent">
                           {i + 1}
                         </span>
-                        <span className="text-sm text-white">{ex.exercise?.name ?? '—'}</span>
-                        <span className="text-xs rogym-sx-5e5c39ab">
+                        <span className="text-sm text-fg-primary">{ex.exercise?.name ?? '—'}</span>
+                        <span className="text-xs text-fg-muted">
                           {ex.targetSets}×
                           {isCardio
                             ? `${ex.targetDurationSec ?? 0}s`
@@ -615,12 +615,12 @@ export default function MyPlanPage() {
           {/* PT assigned */}
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <ClipboardList size={16} className="rogym-sx-b2fbf853" />
-              <h2 className="text-sm font-bold text-white">{t('workout.myPlan.sectionPtPlans')}</h2>
-              <span className="text-xs rogym-sx-5e5c39ab">({ptPlans.length})</span>
+              <ClipboardList size={16} className="text-action-primary" />
+              <h2 className="text-sm font-bold text-fg-primary">{t('workout.myPlan.sectionPtPlans')}</h2>
+              <span className="text-xs text-fg-muted">({ptPlans.length})</span>
             </div>
             {ptPlans.length === 0 ? (
-              <div className="rounded-[16px] p-5 text-center text-sm rogym-sx-0e44a235">
+              <div className="rounded-2xl p-5 text-center text-sm bg-bg-surface border border-border-subtle/50 text-fg-muted">
                 {t('workout.myPlan.noPtPlans')}
               </div>
             ) : (
@@ -642,15 +642,15 @@ export default function MyPlanPage() {
           {/* Self built */}
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <List size={16} className="rogym-sx-f27dac31" />
-              <h2 className="text-sm font-bold text-white">{t('workout.myPlan.sectionPersonalPlans')}</h2>
-              <span className="text-xs rogym-sx-5e5c39ab">
+              <List size={16} className="text-action-accent" />
+              <h2 className="text-sm font-bold text-fg-primary">{t('workout.myPlan.sectionPersonalPlans')}</h2>
+              <span className="text-xs text-fg-muted">
                 ({selfPlans.length + savedPlans.length})
               </span>
             </div>
 
             {selfPlans.length === 0 && savedPlans.length === 0 ? (
-              <div className="rounded-[16px] p-5 text-center text-sm rogym-sx-0e44a235">
+              <div className="rounded-2xl p-5 text-center text-sm bg-bg-surface border border-border-subtle/50 text-fg-muted">
                 {t('workout.myPlan.noPersonalPlans')}
                 <Button
                   variant="primary"
@@ -688,7 +688,7 @@ export default function MyPlanPage() {
                 ))}
 
                 {applyingPlan && (
-                  <p className="text-center text-xs rogym-sx-5e5c39ab">{t('workout.myPlan.applying')}</p>
+                  <p className="text-center text-xs text-fg-muted">{t('workout.myPlan.applying')}</p>
                 )}
               </div>
             )}

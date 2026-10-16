@@ -124,7 +124,7 @@
 - [x] P5-07 Chuẩn hóa `date-picker.css`, `utilities.css`, `reset.css` (khử sạch 100% HEX trong 13/13 file CSS components)
 - [x] P5-07b Lộ trình giải thể `generated.css` (khóa trần 240 class rogym-sx-*, sẵn sàng chuyển sang Nhóm 2)
 - [x] P5-08 `components/ui` + `shared` + `layouts` (63 files: hoàn tất P5-08a 49 UI Primitives & P5-08b 14 Shared/Layouts, tiêu biến hoàn toàn 14 selector rogym-sx-*, hạ trần ratchet xuống 225 class)
-- [ ] P5-09 `pages/member` (chia 5 đợt Batch a→e: components/reg, tiện ích, tương tác/gói, workout, Dashboard)
+- [~] P5-09 `pages/member` (hoàn tất P5-09a, P5-09b, P5-09c, P5-09d: 31 tệp, sạch 100% raw palette, tiêu biến sạch 133 class rogym-sx-*, khử sạch HEX cứng; chỉ còn P5-09e Member Dashboard)
 - [ ] P5-10 `pages/trainer`
 - [ ] P5-11 `pages/staff`
 - [ ] P5-12 `pages/owner` (xử lý triệt để 31 HEX ở Recharts/reports)

@@ -139,75 +139,36 @@
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 2
   },
-  "src/pages/member/chat/MemberChatPage.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 3,
-    "NO_RAW_TAILWIND_PALETTE": 2
-  },
   "src/pages/member/check-in/CheckInPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/ChooseTrainerPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 2
-  },
-  "src/pages/member/components/TrainerReviewsModal.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/DashboardPage.tsx": {
     "NO_RAW_TAILWIND_PALETTE": 1
   },
-  "src/pages/member/feedback/MyFeedbackPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 16
-  },
-  "src/pages/member/feedback/SendFeedbackPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 9
-  },
   "src/pages/member/ProfilePage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/pages/member/subscription/CurrentPackagePage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 7
-  },
-  "src/pages/member/subscription/PackageHistoryPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
+  "src/pages/member/register/RegisterSuccessPage.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/workout/BookPtSessionModal.tsx": {
-    "NO_MAGIC_DIMENSIONS": 3,
-    "NO_PRIMITIVE_IN_COMPONENT": 13,
-    "NO_RAW_TAILWIND_PALETTE": 10
-  },
-  "src/pages/member/workout/CancelPtBookingModal.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/pages/member/workout/create-session/WorkoutFocusModal.tsx": {
     "NO_INLINE_STYLE": 3,
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 12
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/pages/member/workout/ExercisesPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
   "src/pages/member/workout/MyPlanPage.tsx": {
     "NO_INLINE_STYLE": 1
   },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 4
-  },
-  "src/pages/member/workout/WorkoutHistoryPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
   "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 5
+    "NO_MAGIC_DIMENSIONS": 2
   },
   "src/pages/owner/DashboardPage.tsx": {
     "NO_RAW_TAILWIND_PALETTE": 1

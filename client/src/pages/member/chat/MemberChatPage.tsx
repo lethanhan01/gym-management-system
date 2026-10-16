@@ -160,14 +160,14 @@ export default function MemberChatPage() {
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 min-w-0">
-              <h2 className="text-sm sm:text-base font-bold text-white truncate">
+              <h2 className="text-sm sm:text-base font-bold text-fg-primary truncate">
                 {currentConversation.participant?.fullName || t('trainer', 'Huấn luyện viên')}
               </h2>
               <Badge tone="warning" size="xs" className="shrink-0">
                 {t('status.archived', 'Đã lưu trữ')}
               </Badge>
             </div>
-            <p className="text-xs text-[var(--rogym-text-secondary)] truncate">
+            <p className="text-xs text-fg-secondary truncate">
               {currentConversation.participant?.specialty || t('personalTrainer', 'Huấn luyện viên cá nhân')}
             </p>
           </div>
@@ -187,14 +187,14 @@ export default function MemberChatPage() {
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 min-w-0">
-              <h2 className="text-sm sm:text-base font-bold text-white truncate">
+              <h2 className="text-sm sm:text-base font-bold text-fg-primary truncate">
                 {currentConversation.participant?.fullName || t('trainer', 'Huấn luyện viên')}
               </h2>
               <Badge tone="success" size="xs" className="shrink-0">
                 {t('primaryTrainerBadge', 'HLV chính')}
               </Badge>
             </div>
-            <p className="text-xs text-[var(--rogym-text-secondary)] truncate">
+            <p className="text-xs text-fg-secondary truncate">
               {currentConversation.participant?.specialty || t('personalTrainer', 'Huấn luyện viên cá nhân')}
             </p>
           </div>
@@ -205,8 +205,8 @@ export default function MemberChatPage() {
     // Default header cho các trạng thái chưa đủ điều kiện
     return (
       <div className="flex items-center gap-2">
-        <Dumbbell size={20} className="text-[var(--rogym-teal)] shrink-0" />
-        <h2 className="text-base font-bold text-white truncate">
+        <Dumbbell size={20} className="text-action-accent shrink-0" />
+        <h2 className="text-base font-bold text-fg-primary truncate">
           {t('chatWithTrainer', 'Trao đổi với Huấn luyện viên')}
         </h2>
       </div>
@@ -268,9 +268,9 @@ export default function MemberChatPage() {
     if (memberChatEligibility === 'NO_ACTIVE_SUBSCRIPTION') {
       return (
         <div className="flex h-full items-center justify-center p-6">
-          <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-black/20 p-8 text-center shadow-xl backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-8 text-center shadow-xl backdrop-blur-sm">
             <EmptyState
-              icon={<CreditCard size={40} className="text-[var(--rogym-teal)]" />}
+              icon={<CreditCard size={40} className="text-action-accent" />}
               title={t('noActiveSubTitle', 'Bạn chưa có gói tập hoạt động')}
               description={t(
                 'noActiveSubDesc',
@@ -289,9 +289,9 @@ export default function MemberChatPage() {
     if (memberChatEligibility === 'NO_PT_PACKAGE') {
       return (
         <div className="flex h-full items-center justify-center p-6">
-          <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-black/20 p-8 text-center shadow-xl backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-8 text-center shadow-xl backdrop-blur-sm">
             <EmptyState
-              icon={<Award size={40} className="text-[var(--rogym-teal)]" />}
+              icon={<Award size={40} className="text-action-accent" />}
               title={t('noPtPackageTitle', 'Gói tập hiện tại không bao gồm Huấn luyện viên')}
               description={t(
                 'noPtPackageDesc',
@@ -310,9 +310,9 @@ export default function MemberChatPage() {
     if (memberChatEligibility === 'PT_NOT_SELECTED') {
       return (
         <div className="flex h-full items-center justify-center p-6">
-          <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-black/20 p-8 text-center shadow-xl backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-8 text-center shadow-xl backdrop-blur-sm">
             <EmptyState
-              icon={<Users size={40} className="text-[var(--rogym-teal)]" />}
+              icon={<Users size={40} className="text-action-accent" />}
               title={t('ptNotSelectedTitle', 'Bạn chưa chọn Huấn luyện viên cá nhân')}
               description={t(
                 'ptNotSelectedDesc',
@@ -349,7 +349,7 @@ export default function MemberChatPage() {
           />
 
           {currentConversation.status === 'active' && (
-            <div className="p-3 sm:p-4 border-t border-white/5 bg-[var(--rogym-bg-card)]">
+            <div className="p-3 sm:p-4 border-t border-border-default bg-surface-card">
               <ChatInput
                 conversationId={currentConversation.conversationId}
                 isUploading={isUploading}
@@ -383,9 +383,9 @@ export default function MemberChatPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full flex-col overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)]">
+    <div className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full flex-col overflow-hidden rounded-2xl border border-border-default bg-surface-card shadow-glass">
       {/* Header trang Chat */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6 sm:py-3.5 bg-[var(--rogym-bg-card)]/90 backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border-default px-4 py-3 sm:px-6 sm:py-3.5 bg-surface-card/90 backdrop-blur-md">
         {renderHeader()}
 
         {/* Các nút hành động Header */}
@@ -398,7 +398,7 @@ export default function MemberChatPage() {
                 size="compact"
                 type="button"
                 onClick={() => setActiveConversation(primaryConversation.conversationId)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 active:scale-95 transition-all shrink-0 p-0"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-action-accent hover:text-action-accent-hover hover:bg-action-primary/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('backToPrimaryTrainer', 'Về HLV chính')}
               >
                 <RotateCcw size={18} />
@@ -414,11 +414,11 @@ export default function MemberChatPage() {
                 size="compact"
                 type="button"
                 onClick={() => setIsHistoryDrawerOpen(true)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
                 aria-label={`${t('previousTrainers', 'HLV trước đây')} (${archivedConversations.length})`}
               >
                 <History size={18} />
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--rogym-teal)] text-[9px] font-bold text-black px-1 shadow-xs">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-accent text-[9px] font-bold text-fg-on-accent px-1 shadow-xs">
                   {archivedConversations.length}
                 </span>
               </Button>
@@ -433,7 +433,7 @@ export default function MemberChatPage() {
                 size="compact"
                 type="button"
                 onClick={() => setIsTrainerProfileOpen(true)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('viewTrainerProfile', 'Hồ sơ & đánh giá HLV')}
               >
                 <Eye size={16} />
@@ -445,7 +445,7 @@ export default function MemberChatPage() {
 
       {/* Thông báo nếu đang ở chế độ xem lịch sử HLV cũ */}
       {isViewingArchived && (
-        <div className="flex items-center justify-between border-b border-amber-500/20 bg-amber-500/10 px-4 py-2 text-xs text-amber-300">
+        <div className="flex items-center justify-between border-b border-status-warning-subtle bg-status-warning-subtle px-4 py-2 text-xs text-status-warning-fg">
           <span>
             {t('viewingArchivedNotice', {
               name: currentConversation?.participant?.fullName || t('trainer', 'Huấn luyện viên'),
@@ -458,7 +458,7 @@ export default function MemberChatPage() {
               size="compact"
               type="button"
               onClick={() => setActiveConversation(primaryConversation.conversationId)}
-              className="font-semibold underline hover:text-white ml-2 shrink-0 p-0 inline"
+              className="font-semibold underline hover:text-fg-primary ml-2 shrink-0 p-0 inline"
             >
               {t('backToPrimaryTrainer', 'Về HLV chính')}
             </Button>
@@ -474,12 +474,12 @@ export default function MemberChatPage() {
       {/* Drawer xem danh sách các HLV cũ trong quá khứ */}
       <Sheet open={isHistoryDrawerOpen} onOpenChange={setIsHistoryDrawerOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col">
-          <SheetHeader className="p-4 sm:p-6 border-b border-white/5">
-            <SheetTitle className="text-white flex items-center gap-2">
-              <History size={18} className="text-[var(--rogym-teal)]" />
+          <SheetHeader className="p-4 sm:p-6 border-b border-border-default">
+            <SheetTitle className="text-fg-primary flex items-center gap-2">
+              <History size={18} className="text-action-accent" />
               <span>{t('trainerHistoryTitle', 'Lịch sử Huấn luyện viên')}</span>
             </SheetTitle>
-            <SheetDescription className="text-xs text-[var(--rogym-text-secondary)]">
+            <SheetDescription className="text-xs text-fg-secondary">
               {t(
                 'trainerHistoryDesc',
                 'Xem lại lịch sử tin nhắn, bài tập và lời khuyên dinh dưỡng từ các Huấn luyện viên trước đây.'
@@ -504,8 +504,8 @@ export default function MemberChatPage() {
                   }}
                   className={`flex w-full items-center gap-3.5 rounded-xl p-3 text-left transition-all border ${
                     isSelected
-                      ? 'border-[var(--rogym-teal)]/40 bg-[var(--rogym-green)]/10 text-white'
-                      : 'border-white/5 bg-white/[0.02] hover:bg-white/5 text-[var(--rogym-text-secondary)]'
+                      ? 'border-action-accent/40 bg-action-primary/10 text-fg-primary'
+                      : 'border-border-default bg-surface-card hover:bg-surface-elevated text-fg-secondary'
                   }`}
                 >
                   <Avatar
@@ -515,20 +515,20 @@ export default function MemberChatPage() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-sm font-semibold text-white truncate">
+                      <h4 className="text-sm font-semibold text-fg-primary truncate">
                         {conv.participant?.fullName || t('trainer', 'Huấn luyện viên')}
                       </h4>
                       {lastDate && (
-                        <span className="text-[11px] text-[var(--rogym-text-dim)] shrink-0">
+                        <span className="text-[11px] text-fg-muted shrink-0">
                           {lastDate}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[var(--rogym-text-dim)] truncate mt-0.5">
+                    <p className="text-xs text-fg-muted truncate mt-0.5">
                       {conv.lastMessageContent || t('noRecentMessages', 'Không có tin nhắn gần đây')}
                     </p>
                   </div>
-                  <ChevronRight size={16} className="text-[var(--rogym-text-dim)] shrink-0" />
+                  <ChevronRight size={16} className="text-fg-muted shrink-0" />
                 </Button>
               )
             })}

@@ -180,7 +180,7 @@ export default function CheckInPage() {
 
       <main className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <Card as="article" variant="compact" padding="none" className="overflow-hidden">
-          <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden bg-black">
+          <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden bg-surface-base">
             <video
               ref={(el) => {
                 videoRef.current = el
@@ -192,19 +192,19 @@ export default function CheckInPage() {
               aria-label={t('qrCheckIn.cameraLabel')}
             />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-accent shadow-[0_0_0_999px_#00000059]" />
+              <div className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-accent shadow-[0_0_0_9999px_var(--primitive-black-overlay)]" />
             </div>
-            <div className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs font-semibold text-white">
+            <div className="absolute left-4 top-4 z-20 rounded-full border border-line-subtle bg-surface-overlay backdrop-blur-xs px-3 py-1 text-xs font-semibold text-fg-primary">
               {scanStatusLabel}
             </div>
 
             {scanState === 'starting' && (
               <div
                 data-testid="camera-starting-loader"
-                className="absolute inset-0 z-15 flex flex-col items-center justify-center gap-3 bg-black/60 backdrop-blur-xs text-white"
+                className="absolute inset-0 z-15 flex flex-col items-center justify-center gap-3 bg-surface-overlay backdrop-blur-xs text-fg-primary"
               >
-                <Loader2 className="h-8 w-8 animate-spin text-[var(--rogym-teal)]" />
-                <span className="text-xs font-medium text-[var(--rogym-text-secondary)]">
+                <Loader2 className="h-8 w-8 animate-spin text-action-accent" />
+                <span className="text-xs font-medium text-fg-secondary">
                   {t('qrCheckIn.statusStarting')}
                 </span>
               </div>
@@ -235,18 +235,18 @@ export default function CheckInPage() {
         <aside className="space-y-5">
           {lastLog && (
             <Card as="article" variant="compact" className="hidden border-primary/30 p-6 md:block">
-              <header className="mb-4 flex items-center gap-3 rogym-text-accent">
+              <header className="mb-4 flex items-center gap-3 text-action-accent">
                 <CheckCircle2 size={24} />
                 <span className="font-bold">{t('qrCheckIn.successTitle')}</span>
               </header>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between gap-4">
-                  <span className="rogym-text-dim">{t('qrCheckIn.member')}</span>
-                  <span className="text-right font-semibold text-white">{lastLog.memberName}</span>
+                  <span className="text-fg-dim">{t('qrCheckIn.member')}</span>
+                  <span className="text-right font-semibold text-fg-primary">{lastLog.memberName}</span>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <span className="rogym-text-dim">{t('qrCheckIn.checkedInAt')}</span>
-                  <span className="text-white">{formatTime(lastLog.startTime)}</span>
+                  <span className="text-fg-dim">{t('qrCheckIn.checkedInAt')}</span>
+                  <span className="text-fg-primary">{formatTime(lastLog.startTime)}</span>
                 </div>
               </div>
             </Card>
@@ -276,12 +276,12 @@ export default function CheckInPage() {
         >
           <div className="space-y-3 text-sm py-2">
             <div className="flex justify-between gap-4">
-              <span className="rogym-text-dim">{t('qrCheckIn.member')}</span>
-              <span className="text-right font-semibold text-white">{lastLog.memberName}</span>
+              <span className="text-fg-dim">{t('qrCheckIn.member')}</span>
+              <span className="text-right font-semibold text-fg-primary">{lastLog.memberName}</span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="rogym-text-dim">{t('qrCheckIn.checkedInAt')}</span>
-              <span className="text-white">{formatTime(lastLog.startTime)}</span>
+              <span className="text-fg-dim">{t('qrCheckIn.checkedInAt')}</span>
+              <span className="text-fg-primary">{formatTime(lastLog.startTime)}</span>
             </div>
           </div>
         </Modal>

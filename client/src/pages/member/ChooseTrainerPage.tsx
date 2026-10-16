@@ -50,7 +50,7 @@ export default function ChooseTrainerPage() {
     setSubmitting(true)
     try {
       await memberService.selfAssignTrainer(Number(targetId))
-      queryClient.invalidateQueries({ queryKey: queryKeys.trainers.all })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.trainers.all })
       navigate('/member', { replace: true })
     } catch {
       setSubmitError(t('chooseTrainer.submitError'))
@@ -90,40 +90,30 @@ export default function ChooseTrainerPage() {
     return list
   }, [trainers, searchQuery, sortBy, i18n.language])
 
-  return (
-    <Page>
-      <PageHeader
-        eyebrow={t('chooseTrainer.eyebrow')}
-        title={t('chooseTrainer.title')}
-        description={t('chooseTrainer.description')}
-        actions={
-          <Button
-            variant="outline-white"
-            size="sm"
-            leftIcon={<ArrowLeft size={14} />}
-            onClick={() => navigate('/member')}
-          >
-            {t('chooseTrainer.buttonBack')}
-          </Button>
-        }
-      />
-
-      {isLoading ? (
-        <PageSkeleton rows={4} />
-      ) : isError ? (
+  function renderContent() {
+    if (isLoading) {
+      return <PageSkeleton rows={4} />
+    }
+    if (isError) {
+      return (
         <PageErrorState
           message={t('chooseTrainer.errorDescription')}
           onRetry={() => refetch()}
         />
-      ) : trainers.length === 0 ? (
+      )
+    }
+    if (trainers.length === 0) {
+      return (
         <PageEmptyState
           title={t('chooseTrainer.emptyTitle')}
           description={t('chooseTrainer.emptyDescription')}
         />
-      ) : (
-        <section className="flex flex-col gap-5">
+      )
+    }
+    return (
+      <section className="flex flex-col gap-5">
           {/* Toolbar: Search and Sort */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-surface-card border border-border-default">
             <div className="flex-1 min-w-[240px]">
               <SearchInput
                 value={searchQuery}
@@ -174,8 +164,8 @@ export default function ChooseTrainerPage() {
                     variant="interactive"
                     className={`p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all duration-200 ${
                       isSelected
-                        ? 'ring-2 ring-[var(--rogym-teal)] shadow-[0_0_18px_rgba(66,224,158,0.25)] border-[var(--rogym-teal)]/50'
-                        : 'hover:bg-white/[0.06]'
+                        ? 'ring-2 ring-action-accent shadow-glow border-action-accent/50'
+                        : 'hover:bg-surface-elevated'
                     }`}
                   >
                     <div className="flex flex-col items-center text-center gap-3">
@@ -188,7 +178,7 @@ export default function ChooseTrainerPage() {
 
                       <div className="space-y-1">
                         <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <h3 className="text-sm font-bold text-white tracking-wide">
+                          <h3 className="text-sm font-bold text-fg-primary tracking-wide">
                             {trainer.fullName}
                           </h3>
                           {isSelected && (
@@ -206,7 +196,7 @@ export default function ChooseTrainerPage() {
                             )}
                           </Badge>
                           {trainer.experienceYears && trainer.experienceYears > 0 ? (
-                            <span className="text-[11px] rogym-text-secondary flex items-center gap-0.5">
+                            <span className="text-[11px] text-fg-secondary flex items-center gap-0.5">
                               <Clock size={11} />
                               {t('chooseTrainer.experienceYears', {
                                 count: trainer.experienceYears,
@@ -216,7 +206,7 @@ export default function ChooseTrainerPage() {
                         </div>
 
                         {trainer.specialty && (
-                          <p className="text-xs text-[var(--rogym-teal)] font-medium flex items-center justify-center gap-1 pt-0.5">
+                          <p className="text-xs text-action-accent font-medium flex items-center justify-center gap-1 pt-0.5">
                             <Award size={12} />
                             <span>{localizeSpecialty(trainer.specialty)}</span>
                           </p>
@@ -226,10 +216,10 @@ export default function ChooseTrainerPage() {
                       {/* Ratings summary block */}
                       <div className="w-full pt-1 flex flex-col items-center gap-1.5">
                         {hasRating ? (
-                          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-semibold">
-                            <Star size={13} className="fill-amber-400 text-amber-400" />
+                          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-warning-subtle border border-status-warning-subtle text-status-warning-fg text-xs font-semibold">
+                            <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
                             <span>{trainer.ratingAverage!.toFixed(1)}</span>
-                            <span className="text-white/50 text-[11px] font-normal">
+                            <span className="text-fg-muted text-[11px] font-normal">
                               (
                               {t('chooseTrainer.reviewsCount', {
                                 count: trainer.totalReviews ?? 0,
@@ -249,7 +239,7 @@ export default function ChooseTrainerPage() {
                             {trainer.topTags.slice(0, 2).map((tg) => (
                               <span
                                 key={tg}
-                                className="text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-white/70 border border-white/10"
+                                className="text-[10px] px-1.5 py-0.5 rounded-sm bg-surface-elevated text-fg-secondary border border-border-default"
                               >
                                 #{localizeTag(tg)}
                               </span>
@@ -260,7 +250,7 @@ export default function ChooseTrainerPage() {
                     </div>
 
                     {/* Card Actions */}
-                    <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-border-default flex items-center justify-between gap-2">
                       <Button
                         variant="outline-white"
                         size="xs"
@@ -273,7 +263,7 @@ export default function ChooseTrainerPage() {
                         {t('chooseTrainer.buttonViewReviews')}
                       </Button>
 
-                      <span className="text-[11px] font-medium text-white/50">
+                      <span className="text-[11px] font-medium text-fg-muted">
                         {isSelected
                           ? t('chooseTrainer.selectedBadge')
                           : t('chooseTrainer.cardSelectHint')}
@@ -305,7 +295,28 @@ export default function ChooseTrainerPage() {
             </Button>
           </div>
         </section>
-      )}
+      )
+    }
+
+  return (
+    <Page>
+      <PageHeader
+        eyebrow={t('chooseTrainer.eyebrow')}
+        title={t('chooseTrainer.title')}
+        description={t('chooseTrainer.description')}
+        actions={
+          <Button
+            variant="outline-white"
+            size="sm"
+            leftIcon={<ArrowLeft size={14} />}
+            onClick={() => navigate('/member')}
+          >
+            {t('chooseTrainer.buttonBack')}
+          </Button>
+        }
+      />
+
+      {renderContent()}
 
       {/* Review Details Modal */}
       <TrainerReviewsModal

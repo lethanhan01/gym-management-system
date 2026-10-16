@@ -120,6 +120,26 @@ function daysUntil(iso: string, t: TFunction<'member'>) {
 
 // ── Session tooltip bubble ─────────────────────────────────────────────────────
 
+function getSessionStatusStyle(status: string) {
+  if (status === 'completed') {
+    return 'border-border-subtle bg-bg-surface text-fg-muted'
+  }
+  if (status === 'cancelled') {
+    return 'border-status-warning-border bg-status-warning-subtle text-status-warning-fg'
+  }
+  return 'border-status-success-border bg-status-success-subtle text-status-success-fg'
+}
+
+function getCalendarSessionStyle(status: string) {
+  if (status === 'completed') {
+    return 'bg-bg-surface text-fg-muted'
+  }
+  if (status === 'cancelled') {
+    return 'bg-status-warning-subtle text-status-warning-fg'
+  }
+  return 'bg-status-success-subtle text-status-success-fg'
+}
+
 function SessionTooltip({
   session,
   locale,
@@ -132,30 +152,31 @@ function SessionTooltip({
   const { t } = useTranslation('member')
   return (
     <div
-      className={`rogym-session-tooltip pointer-events-none absolute top-full z-30 mt-1 min-w-[200px] rounded-xl p-3 shadow-2xl ${
-        align === 'right' ? 'is-right' : ''
+      className={`invisible pointer-events-none absolute top-full z-20 mt-1 min-w-[200px] -translate-y-1 rounded-xl border border-border-subtle bg-bg-elevated p-3 opacity-0 shadow-2xl transition-all duration-150 group-hover/tooltip:visible group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:translate-y-0 group-focus-within/tooltip:opacity-100 ${
+        align === 'right' ? 'right-0' : 'left-0'
       }`}
     >
-      <div className="space-y-1.5 text-xs rogym-sx-d88f932f">
+      <div className="space-y-1.5 text-xs text-fg-secondary">
         <div className="flex items-center gap-1.5">
-          <Clock size={11} className="rogym-sx-f27dac31" />
+          <Clock size={11} className="text-action-accent" />
           <span>{fmtDatetime(session.startTime, locale)}</span>
         </div>
         {session.trainerName && (
           <div className="flex items-center gap-1.5">
-            <User size={11} className="rogym-sx-f27dac31" />
+            <User size={11} className="text-action-accent" />
             <span>{t('workout.schedule.trainerPrefix')} {session.trainerName}</span>
           </div>
         )}
         {session.roomName && (
           <div className="flex items-center gap-1.5">
-            <MapPin size={11} className="rogym-sx-f27dac31" />
+            <MapPin size={11} className="text-action-accent" />
             <span>{session.roomName}</span>
           </div>
         )}
         <div
-          className="rogym-session-status mt-1 rounded-md px-2 py-0.5 text-[10px] font-semibold"
-          data-status={session.status}
+          className={`mt-1 inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap ${getSessionStatusStyle(
+            session.status,
+          )}`}
         >
           {t(`workout.schedule.statusLabel.${session.status}`, { defaultValue: session.status })}
         </div>
@@ -180,15 +201,16 @@ const CalendarSession = memo(function CalendarSession({
       variant="plain"
       size="compact"
       type="button"
-      className="rogym-session-hover relative block w-full text-left p-0"
+      className="group/tooltip relative block w-full p-0 text-left"
       onClick={(e) => {
         e.stopPropagation()
         onSelect(session)
       }}
     >
       <div
-        className="rogym-calendar-session flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium transition-opacity hover:opacity-90"
-        data-status={session.status}
+        className={`flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium transition-opacity hover:opacity-90 ${getCalendarSessionStyle(
+          session.status,
+        )}`}
       >
         <span className="shrink-0">{fmtTime(session.startTime, locale)}</span>
         <span className="truncate">{session.trainerName ? `· ${session.trainerName}` : ''}</span>
@@ -197,6 +219,12 @@ const CalendarSession = memo(function CalendarSession({
     </Button>
   )
 })
+
+function getSessionDotColorClass(status: string): string {
+  if (status === 'completed') return 'bg-fg-muted'
+  if (status === 'cancelled') return 'bg-status-warning-fg'
+  return 'bg-action-accent'
+}
 
 const CalendarCell = memo(function CalendarCell({
   cell,
@@ -220,7 +248,7 @@ const CalendarCell = memo(function CalendarCell({
   if (!cell.date || !cell.key) {
     return (
       <td className="p-0.5 sm:p-1 align-top">
-        <div className="rogym-calendar-cell is-empty aspect-square p-1 lg:aspect-auto lg:min-h-[76px]" />
+        <div className="aspect-square p-1 lg:aspect-auto lg:min-h-[76px] pointer-events-none" />
       </td>
     )
   }
@@ -231,17 +259,17 @@ const CalendarCell = memo(function CalendarCell({
   const align = colIndex >= 5 ? 'right' : 'left'
   const dateObj = cell.date
 
-  let cellState = ''
+  let cellState = 'border-border-subtle/50 bg-bg-surface/30 hover:border-action-accent/30 hover:bg-action-accent/5'
   if (isSelected) {
-    cellState = 'is-selected'
+    cellState = 'border-action-accent bg-action-accent/10 shadow-[0_0_12px_rgba(6,195,132,0.25)]'
   } else if (isToday) {
-    cellState = 'is-today'
+    cellState = 'border-action-accent/40 bg-action-accent/5'
   }
 
   return (
     <td className="p-0.5 sm:p-1 align-top">
       <div
-        className={`rogym-calendar-cell is-interactive flex flex-col justify-between aspect-square p-1 transition-all outline-hidden sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${cellState}`}
+        className={`flex flex-col justify-between aspect-square rounded-[10px] border p-1 transition-all outline-hidden cursor-pointer sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${cellState}`}
       >
         <Button
           variant="plain"
@@ -254,15 +282,15 @@ const CalendarCell = memo(function CalendarCell({
           <span
             className={`flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[11px] sm:text-xs font-bold transition-colors ${
               isToday
-                ? 'text-[var(--rogym-accent)] font-extrabold'
-                : 'text-white'
+                ? 'text-action-accent font-extrabold'
+                : 'text-fg-primary'
             }`}
           >
             {dayNum}
           </span>
           {/* Desktop badge count if multiple sessions */}
           {sessions.length > 0 && (
-            <span className="hidden text-[10px] font-semibold text-white/40 lg:inline-block">
+            <span className="hidden text-[10px] font-semibold text-fg-muted lg:inline-block">
               {sessions.length}
             </span>
           )}
@@ -281,12 +309,11 @@ const CalendarCell = memo(function CalendarCell({
             {sessions.slice(0, 3).map((s) => (
               <span
                 key={s.sessionId}
-                className="rogym-calendar-dot"
-                data-status={s.status}
+                className={`inline-block h-1.5 w-1.5 rounded-full ${getSessionDotColorClass(s.status)}`}
               />
             ))}
             {sessions.length > 3 && (
-              <span className="text-[9px] font-bold text-[var(--rogym-accent)]">+</span>
+              <span className="text-[9px] font-bold text-action-accent">+</span>
             )}
           </Button>
         )}
@@ -314,8 +341,9 @@ function StatusBadge({ status }: Readonly<{ status: string }>) {
   const { t } = useTranslation('member')
   return (
     <span
-      className="rogym-session-status inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
-      data-status={status}
+      className={`inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${getSessionStatusStyle(
+        status,
+      )}`}
     >
       {t(`workout.schedule.statusLabel.${status}`, { defaultValue: status })}
     </span>
@@ -336,12 +364,12 @@ function SelectedDateSection({
   const { t } = useTranslation('member')
 
   return (
-    <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] p-3.5 sm:p-4">
-      <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
-        <p className="text-xs sm:text-sm font-bold text-white capitalize">
+    <div className="mt-4 rounded-xl border border-border-subtle bg-bg-surface p-3.5 sm:p-4">
+      <div className="flex items-center justify-between border-b border-border-subtle/50 pb-2.5">
+        <p className="text-xs font-bold text-fg-primary capitalize sm:text-sm">
           {fmtSelectedDate(date, locale)}
         </p>
-        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white/70">
+        <span className="rounded-full bg-bg-elevated px-2 py-0.5 text-[10px] font-semibold text-fg-secondary">
           {t('workout.schedule.sessionCount', { count: sessions.length })}
         </span>
       </div>
@@ -349,8 +377,8 @@ function SelectedDateSection({
       <div className="mt-3 space-y-2">
         {sessions.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-1.5 py-4 text-center">
-            <CalendarX size={20} className="text-white/30" />
-            <p className="text-xs text-white/50">{t('workout.schedule.noSessionsForDay')}</p>
+            <CalendarX size={20} className="text-fg-muted" />
+            <p className="text-xs text-fg-muted">{t('workout.schedule.noSessionsForDay')}</p>
           </div>
         ) : (
           sessions.map((s) => (
@@ -360,32 +388,32 @@ function SelectedDateSection({
               key={s.sessionId}
               type="button"
               onClick={() => onSelectSession(s)}
-              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition-all hover:border-[var(--rogym-border-teal-dim)] hover:bg-white/[0.06] active:scale-[0.99]"
+              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-3 text-left transition-all hover:border-action-accent/30 hover:bg-bg-elevated active:scale-[0.99]"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-white">
+                  <span className="text-sm font-bold text-fg-primary">
                     {fmtTime(s.startTime, locale)}
                   </span>
                   <StatusBadge status={s.status} />
                 </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-secondary">
                   {s.trainerName && (
                     <span className="inline-flex items-center gap-1">
-                      <User size={12} className="text-[var(--rogym-accent)] shrink-0" />
+                      <User size={12} className="shrink-0 text-action-accent" />
                       <span>{t('workout.schedule.trainerPrefix')} {s.trainerName}</span>
                     </span>
                   )}
                   {s.roomName && (
                     <span className="inline-flex items-center gap-1">
-                      <MapPin size={12} className="text-[var(--rogym-accent)] shrink-0" />
+                      <MapPin size={12} className="shrink-0 text-action-accent" />
                       <span>{s.roomName}</span>
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:text-white">
+              <div className="flex shrink-0 items-center text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:text-fg-primary">
                 <ChevronRight size={18} />
               </div>
             </Button>
@@ -467,7 +495,7 @@ function CalendarView({
   return (
     <Card as="article" variant="compact" className="p-3.5 sm:p-5">
       {/* Legend & Header controls */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-xs rogym-sx-5e5c39ab">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           {[
             { status: 'scheduled', label: t('workout.schedule.legendScheduled') },
@@ -475,8 +503,9 @@ function CalendarView({
           ].map(({ status, label }) => (
             <span key={label} className="flex items-center gap-1.5">
               <span
-                className="rogym-session-legend inline-block h-2.5 w-2.5 rounded-full"
-                data-status={status}
+                className={`inline-block h-2.5 w-2.5 rounded-full ${
+                  status === 'completed' ? 'bg-fg-muted' : 'bg-action-accent'
+                }`}
               />
               {label}
             </span>
@@ -486,12 +515,12 @@ function CalendarView({
 
       {/* Month navigation & Today jump */}
       <div className="mb-4 flex items-center justify-between gap-2">
-        <p className="text-sm sm:text-base font-bold text-white capitalize">
+        <p className="text-sm font-bold text-fg-primary capitalize sm:text-base">
           {fmtMonthYear(month, locale)}
         </p>
         <div className="flex items-center gap-1.5">
           <Button
-            variant="outline-white"
+            variant="secondary"
             size="sm"
             onClick={goToToday}
             className="text-xs px-2.5 py-1"
@@ -524,7 +553,7 @@ function CalendarView({
               <th
                 key={d}
                 scope="col"
-                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white/50"
+                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fg-muted"
               >
                 {d}
               </th>
@@ -564,7 +593,6 @@ function CalendarView({
       />
     </Card>
   )
-
 }
 
 // ── Sidebar lists ──────────────────────────────────────────────────────────────
@@ -584,19 +612,19 @@ function UpcomingRow({
       variant="plain"
       size="compact"
       type="button"
-      className="flex w-full items-center justify-between rounded-xl p-3 text-left transition-colors hover:bg-white/5 rogym-sx-a15e2a7c"
+      className="flex w-full items-center justify-between rounded-xl border border-border-subtle/50 p-3 text-left transition-colors hover:bg-bg-elevated/40"
       onClick={() => onSelect(session)}
     >
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white">{fmtDateShort(session.startTime, i18n.language)}</p>
-        <div className="mt-0.5 flex flex-wrap gap-2 text-xs rogym-sx-5e5c39ab">
+        <p className="text-sm font-semibold text-fg-primary">{fmtDateShort(session.startTime, i18n.language)}</p>
+        <div className="mt-0.5 flex flex-wrap gap-2 text-xs text-fg-muted">
           {session.trainerName && (
             <span>{t('workout.schedule.trainerPrefix')} {session.trainerName}</span>
           )}
           {session.roomName && <span>· {session.roomName}</span>}
         </div>
       </div>
-      <span className="shrink-0 text-xs font-semibold rogym-sx-f27dac31">{countdown}</span>
+      <span className="shrink-0 text-xs font-semibold text-action-accent">{countdown}</span>
     </Button>
   )
 }
@@ -615,13 +643,13 @@ function PastRow({
       variant="plain"
       size="compact"
       type="button"
-      className="flex w-full items-center justify-between rounded-xl p-3 text-left opacity-70 transition-opacity hover:opacity-100 rogym-sx-a15e2a7c"
+      className="flex w-full items-center justify-between rounded-xl border border-border-subtle/50 p-3 text-left opacity-70 transition-opacity hover:bg-bg-elevated/40 hover:opacity-100"
       onClick={() => onSelect(session)}
     >
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white">{fmtDateShort(session.startTime, i18n.language)}</p>
+        <p className="text-sm font-semibold text-fg-primary">{fmtDateShort(session.startTime, i18n.language)}</p>
         {session.trainerName && (
-          <p className="text-xs rogym-sx-5e5c39ab">
+          <p className="text-xs text-fg-muted">
             {t('workout.schedule.trainerPrefix')} {session.trainerName}
           </p>
         )}
@@ -660,35 +688,35 @@ function SessionSidebar({
           variant="plain"
           size="compact"
           type="button"
-          className="rogym-card rogym-card--md block w-full p-5 text-left cursor-pointer transition-all hover:scale-[1.01] rogym-sx-f1ead95f"
+          className="block w-full cursor-pointer rounded-2xl border border-action-accent/25 bg-gradient-to-br from-action-accent/15 to-action-accent/5 p-5 text-left shadow-lg shadow-action-accent/5 transition-all hover:scale-[1.01]"
           onClick={() => onSelect(nextSession)}
         >
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest rogym-sx-b2fbf853">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-action-accent">
             {t('workout.schedule.nextSession')}
           </p>
           <div className="flex items-start gap-4">
-            <div className="flex shrink-0 items-center justify-center rounded-[14px] rogym-sx-c3b5e656">
-              <User size={24} className="rogym-sx-b2fbf853" />
+            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[14px] border border-action-accent/20 bg-action-accent/10">
+              <User size={24} className="text-action-accent" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-base font-bold text-white">{fmtDatetime(nextSession.startTime, i18n.language)}</p>
-              <div className="mt-1.5 flex flex-wrap gap-2 text-xs rogym-sx-d88f932f">
+              <p className="text-base font-bold text-fg-primary">{fmtDatetime(nextSession.startTime, i18n.language)}</p>
+              <div className="mt-1.5 flex flex-wrap gap-2 text-xs text-fg-secondary">
                 {nextSession.trainerName && (
                   <span className="flex items-center gap-1">
-                    <User size={11} className="rogym-sx-f27dac31" />
+                    <User size={11} className="text-action-accent" />
                     {t('workout.schedule.trainerPrefix')} {nextSession.trainerName}
                   </span>
                 )}
                 {nextSession.roomName && (
                   <span className="flex items-center gap-1">
-                    <MapPin size={11} className="rogym-sx-f27dac31" />
+                    <MapPin size={11} className="text-action-accent" />
                     {nextSession.roomName}
                   </span>
                 )}
               </div>
               <p
                 className={`mt-2 text-lg font-bold ${
-                  isToday ? 'rogym-text-green' : 'rogym-text-accent'
+                  isToday ? 'text-status-success-fg' : 'text-action-accent'
                 }`}
               >
                 {countdown}
@@ -698,16 +726,16 @@ function SessionSidebar({
         </Button>
       ) : (
         <Card as="article" variant="compact" className="flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <CalendarX size={32} className="rogym-sx-ed519d00" />
-          <p className="text-sm font-medium text-white">{t('workout.schedule.noUpcoming')}</p>
-          <p className="text-xs rogym-sx-5e5c39ab">{t('workout.schedule.noUpcomingHint')}</p>
+          <CalendarX size={32} className="text-fg-muted" />
+          <p className="text-sm font-medium text-fg-primary">{t('workout.schedule.noUpcoming')}</p>
+          <p className="text-xs text-fg-muted">{t('workout.schedule.noUpcomingHint')}</p>
         </Card>
       )}
 
       {/* Upcoming rest */}
       {upcomingRest.length > 0 && (
         <Card as="section" variant="compact" className="p-5">
-          <h2 className="mb-3 text-sm font-bold text-white">{t('workout.schedule.sectionUpcoming')}</h2>
+          <h2 className="mb-3 text-sm font-bold text-fg-primary">{t('workout.schedule.sectionUpcoming')}</h2>
           <div className="space-y-2">
             {upcomingRest.map((s) => (
               <UpcomingRow key={s.sessionId} session={s} onSelect={onSelect} />
@@ -718,11 +746,11 @@ function SessionSidebar({
 
       {/* Past */}
       <Card as="section" variant="compact" className="p-5">
-        <h2 className="mb-3 text-sm font-bold text-white">{t('workout.schedule.sectionCompleted')}</h2>
+        <h2 className="mb-3 text-sm font-bold text-fg-primary">{t('workout.schedule.sectionCompleted')}</h2>
         {past.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-6">
-            <CalendarX size={28} className="rogym-sx-ed519d00" />
-            <p className="text-sm rogym-sx-5e5c39ab">{t('workout.schedule.noCompleted')}</p>
+            <CalendarX size={28} className="text-fg-muted" />
+            <p className="text-sm text-fg-muted">{t('workout.schedule.noCompleted')}</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -734,7 +762,6 @@ function SessionSidebar({
       </Card>
     </div>
   )
-
 }
 
 function renderSessionDetailContent({
@@ -769,46 +796,46 @@ function renderSessionDetailContent({
   return (
     <>
       <div className="grid gap-3 text-sm md:grid-cols-2">
-        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTime')}</p>
-          <p className="mt-1 font-semibold text-white">{fmtDatetime(session.startTime, locale)}</p>
+        <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+          <p className="text-xs font-semibold uppercase text-fg-muted">{t('workout.schedule.fieldTime')}</p>
+          <p className="mt-1 font-semibold text-fg-primary">{fmtDatetime(session.startTime, locale)}</p>
         </div>
-        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldStatus')}</p>
+        <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+          <p className="text-xs font-semibold uppercase text-fg-muted">{t('workout.schedule.fieldStatus')}</p>
           <div className="mt-2">
             <StatusBadge status={session.status} />
           </div>
         </div>
-        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTrainer')}</p>
-          <p className="mt-1 font-semibold text-white">{session.trainerName ?? '—'}</p>
+        <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+          <p className="text-xs font-semibold uppercase text-fg-muted">{t('workout.schedule.fieldTrainer')}</p>
+          <p className="mt-1 font-semibold text-fg-primary">{session.trainerName ?? '—'}</p>
         </div>
-        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldRoom')}</p>
-          <p className="mt-1 font-semibold text-white">{session.roomName ?? '—'}</p>
+        <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+          <p className="text-xs font-semibold uppercase text-fg-muted">{t('workout.schedule.fieldRoom')}</p>
+          <p className="mt-1 font-semibold text-fg-primary">{session.roomName ?? '—'}</p>
         </div>
       </div>
 
       {session.workoutPlan && session.planDay ? (
-        <section className="rounded-xl p-4 rogym-sx-25952519">
+        <section className="rounded-xl border border-action-accent/15 bg-bg-surface p-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl rogym-sx-e15f57de">
-              <Dumbbell size={18} className="rogym-sx-b2fbf853" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-accent/10">
+              <Dumbbell size={18} className="text-action-accent" />
             </div>
             <div>
-              <p className="font-semibold text-white">{session.workoutPlan.name}</p>
-              <p className="mt-1 text-xs rogym-sx-5e5c39ab">
+              <p className="font-semibold text-fg-primary">{session.workoutPlan.name}</p>
+              <p className="mt-1 text-xs text-fg-muted">
                 {t('workout.schedule.dayWeek', { day: session.planDay.dayNumber, week: session.planDay.weekNumber })} ·{' '}
                 {exercises.length} {t('workout.myPlan.unitExercises')}
               </p>
               {session.planDay.notes && (
-                <p className="mt-2 text-xs rogym-sx-d88f932f">{session.planDay.notes}</p>
+                <p className="mt-2 text-xs text-fg-secondary">{session.planDay.notes}</p>
               )}
             </div>
           </div>
         </section>
       ) : (
-        <p className="rounded-xl p-4 text-sm rogym-sx-a15e2a7c">
+        <p className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4 text-sm text-fg-muted">
           {t('workout.schedule.noWorkoutPlan')}
         </p>
       )}
@@ -823,16 +850,16 @@ function renderSessionDetailContent({
               return (
                 <div
                   key={item.planExerciseId}
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
+                  className="flex items-center gap-3 rounded-xl border border-border-subtle/50 bg-bg-surface/50 px-4 py-3"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold rogym-sx-252b3c13">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-action-accent/10 text-xs font-bold text-action-accent">
                     {index + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-white">
+                    <p className="truncate text-sm font-semibold text-fg-primary">
                       {item.exercise?.name ?? t('workout.session.defaultExerciseName')}
                     </p>
-                    <p className="mt-0.5 text-xs rogym-sx-5e5c39ab">
+                    <p className="mt-0.5 text-xs text-fg-muted">
                       {item.targetSets} sets ·{' '}
                       {isCardio
                         ? `${item.targetDurationSec ?? 0} ${t('workout.schedule.unitSeconds')}`
@@ -853,8 +880,8 @@ function renderSessionDetailContent({
         />
       )}
 
-      <div className="border-t border-white/10 pt-4">
-        <p className="text-xs rogym-sx-5e5c39ab">
+      <div className="border-t border-border-subtle/50 pt-4">
+        <p className="text-xs text-fg-muted">
           {t('workout.schedule.trainerManages')}
         </p>
       </div>
@@ -913,7 +940,7 @@ function SessionDetailModal({
     >
       <div className="space-y-4">
         {session?.planDay?.name && (
-          <h3 className="text-base font-bold text-white -mt-1 mb-2">{session.planDay.name}</h3>
+          <h3 className="text-base font-bold text-fg-primary -mt-1 mb-2">{session.planDay.name}</h3>
         )}
         {renderSessionDetailContent({
           loading,

@@ -90,14 +90,14 @@ export function CancelPtBookingModal({
     >
       <div className="space-y-4 sm:space-y-5">
         {/* Session Brief */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm">
-          <div className="flex items-center gap-2 font-semibold text-white">
-            <Clock size={16} className="text-[var(--rogym-accent)]" />
+        <div className="rounded-xl border border-border-subtle bg-bg-surface p-3.5 text-sm">
+          <div className="flex items-center gap-2 font-semibold text-fg-primary">
+            <Clock size={16} className="text-action-accent" />
             <span>{formattedTime}</span>
           </div>
           {session.trainerName && (
-            <p className="mt-1 text-xs text-white/60">
-              {t('workout.schedule.fieldTrainer')}: <span className="text-white">{session.trainerName}</span>
+            <p className="mt-1 text-xs text-fg-muted">
+              {t('workout.schedule.fieldTrainer')}: <span className="text-fg-primary">{session.trainerName}</span>
             </p>
           )}
         </div>
@@ -118,7 +118,7 @@ export function CancelPtBookingModal({
               placeholder={t('workout.schedule.booking.cancelReasonPlaceholder')}
               maxLength={255}
             />
-            <div className="mt-1 flex justify-end text-[11px] text-white/40">
+            <div className="mt-1 flex justify-end text-[11px] text-fg-muted">
               {reason.length}/255
             </div>
           </FormField>

@@ -83,14 +83,10 @@ export default function RegisterPage() {
     <AuthShell maxWidth={480}>
       <Form onSubmit={handleSubmit} noValidate aria-label={t('register.title', 'Đăng ký tài khoản hội viên')} className="flex flex-col gap-4">
         <div className="text-center mb-1">
-          <h1
-            className="rogym-sx-4d6285f7"
-          >
+          <h1 className="font-heading text-xl md:text-2xl font-bold text-fg-primary leading-tight mb-1.5">
             {t('register.title')}
           </h1>
-          <p
-            className="rogym-sx-0a664e64"
-          >
+          <p className="font-body text-sm text-fg-muted leading-relaxed">
             {t('register.subtitle')}
           </p>
         </div>
@@ -125,9 +121,7 @@ export default function RegisterPage() {
           icon={Phone}
         />
         <div className="flex flex-col gap-1.5">
-          <label
-            className="rogym-sx-c72a6bf5"
-          >
+          <label className="font-body text-xs md:text-sm font-medium text-fg-secondary">
             {t('register.dob')}
           </label>
           <DatePickerInput
@@ -174,9 +168,7 @@ export default function RegisterPage() {
           {loading ? t('register.submitting') : t('register.submit')}
         </BtnPrimary>
 
-        <p
-          className="text-center rogym-sx-ccbcbd08"
-        >
+        <p className="text-center font-body text-xs text-fg-disabled leading-relaxed">
           {t('register.terms')} <TextLink>{t('register.termsLink')}</TextLink> {t('register.and')}{' '}
           <TextLink>{t('register.privacyLink')}</TextLink>.
         </p>

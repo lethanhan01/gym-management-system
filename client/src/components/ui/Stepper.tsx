@@ -33,6 +33,18 @@ const SIZE_CONFIG: Record<
   lg: { nodeSize: 'w-11 h-11 text-base font-bold', iconSize: 20, textTitle: 'text-base', textDesc: 'text-sm' },
 }
 
+function renderStepNodeIcon(
+  isCompleted: boolean,
+  icon: ReactNode | undefined,
+  stepIndex: number,
+  iconSize: number
+) {
+  if (isCompleted) {
+    return <Check size={iconSize} strokeWidth={3} />
+  }
+  return icon ?? stepIndex + 1
+}
+
 export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
   (
     {
@@ -95,13 +107,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                     isClickable ? 'cursor-pointer hover:scale-105' : 'cursor-default'
                   )}
                 >
-                  {isCompleted ? (
-                    <Check size={cfg.iconSize} strokeWidth={3} />
-                  ) : step.icon ? (
-                    step.icon
-                  ) : (
-                    idx + 1
-                  )}
+                  {renderStepNodeIcon(isCompleted, step.icon, idx, cfg.iconSize)}
                 </button>
 
                 {/* Text info */}
@@ -111,11 +117,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                       className={cn(
                         'font-semibold transition-colors',
                         cfg.textTitle,
-                        isCurrent
-                          ? 'text-fg-primary'
-                          : isCompleted
-                          ? 'text-fg-primary'
-                          : 'text-fg-dim'
+                        isCurrent || isCompleted ? 'text-fg-primary' : 'text-fg-dim'
                       )}
                     >
                       {step.title}
@@ -182,13 +184,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                       isClickable ? 'cursor-pointer hover:scale-105' : 'cursor-default'
                     )}
                   >
-                    {isCompleted ? (
-                      <Check size={cfg.iconSize} strokeWidth={3} />
-                    ) : step.icon ? (
-                      step.icon
-                    ) : (
-                      idx + 1
-                    )}
+                    {renderStepNodeIcon(isCompleted, step.icon, idx, cfg.iconSize)}
                   </button>
 
                   {/* Step title */}
@@ -196,9 +192,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                     className={cn(
                       'mt-2 font-semibold transition-colors truncate max-w-[120px] sm:max-w-[160px]',
                       cfg.textTitle,
-                      isCurrent
-                        ? 'text-fg-primary'
-                        : isCompleted
+                      isCurrent || isCompleted
                         ? 'text-fg-primary'
                         : 'text-fg-dim'
                     )}

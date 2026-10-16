@@ -81,7 +81,7 @@ function PasswordChangeCard({
   return (
     <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
       <div>
-        <header className="mb-5 border-b border-white/5 pb-4">
+        <header className="mb-5 border-b border-border-default pb-4">
           <CardHeader icon={<KeyRound size={20} />}>
             <CardTitle size="md">{t('profile.sectionPassword')}</CardTitle>
             <CardDescription>{t('profile.fieldNewPassword')}</CardDescription>
@@ -109,7 +109,7 @@ function PasswordChangeCard({
         </CardContent>
       </div>
 
-      <CardFooter className="mt-6 border-t border-white/5 p-0 pt-4">
+      <CardFooter className="mt-6 border-t border-border-default p-0 pt-4">
         <Button
           form="password-form"
           type="submit"
@@ -143,7 +143,7 @@ function LineAccountCard({
   const { t } = useTranslation('member')
   return (
     <Card as="article" variant="compact" className="p-6">
-      <header className="mb-4 border-b border-white/5 pb-4">
+      <header className="mb-4 border-b border-border-default pb-4">
         <CardHeader
           icon={
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
@@ -169,14 +169,14 @@ function LineAccountCard({
         {lineError && <Alert tone="error" description={lineError} className="mb-4" />}
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm text-white/70">
+          <div className="text-sm text-fg-secondary">
             {lineLinked ? (
               <span className="flex items-center gap-1.5 font-medium text-primary">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 {t('profile.lineLinkedBadge')}
               </span>
             ) : (
-              <span className="text-white/50">{t('profile.lineNotLinked')}</span>
+              <span className="text-fg-muted">{t('profile.lineNotLinked')}</span>
             )}
           </div>
 
@@ -439,7 +439,7 @@ export default function MemberProfilePage() {
       <main className="grid gap-6 xl:grid-cols-2">
           {/* Card 1: Thông tin cá nhân */}
           <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-            <header className="mb-6 border-b border-white/5 pb-5">
+            <header className="mb-6 border-b border-border-default pb-5">
               <CardHeader
                 responsive={false}
                 icon={
@@ -483,7 +483,7 @@ export default function MemberProfilePage() {
 
             <CardContent className="space-y-1 p-0">
               {isEditing ? (
-                <div className="border-b border-white/5 py-3">
+                <div className="border-b border-border-default py-3">
                   <FormField label={t('profile.fieldName')} required>
                     <Input
                       type="text"
@@ -500,7 +500,7 @@ export default function MemberProfilePage() {
 
               <ProfileInfoRow
                 label={t('profile.fieldMemberId')}
-                value={<span className="font-mono text-white/90">{memberCodeText}</span>}
+                value={<span className="font-mono text-fg-primary">{memberCodeText}</span>}
               />
               <ProfileInfoRow
                 label={t('profile.fieldEmail')}
@@ -517,7 +517,7 @@ export default function MemberProfilePage() {
               />
 
               {isEditing ? (
-                <div className="border-b border-white/5 py-3">
+                <div className="border-b border-border-default py-3">
                   <FormField label={t('profile.fieldPhone')}>
                     <Input
                       type="tel"
@@ -536,7 +536,7 @@ export default function MemberProfilePage() {
               )}
 
               {isEditing ? (
-                <div className="border-b border-white/5 py-3">
+                <div className="border-b border-border-default py-3">
                   <FormField label={t('profile.fieldBirthday')}>
                     <DatePickerInput
                       value={editDateOfBirth}
@@ -556,7 +556,7 @@ export default function MemberProfilePage() {
               )}
 
               {isEditing ? (
-                <div className="border-b border-white/5 py-3">
+                <div className="border-b border-border-default py-3">
                   <FormField label={t('profile.fieldAddress')}>
                     <Input
                       type="text"
@@ -582,20 +582,20 @@ export default function MemberProfilePage() {
                       variant="outline-white"
                       size="xs"
                       type="button"
-                      className="group inline-flex items-center gap-1.5 rounded-lg border-white/15 px-3 py-1 text-xs font-semibold text-white hover:border-[var(--rogym-teal)]/50 hover:bg-[var(--rogym-teal)]/10 hover:text-[var(--rogym-teal)] transition-all"
+                      className="group inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1 text-xs font-semibold text-fg-primary hover:border-action-accent/50 hover:bg-action-primary/10 hover:text-action-accent transition-all"
                       onClick={() => navigate('/member/choose-trainer')}
                       title={t('profile.buttonChangePt')}
                     >
-                      <UserCheck size={13} className="text-[var(--rogym-teal)] shrink-0" />
+                      <UserCheck size={13} className="text-action-accent shrink-0" />
                       <span className="truncate max-w-[160px] sm:max-w-[200px] font-medium">{profile.trainerName}</span>
-                      <ChevronRight size={13} className="text-white/40 group-hover:text-[var(--rogym-teal)] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ChevronRight size={13} className="text-fg-muted group-hover:text-action-accent group-hover:translate-x-0.5 transition-all shrink-0" />
                     </Button>
                   ) : (
                     <Button
                       variant="outline-white"
                       size="xs"
                       type="button"
-                      className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-white/20 text-xs text-white/60 hover:border-[var(--rogym-teal)]/50 hover:text-[var(--rogym-teal)] transition-all"
+                      className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-border-default text-xs text-fg-muted hover:border-action-accent/50 hover:text-action-accent transition-all"
                       onClick={() => navigate('/member/choose-trainer')}
                     >
                       <span>+ {t('profile.buttonChoosePt')}</span>
@@ -606,7 +606,7 @@ export default function MemberProfilePage() {
             </CardContent>
 
             {isEditing && (
-              <CardFooter className="mt-6 flex gap-3 border-t border-white/5 p-0 pt-4">
+              <CardFooter className="mt-6 flex gap-3 border-t border-border-default p-0 pt-4">
                 <Button
                   variant="outline-white"
                   type="button"
@@ -654,10 +654,10 @@ export default function MemberProfilePage() {
 
           {/* Card 4: Quản lý tài khoản & Đăng xuất */}
           <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-            <header className="mb-4 border-b border-white/5 pb-4">
+            <header className="mb-4 border-b border-border-default pb-4">
               <CardHeader
                 icon={
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-status-danger-subtle text-status-danger-fg">
                     <UserRound size={20} />
                   </div>
                 }

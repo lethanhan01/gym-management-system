@@ -99,7 +99,7 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
             </Button>
           }
         >
-          <CardTitle size="md" as="h3" className="text-white">
+          <CardTitle size="md" as="h3" className="text-fg-primary">
             {plan.name}
           </CardTitle>
           {plan.description && (
@@ -110,17 +110,17 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
         </CardHeader>
 
         {/* Stats row */}
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs rogym-text-dim">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-fg-muted">
           <span>
-            <span className="font-semibold text-white">{totalDays}</span> {t('workout.planBuilder.unitDays')}
+            <span className="font-semibold text-fg-primary">{totalDays}</span> {t('workout.planBuilder.unitDays')}
           </span>
           <span>
-            <span className="font-semibold text-white">{totalExercises}</span> {t('workout.planBuilder.unitExercises')}
+            <span className="font-semibold text-fg-primary">{totalExercises}</span> {t('workout.planBuilder.unitExercises')}
           </span>
           {totalEstimated > 0 && (
             <span className="flex items-center gap-1">
               <Clock size={12} />
-              <span className="font-semibold text-white">{totalEstimated}</span> {t('workout.planBuilder.unitMinPerDay')}
+              <span className="font-semibold text-fg-primary">{totalEstimated}</span> {t('workout.planBuilder.unitMinPerDay')}
             </span>
           )}
         </div>
@@ -130,7 +130,7 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
           variant="plain"
           size="compact"
           type="button"
-          className="rogym-text-link rogym-text-link--accent mt-3.5 flex items-center gap-1 text-xs font-semibold"
+          className="mt-3.5 flex items-center gap-1 text-xs font-semibold text-action-accent hover:underline"
           onClick={() => setExpanded((v) => !v)}
         >
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -139,22 +139,22 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
       </div>
 
       {expanded && (
-        <div className="border-t border-[var(--rogym-border-teal-dim)] bg-white/[0.02]">
+        <div className="border-t border-action-accent/15 bg-bg-surface/50">
           {sortedDays.map((day) => (
-            <div key={day.planDayId} className="border-b border-white/5 px-4 py-3.5 sm:px-5 sm:py-4 last:border-b-0">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--rogym-teal)]">
+            <div key={day.planDayId} className="border-b border-border-subtle/50 px-4 py-3.5 sm:px-5 sm:py-4 last:border-b-0">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-action-accent">
                 {t('workout.planBuilder.dayLabel', { n: day.dayNumber, name: day.name })}
               </p>
               {[...(day.exercises ?? [])]
                 .sort((a, b) => a.orderIndex - b.orderIndex)
                 .map((ex, i) => (
                   <div key={ex.planExerciseId} className="flex items-center gap-2.5 py-1.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/10 text-[10px] font-bold text-white">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-bg-elevated text-[10px] font-bold text-fg-primary">
                       {i + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <span className="text-sm font-medium text-white">{ex.exercise?.name ?? '—'}</span>
-                      <span className="ml-2 text-xs text-white/60">
+                      <span className="text-sm font-medium text-fg-primary">{ex.exercise?.name ?? '—'}</span>
+                      <span className="ml-2 text-xs text-fg-secondary">
                         {ex.targetSets} sets ·{' '}
                         {ex.targetReps
                           ? `${ex.targetReps} reps`
@@ -164,14 +164,14 @@ const SuggestedPlanCard = memo(function SuggestedPlanCard({
                       </span>
                     </div>
                     {ex.exercise?.targetMuscle && (
-                      <span className="shrink-0 text-xs text-white/50">
+                      <span className="shrink-0 text-xs text-fg-muted">
                         {ex.exercise.targetMuscle.name}
                       </span>
                     )}
                   </div>
                 ))}
               {!day.exercises?.length && (
-                <p className="text-xs text-white/50">{t('workout.planBuilder.noExercisesInDay')}</p>
+                <p className="text-xs text-fg-muted">{t('workout.planBuilder.noExercisesInDay')}</p>
               )}
             </div>
           ))}
@@ -517,7 +517,7 @@ export default function MemberPlanBuilderPage() {
           description={t('workout.planBuilder.namePhaseDesc')}
           actions={
             <Button
-              variant="outline-white"
+              variant="secondary"
               size="sm"
               onClick={() => navigate('/member/workout/plan')}
               leftIcon={<ArrowLeft size={15} />}
@@ -526,11 +526,11 @@ export default function MemberPlanBuilderPage() {
             </Button>
           }
         />
-        <Form onSubmit={(e) => void createPlan(e)} noValidate aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')} className="space-y-4 rogym-sx-19e5bf8c">
+        <Form onSubmit={(e) => void createPlan(e)} noValidate aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')} className="space-y-4 rounded-2xl border border-action-accent/10 bg-bg-surface p-6">
           <label className="block space-y-2">
-            <span className="rogym-field-label">{t('workout.planBuilder.fieldName')}</span>
+            <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.fieldName')}</span>
             <input
-              className="rogym-input"
+              className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={100}
@@ -540,9 +540,9 @@ export default function MemberPlanBuilderPage() {
             />
           </label>
           <label className="block space-y-2">
-            <span className="rogym-field-label">{t('workout.planBuilder.fieldDesc')}</span>
+            <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.fieldDesc')}</span>
             <textarea
-              className="rogym-input min-h-20"
+              className="min-h-20 w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t('workout.planBuilder.fieldDescPlaceholder')}
@@ -551,7 +551,7 @@ export default function MemberPlanBuilderPage() {
 
           {/* Start date */}
           <div className="block space-y-2">
-            <span className="rogym-field-label">{t('workout.planBuilder.fieldStartDate')}</span>
+            <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.fieldStartDate')}</span>
             <DatePickerInput
               value={startDate}
               onChange={setStartDate}
@@ -577,17 +577,17 @@ export default function MemberPlanBuilderPage() {
         {/* Suggested plans from PT */}
         <div className="mt-2">
           <div className="mb-4 flex items-center gap-3">
-            <BookOpen size={18} className="rogym-sx-f27dac31" />
-            <h2 className="text-base font-bold text-white">{t('workout.planBuilder.suggestedTitle')}</h2>
-            <span className="rounded-full px-2 py-0.5 text-xs rogym-sx-7041f1d2">
+            <BookOpen size={18} className="text-action-accent" />
+            <h2 className="text-base font-bold text-fg-primary">{t('workout.planBuilder.suggestedTitle')}</h2>
+            <span className="rounded-full bg-bg-elevated/40 px-2 py-0.5 text-xs text-fg-muted">
               {t('workout.planBuilder.suggestedDesc')}
             </span>
           </div>
           {loadingSuggested ? (
             <PageSkeleton rows={2} />
           ) : suggestedPlans.length === 0 ? (
-            <div className="rounded-[16px] p-5 text-center text-sm rogym-sx-0e44a235">
-              <Dumbbell size={28} className="mx-auto mb-2 rogym-sx-ed519d00" />
+            <div className="rounded-[16px] border border-dashed border-border-subtle/50 bg-bg-surface/50 p-5 text-center text-sm text-fg-muted">
+              <Dumbbell size={28} className="mx-auto mb-2 text-fg-muted" />
               {t('workout.planBuilder.noSuggestions')}
             </div>
           ) : (
@@ -601,15 +601,15 @@ export default function MemberPlanBuilderPage() {
 
         {/* Replace warning modal for suggested plan */}
         {pendingSuggestedPlan && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center px-4 rogym-sx-bd0c1b5e">
-            <div className="w-full max-w-sm space-y-4 rounded-[20px] p-6 rogym-sx-70b08524">
-              <p className="text-base font-bold text-white">{t('workout.planBuilder.replaceModal.title')}</p>
-              <p className="text-sm rogym-sx-d88f932f">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg-backdrop/80 px-4 backdrop-blur-xs">
+            <div className="w-full max-w-sm space-y-4 rounded-[20px] border border-status-warning-border bg-bg-surface p-6">
+              <p className="text-base font-bold text-fg-primary">{t('workout.planBuilder.replaceModal.title')}</p>
+              <p className="text-sm text-fg-secondary">
                 {t('workout.planBuilder.replaceModal.body', { name: existingSelfPlan?.name ?? '' })}
               </p>
               <div className="flex justify-end gap-2">
                 <Button
-                  variant="outline-white"
+                  variant="secondary"
                   size="sm"
                   onClick={() => setPendingSuggestedPlan(null)}
                 >
@@ -662,36 +662,36 @@ export default function MemberPlanBuilderPage() {
       {error && <PageErrorState message={error} />}
 
       {readonly && (
-        <div className="flex items-center gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100">
+        <div className="flex items-center gap-3 rounded-2xl border border-status-warning-border bg-status-warning-subtle p-4 text-sm text-status-warning-fg">
           <Lock size={18} className="shrink-0" /> {t('workout.planBuilder.readonlyBanner')}
         </div>
       )}
 
       {/* Stats mini row */}
-      <div className="flex items-center gap-6 text-sm rogym-sx-997622ed">
-        <span className="rogym-sx-d88f932f">
-          <span className="font-semibold text-white">{plan?.days?.length ?? 0}</span> {t('workout.planBuilder.unitDays')}
+      <div className="flex items-center gap-6 rounded-2xl border border-action-accent/10 bg-bg-surface px-5 py-3.5 text-sm">
+        <span className="text-fg-secondary">
+          <span className="font-semibold text-fg-primary">{plan?.days?.length ?? 0}</span> {t('workout.planBuilder.unitDays')}
         </span>
-        <span className="rogym-sx-d88f932f">
-          <span className="font-semibold text-white">{exerciseCount}</span> {t('workout.planBuilder.unitExercises')}
+        <span className="text-fg-secondary">
+          <span className="font-semibold text-fg-primary">{exerciseCount}</span> {t('workout.planBuilder.unitExercises')}
         </span>
       </div>
 
       {/* Days */}
       <div className="space-y-3">
         {sortedDays.map((day) => (
-          <div key={day.planDayId} className="rogym-sx-013ea4c1">
+          <div key={day.planDayId} className="overflow-hidden rounded-2xl border border-action-accent/10 bg-bg-surface">
             {/* Day header */}
-            <div className="flex items-center justify-between px-4 py-3 rogym-sx-dd0d9e7c">
+            <div className="flex items-center justify-between border-b border-border-subtle/50 px-4 py-3">
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-fg-primary">
                   {t('workout.planBuilder.dayHeader', { n: day.dayNumber, name: day.name })}
                 </p>
-                <p className="text-xs rogym-sx-5e5c39ab">{day.exercises?.length ?? 0} {t('workout.planBuilder.unitExercises')}</p>
+                <p className="text-xs text-fg-muted">{day.exercises?.length ?? 0} {t('workout.planBuilder.unitExercises')}</p>
               </div>
               {readonly ? null : deleteDay?.planDayId === day.planDayId ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-red-200">{t('workout.planBuilder.buttonDeleteDay')}</span>
+                  <span className="text-xs text-status-danger-fg">{t('workout.planBuilder.buttonDeleteDay')}</span>
                   <Button
                     variant="danger"
                     size="sm"
@@ -701,7 +701,7 @@ export default function MemberPlanBuilderPage() {
                     {t('workout.planBuilder.buttonDeleteDayConfirm')}
                   </Button>
                   <Button
-                    variant="outline-white"
+                    variant="secondary"
                     size="sm"
                     onClick={() => setDeleteDay(null)}
                   >
@@ -726,16 +726,16 @@ export default function MemberPlanBuilderPage() {
                 .map((ex, idx) => (
                   <div
                     key={ex.planExerciseId}
-                    className="flex items-center gap-3 py-2 rogym-sx-6720cca7"
+                    className="flex items-center gap-3 border-b border-border-subtle/40 py-2 last:border-b-0"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold rogym-sx-252b3c13">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-action-accent/10 text-xs font-bold text-action-accent">
                       {idx + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-fg-primary">
                         {ex.exercise?.name ?? t('workout.session.defaultExerciseName')}
                       </p>
-                      <p className="text-xs rogym-sx-5e5c39ab">
+                      <p className="text-xs text-fg-muted">
                         {ex.targetSets} sets ·{' '}
                         {ex.targetReps
                           ? `${ex.targetReps} reps`
@@ -758,7 +758,7 @@ export default function MemberPlanBuilderPage() {
               {/* Add exercise inline */}
               {readonly ? (
                 (day.exercises?.length ?? 0) === 0 && (
-                  <p className="mt-2 text-xs rogym-sx-5e5c39ab">{t('workout.planBuilder.noExercisesInDay')}</p>
+                  <p className="mt-2 text-xs text-fg-muted">{t('workout.planBuilder.noExercisesInDay')}</p>
                 )
               ) : addingExerciseTo?.planDayId === day.planDayId ? (
                 <AddExerciseForm
@@ -772,7 +772,7 @@ export default function MemberPlanBuilderPage() {
                   variant="plain"
                   size="compact"
                   type="button"
-                  className="rogym-text-link rogym-text-link--accent mt-3"
+                  className="mt-3 text-xs font-semibold text-action-accent hover:underline"
                   onClick={() => setAddingExerciseTo(day)}
                 >
                   {t('workout.planBuilder.buttonAddExercise')}
@@ -785,7 +785,7 @@ export default function MemberPlanBuilderPage() {
           {/* Add day */}
           {readonly ? (
             sortedDays.length === 0 && (
-              <p className="text-center text-sm rogym-sx-5e5c39ab">{t('workout.planBuilder.noDays')}</p>
+              <p className="text-center text-sm text-fg-muted">{t('workout.planBuilder.noDays')}</p>
             )
           ) : addingDay ? (
             <AddDayForm
@@ -795,7 +795,7 @@ export default function MemberPlanBuilderPage() {
             />
           ) : (
             <Button
-              variant="outline-white"
+              variant="secondary"
               fullWidth
               onClick={() => setAddingDay(true)}
               leftIcon={<Plus size={16} />}
@@ -806,19 +806,19 @@ export default function MemberPlanBuilderPage() {
         </div>
 
       {/* Floating action bar — clears the desktop sidebar and mobile bottom navigation. */}
-      <div className="fixed bottom-[calc(var(--rogym-bottom-nav-height)+var(--rogym-bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px))] left-0 right-0 z-[45] px-4 py-3 rogym-sx-e122cbce md:bottom-0 md:left-20 md:z-auto md:px-6 md:py-4">
+      <div className="fixed bottom-[calc(var(--bottom-nav-height)+var(--bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px))] left-0 right-0 z-20 border-t border-action-accent/15 bg-bg-surface/95 px-4 py-3 backdrop-blur-md md:bottom-0 md:left-20 md:z-auto md:px-6 md:py-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
-          <p className="w-full text-sm rogym-sx-d88f932f md:w-auto">
+          <p className="w-full text-sm text-fg-secondary md:w-auto">
             {t('workout.planBuilder.floatingBar.summary', { days: plan?.days?.length ?? 0, exercises: exerciseCount })}
             {!canActivate && (
-              <span className="rogym-sx-5e5c39ab"> — {t('workout.planBuilder.floatingBar.validationError')}</span>
+              <span className="text-fg-muted"> — {t('workout.planBuilder.floatingBar.validationError')}</span>
             )}
           </p>
           <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
             {/* Read-only plan: no activate/archive actions */}
             {readonly ? (
               <Button
-                variant="outline-white"
+                variant="secondary"
                 className="w-full md:w-auto"
                 onClick={() => navigate('/member/workout/plan')}
                 leftIcon={<ArrowLeft size={15} />}
@@ -828,11 +828,11 @@ export default function MemberPlanBuilderPage() {
             ) : activateConfirm ? (
               <>
                 {existingSelfPlan ? (
-                  <span className="break-words text-xs text-amber-200">
+                  <span className="break-words text-xs text-status-warning-fg">
                     {t('workout.planBuilder.confirmActivateReplace', { name: existingSelfPlan.name })}
                   </span>
                 ) : (
-                  <span className="break-words text-xs rogym-sx-5e5c39ab">{t('workout.planBuilder.confirmActivate')}</span>
+                  <span className="break-words text-xs text-fg-muted">{t('workout.planBuilder.confirmActivate')}</span>
                 )}
                 <Button
                   variant="primary"
@@ -844,7 +844,7 @@ export default function MemberPlanBuilderPage() {
                   {submitting ? t('workout.planBuilder.processingBtn') : t('workout.planBuilder.floatingBar.buttonConfirm')}
                 </Button>
                 <Button
-                  variant="outline-white"
+                  variant="secondary"
                   className="w-full md:w-auto"
                   onClick={() => setActivateConfirm(false)}
                 >
@@ -854,7 +854,7 @@ export default function MemberPlanBuilderPage() {
             ) : (
               <>
                 <Button
-                  variant="outline-white"
+                  variant="secondary"
                   className="w-full md:w-auto"
                   disabled={submitting}
                   onClick={saveToList}
@@ -878,14 +878,14 @@ export default function MemberPlanBuilderPage() {
           </div>
         </div>
         {hasActivePtPlan && !readonly && !activateConfirm && (
-          <p className="mt-2 text-xs text-amber-300">
+          <p className="mt-2 text-xs text-status-warning-fg">
             {t('workout.planBuilder.ptPlanWarning')}
           </p>
         )}
       </div>
 
       {/* Mobile reserves room for the tallest action-bar state above the bottom navigation. */}
-      <div className="h-[calc(var(--rogym-bottom-nav-height)+var(--rogym-bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px)+18rem)] md:h-20" />
+      <div className="h-[calc(var(--bottom-nav-height)+var(--bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px)+18rem)] md:h-20" />
     </Page>
   )
 }
@@ -926,10 +926,10 @@ function AddExerciseForm({
       }}
       noValidate
       aria-label={t('workout.planBuilder.addExerciseTitle', 'Thêm bài tập vào buổi')}
-      className="mt-3 space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-4"
+      className="mt-3 space-y-3 rounded-xl border border-border-subtle bg-bg-surface p-4"
     >
       <div className="space-y-2">
-        <span className="rogym-field-label block">{t('workout.planBuilder.addExercise.title')}</span>
+        <span className="block text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.addExercise.title')}</span>
         <ExerciseSearchPicker
           selectedExercise={selectedExercise}
           onSelectExercise={setSelectedExercise}
@@ -952,7 +952,7 @@ function AddExerciseForm({
         }}
       />
       <div className="flex justify-end gap-2">
-        <Button variant="outline-white" size="sm" onClick={onCancel}>
+        <Button variant="secondary" size="sm" onClick={onCancel}>
           {t('workout.planBuilder.addExercise.buttonCancel')}
         </Button>
         <Button
@@ -989,13 +989,13 @@ function AddDayForm({
       }}
       noValidate
       aria-label={t('workout.planBuilder.addDayTitle', 'Thêm ngày tập mới')}
-      className="space-y-3 rogym-sx-ba262316"
+      className="space-y-3 rounded-2xl border border-action-accent/15 bg-bg-surface p-5"
     >
-      <p className="text-sm font-semibold text-white">{t('workout.planBuilder.addDayForm.title')}</p>
+      <p className="text-sm font-semibold text-fg-primary">{t('workout.planBuilder.addDayForm.title')}</p>
       <label className="block space-y-1.5">
-        <span className="rogym-field-label">{t('workout.planBuilder.addDayForm.fieldName')}</span>
+        <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.addDayForm.fieldName')}</span>
         <input
-          className="rogym-input"
+          className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={100}
@@ -1005,7 +1005,7 @@ function AddDayForm({
         />
       </label>
       <div className="flex justify-end gap-2">
-        <Button variant="outline-white" size="sm" onClick={onCancel}>
+        <Button variant="secondary" size="sm" onClick={onCancel}>
           {t('workout.planBuilder.buttonCancel')}
         </Button>
         <Button

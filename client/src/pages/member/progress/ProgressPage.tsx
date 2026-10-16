@@ -97,7 +97,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
 
   return (
     <Card as="article" variant="compact" className="p-5">
-      <p className="text-sm font-semibold text-white mb-4">{t('progress.form.title')}</p>
+      <p className="text-sm font-semibold text-fg-primary mb-4">{t('progress.form.title')}</p>
       <Form onSubmit={handleSubmit} noValidate aria-label={t('progress.form.title', 'Ghi nhận chỉ số cơ thể')} className="flex flex-col gap-4">
         {/* trên mobile hiển thị 1 cột, từ sm trở lên 2 cột */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -128,7 +128,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
 
         {previewBmi != null && (
           <div className="flex items-center gap-2 text-sm">
-            <span className="rogym-text-dim">{t('progress.form.bmiPreview')}</span>
+            <span className="text-fg-dim">{t('progress.form.bmiPreview')}</span>
             <span className="rogym-tone-text font-semibold" data-tone={bmiTone(previewBmi)}>
               {previewBmi.toFixed(1)} — {bmiLabel(previewBmi, t)}
             </span>
@@ -253,10 +253,10 @@ export default function ProgressPage() {
         <main className="space-y-5">
           {/* Workout Plan Progress Card */}
           {activeAssignment?.progress && (
-            <Card as="article" variant="compact" className="p-5 border-[var(--rogym-green)]/20">
+            <Card as="article" variant="compact" className="p-5 border-action-primary/20">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--rogym-green)]/10 text-[var(--rogym-green)]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary">
                     <Dumbbell size={20} />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -266,11 +266,11 @@ export default function ProgressPage() {
                           ? t('workout.myPlan.sourceTrainer')
                           : t('workout.myPlan.sourcePersonal')}
                       </Badge>
-                      <h3 className="text-base font-bold text-white truncate">
+                      <h3 className="text-base font-bold text-fg-primary truncate">
                         {activeAssignment.plan?.name ?? t('progress.activePlanTitle')}
                       </h3>
                     </div>
-                    <p className="mt-1 text-xs rogym-text-dim">
+                    <p className="mt-1 text-xs text-fg-dim">
                       {t('progress.planProgressSection')}
                     </p>
                   </div>
@@ -295,10 +295,10 @@ export default function ProgressPage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5">
+              <div className="mt-4 pt-3 border-t border-line-subtle">
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-white/80 font-medium">{t('workout.myPlan.progressLabel')}</span>
-                  <span className="text-sm font-bold text-[var(--rogym-green)]">
+                  <span className="text-fg-secondary font-medium">{t('workout.myPlan.progressLabel')}</span>
+                  <span className="text-sm font-bold text-action-primary">
                     {activeAssignment.progress.percentage}%
                   </span>
                 </div>
@@ -309,27 +309,27 @@ export default function ProgressPage() {
                 />
 
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="rounded-lg bg-white/[0.03] p-2">
-                    <p className="text-[11px] rogym-text-dim">{t('workout.myPlan.unitExercises')}</p>
-                    <p className="mt-0.5 font-bold text-white">
+                  <div className="rounded-lg bg-surface-sunken p-2">
+                    <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitExercises')}</p>
+                    <p className="mt-0.5 font-bold text-fg-primary">
                       {t('progress.progressSets', {
                         completed: activeAssignment.progress.completedSets,
                         total: activeAssignment.progress.totalTargetSets,
                       })}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] p-2">
-                    <p className="text-[11px] rogym-text-dim">{t('workout.myPlan.unitDays')}</p>
-                    <p className="mt-0.5 font-bold text-white">
+                  <div className="rounded-lg bg-surface-sunken p-2">
+                    <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitDays')}</p>
+                    <p className="mt-0.5 font-bold text-fg-primary">
                       {t('progress.progressDays', {
                         completed: activeAssignment.progress.completedDays,
                         total: activeAssignment.progress.totalDays,
                       })}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] p-2">
-                    <p className="text-[11px] rogym-text-dim">Sessions</p>
-                    <p className="mt-0.5 font-bold text-white">
+                  <div className="rounded-lg bg-surface-sunken p-2">
+                    <p className="text-[11px] text-fg-dim">Sessions</p>
+                    <p className="mt-0.5 font-bold text-fg-primary">
                       {t('progress.progressSessions', {
                         count: activeAssignment.progress.totalSessionsLogged,
                       })}
@@ -359,7 +359,7 @@ export default function ProgressPage() {
           {/* Chart */}
           <Card as="article" variant="compact" className="p-5">
             <header className="mb-4 flex items-center justify-between">
-              <p className="text-sm font-semibold text-white">{t('progress.chartTitle')}</p>
+              <p className="text-sm font-semibold text-fg-primary">{t('progress.chartTitle')}</p>
               <div className="flex gap-1">
                 {RANGES.map((r, i) => (
                   <Button
@@ -378,7 +378,7 @@ export default function ProgressPage() {
               </div>
             </header>
             {chartData.length < 2 ? (
-              <p className="py-8 text-center text-sm rogym-sx-d88f932f">
+              <p className="py-8 text-center text-sm text-fg-secondary">
                 {t('progress.chartNeedMoreData')}
               </p>
             ) : (
@@ -391,29 +391,29 @@ export default function ProgressPage() {
           {/* History */}
           <Card as="article" variant="compact" className="p-5">
             <header className="mb-4">
-              <h3 className="text-sm font-semibold text-white">{t('progress.historyTitle')}</h3>
+              <h3 className="text-sm font-semibold text-fg-primary">{t('progress.historyTitle')}</h3>
             </header>
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-line-subtle">
               {filtered.map((entry) => (
                 <div
                   key={entry.progressId}
                   className="rogym-list-row flex items-start justify-between py-3"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium rogym-sx-d88f932f">
+                    <p className="text-xs font-medium text-fg-secondary">
                       {fmtDate(entry.recordedAt)}
                     </p>
-                    {entry.goal && <p className="mt-0.5 text-sm text-white">{entry.goal}</p>}
+                    {entry.goal && <p className="mt-0.5 text-sm text-fg-primary">{entry.goal}</p>}
                     {entry.notes && (
-                      <p className="mt-0.5 text-xs rogym-sx-5e5c39ab">{entry.notes}</p>
+                      <p className="mt-0.5 text-xs text-fg-muted">{entry.notes}</p>
                     )}
                   </div>
                   <div className="ml-4 text-right shrink-0">
                     {entry.weight != null && (
-                      <p className="text-sm font-semibold text-white">{entry.weight} kg</p>
+                      <p className="text-sm font-semibold text-fg-primary">{entry.weight} kg</p>
                     )}
                     {entry.height != null && (
-                      <p className="text-xs rogym-sx-d88f932f mt-0.5">{entry.height} cm</p>
+                      <p className="text-xs text-fg-secondary mt-0.5">{entry.height} cm</p>
                     )}
                     {entry.bmi != null && (
                       <p className="rogym-tone-text text-xs mt-0.5" data-tone={bmiTone(entry.bmi)}>

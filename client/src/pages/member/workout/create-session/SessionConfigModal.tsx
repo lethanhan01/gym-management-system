@@ -78,7 +78,7 @@ export function SessionConfigModal({
       onClose={onClose}
       footer={
         <>
-          <Button variant="outline-white" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             {t('workout.createSession.buttonCancelEdit')}
           </Button>
           <Button variant="primary" onClick={() => onSave(config)}>
@@ -87,7 +87,7 @@ export function SessionConfigModal({
         </>
       }
     >
-      <p className="mb-5 text-sm rogym-sx-d88f932f">{t('workout.createSession.editModalDescription')}</p>
+      <p className="mb-5 text-sm text-fg-secondary">{t('workout.createSession.editModalDescription')}</p>
       <div className="space-y-5">
         {exercises.map((exercise) => {
           const currentConfig = config[exercise.planExerciseId]
@@ -95,15 +95,15 @@ export function SessionConfigModal({
           if (!currentConfig) return null
 
           return (
-            <section key={exercise.planExerciseId} className="rounded-xl border border-white/10 p-4">
-              <h3 className="mb-4 text-sm font-semibold text-white">
+            <section key={exercise.planExerciseId} className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+              <h3 className="mb-4 text-sm font-semibold text-fg-primary">
                 {exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}
               </h3>
               <div className="space-y-3">
                 {currentConfig.sets.map((set, setIndex) => (
-                  <div key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-white/5 p-3">
+                  <div key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-border-subtle/50 bg-bg-elevated/40 p-3">
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-fg-primary">
                         {t('workout.createSession.setLabel', { number: setIndex + 1 })}
                       </p>
                       <Button
@@ -154,7 +154,7 @@ export function SessionConfigModal({
                   </div>
                 ))}
                 <Button
-                  variant="outline-white"
+                  variant="secondary"
                   size="sm"
                   onClick={() => addSet(exercise.planExerciseId, makeSessionSetConfig(exercise))}
                   leftIcon={<Plus size={14} />}

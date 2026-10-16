@@ -72,6 +72,8 @@
     --rogym-container-width: 1280px; /* @deprecated -> max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 */
     --rogym-container-padding: 40px; /* @deprecated -> px-4 sm:px-6 lg:px-8 */
     --rogym-section-padding: 128px; /* @deprecated -> py-16 sm:py-24 lg:py-32 */
+    --bottom-nav-height: 64px;
+    --bottom-nav-center-action-clearance: 44px;
   }
 
   .theme,
@@ -88,5 +90,7 @@
     --rogym-dashboard-padding: 16px; /* @deprecated -> p-4 */
     --rogym-bottom-nav-height: 64px;
     --rogym-bottom-nav-center-action-clearance: 44px;
+    --bottom-nav-height: 64px;
+    --bottom-nav-center-action-clearance: 44px;
   }
 }

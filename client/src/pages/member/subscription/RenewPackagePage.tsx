@@ -91,24 +91,24 @@ export default function RenewPackagePage() {
       ) : activeSub ? (
         <main className="mx-auto flex max-w-md flex-col gap-5">
           <Card as="article" variant="compact" className="flex flex-col gap-4 p-6">
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-fg-primary">
               {activeSub.packageName ?? activeSub.package?.name ?? t('subscription.renew.packageFallback')}
             </h3>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/5 px-4 py-3">
-                <p className="text-xs rogym-text-secondary">{t('subscription.renew.currentExpiry')}</p>
-                <p className="mt-1 text-sm font-medium text-white">
+              <div className="rounded-xl bg-surface-card border border-border-default px-4 py-3">
+                <p className="text-xs text-fg-secondary">{t('subscription.renew.currentExpiry')}</p>
+                <p className="mt-1 text-sm font-medium text-fg-primary">
                   {formatDate(activeSub.endDate)}
                 </p>
               </div>
-              <div className="rounded-xl bg-white/5 px-4 py-3">
-                <p className="text-xs rogym-text-secondary">{t('subscription.renew.newExpiry')}</p>
-                <p className="mt-1 text-sm font-medium rogym-text-accent">
+              <div className="rounded-xl bg-surface-card border border-border-default px-4 py-3">
+                <p className="text-xs text-fg-secondary">{t('subscription.renew.newExpiry')}</p>
+                <p className="mt-1 text-sm font-medium text-action-accent">
                   {newEndDate ? formatDate(newEndDate) : '—'}
                 </p>
               </div>
             </div>
-            <p className="border-t border-white/5 pt-3 text-sm rogym-text-secondary">
+            <p className="border-t border-border-default pt-3 text-sm text-fg-secondary">
               {t('subscription.renew.renewText', {
                 days: activeSub.package?.durationDays ?? '?',
                 price: activeSub.package?.price

@@ -119,12 +119,12 @@ export default function PaymentAccountsPage() {
               acc.isDefault ? 'is-default' : ''
             }`}
           >
-            <div className="rogym-sx-52a21cf8">
+            <div className="text-action-accent shrink-0">
               <PaymentMethodIcon method={acc.type} />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-fg-primary">
                   {acc.label || acc.provider || getPaymentMethodLabel(acc.type)}
                 </p>
                 {acc.isDefault && (
@@ -137,7 +137,7 @@ export default function PaymentAccountsPage() {
                   </Badge>
                 )}
               </div>
-              <p className="text-xs rogym-text-secondary mt-0.5">
+              <p className="text-xs text-fg-secondary mt-0.5">
                 {getPaymentMethodLabel(acc.type)}
                 {acc.provider && acc.provider !== acc.label ? ` · ${acc.provider}` : ''}
                 {acc.accountRef ? ` · ${maskPaymentAccountRef(acc.accountRef)}` : ''}
@@ -149,7 +149,7 @@ export default function PaymentAccountsPage() {
                 variant="icon"
                 onClick={() => handleSetDefault(acc.accountId)}
                 title={t('paymentAccounts.buttonSetDefault')}
-                className="rogym-account-action is-default-action rogym-sx-8ae812d4"
+                className="rogym-account-action is-default-action text-fg-disabled hover:text-status-warning-fg"
               >
                 <Star size={15} />
               </Button>
@@ -159,7 +159,7 @@ export default function PaymentAccountsPage() {
               variant="icon"
               onClick={() => handleDelete(acc.accountId)}
               title={t('paymentAccounts.buttonDelete')}
-              className="rogym-account-action is-delete-action rogym-sx-81543379"
+              className="rogym-account-action is-delete-action text-fg-disabled hover:text-status-danger-fg"
             >
               <Trash2 size={15} />
             </Button>
@@ -186,7 +186,7 @@ export default function PaymentAccountsPage() {
         {/* ── RIGHT: quick add card ── */}
         <aside aria-label={t('paymentAccounts.formTitle')} className="xl:self-start">
           <Card as="article" variant="compact" className="p-6 flex flex-col gap-4">
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-fg-primary">
               {t('paymentAccounts.formTitle')}
             </h3>
 

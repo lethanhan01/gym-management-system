@@ -63,7 +63,11 @@ function MethodBtn({
       role="radio"
       aria-checked={selected}
       onClick={onClick}
-      className={`rogym-checkout-method ${selected ? 'is-active' : ''}`}
+      className={`flex w-full items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
+        selected
+          ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
+          : 'border-border-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-border-hover'
+      }`}
     >
       <opt.Icon size={18} />
       {opt.label}
@@ -253,19 +257,19 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
       {/* Order summary bar */}
       <Card as="section" variant="compact" className="px-5 py-4 mb-6 flex items-center justify-between">
         <div>
-          <p className="rogym-sx-780e0fa6">{mode === 'renew' ? t('subscription.checkout.orderRenew') : t('subscription.checkout.orderBuy')}</p>
-          <p className="rogym-sx-668e18f3">{state.packageName}</p>
-          <p className="rogym-sx-0c98cdd6">
+          <p className="text-xs text-fg-secondary mb-0.5">{mode === 'renew' ? t('subscription.checkout.orderRenew') : t('subscription.checkout.orderBuy')}</p>
+          <p className="font-heading text-lg text-fg-primary">{state.packageName}</p>
+          <p className="text-xs text-fg-secondary mt-0.5">
             {t('subscription.checkout.orderDays', { count: state.durationDays })} &nbsp;·&nbsp; {t('subscription.checkout.orderDateRange', { startDate: fmtDate(startDate), endDate: fmtDate(endDate) })}
           </p>
         </div>
-        <p className="rogym-sx-04751e92">{formatVnd(state.price)}</p>
+        <p className="font-heading text-2xl text-action-primary">{formatVnd(state.price)}</p>
       </Card>
 
       <main className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Card left: payment info */}
         <Card as="article" variant="compact" className="p-6 flex flex-col gap-4">
-          <h3 className="text-base font-bold text-white">{t('subscription.checkout.paymentInfoTitle')}</h3>
+          <h3 className="text-base font-bold text-fg-primary">{t('subscription.checkout.paymentInfoTitle')}</h3>
 
           <div className="flex flex-col gap-2">
             {getPaymentMethodOptions().map((opt) => (
@@ -360,8 +364,8 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
 
         {/* Card right: saved accounts */}
         <Card as="aside" variant="compact" className="p-6 flex flex-col gap-3">
-          <h3 className="text-base font-bold text-white">{t('subscription.checkout.savedAccountsTitle')}</h3>
-          <p className="rogym-sx-61bc6441">{t('subscription.checkout.savedAccountsHint')}</p>
+          <h3 className="text-base font-bold text-fg-primary">{t('subscription.checkout.savedAccountsTitle')}</h3>
+          <p className="text-xs text-fg-secondary mb-1">{t('subscription.checkout.savedAccountsHint')}</p>
 
           {accountsLoading ? (
             <PageSkeleton rows={2} />
@@ -373,21 +377,21 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
           ) : (
             <div className="flex flex-col gap-2">
               {accounts.map((acc) => (
-                <div key={acc.accountId} className="rogym-sx-ad669c58">
+                <div key={acc.accountId} className="flex items-center gap-2.5 rounded-xl border border-border-default bg-surface-card px-3.5 py-3">
                   <Button
                     variant="plain"
                     size="compact"
                     type="button"
                     onClick={() => fillFromAccount(acc)}
                     aria-label={`Điền thông tin từ tài khoản ${acc.label || acc.provider || getPaymentMethodLabel(acc.type)}`}
-                    className="rogym-sx-00ca7311 text-left"
+                    className="flex flex-1 items-center gap-2.5 text-left"
                   >
-                    <div className="rogym-sx-52a21cf8">
+                    <div className="text-action-accent shrink-0">
                       <PaymentMethodIcon method={acc.type} size={15} />
                     </div>
-                    <div className="rogym-sx-15fa32ae">
-                      <div className="rogym-sx-ce4a3a96">
-                        <p className="rogym-sx-3cb875af">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <p className="font-sans text-[13px] text-fg-primary">
                           {acc.label || acc.provider || getPaymentMethodLabel(acc.type)}
                         </p>
                         {acc.isDefault && (
@@ -397,7 +401,7 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
                         )}
                       </div>
                       {acc.accountRef && (
-                        <p className="rogym-sx-8c2d1cde">{maskPaymentAccountRef(acc.accountRef)}</p>
+                        <p className="text-[11px] text-fg-secondary mt-px">{maskPaymentAccountRef(acc.accountRef)}</p>
                       )}
                     </div>
                   </Button>
@@ -405,7 +409,7 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
                     variant="icon"
                     size="sm"
                     onClick={() => handleDeleteAccount(acc.accountId)}
-                    className="rogym-sx-07caf3f9"
+                    className="text-fg-muted hover:text-status-danger-fg shrink-0 p-1"
                     title={t('subscription.checkout.buttonDeleteAccount')}
                   >
                     <Trash2 size={14} />

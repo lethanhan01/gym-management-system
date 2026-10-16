@@ -1,6 +1,6 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T15:26:03.386Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T17:52:23.299Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án
@@ -8,11 +8,11 @@
 | Chỉ số | Giá trị Hiện tại | Mục tiêu Sau Dự án |
 |---|---|---|
 | **Tổng số files quét** | 305 | – |
-| **Số files có vết style/token** | 166 | – |
-| **HEX hardcode (TSX & CSS ngoài tokens.css)** | **501** | **0** |
-| **Class raw palette Tailwind** | **1788** | **0** |
-| **Tham chiếu token cũ (`rogym-*`)** | **2870** | **0** |
-| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **525** | **0** |
+| **Số files có vết style/token** | 143 | – |
+| **HEX hardcode (TSX & CSS ngoài tokens.css)** | **500** | **0** |
+| **Class raw palette Tailwind** | **1279** | **0** |
+| **Tham chiếu token cũ (`rogym-*`)** | **2480** | **0** |
+| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **329** | **0** |
 | **Khai báo token cục bộ trong `components/*.css`** | **24** | **0** |
 | **Inline styles (`style={{...}}`)** | 42 | Giảm thiểu |
 | **Dark variant Tailwind (`dark:*`)** | 3 | Chuẩn hóa |
@@ -91,38 +91,15 @@
 | `src/pages/home/PackagesPage.tsx` | 0 | 6 | 8 | 1 | 0 | 0 | 0 |
 | `src/pages/home/ProgramsPage.tsx` | 0 | 5 | 3 | 1 | 0 | 0 | 0 |
 | `src/pages/home/TrainersPage.tsx` | 0 | 5 | 3 | 1 | 0 | 0 | 0 |
-| `src/pages/member/attendance/AttendancePage.tsx` | 0 | 5 | 16 | 11 | 0 | 0 | 0 |
-| `src/pages/member/chat/MemberChatPage.tsx` | 0 | 31 | 22 | 0 | 0 | 0 | 0 |
-| `src/pages/member/check-in/CheckInPage.tsx` | 1 | 10 | 7 | 0 | 0 | 0 | 0 |
-| `src/pages/member/ChooseTrainerPage.tsx` | 0 | 15 | 4 | 0 | 0 | 0 | 0 |
-| `src/pages/member/components/TrainerReviewsModal.tsx` | 0 | 28 | 9 | 0 | 0 | 0 | 0 |
+| `src/pages/member/attendance/AttendancePage.tsx` | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | `src/pages/member/DashboardPage.tsx` | 1 | 17 | 22 | 3 | 0 | 0 | 0 |
-| `src/pages/member/feedback/MyFeedbackPage.tsx` | 0 | 40 | 2 | 0 | 0 | 0 | 0 |
-| `src/pages/member/feedback/SendFeedbackPage.tsx` | 0 | 58 | 11 | 0 | 0 | 0 | 0 |
-| `src/pages/member/PaymentAccountsPage.tsx` | 0 | 2 | 8 | 3 | 0 | 0 | 0 |
-| `src/pages/member/ProfilePage.tsx` | 0 | 20 | 7 | 0 | 0 | 0 | 0 |
-| `src/pages/member/progress/ProgressPage.tsx` | 0 | 14 | 17 | 4 | 0 | 0 | 0 |
-| `src/pages/member/register/RegisterPage.tsx` | 0 | 0 | 5 | 4 | 0 | 0 | 0 |
-| `src/pages/member/register/RegisterSuccessPage.tsx` | 0 | 1 | 17 | 15 | 0 | 0 | 0 |
-| `src/pages/member/register/VerifyEmailPage.tsx` | 0 | 0 | 6 | 4 | 0 | 0 | 0 |
-| `src/pages/member/subscription/CurrentPackagePage.tsx` | 0 | 25 | 24 | 0 | 0 | 0 | 0 |
-| `src/pages/member/subscription/PackageHistoryPage.tsx` | 0 | 6 | 3 | 1 | 0 | 0 | 0 |
-| `src/pages/member/subscription/PaymentPage.tsx` | 0 | 0 | 19 | 15 | 0 | 0 | 0 |
-| `src/pages/member/subscription/RenewPackagePage.tsx` | 0 | 5 | 4 | 0 | 0 | 0 | 0 |
-| `src/pages/member/subscription/SubscriptionCheckoutPage.tsx` | 0 | 2 | 14 | 13 | 0 | 0 | 0 |
-| `src/pages/member/subscription/SubscriptionSetupPage.tsx` | 0 | 5 | 7 | 0 | 0 | 0 | 0 |
-| `src/pages/member/workout/BookPtSessionModal.tsx` | 0 | 72 | 22 | 0 | 0 | 0 | 0 |
-| `src/pages/member/workout/CancelPtBookingModal.tsx` | 0 | 6 | 1 | 0 | 0 | 0 | 0 |
-| `src/pages/member/workout/create-session/SessionConfigModal.tsx` | 0 | 4 | 1 | 1 | 0 | 0 | 0 |
-| `src/pages/member/workout/create-session/WorkoutFocusModal.tsx` | 0 | 49 | 0 | 0 | 0 | 3 | 0 |
-| `src/pages/member/workout/create-session/WorkoutPlanList.tsx` | 0 | 4 | 7 | 5 | 0 | 0 | 0 |
-| `src/pages/member/workout/CreateWorkoutDaySessionPage.tsx` | 0 | 9 | 11 | 10 | 0 | 0 | 0 |
-| `src/pages/member/workout/ExercisesPage.tsx` | 0 | 5 | 7 | 6 | 0 | 0 | 0 |
-| `src/pages/member/workout/MyPlanPage.tsx` | 0 | 18 | 27 | 22 | 0 | 1 | 0 |
-| `src/pages/member/workout/PlanBuilderPage.tsx` | 0 | 28 | 43 | 24 | 0 | 0 | 0 |
-| `src/pages/member/workout/WorkoutHistoryPage.tsx` | 0 | 7 | 14 | 11 | 0 | 0 | 0 |
-| `src/pages/member/workout/WorkoutSchedulePage.tsx` | 0 | 35 | 57 | 39 | 0 | 0 | 0 |
-| `src/pages/member/workout/WorkoutSessionPage.tsx` | 0 | 5 | 15 | 8 | 0 | 0 | 0 |
+| `src/pages/member/PaymentAccountsPage.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| `src/pages/member/progress/ProgressPage.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| `src/pages/member/register/RegisterPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/member/register/RegisterSuccessPage.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| `src/pages/member/register/VerifyEmailPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/member/workout/create-session/WorkoutFocusModal.tsx` | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| `src/pages/member/workout/MyPlanPage.tsx` | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `src/pages/owner/DashboardPage.tsx` | 0 | 15 | 20 | 0 | 0 | 0 | 0 |
 | `src/pages/owner/equipment/EquipmentPage.tsx` | 0 | 4 | 5 | 0 | 0 | 0 | 0 |
 | `src/pages/owner/packages/PackagesPage.tsx` | 4 | 5 | 4 | 0 | 0 | 1 | 0 |

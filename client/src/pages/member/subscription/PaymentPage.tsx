@@ -118,24 +118,24 @@ export default function PaymentPage() {
               as="article"
               onClick={() => handleSelect(pkg)}
               variant="interactive"
-              className={`rogym-package-option cursor-pointer transition-all ${isSelected ? 'is-selected ring-2 ring-[var(--rogym-teal)]' : ''} ${
+              className={`cursor-pointer transition-all relative ${isSelected ? 'is-selected ring-2 ring-action-accent' : ''} ${
                 isPopular ? 'is-popular' : ''
               }`}
             >
               {isPopular && (
-                <span className="rogym-sx-38d599fa">
+                <span className="absolute right-5 top-5 rounded-full border border-action-primary/30 bg-action-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-action-primary">
                   {t('subscription.payment.popularBadge')}
                 </span>
               )}
-              <p className="rogym-sx-44e91bb7">
+              <p className="font-heading text-[22px] text-fg-primary mb-2">
                 {pkg.name}
               </p>
-              <p className="rogym-sx-ebc446b7">
+              <p className="font-heading text-[34px] text-action-primary mb-1">
                 {formatVnd(pkg.price)}
-                <span className="rogym-sx-55a40d82"> {t('subscription.payment.perPackage')}</span>
+                <span className="font-sans text-sm font-normal text-fg-secondary"> {t('subscription.payment.perPackage')}</span>
               </p>
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex items-center gap-2 rogym-sx-c2ff5e7f">
+                <div className="flex items-center gap-2 text-[13px] text-fg-secondary">
                   <Calendar size={14} />
                   <span>{t('subscription.payment.days', { count: pkg.durationDays })}</span>
                 </div>
@@ -152,8 +152,8 @@ export default function PaymentPage() {
               {benefits.length > 0 && (
                 <ul className="flex flex-col gap-2 mb-6">
                   {benefits.map((b) => (
-                    <li key={`pay-ben-${pkg.packageId}-${b}`} className="flex items-start gap-2 rogym-sx-c2ff5e7f">
-                      <Check size={14} className="rogym-sx-9b3528d7" />
+                    <li key={`pay-ben-${pkg.packageId}-${b}`} className="flex items-start gap-2 text-[13px] text-fg-secondary">
+                      <Check size={14} className="text-action-accent shrink-0 mt-0.5" />
                       {b}
                     </li>
                   ))}
@@ -186,18 +186,18 @@ export default function PaymentPage() {
         {renderPackageGrid()}
 
         {/* Payment panel */}
-        <aside className={`rogym-payment-panel ${showPanel && selected ? 'is-open' : ''}`}>
+        <aside className={`mt-8 transition-all ${showPanel && selected ? 'block' : 'hidden'}`}>
           {selected && (
-            <div className="rogym-sx-8f35a167">
+            <div className="bg-surface-card border border-border-default rounded-[32px] p-7">
               <div className="flex items-center justify-between mb-5">
-                <h2 className="rogym-sx-85be1f38">
+                <h2 className="font-heading text-xl text-fg-primary">
                   {t('subscription.payment.panelTitle')}
                 </h2>
                 <Button
                   variant="icon"
                   size="sm"
                   onClick={() => setShowPanel(false)}
-                  className="rogym-sx-c2117916"
+                  className="text-fg-secondary hover:text-fg-primary"
                   aria-label="Close"
                 >
                   <ChevronDown size={20} />
@@ -205,11 +205,11 @@ export default function PaymentPage() {
               </div>
 
               {/* Selected package summary */}
-              <div className="flex items-center justify-between mb-5 pb-5 rogym-sx-de699e26">
+              <div className="flex items-center justify-between mb-5 pb-5 border-b border-border-default">
                 <div>
-                  <p className="rogym-sx-668e18f3">{selected.name}</p>
+                  <p className="font-heading text-lg text-fg-primary">{selected.name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <p className="rogym-sx-0cce7195">{t('subscription.payment.days', { count: selected.durationDays })}</p>
+                    <p className="text-[13px] text-fg-secondary mt-0.5">{t('subscription.payment.days', { count: selected.durationDays })}</p>
                     {selected.includesPt ? (
                       <Badge tone="success" size="xs" leftIcon={<UserCheck size={11} />}>
                         {t('subscription.payment.withPt')}
@@ -221,11 +221,11 @@ export default function PaymentPage() {
                     )}
                   </div>
                 </div>
-                <p className="rogym-sx-1eee35cb">{formatVnd(selected.price)}</p>
+                <p className="font-heading text-[22px] text-action-primary">{formatVnd(selected.price)}</p>
               </div>
 
               {/* Payment method */}
-              <p className="rogym-sx-9259d65d">{t('subscription.payment.paymentMethodLabel')}</p>
+              <p className="text-[13px] text-fg-secondary mb-3">{t('subscription.payment.paymentMethodLabel')}</p>
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {getPaymentMethodOptions().map(opt => (
                   <Button
@@ -236,7 +236,11 @@ export default function PaymentPage() {
                     role="radio"
                     aria-checked={method === opt.value}
                     onClick={() => setMethod(opt.value)}
-                    className={`rogym-payment-choice ${method === opt.value ? 'is-active' : ''}`}
+                    className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
+                      method === opt.value
+                        ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
+                        : 'border-border-default bg-surface-card text-fg-secondary hover:text-fg-primary hover:border-border-hover'
+                    }`}
                   >
                     <opt.Icon size={18} />
                     {opt.label}

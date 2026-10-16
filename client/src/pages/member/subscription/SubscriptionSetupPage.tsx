@@ -177,7 +177,7 @@ export default function SubscriptionSetupPage() {
         />
         {trainersLoading ? (
           <div className="flex justify-center py-12">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-transparent border-[var(--rogym-teal)]" />
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-transparent border-action-accent" />
           </div>
         ) : (
           <main className="mx-auto flex max-w-md flex-col gap-3">
@@ -191,12 +191,12 @@ export default function SubscriptionSetupPage() {
                 onClick={() => setSelectedTrainerId((id) => (id === tr.staffId ? '' : tr.staffId))}
                 className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${
                   selectedTrainerId === tr.staffId
-                    ? 'border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/10'
-                    : 'rogym-card rogym-card--compact border-white/10'
+                    ? 'border-action-accent bg-action-primary/10'
+                    : 'bg-surface-card border-border-default'
                 }`}
               >
-                <p className="text-sm font-semibold text-white">{tr.fullName}</p>
-                <p className="mt-0.5 text-xs capitalize rogym-text-secondary">{tr.position}</p>
+                <p className="text-sm font-semibold text-fg-primary">{tr.fullName}</p>
+                <p className="mt-0.5 text-xs capitalize text-fg-secondary">{tr.position}</p>
               </Button>
             ))}
             <Button
@@ -216,10 +216,10 @@ export default function SubscriptionSetupPage() {
   return (
     <Page>
       <header className="text-center">
-        <h1 className="font-anton text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-white">
+        <h1 className="font-anton text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-fg-primary">
           {t('subscription.setup.mainTitle')}
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/50">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-fg-muted">
           {t('subscription.setup.mainSubtitle')}
         </p>
       </header>
@@ -227,7 +227,7 @@ export default function SubscriptionSetupPage() {
         <PackagePickerSkeleton />
       ) : loadError ? (
         <Card variant="compact" className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-          <p className="text-sm text-red-300">{t('subscription.setup.errorNetwork')}</p>
+          <p className="text-sm text-status-danger-fg">{t('subscription.setup.errorNetwork')}</p>
           <Button
             variant="outline-white"
             onClick={() => { setLoading(true); setLoadError(false); setCheckingSubscription(true); setRetryCount(c => c + 1) }}
@@ -236,7 +236,7 @@ export default function SubscriptionSetupPage() {
           </Button>
         </Card>
       ) : packages.length === 0 ? (
-        <Card variant="compact" className="flex items-center justify-center py-16 text-sm rogym-text-secondary">
+        <Card variant="compact" className="flex items-center justify-center py-16 text-sm text-fg-secondary">
           {t('subscription.setup.emptyPackages')}
         </Card>
       ) : (

@@ -63,6 +63,16 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode
 }
 
+function resolveTabIndex(
+  disabled?: boolean,
+  tabIndex?: number,
+  isClickable?: boolean
+): number | undefined {
+  if (disabled) return -1
+  if (tabIndex !== undefined) return tabIndex
+  return isClickable ? 0 : undefined
+}
+
 export const Card = forwardRef<HTMLElement, CardProps>(
   (
     {
@@ -86,7 +96,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(
   ) => {
     const isClickable = Boolean(onClick || to || href || variant === 'interactive')
     const effectiveRole = role ?? (isClickable && as !== 'article' && as !== 'section' ? 'button' : undefined)
-    const effectiveTabIndex = disabled ? -1 : tabIndex ?? (isClickable ? 0 : undefined)
+    const effectiveTabIndex = resolveTabIndex(disabled, tabIndex, isClickable)
 
     const baseClasses = cn(
       'relative overflow-hidden text-fg-primary',
@@ -172,6 +182,13 @@ export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
   responsive?: boolean
 }
 
+function getHeaderLayoutClasses(responsive: boolean, hasActions: boolean): string {
+  if (responsive) {
+    return 'flex-col sm:flex-row sm:items-start sm:justify-between'
+  }
+  return hasActions ? 'flex-row items-start justify-between' : 'flex-col'
+}
+
 export function CardHeader({
   eyebrow,
   icon,
@@ -185,11 +202,7 @@ export function CardHeader({
     <div
       className={cn(
         'flex gap-3',
-        responsive
-          ? 'flex-col sm:flex-row sm:items-start sm:justify-between'
-          : actions
-            ? 'flex-row items-start justify-between'
-            : 'flex-col',
+        getHeaderLayoutClasses(responsive, Boolean(actions)),
         className
       )}
       {...props}
@@ -328,6 +341,18 @@ const ASPECT_CLASSES: Record<CardAspectRatio, string> = {
   auto: 'aspect-auto',
 }
 
+function renderCardMediaOverlay(overlay?: boolean | 'dark' | 'gradient') {
+  if (overlay === true || overlay === 'dark') {
+    return <div className="absolute inset-0 bg-surface-overlay/70" />
+  }
+  if (overlay === 'gradient') {
+    return (
+      <div className="absolute inset-0 bg-gradient-to-t from-surface-base/80 via-surface-base/20 to-transparent" />
+    )
+  }
+  return null
+}
+
 export function CardMedia({
   src,
   alt = '',
@@ -367,11 +392,7 @@ export function CardMedia({
         children
       )}
 
-      {overlay === true || overlay === 'dark' ? (
-        <div className="absolute inset-0 bg-surface-overlay/70" />
-      ) : overlay === 'gradient' ? (
-        <div className="absolute inset-0 bg-gradient-to-t from-surface-base/80 via-surface-base/20 to-transparent" />
-      ) : null}
+      {renderCardMediaOverlay(overlay)}
 
       {badge && (
         <div className="absolute left-3 top-3 z-10">

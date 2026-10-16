@@ -193,7 +193,7 @@ export default function MemberExercisesPage() {
           footer={
             <>
               <Button
-                variant="outline-white"
+                variant="secondary"
                 onClick={() => setDetail(null)}
               >
                 {t('workout.exercises.buttonClose')}
@@ -212,7 +212,7 @@ export default function MemberExercisesPage() {
           }
         >
           {(detail.gifUrl || detail.imageUrl) && (
-            <div className="aspect-[16/9] max-h-64 sm:max-h-80 w-full overflow-hidden rounded-xl mb-4 bg-white border border-white/10 p-2 sm:p-3 flex items-center justify-center">
+            <div className="aspect-[16/9] max-h-64 sm:max-h-80 w-full overflow-hidden rounded-xl mb-4 bg-bg-surface border border-border-subtle p-2 sm:p-3 flex items-center justify-center">
               <img
                 src={detail.gifUrl || detail.imageUrl || ''}
                 alt={t('workout.exercises.imageAlt', { name: detail.name })}
@@ -221,16 +221,16 @@ export default function MemberExercisesPage() {
               />
             </div>
           )}
-          <p className="text-xs uppercase tracking-wider rogym-sx-f27dac31 mb-2">
+          <p className="text-xs uppercase tracking-wider text-action-accent mb-2">
             {detail.targetMuscle?.name ?? '—'}
           </p>
           {detail.description && (
-            <p className="text-sm leading-7 rogym-sx-d88f932f mb-4">{detail.description}</p>
+            <p className="text-sm leading-7 text-fg-secondary mb-4">{detail.description}</p>
           )}
           {detail.instructions && detail.instructions.length > 0 && (
             <div className="max-h-48 overflow-y-auto pr-2 mb-4">
-              <p className="mb-2 text-sm font-semibold text-white">{t('workout.exercises.fieldInstructions', 'Instructions')}</p>
-              <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 rogym-text-secondary">
+              <p className="mb-2 text-sm font-semibold text-fg-primary">{t('workout.exercises.fieldInstructions', 'Instructions')}</p>
+              <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-fg-secondary">
                 {detail.instructions.map((step) => (
                   <li key={step} className="pl-1">{step}</li>
                 ))}
@@ -238,15 +238,15 @@ export default function MemberExercisesPage() {
             </div>
           )}
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl p-3 rogym-sx-a38688f0">
-              <p className="text-xs rogym-sx-5e5c39ab">{t('workout.exercises.fieldBodyPart', 'Body Part')}</p>
-              <p className="mt-1 text-sm font-semibold text-white">
+            <div className="rounded-xl p-3 bg-bg-elevated/40">
+              <p className="text-xs text-fg-muted">{t('workout.exercises.fieldBodyPart', 'Body Part')}</p>
+              <p className="mt-1 text-sm font-semibold text-fg-primary">
                 {detail.bodyPart?.name ?? '—'}
               </p>
             </div>
-            <div className="rounded-xl p-3 rogym-sx-a38688f0">
-              <p className="text-xs rogym-sx-5e5c39ab">{t('workout.exercises.fieldEquipment', 'Equipment')}</p>
-              <p className="mt-1 text-sm font-semibold text-white">
+            <div className="rounded-xl p-3 bg-bg-elevated/40">
+              <p className="text-xs text-fg-muted">{t('workout.exercises.fieldEquipment', 'Equipment')}</p>
+              <p className="mt-1 text-sm font-semibold text-fg-primary">
                 {detail.equipment?.name ?? t('workout.exercises.equipmentNone')}
               </p>
             </div>

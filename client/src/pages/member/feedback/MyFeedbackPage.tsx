@@ -57,16 +57,16 @@ function FeedbackCard({
     <Card
       as="article"
       variant="compact"
-      className="relative overflow-hidden p-4 sm:p-5 space-y-3.5 transition-all duration-200 hover:border-white/20"
+      className="relative overflow-hidden p-4 sm:p-5 space-y-3.5 transition-all duration-200 hover:border-border-hover"
     >
       {/* Layer 1: Header (Subject, Type, Rating Star & Top-Right Fixed Status/Actions) */}
       <header className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
-          <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 shrink-0 mt-0.5">
+          <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-surface-elevated border border-border-default shrink-0 mt-0.5">
             {subject.icon}
           </div>
           <div className="min-w-0 flex-1 space-y-1">
-            <h2 className="text-sm sm:text-base font-bold text-white truncate leading-snug">
+            <h2 className="text-sm sm:text-base font-bold text-fg-primary truncate leading-snug">
               {subject.title}
             </h2>
 
@@ -78,8 +78,8 @@ function FeedbackCard({
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <Badge tone="muted">{typeLabel}</Badge>
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-xs font-bold text-amber-400">
-                <Star size={12} className="fill-amber-400 text-amber-400 shrink-0" />
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-warning-subtle border border-status-warning-subtle text-xs font-bold text-status-warning-fg">
+                <Star size={12} className="fill-status-warning-solid text-status-warning-fg shrink-0" />
                 <span>{score}/5</span>
               </div>
             </div>
@@ -95,7 +95,7 @@ function FeedbackCard({
             onClick={() => onDelete(fb.feedbackId)}
             title={t('feedback.list.buttonDelete')}
             aria-label={t('feedback.list.buttonDelete')}
-            className="h-8 w-8 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors flex items-center justify-center"
+            className="h-8 w-8 text-fg-muted hover:text-status-danger-fg hover:bg-status-danger-subtle rounded-lg transition-colors flex items-center justify-center"
           >
             <Trash2 size={14} />
           </Button>
@@ -103,18 +103,18 @@ function FeedbackCard({
       </header>
 
       {/* Layer 2: Feedback Content Bubble Box with Tags */}
-      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3.5 sm:p-4 space-y-2.5">
-        <p className="text-sm text-white/95 leading-relaxed break-words whitespace-pre-wrap">
+      <div className="rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-4 space-y-2.5">
+        <p className="text-sm text-fg-primary leading-relaxed break-words whitespace-pre-wrap">
           {fb.content}
         </p>
 
         {/* Quick tags */}
         {fb.tags && fb.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1.5 border-t border-white/[0.04]">
+          <div className="flex flex-wrap gap-1.5 pt-1.5 border-t border-border-default">
             {fb.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/5 text-slate-300 border border-white/10 select-none"
+                className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-surface-elevated text-fg-secondary border border-border-default select-none"
               >
                 {localizeTag(tag)}
               </span>
@@ -134,10 +134,10 @@ function FeedbackCard({
               type="button"
               aria-label={t('feedback.list.viewAttachment', 'Xem ảnh đính kèm')}
               onClick={() => onPreviewImage(img)}
-              className="relative h-16 w-24 rounded-xl overflow-hidden border border-white/10 hover:border-emerald-400/50 transition-all group shadow-xs p-0"
+              className="relative h-16 w-24 rounded-xl overflow-hidden border border-border-default hover:border-action-accent transition-all group shadow-xs p-0"
             >
               <img src={img} alt="attachment" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
+              <div className="absolute inset-0 bg-overlay-subtle group-hover:bg-transparent transition-colors" />
             </Button>
           ))}
         </div>
@@ -145,26 +145,26 @@ function FeedbackCard({
 
       {/* Layer 4: Gym/Admin Response Callout (if available) */}
       {fb.response && (
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] p-3.5 space-y-1">
-          <div className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+        <div className="rounded-xl border border-status-success-subtle bg-status-success-subtle p-3.5 space-y-1">
+          <div className="text-xs font-semibold text-status-success-fg flex items-center gap-1.5">
             <MessageSquareText size={14} className="shrink-0" />
             <span>{t('feedback.list.responseHeading', 'Phản hồi từ ban quản lý:')}</span>
           </div>
-          <p className="text-xs text-emerald-200/95 leading-relaxed break-words pl-5">
+          <p className="text-xs text-status-success-fg/90 leading-relaxed break-words pl-5">
             {fb.response}
           </p>
         </div>
       )}
 
       {/* Layer 5: Footer with Date & Anonymous indicator */}
-      <footer className="pt-2 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+      <footer className="pt-2 border-t border-border-default flex items-center justify-between text-xs text-fg-muted">
         <div className="flex items-center gap-1.5">
-          <Clock size={12} className="shrink-0 text-slate-500" />
+          <Clock size={12} className="shrink-0 text-fg-muted" />
           <span>{t('feedback.list.sentAt', { date: formatDateTime(fb.createdAt) })}</span>
         </div>
 
         {fb.isAnonymous && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/5">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-fg-muted px-2 py-0.5 rounded-md bg-surface-card border border-border-default">
             <EyeOff size={11} className="shrink-0" />
             {t('feedback.list.anonymousBadge')}
           </span>
@@ -248,7 +248,7 @@ export default function MyFeedbackPage() {
   function getSubjectInfo(fb: Feedback) {
     if (fb.feedbackType === 'staff') {
       return {
-        icon: <User size={18} className="text-emerald-400" />,
+        icon: <User size={18} className="text-action-accent" />,
         title: fb.subjectStaffName
           ? `${t('feedback.list.trainerPrefix', 'HLV: ')}${fb.subjectStaffName}`
           : t('feedback.list.typeLabel.staff'),
@@ -257,11 +257,11 @@ export default function MyFeedbackPage() {
     }
     if (fb.feedbackType === 'equipment') {
       return {
-        icon: <Dumbbell size={18} className="text-sky-400" />,
+        icon: <Dumbbell size={18} className="text-action-accent" />,
         title: fb.subjectEquipmentName || t('feedback.list.typeLabel.equipment'),
         subtitle: fb.subjectRoomName ? (
-          <span className="flex items-center gap-1 text-slate-400 text-xs">
-            <Building2 size={12} className="shrink-0 text-slate-500" />
+          <span className="flex items-center gap-1 text-fg-muted text-xs">
+            <Building2 size={12} className="shrink-0 text-fg-muted" />
             {fb.subjectRoomName}
           </span>
         ) : null,
@@ -269,18 +269,18 @@ export default function MyFeedbackPage() {
     }
     if (fb.feedbackType === 'service') {
       return {
-        icon: <Sparkles size={18} className="text-amber-400" />,
+        icon: <Sparkles size={18} className="text-status-warning-fg" />,
         title: t('feedback.list.typeLabel.service', 'Dịch vụ & Tiện ích'),
         subtitle: null,
       }
     }
     // Default: facility
     return {
-      icon: <Building2 size={18} className="text-emerald-400" />,
+      icon: <Building2 size={18} className="text-action-accent" />,
       title: fb.subjectRoomName || t('feedback.list.typeLabel.facility'),
       subtitle: fb.subjectEquipmentName ? (
-        <span className="flex items-center gap-1 text-slate-400 text-xs">
-          <Dumbbell size={12} className="shrink-0 text-slate-500" />
+        <span className="flex items-center gap-1 text-fg-muted text-xs">
+          <Dumbbell size={12} className="shrink-0 text-fg-muted" />
           {fb.subjectEquipmentName}
         </span>
       ) : null,
@@ -391,13 +391,15 @@ export default function MyFeedbackPage() {
                 key={tab.value}
                 type="button"
                 onClick={() => switchTab(tab.value)}
-                className={`rogym-filter-chip rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                  activeTab === tab.value ? 'is-active' : ''
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                  activeTab === tab.value
+                    ? 'border-action-primary bg-action-primary/10 text-action-primary'
+                    : 'border-border-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-border-hover'
                 }`}
               >
                 {tab.label}
                 {!loading && count > 0 && (
-                  <span className="rogym-filter-chip__count ml-1.5 inline-flex items-center justify-center rounded-full text-xs font-bold">
+                  <span className="ml-1.5 inline-flex items-center justify-center rounded-full bg-surface-elevated px-1.5 py-0.5 text-xs font-bold text-inherit">
                     {count}
                   </span>
                 )}

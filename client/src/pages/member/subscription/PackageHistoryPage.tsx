@@ -49,7 +49,7 @@ function IslandGroup<T extends string>({
   onChange: (val: T) => void
 }>) {
   return (
-    <div className="inline-flex rounded-xl p-1 bg-white/5 border border-white/10 gap-1">
+    <div className="inline-flex rounded-xl p-1 bg-surface-card border border-border-default gap-1">
       {options.map(opt => (
         <Button
           key={opt.value}
@@ -187,14 +187,14 @@ export default function PackageHistoryPage() {
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <CardTitle size="sm" as="p" className="mb-1.5 rogym-sx-d63063a8">
+                        <CardTitle size="sm" as="p" className="mb-1.5 font-heading">
                           {sub.packageName ?? t('subscription.history.packageFallback')}
                         </CardTitle>
-                        <p className="text-sm rogym-text-secondary">
+                        <p className="text-sm text-fg-secondary">
                           {formatDate(sub.startDate)} → {formatDate(sub.endDate)}
                         </p>
                         {sub.status === 'cancelled' && sub.cancelledAt && (
-                          <p className="text-xs text-red-400 mt-1">{t('subscription.history.cancelledAt', { date: formatDate(sub.cancelledAt) })}</p>
+                          <p className="text-xs text-status-danger-fg mt-1">{t('subscription.history.cancelledAt', { date: formatDate(sub.cancelledAt) })}</p>
                         )}
                       </div>
                       <Badge tone={st.tone}>{statusLabel}</Badge>
@@ -240,10 +240,10 @@ export default function PackageHistoryPage() {
             <>
               <ResponsiveTable<Payment>
                 columns={[
-                  { key: 'date', header: t('subscription.history.tableDate'), render: (p) => <span className="text-white">{formatDate(p.paidAt)}</span> },
-                  { key: 'pkg', header: t('subscription.history.tablePackage'), render: (p) => <span className="text-white/80">{p.packageName ?? '—'}</span> },
-                  { key: 'method', header: t('subscription.history.tableMethod'), render: (p) => <span className="text-white/70">{getPaymentMethodLabel(p.method, true)}</span> },
-                  { key: 'amount', header: t('subscription.history.tableAmount'), render: (p) => <span className="font-semibold text-[var(--rogym-teal)]">{formatVnd(p.amount)}</span> },
+                  { key: 'date', header: t('subscription.history.tableDate'), render: (p) => <span className="text-fg-primary">{formatDate(p.paidAt)}</span> },
+                  { key: 'pkg', header: t('subscription.history.tablePackage'), render: (p) => <span className="text-fg-secondary">{p.packageName ?? '—'}</span> },
+                  { key: 'method', header: t('subscription.history.tableMethod'), render: (p) => <span className="text-fg-muted">{getPaymentMethodLabel(p.method, true)}</span> },
+                  { key: 'amount', header: t('subscription.history.tableAmount'), render: (p) => <span className="font-semibold text-action-accent">{formatVnd(p.amount)}</span> },
                   {
                     key: 'status',
                     header: t('subscription.history.tableStatus'),

@@ -68,8 +68,8 @@ function RestBreak({ segment, active, completed }: Readonly<{ segment: TimerSegm
   const { t } = useTranslation('member')
   const label = t('workout.createSession.restBreak', { seconds: segment.durationSec })
   return (
-    <div className={`my-3 rounded-lg px-3 py-2 ${active ? 'bg-amber-400/15 ring-1 ring-amber-300/30' : 'bg-white/[0.04]'} ${completed ? 'opacity-55' : ''}`} aria-label={label}>
-      <div className="flex items-center justify-between text-xs rogym-sx-5e5c39ab">
+    <div className={`my-3 rounded-lg px-3 py-2 ${active ? 'bg-status-warning-subtle ring-1 ring-status-warning-border/50' : 'bg-bg-elevated/40'} ${completed ? 'opacity-55' : ''}`} aria-label={label}>
+      <div className="flex items-center justify-between text-xs text-fg-muted">
         <span>{label}</span>
         <Clock size={13} aria-hidden="true" />
       </div>
@@ -391,11 +391,11 @@ export default function CreateWorkoutDaySessionPage() {
     return (
       <Page>
         <Card as="article" variant="compact" className="flex min-h-[300px] flex-col items-center justify-center gap-4 p-8 text-center">
-          <CheckCircle2 size={48} className="rogym-sx-b2fbf853" />
-          <h2 className="text-xl font-bold text-white">{t('workout.createSession.completedTitle')}</h2>
-          <p className="text-sm rogym-sx-d88f932f">{t('workout.createSession.completedDesc')}</p>
+          <CheckCircle2 size={48} className="text-status-success-fg" />
+          <h2 className="text-xl font-bold text-fg-primary">{t('workout.createSession.completedTitle')}</h2>
+          <p className="text-sm text-fg-secondary">{t('workout.createSession.completedDesc')}</p>
           <div className="flex gap-3">
-            <Button variant="outline-white" onClick={() => navigate('/member/workout/plan')}>
+            <Button variant="secondary" onClick={() => navigate('/member/workout/plan')}>
               {t('workout.createSession.buttonGoToPlan')}
             </Button>
             <Button variant="primary" onClick={() => navigate('/member/workout/history')}>
@@ -411,7 +411,7 @@ export default function CreateWorkoutDaySessionPage() {
     <Page>
       <PageHeader eyebrow={loaded.planName} title={loaded.day.name} description={t('workout.session.descriptionDay', { day: loaded.day.dayNumber, count: exercises.length })} />
       <Button
-        variant="outline-white"
+        variant="secondary"
         size="sm"
         className="mb-5"
         onClick={() => requestLeave('/member/workout/create-session')}
@@ -420,10 +420,10 @@ export default function CreateWorkoutDaySessionPage() {
         {t('workout.createSession.buttonBackToDays')}
       </Button>
       {runtime && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-300/20 bg-cyan-400/10 px-5 py-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-action-accent/20 bg-action-accent/10 px-5 py-4">
           <div>
-            <p className="text-xs uppercase tracking-wider rogym-sx-5e5c39ab">{t('workout.createSession.timeRemaining')}</p>
-            <p className="mt-1 text-3xl font-bold tabular-nums text-white" aria-live="polite">{formatTimer(runtime.totalRemainingSec)}</p>
+            <p className="text-xs uppercase tracking-wider text-fg-muted">{t('workout.createSession.timeRemaining')}</p>
+            <p className="mt-1 text-3xl font-bold tabular-nums text-fg-primary" aria-live="polite">{formatTimer(runtime.totalRemainingSec)}</p>
           </div>
           <Button
             variant="primary"
@@ -441,9 +441,9 @@ export default function CreateWorkoutDaySessionPage() {
           const config = (runtime?.config ?? loaded.config)[exercise.planExerciseId]
           const sets = config?.sets ?? []
           return (
-            <Card as="article" key={exercise.planExerciseId} ref={(node) => { if (node) cardRefs.current.set(exercise.planExerciseId, node); else cardRefs.current.delete(exercise.planExerciseId) }} className="rogym-sx-46079668" variant="compact" padding="none">
-              <div className="flex items-center gap-3 px-4 py-3 rogym-sx-dd0d9e7c"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold rogym-sx-252b3c13">{exerciseIndex + 1}</div><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-white">{exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}</p><p className="text-xs rogym-sx-5e5c39ab">{t('workout.createSession.configuredSets', { count: sets.length })}</p></div></div>
-              <div className="p-4"><div className="mb-2 grid grid-cols-[40px_1fr_1fr] gap-2 text-xs font-medium uppercase rogym-sx-5e5c39ab"><span>Set</span><span>{cardio ? t('workout.createSession.unitSeconds') : 'Reps'}</span><span>Kg</span></div><div className="space-y-2">
+            <Card as="article" key={exercise.planExerciseId} ref={(node) => { if (node) cardRefs.current.set(exercise.planExerciseId, node); else cardRefs.current.delete(exercise.planExerciseId) }} className="bg-bg-surface border border-action-accent/10 rounded-2xl overflow-hidden" variant="compact" padding="none">
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-border-subtle/50"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold bg-action-accent/10 text-action-accent">{exerciseIndex + 1}</div><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-fg-primary">{exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}</p><p className="text-xs text-fg-muted">{t('workout.createSession.configuredSets', { count: sets.length })}</p></div></div>
+              <div className="p-4"><div className="mb-2 grid grid-cols-[40px_1fr_1fr] gap-2 text-xs font-medium uppercase text-fg-muted"><span>Set</span><span>{cardio ? t('workout.createSession.unitSeconds') : 'Reps'}</span><span>Kg</span></div><div className="space-y-2">
                 {sets.map((set, setIndex) => {
                   const setSegmentIndex = runtime?.segments.findIndex((segment) => segment.kind === 'set' && segment.planExerciseId === exercise.planExerciseId && segment.setIndex === setIndex) ?? -1
                   const isActive = activeSegment?.kind === 'set' && activeSegment.planExerciseId === exercise.planExerciseId && activeSegment.setIndex === setIndex
@@ -465,12 +465,12 @@ export default function CreateWorkoutDaySessionPage() {
                     <Fragment key={`${exercise.planExerciseId}-set-${setIndex + 1}`}>
                       <div
                         className={`grid grid-cols-[40px_1fr_1fr] items-center gap-2 rounded-lg p-2 text-sm ${
-                          isActive ? 'bg-cyan-400/15 ring-1 ring-cyan-300/40' : 'bg-white/[0.03]'
+                          isActive ? 'bg-action-accent/15 ring-1 ring-action-accent/30' : 'bg-bg-elevated/30'
                         } ${isCompleted ? 'opacity-55' : ''}`}
                       >
-                        <span className="rogym-workout-set-index font-medium">{setIndex + 1}</span>
-                        <span className="text-white">{cardio ? set.actualDurationSec : set.actualReps || '—'}</span>
-                        <span className="text-white">{set.actualWeightKg || '—'}</span>
+                        <span className="text-fg-muted font-medium">{setIndex + 1}</span>
+                        <span className="text-fg-primary">{cardio ? set.actualDurationSec : set.actualReps || '—'}</span>
+                        <span className="text-fg-primary">{set.actualWeightKg || '—'}</span>
                       </div>
                       {isRestAfter && displayRest && (
                         <RestBreak
@@ -536,7 +536,7 @@ export default function CreateWorkoutDaySessionPage() {
         onClose={() => setLeaveTarget(null)}
         footer={
           <>
-            <Button variant="outline-white" onClick={() => setLeaveTarget(null)}>
+            <Button variant="secondary" onClick={() => setLeaveTarget(null)}>
               {t('workout.createSession.buttonContinueWorkout')}
             </Button>
             <Button variant="primary" onClick={confirmLeave}>
@@ -545,7 +545,7 @@ export default function CreateWorkoutDaySessionPage() {
           </>
         }
       >
-        <p className="text-sm rogym-sx-d88f932f">{t('workout.createSession.leaveTimerDescription')}</p>
+        <p className="text-sm text-fg-secondary">{t('workout.createSession.leaveTimerDescription')}</p>
       </Modal>
     </Page>
   )

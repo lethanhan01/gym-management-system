@@ -81,10 +81,10 @@ function AttendanceTooltip({
         align === 'right' ? 'is-right' : ''
       }`}
     >
-      <div className="text-xs rogym-sx-d88f932f">
+      <div className="text-xs text-fg-secondary">
         <div className="flex items-center gap-1.5">
-          <Clock size={11} className="rogym-sx-f27dac31" />
-          <span className="text-white">
+          <Clock size={11} className="text-action-accent" />
+          <span className="text-fg-primary">
             {fmtTime(log.startTime, locale)}
             {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
           </span>
@@ -176,7 +176,7 @@ function AttendanceCalendarView({
         >
           <ChevronLeft size={16} />
         </Button>
-        <p className="text-sm font-bold text-white capitalize">{fmtMonthYear(month, locale)}</p>
+        <p className="text-sm font-bold text-fg-primary capitalize">{fmtMonthYear(month, locale)}</p>
         <Button
           variant="icon"
           size="sm"
@@ -192,7 +192,7 @@ function AttendanceCalendarView({
         {dowLabels.map((d) => (
           <div
             key={d}
-            className="py-1 text-center text-[11px] font-bold uppercase tracking-wider rogym-sx-ed519d00"
+            className="py-1 text-center text-[11px] font-bold uppercase tracking-wider text-fg-dim"
           >
             {d}
           </div>
@@ -283,7 +283,7 @@ function AttendanceListSidebar({
               aria-label={t('attendance.fromDate')}
             />
           </div>
-          <p className="shrink-0 text-xs rogym-sx-5e5c39ab px-1">{t('attendance.dateSeparator')}</p>
+          <p className="shrink-0 text-xs text-fg-muted px-1">{t('attendance.dateSeparator')}</p>
           <div className="flex-1 min-w-0">
             <DatePickerInput
               value={to}
@@ -294,7 +294,7 @@ function AttendanceListSidebar({
           </div>
         </div>
 
-        <h2 className="mb-3 text-sm font-bold text-white">{t('attendance.sidebarTitle')}</h2>
+        <h2 className="mb-3 text-sm font-bold text-fg-primary">{t('attendance.sidebarTitle')}</h2>
 
         {loading ? (
           <div className="space-y-2">
@@ -304,7 +304,7 @@ function AttendanceListSidebar({
           </div>
         ) : error ? (
           <div className="flex flex-col items-center gap-2 py-6">
-            <p className="text-center text-sm rogym-sx-5e5c39ab">{error}</p>
+            <p className="text-center text-sm text-fg-muted">{error}</p>
           </div>
         ) : logs.length === 0 ? (
           <PageEmptyState
@@ -317,15 +317,15 @@ function AttendanceListSidebar({
               return (
                 <div
                   key={log.attendanceId}
-                  className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
+                  className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
                 >
                   <div className="flex items-center gap-3">
-                    <Clock size={14} className="rogym-sx-f27dac31 shrink-0" />
+                    <Clock size={14} className="text-action-accent shrink-0" />
                     <div>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-fg-primary">
                         {fmtDateShort(log.startTime, locale)}
                       </p>
-                      <p className="text-xs rogym-sx-5e5c39ab mt-0.5">
+                      <p className="text-xs text-fg-muted mt-0.5">
                         {fmtTime(log.startTime, locale)}
                         {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
                       </p>
@@ -497,15 +497,15 @@ export default function AttendancePage() {
                       as="article"
                       key={log.attendanceId}
                       variant="compact"
-                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
                     >
                       <div className="flex items-center gap-3">
-                        <Clock size={14} className="rogym-sx-f27dac31 shrink-0" />
+                        <Clock size={14} className="text-action-accent shrink-0" />
                         <div>
-                          <p className="text-sm font-semibold text-white">
+                          <p className="text-sm font-semibold text-fg-primary">
                             {fmtDateShort(log.startTime, i18n.language)}
                           </p>
-                          <p className="text-xs rogym-sx-5e5c39ab mt-0.5">
+                          <p className="text-xs text-fg-muted mt-0.5">
                             {fmtTime(log.startTime, i18n.language)}
                             {log.endTime ? ` → ${fmtTime(log.endTime, i18n.language)}` : ''}
                           </p>
