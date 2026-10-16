@@ -139,15 +139,15 @@ export default function FacilityPage() {
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Building2 size={20} />
               </div>
-              <div className="font-semibold text-white">{room.name}</div>
+              <div className="font-semibold text-fg-primary">{room.name}</div>
               {room.roomCode && (
-                <div className="mt-0.5 text-xs rogym-text-dim">{room.roomCode}</div>
+                <div className="mt-0.5 text-xs text-fg-dim">{room.roomCode}</div>
               )}
-              <div className="mt-3 space-y-1 text-sm rogym-text-secondary">
+              <div className="mt-3 space-y-1 text-sm text-fg-secondary">
                 {room.roomType && <div>{t('facility.roomType', { type: room.roomType })}</div>}
                 <div>{t('facility.capacity', { n: room.capacity })}</div>
                 {room.description && (
-                  <div className="text-xs rogym-text-dim line-clamp-2">
+                  <div className="text-xs text-fg-dim line-clamp-2">
                     {room.description}
                   </div>
                 )}

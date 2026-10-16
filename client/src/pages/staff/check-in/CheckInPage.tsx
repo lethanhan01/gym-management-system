@@ -119,20 +119,20 @@ attendanceService
     qrContent = (
       <div className="space-y-4">
         <div className="flex justify-center">
-          <div className="inline-flex rounded-2xl bg-white p-4">
+          <div className="inline-flex rounded-2xl bg-[var(--primitive-white)] p-4 shadow-sm">
             <QRCodeCanvas value={qrToken.token} size={256} className="block h-[256px] w-[256px]" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="rogym-text-dim">{t('checkIn.qrValidDate')}</div>
-            <div className="mt-1 font-semibold text-white">
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="text-fg-dim">{t('checkIn.qrValidDate')}</div>
+            <div className="mt-1 font-semibold text-fg-primary">
               {formatDate(`${qrToken.validDate}T00:00:00+07:00`)}
             </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="rogym-text-dim">{t('checkIn.qrExpiresIn')}</div>
-            <div className="mt-1 font-semibold text-white">{getCountdown()}</div>
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="text-fg-dim">{t('checkIn.qrExpiresIn')}</div>
+            <div className="mt-1 font-semibold text-fg-primary">{getCountdown()}</div>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ attendanceService
       <div className="grid gap-5 xl:grid-cols-[420px_1fr]">
         <div className="space-y-5">
           <section className="rogym-card rogym-card--compact p-6">
-            <h2 className="mb-5 text-base font-bold text-white">{t('checkIn.enterCode')}</h2>
+            <h2 className="mb-5 text-base font-bold text-fg-primary">{t('checkIn.enterCode')}</h2>
             <Form className="space-y-4" noValidate onSubmit={handleCheckin}>
               <label className="block space-y-2">
                 <span className="rogym-field-label">{t('checkIn.memberCode')}</span>
@@ -171,17 +171,17 @@ attendanceService
           <section className="rogym-card rogym-card--compact p-6">
             <div className="mb-5 flex items-center justify-between gap-4">
               <div>
-                <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <h2 className="flex items-center gap-2 text-base font-bold text-fg-primary">
                   <QrCode size={18} />
                   {t('checkIn.qrTitle')}
                 </h2>
-                <p className="mt-1 text-sm rogym-text-dim">{t('checkIn.qrDescription')}</p>
+                <p className="mt-1 text-sm text-fg-dim">{t('checkIn.qrDescription')}</p>
               </div>
               <Button
                 type="button"
                 variant="icon"
                 size="compact"
-                className="h-10 w-10 shrink-0 rounded-xl border border-white/10 text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-10 w-10 shrink-0 rounded-xl border border-line-subtle text-fg-primary hover:bg-surface-card-hover disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={loadQrToken}
                 disabled={loadingQr}
                 aria-label={t('checkIn.qrRefresh')}
@@ -195,26 +195,26 @@ attendanceService
           </section>
 
           {lastCheckedIn && (
-            <section className="rogym-card rogym-card--compact border-primary/30 p-6">
-              <div className="mb-3 flex items-center gap-3 rogym-text-accent">
+            <section className="rogym-card rogym-card--compact border-action-primary-soft-border p-6">
+              <div className="mb-3 flex items-center gap-3 text-action-accent">
                 <CheckCircle2 size={22} />
                 <span className="font-bold">{t('checkIn.checkInSuccess')}</span>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="rogym-text-dim">{t('checkIn.member')}</span>
-                  <span className="font-semibold text-white">{lastCheckedIn.memberName}</span>
+                  <span className="text-fg-dim">{t('checkIn.member')}</span>
+                  <span className="font-semibold text-fg-primary">{lastCheckedIn.memberName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="rogym-text-dim">{t('checkIn.code')}</span>
-                  <span className="text-white">{lastCheckedIn.memberCode}</span>
+                  <span className="text-fg-dim">{t('checkIn.code')}</span>
+                  <span className="text-fg-primary">{lastCheckedIn.memberCode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="rogym-text-dim">{t('checkIn.checkedInAt')}</span>
-                  <span className="text-white">{formatTime(lastCheckedIn.startTime)}</span>
+                  <span className="text-fg-dim">{t('checkIn.checkedInAt')}</span>
+                  <span className="text-fg-primary">{formatTime(lastCheckedIn.startTime)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="rogym-text-dim">{t('checkIn.method')}</span>
+                  <span className="text-fg-dim">{t('checkIn.method')}</span>
                   <StaffStatusBadge
                     status={lastCheckedIn.method}
                     tone="muted"
@@ -227,10 +227,10 @@ attendanceService
 
         <section className="rogym-card rogym-card--compact p-6">
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-fg-primary">
               {t('checkIn.todayCheckins')}
               {logTotal > 0 && (
-                <span className="ml-2 text-sm font-normal rogym-text-dim">
+                <span className="ml-2 text-sm font-normal text-fg-dim">
                   ({logTotal})
                 </span>
               )}
@@ -256,18 +256,18 @@ attendanceService
               {todayLogs.map((log) => (
                 <div
                   key={log.attendanceId}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-white/[0.025] p-3"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-line-subtle bg-surface-sunken p-3"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-white">{log.memberName}</div>
-                    <div className="mt-0.5 text-xs rogym-text-dim">
+                    <div className="text-sm font-semibold text-fg-primary">{log.memberName}</div>
+                    <div className="mt-0.5 text-xs text-fg-dim">
                       {log.memberCode}
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm text-white">{formatTime(log.startTime)}</div>
+                    <div className="text-sm text-fg-primary">{formatTime(log.startTime)}</div>
                     {log.endTime && (
-                      <div className="text-xs rogym-text-dim">
+                      <div className="text-xs text-fg-dim">
                         → {formatTime(log.endTime)}
                       </div>
                     )}

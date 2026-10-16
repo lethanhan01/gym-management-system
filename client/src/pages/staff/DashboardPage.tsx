@@ -81,40 +81,40 @@ const StaffAttendanceWidget = memo(function StaffAttendanceWidget({
   return (
     <section className="rogym-card rogym-card--compact p-5 flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-white">{t('dashboard.attendanceToday')}</h2>
-        <Link to="/staff/attendance" className="rogym-text-link rogym-text-link--accent text-xs">
+        <h2 className="text-base font-bold text-fg-primary">{t('dashboard.attendanceToday')}</h2>
+        <Link to="/staff/attendance" className="text-action-accent hover:underline text-xs">
           {t('dashboard.viewDetail')}
         </Link>
       </div>
 
       {openLog ? (
-        <div className="rounded-xl bg-white/5 p-4 space-y-2">
-          <div className="flex items-center gap-2 rogym-text-accent">
-            <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
+          <div className="flex items-center gap-2 text-action-accent">
+            <div className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" />
             <span className="text-sm font-semibold">{t('dashboard.working')}</span>
           </div>
-          <div className="flex items-center gap-2 rogym-text-dim text-xs">
+          <div className="flex items-center gap-2 text-fg-dim text-xs">
             <LogIn size={12} />
             <span>{t('dashboard.checkedInAt', { time: fmtTime(openLog.checkIn) })}</span>
           </div>
           {elapsed && (
-            <div className="flex items-center gap-2 text-sm text-white">
-              <Timer size={13} className="rogym-sx-f27dac31" />
+            <div className="flex items-center gap-2 text-sm text-fg-primary">
+              <Timer size={13} className="text-action-accent" />
               <span className="font-mono font-semibold">{elapsed}</span>
             </div>
           )}
         </div>
       ) : (
-        <div className="rounded-xl bg-white/5 p-4">
-          <div className="flex items-center gap-2 rogym-text-dim text-sm">
-            <div className="h-2 w-2 rounded-full bg-white/20" />
+        <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
+          <div className="flex items-center gap-2 text-fg-dim text-sm">
+            <div className="h-2 w-2 rounded-full bg-line-strong" />
             <span>{t('dashboard.notCheckedIn')}</span>
           </div>
         </div>
       )}
 
       {totalMinutes > 0 && (
-        <div className="flex items-center gap-2 text-xs rogym-text-dim">
+        <div className="flex items-center gap-2 text-xs text-fg-dim">
           <Clock size={12} />
           <span>
             {t('dashboard.workedTime', {
@@ -157,12 +157,12 @@ const StaffAttendanceWidget = memo(function StaffAttendanceWidget({
 
 const MemberCheckInRow = memo(function MemberCheckInRow({ log }: { log: AttendanceLog }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-white/[0.025] p-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-line-subtle bg-surface-sunken p-3">
       <div>
-        <div className="text-sm font-semibold text-white">{log.memberName}</div>
-        <div className="mt-0.5 text-xs rogym-text-dim">{log.memberCode}</div>
+        <div className="text-sm font-semibold text-fg-primary">{log.memberName}</div>
+        <div className="mt-0.5 text-xs text-fg-dim">{log.memberCode}</div>
       </div>
-      <div className="text-right text-xs rogym-text-secondary">
+      <div className="text-right text-xs text-fg-secondary">
         {formatTime(log.startTime)}
         {log.endTime && ` – ${formatTime(log.endTime)}`}
       </div>
@@ -173,9 +173,9 @@ const MemberCheckInRow = memo(function MemberCheckInRow({ log }: { log: Attendan
 const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feedback: Feedback }) {
   const { t } = useTranslation('staff')
   return (
-    <div className="rounded-xl border border-white/5 p-3">
+    <div className="rounded-xl border border-line-subtle p-3">
       <div className="flex items-start justify-between gap-3">
-        <div className="text-sm font-medium text-white line-clamp-2">{feedback.content}</div>
+        <div className="text-sm font-medium text-fg-primary line-clamp-2">{feedback.content}</div>
         <StaffStatusBadge
           status={feedback.severity}
           tone={
@@ -187,7 +187,7 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
           }
         />
       </div>
-      <div className="mt-1 text-xs rogym-text-dim">
+      <div className="mt-1 text-xs text-fg-dim">
         {formatDate(feedback.createdAt)} · {feedbackTypeLabel(feedback.feedbackType, t)}
       </div>
     </div>
@@ -287,9 +287,9 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
           <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.memberCheckIns')}</h2>
+                <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.memberCheckIns')}</h2>
                 <Link
-                  className="rogym-text-link rogym-text-link--accent text-sm"
+                  className="text-action-accent hover:underline text-sm"
                   to="/staff/check-in"
                 >
                   {t('dashboard.viewAll')}
@@ -308,9 +308,9 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
 
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.pendingFeedbackSection')}</h2>
+                <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.pendingFeedbackSection')}</h2>
                 <Link
-                  className="rogym-text-link rogym-text-link--accent text-sm"
+                  className="text-action-accent hover:underline text-sm"
                   to="/staff/feedback"
                 >
                   {t('dashboard.viewAll')}

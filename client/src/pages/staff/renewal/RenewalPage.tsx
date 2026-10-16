@@ -50,18 +50,18 @@ function StepIndicator({ step, mode }: Readonly<{ step: WizardStep; mode: Wizard
       {steps.map((s, i) => {
         const done = current > s.n
         const active = current === s.n
-        let circleClass = 'border border-white/20 rogym-text-dim'
+        let circleClass = 'border border-line-subtle text-fg-dim'
         if (done) {
-          circleClass = 'bg-[var(--rogym-green)] text-white'
+          circleClass = 'bg-action-primary text-action-primary-fg'
         } else if (active) {
-          circleClass = 'border-2 border-[var(--rogym-green)] text-[var(--rogym-green)]'
+          circleClass = 'border-2 border-action-primary text-action-primary'
         }
 
-        let labelClass = 'rogym-text-dim'
+        let labelClass = 'text-fg-dim'
         if (active) {
-          labelClass = 'text-[var(--rogym-teal)]'
+          labelClass = 'text-action-accent'
         } else if (done) {
-          labelClass = 'rogym-text-secondary'
+          labelClass = 'text-fg-secondary'
         }
 
         return (
@@ -83,7 +83,7 @@ function StepIndicator({ step, mode }: Readonly<{ step: WizardStep; mode: Wizard
               <div
                 className={[
                   'flex-1 h-px mx-3 mb-5',
-                  done ? 'bg-[var(--rogym-green)]' : 'bg-white/10',
+                  done ? 'bg-action-primary' : 'bg-line-subtle',
                 ].join(' ')}
               />
             )}
@@ -183,9 +183,9 @@ function SelectMemberStep({
     memberListContent = (
       <>
         {/* Desktop table */}
-        <div className="hidden overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] md:block">
+        <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-white/5 text-xs uppercase tracking-wider rogym-text-dim">
+            <thead className="bg-surface-sunken text-xs uppercase tracking-wider text-fg-dim">
               <tr>
                 <th className="px-5 py-4">{t('renewal.colMember')}</th>
                 <th className="px-5 py-4">{t('renewal.colPackage')}</th>
@@ -196,19 +196,19 @@ function SelectMemberStep({
             </thead>
             <tbody>
               {members.map((m) => (
-                <tr key={m.memberId} className="border-t border-white/5 bg-[var(--rogym-bg-card)]">
+                <tr key={m.memberId} className="border-t border-line-subtle bg-surface-card">
                   <td className="px-5 py-4">
-                    <div className="font-semibold text-white">{m.fullName}</div>
-                    <div className="mt-0.5 text-xs rogym-text-dim">
+                    <div className="font-semibold text-fg-primary">{m.fullName}</div>
+                    <div className="mt-0.5 text-xs text-fg-dim">
                       {m.memberCode} · {m.email}
                     </div>
                   </td>
-                  <td className="px-5 py-4 rogym-text-secondary">
+                  <td className="px-5 py-4 text-fg-secondary">
                     {m.activeSubscription?.packageName ?? (
-                      <span className="rogym-text-dim italic">{t('renewal.noPackage')}</span>
+                      <span className="text-fg-dim italic">{t('renewal.noPackage')}</span>
                     )}
                   </td>
-                  <td className="px-5 py-4 rogym-text-secondary">
+                  <td className="px-5 py-4 text-fg-secondary">
                     {m.activeSubscription?.endDate ? formatDate(m.activeSubscription.endDate) : '—'}
                   </td>
                   <td className="px-5 py-4 min-w-0">
@@ -255,8 +255,8 @@ function SelectMemberStep({
                     <UserRound size={19} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{m.fullName}</div>
-                    <div className="text-xs rogym-text-dim">{m.memberCode}</div>
+                    <div className="font-semibold text-fg-primary">{m.fullName}</div>
+                    <div className="text-xs text-fg-dim">{m.memberCode}</div>
                   </div>
                 </div>
                 <span
@@ -266,16 +266,16 @@ function SelectMemberStep({
                   {getShortSubStatusLabel(m.activeSubscription?.status, t)}
                 </span>
               </div>
-              <div className="mt-2.5 text-sm rogym-text-secondary">
+              <div className="mt-2.5 text-sm text-fg-secondary">
                 {m.activeSubscription?.packageName ?? t('renewal.noPackage')}
                 {m.activeSubscription?.endDate && (
-                  <span className="ml-1.5 text-xs rogym-text-dim">
+                  <span className="ml-1.5 text-xs text-fg-dim">
                     · {t('renewal.expiryUntil', { date: formatDate(m.activeSubscription.endDate) })}
                   </span>
                 )}
               </div>
               <div className="mt-3 flex justify-end">
-                <span className="rogym-text-link rogym-text-link--accent text-sm">
+                <span className="text-action-accent hover:underline text-sm font-medium">
                   {t('renewal.selectArrow')}
                 </span>
               </div>
@@ -293,7 +293,7 @@ function SelectMemberStep({
             >
               {t('renewal.prevPage')}
             </Button>
-            <span className="text-sm rogym-text-secondary">
+            <span className="text-sm text-fg-secondary">
               {page}/{totalPages}
             </span>
             <Button
@@ -415,8 +415,8 @@ function ReviewSubscriptionStep({
           <UserRound size={22} />
         </div>
         <div>
-          <div className="font-bold text-white">{member.fullName}</div>
-          <div className="text-sm rogym-text-dim">
+          <div className="font-bold text-fg-primary">{member.fullName}</div>
+          <div className="text-sm text-fg-dim">
             {member.memberCode} · {member.email}
           </div>
         </div>
@@ -428,8 +428,8 @@ function ReviewSubscriptionStep({
       {noRenewable && !error && (
         <div className="rogym-card rogym-card--compact p-6 text-center space-y-4">
           <div>
-            <p className="font-medium text-white">{t('renewal.noRenewable')}</p>
-            <p className="mt-1 text-sm rogym-text-dim">{t('renewal.noRenewableDesc')}</p>
+            <p className="font-medium text-fg-primary">{t('renewal.noRenewable')}</p>
+            <p className="mt-1 text-sm text-fg-dim">{t('renewal.noRenewableDesc')}</p>
           </div>
           <Button type="button" variant="primary" onClick={onProceedNew}>
             {t('renewal.subscribeNew')}
@@ -439,7 +439,7 @@ function ReviewSubscriptionStep({
 
       {subscription && (
         <div className="rogym-card rogym-card--compact p-5 space-y-4">
-          <h3 className="text-sm font-bold text-white">{t('renewal.currentSubInfo')}</h3>
+          <h3 className="text-sm font-bold text-fg-primary">{t('renewal.currentSubInfo')}</h3>
 
           <div className="grid grid-cols-2 gap-3 text-sm">
             <InfoPair label={t('renewal.subName')} value={subscription.packageName ?? '—'} />
@@ -472,12 +472,12 @@ function ReviewSubscriptionStep({
           {subscription.package && (
             <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
               <div>
-                <span className="rogym-text-secondary text-sm">{t('renewal.renewExtend')} </span>
-                <span className="font-semibold text-white">
+                <span className="text-fg-secondary text-sm">{t('renewal.renewExtend')} </span>
+                <span className="font-semibold text-fg-primary">
                   {t('renewal.renewExtendDays', { days: subscription.package.durationDays })}
                 </span>
               </div>
-              <span className="text-lg font-bold text-[var(--rogym-teal)]">
+              <span className="text-lg font-bold text-action-accent">
                 {formatVnd(Number(subscription.package.price))}
               </span>
             </div>
@@ -486,7 +486,7 @@ function ReviewSubscriptionStep({
       )}
 
       {packageInactive && subscription && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+        <div className="flex items-start gap-3 rounded-2xl border border-status-warning-border bg-status-warning-bg px-4 py-3 text-sm text-status-warning-fg">
           <AlertTriangle size={16} className="shrink-0 mt-0.5" />
           <span>
             <Trans
@@ -494,7 +494,7 @@ function ReviewSubscriptionStep({
               ns="staff"
               values={{ name: subscription.packageName }}
               components={{
-                strong: <strong className="text-amber-200" />,
+                strong: <strong className="text-status-warning-fg font-bold" />,
               }}
             />
           </span>
@@ -580,27 +580,27 @@ function SelectPackageStep({
               ].join(' ')}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="font-bold text-white">{pkg.name}</div>
+                <div className="font-bold text-fg-primary">{pkg.name}</div>
                 {isSelected && (
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--rogym-green)]">
-                    <Check size={12} className="text-white" strokeWidth={2.5} />
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary">
+                    <Check size={12} className="text-action-primary-fg" strokeWidth={2.5} />
                   </div>
                 )}
                 {!isSelected && pkg.includesPt && (
-                  <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-[var(--rogym-teal)] text-[var(--rogym-teal)]">
+                  <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
                     {t('renewal.hasPt')}
                   </span>
                 )}
               </div>
-              <div className="text-xl font-bold text-[var(--rogym-teal)]">
+              <div className="text-xl font-bold text-action-accent">
                 {formatVnd(Number(pkg.price))}
               </div>
-              <div className="text-sm rogym-text-secondary">
+              <div className="text-sm text-fg-secondary">
                 {t('renewal.durationDays', { days: pkg.durationDays })}
                 {pkg.includesPt ? ` · ${t('renewal.withPt')}` : ''}
               </div>
               {pkg.benefits && (
-                <p className="text-xs rogym-text-dim line-clamp-2">{pkg.benefits}</p>
+                <p className="text-xs text-fg-dim line-clamp-2">{pkg.benefits}</p>
               )}
             </Card>
           )
@@ -617,8 +617,8 @@ function SelectPackageStep({
           <UserRound size={22} />
         </div>
         <div className="flex-1">
-          <div className="font-bold text-white">{member.fullName}</div>
-          <div className="text-sm rogym-text-dim">
+          <div className="font-bold text-fg-primary">{member.fullName}</div>
+          <div className="text-sm text-fg-dim">
             {member.memberCode} · {member.email}
           </div>
         </div>
@@ -699,14 +699,14 @@ function SelectTrainerStep({
               ].join(' ')}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="font-bold text-white">{trainer.fullName}</div>
+                <div className="font-bold text-fg-primary">{trainer.fullName}</div>
                 {isSelected && (
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--rogym-green)]">
-                    <Check size={12} className="text-white" strokeWidth={2.5} />
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary">
+                    <Check size={12} className="text-action-primary-fg" strokeWidth={2.5} />
                   </div>
                 )}
               </div>
-              <div className="text-sm rogym-text-secondary capitalize">{trainer.position}</div>
+              <div className="text-sm text-fg-secondary capitalize">{trainer.position}</div>
             </Card>
           )
         })}
@@ -721,17 +721,17 @@ function SelectTrainerStep({
           <UserRound size={22} />
         </div>
         <div className="flex-1">
-          <div className="font-bold text-white">{member.fullName}</div>
-          <div className="text-sm rogym-text-dim">
+          <div className="font-bold text-fg-primary">{member.fullName}</div>
+          <div className="text-sm text-fg-dim">
             {t('renewal.packageLabel', { name: selectedPackage.name })}
           </div>
         </div>
-        <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-[var(--rogym-teal)] text-[var(--rogym-teal)]">
+        <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
           {t('renewal.hasPt')}
         </span>
       </div>
 
-      <p className="text-sm rogym-text-secondary px-1">{t('renewal.ptRequired')}</p>
+      <p className="text-sm text-fg-secondary px-1">{t('renewal.ptRequired')}</p>
 
       {trainersContent}
 
@@ -841,41 +841,41 @@ function PaymentStep({
     <div className="space-y-4">
       {/* Summary */}
       <div className="rogym-card rogym-card--compact p-5 space-y-3">
-        <h3 className="text-sm font-bold text-white mb-1">
+        <h3 className="text-sm font-bold text-fg-primary mb-1">
           {mode === 'renew' ? t('renewal.confirmRenew') : t('renewal.confirmNew')}
         </h3>
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-            <div className="text-xs rogym-text-dim mb-1">{t('renewal.summaryMember')}</div>
-            <div className="font-medium text-white">{member.fullName}</div>
-            <div className="text-xs rogym-text-dim">{member.memberCode}</div>
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="text-xs text-fg-dim mb-1">{t('renewal.summaryMember')}</div>
+            <div className="font-medium text-fg-primary">{member.fullName}</div>
+            <div className="text-xs text-fg-dim">{member.memberCode}</div>
           </div>
-          <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-            <div className="text-xs rogym-text-dim mb-1">
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="text-xs text-fg-dim mb-1">
               {mode === 'renew' ? t('renewal.summaryPackageRenew') : t('renewal.summaryPackageNew')}
             </div>
-            <div className="font-medium text-white">{displayName}</div>
-            <div className="text-xs rogym-text-dim">
+            <div className="font-medium text-fg-primary">{displayName}</div>
+            <div className="text-xs text-fg-dim">
               {t('renewal.addDays', { days: durationDays })}
             </div>
           </div>
           {selectedTrainer && (
-            <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3 col-span-2">
-              <div className="text-xs rogym-text-dim mb-1">{t('renewal.summaryTrainer')}</div>
-              <div className="font-medium text-white">{selectedTrainer.fullName}</div>
-              <div className="text-xs rogym-text-dim capitalize">{selectedTrainer.position}</div>
+            <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3 col-span-2">
+              <div className="text-xs text-fg-dim mb-1">{t('renewal.summaryTrainer')}</div>
+              <div className="font-medium text-fg-primary">{selectedTrainer.fullName}</div>
+              <div className="text-xs text-fg-dim capitalize">{selectedTrainer.position}</div>
             </div>
           )}
         </div>
         <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
-          <span className="rogym-text-secondary font-medium">{t('renewal.totalPayment')}</span>
-          <span className="text-lg font-bold text-[var(--rogym-teal)]">{formatVnd(price)}</span>
+          <span className="text-fg-secondary font-medium">{t('renewal.totalPayment')}</span>
+          <span className="text-lg font-bold text-action-accent">{formatVnd(price)}</span>
         </div>
       </div>
 
       {/* Payment form */}
       <div className="rogym-card rogym-card--compact p-5 space-y-4">
-        <h3 className="text-sm font-bold text-white">{t('renewal.paymentMethod')}</h3>
+        <h3 className="text-sm font-bold text-fg-primary">{t('renewal.paymentMethod')}</h3>
 
         <div className="flex gap-3 flex-wrap">
           {PAYMENT_METHODS.map((m) => (
@@ -947,21 +947,21 @@ function SuccessState({
   const isNew = mode === 'new'
   return (
     <div className="flex flex-col items-center text-center py-12 space-y-5">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--rogym-green)]">
-        <Check size={28} className="text-white" strokeWidth={2.5} />
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-action-primary">
+        <Check size={28} className="text-action-primary-fg" strokeWidth={2.5} />
       </div>
       <div>
-        <h2 className="text-xl font-bold text-white">
+        <h2 className="text-xl font-bold text-fg-primary">
           {isNew ? t('renewal.successNew') : t('renewal.successRenew')}
         </h2>
-        <p className="mt-1 rogym-text-secondary text-sm">
+        <p className="mt-1 text-fg-secondary text-sm">
           {t('renewal.successDesc', {
             packageName,
             memberName,
             action: isNew ? t('renewal.successActivated') : t('renewal.successRenewed'),
           })}
         </p>
-        <p className="mt-1 text-sm rogym-text-dim">
+        <p className="mt-1 text-sm text-fg-dim">
           {t('renewal.successExpiry', { date: formatDate(newEndDate) })}
         </p>
       </div>
@@ -982,9 +982,9 @@ function SuccessState({
 
 function InfoPair({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-      <div className="text-xs rogym-text-dim">{label}</div>
-      <div className="mt-1 text-sm font-medium text-white">{value}</div>
+    <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+      <div className="text-xs text-fg-dim">{label}</div>
+      <div className="mt-1 text-sm font-medium text-fg-primary">{value}</div>
     </div>
   )
 }

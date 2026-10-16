@@ -59,9 +59,9 @@ export default function StaffSchedulePage() {
         emptyShiftMessage={t('schedule.emptyShiftMessage')}
         renderEntry={() => (
           <div className="rounded-lg bg-primary/10 border border-primary/20 px-3 py-2">
-            <span className="text-sm font-medium text-white">{t('schedule.myShift')}</span>
+            <span className="text-sm font-medium text-fg-primary">{t('schedule.myShift')}</span>
             {profile?.staffCode && (
-              <span className="ml-2 text-xs rogym-text-dim">{profile.staffCode}</span>
+              <span className="ml-2 text-xs text-fg-dim">{profile.staffCode}</span>
             )}
           </div>
         )}

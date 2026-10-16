@@ -1,6 +1,6 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T19:24:33.682Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:29:18.608Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án
@@ -8,11 +8,11 @@
 | Chỉ số | Giá trị Hiện tại | Mục tiêu Sau Dự án |
 |---|---|---|
 | **Tổng số files quét** | 307 | – |
-| **Số files có vết style/token** | 138 | – |
+| **Số files có vết style/token** | 133 | – |
 | **HEX hardcode (TSX & CSS ngoài tokens.css)** | **500** | **0** |
-| **Class raw palette Tailwind** | **1071** | **0** |
-| **Tham chiếu token cũ (`rogym-*`)** | **2329** | **0** |
-| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **329** | **0** |
+| **Class raw palette Tailwind** | **892** | **0** |
+| **Tham chiếu token cũ (`rogym-*`)** | **2176** | **0** |
+| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **319** | **0** |
 | **Khai báo token cục bộ trong `components/*.css`** | **24** | **0** |
 | **Inline styles (`style={{...}}`)** | 42 | Giảm thiểu |
 | **Dark variant Tailwind (`dark:*`)** | 3 | Chuẩn hóa |
@@ -39,7 +39,7 @@
 | `src/components/shared/Spinner.tsx` | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | `src/components/shared/SubscriptionRequired.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `src/components/shared/Topbar.tsx` | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| `src/components/staff/StaffScheduleCalendar.tsx` | 0 | 12 | 17 | 0 | 0 | 0 | 0 |
+| `src/components/staff/StaffScheduleCalendar.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `src/components/trainer/SessionDetailModal.tsx` | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | `src/components/ui/button-utils.ts` | 0 | 0 | 27 | 0 | 0 | 0 | 0 |
 | `src/components/ui/Card.tsx` | 0 | 1 | 6 | 0 | 0 | 0 | 0 |
@@ -113,18 +113,13 @@
 | `src/pages/owner/staff-management/UserDetailPage.tsx` | 4 | 7 | 6 | 0 | 0 | 2 | 0 |
 | `src/pages/owner/staff-management/UsersPage.tsx` | 4 | 1 | 2 | 0 | 0 | 2 | 0 |
 | `src/pages/owner/users/UsersOverviewPage.tsx` | 6 | 4 | 16 | 0 | 0 | 3 | 0 |
-| `src/pages/staff/attendance/AttendancePage.tsx` | 0 | 10 | 21 | 9 | 0 | 0 | 0 |
-| `src/pages/staff/check-in/CheckInPage.tsx` | 0 | 20 | 20 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/DashboardPage.tsx` | 0 | 13 | 20 | 1 | 0 | 0 | 0 |
-| `src/pages/staff/equipment/EquipmentPage.tsx` | 0 | 14 | 9 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/facility/FacilityPage.tsx` | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/feedback/FeedbackPage.tsx` | 0 | 45 | 14 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/members/MemberDetailPage.tsx` | 0 | 6 | 8 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/members/MemberRegisterPage.tsx` | 0 | 14 | 20 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/members/MembersPage.tsx` | 0 | 2 | 7 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/ProfilePage.tsx` | 0 | 3 | 10 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/renewal/RenewalPage.tsx` | 0 | 38 | 70 | 0 | 0 | 0 | 0 |
-| `src/pages/staff/SchedulePage.tsx` | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/attendance/AttendancePage.tsx` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/check-in/CheckInPage.tsx` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/DashboardPage.tsx` | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/feedback/FeedbackPage.tsx` | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/members/MemberDetailPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/ProfilePage.tsx` | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+| `src/pages/staff/renewal/RenewalPage.tsx` | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | `src/pages/trainer/DashboardPage.tsx` | 0 | 0 | 14 | 0 | 0 | 0 | 0 |
 | `src/pages/trainer/exercises/ExercisesPage.tsx` | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
 | `src/pages/trainer/plans/PlanBuilderPage.tsx` | 0 | 0 | 14 | 0 | 0 | 0 | 0 |

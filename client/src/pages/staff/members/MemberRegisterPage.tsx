@@ -59,10 +59,10 @@ function StepIndicator({ current }: Readonly<{ current: number }>) {
                 className={cn(
                   'flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition-colors',
                   done
-                    ? 'bg-[var(--rogym-green)] text-white'
+                    ? 'bg-action-primary text-action-primary-fg'
                     : active
-                      ? 'border-2 border-[var(--rogym-teal)] bg-transparent text-[var(--rogym-teal)]'
-                      : 'border border-white/20 bg-transparent rogym-text-dim'
+                      ? 'border-2 border-action-primary bg-transparent text-action-primary'
+                      : 'border border-line-subtle bg-transparent text-fg-dim'
                 )}
               >
                 {done ? <Check size={16} strokeWidth={2.5} /> : s.n}
@@ -70,7 +70,7 @@ function StepIndicator({ current }: Readonly<{ current: number }>) {
               <span
                 className={cn(
                   'whitespace-nowrap text-xs font-medium',
-                  active ? 'text-[var(--rogym-teal)]' : done ? 'rogym-text-secondary' : 'rogym-text-dim'
+                  active ? 'text-action-accent' : done ? 'text-fg-secondary' : 'text-fg-dim'
                 )}
               >
                 {s.label}
@@ -80,7 +80,7 @@ function StepIndicator({ current }: Readonly<{ current: number }>) {
               <div
                 className={cn(
                   'mx-3 mb-5 h-px flex-1',
-                  done ? 'bg-[var(--rogym-green)]' : 'bg-white/10'
+                  done ? 'bg-action-primary' : 'bg-line-subtle'
                 )}
               />
             )}
@@ -274,9 +274,9 @@ function Step2({
                 )}
               >
                 <div className="mb-3 flex items-start justify-between gap-3">
-                  <h3 className="font-bold text-white">{pkg.name}</h3>
+                  <h3 className="font-bold text-fg-primary">{pkg.name}</h3>
                   {isSelected && (
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--rogym-green)] text-white">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary text-action-primary-fg">
                       <Check size={12} strokeWidth={3} />
                     </span>
                   )}
@@ -284,14 +284,14 @@ function Step2({
 
                 <div className="space-y-1 text-sm">
                   <div className="flex items-center justify-between">
-                    <span className="rogym-text-dim">{t('members.register.duration')}</span>
-                    <span className="font-medium rogym-text-secondary">
+                    <span className="text-fg-dim">{t('members.register.duration')}</span>
+                    <span className="font-medium text-fg-secondary">
                       {t('members.register.durationDays', { days: pkg.durationDays })}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="rogym-text-dim">{t('members.register.price')}</span>
-                    <span className="font-bold text-[var(--rogym-teal)]">{formatPrice(pkg.price)}</span>
+                    <span className="text-fg-dim">{t('members.register.price')}</span>
+                    <span className="font-bold text-action-accent">{formatPrice(pkg.price)}</span>
                   </div>
                   {pkg.includesPt && (
                     <div className="mt-2">
@@ -303,7 +303,7 @@ function Step2({
                 </div>
 
                 {pkg.benefits && (
-                  <p className="mt-3 border-t border-white/5 pt-3 text-xs rogym-text-dim">
+                  <p className="mt-3 border-t border-line-subtle pt-3 text-xs text-fg-dim">
                     {pkg.benefits}
                   </p>
                 )}
@@ -365,30 +365,30 @@ function Step3({
     <div className="space-y-4">
       {/* Summary */}
       <Card variant="compact" className="space-y-3 p-5">
-        <h3 className="mb-4 text-sm font-bold text-white">{t('members.register.summarySectionTitle')}</h3>
+        <h3 className="mb-4 text-sm font-bold text-fg-primary">{t('members.register.summarySectionTitle')}</h3>
         <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-            <div className="mb-1 text-xs rogym-text-dim">{t('members.register.summaryMember')}</div>
-            <div className="font-medium text-white">{member.fullName}</div>
-            <div className="text-xs rogym-text-dim">{member.email}</div>
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="mb-1 text-xs text-fg-dim">{t('members.register.summaryMember')}</div>
+            <div className="font-medium text-fg-primary">{member.fullName}</div>
+            <div className="text-xs text-fg-dim">{member.email}</div>
           </div>
-          <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-            <div className="mb-1 text-xs rogym-text-dim">{t('members.register.summaryPackage')}</div>
-            <div className="font-medium text-white">{pkg.name}</div>
-            <div className="text-xs rogym-text-dim">
+          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <div className="mb-1 text-xs text-fg-dim">{t('members.register.summaryPackage')}</div>
+            <div className="font-medium text-fg-primary">{pkg.name}</div>
+            <div className="text-xs text-fg-dim">
               {t('members.register.durationDays', { days: pkg.durationDays })}
             </div>
           </div>
         </div>
         <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
-          <span className="font-medium rogym-text-secondary">{t('members.register.totalPayment')}</span>
-          <span className="text-lg font-bold text-[var(--rogym-teal)]">{formatPrice(pkg.price)}</span>
+          <span className="font-medium text-fg-secondary">{t('members.register.totalPayment')}</span>
+          <span className="text-lg font-bold text-action-accent">{formatPrice(pkg.price)}</span>
         </div>
       </Card>
 
       {/* Payment method */}
       <Card variant="compact" className="space-y-4 p-5">
-        <h3 className="text-sm font-bold text-white">{t('members.register.paymentMethod')}</h3>
+        <h3 className="text-sm font-bold text-fg-primary">{t('members.register.paymentMethod')}</h3>
 
         <div className="flex flex-wrap gap-3">
           {PAYMENT_METHODS.map((m) => (

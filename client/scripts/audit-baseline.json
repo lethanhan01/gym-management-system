@@ -78,8 +78,7 @@
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 24,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "NO_NONSEMANTIC_TAGS": 24
   },
   "src/components/trainer/SessionDetailModal.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -575,27 +574,23 @@
   "src/pages/staff/attendance/AttendancePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 4,
-    "NO_NONSEMANTIC_TAGS": 33,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 33
   },
   "src/pages/staff/check-in/CheckInPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 39,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 39
   },
   "src/pages/staff/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_FETCH": 2,
-    "NO_NONSEMANTIC_TAGS": 31,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 31
   },
   "src/pages/staff/equipment/EquipmentPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
     "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 27,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 27
   },
   "src/pages/staff/facility/FacilityPage.tsx": {
     "FORMS_LABEL_ASSOC": 4,
@@ -604,8 +599,7 @@
   "src/pages/staff/feedback/FeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 63,
-    "NO_RAW_TAILWIND_PALETTE": 19
+    "NO_NONSEMANTIC_TAGS": 63
   },
   "src/pages/staff/members/MemberDetailPage.tsx": {
     "NO_EFFECT_FETCH": 1,
@@ -623,15 +617,12 @@
   "src/pages/staff/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 10,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 10
   },
   "src/pages/staff/renewal/RenewalPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 103,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_NONSEMANTIC_TAGS": 103
   },
   "src/pages/staff/SchedulePage.tsx": {
     "NO_EFFECT_FETCH": 1,

@@ -64,16 +64,16 @@ function AttendanceTooltip({
         align === 'right' ? 'is-right' : ''
       }`}
     >
-      <div className="text-xs rogym-sx-d88f932f">
+      <div className="text-xs text-fg-secondary">
         <div className="flex items-center gap-1.5">
-          <Clock size={11} className="rogym-sx-f27dac31" />
-          <span className="text-white">
+          <Clock size={11} className="text-action-accent" />
+          <span className="text-fg-primary">
             {fmtTime(log.checkIn)}
             {log.checkOut ? ` → ${fmtTime(log.checkOut)}` : ''}
           </span>
         </div>
         {log.durationMinutes !== null && (
-          <div className="mt-1 text-[10px] rogym-sx-5e5c39ab">
+          <div className="mt-1 text-[10px] text-fg-muted">
             {fmtDuration(log.durationMinutes)}
           </div>
         )}
@@ -165,18 +165,18 @@ function AttendanceCalendarView({
           variant="icon"
           size="compact"
           onClick={onPrevMonth}
-          className="h-8 w-8 rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          className="h-8 w-8 rounded-full transition-colors hover:bg-surface-card-hover text-fg-muted"
           aria-label="Previous month"
         >
           <ChevronLeft size={16} />
         </Button>
-        <p className="text-sm font-bold text-white capitalize">{fmtMonthYear(month)}</p>
+        <p className="text-sm font-bold text-fg-primary capitalize">{fmtMonthYear(month)}</p>
         <Button
           type="button"
           variant="icon"
           size="compact"
           onClick={onNextMonth}
-          className="h-8 w-8 rounded-full transition-colors hover:bg-white/10 rogym-sx-5e5c39ab"
+          className="h-8 w-8 rounded-full transition-colors hover:bg-surface-card-hover text-fg-muted"
           aria-label="Next month"
         >
           <ChevronRight size={16} />
@@ -189,7 +189,7 @@ function AttendanceCalendarView({
         {DOW_LABELS.map((d) => (
           <div
             key={d}
-            className="py-1 text-center text-[11px] font-bold uppercase tracking-wider rogym-sx-ed519d00"
+            className="py-1 text-center text-[11px] font-bold uppercase tracking-wider text-fg-dim"
           >
             {d}
           </div>
@@ -244,8 +244,8 @@ function AttendanceCalendarView({
 
       {!loading && !error && logs.length === 0 && (
         <div className="flex flex-col items-center gap-2 py-6">
-          <CalendarX size={28} className="rogym-sx-ed519d00" />
-          <p className="text-sm rogym-sx-5e5c39ab">{t('attendance.noLogsThisMonth')}</p>
+          <CalendarX size={28} className="text-fg-dim" />
+          <p className="text-sm text-fg-muted">{t('attendance.noLogsThisMonth')}</p>
         </div>
       )}
       </div>{/* end overflow-x-auto */}
@@ -291,22 +291,22 @@ function CheckInCard({
 
   return (
     <section className="rogym-card rogym-card--compact p-6 space-y-5">
-      <h2 className="text-base font-bold text-white">{t('attendance.title')}</h2>
+      <h2 className="text-base font-bold text-fg-primary">{t('attendance.title')}</h2>
 
       {openLog ? (
         <div className="space-y-4">
-          <div className="rounded-xl bg-white/5 p-4 space-y-2">
-            <div className="flex items-center gap-2 rogym-text-accent">
-              <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
+            <div className="flex items-center gap-2 text-action-accent">
+              <div className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" />
               <span className="text-sm font-semibold">{t('attendance.working')}</span>
             </div>
-            <div className="flex items-center gap-2 rogym-text-dim text-sm">
+            <div className="flex items-center gap-2 text-fg-dim text-sm">
               <LogIn size={14} />
               <span>{t('attendance.checkedInAt', { time: fmtTime(openLog.checkIn) })}</span>
             </div>
             {elapsed && (
-              <div className="flex items-center gap-2 text-sm text-white">
-                <Timer size={14} className="rogym-sx-f27dac31" />
+              <div className="flex items-center gap-2 text-sm text-fg-primary">
+                <Timer size={14} className="text-action-accent" />
                 <span className="font-mono font-semibold">{elapsed}</span>
               </div>
             )}
@@ -326,9 +326,9 @@ function CheckInCard({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="rounded-xl bg-white/5 p-4">
-            <div className="flex items-center gap-2 rogym-text-dim">
-              <div className="h-2 w-2 rounded-full bg-white/20" />
+          <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
+            <div className="flex items-center gap-2 text-fg-dim">
+              <div className="h-2 w-2 rounded-full bg-line-strong" />
               <span className="text-sm">{t('attendance.notCheckedIn')}</span>
             </div>
           </div>

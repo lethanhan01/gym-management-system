@@ -42,8 +42,7 @@
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/staff/StaffScheduleCalendar.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
@@ -211,28 +210,10 @@
     "NO_INLINE_STYLE": 3
   },
   "src/pages/staff/attendance/AttendancePage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 4,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 4
   },
   "src/pages/staff/check-in/CheckInPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/staff/DashboardPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/staff/equipment/EquipmentPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/staff/feedback/FeedbackPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 19
-  },
-  "src/pages/staff/ProfilePage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/staff/renewal/RenewalPage.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/styles/components/buttons.css": {
     "NO_PRIMITIVE_IN_COMPONENT": 4

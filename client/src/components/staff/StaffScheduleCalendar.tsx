@@ -34,12 +34,12 @@ function getMonthGrid(year: number, month: number): (number | null)[][] {
 
 function getDateCellTheme(selected: boolean, todayCell: boolean): string {
   if (selected) {
-    return 'bg-[var(--rogym-teal)] text-[var(--rogym-bg-base)]'
+    return 'bg-action-accent text-surface-base'
   }
   if (todayCell) {
-    return 'border border-primary/50 text-[var(--rogym-teal)]'
+    return 'border border-action-primary/50 text-action-accent'
   }
-  return 'text-white/60 hover:text-white'
+  return 'text-fg-muted hover:text-fg-primary'
 }
 
 type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
@@ -148,12 +148,12 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
             variant="icon"
             size="compact"
             onClick={() => moveMonth('previous')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 p-0 border-0"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.prevMonth')}
           >
-            <ChevronLeft size={16} className="text-white/60" />
+            <ChevronLeft size={16} className="text-fg-muted" />
           </Button>
-          <span className="text-sm font-bold text-white">
+          <span className="text-sm font-bold text-fg-primary">
             {monthLabel}
           </span>
           <Button
@@ -161,10 +161,10 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
             variant="icon"
             size="compact"
             onClick={() => moveMonth('next')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 p-0 border-0"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.nextMonth')}
           >
-            <ChevronRight size={16} className="text-white/60" />
+            <ChevronRight size={16} className="text-fg-muted" />
           </Button>
         </div>
 
@@ -172,7 +172,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
           {DOW_LABELS.map((label) => (
             <div
               key={label}
-              className="py-1 text-center text-[11px] font-bold uppercase rogym-text-dim"
+              className="py-1 text-center text-[11px] font-bold uppercase text-fg-dim"
             >
               {label}
             </div>
@@ -211,8 +211,8 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                         className={cn(
                           'rounded-full px-1.5 py-0 text-[10px] font-bold leading-5',
                           selected
-                            ? 'bg-[var(--rogym-bg-base)]/20 text-[var(--rogym-bg-base)]'
-                            : 'bg-primary/15 text-[var(--rogym-teal)]'
+                            ? 'bg-surface-base/20 text-surface-base'
+                            : 'bg-primary/15 text-action-accent'
                         )}
                       >
                         {count}
@@ -231,36 +231,36 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
       <div className="rogym-card rogym-card--compact p-5">
         {selectedDate === null ? (
           <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/5 rogym-text-dim">
+            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-fg-dim">
               <CalendarDays size={20} />
             </div>
-            <p className="text-sm font-medium text-white">{emptySelectionTitle ?? t('calendar.emptySelectionTitle')}</p>
-            <p className="mt-1 text-xs rogym-text-dim">{emptySelectionDescription ?? t('calendar.emptySelectionDescription')}</p>
+            <p className="text-sm font-medium text-fg-primary">{emptySelectionTitle ?? t('calendar.emptySelectionTitle')}</p>
+            <p className="mt-1 text-xs text-fg-dim">{emptySelectionDescription ?? t('calendar.emptySelectionDescription')}</p>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs rogym-text-dim">{detailEyebrow}</p>
-                <p className="text-sm font-bold text-white">{formatSelectedDate(selectedDate)}</p>
+                <p className="text-xs text-fg-dim">{detailEyebrow}</p>
+                <p className="text-sm font-bold text-fg-primary">{formatSelectedDate(selectedDate)}</p>
               </div>
               {headerAction}
             </div>
 
             {selectedDaySchedules?.every((shift) => shift.entries.length === 0) ? (
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-6 text-center">
-                <p className="text-sm rogym-text-dim">{emptyDayMessage ?? t('calendar.emptyDayMessage')}</p>
+              <div className="rounded-xl border border-line-subtle bg-surface-sunken p-6 text-center">
+                <p className="text-sm text-fg-dim">{emptyDayMessage ?? t('calendar.emptyDayMessage')}</p>
                 {emptyDayAction && <div className="mt-3">{emptyDayAction}</div>}
               </div>
             ) : (
               <div className="space-y-3">
                 {selectedDaySchedules?.map(({ shift, entries }) => (
                   <div key={shift}>
-                    <p className="mb-1.5 text-xs font-bold uppercase rogym-text-dim">
+                    <p className="mb-1.5 text-xs font-bold uppercase text-fg-dim">
                       {t(`shift.${shift}` as const)}
                     </p>
                     {entries.length === 0 ? (
-                      <p className="pl-2 text-xs italic rogym-text-dim">{emptyShiftMessage ?? t('calendar.emptyShiftMessage')}</p>
+                      <p className="pl-2 text-xs italic text-fg-dim">{emptyShiftMessage ?? t('calendar.emptyShiftMessage')}</p>
                     ) : (
                       <div className="space-y-1">
                         {entries.map((entry) => (

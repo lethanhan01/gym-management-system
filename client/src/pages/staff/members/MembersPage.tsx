@@ -75,8 +75,8 @@ export default function MembersPage() {
       header: t('members.list.colMember'),
       render: (member) => (
         <div>
-          <div className="font-semibold text-white">{member.fullName}</div>
-          <div className="mt-1 text-xs rogym-text-dim">
+          <div className="font-semibold text-fg-primary">{member.fullName}</div>
+          <div className="mt-1 text-xs text-fg-dim">
             {member.memberCode} · {member.email}
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function MembersPage() {
       key: 'package',
       header: t('members.list.colPackage'),
       render: (member) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {member.activeSubscription?.packageName ?? t('members.list.noPackage')}
         </span>
       ),
@@ -95,7 +95,7 @@ export default function MembersPage() {
       key: 'expiry',
       header: t('members.list.colExpiry'),
       render: (member) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {formatDate(member.activeSubscription?.endDate)}
         </span>
       ),
@@ -114,7 +114,7 @@ export default function MembersPage() {
       render: (member) => {
         const isSelf = member.userId === currentUser?.userId
         if (isSelf) {
-          return <span className="text-xs rogym-text-dim">{t('members.list.you')}</span>
+          return <span className="text-xs text-fg-dim">{t('members.list.you')}</span>
         }
         return (
           <ButtonLink
@@ -184,16 +184,16 @@ export default function MembersPage() {
                     <UserRound size={19} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{member.fullName}</div>
-                    <div className="text-xs rogym-text-dim">{member.memberCode}</div>
+                    <div className="font-semibold text-fg-primary">{member.fullName}</div>
+                    <div className="text-xs text-fg-dim">{member.memberCode}</div>
                   </div>
                 </div>
                 <StatusBadge status={member.activeSubscription?.status ?? 'inactive'} />
               </div>
-              <div className="mt-3 text-sm rogym-text-secondary">
+              <div className="mt-3 text-sm text-fg-secondary">
                 {member.activeSubscription?.packageName ?? t('members.list.noActivePackage')}
                 {member.activeSubscription?.endDate && (
-                  <span className="ml-2 text-xs rogym-text-dim">
+                  <span className="ml-2 text-xs text-fg-dim">
                     · {t('members.list.expiry', { date: formatDate(member.activeSubscription.endDate) })}
                   </span>
                 )}

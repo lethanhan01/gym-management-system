@@ -131,7 +131,7 @@ export default function StaffProfilePage() {
           </div>
 
           {isEditing ? (
-            <div className="border-b border-white/5 py-3">
+            <div className="border-b border-line-subtle py-3">
               <label className="mb-1.5 block rogym-field-label">{t('profile.fullName')}</label>
               <input
                 type="text"
@@ -140,7 +140,7 @@ export default function StaffProfilePage() {
                 onChange={(e) => setEditFullName(e.target.value)}
                 required
               />
-              {nameError && <p className="mt-1 text-xs text-red-400">{nameError}</p>}
+              {nameError && <p className="mt-1 text-xs text-status-danger-fg">{nameError}</p>}
             </div>
           ) : (
             <ProfileInfoRow label={t('profile.fullName')} value={profile?.fullName ?? user?.fullName ?? '--'} />
@@ -150,7 +150,7 @@ export default function StaffProfilePage() {
           <ProfileInfoRow label={t('profile.email')} value={profile?.email ?? user?.email ?? '--'} />
 
           {isEditing ? (
-            <div className="border-b border-white/5 py-3">
+            <div className="border-b border-line-subtle py-3">
               <label className="mb-1.5 block rogym-field-label">{t('profile.phone')}</label>
               <input
                 type="tel"

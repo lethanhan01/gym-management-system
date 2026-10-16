@@ -125,8 +125,8 @@
 - [x] P5-07b Lộ trình giải thể `generated.css` (khóa trần 240 class rogym-sx-*, sẵn sàng chuyển sang Nhóm 2)
 - [x] P5-08 `components/ui` + `shared` + `layouts` (63 files: hoàn tất P5-08a 49 UI Primitives & P5-08b 14 Shared/Layouts, tiêu biến hoàn toàn 14 selector rogym-sx-*, hạ trần ratchet xuống 225 class)
 - [~] P5-09 `pages/member` (hoàn tất P5-09a, P5-09b, P5-09c, P5-09d: 31 tệp, sạch 100% raw palette, tiêu biến sạch 133 class rogym-sx-*, khử sạch HEX cứng; chỉ còn P5-09e Member Dashboard)
-- [ ] P5-10 `pages/trainer`
-- [ ] P5-11 `pages/staff`
+- [x] P5-10 `pages/trainer`
+- [x] P5-11 `pages/staff` (13 tệp: 12 trang staff + `StaffScheduleCalendar.tsx`, tiêu biến triệt để 10 selector `rogym-sx-*`, 0 raw palette classes, 0 primitive tokens còn lại, 100% type-check/lint/test/audit:strict PASS, bundle gzip <= 180KB)
 - [ ] P5-12 `pages/owner` (xử lý triệt để 31 HEX ở Recharts/reports)
 - [ ] P5-13 `pages/auth/home/liff` + business components + **xóa sổ vĩnh viễn `generated.css`**
 - [ ] P5-14 `pages/dev` (chốt exemption có thời hạn theo OQ5 có until: YYYY-MM-DD)

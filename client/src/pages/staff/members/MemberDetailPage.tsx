@@ -66,7 +66,7 @@ export default function MemberDetailPage() {
         title={member.fullName}
         description={`${member.email} · ${member.phone ?? t('members.detail.phoneNotSet')}`}
         actions={
-          <Link className="rogym-btn rogym-btn--outline-white" to="/staff/members">
+          <Link className="rogym-btn" to="/staff/members">
             <ArrowLeft size={16} /> {t('members.detail.backToList')}
           </Link>
         }
@@ -95,8 +95,8 @@ export default function MemberDetailPage() {
               <Info label={t('members.detail.package')} value={activeSubscription.packageName} />
               <Info label={t('members.detail.startDate')} value={formatDate(activeSubscription.startDate)} />
               <Info label={t('members.detail.endDate')} value={formatDate(activeSubscription.endDate)} />
-              <div className="flex items-start justify-between gap-5 border-b border-white/5 py-3 last:border-0">
-                <span className="text-sm rogym-text-dim">{t('members.detail.status')}</span>
+              <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
+                <span className="text-sm text-fg-dim">{t('members.detail.status')}</span>
                 <StaffStatusBadge status={activeSubscription.status} />
               </div>
             </>
@@ -114,7 +114,7 @@ export default function MemberDetailPage() {
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.packageHistory')}</CardTitle>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-white/5 text-xs uppercase tracking-wider rogym-text-dim">
+              <thead className="border-b border-line-subtle text-xs uppercase tracking-wider text-fg-dim">
                 <tr>
                   <th className="py-3 pr-6">{t('members.detail.colPackage')}</th>
                   <th className="py-3 pr-6">{t('members.detail.colStart')}</th>
@@ -125,18 +125,18 @@ export default function MemberDetailPage() {
               </thead>
               <tbody>
                 {subscriptionHistory.map((sub) => (
-                  <tr key={sub.subscriptionId} className="border-t border-white/5">
-                    <td className="py-3 pr-6 font-medium text-white">{sub.packageName}</td>
-                    <td className="py-3 pr-6 rogym-text-secondary">
+                  <tr key={sub.subscriptionId} className="border-t border-line-subtle">
+                    <td className="py-3 pr-6 font-medium text-fg-primary">{sub.packageName}</td>
+                    <td className="py-3 pr-6 text-fg-secondary">
                       {formatDate(sub.startDate)}
                     </td>
-                    <td className="py-3 pr-6 rogym-text-secondary">
+                    <td className="py-3 pr-6 text-fg-secondary">
                       {formatDate(sub.endDate)}
                     </td>
                     <td className="py-3 pr-6">
                       <StaffStatusBadge status={sub.status} />
                     </td>
-                    <td className="py-3 rogym-text-secondary text-sm">
+                    <td className="py-3 text-fg-secondary text-sm">
                       {sub.cancelledAt ? formatDate(sub.cancelledAt) : '—'}
                     </td>
                   </tr>
@@ -152,9 +152,9 @@ export default function MemberDetailPage() {
 
 function Info({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="flex items-start justify-between gap-5 border-b border-white/5 py-3 last:border-0">
-      <span className="text-sm rogym-text-dim">{label}</span>
-      <span className="text-right text-sm font-medium text-white">{value}</span>
+    <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
+      <span className="text-sm text-fg-dim">{label}</span>
+      <span className="text-right text-sm font-medium text-fg-primary">{value}</span>
     </div>
   )
 }

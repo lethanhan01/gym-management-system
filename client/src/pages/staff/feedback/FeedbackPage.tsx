@@ -186,37 +186,37 @@ export default function StaffFeedbackPage() {
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       {/* Rating pill */}
-                      <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs">
-                        <Star size={12} className="fill-amber-400 text-amber-400" />
+                      <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg font-bold text-xs">
+                        <Star size={12} className="fill-status-warning-solid text-status-warning-fg" />
                         <span>{score}/5</span>
                       </div>
 
                       {fb.isAnonymous && (
-                        <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded-sm bg-white/5">
+                        <span className="flex items-center gap-1 text-[11px] text-fg-muted font-medium px-2 py-0.5 rounded-sm bg-surface-sunken">
                           <EyeOff size={11} />
                           Ẩn danh
                         </span>
                       )}
 
-                      <span className="text-xs text-slate-400 font-medium">
+                      <span className="text-xs text-fg-muted font-medium">
                         {fb.member?.fullName || 'Hội viên'}
                       </span>
                     </div>
 
-                    <p className="line-clamp-2 text-sm font-medium text-white">{fb.content}</p>
+                    <p className="line-clamp-2 text-sm font-medium text-fg-primary">{fb.content}</p>
 
                     {/* Quick Tags preview */}
                     {fb.tags && fb.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-0.5">
                         {fb.tags.map((tag) => (
-                          <span key={tag} className="text-[11px] px-2 py-0.5 rounded-sm bg-white/5 text-slate-300">
+                          <span key={tag} className="text-[11px] px-2 py-0.5 rounded-sm bg-surface-sunken text-fg-secondary">
                             {tag}
                           </span>
                         ))}
                       </div>
                     )}
 
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs rogym-text-dim">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-dim">
                       <span>{feedbackTypeLabel(fb.feedbackType)}</span>
                       <span>·</span>
                       <span>{formatDate(fb.createdAt)}</span>
@@ -224,7 +224,7 @@ export default function StaffFeedbackPage() {
                       {fb.subjectStaffName && (
                         <>
                           <span>·</span>
-                          <span className="text-emerald-300 font-medium flex items-center gap-1">
+                          <span className="text-status-success-fg font-medium flex items-center gap-1">
                             <User size={12} />
                             HLV: {fb.subjectStaffName}
                           </span>
@@ -234,7 +234,7 @@ export default function StaffFeedbackPage() {
                       {fb.subjectRoomName && (
                         <>
                           <span>·</span>
-                          <span className="text-slate-300 flex items-center gap-1">
+                          <span className="text-fg-secondary flex items-center gap-1">
                             <Building2 size={12} />
                             {fb.subjectRoomName}
                           </span>
@@ -244,7 +244,7 @@ export default function StaffFeedbackPage() {
                       {fb.imageUrls && fb.imageUrls.length > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-sky-300 font-medium">📷 {fb.imageUrls.length} ảnh</span>
+                          <span className="text-status-info-fg font-medium">📷 {fb.imageUrls.length} ảnh</span>
                         </>
                       )}
                     </div>
@@ -263,7 +263,7 @@ export default function StaffFeedbackPage() {
               </div>
 
               {fb.response && (
-                <div className="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 text-xs rogym-text-secondary line-clamp-2">
+                <div className="mt-3 rounded-lg bg-surface-sunken px-3 py-2 text-xs text-fg-secondary line-clamp-2">
                   {t('feedback.responseLabel', { text: fb.response })}
                 </div>
               )}
@@ -336,7 +336,7 @@ export default function StaffFeedbackPage() {
           >
             <ChevronLeft size={17} />
           </Button>
-          <span className="text-sm rogym-text-secondary">
+          <span className="text-sm text-fg-secondary">
             {t('feedback.page', { page, total: totalPages })}
           </span>
           <Button
@@ -386,8 +386,8 @@ export default function StaffFeedbackPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <StaffStatusBadge status={selected.status} />
 
-                <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs">
-                  <Star size={13} className="fill-amber-400 text-amber-400" />
+                <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg font-bold text-xs">
+                  <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
                   <span>{selected.rating ?? 5}/5 sao</span>
                 </div>
 
@@ -402,7 +402,7 @@ export default function StaffFeedbackPage() {
                 </span>
 
                 {selected.isAnonymous && (
-                  <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-white/10 text-slate-300">
+                  <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-surface-sunken text-fg-secondary">
                     <EyeOff size={13} />
                     Ẩn danh với HLV
                   </span>
@@ -410,32 +410,32 @@ export default function StaffFeedbackPage() {
               </div>
 
               {/* Subject details in modal */}
-              <div className="flex flex-wrap gap-3 text-xs text-slate-300 bg-white/[0.02] p-3 rounded-lg border border-white/5">
+              <div className="flex flex-wrap gap-3 text-xs text-fg-secondary bg-surface-sunken p-3 rounded-lg border border-line-subtle">
                 <div>
-                  <span className="text-slate-400">Người gửi: </span>
-                  <span className="font-semibold text-white">
+                  <span className="text-fg-muted">Người gửi: </span>
+                  <span className="font-semibold text-fg-primary">
                     {selected.member?.fullName || 'Hội viên'} ({selected.member?.memberCode || 'N/A'})
                   </span>
                 </div>
 
                 {selected.subjectStaffName && (
                   <div>
-                    <span className="text-slate-400">HLV liên quan: </span>
-                    <span className="font-semibold text-emerald-400">{selected.subjectStaffName}</span>
+                    <span className="text-fg-muted">HLV liên quan: </span>
+                    <span className="font-semibold text-status-success-fg">{selected.subjectStaffName}</span>
                   </div>
                 )}
 
                 {selected.subjectRoomName && (
                   <div>
-                    <span className="text-slate-400">Phòng tập: </span>
-                    <span className="font-semibold text-white">{selected.subjectRoomName}</span>
+                    <span className="text-fg-muted">Phòng tập: </span>
+                    <span className="font-semibold text-fg-primary">{selected.subjectRoomName}</span>
                   </div>
                 )}
 
                 {selected.subjectEquipmentName && (
                   <div>
-                    <span className="text-slate-400">Thiết bị: </span>
-                    <span className="font-semibold text-white">{selected.subjectEquipmentName}</span>
+                    <span className="text-fg-muted">Thiết bị: </span>
+                    <span className="font-semibold text-fg-primary">{selected.subjectEquipmentName}</span>
                   </div>
                 )}
               </div>
@@ -444,7 +444,7 @@ export default function StaffFeedbackPage() {
               {selected.tags && selected.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {selected.tags.map((tag) => (
-                    <span key={tag} className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
+                    <span key={tag} className="px-2.5 py-1 rounded-md text-xs font-semibold bg-status-success-bg text-status-success-fg border border-status-success-border">
                       {tag}
                     </span>
                   ))}
@@ -452,14 +452,14 @@ export default function StaffFeedbackPage() {
               )}
 
               {/* Content */}
-              <p className="rounded-xl bg-white/[0.04] p-4 text-sm leading-6 text-white whitespace-pre-wrap">
+              <p className="rounded-xl bg-surface-sunken p-4 text-sm leading-6 text-fg-primary whitespace-pre-wrap">
                 {selected.content}
               </p>
 
               {/* Images in modal */}
               {selected.imageUrls && selected.imageUrls.length > 0 && (
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-fg-muted block mb-2">
                     Hình ảnh minh chứng ({selected.imageUrls.length})
                   </span>
                   <div className="flex flex-wrap gap-2.5">
@@ -469,17 +469,17 @@ export default function StaffFeedbackPage() {
                         type="button"
                         variant="plain"
                         onClick={() => setPreviewImage(img)}
-                        className="relative h-20 w-32 rounded-lg overflow-hidden border border-white/10 hover:border-emerald-400 transition-all group p-0"
+                        className="relative h-20 w-32 rounded-lg overflow-hidden border border-line-subtle hover:border-action-accent transition-all group p-0"
                       >
                         <img src={img} alt="attachment" className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
+                        <div className="absolute inset-0 bg-surface-overlay/30 group-hover:bg-transparent transition-colors" />
                       </Button>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="flex justify-between text-xs rogym-text-dim pt-2">
+              <div className="flex justify-between text-xs text-fg-dim pt-2">
                 <span>{t('feedback.sentAt', { date: formatDate(selected.createdAt) })}</span>
                 {selected.handledAt && (
                   <span>{t('feedback.handledAt', { date: formatDate(selected.handledAt) })}</span>
@@ -488,11 +488,11 @@ export default function StaffFeedbackPage() {
             </div>
 
             {selected.response && (
-              <div className="rounded-xl border border-white/5 bg-white/[0.03] p-4">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-wider rogym-text-dim">
+              <div className="rounded-xl border border-line-subtle bg-surface-sunken p-4">
+                <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-fg-dim">
                   {t('feedback.previousResponse')}
                 </div>
-                <p className="text-sm rogym-text-secondary">{selected.response}</p>
+                <p className="text-sm text-fg-secondary">{selected.response}</p>
               </div>
             )}
 
@@ -530,7 +530,7 @@ export default function StaffFeedbackPage() {
         onClose={() => setPreviewImage(null)}
         title={t('feedback.previewImageTitle', { defaultValue: 'Xem ảnh đính kèm' })}
         size="2xl"
-        contentClassName="bg-card/95 border-white/20 p-3"
+        contentClassName="bg-surface-card border-line-default p-3"
       >
         {previewImage && (
           <div className="flex items-center justify-center p-2">

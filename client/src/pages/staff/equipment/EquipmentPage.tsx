@@ -220,8 +220,8 @@ export default function EquipmentPage() {
       header: t('equipment.colDevice'),
       render: (eq) => (
         <div>
-          <div className="font-semibold text-white">{eq.name}</div>
-          <div className="text-xs rogym-text-dim">{eq.equipmentCode}</div>
+          <div className="font-semibold text-fg-primary">{eq.name}</div>
+          <div className="text-xs text-fg-dim">{eq.equipmentCode}</div>
         </div>
       ),
     },
@@ -229,7 +229,7 @@ export default function EquipmentPage() {
       key: 'room',
       header: t('equipment.colRoom'),
       render: (eq) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {eq.roomName ?? t('equipment.notAssignedRoom')}
         </span>
       ),
@@ -238,7 +238,7 @@ export default function EquipmentPage() {
       key: 'warranty',
       header: t('equipment.colWarranty'),
       render: (eq) => (
-        <span className="rogym-text-secondary">
+        <span className="text-fg-secondary">
           {formatDate(eq.warrantyUntil)}
         </span>
       ),
@@ -328,20 +328,20 @@ export default function EquipmentPage() {
                   className={cn(
                     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                     eq.status === 'broken'
-                      ? 'bg-red-400/10 text-red-300'
+                      ? 'bg-status-danger-bg text-status-danger-fg'
                       : 'bg-primary/10 text-primary'
                   )}
                 >
                   <Wrench size={19} />
                 </div>
                 <div>
-                  <div className="font-semibold text-white">{eq.name}</div>
-                  <div className="text-xs rogym-text-dim">{eq.equipmentCode}</div>
+                  <div className="font-semibold text-fg-primary">{eq.name}</div>
+                  <div className="text-xs text-fg-dim">{eq.equipmentCode}</div>
                 </div>
               </div>
               <StatusBadge status={eq.status} label={equipmentStatusLabel(eq.status)} />
             </div>
-            <div className="mt-2 text-sm rogym-text-secondary">
+            <div className="mt-2 text-sm text-fg-secondary">
               {eq.roomName ?? t('equipment.notAssignedRoom')}
             </div>
           </Card>
@@ -417,30 +417,30 @@ export default function EquipmentPage() {
               <InfoPair label={t('equipment.room')} value={selected.roomName ?? t('equipment.notAssigned')} />
               <InfoPair label={t('equipment.importDate')} value={formatDate(selected.importDate)} />
               <InfoPair label={t('equipment.warrantyUntil')} value={formatDate(selected.warrantyUntil)} />
-              <div className="col-span-2 flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-3">
-                <span className="rogym-text-dim">{t('equipment.colStatus')}</span>
+              <div className="col-span-2 flex items-center justify-between rounded-xl border border-line-subtle bg-surface-sunken p-3">
+                <span className="text-fg-dim">{t('equipment.colStatus')}</span>
                 <StatusBadge status={selected.status} label={equipmentStatusLabel(selected.status)} />
               </div>
             </div>
 
             <div>
-              <h3 className="mb-3 text-sm font-bold text-white">{t('equipment.maintenanceHistory')}</h3>
+              <h3 className="mb-3 text-sm font-bold text-fg-primary">{t('equipment.maintenanceHistory')}</h3>
               {logsLoading ? (
-                <div className="h-16 animate-pulse rounded-xl bg-white/5" />
+                <div className="h-16 animate-pulse rounded-xl bg-surface-sunken" />
               ) : logs.length === 0 ? (
-                <p className="text-sm rogym-text-dim">{t('equipment.noMaintenance')}</p>
+                <p className="text-sm text-fg-dim">{t('equipment.noMaintenance')}</p>
               ) : (
                 <div className="space-y-2">
                   {logs.map((log) => (
                     <div
                       key={log.maintenanceId}
-                      className="rounded-xl border border-white/5 bg-white/[0.03] p-3 text-sm"
+                      className="rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="font-medium text-white">{log.description}</div>
+                        <div className="font-medium text-fg-primary">{log.description}</div>
                         <StatusBadge status={log.status} />
                       </div>
-                      <div className="mt-1 text-xs rogym-text-dim">
+                      <div className="mt-1 text-xs text-fg-dim">
                         {formatDate(log.reportedAt)} · {log.reportedByStaff?.fullName ?? t('equipment.unknownStaff')}
                         {log.resolvedAt && ` · ${t('equipment.resolvedAt', { date: formatDate(log.resolvedAt) })}`}
                       </div>
@@ -493,9 +493,9 @@ export default function EquipmentPage() {
 
 function InfoPair({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-      <div className="text-xs rogym-text-dim">{label}</div>
-      <div className="mt-1 text-sm font-medium text-white">{value}</div>
+    <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+      <div className="text-xs text-fg-dim">{label}</div>
+      <div className="mt-1 text-sm font-medium text-fg-primary">{value}</div>
     </div>
   )
 }
