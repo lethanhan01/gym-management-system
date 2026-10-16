@@ -97,7 +97,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       >
         <Search
           size={effectiveSize === 'sm' ? 14 : effectiveSize === 'lg' ? 18 : 16}
-          className="pointer-events-none absolute left-3.5 rogym-text-dim shrink-0"
+          className="pointer-events-none absolute left-3.5 text-fg-dim shrink-0"
           aria-hidden="true"
         />
 
@@ -123,7 +123,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
         {loading ? (
           <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center rogym-text-dim shrink-0"
+            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
             aria-hidden="true"
           >
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -134,7 +134,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             tabIndex={-1}
             onClick={handleClear}
             disabled={disabled}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation active:scale-95"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
             aria-label={t('search.clear')}
           >
             <X size={effectiveSize === 'sm' ? 13 : 15} />

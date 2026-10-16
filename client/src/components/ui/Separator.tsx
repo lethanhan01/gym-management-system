@@ -18,11 +18,11 @@ export const Separator = React.forwardRef<
     if (label && orientation === 'horizontal') {
       return (
         <div className={cn('relative flex w-full items-center my-4', className)}>
-          <div className="flex-grow border-t border-white/10" />
-          <span className="mx-3 flex-shrink text-xs font-medium uppercase tracking-wider rogym-text-dim select-none">
+          <div className="flex-grow border-t border-line-subtle" />
+          <span className="mx-3 flex-shrink text-xs font-medium uppercase tracking-wider text-fg-dim select-none">
             {label}
           </span>
-          <div className="flex-grow border-t border-white/10" />
+          <div className="flex-grow border-t border-line-subtle" />
         </div>
       )
     }
@@ -33,7 +33,7 @@ export const Separator = React.forwardRef<
         decorative={decorative}
         orientation={orientation}
         className={cn(
-          'shrink-0 bg-white/10',
+          'shrink-0 bg-line-subtle',
           orientation === 'horizontal' ? 'h-[1px] w-full my-3' : 'h-full w-[1px] mx-3',
           className
         )}

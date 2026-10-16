@@ -19,28 +19,28 @@ export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const toneClasses: Record<ChipTone, { default: string; selected: string }> = {
   default: {
-    default: 'bg-white/[0.06] text-white/90 border-white/10 hover:bg-white/10 hover:border-white/20',
-    selected: 'bg-white/20 text-white border-white/40 ring-1 ring-white/30',
+    default: 'bg-surface-sunken text-fg-secondary border-line-subtle hover:bg-surface-card-hover hover:border-line-hover',
+    selected: 'bg-surface-elevated text-fg-primary border-line-default ring-1 ring-line-focus',
   },
   accent: {
-    default: 'bg-[var(--rogym-teal)]/10 text-[var(--rogym-teal)] border-[var(--rogym-teal)]/30 hover:bg-[var(--rogym-teal)]/20',
-    selected: 'bg-[var(--rogym-teal)] text-[var(--rogym-green-dark)] border-[var(--rogym-teal)] font-semibold shadow-[0_0_12px_rgba(66,224,158,0.35)]',
+    default: 'bg-action-accent-soft text-action-accent border-line-accent-subtle hover:bg-action-accent/20',
+    selected: 'bg-action-accent text-action-primary-fg border-action-accent font-semibold shadow-xs',
   },
   success: {
-    default: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20',
-    selected: 'bg-emerald-500 text-emerald-950 border-emerald-500 font-semibold',
+    default: 'bg-status-success-bg text-status-success-fg border-status-success-border hover:bg-status-success-surface',
+    selected: 'bg-status-success-solid text-fg-on-solid border-status-success-border font-semibold',
   },
   warning: {
-    default: 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20',
-    selected: 'bg-amber-500 text-amber-950 border-amber-500 font-semibold',
+    default: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border hover:bg-status-warning-surface',
+    selected: 'bg-status-warning-solid text-fg-on-solid border-status-warning-border font-semibold',
   },
   danger: {
-    default: 'bg-red-500/10 text-red-300 border-red-500/30 hover:bg-red-500/20',
-    selected: 'bg-red-500 text-white border-red-500 font-semibold',
+    default: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border hover:bg-status-danger-surface',
+    selected: 'bg-status-danger-solid text-fg-on-solid border-status-danger-border font-semibold',
   },
   info: {
-    default: 'bg-sky-500/10 text-sky-300 border-sky-500/30 hover:bg-sky-500/20',
-    selected: 'bg-sky-500 text-sky-950 border-sky-500 font-semibold',
+    default: 'bg-status-info-bg text-status-info-fg border-status-info-border hover:bg-status-info-surface',
+    selected: 'bg-status-info-solid text-fg-on-solid border-status-info-border font-semibold',
   },
 }
 
@@ -115,7 +115,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
               e.stopPropagation()
               onRemove()
             }}
-            className="ml-0.5 -mr-1 p-0.5 rounded-full hover:bg-white/20 transition-colors opacity-70 hover:opacity-100"
+            className="ml-0.5 -mr-1 p-0.5 rounded-full hover:bg-surface-card-hover text-fg-muted hover:text-fg-primary transition-colors opacity-70 hover:opacity-100"
             aria-label="Xóa"
           >
             <X size={size === 'sm' ? 12 : 14} />

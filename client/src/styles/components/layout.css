@@ -57,8 +57,8 @@
   }
 
   .rogym-navbar--scrolled {
-    border-bottom-color: #42e09e14;
-    background: #080e0beb;
+    border-bottom-color: var(--color-line-accent-subtle);
+    background: var(--color-surface-overlay);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }

@@ -36,7 +36,7 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
     const cardClass = cn(
       'rogym-card rogym-card--compact p-5 flex flex-col justify-between transition-all duration-200',
       to &&
-        'cursor-pointer hover:border-[var(--rogym-border-teal-hover)] hover:bg-[var(--rogym-bg-card-hover)] active:scale-[0.99] touch-manipulation',
+        'cursor-pointer hover:border-line-accent-hover hover:bg-surface-card-hover active:scale-[0.99] touch-manipulation',
       className
     )
 
@@ -47,8 +47,8 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             className={cn(
               'flex h-10 w-10 items-center justify-center rounded-xl transition-colors shrink-0',
               accent
-                ? 'bg-[var(--rogym-teal)]/15 text-[var(--rogym-teal)]'
-                : 'bg-white/5 rogym-text-secondary'
+                ? 'bg-action-accent/15 text-action-accent'
+                : 'bg-surface-sunken text-fg-secondary'
             )}
             aria-hidden="true"
           >
@@ -60,8 +60,8 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
               className={cn(
                 'inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full',
                 trend.isPositive
-                  ? 'bg-emerald-500/15 text-emerald-400'
-                  : 'bg-red-500/15 text-red-400'
+                  ? 'bg-status-success-bg text-status-success-fg'
+                  : 'bg-status-danger-bg text-status-danger-fg'
               )}
             >
               {trend.isPositive ? '+' : ''}
@@ -72,19 +72,19 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
 
         {loading ? (
           <div className="space-y-2 animate-pulse" aria-busy="true">
-            <div className="h-8 w-24 rounded-lg bg-white/10" />
-            <div className="h-4 w-32 rounded-sm bg-white/5" />
+            <div className="h-8 w-24 rounded-lg bg-surface-card-hover" />
+            <div className="h-4 w-32 rounded-sm bg-surface-sunken" />
           </div>
         ) : (
           <div>
-            <div className="text-2xl font-bold text-white tracking-tight">
+            <div className="text-2xl font-bold text-fg-primary tracking-tight">
               {value}
             </div>
-            <div className="mt-1 text-sm font-medium rogym-text-secondary">
+            <div className="mt-1 text-sm font-medium text-fg-secondary">
               {label}
             </div>
             {hint && (
-              <div className="mt-2 text-xs rogym-text-dim leading-relaxed">
+              <div className="mt-2 text-xs text-fg-dim leading-relaxed">
                 {hint}
               </div>
             )}

@@ -29,7 +29,7 @@
   .rogym-sweep,
   .btn-primary,
   .btn-secondary {
-    --rogym-button-sweep: #ffffff1f;
+    --rogym-button-sweep: var(--color-line-strong);
     background-image:
       linear-gradient(
         to right,
@@ -159,7 +159,7 @@
 
   .rogym-btn--outline-white,
   .btn-secondary {
-    --rogym-button-sweep: #ffffff1a;
+    --rogym-button-sweep: var(--color-line-default);
     border-width: 2px;
     border-color: var(--rogym-border-white-button);
     color: var(--rogym-text-primary);
@@ -176,23 +176,23 @@
   }
 
   .rogym-btn--danger {
-    --rogym-button-sweep: #f8717129;
+    --rogym-button-sweep: var(--color-status-danger-bg);
     border-width: 1px;
-    border-color: #f8717159;
-    color: #fca5a5;
-    background-color: #1c0f12;
+    border-color: var(--color-status-danger-border);
+    color: var(--color-status-danger-fg);
+    background-color: var(--color-status-danger-surface);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .rogym-btn--danger:hover,
     .rogym-btn--danger:focus-visible {
-      border-color: #f87171a6;
-      color: #fecaca;
+      border-color: var(--color-status-danger-border);
+      color: var(--color-status-danger-fg);
     }
   }
 
   .rogym-btn--outline-green {
-    --rogym-button-sweep: #06c38429;
+    --rogym-button-sweep: var(--color-status-success-bg);
     border-width: 2px;
     border-color: var(--rogym-green);
     color: var(--rogym-green);
@@ -212,7 +212,7 @@
    * so it never passes through a low-contrast green-on-green hover state.
    */
   .rogym-btn--outline-green-light {
-    --rogym-button-sweep: #06c38429;
+    --rogym-button-sweep: var(--color-status-success-bg);
     border-width: 2px;
     border-color: var(--rogym-green-dark);
     color: var(--rogym-green-dark);
@@ -228,7 +228,7 @@
   }
 
   .rogym-btn--dark {
-    --rogym-button-sweep: #005a3a;
+    --rogym-button-sweep: var(--color-status-success-on-solid);
     border-width: 1px;
     border-color: var(--rogym-green-dark);
     color: var(--rogym-text-primary);
@@ -416,7 +416,7 @@
   }
 
   .rogym-sweep-surface {
-    --rogym-button-sweep: #ffffff12;
+    --rogym-button-sweep: var(--color-surface-card-hover);
   }
 
   /* Text buttons and links: underline always grows from left to right. */

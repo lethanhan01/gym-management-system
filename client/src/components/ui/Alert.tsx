@@ -38,38 +38,38 @@ const DEFAULT_ICONS: Record<AlertTone, ReactNode> = {
 
 const TONE_CLASSES: Record<AlertTone, Record<AlertVariant, string>> = {
   error: {
-    subtle: 'bg-red-500/10 border-red-500/25 text-red-200',
-    outline: 'bg-transparent border-red-500/40 text-red-300',
-    filled: 'bg-red-950/80 border-red-500/40 text-red-100',
+    subtle: 'bg-status-danger-bg border-status-danger-border text-status-danger-fg',
+    outline: 'bg-transparent border-status-danger-border text-status-danger-fg',
+    filled: 'bg-status-danger-surface border-status-danger-border text-status-danger-fg',
   },
   warning: {
-    subtle: 'bg-amber-500/10 border-amber-500/25 text-amber-200',
-    outline: 'bg-transparent border-amber-500/40 text-amber-300',
-    filled: 'bg-amber-950/80 border-amber-500/40 text-amber-100',
+    subtle: 'bg-status-warning-bg border-status-warning-border text-status-warning-fg',
+    outline: 'bg-transparent border-status-warning-border text-status-warning-fg',
+    filled: 'bg-status-warning-surface border-status-warning-border text-status-warning-fg',
   },
   info: {
-    subtle: 'bg-sky-500/10 border-sky-500/25 text-sky-200',
-    outline: 'bg-transparent border-sky-500/40 text-sky-300',
-    filled: 'bg-sky-950/80 border-sky-500/40 text-sky-100',
+    subtle: 'bg-status-info-bg border-status-info-border text-status-info-fg',
+    outline: 'bg-transparent border-status-info-border text-status-info-fg',
+    filled: 'bg-status-info-surface border-status-info-border text-status-info-fg',
   },
   success: {
-    subtle: 'bg-[var(--rogym-tone,var(--rogym-green))]/10 border-[var(--rogym-tone,var(--rogym-green))]/25 text-[var(--rogym-teal)]',
-    outline: 'bg-transparent border-[var(--rogym-tone,var(--rogym-green))]/40 text-[var(--rogym-tone,var(--rogym-green))]',
-    filled: 'bg-[var(--rogym-bg-deep-alt)]/90 border-[var(--rogym-tone,var(--rogym-green))]/40 text-emerald-100',
+    subtle: 'bg-status-success-bg border-status-success-border text-action-accent',
+    outline: 'bg-transparent border-status-success-border text-action-primary',
+    filled: 'bg-surface-deep/90 border-status-success-border text-status-success-fg',
   },
   neutral: {
-    subtle: 'bg-white/5 border-white/10 text-[var(--rogym-text-secondary)]',
-    outline: 'bg-transparent border-white/15 text-[var(--rogym-text-secondary)]',
-    filled: 'bg-[var(--rogym-bg-card)] border-white/15 text-white',
+    subtle: 'bg-surface-sunken border-line-subtle text-fg-secondary',
+    outline: 'bg-transparent border-line-default text-fg-secondary',
+    filled: 'bg-surface-card border-line-default text-fg-primary',
   },
 }
 
 const ICON_COLORS: Record<AlertTone, string> = {
-  error: 'text-red-400',
-  warning: 'text-amber-400',
-  info: 'text-sky-400',
-  success: 'text-[var(--rogym-tone,var(--rogym-green))]',
-  neutral: 'text-[var(--rogym-text-dim)]',
+  error: 'text-status-danger-fg',
+  warning: 'text-status-warning-fg',
+  info: 'text-status-info-fg',
+  success: 'text-action-primary',
+  neutral: 'text-fg-dim',
 }
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(
@@ -123,7 +123,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             onClick={onClose}
             aria-label={closeAriaLabel}
-            className="shrink-0 p-1 -m-1 text-white/50 hover:text-white rounded-lg hover:bg-white/10 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-white/30"
+            className="shrink-0 p-1 -m-1 text-fg-muted hover:text-fg-primary rounded-lg hover:bg-surface-card-hover transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-line-focus"
           >
             <X size={15} />
           </button>
@@ -144,7 +144,7 @@ export const AlertTitle = forwardRef<HTMLHeadingElement, AlertTitleProps>(
     return (
       <h4
         ref={ref}
-        className={cn('font-semibold text-white tracking-wide mb-0.5', className)}
+        className={cn('font-semibold text-fg-primary tracking-wide mb-0.5', className)}
         {...props}
       >
         {children}

@@ -79,7 +79,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       >
         {effectiveLeftIcon && (
           <div
-            className="pointer-events-none absolute left-3.5 flex items-center justify-center rogym-text-dim shrink-0"
+            className="pointer-events-none absolute left-3.5 flex items-center justify-center text-fg-dim shrink-0"
             aria-hidden="true"
           >
             {effectiveLeftIcon}
@@ -109,7 +109,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
         {loading ? (
           <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center rogym-text-dim shrink-0"
+            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
             aria-hidden="true"
           >
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -119,7 +119,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type="button"
             tabIndex={-1}
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
             aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -129,14 +129,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type="button"
             tabIndex={-1}
             onClick={onClear}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg rogym-text-dim transition-colors hover:text-white focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)]/50 touch-manipulation"
+            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
             aria-label="Xóa nội dung"
           >
             <X size={15} />
           </button>
         ) : effectiveRightIcon ? (
           <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center rogym-text-dim shrink-0"
+            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
             aria-hidden="true"
           >
             {effectiveRightIcon}

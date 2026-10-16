@@ -65,7 +65,7 @@ export default function Topbar({ className }: { className?: string } = {}) {
       {showSubCta && (
         <button
           onClick={() => navigate('/member/subscription/setup')}
-          className="rogym-topbar__subscription-cta rogym-btn--primary rogym-sx-ca063821"
+          className="rogym-topbar__subscription-cta rogym-btn--primary inline-flex items-center gap-1.5 rounded-full border-0 bg-action-primary px-3.5 py-1.5 text-xs font-bold tracking-wide text-action-primary-fg transition-colors hover:bg-action-primary-hover"
         >
           <ShoppingBag size={13} /> {tMember('subscription.setup.title')}
         </button>
@@ -76,7 +76,7 @@ export default function Topbar({ className }: { className?: string } = {}) {
       <NotificationBell />
 
       {/* Avatar button + dropdown */}
-      <div ref={dropdownRef} className="rogym-sx-50666a57">
+      <div ref={dropdownRef} className="relative">
         <button
           onClick={() => setOpen((v) => !v)}
           className={`rogym-topbar__avatar ${open ? 'is-open' : ''} overflow-hidden`}
@@ -94,9 +94,9 @@ export default function Topbar({ className }: { className?: string } = {}) {
         </button>
 
         {open && (
-          <div className="rogym-sx-f10cbe0f">
-            <div className="rogym-sx-3d17be38">
-              <div className="rogym-sx-09581911 overflow-hidden">
+          <div className="absolute right-0 top-[calc(100%+8px)] min-w-[220px] overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-xl animate-dropdown-in">
+            <div className="flex items-center gap-2.5 border-b border-line-subtle px-4 pt-3.5 pb-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action-primary text-sm font-bold text-action-primary-fg overflow-hidden">
                 {user?.avatarUrl && !imgError ? (
                   <img
                     src={user.avatarUrl}
@@ -108,16 +108,16 @@ export default function Topbar({ className }: { className?: string } = {}) {
                   initials
                 )}
               </div>
-              <div className="rogym-sx-2cd52ab9">
-                <div className="rogym-sx-ac999974">{user?.fullName}</div>
-                <div className="rogym-sx-f57809e3">
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold text-fg-primary">{user?.fullName}</div>
+                <div className="truncate text-xs text-fg-dim">
                   {role === 'member' ? (user?.memberCode ?? '--') : user?.email}
                 </div>
               </div>
             </div>
 
 
-            <div className="rogym-sx-df676766">
+            <div className="py-1.5">
               <DropdownItem icon={<User size={15} />} onClick={goProfile}>
                 {tCommon('nav.profile')}
               </DropdownItem>
@@ -128,7 +128,7 @@ export default function Topbar({ className }: { className?: string } = {}) {
               )}
             </div>
 
-            <div className="rogym-sx-75f1302c">
+            <div className="border-t border-line-subtle py-1.5">
               <DropdownItem icon={<LogOut size={15} />} onClick={handleLogout} danger>
                 {tCommon('nav.logout')}
               </DropdownItem>

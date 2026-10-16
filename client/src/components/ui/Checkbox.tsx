@@ -61,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 hasError: !!error,
                 checkboxSize,
               }),
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rogym-teal)]/50'
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-action-accent/50'
             )}
             aria-hidden="true"
           >
@@ -77,15 +77,15 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         {(label || description) && (
           <div className="flex flex-col select-none">
             {label && (
-              <span className="text-sm font-medium text-white group-hover:text-white/90 transition-colors">
+              <span className="text-sm font-medium text-fg-primary group-hover:text-fg-secondary transition-colors">
                 {label}
               </span>
             )}
             {description && (
-              <span className="text-xs rogym-text-dim mt-0.5">{description}</span>
+              <span className="text-xs text-fg-dim mt-0.5">{description}</span>
             )}
             {error && typeof error === 'string' && (
-              <span className="text-xs text-red-400 mt-1">{error}</span>
+              <span className="text-xs text-status-danger-fg mt-1">{error}</span>
             )}
           </div>
         )}

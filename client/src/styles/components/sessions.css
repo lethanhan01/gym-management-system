@@ -1,8 +1,8 @@
 @layer components {
   .rogym-session-tooltip {
     left: 0;
-    border: 1px solid #06c38433;
-    background: #0a1f17;
+    border: 1px solid var(--color-status-success-border);
+    background: var(--color-surface-elevated);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-4px);
@@ -21,33 +21,26 @@
     transform: translateY(0);
   }
 
-  .rogym-session-status,
-  .rogym-calendar-session,
-  .rogym-session-legend {
-    --rogym-session-color: var(--rogym-green);
-    --rogym-session-bg: #06c38421;
-    --rogym-session-border: #06c38445;
-  }
-
-  [data-status='completed'] {
-    --rogym-session-color: #ffffff73;
-    --rogym-session-bg: #ffffff12;
-    --rogym-session-border: #ffffff45;
-  }
-
-  [data-status='cancelled'] {
-    --rogym-session-color: #f59e0b;
-    --rogym-session-bg: #f59e0b1a;
-    --rogym-session-border: #f59e0b45;
-  }
-
+  /* Session status indicators */
   .rogym-session-status {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
-    border: 1px solid var(--rogym-session-border, #06c38445);
-    background: var(--rogym-session-bg, #06c38421);
-    color: var(--rogym-session-color);
+    border: 1px solid var(--color-status-success-border);
+    background: var(--color-status-success-bg);
+    color: var(--color-action-primary);
+  }
+
+  .rogym-session-status[data-status='completed'] {
+    border-color: var(--color-line-subtle);
+    background: var(--color-surface-card);
+    color: var(--color-fg-muted);
+  }
+
+  .rogym-session-status[data-status='cancelled'] {
+    border-color: var(--color-status-warning-border);
+    background: var(--color-status-warning-bg);
+    color: var(--color-status-warning-fg);
   }
 
   .rogym-session-status.is-pill {
@@ -59,18 +52,36 @@
   }
 
   .rogym-calendar-session {
-    background: var(--rogym-session-bg);
-    color: var(--rogym-session-color);
+    background: var(--color-status-success-bg);
+    color: var(--color-action-primary);
+  }
+
+  .rogym-calendar-session[data-status='completed'] {
+    background: var(--color-surface-card);
+    color: var(--color-fg-muted);
+  }
+
+  .rogym-calendar-session[data-status='cancelled'] {
+    background: var(--color-status-warning-bg);
+    color: var(--color-status-warning-fg);
   }
 
   .rogym-session-legend {
-    background: var(--rogym-session-color);
+    background: var(--color-action-primary);
+  }
+
+  .rogym-session-legend[data-status='completed'] {
+    background: var(--color-fg-muted);
+  }
+
+  .rogym-session-legend[data-status='cancelled'] {
+    background: var(--color-status-warning-fg);
   }
 
   .rogym-calendar-cell {
-    border: 1px solid #ffffff0a;
+    border: 1px solid var(--color-line-subtle);
     border-radius: 10px;
-    background: #ffffff04;
+    background: var(--color-surface-sunken);
     transition: all 150ms ease;
   }
 
@@ -85,19 +96,19 @@
   }
 
   .rogym-calendar-cell.is-interactive:hover {
-    border-color: #42e09e4d;
-    background: #42e09e0a;
+    border-color: var(--color-line-accent-subtle);
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-calendar-cell.is-today {
-    border-color: #42e09e73;
-    background: #42e09e0d;
+    border-color: var(--color-line-accent-subtle);
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-calendar-cell.is-selected {
-    border-color: var(--rogym-teal);
-    background: #42e09e1f;
-    box-shadow: 0 0 12px #06c38433;
+    border-color: var(--color-action-accent);
+    background: var(--color-action-accent-soft);
+    box-shadow: 0 0 12px var(--color-action-primary-soft-border);
   }
 
   .rogym-calendar-dot {
@@ -105,45 +116,45 @@
     width: 5px;
     height: 5px;
     border-radius: 9999px;
-    background: var(--rogym-teal);
+    background: var(--color-action-accent);
   }
 
   .rogym-calendar-dot[data-status='completed'] {
-    background: #ffffff66;
+    background: var(--color-fg-muted);
   }
 
   .rogym-calendar-dot[data-status='cancelled'] {
-    background: #f59e0b;
+    background: var(--color-status-warning-fg);
   }
 
   .rogym-calendar-date {
-    color: var(--rogym-text-secondary);
+    color: var(--color-fg-secondary);
     font-size: 12px;
   }
 
   .rogym-calendar-date.is-today {
-    background: var(--rogym-teal);
-    color: #001a0e;
+    background: var(--color-action-accent);
+    color: var(--color-status-success-on-solid);
   }
 
   .rogym-upcoming-session {
-    border: 1px solid #ffffff0d;
-    background: #ffffff05;
+    border: 1px solid var(--color-line-subtle);
+    background: var(--color-surface-sunken);
   }
 
   .rogym-upcoming-session:hover {
-    background: #42e09e0a;
+    background: var(--color-action-accent-soft);
   }
 
   /* --- Trainer calendar: today column highlight --- */
   .rogym-today-col {
-    outline: 2px solid var(--rogym-border-teal-hover);
+    outline: 2px solid var(--color-line-focus);
     outline-offset: -2px;
   }
 
   .rogym-today-col__header {
-    color: var(--rogym-teal);
-    border-bottom-color: var(--rogym-border-teal-dim);
+    color: var(--color-action-accent);
+    border-bottom-color: var(--color-line-accent-subtle);
   }
 
   /* Inline "Hôm nay" pill used in day header and session cards */
@@ -152,8 +163,8 @@
     align-items: center;
     border-radius: 9999px;
     padding: 1px 8px;
-    background: var(--rogym-teal);
-    color: #001a0e;
+    background: var(--color-action-accent);
+    color: var(--color-status-success-on-solid);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -169,12 +180,12 @@
 
   /* Session card that belongs to today */
   .rogym-calendar-session.is-today {
-    border: 1px solid var(--rogym-border-teal-dim);
-    background: #42e09e0f;
+    border: 1px solid var(--color-line-accent-subtle);
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-calendar-session.is-today:hover {
-    background: #42e09e1a;
+    background: var(--color-action-accent-soft);
   }
 
   /* --- Trainer dashboard: today's schedule row --- */
@@ -184,16 +195,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    border: 1px solid var(--rogym-border-subtle);
+    border: 1px solid var(--color-line-subtle);
     border-radius: 0.75rem;
     padding: 1rem;
-    background: #ffffff06;
+    background: var(--color-surface-card);
     transition: background 200ms ease;
   }
 
   .rogym-session-row.is-today {
-    border-color: var(--rogym-border-teal-dim);
-    background: #42e09e0a;
+    border-color: var(--color-line-accent-subtle);
+    background: var(--color-action-accent-soft);
   }
 
   /* Small action buttons inside session rows (Start / Complete) */
@@ -218,32 +229,32 @@
   }
 
   .rogym-inline-action--start {
-    border-color: #f2ca5059;
-    background: #1c190d;
-    color: #f2ca50;
+    border-color: var(--color-status-warning-border);
+    background: var(--color-status-warning-surface);
+    color: var(--color-status-warning-fg);
   }
 
   .rogym-inline-action--start:not(:disabled):hover {
-    background: #f2ca5029;
+    background: var(--color-status-warning-bg);
   }
 
   .rogym-inline-action--complete {
-    border-color: var(--rogym-border-teal-dim);
-    background: #06c3841a;
-    color: var(--rogym-teal);
+    border-color: var(--color-status-success-border);
+    background: var(--color-status-success-surface);
+    color: var(--color-status-success-fg);
   }
 
   .rogym-inline-action--complete:not(:disabled):hover {
-    background: #06c38433;
+    background: var(--color-status-success-bg);
   }
 
   .rogym-inline-action--danger {
-    border-color: #ef444459;
-    background: #1c0f12;
-    color: #fca5a5;
+    border-color: var(--color-status-danger-border);
+    background: var(--color-status-danger-surface);
+    color: var(--color-status-danger-fg);
   }
 
   .rogym-inline-action--danger:not(:disabled):hover {
-    background: #ef444429;
+    background: var(--color-status-danger-bg);
   }
 }

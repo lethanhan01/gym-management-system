@@ -67,13 +67,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                 disabled: disabled || loading,
                 switchSize: effectiveSize,
               }),
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rogym-teal)]/50'
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-action-accent/50'
             )}
             aria-hidden="true"
           >
             <div
               className={cn(
-                'rounded-full bg-white transition-transform duration-200 flex items-center justify-center',
+                'rounded-full bg-fg-on-solid transition-transform duration-200 flex items-center justify-center',
                 isSm
                   ? 'h-4 w-4 translate-y-0.5 translate-x-0.5'
                   : isLg
@@ -81,14 +81,14 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                   : 'h-5 w-5 translate-y-0.5 translate-x-0.5',
                 checked &&
                   (isSm
-                    ? 'translate-x-4.5 bg-[var(--rogym-bg-base)]'
+                    ? 'translate-x-4.5 bg-surface-base'
                     : isLg
-                    ? 'translate-x-6.5 bg-[var(--rogym-bg-base)]'
-                    : 'translate-x-5.5 bg-[var(--rogym-bg-base)]')
+                    ? 'translate-x-6.5 bg-surface-base'
+                    : 'translate-x-5.5 bg-surface-base')
               )}
             >
               {loading && (
-                <span className="h-2.5 w-2.5 animate-spin rounded-full border border-current border-t-transparent text-emerald-800" />
+                <span className="h-2.5 w-2.5 animate-spin rounded-full border border-current border-t-transparent text-action-primary" />
               )}
             </div>
           </div>
@@ -97,12 +97,12 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         {(label || description) && (
           <div className="flex flex-col select-none">
             {label && (
-              <span className="text-sm font-medium text-white group-hover:text-white/90 transition-colors">
+              <span className="text-sm font-medium text-fg-primary group-hover:text-fg-secondary transition-colors">
                 {label}
               </span>
             )}
             {description && (
-              <span className="text-xs rogym-text-dim mt-0.5">{description}</span>
+              <span className="text-xs text-fg-dim mt-0.5">{description}</span>
             )}
           </div>
         )}

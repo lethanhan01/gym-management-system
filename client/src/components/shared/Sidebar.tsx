@@ -76,13 +76,13 @@ function NavItems({ sections, expanded }: Readonly<{ sections: NavSection[]; exp
                     const active = hasChildren ? groupActive : isActive
                     return `rogym-sidebar__nav-link rogym-sweep flex items-center py-2.5 rounded-xl text-sm font-medium ${
                       expanded ? 'px-3' : 'justify-center px-0'
-                    } ${active ? 'bg-[var(--rogym-green)]/15 text-[var(--rogym-teal)]' : 'text-[var(--rogym-text-secondary)] hover:text-white'}`
+                    } ${active ? 'bg-action-accent-soft text-action-accent font-semibold' : 'text-fg-secondary hover:text-fg-primary'}`
                   }}
                 >
                   <span className="shrink-0 relative">
                     {item.icon}
                     {!expanded && Boolean(item.badge) && (
-                      <span className="absolute -top-1 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                      <span className="absolute -top-1 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid">
                         {Number(item.badge) > 99 ? '99+' : item.badge}
                       </span>
                     )}
@@ -90,7 +90,7 @@ function NavItems({ sections, expanded }: Readonly<{ sections: NavSection[]; exp
                   <span className="rogym-sidebar__label flex-1 flex items-center justify-between">
                     <span>{item.label}</span>
                     {expanded && Boolean(item.badge) && (
-                      <span className="ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">
+                      <span className="ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1.5 text-[10px] font-bold text-fg-on-solid">
                         {Number(item.badge) > 99 ? '99+' : item.badge}
                       </span>
                     )}
@@ -107,19 +107,14 @@ function NavItems({ sections, expanded }: Readonly<{ sections: NavSection[]; exp
                           to={child.to}
                           end
                           className={({ isActive }) =>
-                            [
-                              `rogym-sweep flex items-center rounded-lg text-xs font-medium px-3 ${
-                                isActive
-                                  ? 'text-[var(--rogym-teal)] bg-[var(--rogym-green)]/10'
-                                  : 'text-[var(--rogym-text-secondary)] hover:text-white'
-                              }`,
-                              'rogym-sx-8bbf0968',
-                            ]
-                              .filter(Boolean)
-                              .join(' ')
+                            `rogym-sweep flex h-8 items-center rounded-lg px-3 text-xs font-medium ${
+                              isActive
+                                ? 'bg-action-accent-soft text-action-accent font-semibold'
+                                : 'text-fg-secondary hover:text-fg-primary'
+                            }`
                           }
                         >
-                          <span className="rogym-sx-287036c1" />
+                          <span className="mr-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-60" />
                           {child.label}
                         </NavLink>
                       ))}
@@ -433,12 +428,12 @@ export default function Sidebar({
 
       {/* Owner mode switch */}
       {role === 'owner' && (
-        <div className="px-2 pt-1 rogym-sx-c2bafe49">
+        <div className="shrink-0 px-2 pt-1">
           {isOwnerInStaffMode ? (
             <button
               onClick={() => navigate('/owner')}
               title={!expanded ? tOwner('nav.modeBack') : undefined}
-              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-primary/20 text-xs font-medium text-[var(--rogym-teal)]"
+              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-line-accent-subtle text-xs font-medium text-action-accent"
             >
               <ArrowLeft size={14} className="shrink-0" />
               <span className="rogym-sidebar__mode-label">{tOwner('nav.modeBack')}</span>
@@ -447,7 +442,7 @@ export default function Sidebar({
             <button
               onClick={() => navigate('/staff')}
               title={!expanded ? tOwner('nav.modeOperation') : undefined}
-              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-white/10 text-xs font-medium text-[var(--rogym-text-secondary)]"
+              className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-line-subtle text-xs font-medium text-fg-secondary"
             >
               <Settings size={14} className="shrink-0" />
               <span className="rogym-sidebar__mode-label">{tOwner('nav.modeOperation')}</span>

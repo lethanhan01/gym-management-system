@@ -219,8 +219,8 @@ export function DatePickerInput({
             placeholder={placeholder}
             className={cn(
               'rogym-input pr-10',
-              !displayText && 'placeholder:text-white/20',
-              error && 'border-red-500/80 focus:border-red-400 focus:ring-1 focus:ring-red-400/30'
+              !displayText && 'placeholder:text-fg-disabled',
+              error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border'
             )}
           />
           <button
@@ -228,7 +228,7 @@ export function DatePickerInput({
             tabIndex={-1}
             disabled={disabled}
             onClick={() => setOpen(!open)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rogym-text-muted hover:text-white transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg-primary transition-colors"
             aria-label={t('datePicker.open')}
           >
             <Calendar size={16} className="shrink-0" />
@@ -283,21 +283,21 @@ export function DatePickerInput({
               dropdown_year: 'rogym-date-picker__dropdown is-year',
               table: 'w-full border-collapse',
               head_row: 'flex',
-              head_cell: 'rogym-text-muted w-8 text-center text-xs font-normal pb-0.5',
+              head_cell: 'text-fg-muted w-8 text-center text-xs font-normal pb-0.5',
               row: 'flex w-full mt-0.5',
               cell: 'h-8 w-8 text-center text-sm relative',
               day: cn(
                 'h-8 w-8 p-0 font-normal rounded-lg',
-                'rogym-text-secondary',
+                'text-fg-secondary',
                 'hover:bg-[var(--rogym-green)] hover:rogym-text-green-dark',
                 'transition-colors'
               ),
               day_selected: cn(
-                'bg-[var(--rogym-green)] rogym-text-green-dark',
+                'bg-action-primary rogym-text-green-dark',
                 'font-semibold',
                 'hover:bg-[var(--rogym-green-hover)]'
               ),
-              day_today: 'border border-[var(--rogym-teal)] rogym-text-accent font-semibold',
+              day_today: 'border border-action-accent rogym-text-accent font-semibold',
               day_outside: 'text-white/20',
               day_disabled: 'text-white/15 cursor-not-allowed',
               day_hidden: 'invisible',

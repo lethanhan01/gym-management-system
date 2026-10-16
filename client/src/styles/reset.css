@@ -55,19 +55,19 @@
   }
 
   ::selection {
-    background: #42e09e4d;
-    color: var(--rogym-text-primary);
+    background: var(--color-action-accent-soft);
+    color: var(--color-fg-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--rogym-teal);
+    outline: 2px solid var(--color-action-accent);
     outline-offset: 3px;
   }
 
   /* Global scrollbar — thin green. Override per-container với .app-scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--rogym-border-teal-hover) var(--rogym-bg-deep);
+    scrollbar-color: var(--color-line-accent-hover) var(--color-surface-sunken);
   }
 
   ::-webkit-scrollbar {
@@ -76,15 +76,15 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--rogym-bg-deep);
+    background: var(--color-surface-sunken);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--rogym-border-teal-hover);
+    background: var(--color-line-accent-hover);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--rogym-teal);
+    background: var(--color-action-accent);
   }
 }

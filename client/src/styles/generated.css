@@ -28,7 +28,6 @@
   .rogym-sx-07caf3f9 { background: none; border: none; color: #ffffff33; cursor: pointer; flex-shrink: 0; padding: 4px; }
   .rogym-sx-0881c59b { background: #ffffff14; }
   .rogym-sx-08918853 { margin: 0 auto; max-width: 960px; padding: 0 24px 64px; }
-  .rogym-sx-09581911 { align-items: center; background: #06c384; border-radius: 50%; color: #00492f; display: flex; flex-shrink: 0; font-family: 'Be Vietnam Pro',sans-serif; font-size: 15px; font-weight: 700; height: 36px; justify-content: center; width: 36px; }
   .rogym-sx-0a282bee { color: var(--rogym-green); }
   .rogym-sx-0a664e64 { color: #ffffff66; font-family: 'Be Vietnam Pro',sans-serif; font-size: 14px; line-height: 1.5; }
   .rogym-sx-0ac692a1 { color: #ffffff40; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; }
@@ -63,14 +62,12 @@
   .rogym-sx-25952519 { background: #0f1c16; border: 1px solid #42e09e14; }
   .rogym-sx-26e7fe5a { background: none; border: none; color: #ffffff66; cursor: pointer; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; padding: 0; }
   .rogym-sx-27af414f { filter: blur(10px) brightness(0.28) saturate(0.55); transform: scale(1.06); }
-  .rogym-sx-287036c1 { background: currentColor; border-radius: 50%; display: inline-block; flex-shrink: 0; height: 5px; margin-right: 8px; opacity: 0.6; width: 5px; }
   .rogym-sx-28816d54 { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
   .rogym-sx-28e83c22 { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 20px; letter-spacing: 0.1em; }
   .rogym-sx-28f2f99c { margin: 0 auto; max-width: 640px; }
   .rogym-sx-2a7c513c { color: #ffffff73; font-family: 'Be Vietnam Pro',sans-serif; font-size: 14px; line-height: 1.7; }
   .rogym-sx-2c8110d4 { max-width: 400px; }
   .rogym-sx-2c9ff230 { background: transparent; border: none; color: #bbcabf; cursor: pointer; padding: 4px 8px; }
-  .rogym-sx-2cd52ab9 { min-width: 0; }
   .rogym-sx-2e7dd58d { color: #06c384; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 28px; }
   .rogym-sx-2fb3205c { background: none; border: 1px solid #ef444459; border-radius: 999px; color: #ef4444; cursor: pointer; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; font-weight: 500; padding: 7px 18px; transition: all 200ms; }
   .rogym-sx-30aed1d5 { background: #42e09e1f; }
@@ -91,7 +88,6 @@
   .rogym-sx-3b31904d { color: #f87171; font-size: 13px; margin-bottom: 16px; }
   .rogym-sx-3c31803f { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 20px; letter-spacing: 0.04em; }
   .rogym-sx-3cb875af { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; }
-  .rogym-sx-3d17be38 { align-items: center; border-bottom: 1px solid #ffffff0d; display: flex; gap: 10px; padding: 14px 16px 12px; }
   .rogym-sx-3e33f998 { background: radial-gradient(ellipse 70% 70% at 50% 50%, #06c38412 0%, transparent 70%); }
   .rogym-sx-3f1e9a27 { overflow: hidden; padding: 0; }
   .rogym-sx-401e6d87 { padding: 16px 20px; }
@@ -112,7 +108,6 @@
   .rogym-sx-4c20acf6 { background: radial-gradient(ellipse 55% 55% at 50% 50%,#06c3841a 0%,transparent 70%); }
   .rogym-sx-4c894103 { color: #42e09e; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; }
   .rogym-sx-4d6285f7 { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
-  .rogym-sx-50666a57 { position: relative; }
   .rogym-sx-52a21cf8 { color: #42e09e; flex-shrink: 0; }
   .rogym-sx-5309569b { background: radial-gradient(ellipse 70% 70% at 50% 40%, #06c3841a 0%, transparent 70%); }
   .rogym-sx-53c24bf2 { background: #080e0b; font-family: 'Be Vietnam Pro',sans-serif; min-height: 100vh; }
@@ -139,7 +134,6 @@
   .rogym-sx-73cdf811 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2px; }
   .rogym-sx-7479d1c6 { color: #06c384; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; letter-spacing: 0.15em; }
   .rogym-sx-75e2c7e4 { font-family: var(--rogym-font-body); }
-  .rogym-sx-75f1302c { border-top: 1px solid #ffffff0d; padding: 6px 0; }
   .rogym-sx-7722cdfa { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 18px; letter-spacing: 0.12em; }
   .rogym-sx-780e0fa6 { color: #bbcabf; font-size: 12px; margin-bottom: 2px; }
   .rogym-sx-78d149e3 { color: #ffffff4d; font-size: 12px; text-align: center; }
@@ -155,14 +149,12 @@
   .rogym-sx-8553bf9e { border-top: 1px solid #ffffff0d; }
   .rogym-sx-8578aed4 { backdrop-filter: blur(6px); background: #000000b3; }
   .rogym-sx-85be1f38 { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 20px; }
-  .rogym-sx-87386abd { border-color: #06c384; border-top-color: transparent; }
   .rogym-sx-88714df9 { background: #0f1c16; border: 1px solid #42e09e0f; font-size: 13px; grid-template-columns: 1fr 1fr 100px 130px 90px; }
   .rogym-sx-8a118ffb { color: #ffffff59; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; line-height: 1.6; }
   .rogym-sx-8abe74be { background: #06c38422; border: 1px solid #06c38433; border-radius: 999px; color: #06c384; flex-shrink: 0; font-size: 10px; padding: 1px 6px; }
   .rogym-sx-8ae812d4 { color: #ffffff40; }
   .rogym-sx-8b0393ce { color: #ffffff59; font-family: 'Be Vietnam Pro',sans-serif; }
   .rogym-sx-8b36c264 { color: #0a0f0e; font-family: 'Be Vietnam Pro',sans-serif; font-size: 15px; }
-  .rogym-sx-8bbf0968 { height: 32px; }
   .rogym-sx-8c2d1cde { color: #bbcabf; font-size: 11px; margin-top: 1px; }
   .rogym-sx-8c53a34a { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; font-size: 15px; }
   .rogym-sx-8cd06ff5 { align-items: center; cursor: pointer; display: flex; gap: 8px; user-select: none; }
@@ -189,7 +181,6 @@
   .rogym-sx-a5d3f05c { filter: brightness(0.4) saturate(0.75); }
   .rogym-sx-a731f100 { color: #bbcabf; font-size: 13px; padding: 0 4px; }
   .rogym-sx-aa61ae66 { color: #ffffff73; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; }
-  .rogym-sx-ac999974 { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rogym-sx-ad669c58 { align-items: center; background: #ffffff08; border: 1px solid #ffffff14; border-radius: 12px; display: flex; gap: 10px; padding: 12px 14px; }
   .rogym-sx-add1c712 { color: #8ab89c; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; line-height: 1.55; }
   .rogym-sx-ae19996e { background: #ffffff14; flex: 1; height: 1px; }
@@ -206,13 +197,11 @@
   .rogym-sx-c16b1e4e { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 36px; margin-bottom: 8px; margin-top: 24px; }
   .rogym-sx-c2117916 { background: none; border: none; color: #bbcabf; cursor: pointer; }
   .rogym-sx-c255490f { background: linear-gradient(0deg,#080e0bb3 0%,transparent 50%); }
-  .rogym-sx-c2bafe49 { flex-shrink: 0; }
   .rogym-sx-c2dae0e2 { background: #06c38418; border: 1px solid #06c38433; color: #42e09e; }
   .rogym-sx-c2ff5e7f { color: #bbcabf; font-size: 13px; }
   .rogym-sx-c3b5e656 { background: #06c38418; border: 1px solid #06c38433; height: 72px; width: 72px; }
   .rogym-sx-c3c1e2cb { background: #42e09e; }
   .rogym-sx-c72a6bf5 { color: #ffffff8c; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; font-weight: 500; }
-  .rogym-sx-ca063821 { align-items: center; background: #06c384; border: none; border-radius: 999px; color: #00492f; cursor: pointer; display: flex; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; font-weight: 700; gap: 6px; letter-spacing: 0.01em; padding: 6px 14px; }
   .rogym-sx-cb421500 { background: #0f1c1699; height: 340px; }
   .rogym-sx-cbae9426 { aspect-ratio: 4/5; border-color: #0000000f; }
   .rogym-sx-ccbcbd08 { color: #ffffff40; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; line-height: 1.65; }
@@ -231,7 +220,6 @@
   .rogym-sx-dd54bdbf { align-items: center; background: none; border: none; color: #42e09e; cursor: pointer; display: flex; font-size: 13px; gap: 6px; margin-bottom: 20px; }
   .rogym-sx-dde31fe9 { color: #00000080; font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; line-height: 1.55; }
   .rogym-sx-de699e26 { border-bottom: 1px solid #ffffff0f; }
-  .rogym-sx-df676766 { padding: 6px 0; }
   .rogym-sx-df69c9fe { background: #0f1c16; border: 1px solid #42e09e1a; border-radius: 20px; padding: 28px 28px; }
   .rogym-sx-e07a83ed { color: #42e09e; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; }
   .rogym-sx-e122cbce { backdrop-filter: blur(12px); background: #0a1710; border-top: 1px solid #42e09e26; }
@@ -243,7 +231,6 @@
   .rogym-sx-ed519d00 { color: #4a7060; }
   .rogym-sx-ee3d55bf { flex: 1; }
   .rogym-sx-f03babc1 { background: #ffffff14; border-radius: 999px; height: 8px; overflow: hidden; }
-  .rogym-sx-f10cbe0f { animation: dropdown-in 180ms cubic-bezier(0.4,0,0.2,1); backdrop-filter: blur(20px); background: #0f1c16; border: 1px solid #42e09e14; border-radius: 16px; box-shadow: 0 8px 32px #00000066; min-width: 220px; overflow: hidden; position: absolute; right: 0; top: calc(100% + 8px); -webkit-backdrop-filter: blur(20px); }
   .rogym-sx-f1d39d6f { background: #42e09e; color: #080e0b; font-family: 'Be Vietnam Pro',sans-serif; letter-spacing: 0.15em; }
   .rogym-sx-f1ead95f { background: linear-gradient(135deg, #0a1f17 0%, #0f2a1e 100%); border-color: #06c38440; box-shadow: 0 0 40px #06c3840f; }
   .rogym-sx-f27dac31 { color: #42e09e; }
@@ -251,7 +238,6 @@
   .rogym-sx-f326e6e8 { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 32px; letter-spacing: 0.15em; text-shadow: 0 2px 16px #06c38459; }
   .rogym-sx-f40d0e9c { height: 84px; transform: translateY(-50%); }
   .rogym-sx-f419f934 { color: #ffffff33; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; }
-  .rogym-sx-f57809e3 { color: #ffffff59; font-family: 'Be Vietnam Pro',sans-serif; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rogym-sx-f6d7ded8 { color: #ffffff; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 24px; letter-spacing: 0.15em; }
   .rogym-sx-f7b2327a { color: #0a0f0e; font-family: 'Anton','Noto Sans JP',sans-serif; font-size: 26px; line-height: 1.25; letter-spacing: 0.025em; }
   .rogym-sx-f917938c { color: #ffffff; font-family: 'Be Vietnam Pro',sans-serif; }

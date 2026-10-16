@@ -36,11 +36,11 @@ export function ConfirmDialog({
   const effectiveCancelLabel = cancelLabel ?? t('button.cancel', 'Hủy')
 
   const defaultIcon = isDanger ? (
-    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-status-danger-bg text-status-danger-fg">
       <AlertTriangle size={24} />
     </div>
   ) : (
-    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-[var(--rogym-teal)]">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-action-accent-soft text-action-accent">
       <Info size={24} />
     </div>
   )
@@ -69,7 +69,7 @@ export function ConfirmDialog({
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
         {icon ?? defaultIcon}
         <div className="space-y-1">
-          <div className="text-sm leading-relaxed rogym-text-secondary">{description}</div>
+          <div className="text-sm leading-relaxed text-fg-secondary">{description}</div>
         </div>
       </div>
     </Modal>

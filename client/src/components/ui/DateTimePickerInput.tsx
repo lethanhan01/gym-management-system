@@ -149,13 +149,13 @@ export function DateTimePickerInput({
           aria-label={ariaLabel}
           className={cn(
             'rogym-input flex items-center justify-between gap-2 text-left',
-            !displayValue && 'text-white/20',
-            error && 'border-red-500/80 focus:border-red-400 focus:ring-1 focus:ring-red-400/30',
+            !displayValue && 'text-fg-disabled',
+            error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border',
             className
           )}
         >
           <span>{displayValue || effectivePlaceholder}</span>
-          <Calendar size={16} className="shrink-0 rogym-text-muted" />
+          <Calendar size={16} className="shrink-0 text-fg-muted" />
         </button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -205,36 +205,36 @@ export function DateTimePickerInput({
               dropdown_year: 'rogym-date-picker__dropdown is-year',
               table: 'w-full border-collapse',
               head_row: 'flex',
-              head_cell: 'rogym-text-muted w-8 text-center text-xs font-normal pb-0.5',
+              head_cell: 'text-fg-muted w-8 text-center text-xs font-normal pb-0.5',
               row: 'flex w-full mt-0.5',
               cell: 'h-8 w-8 text-center text-sm relative',
               day: cn(
                 'h-8 w-8 p-0 font-normal rounded-lg',
-                'rogym-text-secondary',
-                'hover:bg-[var(--rogym-green)] hover:rogym-text-green-dark',
+                'text-fg-secondary',
+                'hover:bg-action-primary hover:text-action-primary-fg',
                 'transition-colors'
               ),
               day_selected: cn(
-                'bg-[var(--rogym-green)] rogym-text-green-dark',
+                'bg-action-primary text-action-primary-fg',
                 'font-semibold',
-                'hover:bg-[var(--rogym-green-hover)]'
+                'hover:bg-action-primary-hover'
               ),
-              day_today: 'border border-[var(--rogym-teal)] rogym-text-accent font-semibold',
-              day_outside: 'text-white/20',
-              day_disabled: 'text-white/15 cursor-not-allowed',
+              day_today: 'border border-action-accent text-action-accent font-semibold',
+              day_outside: 'text-fg-disabled',
+              day_disabled: 'text-fg-disabled/60 cursor-not-allowed',
               day_hidden: 'invisible',
             }}
           />
 
           {/* Time picker */}
-          <div className="mt-2 border-t border-white/10 pt-3">
+          <div className="mt-2 border-t border-line-subtle pt-3">
             <div className="mb-2 flex items-center gap-1.5">
-              <Clock3 size={13} className="rogym-text-muted" />
-              <span className="text-xs font-medium rogym-text-secondary">
+              <Clock3 size={13} className="text-fg-muted" />
+              <span className="text-xs font-medium text-fg-secondary">
                 {t('datePicker.time')}
               </span>
               {selectedHour !== undefined && (
-                <span className="ml-auto font-mono text-sm font-semibold rogym-text-accent">
+                <span className="ml-auto font-mono text-sm font-semibold text-action-accent">
                   {pad(selectedHour)}:{pad(selectedMinute ?? 0)}
                 </span>
               )}
@@ -251,7 +251,7 @@ export function DateTimePickerInput({
                 className="rogym-input w-16 text-center font-mono"
                 placeholder="HH"
               />
-              <span className="text-base font-bold rogym-text-muted">:</span>
+              <span className="text-base font-bold text-fg-muted">:</span>
               <input
                 type="number"
                 min={0}

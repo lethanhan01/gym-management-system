@@ -164,9 +164,9 @@ export interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const ITEM_VARIANT_CLASSES: Record<AccordionVariant, string> = {
-  card: 'rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] overflow-hidden transition-all duration-200 shadow-xs',
-  separated: 'rounded-xl border border-white/10 bg-black/20 overflow-hidden transition-all duration-200',
-  flush: 'border-b border-white/10 transition-all duration-200 first:border-t',
+  card: 'rounded-2xl border border-line-accent-subtle bg-surface-card overflow-hidden transition-all duration-200 shadow-xs',
+  separated: 'rounded-xl border border-line-subtle bg-surface-sunken overflow-hidden transition-all duration-200',
+  flush: 'border-b border-line-subtle transition-all duration-200 first:border-t',
 }
 
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
@@ -269,13 +269,13 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          'flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left font-semibold text-white transition-all hover:bg-white/[0.03] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] select-none',
+          'flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left font-semibold text-fg-primary transition-all hover:bg-surface-card-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-action-primary select-none',
           className
         )}
         {...props}
       >
         <div className="flex items-center gap-3 min-w-0">
-          {leftIcon && <span className="shrink-0 text-[var(--rogym-tone,var(--rogym-green))]">{leftIcon}</span>}
+          {leftIcon && <span className="shrink-0 text-action-primary">{leftIcon}</span>}
           <span className="truncate">{children}</span>
           {badge && <span className="shrink-0">{badge}</span>}
         </div>
@@ -284,8 +284,8 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           <ChevronDown
             size={18}
             className={cn(
-              'shrink-0 text-[var(--rogym-text-dim)] transition-transform duration-200',
-              isOpen && 'rotate-180 text-[var(--rogym-tone,var(--rogym-green))]'
+              'shrink-0 text-fg-dim transition-transform duration-200',
+              isOpen && 'rotate-180 text-action-primary'
             )}
           />
         )}
@@ -314,7 +314,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         id={panelId}
         aria-labelledby={headerId}
         className={cn(
-          'px-4 sm:px-5 pb-4 pt-1 text-sm text-[var(--rogym-text-secondary)] border-t border-white/5 animate-in fade-in-50 duration-200 leading-relaxed',
+          'px-4 sm:px-5 pb-4 pt-1 text-sm text-fg-secondary border-t border-line-subtle animate-in fade-in-50 duration-200 leading-relaxed',
           className
         )}
         {...props}

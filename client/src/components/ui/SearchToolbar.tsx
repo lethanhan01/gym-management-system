@@ -113,7 +113,7 @@ export const SearchToolbar = forwardRef<HTMLInputElement, SearchToolbarProps>(
     return (
       <div
         className={cn(
-          'rogym-card rogym-card--compact rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] p-4',
+          'rogym-card rogym-card--compact rounded-2xl border border-line-accent-subtle bg-surface-card p-4',
           variant === 'compact' && 'p-3.5',
           layoutClasses[layout],
           className

@@ -65,7 +65,7 @@ export function Select({
         id={id}
         className={cn(
           'rogym-select',
-          error && 'border-red-500/80 focus:border-red-400 focus:ring-1 focus:ring-red-400/30',
+          error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border',
           className
         )}
         aria-label={ariaLabel}

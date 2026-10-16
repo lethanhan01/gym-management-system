@@ -61,13 +61,13 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             let nodeStyle = ''
             if (isCompleted) {
               nodeStyle =
-                'bg-[var(--rogym-tone,var(--rogym-green))] text-black border-[var(--rogym-tone,var(--rogym-green))] shadow-[var(--rogym-shadow-tone-sm)]'
+                'bg-action-primary text-action-primary-fg border-action-primary shadow-xs'
             } else if (isCurrent) {
               nodeStyle =
-                'bg-black/60 border-2 border-[var(--rogym-tone,var(--rogym-green))] text-[var(--rogym-tone,var(--rogym-green))] shadow-[var(--rogym-shadow-tone-md)]'
+                'bg-surface-base border-2 border-action-primary text-action-primary shadow-sm'
             } else {
               nodeStyle =
-                'bg-[var(--rogym-bg-card-darker)] border border-white/15 text-[var(--rogym-text-dim)]'
+                'bg-surface-card border border-line-subtle text-fg-dim'
             }
 
             return (
@@ -77,7 +77,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   <div
                     className={cn(
                       'absolute left-[17px] sm:left-[21px] top-9 -bottom-6 w-0.5 transition-colors duration-300',
-                      idx < activeStep ? 'bg-[var(--rogym-tone,var(--rogym-green))]' : 'bg-white/10'
+                      idx < activeStep ? 'bg-action-primary' : 'bg-line-subtle'
                     )}
                   />
                 )}
@@ -112,16 +112,16 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                         'font-semibold transition-colors',
                         cfg.textTitle,
                         isCurrent
-                          ? 'text-white'
+                          ? 'text-fg-primary'
                           : isCompleted
-                          ? 'text-white/90'
-                          : 'text-[var(--rogym-text-dim)]'
+                          ? 'text-fg-primary'
+                          : 'text-fg-dim'
                       )}
                     >
                       {step.title}
                     </span>
                     {step.optional && (
-                      <span className="text-[11px] text-[var(--rogym-text-dim)]">
+                      <span className="text-[11px] text-fg-dim">
                         (Tùy chọn)
                       </span>
                     )}
@@ -129,7 +129,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   {step.description && (
                     <p
                       className={cn(
-                        'mt-0.5 text-[var(--rogym-text-dim)] leading-relaxed',
+                        'mt-0.5 text-fg-dim leading-relaxed',
                         cfg.textDesc
                       )}
                     >
@@ -157,13 +157,13 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             let nodeStyle = ''
             if (isCompleted) {
               nodeStyle =
-                'bg-[var(--rogym-tone,var(--rogym-green))] text-black border-[var(--rogym-tone,var(--rogym-green))] shadow-[var(--rogym-shadow-tone-sm)]'
+                'bg-action-primary text-action-primary-fg border-action-primary shadow-xs'
             } else if (isCurrent) {
               nodeStyle =
-                'bg-black/60 border-2 border-[var(--rogym-tone,var(--rogym-green))] text-[var(--rogym-tone,var(--rogym-green))] shadow-[var(--rogym-shadow-tone-md)]'
+                'bg-surface-base border-2 border-action-primary text-action-primary shadow-sm'
             } else {
               nodeStyle =
-                'bg-[var(--rogym-bg-card-darker)] border border-white/15 text-[var(--rogym-text-dim)]'
+                'bg-surface-card border border-line-subtle text-fg-dim'
             }
 
             return (
@@ -197,10 +197,10 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                       'mt-2 font-semibold transition-colors truncate max-w-[120px] sm:max-w-[160px]',
                       cfg.textTitle,
                       isCurrent
-                        ? 'text-white'
+                        ? 'text-fg-primary'
                         : isCompleted
-                        ? 'text-white/90'
-                        : 'text-[var(--rogym-text-dim)]'
+                        ? 'text-fg-primary'
+                        : 'text-fg-dim'
                     )}
                   >
                     {step.title}
@@ -208,7 +208,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   {step.description && (
                     <span
                       className={cn(
-                        'hidden sm:block mt-0.5 text-[var(--rogym-text-dim)] truncate max-w-[140px]',
+                        'hidden sm:block mt-0.5 text-fg-dim truncate max-w-[140px]',
                         cfg.textDesc
                       )}
                     >
@@ -222,7 +222,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   <div
                     className={cn(
                       'flex-1 h-0.5 mx-2 sm:mx-4 -mt-6 sm:-mt-8 transition-colors duration-300',
-                      idx < activeStep ? 'bg-[var(--rogym-tone,var(--rogym-green))]' : 'bg-white/10'
+                      idx < activeStep ? 'bg-action-primary' : 'bg-line-subtle'
                     )}
                   />
                 )}

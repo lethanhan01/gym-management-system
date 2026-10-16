@@ -95,7 +95,7 @@ export function ResponsiveTable<T>({
                     key={key}
                     onClick={() => onRowClick?.(item)}
                     className={cn(
-                      'bg-[var(--rogym-bg-card)]',
+                      'bg-surface-card',
                       onRowClick && 'cursor-pointer'
                     )}
                   >
@@ -138,9 +138,9 @@ export function ResponsiveTable<T>({
                 {columns.map((col) => (
                   <div
                     key={`${key}-${col.key}`}
-                    className="flex items-start justify-between gap-2 border-b border-white/5 pb-2 last:border-0 last:pb-0"
+                    className="flex items-start justify-between gap-2 border-b border-line-subtle pb-2 last:border-0 last:pb-0"
                   >
-                    <span className="text-xs font-medium rogym-text-dim">{col.header}</span>
+                    <span className="text-xs font-medium text-fg-dim">{col.header}</span>
                     <div className="text-right text-sm">
                       {col.render ? col.render(item, index) : (item as Record<string, unknown>)[col.key] as ReactNode}
                     </div>

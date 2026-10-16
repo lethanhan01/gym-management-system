@@ -90,7 +90,7 @@ export function FilterBar({
 
       {filterChips.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider rogym-text-dim mr-1">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-fg-dim mr-1">
             Đang lọc:
           </span>
           {filterChips.map((chip) => (

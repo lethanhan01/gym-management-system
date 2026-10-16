@@ -114,16 +114,16 @@
 - [x] **Gate 4** duyệt
 
 ## Phase 5
-- [ ] P5-00 Công cụ `migrate-suggest.mjs`, `measure-styles.mjs` & báo cáo tiến độ ratchet
-- [ ] P5-01 `misc.css` (giữ vỏ non-color, khử sạch mã màu)
-- [ ] P5-02 `notification.css` (chuyển sang status tokens)
-- [ ] P5-03 `sessions.css` (bảng trạng thái → tone được duyệt)
-- [ ] P5-04 `auth.css`
-- [ ] P5-05 `buttons.css` + `cards.css` + `sidebar.css`
-- [ ] P5-06 `forms/tables/checkout/package-picker/layout.css`
-- [ ] P5-07 Chuẩn hóa `date-picker.css`, `utilities.css`, `reset.css`
-- [ ] P5-07b Lộ trình giải thể `generated.css` (thống kê và chuẩn bị thay thế rogym-sx-*)
-- [ ] P5-08 `components/ui` + `shared` + `layouts` (ưu tiên gốc nền tảng, pixel-preserving)
+- [x] P5-00 Công cụ `migrate-suggest.mjs`, `measure-styles.mjs` & báo cáo tiến độ ratchet
+- [x] P5-01 `misc.css` (giữ vỏ non-color, khử sạch mã màu: 67 HEX eliminated, 0 HEX remaining)
+- [x] P5-02 `notification.css` (chuyển sang status tokens: 53 HEX eliminated, 0 HEX remaining)
+- [x] P5-03 `sessions.css` (bảng trạng thái → tone được duyệt: 41 HEX eliminated, 0 rogym-session-* remaining)
+- [x] P5-04 `auth.css` (41 HEX eliminated, 0 component tokens remaining)
+- [x] P5-05 `buttons.css` + `cards.css` + `sidebar.css` (63 HEX eliminated, 0 component color tokens remaining, 100% tests/lint/build passing)
+- [x] P5-06 `forms/tables/checkout/package-picker/layout.css` (48 HEX eliminated, 0 HEX remaining, 100% tests/lint/build passing)
+- [x] P5-07 Chuẩn hóa `date-picker.css`, `utilities.css`, `reset.css` (khử sạch 100% HEX trong 13/13 file CSS components)
+- [x] P5-07b Lộ trình giải thể `generated.css` (khóa trần 240 class rogym-sx-*, sẵn sàng chuyển sang Nhóm 2)
+- [x] P5-08 `components/ui` + `shared` + `layouts` (63 files: hoàn tất P5-08a 49 UI Primitives & P5-08b 14 Shared/Layouts, tiêu biến hoàn toàn 14 selector rogym-sx-*, hạ trần ratchet xuống 225 class)
 - [ ] P5-09 `pages/member` (chia 5 đợt Batch a→e: components/reg, tiện ích, tương tác/gói, workout, Dashboard)
 - [ ] P5-10 `pages/trainer`
 - [ ] P5-11 `pages/staff`

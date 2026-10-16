@@ -54,7 +54,7 @@ export function Pagination({
       )}
     >
       {showItemCount && totalItems !== undefined && (
-        <div className="text-xs rogym-text-secondary">
+        <div className="text-xs text-fg-secondary">
           {pageSize ? (
             <span>
               {t('pagination.showing', {
@@ -87,7 +87,7 @@ export function Pagination({
             if (p === 'ellipsis') {
               const ellipsisKey = idx < pageNumbers.length / 2 ? 'ellipsis-prev' : 'ellipsis-next'
               return (
-                <span key={ellipsisKey} className="px-2 text-xs rogym-text-dim select-none">
+                <span key={ellipsisKey} className="px-2 text-xs text-fg-dim select-none">
                   ...
                 </span>
               )
@@ -108,7 +108,7 @@ export function Pagination({
         </div>
 
         {/* Compact page display on mobile */}
-        <span className="px-2 text-xs rogym-text-secondary md:hidden">
+        <span className="px-2 text-xs text-fg-secondary md:hidden">
           {page} / {totalPages}
         </span>
 

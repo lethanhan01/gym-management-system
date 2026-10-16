@@ -22,7 +22,7 @@
           }
           document.documentElement.dataset.theme = resolved;
           document.documentElement.style.colorScheme = resolved;
-        } catch (_e) {
+        } catch {
           // Fallback to dark theme if localStorage or matchMedia is inaccessible (e.g. sandboxed iframe or private browsing)
           document.documentElement.dataset.theme = 'dark';
           document.documentElement.style.colorScheme = 'dark';

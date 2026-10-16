@@ -79,14 +79,14 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           config.container,
           config.spacing,
           bordered &&
-            'rounded-2xl border border-dashed border-white/10 bg-white/[0.01]',
+            'rounded-2xl border border-dashed border-line-subtle bg-surface-sunken',
           className
         )}
         {...props}
       >
         <div
           className={cn(
-            'flex items-center justify-center bg-white/[0.04] text-white/40',
+            'flex items-center justify-center bg-surface-sunken text-fg-dim',
             config.iconWrapper
           )}
         >
@@ -94,9 +94,9 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
         </div>
 
         <div className="max-w-sm space-y-1">
-          {title && <h4 className={cn('text-white', config.title)}>{title}</h4>}
+          {title && <h4 className={cn('text-fg-primary', config.title)}>{title}</h4>}
           {description && (
-            <p className={cn('rogym-text-dim leading-relaxed', config.description)}>
+            <p className={cn('text-fg-dim leading-relaxed', config.description)}>
               {description}
             </p>
           )}

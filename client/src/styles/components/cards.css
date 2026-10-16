@@ -56,7 +56,7 @@
   .rogym-mini-card:focus-within {
     border-color: var(--rogym-border-teal-hover);
     background: var(--rogym-bg-card-hover);
-    box-shadow: 0 12px 32px #00000047;
+    box-shadow: var(--shadow-glass);
   }
 
   .rogym-pricing-card {
@@ -70,7 +70,7 @@
   .rogym-pricing-card--featured {
     border-color: var(--rogym-green);
     background: var(--rogym-green);
-    box-shadow: 0 24px 60px -12px #06c38473;
+    box-shadow: var(--shadow-card);
   }
 
   .rogym-pricing-card__tier {
@@ -79,7 +79,7 @@
   }
 
   .rogym-pricing-card__price {
-    color: #ffffff;
+    color: var(--color-fg-primary);
     font-family: var(--rogym-font-display);
     font-size: 52px;
     line-height: 1;
@@ -92,19 +92,20 @@
   }
 
   .rogym-pricing-card__check {
-    background: #42e09e26;
+    background: var(--color-action-accent-soft);
     color: var(--rogym-teal);
   }
 
   .rogym-pricing-card__feature {
-    color: #e2e2e2bf;
+    color: var(--color-fg-secondary);
     font-family: var(--rogym-font-body);
     font-size: 14px;
     line-height: 1.55;
   }
 
   .rogym-pricing-card--featured .rogym-pricing-card__tier {
-    color: #00492fa6;
+    color: var(--color-action-primary-fg);
+    opacity: 0.65;
   }
 
   .rogym-pricing-card--featured .rogym-pricing-card__price {
@@ -112,16 +113,18 @@
   }
 
   .rogym-pricing-card--featured .rogym-pricing-card__unit {
-    color: #00492f8c;
+    color: var(--color-action-primary-fg);
+    opacity: 0.55;
   }
 
   .rogym-pricing-card--featured .rogym-pricing-card__check {
-    background: #00492f26;
-    color: var(--rogym-green-dark);
+    background: var(--color-action-primary-soft);
+    color: var(--color-action-primary-fg);
   }
 
   .rogym-pricing-card--featured .rogym-pricing-card__feature {
-    color: #00492fd9;
+    color: var(--color-action-primary-fg);
+    opacity: 0.85;
   }
 
   .rogym-pricing-card:not(.rogym-pricing-card--featured):hover,
@@ -131,9 +134,9 @@
   }
 
   .rogym-pricing-card:not(.rogym-pricing-card--featured) .rogym-btn--outline-white {
-    --rogym-button-sweep: #ffffff1a;
+    --rogym-button-sweep: var(--color-line-default);
     border-width: 1px;
-    border-color: #ffffff4d;
+    border-color: var(--color-line-strong);
   }
 
   .rogym-pricing-card:not(.rogym-pricing-card--featured) .rogym-btn--outline-white:hover,
@@ -186,7 +189,7 @@
 
   .rogym-media-card--dark {
     border: 1px solid var(--rogym-border-subtle);
-    box-shadow: 0 4px 16px #0000004d;
+    box-shadow: var(--shadow-glass);
     transition:
       border-color 300ms ease,
       box-shadow 350ms ease;
@@ -199,13 +202,13 @@
   }
 
   .rogym-media-card--light .rogym-media-card__frame {
-    border-color: #0000000f;
+    border-color: var(--color-line-subtle);
   }
 
   .rogym-media-card--light:hover .rogym-media-card__frame,
   .rogym-media-card--light:focus-within .rogym-media-card__frame {
     border-color: var(--rogym-teal);
-    box-shadow: 0 16px 40px #06c38426;
+    box-shadow: var(--shadow-card);
   }
 
   .rogym-photo-cover {
@@ -219,36 +222,25 @@
   .rogym-photo-overlay {
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(
-        95deg,
-        #080e0bf2 0%,
-        #080e0b8c 60%,
-        transparent 100%
-      ),
-      linear-gradient(
-        0deg,
-        #080e0bb3 0%,
-        transparent 50%
-      );
+    background: var(--rogym-gradient-photo-overlay);
   }
 
   .rogym-selectable-card,
   .rogym-severity-option {
-    border: 1px solid #ffffff1a;
+    border: 1px solid var(--color-line-default);
     background: transparent;
     color: var(--rogym-text-secondary);
   }
 
   .rogym-selectable-card.is-active {
     border: 1.5px solid var(--rogym-green);
-    background: #06c38417;
+    background: var(--color-action-primary-soft);
     color: var(--rogym-green);
   }
 
   .rogym-severity-option.is-active {
     border: 1.5px solid var(--rogym-tone);
-    background: var(--rogym-tone-bg, #42e09e17);
+    background: var(--rogym-tone-bg, var(--color-action-accent-soft));
     color: var(--rogym-tone);
   }
 
@@ -267,16 +259,16 @@
   }
 
   .rogym-plan-card.is-trainer-plan {
-    border-color: #06c38433;
+    border-color: var(--color-action-primary-soft-border);
   }
 
   .rogym-plan-source {
-    background: #42e09e17;
+    background: var(--color-action-accent-soft);
     color: var(--rogym-teal);
   }
 
   .rogym-plan-source.is-trainer-plan {
-    background: #06c38421;
+    background: var(--color-status-success-bg);
     color: var(--rogym-green);
   }
 }

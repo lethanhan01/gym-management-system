@@ -373,12 +373,12 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleToggle}
-        className={`rogym-btn--icon rogym-btn--elevated rogym-topbar__notification relative ${open ? 'text-[var(--rogym-teal)]' : ''}`}
+        className={`rogym-btn--icon rogym-btn--elevated rogym-topbar__notification relative ${open ? 'text-action-accent' : ''}`}
         aria-label={tr('notification.ariaLabel')}
       >
         <Bell size={18} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-red-500 border-2 border-[var(--rogym-bg-base)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-xs">
+          <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-status-danger-solid border-2 border-surface-base px-1.5 py-0.5 text-[10px] font-bold leading-none text-fg-on-solid shadow-xs">
             {countLabel}
           </span>
         )}

@@ -1,11 +1,11 @@
 @layer components {
   .rogym-icon-wrap {
-    background: #42e09e1f;
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-avatar-ring {
-    background: #06c3841a;
-    border: 2px solid #06c38445;
+    background: var(--color-action-primary-soft);
+    border: 2px solid var(--color-action-primary-soft-border);
   }
 
   .rogym-report-filter {
@@ -23,7 +23,7 @@
     overflow-x: auto;
     border: 1px solid var(--rogym-border-subtle);
     border-radius: 1rem;
-    background: #0f1c16cc;
+    background: var(--color-surface-card);
   }
 
   .rogym-owner-table {
@@ -58,7 +58,7 @@
   }
 
   .rogym-owner-table tbody tr:hover {
-    background: #13221885;
+    background: var(--color-surface-card-hover);
   }
 
   .rogym-owner-table .is-right {
@@ -110,7 +110,7 @@
     border-radius: 999px;
     padding: 0.25rem 0.625rem;
     color: var(--rogym-text-secondary);
-    background: #1a252099;
+    background: var(--color-surface-elevated);
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
@@ -126,7 +126,7 @@
     border: 1px solid var(--rogym-border-subtle);
     border-radius: 0.75rem;
     padding: 0.875rem 1rem;
-    background: #1a252085;
+    background: var(--color-surface-elevated);
   }
 
   .rogym-detail-item__label,

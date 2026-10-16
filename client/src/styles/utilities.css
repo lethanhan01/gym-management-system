@@ -51,7 +51,7 @@
    */
   .app-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #42e09e8c var(--rogym-bg-base);
+    scrollbar-color: var(--color-line-accent-hover) var(--color-surface-base);
   }
 
   .app-scrollbar::-webkit-scrollbar {
@@ -61,17 +61,17 @@
 
   .app-scrollbar::-webkit-scrollbar-track,
   .app-scrollbar::-webkit-scrollbar-track-piece {
-    background: var(--rogym-bg-base);
+    background: var(--color-surface-base);
   }
 
   .app-scrollbar::-webkit-scrollbar-thumb {
     border: 0;
     border-radius: 9999px;
-    background: #42e09e73;
+    background: var(--color-line-accent-hover);
   }
 
   .app-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--rogym-teal);
+    background: var(--color-action-accent);
   }
 
   .app-scrollbar::-webkit-scrollbar-button {
@@ -81,7 +81,7 @@
   }
 
   .app-scrollbar::-webkit-scrollbar-corner {
-    background: var(--rogym-bg-base);
+    background: var(--color-surface-base);
   }
 
   .rogym-font-display {

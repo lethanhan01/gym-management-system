@@ -24,9 +24,9 @@ export function OwnerDateRangeFilter({
   const { t } = useTranslation('common')
   const effectiveMaxTo = maxTo ?? todayInput()
   return (
-    <div className="flex flex-wrap items-end gap-4 rounded-2xl border border-white/5 bg-white/[0.025] p-5">
+    <div className="flex flex-wrap items-end gap-4 rounded-2xl border border-line-subtle bg-surface-sunken p-5">
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-medium rogym-text-dim">{t('dateRange.from')}</label>
+        <label className="text-xs font-medium text-fg-dim">{t('dateRange.from')}</label>
         <input
           type="date"
           value={from}
@@ -36,7 +36,7 @@ export function OwnerDateRangeFilter({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-medium rogym-text-dim">{t('dateRange.to')}</label>
+        <label className="text-xs font-medium text-fg-dim">{t('dateRange.to')}</label>
         <input
           type="date"
           value={to}

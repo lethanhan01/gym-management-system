@@ -30,6 +30,7 @@
       inset 0 1px 0 #ffffff0d;
     --shadow-tone-sm: 0 0 12px #06c38459;
     --shadow-tone-md: 0 0 15px #06c38466;
+    --shadow-warning-glow: 0 0 16px #f59e0b59;
 
     --rogym-shadow-primary: 0 8px 24px -4px #06c3844d;
     --rogym-shadow-card: 0 24px 56px -12px #06c38433;
@@ -38,6 +39,21 @@
       inset 0 1px 0 #ffffff0d;
     --rogym-shadow-tone-sm: 0 0 12px #06c38459;
     --rogym-shadow-tone-md: 0 0 15px #06c38466;
+    --rogym-shadow-warning-glow: 0 0 16px #f59e0b59;
+
+    /* Gradients */
+    --rogym-gradient-photo-overlay:
+      linear-gradient(
+        95deg,
+        #080e0bf2 0%,
+        #080e0b8c 60%,
+        transparent 100%
+      ),
+      linear-gradient(
+        0deg,
+        #080e0bb3 0%,
+        transparent 50%
+      );
 
     /* Radius Scale */
     --radius-sm: 0.375rem;

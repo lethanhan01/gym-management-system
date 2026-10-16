@@ -102,9 +102,9 @@ export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const LIST_VARIANT_CLASSES: Record<TabsVariant, string> = {
-  pills: 'flex items-center gap-1.5 p-1 bg-black/20 border border-white/5 rounded-2xl overflow-x-auto no-scrollbar',
-  segmented: 'inline-flex items-center p-1 bg-[var(--rogym-bg-card-darker)] border border-[var(--rogym-border-teal-dim)] rounded-xl overflow-x-auto no-scrollbar',
-  underline: 'flex items-center gap-6 border-b border-white/10 overflow-x-auto no-scrollbar',
+  pills: 'flex items-center gap-1.5 p-1 bg-surface-sunken border border-line-subtle rounded-2xl overflow-x-auto no-scrollbar',
+  segmented: 'inline-flex items-center p-1 bg-surface-card border border-line-accent-subtle rounded-xl overflow-x-auto no-scrollbar',
+  underline: 'flex items-center gap-6 border-b border-line-subtle overflow-x-auto no-scrollbar',
 }
 
 export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
@@ -178,16 +178,16 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
     let variantStyle = ''
     if (variant === 'pills') {
       variantStyle = isActive
-        ? 'bg-[var(--rogym-tone,var(--rogym-green))] text-black shadow-[var(--rogym-shadow-tone-md)] font-bold'
-        : 'text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/5'
+        ? 'bg-action-primary text-action-primary-fg shadow-xs font-bold'
+        : 'text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover'
     } else if (variant === 'segmented') {
       variantStyle = isActive
-        ? 'bg-[var(--rogym-tone,var(--rogym-green))]/15 text-[var(--rogym-tone,var(--rogym-green))] border border-[var(--rogym-tone,var(--rogym-green))]/30 font-bold shadow-xs'
-        : 'text-[var(--rogym-text-dim)] hover:text-white hover:bg-white/5'
+        ? 'bg-action-primary/15 text-action-primary border border-action-primary-soft-border font-bold shadow-xs'
+        : 'text-fg-dim hover:text-fg-primary hover:bg-surface-card-hover'
     } else if (variant === 'underline') {
       variantStyle = isActive
-        ? 'text-[var(--rogym-tone,var(--rogym-green))] border-b-2 border-[var(--rogym-tone,var(--rogym-green))] font-bold'
-        : 'text-[var(--rogym-text-dim)] hover:text-white border-b-2 border-transparent'
+        ? 'text-action-primary border-b-2 border-action-primary font-bold'
+        : 'text-fg-dim hover:text-fg-primary border-b-2 border-transparent'
     }
 
     const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -241,7 +241,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-tone,var(--rogym-green))] disabled:pointer-events-none disabled:opacity-40 select-none',
+          'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-action-primary disabled:pointer-events-none disabled:opacity-40 select-none',
           sizeClass,
           variantStyle,
           className
@@ -256,7 +256,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
               'inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full transition-colors',
               isActive
                 ? 'bg-black/25 text-inherit'
-                : 'bg-white/10 text-[var(--rogym-text-secondary)]'
+                : 'bg-surface-sunken text-fg-secondary'
             )}
           >
             {badge}

@@ -1,7 +1,7 @@
 @layer components {
   /* Forms */
   .rogym-field-label {
-    color: #ffffffb8;
+    color: var(--color-fg-secondary);
     font-size: 0.8125rem;
     font-weight: 500;
   }
@@ -15,7 +15,7 @@
     border-radius: 0.75rem;
     padding: 0.75rem 0.875rem;
     color: var(--rogym-text-primary);
-    background: #ffffff0f;
+    background: var(--color-surface-card);
     font-family: var(--rogym-font-body);
     font-size: 0.875rem;
     outline: none;
@@ -27,14 +27,14 @@
 
   .rogym-input::placeholder,
   .input-base::placeholder {
-    color: #ffffff33;
+    color: var(--color-fg-disabled);
   }
 
   .rogym-input:focus,
   .input-base:focus {
     border-color: var(--rogym-border-teal-focus);
-    background: #42e09e0d;
-    box-shadow: 0 0 0 3px #42e09e14;
+    background: var(--color-action-accent-soft);
+    box-shadow: 0 0 0 3px var(--color-line-accent-subtle);
   }
 
   .rogym-input:disabled,
@@ -56,7 +56,7 @@
     padding: 0.75rem 0.875rem;
     color: var(--rogym-text-primary);
     background-color: var(--rogym-bg-card);
-    box-shadow: inset 0 1px 0 #ffffff08;
+    box-shadow: var(--shadow-glass);
     font-family: var(--rogym-font-body);
     font-size: 0.875rem;
     text-align: left;
@@ -85,7 +85,7 @@
   .rogym-select[data-state="open"] {
     border-color: var(--rogym-border-teal-focus);
     background-color: var(--rogym-bg-elevated-green);
-    box-shadow: 0 0 0 3px #42e09e1a;
+    box-shadow: 0 0 0 3px var(--color-line-accent-subtle);
   }
 
   .rogym-select:disabled {
@@ -115,9 +115,7 @@
     border: 1px solid var(--rogym-border-teal-hover);
     border-radius: 1rem;
     background-color: var(--rogym-bg-elevated);
-    box-shadow:
-      0 18px 48px #00000073,
-      inset 0 1px 0 #ffffff0d;
+    box-shadow: var(--shadow-glass);
   }
 
   .rogym-select__viewport {
@@ -150,12 +148,12 @@
 
   .rogym-select__item[data-highlighted] {
     color: var(--rogym-text-primary);
-    background-color: #42e09e1f;
+    background-color: var(--color-action-accent-soft);
   }
 
   .rogym-select__item[data-state="checked"] {
     color: var(--rogym-teal);
-    background-color: #06c38424;
+    background-color: var(--color-action-primary-soft);
     font-weight: 600;
   }
 

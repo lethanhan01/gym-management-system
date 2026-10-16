@@ -36,12 +36,12 @@ const SIZE_CLASSES: Record<ProgressBarSize, string> = {
 }
 
 const TONE_CLASSES: Record<ProgressBarTone, string> = {
-  primary: 'bg-[var(--rogym-tone,var(--rogym-green))] shadow-[0_0_10px_rgba(6,195,132,0.4)]',
-  cyan: 'bg-[var(--rogym-teal)] shadow-[0_0_10px_rgba(66,224,158,0.4)]',
-  success: 'bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.4)]',
-  warning: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.4)]',
-  danger: 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.4)]',
-  purple: 'bg-purple-400 shadow-[0_0_10px_rgba(192,132,252,0.4)]',
+  primary: 'bg-action-primary shadow-[0_0_10px_rgba(6,195,132,0.4)]',
+  cyan: 'bg-action-accent shadow-[0_0_10px_rgba(66,224,158,0.4)]',
+  success: 'bg-status-success-solid shadow-[0_0_10px_rgba(52,211,153,0.4)]',
+  warning: 'bg-status-warning-solid shadow-[0_0_10px_rgba(251,191,36,0.4)]',
+  danger: 'bg-status-danger-solid shadow-[0_0_10px_rgba(239,68,68,0.4)]',
+  purple: 'bg-status-accent-solid shadow-[0_0_10px_rgba(192,132,252,0.4)]',
 }
 
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
@@ -80,7 +80,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         {hasHeader && (
           <div className="flex items-center justify-between gap-2 mb-1.5 text-xs">
             {label ? (
-              <span id={`${autoId}-label`} className="font-medium text-white/90">
+              <span id={`${autoId}-label`} className="font-medium text-fg-primary">
                 {label}
               </span>
             ) : (
@@ -89,10 +89,10 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
 
             <div className="flex items-center gap-2">
               {hint && (
-                <span className="text-[var(--rogym-text-dim)]">{hint}</span>
+                <span className="text-fg-dim">{hint}</span>
               )}
               {showValue && (
-                <span className="font-semibold text-white font-mono">{formattedValue}</span>
+                <span className="font-semibold text-fg-primary font-mono">{formattedValue}</span>
               )}
             </div>
           </div>
@@ -106,7 +106,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-label={ariaLabel}
           aria-labelledby={label ? `${autoId}-label` : undefined}
           className={cn(
-            'w-full overflow-hidden rounded-full bg-white/10 border border-white/5',
+            'w-full overflow-hidden rounded-full bg-surface-sunken border border-line-subtle',
             SIZE_CLASSES[size],
             trackClassName
           )}

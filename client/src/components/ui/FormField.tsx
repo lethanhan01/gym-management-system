@@ -74,11 +74,11 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           {label && (
             <label
               htmlFor={id}
-              className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-white/80 select-none"
+              className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-secondary select-none"
             >
               <span>{label}</span>
               {required && (
-                <span className="text-red-400 font-bold" aria-hidden="true">
+                <span className="text-status-danger-fg font-bold" aria-hidden="true">
                   *
                 </span>
               )}
@@ -91,12 +91,12 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
             <p
               id={errorId}
               role="alert"
-              className="text-xs text-red-400 font-medium animate-in fade-in duration-200"
+              className="text-xs text-status-danger-fg font-medium animate-in fade-in duration-200"
             >
               {error}
             </p>
           ) : hint ? (
-            <p id={hintId} className="text-xs rogym-text-dim">
+            <p id={hintId} className="text-xs text-fg-dim">
               {hint}
             </p>
           ) : null}

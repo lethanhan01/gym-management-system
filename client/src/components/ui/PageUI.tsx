@@ -21,12 +21,12 @@ export function PageHeader({
   actions?: ReactNode
 }>) {
   return (
-    <div className="flex flex-col gap-4 border-b border-[var(--rogym-border-section)] pb-6 md:flex-row md:items-end md:justify-between">
+    <div className="flex flex-col gap-4 border-b border-line-section pb-6 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow && <div className="rogym-eyebrow mb-2">{eyebrow}</div>}
-        <h1 className="text-2xl font-bold text-white md:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-bold text-fg-primary md:text-3xl">{title}</h1>
         {description && (
-          <p className="mt-2 max-w-2xl text-sm leading-6 rogym-text-secondary">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-fg-secondary">
             {description}
           </p>
         )}
@@ -43,7 +43,7 @@ export function PageSkeleton({ rows = 3 }: Readonly<{ rows?: number }>) {
       {Array.from({ length: rows }, (_, idx) => `page-skel-row-${idx + 1}`).map((rowKey) => (
         <div
           key={rowKey}
-          className="h-20 animate-pulse rounded-2xl border border-white/5 bg-white/5"
+          className="h-20 animate-pulse rounded-2xl border border-line-subtle bg-surface-card"
         />
       ))}
     </div>
@@ -61,12 +61,12 @@ export function PageEmptyState({
 }>) {
   return (
     <Card variant="compact" className="flex min-h-48 flex-col items-center justify-center p-8 text-center">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/5 rogym-text-dim">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-fg-dim">
         <Search size={20} />
       </div>
-      <h2 className="text-base font-semibold text-white">{title}</h2>
+      <h2 className="text-base font-semibold text-fg-primary">{title}</h2>
       {description && (
-        <p className="mt-2 max-w-md text-sm rogym-text-secondary">{description}</p>
+        <p className="mt-2 max-w-md text-sm text-fg-secondary">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </Card>
@@ -85,9 +85,9 @@ export function PageErrorState({
   const { t } = useTranslation('common')
   const effectiveRetryLabel = retryLabel ?? t('button.retry')
   return (
-    <Card variant="compact" className="flex flex-col items-start gap-4 border-red-400/20 p-5 sm:flex-row sm:items-center">
-      <AlertCircle className="shrink-0 text-red-300" size={22} />
-      <div className="min-w-0 flex-1 text-sm text-red-200">{message}</div>
+    <Card variant="compact" className="flex flex-col items-start gap-4 border-status-danger-border bg-status-danger-bg p-5 sm:flex-row sm:items-center">
+      <AlertCircle className="shrink-0 text-status-danger-fg" size={22} />
+      <div className="min-w-0 flex-1 text-sm text-status-danger-fg">{message}</div>
       {onRetry && (
         <Button
           variant="outline-white"

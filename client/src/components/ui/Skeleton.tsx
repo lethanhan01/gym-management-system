@@ -45,7 +45,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
         aria-hidden="true"
         style={inlineStyle}
         className={cn(
-          'bg-white/[0.07] border border-white/5',
+          'bg-surface-card-hover border border-line-subtle',
           ROUNDED_CLASSES[rounded],
           animated && 'animate-pulse',
           className

@@ -12,7 +12,7 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
         ref={ref}
         className={cn(
           'relative w-full overflow-auto',
-          bordered && 'rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)]',
+          bordered && 'rounded-2xl border border-line-accent-subtle bg-surface-card',
           className
         )}
         {...props}
@@ -46,7 +46,7 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, HTMLAttributes<HT
     return (
       <thead
         ref={ref}
-        className={cn('border-b border-white/5 bg-white/5 text-xs font-semibold uppercase tracking-wider rogym-text-dim', className)}
+        className={cn('border-b border-line-subtle bg-surface-sunken text-xs font-semibold uppercase tracking-wider text-fg-dim', className)}
         {...props}
       />
     )
@@ -66,7 +66,7 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, HTMLAttributes<HT
     return (
       <tfoot
         ref={ref}
-        className={cn('border-t border-white/10 bg-white/5 font-medium text-white', className)}
+        className={cn('border-t border-line-subtle bg-surface-sunken font-medium text-fg-primary', className)}
         {...props}
       />
     )
@@ -80,7 +80,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTable
       <tr
         ref={ref}
         className={cn(
-          'border-t border-white/5 transition-colors duration-150 hover:bg-white/[0.03]',
+          'border-t border-line-subtle transition-colors duration-150 hover:bg-surface-card-hover',
           className
         )}
         {...props}
@@ -96,7 +96,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLT
       <th
         ref={ref}
         className={cn(
-          'h-12 px-5 py-3.5 text-left align-middle font-medium rogym-text-dim [&:has([role=checkbox])]:pr-0',
+          'h-12 px-5 py-3.5 text-left align-middle font-medium text-fg-dim [&:has([role=checkbox])]:pr-0',
           className
         )}
         {...props}

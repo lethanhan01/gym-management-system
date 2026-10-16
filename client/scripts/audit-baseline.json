@@ -56,27 +56,24 @@
     "FORMS_LABEL_ASSOC": 1
   },
   "src/components/shared/ErrorBoundary.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 3
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/shared/NotificationBell.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_FETCH": 2,
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/shared/OwnerDateRangeFilter.tsx": {
     "FORMS_LABEL_ASSOC": 2
   },
   "src/components/shared/Sidebar.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "FILE_SIZE_LIMIT": 1
   },
   "src/components/shared/Spinner.tsx": {
-    "NO_INLINE_STYLE": 2,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_INLINE_STYLE": 2
+  },
+  "src/components/shared/Topbar.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -95,16 +92,7 @@
     "FORMS_LABEL_ASSOC": 1
   },
   "src/components/ui/Accordion.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
-  },
-  "src/components/ui/Alert.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 13
-  },
-  "src/components/ui/Avatar.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 3,
-    "NO_RAW_TAILWIND_PALETTE": 9
+    "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_MAGIC_DIMENSIONS": 1,
@@ -114,24 +102,14 @@
     "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/Card.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 8,
-    "NO_RAW_TAILWIND_PALETTE": 4
+    "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/Checkbox.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/components/ui/Chip.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 8
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Combobox.tsx": {
     "A11Y_OUTLINE_NONE": 2,
-    "NO_MAGIC_DIMENSIONS": 3,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
-  },
-  "src/components/ui/ConfirmDialog.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/components/ui/DatePickerInput.tsx": {
     "FILE_SIZE_LIMIT": 1
@@ -140,81 +118,51 @@
     "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/DropdownMenu.tsx": {
-    "A11Y_OUTLINE_NONE": 4,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "A11Y_OUTLINE_NONE": 4
   },
   "src/components/ui/FileUpload.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/FilterDropdown.tsx": {
-    "NO_MAGIC_DIMENSIONS": 6,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
-  },
-  "src/components/ui/FormField.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_MAGIC_DIMENSIONS": 6
   },
   "src/components/ui/Input.tsx": {
     "A11Y_OUTLINE_NONE": 2
   },
   "src/components/ui/Modal.tsx": {
-    "A11Y_OUTLINE_NONE": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "A11Y_OUTLINE_NONE": 1
   },
   "src/components/ui/PageUI.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Pagination.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Popover.tsx": {
-    "A11Y_OUTLINE_NONE": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "A11Y_OUTLINE_NONE": 1
   },
   "src/components/ui/ProgressBar.tsx": {
-    "NO_INLINE_STYLE": 1,
-    "NO_RAW_TAILWIND_PALETTE": 4
-  },
-  "src/components/ui/ResponsiveTable.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_INLINE_STYLE": 1
   },
   "src/components/ui/SearchInput.tsx": {
     "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/SearchToolbar.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1
   },
   "src/components/ui/Separator.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Sheet.tsx": {
-    "A11Y_OUTLINE_NONE": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 5
-  },
-  "src/components/ui/StatCard.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "A11Y_OUTLINE_NONE": 1
   },
   "src/components/ui/Stepper.tsx": {
     "NO_MAGIC_DIMENSIONS": 3,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
     "NO_UNSTABLE_KEY": 2
   },
   "src/components/ui/Switch.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 3,
-    "NO_RAW_TAILWIND_PALETTE": 2
-  },
-  "src/components/ui/Table.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Tabs.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_MAGIC_DIMENSIONS": 9,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_MAGIC_DIMENSIONS": 9
   },
   "src/components/ui/TagInput.tsx": {
     "A11Y_OUTLINE_NONE": 1,
@@ -224,8 +172,7 @@
     "NO_UNSTABLE_KEY": 1
   },
   "src/components/ui/Tooltip.tsx": {
-    "NO_MAGIC_Z_INDEX": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "NO_MAGIC_Z_INDEX": 1
   },
   "src/components/ui/VirtualDataTable.tsx": {
     "NO_INLINE_STYLE": 3
@@ -258,9 +205,7 @@
     "NO_NONSEMANTIC_TAGS": 1
   },
   "src/layouts/DashboardLayout.tsx": {
-    "NO_INLINE_STYLE": 1,
-    "NO_NONSEMANTIC_TAGS": 3,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_NONSEMANTIC_TAGS": 3
   },
   "src/lib/lazyWithRetry.ts": {
     "NO_TS_ANY": 1
@@ -743,11 +688,16 @@
     "NO_NONSEMANTIC_TAGS": 22,
     "NO_RAW_TAILWIND_PALETTE": 1
   },
+  "src/pages/trainer/profile/TrainerMainCard.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 2
+  },
+  "src/pages/trainer/profile/TrainerPreviewCard.tsx": {
+    "NO_RAW_TAILWIND_PALETTE": 3
+  },
   "src/pages/trainer/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_NONSEMANTIC_TAGS": 54,
-    "NO_RAW_TAILWIND_PALETTE": 5
+    "NO_NONSEMANTIC_TAGS": 54
   },
   "src/pages/trainer/sessions/CalendarPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -783,23 +733,14 @@
     "FORMS_LABEL_ASSOC": 1,
     "NO_NONSEMANTIC_TAGS": 15
   },
-  "src/styles/components/auth.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 9,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
-  },
   "src/styles/components/buttons.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 7,
     "NO_PRIMITIVE_IN_COMPONENT": 4
   },
   "src/styles/components/cards.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 1,
     "NO_PRIMITIVE_IN_COMPONENT": 17
   },
   "src/styles/components/checkout.css": {
     "A11Y_OUTLINE_NONE": 1
-  },
-  "src/styles/components/date-picker.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 4
   },
   "src/styles/components/forms.css": {
     "A11Y_OUTLINE_NONE": 3,
@@ -809,23 +750,13 @@
     "NO_PRIMITIVE_IN_COMPONENT": 5
   },
   "src/styles/components/misc.css": {
-    "A11Y_REDUCED_MOTION": 1,
-    "NO_COMPONENT_COLOR_TOKEN": 23,
-    "NO_PRIMITIVE_IN_COMPONENT": 4
-  },
-  "src/styles/components/notification.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 24
+    "A11Y_REDUCED_MOTION": 1
   },
   "src/styles/components/package-picker.css": {
     "A11Y_REDUCED_MOTION": 1,
     "NO_PRIMITIVE_IN_COMPONENT": 2
   },
-  "src/styles/components/sessions.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 8,
-    "NO_PRIMITIVE_IN_COMPONENT": 6
-  },
   "src/styles/components/sidebar.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 2,
     "NO_PRIMITIVE_IN_COMPONENT": 3
   },
   "src/styles/components/tables.css": {
@@ -833,11 +764,5 @@
   },
   "src/styles/generated.css": {
     "A11Y_REDUCED_MOTION": 1
-  },
-  "src/styles/third-party.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 12
-  },
-  "src/styles/tokens.css": {
-    "NO_COMPONENT_COLOR_TOKEN": 35
   }
 }

@@ -15,7 +15,7 @@ export const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <RadixDialog.Overlay
     className={cn(
-      'fixed inset-0 z-[85] bg-black/75 backdrop-blur-[2px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+      'fixed inset-0 z-[85] bg-surface-overlay/80 backdrop-blur-[2px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
       className
     )}
     {...props}
@@ -27,12 +27,12 @@ SheetOverlay.displayName = RadixDialog.Overlay.displayName
 export type SheetSide = 'top' | 'bottom' | 'left' | 'right'
 
 const sideVariants: Record<SheetSide, string> = {
-  top: 'inset-x-0 top-0 border-b border-[var(--rogym-border-teal-dim)] data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top max-h-[85vh]',
+  top: 'inset-x-0 top-0 border-b border-line-accent-subtle data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top max-h-[85vh]',
   bottom:
-    'inset-x-0 bottom-0 border-t border-[var(--rogym-border-teal-dim)] rounded-t-3xl data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom max-h-[90vh]',
-  left: 'inset-y-0 left-0 h-full w-3/4 border-r border-[var(--rogym-border-teal-dim)] data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm',
+    'inset-x-0 bottom-0 border-t border-line-accent-subtle rounded-t-3xl data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom max-h-[90vh]',
+  left: 'inset-y-0 left-0 h-full w-3/4 border-r border-line-accent-subtle data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm',
   right:
-    'inset-y-0 right-0 h-full w-full sm:w-3/4 border-l border-[var(--rogym-border-teal-dim)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-md',
+    'inset-y-0 right-0 h-full w-full sm:w-3/4 border-l border-line-accent-subtle data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-md',
 }
 
 export interface SheetContentProps
@@ -62,14 +62,14 @@ export const SheetContent = React.forwardRef<
       <RadixDialog.Content
         ref={ref}
         className={cn(
-          'fixed z-[86] flex flex-col gap-4 bg-[var(--rogym-bg-card)] p-6 text-white shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-hidden overflow-y-auto',
+          'fixed z-[86] flex flex-col gap-4 bg-surface-card p-6 text-fg-primary shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-hidden overflow-y-auto',
           sideVariants[side],
           className
         )}
         {...props}
       >
         {showHandle && (
-          <div className="mx-auto -mt-2 mb-1 h-1.5 w-12 rounded-full bg-white/20 shrink-0" />
+          <div className="mx-auto -mt-2 mb-1 h-1.5 w-12 rounded-full bg-line-default shrink-0" />
         )}
         {children}
         {showCloseButton && (
@@ -107,7 +107,7 @@ export const SheetFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 mt-auto pt-4 border-t border-white/5',
+      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 mt-auto pt-4 border-t border-line-subtle',
       className
     )}
     {...props}
@@ -121,7 +121,7 @@ export const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <RadixDialog.Title
     ref={ref}
-    className={cn('text-lg font-bold text-white', className)}
+    className={cn('text-lg font-bold text-fg-primary', className)}
     {...props}
   />
 ))
@@ -133,7 +133,7 @@ export const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <RadixDialog.Description
     ref={ref}
-    className={cn('text-xs rogym-text-dim', className)}
+    className={cn('text-xs text-fg-dim', className)}
     {...props}
   />
 ))

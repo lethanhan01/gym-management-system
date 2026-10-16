@@ -22,6 +22,7 @@
     --color-surface-elevated-accent: var(--primitive-green-950);
     --color-surface-inverse: var(--primitive-white);
     --color-surface-glass: var(--primitive-dark-bg-glass);
+    --color-surface-overlay: var(--primitive-dark-bg-overlay);
 
     /* Foregrounds (Văn bản & Biểu tượng) */
     --color-fg-primary: var(--primitive-dark-text-primary);
@@ -133,6 +134,7 @@
     --color-surface-elevated-accent: var(--primitive-green-light-bg);
     --color-surface-inverse: var(--primitive-light-text-primary);
     --color-surface-glass: var(--primitive-light-bg-glass);
+    --color-surface-overlay: var(--primitive-light-bg-overlay);
 
     /* Foregrounds Light */
     --color-fg-primary: var(--primitive-light-text-primary);

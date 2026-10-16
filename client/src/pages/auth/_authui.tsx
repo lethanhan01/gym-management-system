@@ -263,7 +263,7 @@ export function AuthShell({
         to={backTo}
         className="rogym-text-link rogym-text-link--muted absolute top-6 left-6 z-20 rogym-sx-aa61ae66"
       >
-        <ArrowLeft size={14} strokeWidth={2} className="rogym-sx-c2bafe49" />
+        <ArrowLeft size={14} strokeWidth={2} className="shrink-0" />
         <span>{label}</span>
       </Link>
 

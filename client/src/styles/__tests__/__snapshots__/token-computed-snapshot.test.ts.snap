@@ -54,6 +54,17 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rogym-error": "#ff6b6b",
     "--rogym-font-body": "'Be Vietnam Pro', sans-serif",
     "--rogym-font-display": "'Anton', sans-serif",
+    "--rogym-gradient-photo-overlay": "linear-gradient(
+        95deg,
+        #080e0bf2 0%,
+        #080e0b8c 60%,
+        transparent 100%
+      ),
+      linear-gradient(
+        0deg,
+        #080e0bb3 0%,
+        transparent 50%
+      )",
     "--rogym-green": "#06c384",
     "--rogym-green-dark": "#00492f",
     "--rogym-green-deeper": "#003d28",
@@ -67,6 +78,7 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rogym-shadow-primary": "0 8px 24px -4px #06c3844d",
     "--rogym-shadow-tone-md": "0 0 15px #06c38466",
     "--rogym-shadow-tone-sm": "0 0 12px #06c38459",
+    "--rogym-shadow-warning-glow": "0 0 16px #f59e0b59",
     "--rogym-teal": "#42e09e",
     "--rogym-teal-soft": "#42e09e1f",
     "--rogym-text-dim": "#ffffff73",
@@ -94,30 +106,6 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rogym-dashboard-padding": "16px",
     "--rogym-section-padding": "80px",
   },
-  "components/auth.css > .rogym-btn.rogym-btn-line-login,
-  .rogym-btn-line-login": {
-    "--line-brand-green": "#06c755",
-  },
-  "components/auth.css > .rogym-btn.rogym-btn-line-login:hover,
-  .rogym-btn-line-login:hover": {
-    "--line-brand-green-hover": "#05b84f",
-  },
-  "components/auth.css > .rogym-quick-role": {
-    "--rogym-role-color": "#06c384",
-    "--rogym-role-soft": "#06c38421",
-  },
-  "components/auth.css > .rogym-quick-role--member": {
-    "--rogym-role-color": "#3b82f6",
-    "--rogym-role-soft": "#3b82f621",
-  },
-  "components/auth.css > .rogym-quick-role--staff": {
-    "--rogym-role-color": "#f59e0b",
-    "--rogym-role-soft": "#f59e0b21",
-  },
-  "components/auth.css > .rogym-quick-role--trainer": {
-    "--rogym-role-color": "#8b5cf6",
-    "--rogym-role-soft": "#8b5cf621",
-  },
   "components/buttons.css > .rogym-btn,
     .btn-primary,
     .btn-secondary": {
@@ -135,10 +123,10 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--btn-radius": "0.75rem",
   },
   "components/buttons.css > .rogym-btn--danger": {
-    "--rogym-button-sweep": "#f8717129",
+    "--rogym-button-sweep": "#ef444421",
   },
   "components/buttons.css > .rogym-btn--dark": {
-    "--rogym-button-sweep": "#005a3a",
+    "--rogym-button-sweep": "#00492f",
   },
   "components/buttons.css > .rogym-btn--elevated": {
     "--rogym-button-sweep": "#06c384",
@@ -167,10 +155,10 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--btn-radius": "0.75rem",
   },
   "components/buttons.css > .rogym-btn--outline-green": {
-    "--rogym-button-sweep": "#06c38429",
+    "--rogym-button-sweep": "#06c38421",
   },
   "components/buttons.css > .rogym-btn--outline-green-light": {
-    "--rogym-button-sweep": "#06c38429",
+    "--rogym-button-sweep": "#06c38421",
   },
   "components/buttons.css > .rogym-btn--outline-white,
   .btn-secondary": {
@@ -215,14 +203,14 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--btn-radius": "0.5rem",
   },
   "components/buttons.css > .rogym-sweep-surface": {
-    "--rogym-button-sweep": "#ffffff12",
+    "--rogym-button-sweep": "#132218",
   },
   "components/buttons.css > button:not(.rogym-text-link):not([data-no-sweep]),
   .rogym-btn,
   .rogym-sweep,
   .btn-primary,
   .btn-secondary": {
-    "--rogym-button-sweep": "#ffffff1f",
+    "--rogym-button-sweep": "#ffffff73",
   },
   "components/cards.css > .rogym-pricing-card:not(.rogym-pricing-card--featured) .rogym-btn--outline-white": {
     "--rogym-button-sweep": "#ffffff1a",
@@ -234,107 +222,58 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rdp-background-color-dark": "transparent",
   },
   "components/misc.css > .rogym-tone-badge": {
-    "--rogym-tone": "#6b7280",
-    "--rogym-tone-badge-bg": "#6b728021",
-    "--rogym-tone-badge-border": "#6b728045",
+    "--rogym-tone": "#8ab89c",
   },
   "components/misc.css > [data-tone='danger'],
   [data-tone='high']": {
-    "--rogym-tone": "#ef4444",
-    "--rogym-tone-badge-bg": "#ef444421",
-    "--rogym-tone-badge-border": "#ef444445",
+    "--rogym-tone": "#ff6b6b",
   },
   "components/misc.css > [data-tone='info']": {
-    "--rogym-tone": "#3b82f6",
-    "--rogym-tone-badge-bg": "#3b82f621",
-    "--rogym-tone-badge-border": "#3b82f645",
+    "--rogym-tone": "#93c5fd",
   },
-  "components/misc.css > [data-tone='low']": {
-    "--rogym-tone": "#22c55e",
-    "--rogym-tone-badge-bg": "#22c55e21",
-    "--rogym-tone-badge-border": "#22c55e45",
+  "components/misc.css > [data-tone='neutral'],
+  [data-tone='muted'],
+  [data-tone='default']": {
+    "--rogym-tone": "#8ab89c",
   },
-  "components/misc.css > [data-tone='medium']": {
-    "--rogym-tone": "#f59e0b",
-    "--rogym-tone-badge-bg": "#f59e0b21",
-    "--rogym-tone-badge-border": "#f59e0b45",
+  "components/misc.css > [data-tone='purple'],
+  [data-tone='accent']": {
+    "--rogym-tone": "#c4b5fd",
   },
-  "components/misc.css > [data-tone='purple']": {
-    "--rogym-tone": "#8b5cf6",
-    "--rogym-tone-badge-bg": "#8b5cf621",
-    "--rogym-tone-badge-border": "#8b5cf645",
+  "components/misc.css > [data-tone='success'],
+  [data-tone='low']": {
+    "--rogym-tone": "#b6f4d7",
   },
-  "components/misc.css > [data-tone='success']": {
-    "--rogym-tone": "#06c384",
-    "--rogym-tone-badge-bg": "#06c38421",
-    "--rogym-tone-badge-border": "#06c38445",
-  },
-  "components/misc.css > [data-tone='warning']": {
-    "--rogym-tone": "#f59e0b",
-    "--rogym-tone-badge-bg": "#f59e0b21",
-    "--rogym-tone-badge-border": "#f59e0b45",
+  "components/misc.css > [data-tone='warning'],
+  [data-tone='medium']": {
+    "--rogym-tone": "#fcd34d",
   },
   "components/notification.css > .rogym-notification-toast[data-tone='error'],
-  .rogym-notification-alert[data-tone='error']": {
-    "--rogym-tone": "#ef4444",
-    "--rogym-tone-alert-bg": "#ef44441a",
-    "--rogym-tone-alert-border": "#ef44444d",
-    "--rogym-tone-bg": "#321616",
-    "--rogym-tone-border": "#ef444457",
-    "--rogym-tone-text": "#fca5a5",
+  .rogym-notification-toast[data-tone='danger'],
+  .rogym-notification-alert[data-tone='error'],
+  .rogym-notification-alert[data-tone='danger']": {
+    "--rogym-tone": "#ff6b6b",
   },
   "components/notification.css > .rogym-notification-toast[data-tone='info'],
   .rogym-notification-alert[data-tone='info']": {
-    "--rogym-tone": "#3b82f6",
-    "--rogym-tone-alert-bg": "#3b82f61a",
-    "--rogym-tone-alert-border": "#3b82f64d",
-    "--rogym-tone-bg": "#132238",
-    "--rogym-tone-border": "#3b82f657",
-    "--rogym-tone-text": "#93c5fd",
+    "--rogym-tone": "#93c5fd",
   },
   "components/notification.css > .rogym-notification-toast[data-tone='success'],
   .rogym-notification-alert[data-tone='success']": {
-    "--rogym-tone": "#42e09e",
-    "--rogym-tone-alert-bg": "#42e09e1a",
-    "--rogym-tone-alert-border": "#42e09e4d",
-    "--rogym-tone-bg": "#173527",
-    "--rogym-tone-border": "#42e09e57",
-    "--rogym-tone-text": "#b6f4d7",
+    "--rogym-tone": "#b6f4d7",
   },
   "components/notification.css > .rogym-notification-toast[data-tone='warning'],
   .rogym-notification-alert[data-tone='warning']": {
-    "--rogym-tone": "#f59e0b",
-    "--rogym-tone-alert-bg": "#f59e0b1a",
-    "--rogym-tone-alert-border": "#f59e0b4d",
-    "--rogym-tone-bg": "#332412",
-    "--rogym-tone-border": "#f59e0b57",
-    "--rogym-tone-text": "#fcd34d",
+    "--rogym-tone": "#fcd34d",
   },
   "components/notification.css > :root": {
     "--rogym-bottom-nav-height": "64px",
   },
-  "components/sessions.css > .rogym-session-status,
-  .rogym-calendar-session,
-  .rogym-session-legend": {
-    "--rogym-session-bg": "#06c38421",
-    "--rogym-session-border": "#06c38445",
-    "--rogym-session-color": "#06c384",
-  },
-  "components/sessions.css > [data-status='cancelled']": {
-    "--rogym-session-bg": "#f59e0b1a",
-    "--rogym-session-border": "#f59e0b45",
-    "--rogym-session-color": "#f59e0b",
-  },
-  "components/sessions.css > [data-status='completed']": {
-    "--rogym-session-bg": "#ffffff12",
-    "--rogym-session-border": "#ffffff45",
-    "--rogym-session-color": "#ffffff73",
-  },
   "components/sidebar.css > .rogym-dropdown-item": {
-    "--rogym-button-sweep": "#ffffff12",
+    "--rogym-button-sweep": "#132218",
   },
   "components/sidebar.css > .rogym-dropdown-item.is-danger": {
-    "--rogym-button-sweep": "#ff6b6b1a",
+    "--rogym-button-sweep": "#ef444421",
   },
 }
 `;

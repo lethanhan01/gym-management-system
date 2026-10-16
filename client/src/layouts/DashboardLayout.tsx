@@ -155,13 +155,12 @@ export default function DashboardLayout() {
       )}
       <div className="flex flex-col min-h-screen">
         {/* Mobile Header Bar */}
-        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-background/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between pointer-events-none">
+        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
           {showSidebar ? (
             <Button
               variant="icon"
               onClick={() => setIsSidebarOpen(true)}
-              className="pointer-events-auto flex items-center justify-center w-10 h-10 border border-white/10 text-white rounded-xl"
-              style={{ background: 'var(--rogym-bg-card)' }}
+              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
               aria-label="Mở menu điều hướng"
             >
               <Menu size={20} />

@@ -81,7 +81,7 @@ export function Modal({
       aria-modal="true"
       aria-labelledby="modal-title"
       tabIndex={-1}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 backdrop-blur-[2px] p-3 sm:p-4 animate-in fade-in duration-200 border-none m-0 max-w-none max-h-none w-full h-full"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-surface-overlay/80 backdrop-blur-[2px] p-3 sm:p-4 animate-in fade-in duration-200 border-none m-0 max-w-none max-h-none w-full h-full"
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose()
       }}
@@ -93,20 +93,20 @@ export function Modal({
     >
       <div
         className={cn(
-          `max-h-[92vh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-y-auto rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)] outline-hidden animate-in zoom-in-95 duration-200`,
+          `max-h-[92vh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-y-auto rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass outline-hidden animate-in zoom-in-95 duration-200`,
           contentClassName
         )}
       >
-        <div className="flex items-center justify-between border-b border-white/5 px-4 sm:px-6 py-3.5 sm:py-4">
+        <div className="flex items-center justify-between border-b border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
           <div className="min-w-0 pr-3">
-            <h2 id="modal-title" className="text-base sm:text-lg font-bold text-white truncate">
+            <h2 id="modal-title" className="text-base sm:text-lg font-bold text-fg-primary truncate">
               {title}
             </h2>
             {description && (
               typeof description === 'string' ? (
-                <p className="mt-0.5 text-xs rogym-text-dim line-clamp-2">{description}</p>
+                <p className="mt-0.5 text-xs text-fg-dim line-clamp-2">{description}</p>
               ) : (
-                <div className="mt-0.5 text-xs rogym-text-dim line-clamp-2">{description}</div>
+                <div className="mt-0.5 text-xs text-fg-dim line-clamp-2">{description}</div>
               )
             )}
           </div>
@@ -126,7 +126,7 @@ export function Modal({
         </div>
         <div className={bodyClassName ?? 'p-4 sm:p-6'}>{children}</div>
         {footer && (
-          <div className="border-t border-white/5 px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="border-t border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
             <ModalFooter>{footer}</ModalFooter>
           </div>
         )}

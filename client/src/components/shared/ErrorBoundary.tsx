@@ -90,17 +90,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         <div
           role="alert"
           aria-live="assertive"
-          className="flex min-h-[400px] w-full flex-col items-center justify-center rounded-2xl border border-red-500/20 bg-[var(--rogym-bg-card)] p-8 text-center shadow-xl"
+          className="flex min-h-[400px] w-full flex-col items-center justify-center rounded-2xl border border-status-danger-border bg-surface-card p-8 text-center shadow-glass"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10 text-red-400">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-danger-bg text-status-danger-fg">
             <AlertTriangle className="h-8 w-8" />
           </div>
 
-          <h2 className="mt-4 text-xl font-bold text-white">
+          <h2 className="mt-4 text-xl font-bold text-fg-primary">
             {this.props.fallbackTitle || 'Đã có sự cố xảy ra / An unexpected error occurred'}
           </h2>
 
-          <p className="mt-2 max-w-md text-sm text-[var(--rogym-text-secondary)]">
+          <p className="mt-2 max-w-md text-sm text-fg-secondary">
             {this.props.fallbackMessage ||
               'Đã xảy ra lỗi không mong muốn khi hiển thị nội dung này. Vui lòng thử tải lại trang.'}
           </p>
@@ -109,7 +109,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-2 text-sm font-medium text-fg-primary hover:bg-surface-card-hover transition-colors cursor-pointer"
             >
               <RefreshCw className="h-4 w-4" /> Thử tải lại / Reload
             </button>
@@ -117,7 +117,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleNavigateHome}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--rogym-teal)] px-4 py-2 text-sm font-semibold text-black hover:opacity-90 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-action-primary px-4 py-2 text-sm font-semibold text-action-primary-fg hover:bg-action-primary-hover transition-colors cursor-pointer"
             >
               <Home className="h-4 w-4" /> Về trang chủ / Home
             </button>
@@ -128,12 +128,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={() => this.setState((s) => ({ showDetails: !s.showDetails }))}
-                className="flex items-center gap-1 text-xs text-red-400 hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-xs text-status-danger-fg hover:underline cursor-pointer"
               >
                 <ChevronDown className="h-3 w-3" /> Chi tiết lỗi (Chỉ hiển thị ở chế độ DEV)
               </button>
               {this.state.showDetails && (
-                <pre className="mt-2 overflow-auto rounded-xl bg-black/60 p-4 text-xs text-red-300 font-mono border border-red-500/20 max-h-60 whitespace-pre-wrap">
+                <pre className="mt-2 max-h-60 overflow-auto rounded-xl border border-status-danger-border bg-surface-sunken p-4 font-mono text-xs text-status-danger-fg whitespace-pre-wrap">
                   {this.state.error.toString()}
                   {'\n\n'}
                   {this.state.errorInfo?.componentStack}

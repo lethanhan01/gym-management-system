@@ -41,20 +41,20 @@ const SIZE_CLASSES: Record<AvatarSize, { container: string; text: string; iconSi
 }
 
 const STATUS_COLORS: Record<AvatarStatus, string> = {
-  online: 'bg-emerald-400',
-  busy: 'bg-red-400',
-  away: 'bg-amber-400',
-  offline: 'bg-zinc-500',
+  online: 'bg-status-success-solid',
+  busy: 'bg-status-danger-solid',
+  away: 'bg-status-warning-solid',
+  offline: 'bg-fg-muted',
 }
 
 const TONE_CLASSES: Record<Exclude<AvatarTone, 'auto'>, string> = {
-  emerald: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30',
-  teal: 'bg-teal-950/80 text-[var(--rogym-tone,var(--rogym-green))] border-teal-500/30',
-  sky: 'bg-sky-950/80 text-sky-300 border-sky-500/30',
-  purple: 'bg-purple-950/80 text-purple-300 border-purple-500/30',
-  amber: 'bg-amber-950/80 text-amber-300 border-amber-500/30',
-  rose: 'bg-rose-950/80 text-rose-300 border-rose-500/30',
-  neutral: 'bg-white/5 text-[var(--rogym-text-secondary)] border-white/10',
+  emerald: 'bg-status-success-bg text-status-success-fg border-status-success-border',
+  teal: 'bg-action-accent-soft text-action-accent border-line-accent-subtle',
+  sky: 'bg-status-info-bg text-status-info-fg border-status-info-border',
+  purple: 'bg-status-accent-bg text-status-accent-fg border-status-accent-border',
+  amber: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border',
+  rose: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border',
+  neutral: 'bg-surface-sunken text-fg-secondary border-line-subtle',
 }
 
 const AUTO_TONES: Exclude<AvatarTone, 'auto'>[] = ['teal', 'emerald', 'sky', 'purple', 'amber', 'rose']
@@ -177,7 +177,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         {status && (
           <span
             className={cn(
-              'absolute bottom-0 right-0 rounded-full ring-3 ring-[var(--rogym-bg-base)]',
+              'absolute bottom-0 right-0 rounded-full ring-3 ring-surface-base',
               sizeCfg.statusSize,
               STATUS_COLORS[status]
             )}
@@ -217,14 +217,14 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
           return cloneElement(child as React.ReactElement<AvatarProps>, {
             key: childKey,
             size,
-            className: cn('ring-2 ring-[var(--rogym-bg-base)]', childProps?.className),
+            className: cn('ring-2 ring-surface-base', childProps?.className),
           })
         })}
 
         {remainingCount > 0 && (
           <div
             className={cn(
-              'relative inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--rogym-bg-elevated-green)] border border-white/10 text-white/90 font-bold ring-2 ring-[var(--rogym-bg-base)]',
+              'relative inline-flex shrink-0 items-center justify-center rounded-full bg-surface-elevated border border-line-subtle text-fg-primary font-bold ring-2 ring-surface-base',
               sizeCfg.container,
               sizeCfg.text
             )}

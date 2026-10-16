@@ -6,15 +6,15 @@ export function normalizeBadgeSize(size: BadgeSize = 'md'): BadgeSize {
 }
 
 const TONE_CLASSES: Record<NonNullable<BaseBadgeProps['tone']>, string> = {
-  success: 'border-[var(--rogym-green)]/30 bg-[var(--rogym-green)]/15 text-[var(--rogym-teal)]',
-  accent: 'border-[var(--rogym-teal)]/35 bg-[var(--rogym-teal)]/15 text-[var(--rogym-teal)]',
-  warning: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
-  danger: 'border-red-400/30 bg-red-400/10 text-red-300',
-  muted: 'border-white/10 bg-white/5 rogym-text-dim',
-  primary: 'border-[var(--rogym-green)]/40 bg-[var(--rogym-green)] text-[var(--rogym-green-dark)] font-bold',
-  outline: 'border-white/20 bg-transparent text-white',
-  info: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
-  purple: 'border-purple-400/30 bg-purple-400/10 text-purple-300',
+  success: 'border-status-success-border bg-status-success-bg text-action-accent',
+  accent: 'border-line-accent-subtle bg-action-accent-soft text-action-accent',
+  warning: 'border-status-warning-border bg-status-warning-bg text-status-warning-fg',
+  danger: 'border-status-danger-border bg-status-danger-bg text-status-danger-fg',
+  muted: 'border-line-subtle bg-surface-sunken text-fg-dim',
+  primary: 'border-action-primary-soft-border bg-action-primary text-action-primary-fg font-bold',
+  outline: 'border-line-default bg-transparent text-fg-primary',
+  info: 'border-status-info-border bg-status-info-bg text-status-info-fg',
+  purple: 'border-status-accent-border bg-status-accent-bg text-status-accent-fg',
 }
 
 const SIZE_CLASSES: Record<BadgeSize, string> = {

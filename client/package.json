@@ -33,6 +33,7 @@
     "audit:arch": "node scripts/audit-conventions.mjs --domain=architecture",
     "audit:security": "node scripts/audit-conventions.mjs --domain=security",
     "measure:styles": "node scripts/audit/measure-styles.mjs",
+    "migrate:suggest": "node scripts/audit/migrate-suggest.mjs",
     "verify:batch-1": "node scripts/verify-batch-1.mjs",
     "verify:batch-2": "node scripts/verify-batch-2.mjs --all",
     "verify:batch-3": "node scripts/verify-batch-3.mjs --all",

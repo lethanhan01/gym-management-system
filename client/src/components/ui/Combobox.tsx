@@ -132,33 +132,33 @@ export function Combobox({
             id={formField?.id}
             disabled={effectiveDisabled}
             className={cn(
-              'group flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] font-normal text-white transition-colors duration-150',
-              'hover:border-[var(--rogym-teal)]/50 hover:bg-white/[0.06]',
-              'focus:border-[var(--rogym-teal)] focus:outline-hidden focus:ring-1 focus:ring-[var(--rogym-teal)]/30',
-              'disabled:pointer-events-none disabled:opacity-40 disabled:bg-white/[0.02]',
+              'group flex w-full items-center justify-between gap-2 rounded-xl border border-line-subtle bg-surface-sunken font-normal text-fg-primary transition-colors duration-150',
+              'hover:border-line-accent-subtle hover:bg-surface-card-hover',
+              'focus:border-line-focus focus:outline-hidden focus:ring-1 focus:ring-line-focus',
+              'disabled:pointer-events-none disabled:opacity-40 disabled:bg-surface-sunken',
               hasError &&
-                'border-red-500/80 focus:border-red-400 focus:ring-1 focus:ring-red-400/30',
+                'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border',
               sizeClasses[size],
               triggerClassName
             )}
           >
             <div className="flex items-center gap-2.5 min-w-0 flex-1 text-left">
               {selectedOption?.icon && (
-                <span className="shrink-0 rogym-text-dim">{selectedOption.icon}</span>
+                <span className="shrink-0 text-fg-dim">{selectedOption.icon}</span>
               )}
               {selectedOption ? (
-                <span className="truncate text-white font-medium">
+                <span className="truncate text-fg-primary font-medium">
                   {selectedOption.label}
                 </span>
               ) : (
-                <span className="truncate rogym-text-dim">{placeholder}</span>
+                <span className="truncate text-fg-dim">{placeholder}</span>
               )}
               {selectedOption?.badge && (
                 <span className="shrink-0">{selectedOption.badge}</span>
               )}
             </div>
 
-            <div className="flex items-center gap-1 shrink-0 rogym-text-dim">
+            <div className="flex items-center gap-1 shrink-0 text-fg-dim">
               {clearable && selectedOption && !effectiveDisabled && (
                 <span
                   onClick={handleClear}
@@ -168,7 +168,7 @@ export function Combobox({
                       handleClear(e as unknown as React.MouseEvent)
                     }
                   }}
-                  className="p-0.5 rounded-md hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="p-0.5 rounded-md hover:bg-surface-card-hover hover:text-fg-primary transition-colors cursor-pointer"
                   aria-label="Xóa lựa chọn"
                 >
                   <X size={14} />
@@ -183,23 +183,23 @@ export function Combobox({
           <RadixPopover.Content
             sideOffset={6}
             align="start"
-            className="z-[95] w-[var(--radix-popover-trigger-width)] min-w-[220px] max-w-[95vw] overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] p-2 text-white shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl duration-150 animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+            className="z-[95] w-[var(--radix-popover-trigger-width)] min-w-[220px] max-w-[95vw] overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card p-2 text-fg-primary shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl duration-150 animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
           >
-            <div className="relative mb-2 flex items-center border-b border-white/10 pb-2 px-1">
-              <Search size={15} className="absolute left-2.5 rogym-text-dim" />
+            <div className="relative mb-2 flex items-center border-b border-line-subtle pb-2 px-1">
+              <Search size={15} className="absolute left-2.5 text-fg-dim" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-lg bg-white/[0.05] py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-white/30 focus:outline-hidden focus:ring-1 focus:ring-[var(--rogym-teal)]/50"
+                className="w-full rounded-lg bg-surface-sunken py-1.5 pl-8 pr-3 text-xs text-fg-primary placeholder:text-fg-disabled focus:outline-hidden focus:ring-1 focus:ring-line-focus"
               />
             </div>
 
             <div className="max-h-60 overflow-y-auto space-y-1 pr-1">
               {filteredOptions.length === 0 ? (
-                <p className="py-6 text-center text-xs rogym-text-dim">{emptyText}</p>
+                <p className="py-6 text-center text-xs text-fg-dim">{emptyText}</p>
               ) : (
                 filteredOptions.map((option) => {
                   const isSelected = option.value === effectiveValue
@@ -212,8 +212,8 @@ export function Combobox({
                       className={cn(
                         'flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition-colors',
                         isSelected
-                          ? 'bg-[var(--rogym-teal)]/15 text-[var(--rogym-teal)] font-semibold'
-                          : 'text-white/90 hover:bg-white/[0.06]',
+                          ? 'bg-action-accent/15 text-action-accent font-semibold'
+                          : 'text-fg-secondary hover:bg-surface-card-hover hover:text-fg-primary',
                         option.disabled &&
                           'pointer-events-none opacity-40 cursor-not-allowed'
                       )}
@@ -223,7 +223,7 @@ export function Combobox({
                         <div className="min-w-0 flex-1">
                           <p className="truncate">{option.label}</p>
                           {option.description && (
-                            <p className="text-[10px] rogym-text-dim truncate">
+                            <p className="text-[10px] text-fg-dim truncate">
                               {option.description}
                             </p>
                           )}
@@ -232,7 +232,7 @@ export function Combobox({
                       </div>
 
                       {isSelected && (
-                        <Check size={14} className="text-[var(--rogym-teal)] shrink-0" />
+                        <Check size={14} className="text-action-accent shrink-0" />
                       )}
                     </button>
                   )

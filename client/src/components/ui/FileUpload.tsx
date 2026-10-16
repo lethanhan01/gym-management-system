@@ -129,9 +129,9 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             onClick={() => !effectiveDisabled && inputRef.current?.click()}
             aria-label="Chọn ảnh đại diện"
             className={cn(
-              'group relative flex h-20 w-20 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-white/20 bg-white/[0.03] transition-all p-0',
-              'hover:border-[var(--rogym-teal)] hover:bg-white/[0.06]',
-              effectiveError && 'border-red-500/80',
+              'group relative flex h-20 w-20 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-line-default bg-surface-sunken transition-all p-0',
+              'hover:border-action-accent hover:bg-surface-card-hover',
+              effectiveError && 'border-status-danger-border',
               effectiveDisabled && 'pointer-events-none opacity-40'
             )}
           >
@@ -142,10 +142,10 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
                 className="h-full w-full object-cover"
               />
             ) : (
-              <ImageIcon size={24} className="rogym-text-dim group-hover:text-white" />
+              <ImageIcon size={24} className="text-fg-dim group-hover:text-fg-primary" />
             )}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
-              <UploadCloud size={20} className="text-white" />
+            <div className="absolute inset-0 flex items-center justify-center bg-surface-overlay/70 opacity-0 transition-opacity group-hover:opacity-100">
+              <UploadCloud size={20} className="text-fg-primary" />
             </div>
           </button>
 
@@ -159,9 +159,9 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             >
               Chọn ảnh đại diện
             </Button>
-            {helperText && <p className="text-xs rogym-text-dim">{helperText}</p>}
+            {helperText && <p className="text-xs text-fg-dim">{helperText}</p>}
             {effectiveError && typeof effectiveError === 'string' && (
-              <p className="text-xs text-red-400 font-medium">{effectiveError}</p>
+              <p className="text-xs text-status-danger-fg font-medium">{effectiveError}</p>
             )}
           </div>
         </div>
@@ -185,16 +185,16 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           className={cn(
-            'group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-white/[0.02] p-6 text-center transition-all duration-150',
-            'hover:border-[var(--rogym-teal)]/50 hover:bg-white/[0.04]',
-            isDragging && 'border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/[0.05] ring-2 ring-[var(--rogym-teal)]/30',
-            effectiveError && 'border-red-500/80 bg-red-500/[0.02]',
+            'group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line-default bg-surface-sunken p-6 text-center transition-all duration-150',
+            'hover:border-line-accent-subtle hover:bg-surface-card-hover',
+            isDragging && 'border-action-accent bg-action-accent-soft ring-2 ring-action-accent/30',
+            effectiveError && 'border-status-danger-border bg-status-danger-bg',
             effectiveDisabled && 'pointer-events-none opacity-40 cursor-not-allowed'
           )}
         >
           {previewUrl ? (
             <div className="relative flex flex-col items-center gap-3">
-              <div className="relative h-28 w-28 overflow-hidden rounded-xl border border-white/10 shadow-md">
+              <div className="relative h-28 w-28 overflow-hidden rounded-xl border border-line-subtle shadow-md">
                 <img
                   src={previewUrl}
                   alt="Preview"
@@ -203,7 +203,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white hover:bg-red-600 transition-colors"
+                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-surface-overlay/80 text-fg-primary hover:bg-status-danger-solid hover:text-fg-on-solid transition-colors"
                   aria-label="Xóa ảnh"
                 >
                   <X size={14} />
@@ -213,7 +213,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
                 type="button"
                 disabled={effectiveDisabled}
                 onClick={() => !effectiveDisabled && inputRef.current?.click()}
-                className="text-xs text-[var(--rogym-teal)] font-medium flex items-center gap-1 bg-transparent border-0 cursor-pointer hover:underline"
+                className="text-xs text-action-accent font-medium flex items-center gap-1 bg-transparent border-0 cursor-pointer hover:underline"
               >
                 <CheckCircle2 size={13} /> Nhấn hoặc kéo thả để thay đổi tệp
               </button>
@@ -225,12 +225,12 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
               onClick={() => !effectiveDisabled && inputRef.current?.click()}
               className="w-full flex flex-col items-center gap-2 bg-transparent border-0 cursor-pointer p-0 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] text-[var(--rogym-teal)] group-hover:scale-105 transition-transform">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-card-hover text-action-accent group-hover:scale-105 transition-transform">
                 <UploadCloud size={24} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">{placeholder}</p>
-                <p className="mt-1 text-xs rogym-text-dim">
+                <p className="text-sm font-semibold text-fg-primary">{placeholder}</p>
+                <p className="mt-1 text-xs text-fg-dim">
                   {helperText ?? `Tối đa ${maxSizeMB}MB (Hỗ trợ PNG, JPG, WEBP)`}
                 </p>
               </div>
@@ -238,8 +238,8 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
           )}
 
           {loading && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-black/75 backdrop-blur-sm p-4">
-              <span className="mb-2 text-xs font-semibold text-white">Đang tải lên...</span>
+            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-surface-overlay/80 backdrop-blur-sm p-4">
+              <span className="mb-2 text-xs font-semibold text-fg-primary">Đang tải lên...</span>
               <ProgressBar
                 value={progress ?? 50}
                 tone="primary"
@@ -250,7 +250,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
         </div>
 
         {effectiveError && typeof effectiveError === 'string' && (
-          <p className="text-xs text-red-400 font-medium">{effectiveError}</p>
+          <p className="text-xs text-status-danger-fg font-medium">{effectiveError}</p>
         )}
       </div>
     )

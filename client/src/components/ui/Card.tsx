@@ -24,23 +24,23 @@ export type CardSemanticTag = 'div' | 'article' | 'section' | 'li' | 'aside'
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
   default:
-    'rogym-card rounded-2xl md:rounded-[24px] border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-md transition-all duration-200',
+    'rogym-card rounded-2xl md:rounded-[24px] border border-line-accent-subtle bg-surface-card shadow-md transition-all duration-200',
   compact:
-    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-xs transition-all duration-200',
+    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-line-accent-subtle bg-surface-card shadow-xs transition-all duration-200',
   interactive:
-    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[var(--rogym-border-teal-hover)] hover:bg-[var(--rogym-bg-card-hover)] hover:shadow-[var(--rogym-shadow-card)] active:scale-[0.99] cursor-pointer touch-manipulation group',
+    'rogym-card rogym-card--compact rounded-xl md:rounded-2xl border border-line-accent-subtle bg-surface-card shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-line-accent-hover hover:bg-surface-card-hover hover:shadow-card active:scale-[0.99] cursor-pointer touch-manipulation group',
   glass:
-    'rounded-2xl md:rounded-[24px] border border-white/10 bg-[var(--rogym-bg-glass)] shadow-[var(--rogym-shadow-glass)] backdrop-blur-xl transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-line-subtle bg-surface-overlay shadow-glass backdrop-blur-xl transition-all duration-200',
   bordered:
-    'rounded-2xl md:rounded-[24px] border-2 border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-md transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border-2 border-line-accent-subtle bg-surface-card shadow-md transition-all duration-200',
   elevated:
-    'rounded-2xl md:rounded-[24px] border border-white/10 bg-[var(--rogym-bg-card)] shadow-2xl transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-line-subtle bg-surface-card shadow-2xl transition-all duration-200',
   accent:
-    'rounded-2xl md:rounded-[24px] border border-[var(--rogym-teal)]/40 bg-[var(--rogym-teal)]/[0.04] shadow-[0_0_24px_rgba(66,224,158,0.12)] transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-action-accent/40 bg-action-accent/[0.04] shadow-[0_0_24px_rgba(66,224,158,0.12)] transition-all duration-200',
   warning:
-    'rounded-2xl md:rounded-[24px] border border-amber-400/30 bg-amber-400/[0.04] shadow-xs transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-status-warning-border bg-status-warning-bg shadow-xs transition-all duration-200',
   danger:
-    'rounded-2xl md:rounded-[24px] border border-red-400/30 bg-red-400/[0.04] shadow-xs transition-all duration-200',
+    'rounded-2xl md:rounded-[24px] border border-status-danger-border bg-status-danger-bg shadow-xs transition-all duration-200',
 }
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
@@ -89,14 +89,14 @@ export const Card = forwardRef<HTMLElement, CardProps>(
     const effectiveTabIndex = disabled ? -1 : tabIndex ?? (isClickable ? 0 : undefined)
 
     const baseClasses = cn(
-      'relative overflow-hidden text-[var(--rogym-text-primary)]',
+      'relative overflow-hidden text-fg-primary',
       VARIANT_CLASSES[variant],
       PADDING_CLASSES[padding],
-      selected && 'border-[var(--rogym-teal)] ring-1 ring-[var(--rogym-teal)]/30',
+      selected && 'border-action-accent ring-1 ring-action-accent/30',
       disabled && 'opacity-50 pointer-events-none cursor-not-allowed',
       loading && 'pointer-events-none',
       isClickable &&
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rogym-bg-base)]',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-action-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base',
       className
     )
 
@@ -197,7 +197,7 @@ export function CardHeader({
       <div className="flex items-start gap-3 min-w-0 flex-1">
         {icon && (
           <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--rogym-teal)]/15 text-[var(--rogym-teal)]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-accent/15 text-action-accent"
             aria-hidden="true"
           >
             {icon}
@@ -205,7 +205,7 @@ export function CardHeader({
         )}
         <div className="space-y-1 min-w-0 flex-1">
           {eyebrow && (
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--rogym-teal)]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-action-accent">
               {eyebrow}
             </div>
           )}
@@ -252,7 +252,7 @@ export function CardTitle({
   return (
     <Comp
       className={cn(
-        'tracking-tight text-white',
+        'tracking-tight text-fg-primary',
         TITLE_SIZES[size],
         truncate && 'truncate',
         lineClamp === 1 && 'line-clamp-1',
@@ -282,7 +282,7 @@ export function CardDescription({
   return (
     <p
       className={cn(
-        'text-sm leading-relaxed rogym-text-secondary',
+        'text-sm leading-relaxed text-fg-secondary',
         lineClamp === 1 && 'line-clamp-1',
         lineClamp === 2 && 'line-clamp-2',
         lineClamp === 3 && 'line-clamp-3',
@@ -345,7 +345,7 @@ export function CardMedia({
   return (
     <div
       className={cn(
-        'relative overflow-hidden bg-black/20 border-b border-white/5',
+        'relative overflow-hidden bg-surface-sunken border-b border-line-subtle',
         ASPECT_CLASSES[aspectRatio],
         className
       )}
@@ -368,9 +368,9 @@ export function CardMedia({
       )}
 
       {overlay === true || overlay === 'dark' ? (
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-surface-overlay/70" />
       ) : overlay === 'gradient' ? (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface-base/80 via-surface-base/20 to-transparent" />
       ) : null}
 
       {badge && (
@@ -470,12 +470,12 @@ export interface CardRibbonProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const RIBBON_TONE_CLASSES = {
-  accent: 'bg-[var(--rogym-teal)] text-[var(--rogym-green-dark)] font-bold',
-  success: 'bg-emerald-500 text-white font-bold',
-  warning: 'bg-amber-400 text-black font-bold',
-  danger: 'bg-red-500 text-white font-bold',
-  purple: 'bg-purple-500 text-white font-bold',
-  primary: 'bg-[var(--rogym-green)] text-[var(--rogym-green-dark)] font-bold',
+  accent: 'bg-action-accent text-action-primary-fg font-bold',
+  success: 'bg-status-success-solid text-fg-on-solid font-bold',
+  warning: 'bg-status-warning-solid text-fg-on-solid font-bold',
+  danger: 'bg-status-danger-solid text-fg-on-solid font-bold',
+  purple: 'bg-status-accent-solid text-fg-on-solid font-bold',
+  primary: 'bg-action-primary text-action-primary-fg font-bold',
 }
 
 export function CardRibbon({
@@ -524,20 +524,20 @@ export function CardSkeleton({
   return (
     <div
       className={cn(
-        'rogym-card rounded-2xl border border-white/5 bg-[var(--rogym-bg-card)] overflow-hidden animate-pulse',
+        'rogym-card rounded-2xl border border-line-subtle bg-surface-card overflow-hidden animate-pulse',
         className
       )}
       aria-busy="true"
       {...props}
     >
       {hasMedia && (
-        <div className={cn('w-full bg-white/10', ASPECT_CLASSES[mediaAspect])} />
+        <div className={cn('w-full bg-surface-card-hover', ASPECT_CLASSES[mediaAspect])} />
       )}
       <div className="p-5 space-y-4">
         {hasHeader && (
           <div className="space-y-2">
-            <div className="h-5 w-2/3 rounded-lg bg-white/10" />
-            <div className="h-3.5 w-1/3 rounded-sm bg-white/5" />
+            <div className="h-5 w-2/3 rounded-lg bg-surface-card-hover" />
+            <div className="h-3.5 w-1/3 rounded-sm bg-surface-card" />
           </div>
         )}
         <div className="space-y-2 pt-2">
@@ -545,15 +545,15 @@ export function CardSkeleton({
             <div
               key={lineKey}
               className={cn(
-                'h-3.5 rounded-sm bg-white/5',
+                'h-3.5 rounded-sm bg-surface-card',
                 i === lines - 1 ? 'w-4/5' : 'w-full'
               )}
             />
           ))}
         </div>
         {hasFooter && (
-          <div className="flex justify-end gap-2 pt-4 border-t border-white/5">
-            <div className="h-8 w-20 rounded-lg bg-white/10" />
+          <div className="flex justify-end gap-2 pt-4 border-t border-line-subtle">
+            <div className="h-8 w-20 rounded-lg bg-surface-card-hover" />
           </div>
         )}
       </div>

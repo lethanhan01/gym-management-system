@@ -68,7 +68,7 @@ export function FilterDropdown({
         {activeCount > 0 && (
           <span
             className={cn(
-              'flex items-center justify-center rounded-full bg-[var(--rogym-teal)] font-bold text-[var(--rogym-green-dark)] shrink-0',
+              'flex items-center justify-center rounded-full bg-action-accent font-bold text-action-primary-fg shrink-0',
               badgeClasses[size]
             )}
           >
@@ -84,8 +84,8 @@ export function FilterDropdown({
             className="fixed inset-0 z-10"
             onClick={() => onOpenChange(false)}
           />
-          <div className="absolute right-0 top-full z-20 mt-2 min-w-[260px] rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] p-5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-            {displayTitle && <p className="mb-4 text-sm font-bold text-white">{displayTitle}</p>}
+          <div className="absolute right-0 top-full z-20 mt-2 min-w-[260px] rounded-2xl border border-line-accent-subtle bg-surface-card p-5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+            {displayTitle && <p className="mb-4 text-sm font-bold text-fg-primary">{displayTitle}</p>}
 
             <div className="mb-5 space-y-4">{children}</div>
 

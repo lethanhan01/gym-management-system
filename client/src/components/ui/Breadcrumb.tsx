@@ -18,7 +18,7 @@ export const BreadcrumbList = React.forwardRef<
   <ol
     ref={ref}
     className={cn(
-      'flex flex-wrap items-center gap-1.5 break-words text-xs text-white/60 sm:gap-2',
+      'flex flex-wrap items-center gap-1.5 break-words text-xs text-fg-secondary sm:gap-2',
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ export const BreadcrumbLink = React.forwardRef<
   BreadcrumbLinkProps
 >(({ to, href, className, children, ...props }, ref) => {
   const linkClasses = cn(
-    'transition-colors hover:text-white hover:underline underline-offset-4',
+    'transition-colors hover:text-fg-primary hover:underline underline-offset-4',
     className
   )
 
@@ -78,7 +78,7 @@ export const BreadcrumbPage = React.forwardRef<
   <span
     ref={ref}
     aria-current="page"
-    className={cn('font-semibold text-white truncate max-w-[200px] sm:max-w-none', className)}
+    className={cn('font-semibold text-fg-primary truncate max-w-[200px] sm:max-w-none', className)}
     {...props}
   />
 ))
@@ -92,7 +92,7 @@ export function BreadcrumbSeparator({
   return (
     <li
       aria-hidden="true"
-      className={cn('text-white/30 [&>svg]:size-3.5', className)}
+      className={cn('text-fg-dim [&>svg]:size-3.5', className)}
       {...props}
     >
       {children ?? <ChevronRight size={14} />}
@@ -108,7 +108,7 @@ export function BreadcrumbEllipsis({
   return (
     <span
       aria-hidden="true"
-      className={cn('flex h-9 w-9 items-center justify-center text-white/40', className)}
+      className={cn('flex h-9 w-9 items-center justify-center text-fg-dim', className)}
       {...props}
     >
       <MoreHorizontal size={14} />

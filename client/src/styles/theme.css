@@ -16,6 +16,7 @@
   --color-surface-elevated-accent: var(--color-surface-elevated-accent);
   --color-surface-inverse: var(--color-surface-inverse);
   --color-surface-glass: var(--color-surface-glass);
+  --color-surface-overlay: var(--color-surface-overlay);
 
   /* 2. Semantic Foregrounds (text-fg-*) */
   --color-fg-primary: var(--color-fg-primary);

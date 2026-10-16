@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: var(--rogym-bg-base);
+    background: var(--color-surface-base);
   }
 
   .rogym-auth-background,
@@ -36,7 +36,7 @@
     background:
       radial-gradient(
         ellipse 70% 70% at 50% 50%,
-        #06c38412 0%,
+        var(--color-action-primary-soft) 0%,
         transparent 70%
       );
   }
@@ -44,7 +44,7 @@
   .rogym-auth-background::after {
     content: "";
     z-index: 2;
-    background: #080e0b80;
+    background: var(--color-surface-overlay);
   }
 
   .rogym-auth-frame {
@@ -57,7 +57,7 @@
     background:
       radial-gradient(
         ellipse 55% 50% at 50% 50%,
-        #06c38414 0%,
+        var(--color-action-primary-soft) 0%,
         transparent 70%
       );
   }
@@ -66,7 +66,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: #ffffff;
+    color: var(--color-fg-primary);
     font-family: var(--rogym-font-body);
     font-size: 13px;
     font-weight: 600;
@@ -75,17 +75,17 @@
   }
 
   .rogym-auth-text-link.is-muted {
-    color: #ffffff66;
+    color: var(--color-fg-muted);
     font-weight: 500;
   }
 
   .rogym-auth-field__icon {
-    color: #ffffff40;
+    color: var(--color-fg-subtle);
     transition: color 200ms ease;
   }
 
   .rogym-auth-field:focus-within .rogym-auth-field__icon {
-    color: var(--rogym-teal);
+    color: var(--color-action-accent);
   }
 
   .rogym-auth-field__input {
@@ -93,36 +93,34 @@
     min-height: 44px;
     padding-right: 14px;
     padding-left: 14px;
-    border: 1px solid #ffffff1a;
+    border: 1px solid var(--color-line-subtle);
     appearance: none;
     -webkit-appearance: none;
-    background: #151f1a;
-    color: #ffffff;
+    background: var(--color-surface-sunken);
+    color: var(--color-fg-primary);
     font-family: var(--rogym-font-body);
     line-height: 1.25rem;
   }
 
   .rogym-auth-field__input::placeholder {
-    color: #ffffff33;
+    color: var(--color-fg-muted);
   }
 
-  /* Chip phân cách 'Hoặc' trang đăng nhập (HEX 6-digit) */
+  /* Chip phân cách 'Hoặc' trang đăng nhập */
   .rogym-login-divider-chip {
-    background: #080e0b;
+    background: var(--color-surface-deep);
   }
 
-  /* Nút thương hiệu LINE Login (HEX 6-digit) */
+  /* Nút thương hiệu LINE Login */
   .rogym-btn.rogym-btn-line-login,
   .rogym-btn-line-login {
-    --line-brand-green: #06c755;
-    background-color: var(--line-brand-green);
-    color: #ffffff;
+    background-color: var(--brand-line-green);
+    color: var(--brand-line-contrast);
   }
   .rogym-btn.rogym-btn-line-login:hover,
   .rogym-btn-line-login:hover {
-    --line-brand-green-hover: #05b84f;
-    background-color: var(--line-brand-green-hover);
-    color: #ffffff;
+    background-color: var(--brand-line-green-hover);
+    color: var(--brand-line-contrast);
   }
 
   /* Hide native browser password reveal icon (Edge/IE/Chrome) */
@@ -143,25 +141,25 @@
   }
 
   .rogym-auth-field__input:focus {
-    border-color: var(--rogym-teal);
-    background: #42e09e0d;
+    border-color: var(--color-action-accent);
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-auth-field__input:-webkit-autofill,
   .rogym-auth-field__input:-webkit-autofill:hover,
   .rogym-auth-field__input:-webkit-autofill:focus {
-    border-color: #42e09e52;
-    -webkit-text-fill-color: #ffffff;
-    box-shadow: 0 0 0 1000px #ffffff0f inset;
-    caret-color: #ffffff;
+    border-color: var(--color-line-accent-subtle);
+    -webkit-text-fill-color: var(--color-fg-primary);
+    box-shadow: 0 0 0 1000px var(--color-surface-sunken) inset;
+    caret-color: var(--color-fg-primary);
     transition: background-color 9999s ease-in-out 0s;
   }
 
   .rogym-auth-date-field .rogym-input {
     min-height: 44px;
-    border-color: #ffffff1a;
-    background: #151f1a;
-    color: #ffffff;
+    border-color: var(--color-line-subtle);
+    background: var(--color-surface-sunken);
+    color: var(--color-fg-primary);
     font-family: var(--rogym-font-body);
     line-height: 1.25rem;
     transition:
@@ -171,8 +169,8 @@
   }
 
   .rogym-auth-date-field .rogym-input:focus {
-    border-color: var(--rogym-teal);
-    background: #42e09e0d;
+    border-color: var(--color-action-accent);
+    background: var(--color-action-accent-soft);
     box-shadow: none;
   }
 
@@ -192,39 +190,34 @@
   }
 
   .rogym-quick-role {
-    --rogym-role-color: var(--rogym-green);
-    --rogym-role-soft: #06c38421;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     padding: 14px 8px;
-    border: 1px solid #ffffff14;
+    border: 1px solid var(--color-line-subtle);
     border-radius: 16px;
-    background: #ffffff0a;
+    background: var(--color-surface-card);
     cursor: pointer;
     transition: all 180ms ease;
   }
 
-  .rogym-quick-role--member {
-    --rogym-role-color: #3b82f6;
-    --rogym-role-soft: #3b82f621;
-  }
-
-  .rogym-quick-role--trainer {
-    --rogym-role-color: #8b5cf6;
-    --rogym-role-soft: #8b5cf621;
-  }
-
-  .rogym-quick-role--staff {
-    --rogym-role-color: #f59e0b;
-    --rogym-role-soft: #f59e0b21;
-  }
-
   .rogym-quick-role:hover {
-    border-color: var(--rogym-role-color);
-    background: #ffffff12;
+    border-color: var(--color-action-primary);
+    background: var(--color-surface-card-hover);
+  }
+
+  .rogym-quick-role--member:hover {
+    border-color: var(--color-status-info-fg);
+  }
+
+  .rogym-quick-role--trainer:hover {
+    border-color: var(--color-status-accent-fg);
+  }
+
+  .rogym-quick-role--staff:hover {
+    border-color: var(--color-status-warning-fg);
   }
 
   .rogym-quick-role__icon {
@@ -234,12 +227,27 @@
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: var(--rogym-role-soft);
-    color: var(--rogym-role-color);
+    background: var(--color-status-success-bg);
+    color: var(--color-action-primary);
+  }
+
+  .rogym-quick-role--member .rogym-quick-role__icon {
+    background: var(--color-status-info-bg);
+    color: var(--color-status-info-fg);
+  }
+
+  .rogym-quick-role--trainer .rogym-quick-role__icon {
+    background: var(--color-status-accent-bg);
+    color: var(--color-status-accent-fg);
+  }
+
+  .rogym-quick-role--staff .rogym-quick-role__icon {
+    background: var(--color-status-warning-bg);
+    color: var(--color-status-warning-fg);
   }
 
   .rogym-quick-role__label {
-    color: #ffffff8c;
+    color: var(--color-fg-secondary);
     font-family: var(--rogym-font-body);
     font-size: 12px;
     font-weight: 600;
@@ -247,31 +255,31 @@
   }
 
   .rogym-quick-role:hover .rogym-quick-role__label {
-    color: #ffffff;
+    color: var(--color-fg-primary);
   }
 
   .rogym-otp-input {
     width: 44px;
     height: 52px;
-    border: 1.5px solid #ffffff1f;
-    background: #151f1a;
-    color: #ffffff;
-    caret-color: var(--rogym-teal);
+    border: 1.5px solid var(--color-line-default);
+    background: var(--color-surface-sunken);
+    color: var(--color-fg-primary);
+    caret-color: var(--color-action-accent);
     font-family: var(--rogym-font-body);
   }
 
   .rogym-otp-input.has-value {
-    border-color: #42e09e66;
+    border-color: var(--color-line-accent-subtle);
   }
 
   .rogym-otp-input:focus {
-    border-color: var(--rogym-teal);
-    background: #42e09e0f;
+    border-color: var(--color-action-accent);
+    background: var(--color-action-accent-soft);
   }
 
   .rogym-auth-highlight,
   .rogym-verify-email {
-    color: var(--rogym-teal);
+    color: var(--color-action-accent);
     font-weight: 600;
   }
 
@@ -283,7 +291,7 @@
 
   .rogym-brand-icon,
   .rogym-register-success__check {
-    background: var(--rogym-green);
+    background: var(--color-action-primary);
   }
 
   .rogym-register-success__check {
@@ -293,7 +301,7 @@
 
   .rogym-register-success__eyebrow {
     margin-bottom: 8px;
-    color: var(--rogym-teal);
+    color: var(--color-action-accent);
     font-family: var(--rogym-font-body);
     font-size: 12px;
     font-weight: 700;

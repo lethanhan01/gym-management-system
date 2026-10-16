@@ -111,10 +111,10 @@ export function TimeSlotPicker({
             className={cn(
               'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
               isSelected
-                ? 'border-2 border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/20 text-white shadow-xs ring-1 ring-[var(--rogym-teal)]/40'
+                ? 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
                 : slot.available
-                  ? 'border border-white/10 bg-white/[0.02] text-white hover:border-[var(--rogym-teal)]/40 hover:bg-white/[0.05]'
-                  : 'cursor-not-allowed border border-white/5 bg-white/[0.01] text-white/30 opacity-50',
+                  ? 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-line-accent-subtle hover:bg-surface-card-hover'
+                  : 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-disabled opacity-50',
               slotClassName
             )}
           >

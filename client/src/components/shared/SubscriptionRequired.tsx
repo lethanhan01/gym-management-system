@@ -31,7 +31,7 @@ export default function SubscriptionRequired() {
         className="flex min-h-[60vh] items-center justify-center"
         aria-label={t('subscription.access.loading')}
       >
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-t-transparent rogym-sx-87386abd" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-action-primary border-t-transparent" />
       </output>
     )
   }

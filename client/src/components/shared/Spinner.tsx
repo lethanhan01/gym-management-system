@@ -30,7 +30,7 @@ export function PageLoader({
     <output
       aria-label={t('loading')}
       className={cn(
-        'flex w-full items-center justify-center text-[var(--rogym-green)]',
+        'flex w-full items-center justify-center text-action-primary',
         className
       )}
       style={{ minHeight }}
@@ -46,7 +46,7 @@ export function FullScreenLoader() {
   return (
     <output
       aria-label={t('loading')}
-      className="flex min-h-screen w-full items-center justify-center bg-[var(--rogym-bg-base)] text-[var(--rogym-green)]"
+      className="flex min-h-screen w-full items-center justify-center bg-surface-base text-action-primary"
     >
       <Spinner size={44} />
     </output>
