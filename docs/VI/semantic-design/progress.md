@@ -100,18 +100,18 @@
 - [ ] **Gate 3** duyệt (Chờ người dùng xác nhận nghiệm thu visual smoke test)
 
 ## Phase 4
-- [ ] P4-01 Chốt tên & giá trị semantic (OQ1–OQ3)
-- [ ] P4-02 Tách `tokens.css` → `tokens/primitive.css` (100% HEX), `tokens/non-color.css`, update test drift
-- [ ] P4-03a `tokens/semantic.css` (dual-theme dark/light đối xứng 100%)
-- [ ] P4-03b Khởi tạo state runtime theme management (`themeStore.ts` bằng Zustand + localStorage)
-- [ ] P4-04 `theme.css` phơi semantic cho Tailwind v4 (@theme inline)
-- [ ] P4-05a `tokens/compat.css` alias deprecated (chuẩn bị số liệu ratchet giảm dần)
-- [ ] P4-05b `tokens/shadcn.css` lớp tương thích shadcn trỏ semantic
-- [ ] P4-06 `contrast-pairs.json` + `audit:contrast` (đạt chuẩn trên cả Dark & Light)
-- [ ] P4-07 Test suite `semantic-tokens.test.ts`
-- [ ] P4-08 Script `audit:deprecated` + báo cáo baseline
-- [ ] P4-09 Đồng bộ `token-values.ts`, audit rules & docs
-- [ ] **Gate 4** duyệt
+- [x] P4-01 Chốt tên & giá trị semantic (OQ1–OQ3)
+- [x] P4-02 Tách `tokens.css` → `tokens/primitive.css` (100% HEX), `tokens/non-color.css`, update test drift
+- [x] P4-03a `tokens/semantic.css` (dual-theme dark/light đối xứng 100%)
+- [x] P4-03b Khởi tạo state runtime theme management (`themeStore.ts` bằng Zustand + localStorage)
+- [x] P4-04 `theme.css` phơi semantic cho Tailwind v4 (@theme inline)
+- [x] P4-05a `tokens/compat.css` alias deprecated (chuẩn bị số liệu ratchet giảm dần)
+- [x] P4-05b `tokens/shadcn.css` lớp tương thích shadcn trỏ semantic
+- [x] P4-06 `contrast-pairs.json` + `audit:contrast` (đạt chuẩn trên cả Dark & Light: 26/26 PASS)
+- [x] P4-07 Test suite `semantic-tokens.test.ts` (12/12 style tests PASS)
+- [x] P4-08 Script `audit:deprecated` + báo cáo baseline (805 usages / 109 files)
+- [x] P4-09 Đồng bộ `token-values.ts`, audit rules & docs (SEMANTIC_TOKEN_COLORS + SEM-TOKEN-008 Audited)
+- [x] **Gate 4** duyệt
 
 ## Phase 5
 - [ ] P5-00 Công cụ `migrate-suggest.mjs`, `measure-styles.mjs` & báo cáo tiến độ ratchet

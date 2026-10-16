@@ -22,6 +22,7 @@
     "audit:update-baseline": "node scripts/audit-conventions.mjs --update-baseline",
     "audit:rules": "node scripts/audit-conventions.mjs --list-rules",
     "audit:contrast": "node scripts/audit/contrast-check.mjs",
+    "audit:deprecated": "node scripts/audit/deprecated-tokens.mjs",
     "audit:html": "node scripts/audit-conventions.mjs --domain=html-semantic",
     "audit:css": "node scripts/audit-conventions.mjs --domain=css-tokens",
     "audit:props": "node scripts/audit-conventions.mjs --domain=react-props",

@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../..')
-const pairsFilePath = path.join(clientRoot, 'src', 'styles', 'contrast-pairs.json')
+const tokensPairsFilePath = path.join(clientRoot, 'src', 'styles', 'tokens', 'contrast-pairs.json')
+const legacyPairsFilePath = path.join(clientRoot, 'src', 'styles', 'contrast-pairs.json')
+const pairsFilePath = fs.existsSync(tokensPairsFilePath) ? tokensPairsFilePath : legacyPairsFilePath
 
 // ANSI Color Helpers
 export const c = {
@@ -86,20 +88,27 @@ export function getRelativeLuminance(r, g, b) {
 }
 
 /**
- * Tính tỉ lệ tương phản màu (Contrast Ratio) giữa 2 màu HEX
+ * Tính tỉ lệ tương phản màu (Contrast Ratio) giữa 2 màu HEX.
+ * Nếu fg hoặc bg có kênh alpha (8 ký tự HEX), tự động hòa trộn (alpha composite)
+ * lên canvas nền thích hợp trước khi tính Relative Luminance.
  * @param {string} hexFg
  * @param {string} hexBg
+ * @param {string} [canvasHex] - Canvas cơ sở mặc định (#0f1c16 cho dark, #ffffff cho light)
  * @returns {number} Tỉ lệ tương phản dạng số thập phân làm tròn 2 chữ số (vd: 19.32)
  */
-export function getContrastRatio(hexFg, hexBg) {
+export function getContrastRatio(hexFg, hexBg, canvasHex = '#0f1c16') {
   const fgRgba = hexToRgba(hexFg)
   const bgRgba = hexToRgba(hexBg)
+  const canvasRgba = hexToRgba(canvasHex)
 
-  // Hòa trộn alpha nếu foreground có độ mờ
-  const blendedFg = fgRgba.a < 1 ? alphaComposite(fgRgba, bgRgba) : fgRgba
+  // Hòa trộn alpha nếu background có độ mờ lên canvas nền
+  const blendedBg = bgRgba.a < 1 ? alphaComposite(bgRgba, canvasRgba) : bgRgba
+
+  // Hòa trộn alpha nếu foreground có độ mờ lên blendedBg
+  const blendedFg = fgRgba.a < 1 ? alphaComposite(fgRgba, blendedBg) : fgRgba
 
   const l1 = getRelativeLuminance(blendedFg.r, blendedFg.g, blendedFg.b)
-  const l2 = getRelativeLuminance(bgRgba.r, bgRgba.g, bgRgba.b)
+  const l2 = getRelativeLuminance(blendedBg.r, blendedBg.g, blendedBg.b)
 
   const lighter = Math.max(l1, l2)
   const darker = Math.min(l1, l2)
@@ -118,7 +127,10 @@ export function evaluateContrastPairs(pairs) {
   let failCount = 0
 
   const results = pairs.map((pair) => {
-    const ratio = getContrastRatio(pair.fg, pair.bg)
+    const defaultCanvas = pair.theme === 'light' ? '#ffffff' : '#0f1c16'
+    const canvas = pair.canvas || defaultCanvas
+
+    const ratio = getContrastRatio(pair.fg, pair.bg, canvas)
     const target = pair.minRatio || 4.5
     const isPass = ratio >= target
 
@@ -128,6 +140,7 @@ export function evaluateContrastPairs(pairs) {
     return {
       id: pair.id,
       name: pair.name,
+      theme: pair.theme || 'dark',
       fgToken: pair.fgToken,
       bgToken: pair.bgToken,
       fgHex: pair.fg,
@@ -165,6 +178,7 @@ export function runContrastCli() {
   const { results, passCount, failCount } = evaluateContrastPairs(pairs)
 
   const tableData = results.map((r) => ({
+    Theme: (r.theme || 'dark').toUpperCase(),
     Pair: r.name,
     'Foreground (FG)': `${r.fgToken} (${r.fgHex})`,
     'Background (BG)': `${r.bgToken} (${r.bgHex})`,

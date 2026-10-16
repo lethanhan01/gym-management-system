@@ -759,7 +759,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-TOKEN-005` | Cấm primitive trong component | S2 | `NO_PRIMITIVE_IN_COMPONENT` | Planned | Phase 2 |
 | `SEM-TOKEN-006` | Cấm class palette thô | S2 | `NO_RAW_TAILWIND_PALETTE` | Planned | Phase 2 |
 | `SEM-TOKEN-007` | Cấm slash opacity modifier | S2 | `NO_OPACITY_MODIFIER_ON_PRIMITIVE` | Planned | Phase 2 |
-| `SEM-TOKEN-008` | Đối xứng dual-theme | S2 | Test `semantic-tokens.test.ts` | Planned | Phase 4 |
+| `SEM-TOKEN-008` | Đối xứng dual-theme | S2 | Test `semantic-tokens.test.ts` | Audited | Phase 4 |
 | `SEM-TOKEN-009` | Cấm `dark:` thủ công | S2 | `NO_DARK_VARIANT_COLOR` | Planned | Phase 2 |
 | `SEM-TOKEN-010` | Thang Z-index 5 tầng | S2 | `NO_MAGIC_Z_INDEX` | Audited | Phase 2 |
 | `SEM-TOKEN-011` | Thang spacing bội số 4px | S2 | `NO_MAGIC_DIMENSIONS` | Audited | Phase 2 |

@@ -10,6 +10,25 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rogym-theme');
+          var theme = stored ? JSON.parse(stored).state.theme : 'dark';
+          var resolved = theme || 'dark';
+          if (theme === 'system') {
+            var isDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            resolved = isDark ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+        } catch (_e) {
+          // Fallback to dark theme if localStorage or matchMedia is inaccessible (e.g. sandboxed iframe or private browsing)
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
