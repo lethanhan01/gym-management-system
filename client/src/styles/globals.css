@@ -53,9 +53,9 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
   }
 
   /*
@@ -63,8 +63,8 @@
    * moving at a gentler pace instead of freezing it in reduced-motion mode.
    */
   .rogym-marquee__track {
-    animation-duration: 40s !important;
-    animation-iteration-count: infinite !important;
+    animation-duration: 40s;
+    animation-iteration-count: infinite;
   }
 
   .rogym-media-card:hover .rogym-media-card__image,

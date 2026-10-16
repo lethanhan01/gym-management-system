@@ -16,6 +16,7 @@ import {
   trainingSessionService,
   type TrainingSession,
   type TrainingSessionDetail,
+  type TrainingSessionPlanExercise,
 } from '@/services/training-session.service'
 import { BookPtSessionModal } from './BookPtSessionModal'
 import { CancelPtBookingModal } from './CancelPtBookingModal'
@@ -217,7 +218,11 @@ const CalendarCell = memo(function CalendarCell({
   onSelectSession: (session: TrainingSession) => void
 }) {
   if (!cell.date || !cell.key) {
-    return <div className="rogym-calendar-cell is-empty aspect-square p-1 lg:aspect-auto lg:min-h-[76px]" />
+    return (
+      <td className="p-0.5 sm:p-1 align-top">
+        <div className="rogym-calendar-cell is-empty aspect-square p-1 lg:aspect-auto lg:min-h-[76px]" />
+      </td>
+    )
   }
 
   const isToday = cell.key === today
@@ -226,69 +231,80 @@ const CalendarCell = memo(function CalendarCell({
   const align = colIndex >= 5 ? 'right' : 'left'
   const dateObj = cell.date
 
-  return (
-    <div
-      role="gridcell"
-      aria-selected={isSelected}
-      tabIndex={0}
-      onClick={() => onSelectDate(dateObj)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onSelectDate(dateObj)
-        }
-      }}
-      className={`rogym-calendar-cell is-interactive flex flex-col justify-between aspect-square p-1 transition-all outline-hidden sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${
-        isSelected ? 'is-selected' : isToday ? 'is-today' : ''
-      }`}
-    >
-      <div className="flex items-center justify-between">
-        <span
-          className={`flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[11px] sm:text-xs font-bold transition-colors ${
-            isToday
-              ? 'text-[var(--rogym-accent)] font-extrabold'
-              : 'text-white'
-          }`}
-        >
-          {dayNum}
-        </span>
-        {/* Desktop badge count if multiple sessions */}
-        {sessions.length > 0 && (
-          <span className="hidden text-[10px] font-semibold text-white/40 lg:inline-block">
-            {sessions.length}
-          </span>
-        )}
-      </div>
+  let cellState = ''
+  if (isSelected) {
+    cellState = 'is-selected'
+  } else if (isToday) {
+    cellState = 'is-today'
+  }
 
-      {/* Mobile view: Event Dots */}
-      {sessions.length > 0 && (
-        <div className="flex items-center justify-center gap-1 py-0.5 lg:hidden">
-          {sessions.slice(0, 3).map((s) => (
-            <span
+  return (
+    <td className="p-0.5 sm:p-1 align-top">
+      <div
+        className={`rogym-calendar-cell is-interactive flex flex-col justify-between aspect-square p-1 transition-all outline-hidden sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${cellState}`}
+      >
+        <Button
+          variant="plain"
+          size="compact"
+          type="button"
+          aria-pressed={isSelected}
+          onClick={() => onSelectDate(dateObj)}
+          className="flex w-full items-center justify-between text-left"
+        >
+          <span
+            className={`flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[11px] sm:text-xs font-bold transition-colors ${
+              isToday
+                ? 'text-[var(--rogym-accent)] font-extrabold'
+                : 'text-white'
+            }`}
+          >
+            {dayNum}
+          </span>
+          {/* Desktop badge count if multiple sessions */}
+          {sessions.length > 0 && (
+            <span className="hidden text-[10px] font-semibold text-white/40 lg:inline-block">
+              {sessions.length}
+            </span>
+          )}
+        </Button>
+
+        {/* Mobile view: Event Dots */}
+        {sessions.length > 0 && (
+          <Button
+            variant="plain"
+            size="compact"
+            type="button"
+            onClick={() => onSelectDate(dateObj)}
+            aria-label={`${sessions.length} sessions`}
+            className="flex items-center justify-center gap-1 py-0.5 lg:hidden"
+          >
+            {sessions.slice(0, 3).map((s) => (
+              <span
+                key={s.sessionId}
+                className="rogym-calendar-dot"
+                data-status={s.status}
+              />
+            ))}
+            {sessions.length > 3 && (
+              <span className="text-[9px] font-bold text-[var(--rogym-accent)]">+</span>
+            )}
+          </Button>
+        )}
+
+        {/* Desktop view: Session Badges with tooltips */}
+        <div className="hidden space-y-1 mt-1 lg:block">
+          {sessions.map((s) => (
+            <CalendarSession
               key={s.sessionId}
-              className="rogym-calendar-dot"
-              data-status={s.status}
+              session={s}
+              locale={locale}
+              align={align}
+              onSelect={onSelectSession}
             />
           ))}
-          {sessions.length > 3 && (
-            <span className="text-[9px] font-bold text-[var(--rogym-accent)]">+</span>
-          )}
         </div>
-      )}
-
-      {/* Desktop view: Session Badges with tooltips */}
-      <div className="hidden space-y-1 mt-1 lg:block">
-        {sessions.map((s) => (
-          <CalendarSession
-            key={s.sessionId}
-            session={s}
-            locale={locale}
-            align={align}
-            onSelect={onSelectSession}
-          />
-        ))}
       </div>
-    </div>
+    </td>
   )
 })
 
@@ -499,41 +515,45 @@ function CalendarView({
         </div>
       </div>
 
-      {/* DOW header */}
-      <div className="mb-1.5 grid grid-cols-7 gap-1 text-center">
-        {dowLabels.map((d) => (
-          <div
-            key={d}
-            className="py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white/50"
-          >
-            {d}
-          </div>
-        ))}
-      </div>
-
-      {/* Calendar grid */}
-      <div className="space-y-1 sm:space-y-1.5">
-        {grid.map((row, rIdx) => {
-          const rowKey = row.find((c) => c.key)?.key ?? `cal-row-${rIdx + 1}`
-          return (
-            <div key={rowKey} className="grid grid-cols-7 gap-1 sm:gap-1.5">
-              {row.map((cell, cIdx) => (
-                <CalendarCell
-                  key={cell.key ?? `cal-pad-${rowKey}-${cIdx}`}
-                  cell={cell}
-                  sessions={cell.key ? sessionMap.get(cell.key) ?? [] : []}
-                  today={today}
-                  selectedKey={selectedKey}
-                  locale={locale}
-                  colIndex={cIdx}
-                  onSelectDate={handleSelectDate}
-                  onSelectSession={onSelect}
-                />
-              ))}
-            </div>
-          )
-        })}
-      </div>
+      {/* Calendar table */}
+      <table className="w-full border-collapse table-fixed">
+        <caption className="sr-only">{fmtMonthYear(month, locale)}</caption>
+        <thead>
+          <tr>
+            {dowLabels.map((d) => (
+              <th
+                key={d}
+                scope="col"
+                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white/50"
+              >
+                {d}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {grid.map((row, rIdx) => {
+            const rowKey = row.find((c) => c.key)?.key ?? `cal-row-${rIdx + 1}`
+            return (
+              <tr key={rowKey}>
+                {row.map((cell, cIdx) => (
+                  <CalendarCell
+                    key={cell.key ?? `cal-pad-${rowKey}-${cIdx}`}
+                    cell={cell}
+                    sessions={cell.key ? sessionMap.get(cell.key) ?? [] : []}
+                    today={today}
+                    selectedKey={selectedKey}
+                    locale={locale}
+                    colIndex={cIdx}
+                    onSelectDate={handleSelectDate}
+                    onSelectSession={onSelect}
+                  />
+                ))}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
 
       {/* Selected Date Section */}
       <SelectedDateSection
@@ -717,6 +737,131 @@ function SessionSidebar({
 
 }
 
+function renderSessionDetailContent({
+  loading,
+  error,
+  session,
+  exercises,
+  isWithin2Hours,
+  t,
+  locale,
+}: {
+  loading: boolean
+  error: string | null
+  session: TrainingSessionDetail | null
+  exercises: TrainingSessionPlanExercise[]
+  isWithin2Hours: boolean
+  t: TFunction<'member'>
+  locale: string
+}) {
+  if (loading) {
+    return <PageSkeleton rows={4} />
+  }
+
+  if (error) {
+    return <PageErrorState message={error} />
+  }
+
+  if (!session) {
+    return null
+  }
+
+  return (
+    <>
+      <div className="grid gap-3 text-sm md:grid-cols-2">
+        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
+          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTime')}</p>
+          <p className="mt-1 font-semibold text-white">{fmtDatetime(session.startTime, locale)}</p>
+        </div>
+        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
+          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldStatus')}</p>
+          <div className="mt-2">
+            <StatusBadge status={session.status} />
+          </div>
+        </div>
+        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
+          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTrainer')}</p>
+          <p className="mt-1 font-semibold text-white">{session.trainerName ?? '—'}</p>
+        </div>
+        <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
+          <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldRoom')}</p>
+          <p className="mt-1 font-semibold text-white">{session.roomName ?? '—'}</p>
+        </div>
+      </div>
+
+      {session.workoutPlan && session.planDay ? (
+        <section className="rounded-xl p-4 rogym-sx-25952519">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl rogym-sx-e15f57de">
+              <Dumbbell size={18} className="rogym-sx-b2fbf853" />
+            </div>
+            <div>
+              <p className="font-semibold text-white">{session.workoutPlan.name}</p>
+              <p className="mt-1 text-xs rogym-sx-5e5c39ab">
+                {t('workout.schedule.dayWeek', { day: session.planDay.dayNumber, week: session.planDay.weekNumber })} ·{' '}
+                {exercises.length} {t('workout.myPlan.unitExercises')}
+              </p>
+              {session.planDay.notes && (
+                <p className="mt-2 text-xs rogym-sx-d88f932f">{session.planDay.notes}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <p className="rounded-xl p-4 text-sm rogym-sx-a15e2a7c">
+          {t('workout.schedule.noWorkoutPlan')}
+        </p>
+      )}
+
+      {exercises.length > 0 && (
+        <section className="space-y-2">
+          {exercises
+            .slice()
+            .sort((a, b) => a.orderIndex - b.orderIndex)
+            .map((item, index) => {
+              const isCardio = item.exercise?.bodyPart?.name.toLowerCase() === 'cardio'
+              return (
+                <div
+                  key={item.planExerciseId}
+                  className="flex items-center gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold rogym-sx-252b3c13">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-white">
+                      {item.exercise?.name ?? t('workout.session.defaultExerciseName')}
+                    </p>
+                    <p className="mt-0.5 text-xs rogym-sx-5e5c39ab">
+                      {item.targetSets} sets ·{' '}
+                      {isCardio
+                        ? `${item.targetDurationSec ?? 0} ${t('workout.schedule.unitSeconds')}`
+                        : `${item.targetReps ?? 0} reps`}
+                      {item.targetWeightKg ? ` · ${Number(item.targetWeightKg)} kg` : ''}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+        </section>
+      )}
+
+      {isWithin2Hours && (
+        <Alert
+          tone="warning"
+          description={t('workout.schedule.booking.lateCancelWarning')}
+        />
+      )}
+
+      <div className="border-t border-white/10 pt-4">
+        <p className="text-xs rogym-sx-5e5c39ab">
+          {t('workout.schedule.trainerManages')}
+        </p>
+      </div>
+    </>
+  )
+}
+
 function SessionDetailModal({
   session,
   loading,
@@ -770,105 +915,15 @@ function SessionDetailModal({
         {session?.planDay?.name && (
           <h3 className="text-base font-bold text-white -mt-1 mb-2">{session.planDay.name}</h3>
         )}
-        {loading ? (
-          <PageSkeleton rows={4} />
-        ) : error ? (
-          <PageErrorState message={error} />
-        ) : session ? (
-
-          <>
-            <div className="grid gap-3 text-sm md:grid-cols-2">
-              <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-                <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTime')}</p>
-                <p className="mt-1 font-semibold text-white">{fmtDatetime(session.startTime, i18n.language)}</p>
-              </div>
-              <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-                <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldStatus')}</p>
-                <div className="mt-2">
-                  <StatusBadge status={session.status} />
-                </div>
-              </div>
-              <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-                <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldTrainer')}</p>
-                <p className="mt-1 font-semibold text-white">{session.trainerName ?? '—'}</p>
-              </div>
-              <div className="rounded-xl p-4 rogym-sx-a15e2a7c">
-                <p className="text-xs font-semibold uppercase rogym-sx-ed519d00">{t('workout.schedule.fieldRoom')}</p>
-                <p className="mt-1 font-semibold text-white">{session.roomName ?? '—'}</p>
-              </div>
-            </div>
-
-            {session.workoutPlan && session.planDay ? (
-              <section className="rounded-xl p-4 rogym-sx-25952519">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl rogym-sx-e15f57de">
-                    <Dumbbell size={18} className="rogym-sx-b2fbf853" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white">{session.workoutPlan.name}</p>
-                    <p className="mt-1 text-xs rogym-sx-5e5c39ab">
-                      {t('workout.schedule.dayWeek', { day: session.planDay.dayNumber, week: session.planDay.weekNumber })} ·{' '}
-                      {exercises.length} {t('workout.myPlan.unitExercises')}
-                    </p>
-                    {session.planDay.notes && (
-                      <p className="mt-2 text-xs rogym-sx-d88f932f">{session.planDay.notes}</p>
-                    )}
-                  </div>
-                </div>
-              </section>
-            ) : (
-              <p className="rounded-xl p-4 text-sm rogym-sx-a15e2a7c">
-                {t('workout.schedule.noWorkoutPlan')}
-              </p>
-            )}
-
-            {exercises.length > 0 && (
-              <section className="space-y-2">
-                {exercises
-                  .slice()
-                  .sort((a, b) => a.orderIndex - b.orderIndex)
-                  .map((item, index) => {
-                    const isCardio = item.exercise?.bodyPart?.name.toLowerCase() === 'cardio'
-                    return (
-                      <div
-                        key={item.planExerciseId}
-                        className="flex items-center gap-3 rounded-xl px-4 py-3 rogym-sx-a15e2a7c"
-                      >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold rogym-sx-252b3c13">
-                          {index + 1}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-white">
-                            {item.exercise?.name ?? t('workout.session.defaultExerciseName')}
-                          </p>
-                          <p className="mt-0.5 text-xs rogym-sx-5e5c39ab">
-                            {item.targetSets} sets ·{' '}
-                            {isCardio
-                              ? `${item.targetDurationSec ?? 0} ${t('workout.schedule.unitSeconds')}`
-                              : `${item.targetReps ?? 0} reps`}
-                            {item.targetWeightKg ? ` · ${Number(item.targetWeightKg)} kg` : ''}
-                          </p>
-                        </div>
-                      </div>
-                    )
-                  })}
-              </section>
-            )}
-
-            {isWithin2Hours && (
-              <Alert
-                tone="warning"
-                description={t('workout.schedule.booking.lateCancelWarning')}
-              />
-            )}
-
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-xs rogym-sx-5e5c39ab">
-                {t('workout.schedule.trainerManages')}
-              </p>
-            </div>
-          </>
-        ) : null}
+        {renderSessionDetailContent({
+          loading,
+          error,
+          session,
+          exercises,
+          isWithin2Hours,
+          t,
+          locale: i18n.language,
+        })}
       </div>
     </Modal>
   )

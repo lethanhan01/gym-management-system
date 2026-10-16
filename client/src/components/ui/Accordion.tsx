@@ -63,6 +63,26 @@ export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode
 }
 
+function getNextMultipleValue(currentValue: string | string[], itemValue: string): string[] {
+  const arr = Array.isArray(currentValue) ? [...currentValue] : []
+  const index = arr.indexOf(itemValue)
+  if (index > -1) {
+    return arr.filter((v) => v !== itemValue)
+  }
+  return [...arr, itemValue]
+}
+
+function getNextSingleValue(
+  currentValue: string | string[],
+  itemValue: string,
+  collapsible?: boolean
+): string | null {
+  if (currentValue === itemValue) {
+    return collapsible ? '' : null
+  }
+  return itemValue
+}
+
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
   (
     {
@@ -100,25 +120,16 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
     const toggleItem = useCallback(
       (itemValue: string) => {
         if (type === 'multiple') {
-          const arr = Array.isArray(currentValue) ? [...currentValue] : []
-          const index = arr.indexOf(itemValue)
-          let nextArr: string[]
-          if (index > -1) {
-            nextArr = arr.filter((v) => v !== itemValue)
-          } else {
-            nextArr = [...arr, itemValue]
-          }
+          const nextArr = getNextMultipleValue(currentValue, itemValue)
           if (!isControlled) setUncontrolledValue(nextArr)
           onValueChange?.(nextArr)
-        } else {
-          let nextVal = itemValue
-          if (currentValue === itemValue) {
-            if (collapsible) nextVal = ''
-            else return
-          }
-          if (!isControlled) setUncontrolledValue(nextVal)
-          onValueChange?.(nextVal)
+          return
         }
+
+        const nextVal = getNextSingleValue(currentValue, itemValue, collapsible)
+        if (nextVal === null) return
+        if (!isControlled) setUncontrolledValue(nextVal)
+        onValueChange?.(nextVal)
       },
       [type, currentValue, isControlled, collapsible, onValueChange]
     )
@@ -238,7 +249,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
         triggers[0]?.focus()
       } else if (e.key === 'End') {
         e.preventDefault()
-        triggers[triggers.length - 1]?.focus()
+        triggers.at(-1)?.focus()
       }
     }
 

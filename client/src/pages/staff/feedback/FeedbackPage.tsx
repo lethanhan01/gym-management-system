@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, MessageSquare, Star, EyeOff, User, Building2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MessageSquare, Star, EyeOff, User, Building2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
@@ -525,40 +525,23 @@ export default function StaffFeedbackPage() {
       </StaffModal>
 
       {/* Lightbox for staff */}
-      {previewImage && (
-        <dialog
-          open
-          aria-modal="true"
-          aria-label="Xem ảnh đính kèm"
-          tabIndex={-1}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm border-none m-0 max-w-none max-h-none w-full h-full"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setPreviewImage(null)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setPreviewImage(null)
-          }}
-        >
-          <div
-            className="relative max-w-3xl max-h-[85vh] rounded-2xl overflow-hidden bg-card border border-white/15 p-2 shadow-2xl"
-          >
-            <Button
-              type="button"
-              variant="plain"
-              onClick={() => setPreviewImage(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-black/60 text-white hover:bg-rose-600 transition-colors z-10"
-              aria-label="Đóng ảnh"
-            >
-              <X size={18} />
-            </Button>
+      <StaffModal
+        open={Boolean(previewImage)}
+        onClose={() => setPreviewImage(null)}
+        title={t('feedback.previewImageTitle', { defaultValue: 'Xem ảnh đính kèm' })}
+        size="2xl"
+        contentClassName="bg-card/95 border-white/20 p-3"
+      >
+        {previewImage && (
+          <div className="flex items-center justify-center p-2">
             <img
               src={previewImage}
               alt="full preview"
               className="max-h-[75vh] w-auto rounded-xl object-contain"
             />
           </div>
-        </dialog>
-      )}
+        )}
+      </StaffModal>
     </StaffPage>
   )
 }

@@ -15,8 +15,51 @@ export function normalizeButtonSize(size: ButtonSize = 'default'): 'xs' | 'sm' |
   }
 }
 
+const VARIANT_CLASS_MAP: Partial<Record<string, string>> = {
+  primary: 'rogym-btn--primary',
+  secondary: 'rogym-btn--outline-white',
+  'outline-white': 'rogym-btn--outline-white',
+  danger: 'rogym-btn--danger',
+  'outline-green': 'rogym-btn--outline-green',
+  'outline-green-light': 'rogym-btn--outline-green-light',
+  dark: 'rogym-btn--dark',
+  elevated: 'rogym-btn--elevated',
+  icon: 'rogym-btn--icon rogym-btn--elevated',
+}
+
+const ICON_SIZE_CLASS_MAP: Partial<Record<string, string>> = {
+  xs: 'rogym-btn--icon-xs',
+  sm: 'rogym-btn--icon-sm',
+  lg: 'rogym-btn--icon-lg',
+}
+
+const STANDARD_SIZE_CLASS_MAP: Partial<Record<string, string>> = {
+  xs: 'rogym-btn--xs',
+  sm: 'rogym-btn--sm',
+  md: 'rogym-btn--md',
+  lg: 'rogym-btn--lg',
+  xl: 'rogym-btn--xl',
+  nav: 'rogym-btn--nav',
+}
+
+function getTextLinkClasses(variant: string, truncate?: boolean, className?: string): string {
+  return cn(
+    variant === 'nav-link' ? 'nav-link-underline' : 'rogym-text-link',
+    variant === 'text-muted' && 'rogym-text-link--muted',
+    variant === 'text-accent' && 'rogym-text-link--accent',
+    truncate && 'rogym-btn--truncate',
+    className
+  )
+}
+
 export function getButtonClasses({
-  variant = 'primary', size = 'default', fullWidth, wide, mobileFull, truncate, className,
+  variant = 'primary',
+  size = 'default',
+  fullWidth,
+  wide,
+  mobileFull,
+  truncate,
+  className,
 }: BaseButtonProps & { className?: string }) {
   if (variant === 'plain') {
     return cn(
@@ -26,18 +69,24 @@ export function getButtonClasses({
     )
   }
 
-  const isTextLink = variant.startsWith('text') || variant === 'nav-link'
-  if (isTextLink) return cn(variant === 'nav-link' ? 'nav-link-underline' : 'rogym-text-link', variant === 'text-muted' && 'rogym-text-link--muted', variant === 'text-accent' && 'rogym-text-link--accent', truncate && 'rogym-btn--truncate', className)
+  if (variant.startsWith('text') || variant === 'nav-link') {
+    return getTextLinkClasses(variant, truncate, className)
+  }
 
   const normalizedSize = normalizeButtonSize(size)
   const isIconVariant = variant === 'icon'
+  const sizeClass = isIconVariant
+    ? ICON_SIZE_CLASS_MAP[normalizedSize]
+    : STANDARD_SIZE_CLASS_MAP[normalizedSize]
+  const isFull = fullWidth || wide || normalizedSize === 'wide'
+
   return cn(
     'rogym-btn',
-    variant === 'primary' && 'rogym-btn--primary',
-    (variant === 'secondary' || variant === 'outline-white') && 'rogym-btn--outline-white',
-    variant === 'danger' && 'rogym-btn--danger', variant === 'outline-green' && 'rogym-btn--outline-green', variant === 'outline-green-light' && 'rogym-btn--outline-green-light', variant === 'dark' && 'rogym-btn--dark', variant === 'elevated' && 'rogym-btn--elevated', isIconVariant && 'rogym-btn--icon rogym-btn--elevated',
-    isIconVariant && normalizedSize === 'xs' && 'rogym-btn--icon-xs', isIconVariant && normalizedSize === 'sm' && 'rogym-btn--icon-sm', isIconVariant && normalizedSize === 'lg' && 'rogym-btn--icon-lg',
-    !isIconVariant && normalizedSize === 'xs' && 'rogym-btn--xs', !isIconVariant && normalizedSize === 'sm' && 'rogym-btn--sm', !isIconVariant && normalizedSize === 'md' && 'rogym-btn--md', !isIconVariant && normalizedSize === 'lg' && 'rogym-btn--lg', !isIconVariant && normalizedSize === 'xl' && 'rogym-btn--xl', !isIconVariant && normalizedSize === 'nav' && 'rogym-btn--nav',
-    (fullWidth || wide || normalizedSize === 'wide') && 'rogym-btn--full', mobileFull && 'rogym-btn--mobile-full', truncate && 'rogym-btn--truncate', className
+    VARIANT_CLASS_MAP[variant],
+    sizeClass,
+    isFull && 'rogym-btn--full',
+    mobileFull && 'rogym-btn--mobile-full',
+    truncate && 'rogym-btn--truncate',
+    className
   )
 }

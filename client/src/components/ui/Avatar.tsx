@@ -65,7 +65,41 @@ function getInitials(name?: string): string {
   if (parts.length === 1) {
     return parts[0].slice(0, 2).toUpperCase()
   }
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+  return (parts[0][0] + (parts.at(-1)?.[0] ?? '')).toUpperCase()
+}
+
+function renderAvatarContent(
+  hasImage: boolean,
+  src: string | null | undefined,
+  alt: string | undefined,
+  name: string | undefined,
+  roundedClass: string,
+  imageClassName: string | undefined,
+  setImageError: (err: boolean) => void,
+  fallback: ReactNode | undefined,
+  initials: string,
+  sizeCfg: (typeof SIZE_CLASSES)[AvatarSize]
+): ReactNode {
+  if (hasImage && src) {
+    return (
+      <img
+        src={src}
+        alt={alt || name || 'Avatar'}
+        onError={() => setImageError(true)}
+        className={cn('h-full w-full object-cover', roundedClass, imageClassName)}
+      />
+    )
+  }
+
+  if (fallback && typeof fallback !== 'string') {
+    return fallback
+  }
+
+  if (initials) {
+    return <span className={cn('tracking-wider', sizeCfg.text)}>{initials}</span>
+  }
+
+  return <User size={sizeCfg.iconSize} className="opacity-70" />
 }
 
 function hashTone(name?: string): Exclude<AvatarTone, 'auto'> {
@@ -127,19 +161,17 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         )}
         {...props}
       >
-        {hasImage ? (
-          <img
-            src={src!}
-            alt={alt || name || 'Avatar'}
-            onError={() => setImageError(true)}
-            className={cn('h-full w-full object-cover', roundedClass, imageClassName)}
-          />
-        ) : fallback && typeof fallback !== 'string' ? (
-          fallback
-        ) : initials ? (
-          <span className={cn('tracking-wider', sizeCfg.text)}>{initials}</span>
-        ) : (
-          <User size={sizeCfg.iconSize} className="opacity-70" />
+        {renderAvatarContent(
+          hasImage,
+          src,
+          alt,
+          name,
+          roundedClass,
+          imageClassName,
+          setImageError,
+          fallback,
+          initials,
+          sizeCfg
         )}
 
         {status && (
