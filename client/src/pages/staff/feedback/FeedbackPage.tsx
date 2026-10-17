@@ -13,11 +13,11 @@ import {
   StaffPageHeader,
   StaffSelect,
   StaffSkeleton,
-  StaffStatusBadge,
   SubmitButton,
 } from '@/components/StaffUI'
-import { Button, Card, Form } from '@/components/ui'
+import { Button, Card, Form, Badge, StatusBadge } from '@/components/ui'
 import { toast } from '@/lib/toast'
+import type { Tone } from '@/lib/variants'
 
 export default function StaffFeedbackPage() {
   const { t } = useTranslation('staff')
@@ -252,13 +252,13 @@ export default function StaffFeedbackPage() {
                 </div>
 
                 <div className="flex shrink-0 flex-col items-end gap-2">
-                  <StaffStatusBadge status={fb.status} />
-                  <span
-                    className="rogym-tone-badge is-compact"
-                    data-tone={severityTone(fb.severity)}
+                  <StatusBadge status={fb.status} />
+                  <Badge
+                    tone={severityTone(fb.severity)}
+                    size="xs"
                   >
                     {severityLabel(fb.severity)}
-                  </span>
+                  </Badge>
                 </div>
               </div>
 
@@ -384,22 +384,22 @@ export default function StaffFeedbackPage() {
           <div className="space-y-5">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <StaffStatusBadge status={selected.status} />
+                <StatusBadge status={selected.status} />
 
                 <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg font-bold text-xs">
                   <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
                   <span>{selected.rating ?? 5}/5 sao</span>
                 </div>
 
-                <span
-                  className="rogym-tone-badge"
-                  data-tone={severityTone(selected.severity)}
+                <Badge
+                  tone={severityTone(selected.severity)}
+                  size="sm"
                 >
                   {severityLabel(selected.severity)}
-                </span>
-                <span className="rogym-tone-badge" data-tone="info">
+                </Badge>
+                <Badge tone="info" size="sm">
                   {feedbackTypeLabel(selected.feedbackType)}
-                </span>
+                </Badge>
 
                 {selected.isAnonymous && (
                   <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-surface-sunken text-fg-secondary">
@@ -546,8 +546,8 @@ export default function StaffFeedbackPage() {
   )
 }
 
-function severityTone(severity: string) {
+function severityTone(severity: string): Tone {
   if (severity === 'high') return 'danger'
   if (severity === 'medium') return 'warning'
-  return 'low'
+  return 'neutral'
 }

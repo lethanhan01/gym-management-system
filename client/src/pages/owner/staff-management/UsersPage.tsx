@@ -139,7 +139,7 @@ export default function UsersPage() {
       header: t('staffManagement.users.table.position'),
       align: 'right',
       render: (staff) => (
-        <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'muted'}>
+        <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'neutral'}>
           {positionLabel[staff.position] ?? staff.position}
         </Badge>
       ),
@@ -148,7 +148,7 @@ export default function UsersPage() {
       key: 'status',
       header: t('staffManagement.users.table.status'),
       render: (staff) => (
-        <Badge tone={USER_STATUS_TONE[staff.status] ?? 'muted'}>
+        <Badge tone={USER_STATUS_TONE[staff.status] ?? 'neutral'}>
           {userStatusLabel[staff.status] ?? staff.status}
         </Badge>
       ),

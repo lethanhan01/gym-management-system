@@ -155,6 +155,7 @@
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     color: var(--color-fg-muted);
     font-size: 0.75rem;
     line-height: 1.25rem;
@@ -222,104 +223,30 @@
     opacity: 1;
   }
 
-  .rogym-notification-alert {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    border: 1px solid var(--color-status-success-border);
-    border-radius: 8px;
-    background: var(--color-status-success-bg);
-    color: var(--color-status-success-fg);
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-  }
-
-  .rogym-notification-alert__content {
-    min-width: 0;
-  }
-
-  .rogym-notification-alert__title {
-    margin-bottom: 0.125rem;
-    color: var(--color-fg-primary);
-    font-weight: 700;
-  }
-
-  .rogym-notification-alert__message {
-    overflow-wrap: anywhere;
-  }
-
-  .rogym-notification-alert__action {
-    flex-shrink: 0;
-  }
-
   /* Status tone modifiers */
-  .rogym-notification-toast[data-tone='success'],
-  .rogym-notification-alert[data-tone='success'] {
-    --rogym-tone: var(--color-status-success-fg);
-  }
-
   .rogym-notification-toast[data-tone='success'] {
+    --rogym-tone: var(--color-status-success-fg);
     border-color: var(--color-status-success-border);
     background: var(--color-status-success-surface);
   }
 
-  .rogym-notification-alert[data-tone='success'] {
-    border-color: var(--color-status-success-border);
-    background: var(--color-status-success-bg);
-    color: var(--color-status-success-fg);
-  }
-
-  .rogym-notification-toast[data-tone='error'],
-  .rogym-notification-toast[data-tone='danger'],
-  .rogym-notification-alert[data-tone='error'],
-  .rogym-notification-alert[data-tone='danger'] {
-    --rogym-tone: var(--color-status-danger-fg);
-  }
-
   .rogym-notification-toast[data-tone='error'],
   .rogym-notification-toast[data-tone='danger'] {
+    --rogym-tone: var(--color-status-danger-fg);
     border-color: var(--color-status-danger-border);
     background: var(--color-status-danger-surface);
   }
 
-  .rogym-notification-alert[data-tone='error'],
-  .rogym-notification-alert[data-tone='danger'] {
-    border-color: var(--color-status-danger-border);
-    background: var(--color-status-danger-bg);
-    color: var(--color-status-danger-fg);
-  }
-
-  .rogym-notification-toast[data-tone='warning'],
-  .rogym-notification-alert[data-tone='warning'] {
-    --rogym-tone: var(--color-status-warning-fg);
-  }
-
   .rogym-notification-toast[data-tone='warning'] {
+    --rogym-tone: var(--color-status-warning-fg);
     border-color: var(--color-status-warning-border);
     background: var(--color-status-warning-surface);
   }
 
-  .rogym-notification-alert[data-tone='warning'] {
-    border-color: var(--color-status-warning-border);
-    background: var(--color-status-warning-bg);
-    color: var(--color-status-warning-fg);
-  }
-
-  .rogym-notification-toast[data-tone='info'],
-  .rogym-notification-alert[data-tone='info'] {
-    --rogym-tone: var(--color-status-info-fg);
-  }
-
   .rogym-notification-toast[data-tone='info'] {
+    --rogym-tone: var(--color-status-info-fg);
     border-color: var(--color-status-info-border);
     background: var(--color-status-info-surface);
-  }
-
-  .rogym-notification-alert[data-tone='info'] {
-    border-color: var(--color-status-info-border);
-    background: var(--color-status-info-bg);
-    color: var(--color-status-info-fg);
   }
 
   @media (max-width: 767px) {
@@ -354,15 +281,6 @@
 
     .rogym-notification-panel__item-message {
       overflow-wrap: anywhere;
-    }
-
-    .rogym-notification-alert {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .rogym-notification-alert__action {
-      width: 100%;
     }
   }
 }

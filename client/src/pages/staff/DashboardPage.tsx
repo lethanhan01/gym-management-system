@@ -183,7 +183,7 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
               ? 'danger'
               : feedback.severity === 'medium'
                 ? 'warning'
-                : 'muted'
+                : 'neutral'
           }
         />
       </div>

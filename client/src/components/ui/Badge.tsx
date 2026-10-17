@@ -4,25 +4,17 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/utils'
+import type { Tone, Emphasis, Size } from '@/lib/variants'
 import { getBadgeClasses } from './badge-utils'
 
-export type BadgeTone =
-  | 'success'
-  | 'accent'
-  | 'warning'
-  | 'danger'
-  | 'muted'
-  | 'primary'
-  | 'outline'
-  | 'info'
-  | 'purple'
-
-export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg'
+export type BadgeTone = Tone
+export type BadgeEmphasis = Emphasis
+export type BadgeSize = Size
 
 export interface BaseBadgeProps {
-  tone?: BadgeTone
-  size?: BadgeSize
-  badgeSize?: BadgeSize
+  tone?: Tone
+  emphasis?: Emphasis
+  size?: Size
   leftIcon?: ReactNode
   rightIcon?: ReactNode
   truncate?: boolean
@@ -37,9 +29,9 @@ export interface BadgeProps
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   (
     {
-      tone = 'muted',
+      tone = 'neutral',
+      emphasis = 'subtle',
       size = 'md',
-      badgeSize,
       leftIcon,
       rightIcon,
       truncate,
@@ -55,8 +47,8 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         ref={ref}
         className={getBadgeClasses({
           tone,
+          emphasis,
           size,
-          badgeSize,
           truncate,
           interactive,
           className,
@@ -81,3 +73,5 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   }
 )
 Badge.displayName = 'Badge'
+
+export { badgeVariants, type BadgeVariantProps } from './badge-utils'

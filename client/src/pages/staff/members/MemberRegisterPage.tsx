@@ -295,7 +295,7 @@ function Step2({
                   </div>
                   {pkg.includesPt && (
                     <div className="mt-2">
-                      <Badge tone="accent" badgeSize="sm">
+                      <Badge tone="accent" size="sm">
                         {t('members.register.includesPt')}
                       </Badge>
                     </div>

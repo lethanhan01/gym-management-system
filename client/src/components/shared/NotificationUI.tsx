@@ -1,11 +1,13 @@
 import type { AriaRole, ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { Tone } from '@/lib/variants'
+import { Alert } from '@/components/ui'
 
-export type NotificationTone = 'success' | 'error' | 'warning' | 'info'
+export type NotificationTone = Tone | 'error'
 
 function defaultRole(tone: NotificationTone): AriaRole {
-  return tone === 'error' || tone === 'warning' ? 'alert' : 'status'
+  return tone === 'error' || tone === 'danger' || tone === 'warning' ? 'alert' : 'status'
 }
 
 export function NotificationToast({
@@ -55,14 +57,17 @@ export function NotificationAlert({
   action?: ReactNode
   role?: AriaRole
 }>) {
+  const effectiveTone: Tone = tone === 'error' ? 'danger' : tone
   return (
-    <div className="rogym-notification-alert" data-tone={tone} role={role ?? defaultRole(tone)}>
-      <div className="rogym-notification-alert__content">
-        {title && <div className="rogym-notification-alert__title">{title}</div>}
-        <div className="rogym-notification-alert__message">{message}</div>
-      </div>
-      {action && <div className="rogym-notification-alert__action">{action}</div>}
-    </div>
+    <Alert
+      tone={effectiveTone}
+      role={role ?? defaultRole(tone)}
+      className="rogym-notification-alert"
+      data-tone={tone}
+      action={action}
+      title={title}
+      description={message}
+    />
   )
 }
 

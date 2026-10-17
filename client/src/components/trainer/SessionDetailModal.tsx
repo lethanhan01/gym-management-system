@@ -16,7 +16,8 @@ import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
 import { DateTimePickerInput, Button, Form, Modal } from '@/components/ui'
-import { TrainerSelect, TrainerStatusBadge } from '@/components/TrainerUI'
+import { TrainerSelect } from '@/components/TrainerUI'
+import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
 
@@ -490,7 +491,7 @@ function resolveModalParts(p: ResolveModalPartsParams) {
     title: (
       <span className="flex flex-wrap items-center gap-2">
         {p.session.memberName}
-        <TrainerStatusBadge status={p.session.status} />
+        <SessionStatusBadge status={p.session.status} />
       </span>
     ),
     body: <SessionViewBody session={p.session} error={p.error} />,

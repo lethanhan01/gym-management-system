@@ -21,8 +21,8 @@ import {
   TrainerPageHeader,
   TrainerSelect,
   TrainerSkeleton,
-  TrainerStatusBadge,
 } from '@/components/TrainerUI'
+import { StatusBadge } from '@/components/ui'
 import { ExerciseTargetFields, NumberField } from '@/components/workout/PlanBuilderUI'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
 
@@ -411,7 +411,7 @@ export default function TrainerPlanBuilderPage() {
         }
       />
       <div className="flex items-center gap-3">
-        <TrainerStatusBadge status={plan.status} />
+        <StatusBadge status={plan.status} />
         <span className="text-sm text-fg-dim">
           {t('plans.builder.weekSummary', {
             weeks: groupedWeeks.length,

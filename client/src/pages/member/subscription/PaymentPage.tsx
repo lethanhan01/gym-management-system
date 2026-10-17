@@ -144,7 +144,7 @@ export default function PaymentPage() {
                     {t('subscription.payment.withPt')}
                   </Badge>
                 ) : (
-                  <Badge tone="muted" size="xs" leftIcon={<UserX size={11} />}>
+                  <Badge tone="neutral" size="xs" leftIcon={<UserX size={11} />}>
                     {t('subscription.payment.selfTrain')}
                   </Badge>
                 )}
@@ -215,7 +215,7 @@ export default function PaymentPage() {
                         {t('subscription.payment.withPt')}
                       </Badge>
                     ) : (
-                      <Badge tone="muted" size="xs" leftIcon={<UserX size={11} />}>
+                      <Badge tone="neutral" size="xs" leftIcon={<UserX size={11} />}>
                         {t('subscription.payment.selfTrain')}
                       </Badge>
                     )}
@@ -249,7 +249,7 @@ export default function PaymentPage() {
               </div>
 
               {error && (
-                <Alert tone="error" description={error} className="mb-4" />
+                <Alert tone="danger" description={error} className="mb-4" />
               )}
 
               <Button

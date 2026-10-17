@@ -166,7 +166,7 @@ function LineAccountCard({
       </header>
 
       <CardContent className="p-0">
-        {lineError && <Alert tone="error" description={lineError} className="mb-4" />}
+        {lineError && <Alert tone="danger" description={lineError} className="mb-4" />}
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-fg-secondary">
@@ -474,7 +474,7 @@ export default function MemberProfilePage() {
                   {displayName}
                 </CardTitle>
                 <div className="pt-0.5">
-                  <Badge tone="muted" size="sm" className="font-mono">
+                  <Badge tone="neutral" size="sm" className="font-mono">
                     {memberCodeText}
                   </Badge>
                 </div>

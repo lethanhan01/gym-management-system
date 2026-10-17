@@ -1,6 +1,7 @@
 import i18n from './i18n'
+import type { Tone } from './variants'
 
-export type StatusTone = 'success' | 'accent' | 'warning' | 'danger' | 'muted'
+export type StatusTone = Tone
 
 export function statusLabel(status?: string | null): string {
   if (!status) return i18n.t('status.unknown', { ns: 'common' })
@@ -8,7 +9,7 @@ export function statusLabel(status?: string | null): string {
   return i18n.t(`status.${key}`, { ns: 'common', defaultValue: status.replace(/_/g, ' ') })
 }
 
-export function statusTone(status?: string | null): StatusTone {
+export function statusTone(status?: string | null): Tone {
   if (status === 'active' || status === 'completed' || status === 'resolved') return 'success'
   if (
     status === 'scheduled' ||
@@ -36,6 +37,6 @@ export function statusTone(status?: string | null): StatusTone {
     status === 'archived' ||
     status === 'replaced'
   )
-    return 'muted'
-  return 'muted'
+    return 'neutral'
+  return 'neutral'
 }

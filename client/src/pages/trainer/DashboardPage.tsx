@@ -14,8 +14,8 @@ import {
   TrainerPageHeader,
   TrainerSkeleton,
   TrainerStatCard,
-  TrainerStatusBadge,
 } from '@/components/TrainerUI'
+import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 import { toast } from '@/lib/toast'
 
@@ -78,7 +78,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
           {session.memberName}
         </p>
         <span className="shrink-0">
-          <TrainerStatusBadge status={session.status} />
+          <SessionStatusBadge status={session.status} />
         </span>
       </div>
 
@@ -163,7 +163,7 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
           {session.roomName ? ` · ${session.roomName}` : ''}
         </div>
       </div>
-      <TrainerStatusBadge status={session.status} />
+      <SessionStatusBadge status={session.status} />
     </Button>
   )
 })

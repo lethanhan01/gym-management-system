@@ -42,7 +42,7 @@ function totalSets(log: WorkoutLog): number {
 function MiniProgressBar({ done, total }: Readonly<{ done: number; total: number }>) {
   const pct = total > 0 ? Math.round((done / total) * 100) : 0
   return (
-    <ProgressBar value={pct} tone="primary" size="xs" className="mt-1 w-20" aria-label={`${pct}% set hoàn thành`} />
+    <ProgressBar value={pct} tone="accent" size="xs" className="mt-1 w-20" aria-label={`${pct}% set hoàn thành`} />
   )
 }
 

@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { Alert, AlertTitle, AlertDescription } from './Alert'
 
 describe('Alert Component', () => {
-  it('renders alert with title and description', () => {
+  it('renders alert with title and description using tone="danger"', () => {
     render(
-      <Alert tone="error">
+      <Alert tone="danger">
         <AlertTitle>Lỗi hệ thống</AlertTitle>
         <AlertDescription>Không thể kết nối tới server</AlertDescription>
       </Alert>
@@ -17,6 +17,28 @@ describe('Alert Component', () => {
     expect(alertEl).toHaveAttribute('aria-live', 'assertive')
     expect(screen.getByText('Lỗi hệ thống')).toBeInTheDocument()
     expect(screen.getByText('Không thể kết nối tới server')).toBeInTheDocument()
+  })
+
+  it('renders with different emphasis levels: subtle, solid, outline', () => {
+    const { rerender } = render(
+      <Alert tone="success" emphasis="subtle" title="Subtle Alert" />
+    )
+    let alertEl = screen.getByRole('status')
+    expect(alertEl).toHaveClass('bg-status-success-bg', 'text-status-success-fg')
+
+    rerender(<Alert tone="success" emphasis="solid" title="Solid Alert" />)
+    alertEl = screen.getByRole('status')
+    expect(alertEl).toHaveClass('bg-status-success-solid', 'text-status-success-on-solid')
+
+    rerender(<Alert tone="success" emphasis="outline" title="Outline Alert" />)
+    alertEl = screen.getByRole('status')
+    expect(alertEl).toHaveClass('bg-transparent', 'border-status-success-border', 'text-status-success-fg')
+  })
+
+  it('renders danger tone with solid emphasis', () => {
+    render(<Alert tone="danger" emphasis="solid" title="Filled Alert" />)
+    const alertEl = screen.getByRole('alert')
+    expect(alertEl).toHaveClass('bg-status-danger-solid', 'text-status-danger-on-solid')
   })
 
   it('triggers onClose when close button is clicked', () => {

@@ -268,7 +268,7 @@ function AttendanceListSidebar({
   const METHOD_LABEL: Record<string, { label: string; tone: BadgeTone }> = {
     realtime: { label: t('attendance.methodLabel.realtime'), tone: 'info' },
     manual: { label: t('attendance.methodLabel.manual'), tone: 'warning' },
-    qr: { label: t('attendance.methodLabel.qr'), tone: 'muted' },
+    qr: { label: t('attendance.methodLabel.qr'), tone: 'neutral' },
   }
   return (
     <aside className="space-y-5">
@@ -313,7 +313,7 @@ function AttendanceListSidebar({
         ) : (
           <div className="space-y-2">
             {logs.map((log) => {
-              const method = METHOD_LABEL[log.method] ?? { label: log.method, tone: 'muted' as BadgeTone }
+              const method = METHOD_LABEL[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
               return (
                 <div
                   key={log.attendanceId}
@@ -423,7 +423,7 @@ export default function AttendancePage() {
   const METHOD_LABEL_MOBILE: Record<string, { label: string; tone: BadgeTone }> = {
     realtime: { label: t('attendance.methodLabel.realtime'), tone: 'info' },
     manual: { label: t('attendance.methodLabel.manual'), tone: 'warning' },
-    qr: { label: t('attendance.methodLabel.qr'), tone: 'muted' },
+    qr: { label: t('attendance.methodLabel.qr'), tone: 'neutral' },
   }
 
   return (
@@ -491,7 +491,7 @@ export default function AttendancePage() {
               [...calLogs]
                 .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime())
                 .map((log) => {
-                  const method = METHOD_LABEL_MOBILE[log.method] ?? { label: log.method, tone: 'muted' as BadgeTone }
+                  const method = METHOD_LABEL_MOBILE[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
                   return (
                     <Card
                       as="article"

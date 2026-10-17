@@ -77,7 +77,7 @@ function FeedbackCard({
             )}
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <Badge tone="muted">{typeLabel}</Badge>
+              <Badge tone="neutral">{typeLabel}</Badge>
               <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-warning-subtle border border-status-warning-subtle text-xs font-bold text-status-warning-fg">
                 <Star size={12} className="fill-status-warning-solid text-status-warning-fg shrink-0" />
                 <span>{score}/5</span>
@@ -182,7 +182,7 @@ export default function MyFeedbackPage() {
     open: { label: t('feedback.list.statusLabel.open'), tone: 'warning' },
     in_progress: { label: t('feedback.list.statusLabel.in_progress'), tone: 'info' },
     resolved: { label: t('feedback.list.statusLabel.resolved'), tone: 'success' },
-    rejected: { label: t('feedback.list.statusLabel.rejected'), tone: 'muted' },
+    rejected: { label: t('feedback.list.statusLabel.rejected'), tone: 'neutral' },
   }
 
   const TYPE_MAP: Record<string, string> = {
@@ -331,7 +331,7 @@ export default function MyFeedbackPage() {
             <FeedbackCard
               key={fb.feedbackId}
               fb={fb}
-              status={STATUS_MAP[fb.status] ?? { label: fb.status, tone: 'muted' as BadgeTone }}
+              status={STATUS_MAP[fb.status] ?? { label: fb.status, tone: 'neutral' as BadgeTone }}
               typeLabel={TYPE_MAP[fb.feedbackType] ?? fb.feedbackType}
               subject={getSubjectInfo(fb)}
               onDelete={setDeletingId}

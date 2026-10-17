@@ -1,4 +1,5 @@
 import {
+  Badge,
   StatusBadge,
   type StatusTone,
 } from '@/components/ui'
@@ -22,14 +23,14 @@ export {
 
 export { OwnerDateRangeFilter } from '@/components/shared/OwnerDateRangeFilter'
 
-export function OwnerBadge({ label, color }: Readonly<{ label: string; color: string }>) {
+export function OwnerBadge({ label, color }: Readonly<{ label: string; color?: string }>) {
   return (
-    <span
-      className="rogym-tone-badge is-compact"
-      style={{ '--rogym-tone': color } as React.CSSProperties}
+    <Badge
+      size="sm"
+      style={color ? ({ borderColor: color, color } as React.CSSProperties) : undefined}
     >
       {label}
-    </span>
+    </Badge>
   )
 }
 

@@ -455,9 +455,17 @@ export default function CreateWorkoutDaySessionPage() {
                   const initialRest = setIndex < sets.length - 1 || exerciseIndex < exercises.length - 1
                     ? Math.max(0, upcomingConfig?.restSeconds ?? 0)
                     : 0
-                  const displayRest = nextSegment?.kind === 'rest'
-                    ? nextSegment
-                    : (!runtime && initialRest > 0 ? { kind: 'rest' as const, durationSec: initialRest, planExerciseId: exercise.planExerciseId, setIndex } : undefined)
+                  let displayRest: typeof nextSegment | undefined
+                  if (nextSegment?.kind === 'rest') {
+                    displayRest = nextSegment
+                  } else if (!runtime && initialRest > 0) {
+                    displayRest = {
+                      kind: 'rest' as const,
+                      durationSec: initialRest,
+                      planExerciseId: exercise.planExerciseId,
+                      setIndex,
+                    }
+                  }
                   const isRestAfter = !!displayRest
                   const restActive = isRestAfter && runtime?.segmentIndex === setSegmentIndex + 1
                   const restCompleted = isRestAfter && (runtime?.segmentIndex ?? -1) > setSegmentIndex + 1
@@ -486,7 +494,7 @@ export default function CreateWorkoutDaySessionPage() {
             </Card>
           )
         })}
-        {submitError && <Alert tone="error" description={submitError} className="pt-2 text-center" />}
+        {submitError && <Alert tone="danger" description={submitError} className="pt-2 text-center" />}
         <div className="hidden md:flex items-center justify-end gap-3 pt-2">
           {status === 'idle' && (
             <Button variant="primary" onClick={startTimer} leftIcon={<Play size={15} />}>

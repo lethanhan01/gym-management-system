@@ -580,7 +580,7 @@ function InteractiveRichMenuGrid({
           >
             {/* Zone Badge using UI Badge Component */}
             <Badge
-              tone="muted"
+              tone="neutral"
               size="xs"
               className={`${
                 compact ? 'mb-1 text-[9px] px-1 py-0' : 'mb-2 text-xs'
@@ -1651,7 +1651,7 @@ export default function LineMockInboxPage() {
                         3. Thanh Toán & Góp Ý
                       </h3>
                     </div>
-                    <Badge tone="purple" size="xs">2 Mẫu</Badge>
+                    <Badge tone="accent" size="xs">2 Mẫu</Badge>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <Button variant="plain"

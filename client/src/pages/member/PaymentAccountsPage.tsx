@@ -260,7 +260,7 @@ export default function PaymentAccountsPage() {
               label={t('paymentAccounts.checkboxDefault')}
             />
 
-            {formError && <Alert tone="error" description={formError} />}
+            {formError && <Alert tone="danger" description={formError} />}
             {formSuccess && <Alert tone="success" description={t('paymentAccounts.submitSuccess')} />}
 
             <Button

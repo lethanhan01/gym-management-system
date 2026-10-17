@@ -7,7 +7,7 @@ import {
   Select,
   Separator,
   type AlertTone,
-  type AlertVariant,
+  type AlertEmphasis,
 } from '@/components/ui'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
@@ -17,6 +17,10 @@ const ALERT_SAMPLE_CONTENT: Record<AlertTone, { title: string; description: stri
     title: 'Thông tin chung',
     description: 'Thời gian mở cửa áp dụng từ 05:30 đến 22:00 hàng ngày.',
   },
+  info: {
+    title: 'Lịch bảo trì phòng tập',
+    description: 'Khu vực bơi lội và xông hơi sẽ bảo trì từ 22:00 hôm nay.',
+  },
   success: {
     title: 'Kích hoạt thẻ thành công',
     description: 'Gói hội viên VIP 12 tháng đã sẵn sàng sử dụng.',
@@ -25,19 +29,19 @@ const ALERT_SAMPLE_CONTENT: Record<AlertTone, { title: string; description: stri
     title: 'Cảnh báo hạn sử dụng',
     description: 'Gói tập của hội viên còn lại 3 ngày, vui lòng liên hệ lễ tân gia hạn.',
   },
-  error: {
+  danger: {
     title: 'Lỗi kết nối máy quẹt thẻ',
     description: 'Không thể ghi nhận lượt check-in của thẻ RFID #984210.',
   },
-  info: {
-    title: 'Lịch bảo trì phòng tập',
-    description: 'Khu vực bơi lội và xông hơi sẽ bảo trì từ 22:00 hôm nay.',
+  accent: {
+    title: 'Sự kiện đặc biệt hè 2026',
+    description: 'Tham gia giải đấu RoGym Summer Fitness để nhận nhiều phần quà giá trị.',
   },
 }
 
 export function FeedbackShowcase() {
   const [alertTone, setAlertTone] = useState<AlertTone>('success')
-  const [alertVariant, setAlertVariant] = useState<AlertVariant>('subtle')
+  const [alertEmphasis, setAlertEmphasis] = useState<AlertEmphasis>('subtle')
   const [showAlert, setShowAlert] = useState(true)
 
   const currentAlert = ALERT_SAMPLE_CONTENT[alertTone] ?? ALERT_SAMPLE_CONTENT.info
@@ -73,7 +77,7 @@ export function FeedbackShowcase() {
       <ComponentPlaygroundCard
         id="alert"
         title="Alert Component (Inline Feedback)"
-        description="Khung thông báo nổi bật tại chỗ với 4 tone màu theo ngữ cảnh và 3 biến thể hiển thị."
+        description="Khung thông báo nổi bật tại chỗ với 6 tone màu semantic và 3 mức emphasis (subtle, solid, outline)."
         badge="Feedback Core"
         controls={
           <div className="flex flex-wrap items-center gap-4 text-xs w-full">
@@ -84,23 +88,25 @@ export function FeedbackShowcase() {
                 onValueChange={(val) => setAlertTone(val as AlertTone)}
                 className="w-28 text-xs"
               >
+                <option value="neutral">neutral</option>
+                <option value="info">info</option>
                 <option value="success">success</option>
                 <option value="warning">warning</option>
-                <option value="error">error</option>
-                <option value="info">info</option>
+                <option value="danger">danger</option>
+                <option value="accent">accent</option>
               </Select>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-white/60">Variant:</span>
+              <span className="text-white/60">Emphasis:</span>
               <Select
-                value={alertVariant}
-                onValueChange={(val) => setAlertVariant(val as AlertVariant)}
+                value={alertEmphasis}
+                onValueChange={(val) => setAlertEmphasis(val as AlertEmphasis)}
                 className="w-28 text-xs"
               >
                 <option value="subtle">subtle</option>
-                <option value="filled">filled</option>
-                <option value="bordered">bordered</option>
+                <option value="solid">solid</option>
+                <option value="outline">outline</option>
               </Select>
             </div>
 
@@ -109,13 +115,13 @@ export function FeedbackShowcase() {
             </Button>
           </div>
         }
-        codeSnippet={`<Alert tone="${alertTone}" variant="${alertVariant}" title="Tiêu đề thông báo" description="Nội dung chi tiết cảnh báo..." />`}
+        codeSnippet={`<Alert tone="${alertTone}" emphasis="${alertEmphasis}" title="${currentAlert.title}" description="${currentAlert.description}" />`}
       >
         <div className="space-y-4">
           {showAlert && (
             <Alert
               tone={alertTone}
-              variant={alertVariant}
+              emphasis={alertEmphasis}
               title={currentAlert.title}
               description={currentAlert.description}
             />

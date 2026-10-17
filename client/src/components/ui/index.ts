@@ -1,3 +1,18 @@
+// Semantic Variants & Tokens Contracts (SEM-PROPS)
+export {
+  TONES,
+  EMPHASES,
+  SIZES,
+  type Tone,
+  type Emphasis,
+  type Size,
+  type FgRole,
+  isValidTone,
+  isValidEmphasis,
+  isValidSize,
+} from '@/lib/variants'
+export { TONE_STYLES, toneClasses } from '@/lib/tone-styles'
+
 // Buttons & Actions
 export {
   Button,
@@ -83,7 +98,15 @@ export {
   type SearchToolbarLayout,
 } from './SearchToolbar'
 export { FilterBar, type FilterBarProps, type FilterChipItem } from './FilterBar'
-export { Chip, type ChipProps, type ChipTone, type ChipSize } from './Chip'
+export {
+  Chip,
+  chipVariants,
+  type ChipProps,
+  type ChipTone,
+  type ChipEmphasis,
+  type ChipSize,
+  type ChipVariantProps,
+} from './Chip'
 export { TagInput, type TagInputProps } from './TagInput'
 
 // Overlays, Menus & Dialogs (Radix UI Primitives)
@@ -193,16 +216,17 @@ export { Pagination, type PaginationProps } from './Pagination'
 export {
   Badge,
   type BadgeTone,
+  type BadgeEmphasis,
   type BadgeSize,
   type BaseBadgeProps,
   type BadgeProps,
 } from './Badge'
-export { getBadgeClasses, normalizeBadgeSize } from './badge-utils'
+export { getBadgeClasses, badgeVariants, type BadgeVariantProps } from './badge-utils'
 export {
   StatusBadge,
   type StatusBadgeProps,
-  type StatusTone,
 } from './StatusBadge'
+export { type StatusTone } from '@/lib/status'
 export {
   Avatar,
   AvatarGroup,
@@ -286,15 +310,20 @@ export {
   Alert,
   AlertTitle,
   AlertDescription,
+  alertVariants,
   type AlertProps,
   type AlertTone,
-  type AlertVariant,
+  type AlertEmphasis,
+  type AlertVariantProps,
 } from './Alert'
 export {
   ProgressBar,
+  progressBarTrackVariants,
+  progressBarIndicatorVariants,
   type ProgressBarProps,
   type ProgressBarTone,
   type ProgressBarSize,
+  type ProgressBarVariantProps,
 } from './ProgressBar'
 export {
   Skeleton,

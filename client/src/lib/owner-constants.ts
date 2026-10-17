@@ -12,14 +12,14 @@ export const USER_STATUS_TONE: Record<string, BadgeTone> = {
   active: 'success',
   pending_verification: 'warning',
   locked: 'danger',
-  deleted: 'muted',
+  deleted: 'neutral',
 }
 
 export const STAFF_POSITION_TONE: Record<string, BadgeTone> = {
   staff: 'info',
-  trainer: 'purple',
+  trainer: 'accent',
   owner: 'warning',
-  member: 'primary',
+  member: 'accent',
 }
 
 export const FEEDBACK_SEVERITY_TONE: Record<string, BadgeTone> = {

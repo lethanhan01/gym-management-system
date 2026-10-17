@@ -22,8 +22,8 @@ const SUB_STATUS_MAP: Record<string, { label: string; tone: BadgeTone }> = {
   active: { label: 'Đang hoạt động', tone: 'success' },
   pending: { label: 'Chờ kích hoạt', tone: 'warning' },
   cancelled: { label: 'Đã hủy', tone: 'danger' },
-  expired: { label: 'Hết hạn', tone: 'muted' },
-  ended: { label: 'Đã kết thúc', tone: 'muted' },
+  expired: { label: 'Hết hạn', tone: 'neutral' },
+  ended: { label: 'Đã kết thúc', tone: 'neutral' },
 }
 
 function getRealStatus(s: Subscription): string {
@@ -92,7 +92,7 @@ export function ActiveSubscriptionDetails({
         {/* ── LEFT: main subscription card ── */}
         <Card variant="compact" className="p-8 flex flex-col gap-6">
           <div>
-            <Badge tone={SUB_STATUS_MAP[realStatus]?.tone ?? 'muted'}>
+            <Badge tone={SUB_STATUS_MAP[realStatus]?.tone ?? 'neutral'}>
               {t(`subscription.current.statusLabel.${realStatus}`, {
                 defaultValue: subscription.status,
               })}
@@ -114,7 +114,7 @@ export function ActiveSubscriptionDetails({
                 </span>
               </div>
               <ProgressBar
-                tone={isExpiring ? 'warning' : 'primary'}
+                tone={isExpiring ? 'warning' : 'accent'}
                 size="sm"
                 max={100}
                 value={progress}

@@ -40,5 +40,40 @@ describe('ProgressBar Component', () => {
     render(<ProgressBar ref={ref} value={50} />)
     expect(ref.current).toBeInstanceOf(HTMLDivElement)
   })
+
+  it('renders semantic tones correctly: accent, neutral, danger, warning', () => {
+    const { rerender } = render(<ProgressBar value={40} tone="accent" />)
+    let indicator = screen.getByRole('progressbar').firstElementChild
+    expect(indicator).toHaveClass('bg-action-accent')
+
+    rerender(<ProgressBar value={40} tone="neutral" />)
+    indicator = screen.getByRole('progressbar').firstElementChild
+    expect(indicator).toHaveClass('bg-fg-muted')
+
+    rerender(<ProgressBar value={40} tone="danger" />)
+    indicator = screen.getByRole('progressbar').firstElementChild
+    expect(indicator).toHaveClass('bg-status-danger-solid')
+
+    rerender(<ProgressBar value={40} tone="warning" />)
+    indicator = screen.getByRole('progressbar').firstElementChild
+    expect(indicator).toHaveClass('bg-status-warning-solid')
+  })
+
+  it('applies standard height scale for sizes: xs, sm, md, lg, xl', () => {
+    const { rerender } = render(<ProgressBar value={50} size="xs" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('h-1')
+
+    rerender(<ProgressBar value={50} size="sm" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('h-1.5')
+
+    rerender(<ProgressBar value={50} size="md" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('h-2')
+
+    rerender(<ProgressBar value={50} size="lg" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('h-3')
+
+    rerender(<ProgressBar value={50} size="xl" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('h-4')
+  })
 })
 

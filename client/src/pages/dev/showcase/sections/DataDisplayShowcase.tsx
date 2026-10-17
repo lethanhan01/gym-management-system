@@ -59,7 +59,7 @@ export function DataDisplayShowcase() {
 
   // Progress Bar State
   const [progressVal, setProgressVal] = useState(65)
-  const [progressTone, setProgressTone] = useState<ProgressBarTone>('primary')
+  const [progressTone, setProgressTone] = useState<ProgressBarTone>('accent')
 
   // Filter & Sort table data
   const filteredMembers = useMemo(() => {
@@ -149,7 +149,7 @@ export function DataDisplayShowcase() {
       header: 'Gói tập & Chi nhánh',
       render: (row) => (
         <div>
-          <Badge tone={row.plan.includes('VIP') ? 'accent' : 'muted'} size="sm">
+          <Badge tone={row.plan.includes('VIP') ? 'accent' : 'neutral'} size="sm">
             {row.plan}
           </Badge>
           <p className="text-[11px] text-white/50 mt-0.5">{row.branch}</p>
@@ -437,11 +437,12 @@ export function DataDisplayShowcase() {
                   onValueChange={(val) => setProgressTone(val as ProgressBarTone)}
                   className="w-28 text-xs"
                 >
-                  <option value="primary">primary</option>
                   <option value="accent">accent</option>
+                  <option value="neutral">neutral</option>
                   <option value="success">success</option>
                   <option value="warning">warning</option>
                   <option value="danger">danger</option>
+                  <option value="info">info</option>
                 </Select>
               </div>
             </div>
@@ -479,7 +480,7 @@ export function DataDisplayShowcase() {
 
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="accent">Badge Accent</Badge>
-              <Badge tone="muted">Badge Muted</Badge>
+              <Badge tone="neutral">Badge Neutral</Badge>
               <Badge tone="success">Badge Success</Badge>
               <Badge tone="warning">Badge Warning</Badge>
               <Badge tone="danger">Badge Danger</Badge>

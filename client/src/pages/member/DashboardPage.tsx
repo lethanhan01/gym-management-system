@@ -84,7 +84,7 @@ const ErrorWidget = memo(function ErrorWidget({
   const { t } = useTranslation('member')
   return (
     <Alert
-      tone="error"
+      tone="danger"
       description={message ?? t('dashboard.errorLoad')}
       className="py-3 px-3.5"
     />
@@ -95,7 +95,7 @@ const SUB_STATUS_TONE: Record<string, BadgeTone> = {
   active: 'success',
   pending: 'warning',
   expired: 'danger',
-  cancelled: 'muted',
+  cancelled: 'neutral',
 }
 const SESSION_STATUS_TONE: Record<string, BadgeTone> = {
   scheduled: 'info',
@@ -104,13 +104,13 @@ const SESSION_STATUS_TONE: Record<string, BadgeTone> = {
   cancelled: 'danger',
 }
 const FEEDBACK_TYPE_TONE: Record<string, BadgeTone> = {
-  staff: 'purple',
+  staff: 'accent',
   equipment: 'warning',
   service: 'info',
 }
 const FEEDBACK_STATUS_TONE: Record<string, BadgeTone> = {
   resolved: 'success',
-  rejected: 'muted',
+  rejected: 'neutral',
   in_progress: 'warning',
 }
 
@@ -252,7 +252,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
       <Card as="article" variant="compact" padding="md" className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <span className="text-base font-bold text-white">{t('dashboard.subscription.sectionTitle')}</span>
-          <Badge tone="muted">{t('dashboard.subscription.noPackage')}</Badge>
+          <Badge tone="neutral">{t('dashboard.subscription.noPackage')}</Badge>
         </div>
         <p className="text-sm rogym-text-secondary">
           {t('dashboard.subscription.noPackageDesc')}
@@ -293,7 +293,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
       <div className="flex flex-col gap-1.5">
         <ProgressBar
           value={pct}
-          tone={isExpired ? 'danger' : 'primary'}
+          tone={isExpired ? 'danger' : 'accent'}
           size="md"
         />
 

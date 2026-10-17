@@ -112,7 +112,7 @@ export function AvailablePackagesModal({
                   <div className="flex items-center gap-2">
                     <h3 className="break-words font-bold text-fg-primary">{p.name}</h3>
                     {p.includesPt && (
-                      <Badge tone="accent" badgeSize="sm">
+                      <Badge tone="accent" size="sm">
                         {t('subscription.current.packageDetail.withPt')}
                       </Badge>
                     )}

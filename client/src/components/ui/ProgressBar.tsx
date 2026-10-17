@@ -1,19 +1,54 @@
 import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
+import { type Tone } from '@/lib/variants'
 
-export type ProgressBarTone =
-  | 'primary'
-  | 'cyan'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'purple'
+export type ProgressBarTone = Tone
 export type ProgressBarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+
+export const progressBarTrackVariants = cva(
+  'w-full overflow-hidden rounded-full bg-surface-sunken border border-line-subtle',
+  {
+    variants: {
+      size: {
+        xs: 'h-1',
+        sm: 'h-1.5',
+        md: 'h-2',
+        lg: 'h-3',
+        xl: 'h-4',
+      },
+    },
+    defaultVariants: {
+      size: 'md',
+    },
+  }
+)
+
+export const progressBarIndicatorVariants = cva(
+  'h-full rounded-full transition-all duration-300 ease-out',
+  {
+    variants: {
+      tone: {
+        accent: 'bg-action-accent shadow-[0_0_10px_rgba(66,224,158,0.4)]',
+        neutral: 'bg-fg-muted',
+        success: 'bg-status-success-solid shadow-[0_0_10px_rgba(52,211,153,0.4)]',
+        warning: 'bg-status-warning-solid shadow-[0_0_10px_rgba(251,191,36,0.4)]',
+        danger: 'bg-status-danger-solid shadow-[0_0_10px_rgba(239,68,68,0.4)]',
+        info: 'bg-status-info-solid shadow-[0_0_10px_rgba(147,197,253,0.4)]',
+      },
+    },
+    defaultVariants: {
+      tone: 'accent',
+    },
+  }
+)
+
+export type ProgressBarVariantProps = VariantProps<typeof progressBarTrackVariants>
 
 export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   value: number
   max?: number
-  tone?: ProgressBarTone
+  tone?: Tone
   size?: ProgressBarSize
   label?: ReactNode
   hint?: ReactNode
@@ -27,29 +62,12 @@ export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   'aria-label'?: string
 }
 
-const SIZE_CLASSES: Record<ProgressBarSize, string> = {
-  xs: 'h-1',
-  sm: 'h-1.5',
-  md: 'h-2.5',
-  lg: 'h-3.5',
-  xl: 'h-5',
-}
-
-const TONE_CLASSES: Record<ProgressBarTone, string> = {
-  primary: 'bg-action-primary shadow-[0_0_10px_rgba(6,195,132,0.4)]',
-  cyan: 'bg-action-accent shadow-[0_0_10px_rgba(66,224,158,0.4)]',
-  success: 'bg-status-success-solid shadow-[0_0_10px_rgba(52,211,153,0.4)]',
-  warning: 'bg-status-warning-solid shadow-[0_0_10px_rgba(251,191,36,0.4)]',
-  danger: 'bg-status-danger-solid shadow-[0_0_10px_rgba(239,68,68,0.4)]',
-  purple: 'bg-status-accent-solid shadow-[0_0_10px_rgba(192,132,252,0.4)]',
-}
-
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
   (
     {
       value,
       max = 100,
-      tone = 'primary',
+      tone = 'accent',
       size = 'md',
       label,
       hint,
@@ -106,16 +124,14 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-label={ariaLabel}
           aria-labelledby={label ? `${autoId}-label` : undefined}
           className={cn(
-            'w-full overflow-hidden rounded-full bg-surface-sunken border border-line-subtle',
-            SIZE_CLASSES[size],
+            progressBarTrackVariants({ size }),
             trackClassName
           )}
         >
           <div
             style={{ width: `${percentage}%` }}
             className={cn(
-              'h-full rounded-full transition-all duration-300 ease-out',
-              TONE_CLASSES[tone],
+              progressBarIndicatorVariants({ tone }),
               animated && 'animate-pulse',
               striped &&
                 'bg-[linear-gradient(45deg,rgba(255,255,255,0.15)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0.15)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem]',
@@ -128,4 +144,3 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
   }
 )
 ProgressBar.displayName = 'ProgressBar'
-

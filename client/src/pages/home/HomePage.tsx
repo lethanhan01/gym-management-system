@@ -340,7 +340,7 @@ const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
     >
       {hot && (
         <Badge
-          tone="primary"
+          tone="accent"
           size="sm"
           className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-5 py-1 font-bold uppercase tracking-widest shadow-lg"
         >

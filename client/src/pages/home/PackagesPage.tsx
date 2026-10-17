@@ -67,14 +67,14 @@ export default function PackagesPage() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <Badge
-                    tone={p.hot ? 'accent' : 'muted'}
+                    tone={p.hot ? 'accent' : 'neutral'}
                     size="sm"
                     className="tracking-[0.2em] uppercase font-bold"
                   >
                     {p.tier}
                   </Badge>
                   {p.hot && (
-                    <Badge tone="primary" size="xs" className="tracking-wider uppercase">
+                    <Badge tone="accent" size="xs" className="tracking-wider uppercase">
                       {t('packages.popular', { defaultValue: 'PHỔ BIẾN' })}
                     </Badge>
                   )}

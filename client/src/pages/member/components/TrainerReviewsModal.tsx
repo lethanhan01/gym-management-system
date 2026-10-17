@@ -193,7 +193,7 @@ export default function TrainerReviewsModal({
                 {activeTrainer.fullName}
               </h3>
               {activeTrainer.staffCode && (
-                <Badge tone="muted" size="sm">
+                <Badge tone="neutral" size="sm">
                   {activeTrainer.staffCode}
                 </Badge>
               )}
@@ -203,7 +203,7 @@ export default function TrainerReviewsModal({
                 </Badge>
               )}
               {activeTrainer.experienceYears && activeTrainer.experienceYears > 0 ? (
-                <Badge tone="muted" size="sm">
+                <Badge tone="neutral" size="sm">
                   <Clock size={12} className="mr-1 inline" />
                   {t('chooseTrainer.experienceYears', { count: activeTrainer.experienceYears })}
                 </Badge>
@@ -247,7 +247,7 @@ export default function TrainerReviewsModal({
             ) : (
               <div className="py-2 text-center">
                 <Star size={36} className="mx-auto text-fg-disabled mb-2" />
-                <Badge tone="muted">{t('chooseTrainer.noReviewsYet')}</Badge>
+                <Badge tone="neutral">{t('chooseTrainer.noReviewsYet')}</Badge>
                 <p className="mt-2 text-xs text-fg-secondary">
                   {t('chooseTrainer.modal.emptyReviewsDesc')}
                 </p>
@@ -306,7 +306,7 @@ export default function TrainerReviewsModal({
               size="sm"
               label={t('chooseTrainer.modal.filterAll')}
               selected={selectedRating === null}
-              tone={selectedRating === null ? 'accent' : 'default'}
+              tone={selectedRating === null ? 'accent' : 'neutral'}
               onClick={() => setSelectedRating(null)}
             />
             {[5, 4, 3, 2, 1].map((starVal) => (
@@ -315,7 +315,7 @@ export default function TrainerReviewsModal({
                 size="sm"
                 label={t('chooseTrainer.modal.filterStar', { count: starVal })}
                 selected={selectedRating === starVal}
-                tone={selectedRating === starVal ? 'warning' : 'default'}
+                tone={selectedRating === starVal ? 'warning' : 'neutral'}
                 onClick={() =>
                   setSelectedRating(selectedRating === starVal ? null : starVal)
                 }
@@ -362,7 +362,7 @@ export default function TrainerReviewsModal({
               ))}
             </div>
           ) : error ? (
-            <Alert tone="error" description={error} />
+            <Alert tone="danger" description={error} />
           ) : reviews.length === 0 ? (
             <EmptyState
               size="sm"

@@ -14,9 +14,9 @@ import {
   Select,
   ResponsiveTable,
   ButtonLink,
-  StatusBadge,
   type ColumnDef,
 } from '@/components/ui'
+import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
 
 export default function MembersPage() {
   const { t } = useTranslation('staff')
@@ -104,7 +104,7 @@ export default function MembersPage() {
       key: 'status',
       header: t('members.list.colStatus'),
       render: (member) => (
-        <StatusBadge status={member.activeSubscription?.status ?? 'inactive'} />
+        <MemberStatusBadge status={member.activeSubscription?.status ?? 'inactive'} />
       ),
     },
     {
@@ -188,7 +188,7 @@ export default function MembersPage() {
                     <div className="text-xs text-fg-dim">{member.memberCode}</div>
                   </div>
                 </div>
-                <StatusBadge status={member.activeSubscription?.status ?? 'inactive'} />
+                <MemberStatusBadge status={member.activeSubscription?.status ?? 'inactive'} />
               </div>
               <div className="mt-3 text-sm text-fg-secondary">
                 {member.activeSubscription?.packageName ?? t('members.list.noActivePackage')}

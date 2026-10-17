@@ -26,4 +26,35 @@ describe('Chip Component', () => {
     fireEvent.click(removeBtn)
     expect(handleRemove).toHaveBeenCalledTimes(1)
   })
+
+  it('applies semantic tone classes and emphasis levels', () => {
+    const { rerender } = render(<Chip label="Success Subtle" tone="success" emphasis="subtle" />)
+    let chipEl = screen.getByText('Success Subtle').parentElement
+    expect(chipEl).toHaveClass('bg-status-success-bg', 'text-status-success-fg')
+
+    rerender(<Chip label="Success Solid" tone="success" emphasis="solid" />)
+    chipEl = screen.getByText('Success Solid').parentElement
+    expect(chipEl).toHaveClass('bg-status-success-solid', 'text-status-success-on-solid')
+
+    rerender(<Chip label="Success Outline" tone="success" emphasis="outline" />)
+    chipEl = screen.getByText('Success Outline').parentElement
+    expect(chipEl).toHaveClass('bg-transparent', 'border-status-success-border', 'text-status-success-fg')
+  })
+
+  it('automatically maps selected=true to solid emphasis', () => {
+    render(<Chip label="Selected Chip" tone="accent" selected onClick={vi.fn()} />)
+    const buttonEl = screen.getByRole('button', { name: 'Selected Chip' })
+    expect(buttonEl).toHaveAttribute('aria-pressed', 'true')
+    expect(buttonEl).toHaveClass('bg-action-accent', 'text-fg-on-solid')
+  })
+
+  it('renders different size scales: xs, sm, md, lg', () => {
+    const { rerender } = render(<Chip label="Size XS" size="xs" />)
+    let el = screen.getByText('Size XS').parentElement
+    expect(el).toHaveClass('h-5', 'text-[10px]')
+
+    rerender(<Chip label="Size LG" size="lg" />)
+    el = screen.getByText('Size LG').parentElement
+    expect(el).toHaveClass('h-8', 'text-sm')
+  })
 })

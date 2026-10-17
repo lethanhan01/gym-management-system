@@ -332,10 +332,10 @@ export default function UserDetailPage() {
               <p className="text-sm text-content-secondary">{staff.email}</p>
               {staff.phone && <p className="text-sm text-content-muted">{staff.phone}</p>}
               <div className="mt-3 flex flex-wrap gap-2">
-                <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'muted'}>
+                <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'neutral'}>
                   {POSITION_LABEL[staff.position] ?? staff.position}
                 </Badge>
-                <Badge tone={USER_STATUS_TONE[staff.status] ?? 'muted'}>
+                <Badge tone={USER_STATUS_TONE[staff.status] ?? 'neutral'}>
                   {USER_STATUS_LABEL[staff.status] ?? staff.status}
                 </Badge>
               </div>

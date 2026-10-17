@@ -347,7 +347,7 @@ function CreateSessionTimeSection({
                   </span>
                   {!slot.available && (
                     <Badge
-                      tone={slot.reason === 'PAST_TIME' ? 'muted' : 'danger'}
+                      tone={slot.reason === 'PAST_TIME' ? 'neutral' : 'danger'}
                       size="sm"
                       className="mt-1.5 text-[10px] py-0 px-1.5 font-normal"
                     >
@@ -365,7 +365,7 @@ function CreateSessionTimeSection({
         {!slotsLoading && availabilitySlots.length === 0 && (
           <Alert
             tone="neutral"
-            variant="subtle"
+            emphasis="subtle"
             className="py-3"
             description={t('sessions.create.noSlots')}
           />
@@ -672,7 +672,7 @@ export default function CreateSessionPage() {
 
       {error && !editBlocked && (
         <Alert
-          tone="error"
+          tone="danger"
           className="mb-6"
           title={t('sessions.create.error.generalTitle')}
           description={error}
@@ -751,7 +751,7 @@ export default function CreateSessionPage() {
             {/* 5. Summary Feedback Banner */}
             <Alert
               tone="info"
-              variant="subtle"
+              emphasis="subtle"
               icon={<Clock3 size={18} className="text-status-info-fg shrink-0" />}
               title={t('sessions.create.summaryTitle')}
               description={

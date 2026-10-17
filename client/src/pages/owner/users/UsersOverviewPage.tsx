@@ -16,10 +16,10 @@ import {
   ResponsiveTable,
   ButtonLink,
   Badge,
-  StatusBadge,
   TabsBar,
   type ColumnDef,
 } from '@/components/ui'
+import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
 
 type Tab = 'members' | 'staff'
 
@@ -142,7 +142,7 @@ export default function UsersOverviewPage() {
       key: 'status',
       header: t('usersOverview.memberTable.status'),
       render: (member) => (
-        <StatusBadge status={member.activeSubscription?.status ?? member.status} />
+        <MemberStatusBadge status={member.activeSubscription?.status ?? member.status} />
       ),
     },
     {
@@ -189,7 +189,7 @@ export default function UsersOverviewPage() {
       key: 'position',
       header: t('usersOverview.staffTable.position'),
       render: (s) => (
-        <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'muted'}>
+        <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'neutral'}>
           {POSITION_LABEL[s.position] ?? s.position}
         </Badge>
       ),
@@ -208,7 +208,7 @@ export default function UsersOverviewPage() {
       key: 'status',
       header: t('usersOverview.staffTable.status'),
       render: (s) => (
-        <Badge tone={USER_STATUS_TONE[s.status ?? 'active'] ?? 'muted'}>
+        <Badge tone={USER_STATUS_TONE[s.status ?? 'active'] ?? 'neutral'}>
           {USER_STATUS_LABEL[s.status ?? 'active'] ?? s.status ?? 'active'}
         </Badge>
       ),
@@ -312,7 +312,7 @@ export default function UsersOverviewPage() {
                     <div className="text-xs text-content-muted">{member.memberCode}</div>
                   </div>
                 </div>
-                <StatusBadge status={member.activeSubscription?.status ?? member.status} />
+                <MemberStatusBadge status={member.activeSubscription?.status ?? member.status} />
               </div>
               <div className="mt-3 text-sm text-content-secondary">
                 {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}
@@ -370,7 +370,7 @@ export default function UsersOverviewPage() {
                     <div className="text-xs text-content-muted">{s.staffCode}</div>
                   </div>
                 </div>
-                <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'muted'}>
+                <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'neutral'}>
                   {POSITION_LABEL[s.position] ?? s.position}
                 </Badge>
               </div>

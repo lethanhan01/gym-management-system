@@ -56,7 +56,7 @@ function TrainerConversationItem({
     statusBadge = <span className="text-[10px] text-fg-dim shrink-0">{timeAgo}</span>
   } else if (isNewConversation) {
     statusBadge = (
-      <Badge tone="primary" size="xs" className="text-[9px] px-1 py-0 h-4">
+      <Badge tone="accent" size="xs" className="text-[9px] px-1 py-0 h-4">
         {t('newBadge', 'Mới')}
       </Badge>
     )
@@ -232,7 +232,7 @@ export default function TrainerChatPage() {
                 {t('studentMessages', 'Tin nhắn học viên')}
               </h2>
             </div>
-            <Badge tone="primary" size="xs">
+            <Badge tone="accent" size="xs">
               {conversations.length}
             </Badge>
           </div>
@@ -242,7 +242,7 @@ export default function TrainerChatPage() {
             value={searchQuery}
             onChange={setSearchQuery}
             placeholder={t('searchStudents', 'Tìm theo tên, mã học viên...')}
-            inputSize="sm"
+            size="sm"
           />
         </div>
 
@@ -338,7 +338,7 @@ export default function TrainerChatPage() {
                     <h3 className="text-sm sm:text-base font-bold text-fg-primary truncate">
                       {currentConversation.participant.fullName}
                     </h3>
-                    <Badge tone="muted" size="xs" className="shrink-0">
+                    <Badge tone="neutral" size="xs" className="shrink-0">
                       {t('student', 'Học viên')}
                     </Badge>
                   </div>

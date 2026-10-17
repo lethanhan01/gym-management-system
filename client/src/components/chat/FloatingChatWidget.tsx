@@ -87,7 +87,7 @@ function ChatWidgetHeaderInfo({
         {isMember ? t('chatWithTrainer', 'Trao đổi với HLV') : t('studentMessages', 'Tin nhắn học viên')}
       </h3>
       {unreadTotal > 0 && (
-        <Badge tone="primary" size="sm">
+        <Badge tone="accent" size="sm">
           {unreadTotal}
         </Badge>
       )}

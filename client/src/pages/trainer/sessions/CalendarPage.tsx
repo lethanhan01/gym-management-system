@@ -24,8 +24,8 @@ import {
   TrainerPageHeader,
   TrainerSelect,
   TrainerSkeleton,
-  TrainerStatusBadge,
 } from '@/components/TrainerUI'
+import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 
 function startOfWeekVN(value: Date) {
   const vnDateStr = toDateInput(value)
@@ -267,7 +267,7 @@ export default function TrainerSessionsPage() {
                         {session.roomName ?? t('sessions.calendar.noRoom')}
                       </div>
                       <div className="mt-2">
-                        <TrainerStatusBadge status={session.status} />
+                        <SessionStatusBadge status={session.status} />
                       </div>
                     </Button>
                   ))}
@@ -365,7 +365,7 @@ export default function TrainerSessionsPage() {
                         {session.roomName ?? t('sessions.calendar.noRoom')}
                       </td>
                       <td className="px-5 py-4">
-                        <TrainerStatusBadge status={session.status} />
+                        <SessionStatusBadge status={session.status} />
                       </td>
                       <td className="px-5 py-4 text-right">
                         <Button
@@ -397,7 +397,7 @@ export default function TrainerSessionsPage() {
                         {formatDateTime(session.startTime)}
                       </div>
                     </div>
-                    <TrainerStatusBadge status={session.status} />
+                    <SessionStatusBadge status={session.status} />
                   </div>
                   <div className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
                     <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}

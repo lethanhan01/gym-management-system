@@ -1,43 +1,48 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
-import type { BadgeSize, BaseBadgeProps } from './Badge'
+import { toneClasses } from '@/lib/tone-styles'
+import type { Tone, Emphasis, Size } from '@/lib/variants'
 
-export function normalizeBadgeSize(size: BadgeSize = 'md'): BadgeSize {
-  return size
-}
+export const badgeVariants = cva(
+  'inline-flex items-center justify-center rounded-full border font-semibold select-none shrink-0 transition-colors duration-150',
+  {
+    variants: {
+      size: {
+        xs: 'h-5 px-2 text-[10px] gap-1',
+        sm: 'h-6 px-2.5 text-xs gap-1.5',
+        md: 'h-7 px-3 text-xs gap-1.5',
+        lg: 'h-8 px-3.5 text-sm gap-2',
+        xl: 'h-9 px-4 text-sm gap-2',
+      },
+    },
+    defaultVariants: {
+      size: 'md',
+    },
+  }
+)
 
-const TONE_CLASSES: Record<NonNullable<BaseBadgeProps['tone']>, string> = {
-  success: 'border-status-success-border bg-status-success-bg text-action-accent',
-  accent: 'border-line-accent-subtle bg-action-accent-soft text-action-accent',
-  warning: 'border-status-warning-border bg-status-warning-bg text-status-warning-fg',
-  danger: 'border-status-danger-border bg-status-danger-bg text-status-danger-fg',
-  muted: 'border-line-subtle bg-surface-sunken text-fg-dim',
-  primary: 'border-action-primary-soft-border bg-action-primary text-action-primary-fg font-bold',
-  outline: 'border-line-default bg-transparent text-fg-primary',
-  info: 'border-status-info-border bg-status-info-bg text-status-info-fg',
-  purple: 'border-status-accent-border bg-status-accent-bg text-status-accent-fg',
-}
+export type BadgeVariantProps = VariantProps<typeof badgeVariants>
 
-const SIZE_CLASSES: Record<BadgeSize, string> = {
-  xs: 'px-1.5 py-0.25 text-[10px] gap-0.5',
-  sm: 'px-2 py-0.5 text-[11px] gap-1',
-  md: 'px-2.5 py-1 text-xs gap-1.5',
-  lg: 'px-3 py-1.5 text-sm gap-2',
+export interface GetBadgeClassesOptions {
+  tone?: Tone
+  emphasis?: Emphasis
+  size?: Size
+  truncate?: boolean
+  interactive?: boolean
+  className?: string
 }
 
 export function getBadgeClasses({
-  tone = 'muted',
+  tone = 'neutral',
+  emphasis = 'subtle',
   size = 'md',
-  badgeSize,
   truncate,
   interactive,
   className,
-}: BaseBadgeProps & { className?: string }) {
-  const effectiveSize = normalizeBadgeSize(badgeSize ?? size)
-
+}: GetBadgeClassesOptions): string {
   return cn(
-    'inline-flex items-center justify-center rounded-full border font-semibold select-none shrink-0 transition-colors duration-150',
-    TONE_CLASSES[tone],
-    SIZE_CLASSES[effectiveSize],
+    badgeVariants({ size }),
+    toneClasses(tone, emphasis),
     truncate && 'max-w-full',
     interactive && 'cursor-pointer hover:opacity-85 active:scale-95 touch-manipulation',
     className

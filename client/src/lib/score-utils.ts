@@ -2,7 +2,7 @@ import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
 import type { BadgeTone } from '@/components/ui/Badge'
 
 export function scoreTone(score: number | null): BadgeTone {
-  if (score === null) return 'muted'
+  if (score === null) return 'neutral'
   if (score <= 1.5) return 'success'
   if (score <= 2.5) return 'warning'
   return 'danger'

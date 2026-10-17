@@ -12,10 +12,9 @@ import {
   StaffPageHeader,
   StaffSearchInput,
   StaffSkeleton,
-  StaffStatusBadge,
   SubmitButton,
 } from '@/components/StaffUI'
-import { Button, Form } from '@/components/ui'
+import { Button, Form, StatusBadge } from '@/components/ui'
 import { toast } from '@/lib/toast'
 
 export default function CheckInPage() {
@@ -215,9 +214,9 @@ attendanceService
                 </div>
                 <div className="flex justify-between">
                   <span className="text-fg-dim">{t('checkIn.method')}</span>
-                  <StaffStatusBadge
+                  <StatusBadge
                     status={lastCheckedIn.method}
-                    tone="muted"
+                    tone="neutral"
                   />
                 </div>
               </div>

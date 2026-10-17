@@ -258,7 +258,7 @@ export function GymDomainFlowsShowcase() {
 
               <div className="flex items-center gap-2 pt-2 border-t border-white/10 text-xs">
                 <Badge tone="accent">Khuyến nghị: 4 hiệp x 8-12 lần</Badge>
-                <Badge tone="muted">Nghỉ giữa hiệp: 60-90 giây</Badge>
+                <Badge tone="neutral">Nghỉ giữa hiệp: 60-90 giây</Badge>
               </div>
             </div>
           )}

@@ -221,49 +221,17 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rdp-background-color": "transparent",
     "--rdp-background-color-dark": "transparent",
   },
-  "components/misc.css > .rogym-tone-badge": {
-    "--rogym-tone": "#8ab89c",
-  },
-  "components/misc.css > [data-tone='danger'],
-  [data-tone='high']": {
-    "--rogym-tone": "#ff6b6b",
-  },
-  "components/misc.css > [data-tone='info']": {
-    "--rogym-tone": "#93c5fd",
-  },
-  "components/misc.css > [data-tone='neutral'],
-  [data-tone='muted'],
-  [data-tone='default']": {
-    "--rogym-tone": "#8ab89c",
-  },
-  "components/misc.css > [data-tone='purple'],
-  [data-tone='accent']": {
-    "--rogym-tone": "#c4b5fd",
-  },
-  "components/misc.css > [data-tone='success'],
-  [data-tone='low']": {
-    "--rogym-tone": "#b6f4d7",
-  },
-  "components/misc.css > [data-tone='warning'],
-  [data-tone='medium']": {
-    "--rogym-tone": "#fcd34d",
-  },
   "components/notification.css > .rogym-notification-toast[data-tone='error'],
-  .rogym-notification-toast[data-tone='danger'],
-  .rogym-notification-alert[data-tone='error'],
-  .rogym-notification-alert[data-tone='danger']": {
+  .rogym-notification-toast[data-tone='danger']": {
     "--rogym-tone": "#ff6b6b",
   },
-  "components/notification.css > .rogym-notification-toast[data-tone='info'],
-  .rogym-notification-alert[data-tone='info']": {
+  "components/notification.css > .rogym-notification-toast[data-tone='info']": {
     "--rogym-tone": "#93c5fd",
   },
-  "components/notification.css > .rogym-notification-toast[data-tone='success'],
-  .rogym-notification-alert[data-tone='success']": {
+  "components/notification.css > .rogym-notification-toast[data-tone='success']": {
     "--rogym-tone": "#b6f4d7",
   },
-  "components/notification.css > .rogym-notification-toast[data-tone='warning'],
-  .rogym-notification-alert[data-tone='warning']": {
+  "components/notification.css > .rogym-notification-toast[data-tone='warning']": {
     "--rogym-tone": "#fcd34d",
   },
   "components/notification.css > :root": {

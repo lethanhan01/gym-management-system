@@ -27,8 +27,9 @@ import {
   TrainerPageHeader,
   TrainerSelect,
   TrainerSkeleton,
-  TrainerStatusBadge,
 } from '@/components/TrainerUI'
+import { StatusBadge } from '@/components/ui'
+import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 
 type Tab = 'overview' | 'sessions' | 'workout'
@@ -287,7 +288,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     value={assignment.progress.percentage}
                     label={t('students.detail.plan.progressLabel')}
                     showValue
-                    tone="cyan"
+                    tone="accent"
                     size="sm"
                   />
                   <div className="mt-2 flex items-center justify-between text-[11px] text-fg-dim">
@@ -409,7 +410,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     {session.roomName ?? t('students.detail.sessions.noRoom')}
                   </div>
                 </div>
-                <TrainerStatusBadge status={session.status} />
+                <SessionStatusBadge status={session.status} />
               </Button>
             ))}
           </div>
@@ -471,7 +472,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     value={activeAssignments[0].progress.percentage}
                     label={t('students.detail.workout.progressTitle')}
                     showValue
-                    tone="cyan"
+                    tone="accent"
                     size="md"
                   />
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
@@ -567,7 +568,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                           ? t('students.detail.plan.ptAssigned')
                           : t('students.detail.plan.personal')}
                       </span>
-                      <TrainerStatusBadge status={item.status} />
+                      <StatusBadge status={item.status} />
                     </div>
                   </div>
                 ))}

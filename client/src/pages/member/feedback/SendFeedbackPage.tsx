@@ -738,7 +738,7 @@ export default function SendFeedbackPage() {
               />
             </div>
 
-            {error && <Alert tone="error" description={error} />}
+            {error && <Alert tone="danger" description={error} />}
 
             {/* 8. Submit Button */}
             <Button

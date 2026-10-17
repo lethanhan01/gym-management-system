@@ -98,7 +98,7 @@ export function TimeSlotPicker({
     return (
       <Alert
         tone="neutral"
-        variant="subtle"
+        emphasis="subtle"
         className="py-3"
         description={emptyMessage}
       />
@@ -131,7 +131,7 @@ export function TimeSlotPicker({
             </span>
             {!slot.available && (
               <Badge
-                tone={isPast ? 'muted' : 'danger'}
+                tone={isPast ? 'neutral' : 'danger'}
                 size="sm"
                 className="mt-1.5 text-[10px] py-0 px-1.5 font-normal"
               >

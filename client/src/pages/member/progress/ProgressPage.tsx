@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
@@ -135,7 +135,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
           </div>
         )}
 
-        {error && <Alert tone="error" description={error} />}
+        {error && <Alert tone="danger" description={error} />}
 
         <Button
           type="submit"
@@ -148,6 +148,226 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
           {t('progress.form.buttonSave')}
         </Button>
       </Form>
+    </Card>
+  )
+}
+
+function WorkoutPlanProgressCard({
+  activeAssignment,
+  navigate,
+  t,
+}: Readonly<{
+  activeAssignment: WorkoutAssignmentSummary
+  navigate: (path: string) => void
+  t: TFunction<'member'>
+}>) {
+  const { progress, plan } = activeAssignment
+  if (!progress) return null
+
+  return (
+    <Card as="article" variant="compact" className="p-5 border-action-primary/20">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3 min-w-0 flex-1">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary">
+            <Dumbbell size={20} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge tone={activeAssignment.assignedByStaffId ? 'success' : 'accent'} size="xs">
+                {activeAssignment.assignedByStaffId
+                  ? t('workout.myPlan.sourceTrainer')
+                  : t('workout.myPlan.sourcePersonal')}
+              </Badge>
+              <h3 className="text-base font-bold text-fg-primary truncate">
+                {plan?.name ?? t('progress.activePlanTitle')}
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-fg-dim">
+              {t('progress.planProgressSection')}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <Button
+            variant="outline-white"
+            size="xs"
+            onClick={() => navigate('/member/workout/plan')}
+          >
+            {t('progress.buttonGoToPlan')}
+          </Button>
+          <Button
+            variant="primary"
+            size="xs"
+            leftIcon={<Play size={13} />}
+            onClick={() => navigate('/member/workout/create-session')}
+          >
+            {t('progress.buttonStartWorkout')}
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-4 pt-3 border-t border-line-subtle">
+        <div className="flex items-center justify-between text-xs mb-2">
+          <span className="text-fg-secondary font-medium">{t('workout.myPlan.progressLabel')}</span>
+          <span className="text-sm font-bold text-action-primary">
+            {progress.percentage}%
+          </span>
+        </div>
+        <ProgressBar
+          value={progress.percentage}
+          tone="accent"
+          size="md"
+        />
+
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="rounded-lg bg-surface-sunken p-2">
+            <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitExercises')}</p>
+            <p className="mt-0.5 font-bold text-fg-primary">
+              {t('progress.progressSets', {
+                completed: progress.completedSets,
+                total: progress.totalTargetSets,
+              })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-surface-sunken p-2">
+            <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitDays')}</p>
+            <p className="mt-0.5 font-bold text-fg-primary">
+              {t('progress.progressDays', {
+                completed: progress.completedDays,
+                total: progress.totalDays,
+              })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-surface-sunken p-2">
+            <p className="text-[11px] text-fg-dim">Sessions</p>
+            <p className="mt-0.5 font-bold text-fg-primary">
+              {t('progress.progressSessions', {
+                count: progress.totalSessionsLogged,
+              })}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+function ProgressStatsSection({
+  latest,
+  t,
+}: Readonly<{
+  latest?: MemberProgress
+  t: TFunction<'member'>
+}>) {
+  return (
+    <section aria-label="Body stats" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <StatCard
+        icon={<Scale size={20} />}
+        label={t('progress.statCurrentWeight')}
+        value={latest?.weight != null ? `${latest.weight} kg` : '—'}
+        hint={latest?.recordedAt ? t('progress.recordedAt', { date: fmtDate(latest.recordedAt) }) : undefined}
+      />
+      <StatCard
+        icon={<Activity size={20} />}
+        label={t('progress.statCurrentBmi')}
+        value={latest?.bmi != null ? latest.bmi.toFixed(1) : '—'}
+        hint={latest?.bmi != null ? bmiLabel(latest.bmi, t) : undefined}
+      />
+    </section>
+  )
+}
+
+function ProgressChartCard({
+  chartData,
+  ranges,
+  rangeIdx,
+  onSelectRange,
+  t,
+}: Readonly<{
+  chartData: Array<{ date: string; weight: number }>
+  ranges: Array<{ label: string; days: number | null }>
+  rangeIdx: number
+  onSelectRange: (idx: number) => void
+  t: TFunction<'member'>
+}>) {
+  return (
+    <Card as="article" variant="compact" className="p-5">
+      <header className="mb-4 flex items-center justify-between">
+        <p className="text-sm font-semibold text-fg-primary">{t('progress.chartTitle')}</p>
+        <div className="flex gap-1">
+          {ranges.map((r, i) => (
+            <Button
+              variant="plain"
+              size="compact"
+              key={r.label}
+              type="button"
+              onClick={() => onSelectRange(i)}
+              className={`rogym-range-chip rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                rangeIdx === i ? 'is-active' : ''
+              }`}
+            >
+              {r.label}
+            </Button>
+          ))}
+        </div>
+      </header>
+      {chartData.length < 2 ? (
+        <p className="py-8 text-center text-sm text-fg-secondary">
+          {t('progress.chartNeedMoreData')}
+        </p>
+      ) : (
+        <Suspense fallback={<PageLoader minHeight="220px" />}>
+          <MemberWeightChart data={chartData} />
+        </Suspense>
+      )}
+    </Card>
+  )
+}
+
+function ProgressHistoryCard({
+  filtered,
+  t,
+}: Readonly<{
+  filtered: MemberProgress[]
+  t: TFunction<'member'>
+}>) {
+  return (
+    <Card as="article" variant="compact" className="p-5">
+      <header className="mb-4">
+        <h3 className="text-sm font-semibold text-fg-primary">{t('progress.historyTitle')}</h3>
+      </header>
+      <div className="divide-y divide-line-subtle">
+        {filtered.map((entry) => (
+          <div
+            key={entry.progressId}
+            className="rogym-list-row flex items-start justify-between py-3"
+          >
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium text-fg-secondary">
+                {fmtDate(entry.recordedAt)}
+              </p>
+              {entry.goal && <p className="mt-0.5 text-sm text-fg-primary">{entry.goal}</p>}
+              {entry.notes && (
+                <p className="mt-0.5 text-xs text-fg-muted">{entry.notes}</p>
+              )}
+            </div>
+            <div className="ml-4 text-right shrink-0">
+              {entry.weight != null && (
+                <p className="text-sm font-semibold text-fg-primary">{entry.weight} kg</p>
+              )}
+              {entry.height != null && (
+                <p className="text-xs text-fg-secondary mt-0.5">{entry.height} cm</p>
+              )}
+              {entry.bmi != null && (
+                <p className="rogym-tone-text text-xs mt-0.5" data-tone={bmiTone(entry.bmi)}>
+                  BMI {entry.bmi.toFixed(1)}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </Card>
   )
 }
@@ -223,6 +443,34 @@ export default function ProgressPage() {
     [filtered]
   )
 
+  let mainContent: ReactNode
+  if (loading) {
+    mainContent = <PageSkeleton rows={4} />
+  } else if (error) {
+    mainContent = <PageErrorState message={error} onRetry={loadProgress} />
+  } else if (data.length === 0 && !activeAssignment) {
+    mainContent = !showForm ? <SelfReportForm onSuccess={handleFormSuccess} t={t} /> : null
+  } else {
+    mainContent = (
+      <main className="space-y-5">
+        <WorkoutPlanProgressCard
+          activeAssignment={activeAssignment!}
+          navigate={navigate}
+          t={t}
+        />
+        <ProgressStatsSection latest={latest} t={t} />
+        <ProgressChartCard
+          chartData={chartData}
+          ranges={RANGES}
+          rangeIdx={rangeIdx}
+          onSelectRange={setRangeIdx}
+          t={t}
+        />
+        <ProgressHistoryCard filtered={filtered} t={t} />
+      </main>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -243,190 +491,7 @@ export default function ProgressPage() {
 
       {showForm && <SelfReportForm onSuccess={handleFormSuccess} t={t} />}
 
-      {loading ? (
-        <PageSkeleton rows={4} />
-      ) : error ? (
-        <PageErrorState message={error} onRetry={loadProgress} />
-      ) : data.length === 0 && !activeAssignment ? (
-        <>{!showForm && <SelfReportForm onSuccess={handleFormSuccess} t={t} />}</>
-      ) : (
-        <main className="space-y-5">
-          {/* Workout Plan Progress Card */}
-          {activeAssignment?.progress && (
-            <Card as="article" variant="compact" className="p-5 border-action-primary/20">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3 min-w-0 flex-1">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary">
-                    <Dumbbell size={20} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <Badge tone={activeAssignment.assignedByStaffId ? 'success' : 'accent'} size="xs">
-                        {activeAssignment.assignedByStaffId
-                          ? t('workout.myPlan.sourceTrainer')
-                          : t('workout.myPlan.sourcePersonal')}
-                      </Badge>
-                      <h3 className="text-base font-bold text-fg-primary truncate">
-                        {activeAssignment.plan?.name ?? t('progress.activePlanTitle')}
-                      </h3>
-                    </div>
-                    <p className="mt-1 text-xs text-fg-dim">
-                      {t('progress.planProgressSection')}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                  <Button
-                    variant="outline-white"
-                    size="xs"
-                    onClick={() => navigate('/member/workout/plan')}
-                  >
-                    {t('progress.buttonGoToPlan')}
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="xs"
-                    leftIcon={<Play size={13} />}
-                    onClick={() => navigate('/member/workout/create-session')}
-                  >
-                    {t('progress.buttonStartWorkout')}
-                  </Button>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-line-subtle">
-                <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-fg-secondary font-medium">{t('workout.myPlan.progressLabel')}</span>
-                  <span className="text-sm font-bold text-action-primary">
-                    {activeAssignment.progress.percentage}%
-                  </span>
-                </div>
-                <ProgressBar
-                  value={activeAssignment.progress.percentage}
-                  tone="primary"
-                  size="md"
-                />
-
-                <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="rounded-lg bg-surface-sunken p-2">
-                    <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitExercises')}</p>
-                    <p className="mt-0.5 font-bold text-fg-primary">
-                      {t('progress.progressSets', {
-                        completed: activeAssignment.progress.completedSets,
-                        total: activeAssignment.progress.totalTargetSets,
-                      })}
-                    </p>
-                  </div>
-                  <div className="rounded-lg bg-surface-sunken p-2">
-                    <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitDays')}</p>
-                    <p className="mt-0.5 font-bold text-fg-primary">
-                      {t('progress.progressDays', {
-                        completed: activeAssignment.progress.completedDays,
-                        total: activeAssignment.progress.totalDays,
-                      })}
-                    </p>
-                  </div>
-                  <div className="rounded-lg bg-surface-sunken p-2">
-                    <p className="text-[11px] text-fg-dim">Sessions</p>
-                    <p className="mt-0.5 font-bold text-fg-primary">
-                      {t('progress.progressSessions', {
-                        count: activeAssignment.progress.totalSessionsLogged,
-                      })}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          )}
-
-          {/* Stat cards */}
-          <section aria-label="Body stats" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <StatCard
-              icon={<Scale size={20} />}
-              label={t('progress.statCurrentWeight')}
-              value={latest?.weight != null ? `${latest.weight} kg` : '—'}
-              hint={latest?.recordedAt ? t('progress.recordedAt', { date: fmtDate(latest.recordedAt) }) : undefined}
-            />
-            <StatCard
-              icon={<Activity size={20} />}
-              label={t('progress.statCurrentBmi')}
-              value={latest?.bmi != null ? latest.bmi.toFixed(1) : '—'}
-              hint={latest?.bmi != null ? bmiLabel(latest.bmi, t) : undefined}
-            />
-          </section>
-
-          {/* Chart */}
-          <Card as="article" variant="compact" className="p-5">
-            <header className="mb-4 flex items-center justify-between">
-              <p className="text-sm font-semibold text-fg-primary">{t('progress.chartTitle')}</p>
-              <div className="flex gap-1">
-                {RANGES.map((r, i) => (
-                  <Button
-                    variant="plain"
-                    size="compact"
-                    key={r.label}
-                    type="button"
-                    onClick={() => setRangeIdx(i)}
-                    className={`rogym-range-chip rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                      rangeIdx === i ? 'is-active' : ''
-                    }`}
-                  >
-                    {r.label}
-                  </Button>
-                ))}
-              </div>
-            </header>
-            {chartData.length < 2 ? (
-              <p className="py-8 text-center text-sm text-fg-secondary">
-                {t('progress.chartNeedMoreData')}
-              </p>
-            ) : (
-              <Suspense fallback={<PageLoader minHeight="220px" />}>
-                <MemberWeightChart data={chartData} />
-              </Suspense>
-            )}
-          </Card>
-
-          {/* History */}
-          <Card as="article" variant="compact" className="p-5">
-            <header className="mb-4">
-              <h3 className="text-sm font-semibold text-fg-primary">{t('progress.historyTitle')}</h3>
-            </header>
-            <div className="divide-y divide-line-subtle">
-              {filtered.map((entry) => (
-                <div
-                  key={entry.progressId}
-                  className="rogym-list-row flex items-start justify-between py-3"
-                >
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-fg-secondary">
-                      {fmtDate(entry.recordedAt)}
-                    </p>
-                    {entry.goal && <p className="mt-0.5 text-sm text-fg-primary">{entry.goal}</p>}
-                    {entry.notes && (
-                      <p className="mt-0.5 text-xs text-fg-muted">{entry.notes}</p>
-                    )}
-                  </div>
-                  <div className="ml-4 text-right shrink-0">
-                    {entry.weight != null && (
-                      <p className="text-sm font-semibold text-fg-primary">{entry.weight} kg</p>
-                    )}
-                    {entry.height != null && (
-                      <p className="text-xs text-fg-secondary mt-0.5">{entry.height} cm</p>
-                    )}
-                    {entry.bmi != null && (
-                      <p className="rogym-tone-text text-xs mt-0.5" data-tone={bmiTone(entry.bmi)}>
-                        BMI {entry.bmi.toFixed(1)}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        </main>
-      )}
+      {mainContent}
     </Page>
   )
 }

@@ -97,7 +97,7 @@ export function TrainerPreviewCard({
               </span>
             </div>
           ) : (
-            <Badge tone="muted" size="xs">
+            <Badge tone="neutral" size="xs">
               {t('profile.preview.newBadge')}
             </Badge>
           )}

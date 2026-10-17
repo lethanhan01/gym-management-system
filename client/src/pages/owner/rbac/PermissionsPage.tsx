@@ -18,17 +18,17 @@ const ACTION_TONE: Record<string, BadgeTone> = {
   create: 'success',
   update: 'warning',
   delete: 'danger',
-  manage: 'purple',
+  manage: 'accent',
   view: 'info',
   handle: 'warning',
-  checkin: 'primary',
-  report: 'purple',
-  resolve: 'primary',
+  checkin: 'success',
+  report: 'accent',
+  resolve: 'success',
 }
 
 function getActionTone(code: string): BadgeTone {
   const parts = code.split('.')
-  return ACTION_TONE[parts[1]] ?? 'muted'
+  return ACTION_TONE[parts[1]] ?? 'neutral'
 }
 
 export default function PermissionsPage() {

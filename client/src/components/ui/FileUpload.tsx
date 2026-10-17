@@ -242,7 +242,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
               <span className="mb-2 text-xs font-semibold text-fg-primary">Đang tải lên...</span>
               <ProgressBar
                 value={progress ?? 50}
-                tone="primary"
+                tone="accent"
                 className="w-48 max-w-full"
               />
             </div>

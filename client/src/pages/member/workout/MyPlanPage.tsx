@@ -326,17 +326,20 @@ function SavedPlanCard({
     }
   }
 
+  let planStatusLabel = t('workout.myPlan.savedPlanPaused')
+  if (isArchived) {
+    planStatusLabel = t('workout.myPlan.savedPlanArchived')
+  } else if (plan.status === 'draft') {
+    planStatusLabel = t('workout.myPlan.savedPlanDraft')
+  }
+
   return (
     <Card variant="compact" className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <Badge tone="muted" size="xs" leftIcon={<Archive size={10} />}>
-              {isArchived
-                ? t('workout.myPlan.savedPlanArchived')
-                : plan.status === 'draft'
-                  ? t('workout.myPlan.savedPlanDraft')
-                  : t('workout.myPlan.savedPlanPaused')}
+            <Badge tone="neutral" size="xs" leftIcon={<Archive size={10} />}>
+              {planStatusLabel}
             </Badge>
             <h3 className="break-words font-bold text-fg-primary">{plan.name}</h3>
           </div>

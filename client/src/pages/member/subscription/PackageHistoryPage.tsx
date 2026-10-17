@@ -25,14 +25,14 @@ import { getPaymentMethodLabel } from '@/components/payment/payment-method-data'
 import { formatVnd } from '@/lib/currency'
 import { formatDate } from '@/lib/date'
 
-const SUB_STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'muted' | 'danger' }> = {
+const SUB_STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' }> = {
   active:    { label: 'Đang hoạt động', tone: 'success' },
   pending:   { label: 'Chờ kích hoạt',  tone: 'warning' },
-  expired:   { label: 'Đã hết hạn',     tone: 'muted' },
+  expired:   { label: 'Đã hết hạn',     tone: 'neutral' },
   cancelled: { label: 'Đã huỷ',         tone: 'danger' },
 }
 
-const PAY_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'muted' }> = {
+const PAY_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'neutral' }> = {
   success: { label: 'Thành công', tone: 'success' },
   failed:  { label: 'Thất bại',   tone: 'danger' },
 }
@@ -176,7 +176,7 @@ export default function PackageHistoryPage() {
           <main className="space-y-4">
             <div className="flex flex-col gap-3">
               {pagedSubs.map(sub => {
-                const st = SUB_STATUS[sub.status] ?? { label: sub.status, tone: 'muted' }
+                const st = SUB_STATUS[sub.status] ?? { label: sub.status, tone: 'neutral' as const }
                 const statusLabel = t(`subscription.history.statusLabel.${sub.status}`, { defaultValue: st.label })
                 return (
                   <Card
@@ -248,7 +248,7 @@ export default function PackageHistoryPage() {
                     key: 'status',
                     header: t('subscription.history.tableStatus'),
                     render: (p) => {
-                      const ps = PAY_STATUS[p.status] ?? { label: p.status, tone: 'muted' }
+                      const ps = PAY_STATUS[p.status] ?? { label: p.status, tone: 'neutral' as const }
                       const payStatusLabel = t(`subscription.history.payStatusLabel.${p.status}`, { defaultValue: ps.label })
                       return <Badge tone={ps.tone}>{payStatusLabel}</Badge>
                     },

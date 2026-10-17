@@ -12,9 +12,9 @@ import {
   StaffPage,
   StaffPageHeader,
   StaffSkeleton,
-  StaffStatusBadge,
 } from '@/components/StaffUI'
 import { CardTitle } from '@/components/ui'
+import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
 export default function MemberDetailPage() {
   const { t } = useTranslation('staff')
@@ -97,7 +97,7 @@ export default function MemberDetailPage() {
               <Info label={t('members.detail.endDate')} value={formatDate(activeSubscription.endDate)} />
               <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
                 <span className="text-sm text-fg-dim">{t('members.detail.status')}</span>
-                <StaffStatusBadge status={activeSubscription.status} />
+                <SubscriptionStatusBadge status={activeSubscription.status} />
               </div>
             </>
           ) : (
@@ -134,7 +134,7 @@ export default function MemberDetailPage() {
                       {formatDate(sub.endDate)}
                     </td>
                     <td className="py-3 pr-6">
-                      <StaffStatusBadge status={sub.status} />
+                      <SubscriptionStatusBadge status={sub.status} />
                     </td>
                     <td className="py-3 text-fg-secondary text-sm">
                       {sub.cancelledAt ? formatDate(sub.cancelledAt) : '—'}

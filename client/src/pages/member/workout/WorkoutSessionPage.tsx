@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Circle, ArrowLeft, Info } from 'lucide-react'
@@ -301,6 +301,32 @@ export default function WorkoutSessionPage() {
     ? [...day.exercises].sort((a, b) => a.orderIndex - b.orderIndex)
     : []
 
+  let mainContent: ReactNode
+  if (loading) {
+    mainContent = <PageSkeleton rows={5} />
+  } else if (error) {
+    mainContent = <PageErrorState message={error} onRetry={load} />
+  } else if (!day) {
+    mainContent = <PageErrorState message={t('workout.session.errorNotFound')} />
+  } else {
+    mainContent = (
+      <main className="space-y-4 pb-28">
+        {sortedExercises.map((ex, exIdx) => (
+          <WorkoutSessionExercise
+            key={ex.planExerciseId}
+            ex={ex}
+            exIdx={exIdx}
+            exerciseSets={sets[exIdx] ?? []}
+            updateSet={updateSet}
+            setInfoModalExercise={setInfoModalExercise}
+          />
+        ))}
+
+        {submitError && <Alert tone="danger" description={submitError} />}
+      </main>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -323,28 +349,7 @@ export default function WorkoutSessionPage() {
         }
       />
 
-      {loading ? (
-        <PageSkeleton rows={5} />
-      ) : error ? (
-        <PageErrorState message={error} onRetry={load} />
-      ) : !day ? (
-        <PageErrorState message={t('workout.session.errorNotFound')} />
-      ) : (
-        <main className="space-y-4 pb-28">
-          {sortedExercises.map((ex, exIdx) => (
-            <WorkoutSessionExercise
-              key={ex.planExerciseId}
-              ex={ex}
-              exIdx={exIdx}
-              exerciseSets={sets[exIdx] ?? []}
-              updateSet={updateSet}
-              setInfoModalExercise={setInfoModalExercise}
-            />
-          ))}
-
-          {submitError && <Alert tone="error" description={submitError} />}
-        </main>
-      )}
+      {mainContent}
 
       {/* Floating finish bar */}
       {!loading && !error && day && (

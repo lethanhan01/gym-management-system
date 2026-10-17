@@ -189,7 +189,7 @@ export default function ChooseTrainerPage() {
                         </div>
 
                         <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <Badge tone="muted" size="xs">
+                          <Badge tone="neutral" size="xs">
                             {t(
                               'chooseTrainer.positionLabel.' + trainer.position,
                               trainer.position
@@ -228,7 +228,7 @@ export default function ChooseTrainerPage() {
                             </span>
                           </div>
                         ) : (
-                          <Badge tone="muted" size="xs">
+                          <Badge tone="neutral" size="xs">
                             {t('chooseTrainer.badgeNew')}
                           </Badge>
                         )}
@@ -277,7 +277,7 @@ export default function ChooseTrainerPage() {
 
           {submitError && (
             <Alert
-              tone="error"
+              tone="danger"
               description={submitError}
               className="justify-center text-center"
             />

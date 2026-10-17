@@ -1,13 +1,52 @@
 import * as React from 'react'
 import { X } from 'lucide-react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
+import { type Tone, type Emphasis } from '@/lib/variants'
+import { toneClasses } from '@/lib/tone-styles'
 
-export type ChipTone = 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
-export type ChipSize = 'sm' | 'md' | 'lg'
+export type ChipTone = Tone
+export type ChipEmphasis = Emphasis
+export type ChipSize = 'xs' | 'sm' | 'md' | 'lg'
 
-export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
+export const chipVariants = cva(
+  'inline-flex items-center justify-center font-medium border transition-all select-none',
+  {
+    variants: {
+      tone: {
+        neutral: '',
+        accent: '',
+        success: '',
+        warning: '',
+        danger: '',
+        info: '',
+      },
+      emphasis: {
+        solid: '',
+        subtle: '',
+        outline: '',
+      },
+      size: {
+        xs: 'text-[10px] h-5 px-1.5 gap-1 rounded-md',
+        sm: 'text-[11px] h-6 px-2 gap-1 rounded-lg',
+        md: 'text-xs h-7 px-2.5 gap-1.5 rounded-xl',
+        lg: 'text-sm h-8 px-3.5 gap-2 rounded-xl',
+      },
+    },
+    defaultVariants: {
+      tone: 'neutral',
+      emphasis: 'subtle',
+      size: 'sm',
+    },
+  }
+)
+
+export type ChipVariantProps = VariantProps<typeof chipVariants>
+
+export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'color'> {
   label: React.ReactNode
-  tone?: ChipTone
+  tone?: Tone
+  emphasis?: Emphasis
   size?: ChipSize
   selected?: boolean
   removable?: boolean
@@ -17,46 +56,14 @@ export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
   asButton?: boolean
 }
 
-const toneClasses: Record<ChipTone, { default: string; selected: string }> = {
-  default: {
-    default: 'bg-surface-sunken text-fg-secondary border-line-subtle hover:bg-surface-card-hover hover:border-line-hover',
-    selected: 'bg-surface-elevated text-fg-primary border-line-default ring-1 ring-line-focus',
-  },
-  accent: {
-    default: 'bg-action-accent-soft text-action-accent border-line-accent-subtle hover:bg-action-accent/20',
-    selected: 'bg-action-accent text-action-primary-fg border-action-accent font-semibold shadow-xs',
-  },
-  success: {
-    default: 'bg-status-success-bg text-status-success-fg border-status-success-border hover:bg-status-success-surface',
-    selected: 'bg-status-success-solid text-fg-on-solid border-status-success-border font-semibold',
-  },
-  warning: {
-    default: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border hover:bg-status-warning-surface',
-    selected: 'bg-status-warning-solid text-fg-on-solid border-status-warning-border font-semibold',
-  },
-  danger: {
-    default: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border hover:bg-status-danger-surface',
-    selected: 'bg-status-danger-solid text-fg-on-solid border-status-danger-border font-semibold',
-  },
-  info: {
-    default: 'bg-status-info-bg text-status-info-fg border-status-info-border hover:bg-status-info-surface',
-    selected: 'bg-status-info-solid text-fg-on-solid border-status-info-border font-semibold',
-  },
-}
-
-const sizeClasses: Record<ChipSize, string> = {
-  sm: 'text-[11px] h-6 px-2 gap-1 rounded-lg',
-  md: 'text-xs h-7 px-2.5 gap-1.5 rounded-xl',
-  lg: 'text-sm h-8 px-3.5 gap-2 rounded-xl',
-}
-
 export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
   (
     {
       className,
       label,
-      tone = 'default',
-      size = 'md',
+      tone = 'neutral',
+      emphasis,
+      size = 'sm',
       selected = false,
       removable = false,
       onRemove,
@@ -68,7 +75,16 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
     ref
   ) => {
     const isInteractive = !!onClick && !disabled
-    const toneStyle = selected ? toneClasses[tone].selected : toneClasses[tone].default
+    const effectiveEmphasis: Emphasis = emphasis ?? (selected ? 'solid' : 'subtle')
+    const closeIconSize = size === 'xs' ? 10 : size === 'sm' ? 12 : 14
+
+    const chipClassNames = cn(
+      chipVariants({ tone, emphasis: effectiveEmphasis, size }),
+      toneClasses(tone, effectiveEmphasis),
+      isInteractive && 'cursor-pointer active:scale-95',
+      disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
+      className
+    )
 
     if (isInteractive && !removable) {
       return (
@@ -76,14 +92,9 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
           ref={ref as unknown as React.Ref<HTMLButtonElement>}
           type="button"
           disabled={disabled}
+          aria-pressed={selected}
           onClick={onClick as unknown as React.MouseEventHandler<HTMLButtonElement>}
-          className={cn(
-            'inline-flex items-center justify-center font-medium border transition-all select-none',
-            toneStyle,
-            sizeClasses[size],
-            'cursor-pointer active:scale-95',
-            className
-          )}
+          className={chipClassNames}
           {...(props as unknown as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         >
           {icon && <span className="shrink-0">{icon}</span>}
@@ -95,13 +106,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
     return (
       <div
         ref={ref}
-        className={cn(
-          'inline-flex items-center justify-center font-medium border transition-all select-none',
-          toneStyle,
-          sizeClasses[size],
-          disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
-          className
-        )}
+        className={chipClassNames}
         {...props}
       >
         {icon && <span className="shrink-0">{icon}</span>}
@@ -118,7 +123,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
             className="ml-0.5 -mr-1 p-0.5 rounded-full hover:bg-surface-card-hover text-fg-muted hover:text-fg-primary transition-colors opacity-70 hover:opacity-100"
             aria-label="Xóa"
           >
-            <X size={size === 'sm' ? 12 : 14} />
+            <X size={closeIconSize} />
           </button>
         )}
       </div>
@@ -126,3 +131,4 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
   }
 )
 Chip.displayName = 'Chip'
+

@@ -129,7 +129,7 @@ const OpenFeedbackItem = memo(function OpenFeedbackItem({ feedback }: { feedback
       <div className="flex items-start justify-between gap-3">
         <div className="text-sm font-medium text-content-primary line-clamp-2 flex-1">{feedback.content}</div>
         <Badge
-          tone={FEEDBACK_SEVERITY_TONE[feedback.severity] ?? 'muted'}
+          tone={FEEDBACK_SEVERITY_TONE[feedback.severity] ?? 'neutral'}
           size="xs"
         >
           {severityLabel[feedback.severity]}

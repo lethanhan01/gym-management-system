@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { AlertTriangle, Check, ChevronRight, RotateCcw, UserRound } from 'lucide-react'
 import { useTranslation, Trans } from 'react-i18next'
-import type { TFunction } from 'i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
 import { formatVnd } from '@/lib/currency'
@@ -17,9 +16,10 @@ import {
   StaffPageHeader,
   StaffSearchToolbar,
   StaffSkeleton,
-  StaffStatusBadge,
 } from '@/components/StaffUI'
-import { Button, Card } from '@/components/ui'
+import { Button, Card, Badge } from '@/components/ui'
+import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
+import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
 type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
 type WizardStep =
@@ -96,25 +96,6 @@ function StepIndicator({ step, mode }: Readonly<{ step: WizardStep; mode: Wizard
 
 // ─── Step 1: Select member ────────────────────────────────────────────────────
 
-function subStatusTone(status: string | undefined) {
-  if (status === 'active') return 'success'
-  if (status === 'expired') return 'danger'
-  if (status === 'pending') return 'warning'
-  return 'muted'
-}
-
-function getSubStatusLabel(status: string | undefined, t: TFunction<'staff'>): string {
-  if (status === 'active') return t('renewal.subStatusActive')
-  if (status === 'expired') return t('renewal.subStatusExpired')
-  if (status === 'pending') return t('renewal.subStatusPending')
-  return status ?? ''
-}
-
-function getShortSubStatusLabel(status: string | undefined, t: TFunction<'staff'>): string {
-  if (status === 'active') return t('renewal.activeShort')
-  if (status === 'expired') return t('renewal.expiredShort')
-  return t('renewal.noPackageBadge')
-}
 
 function SelectMemberStep({
   onSelect,
@@ -213,16 +194,11 @@ function SelectMemberStep({
                   </td>
                   <td className="px-5 py-4 min-w-0">
                     {m.activeSubscription ? (
-                      <span
-                        className="rogym-tone-badge"
-                        data-tone={subStatusTone(m.activeSubscription.status)}
-                      >
-                        {getSubStatusLabel(m.activeSubscription.status, t)}
-                      </span>
+                      <SubscriptionStatusBadge status={m.activeSubscription.status} />
                     ) : (
-                      <span className="rogym-tone-badge" data-tone="muted">
+                      <Badge tone="neutral">
                         {t('renewal.noPackageBadge')}
-                      </span>
+                      </Badge>
                     )}
                   </td>
                   <td className="px-5 py-4 text-right">
@@ -259,12 +235,10 @@ function SelectMemberStep({
                     <div className="text-xs text-fg-dim">{m.memberCode}</div>
                   </div>
                 </div>
-                <span
-                  className="rogym-tone-badge shrink-0"
-                  data-tone={subStatusTone(m.activeSubscription?.status)}
-                >
-                  {getShortSubStatusLabel(m.activeSubscription?.status, t)}
-                </span>
+                <SubscriptionStatusBadge
+                  status={m.activeSubscription?.status}
+                  className="shrink-0"
+                />
               </div>
               <div className="mt-2.5 text-sm text-fg-secondary">
                 {m.activeSubscription?.packageName ?? t('renewal.noPackage')}
@@ -420,7 +394,7 @@ function ReviewSubscriptionStep({
             {member.memberCode} · {member.email}
           </div>
         </div>
-        <StaffStatusBadge status={member.status} />
+        <MemberStatusBadge status={member.status} />
       </div>
 
       {error && <StaffErrorState message={error} />}
@@ -445,7 +419,7 @@ function ReviewSubscriptionStep({
             <InfoPair label={t('renewal.subName')} value={subscription.packageName ?? '—'} />
             <InfoPair
               label={t('renewal.subStatus')}
-              value={getSubStatusLabel(subscription.status, t)}
+              value={<SubscriptionStatusBadge status={subscription.status} />}
             />
             <InfoPair label={t('renewal.subStart')} value={formatDate(subscription.startDate)} />
             <InfoPair label={t('renewal.subEnd')} value={formatDate(subscription.endDate)} />
@@ -622,9 +596,9 @@ function SelectPackageStep({
             {member.memberCode} · {member.email}
           </div>
         </div>
-        <span className="rogym-tone-badge" data-tone="muted">
+        <Badge tone="neutral">
           {t('renewal.noPackageBadge')}
-        </span>
+        </Badge>
       </div>
 
       {packagesContent}
@@ -980,7 +954,7 @@ function SuccessState({
 
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 
-function InfoPair({ label, value }: Readonly<{ label: string; value: string }>) {
+function InfoPair({ label, value }: Readonly<{ label: string; value: ReactNode }>) {
   return (
     <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
       <div className="text-xs text-fg-dim">{label}</div>
