@@ -253,7 +253,7 @@ export default function TransactionInvoicesPage() {
         />
       </div>
 
-      <div className="rogym-card rogym-card--compact rogym-report-filter p-5">
+      <div className="rounded-2xl border border-line-subtle bg-surface-card grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] items-end gap-4 p-5">
         <label className="block space-y-2">
           <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.from')}</span>
           <DatePickerInput
@@ -359,69 +359,69 @@ export default function TransactionInvoicesPage() {
         />
       ) : (
         <>
-          <div className="rogym-owner-table-wrap">
-            <table className="rogym-owner-table">
+          <div className="overflow-x-auto rounded-2xl border border-line-subtle bg-surface-card">
+            <table className="w-full min-w-[800px] lg:min-w-[1120px] border-collapse text-sm">
               <thead>
-                <tr>
-                  <th>{t('reports.invoices.table.date')}</th>
-                  <th>{t('reports.invoices.table.id')}</th>
-                  <th>{t('reports.invoices.table.member')}</th>
-                  <th>{t('reports.invoices.table.package')}</th>
-                  <th className="is-right">{t('reports.invoices.table.amount')}</th>
-                  <th>{t('reports.invoices.table.method')}</th>
-                  <th>{t('reports.invoices.table.status')}</th>
-                  <th>{t('reports.invoices.table.staff')}</th>
-                  <th className="is-right">{t('reports.invoices.table.detail')}</th>
+                <tr className="border-b border-line-subtle">
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.date')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.id')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.member')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.package')}</th>
+                  <th className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.amount')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.method')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.status')}</th>
+                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.staff')}</th>
+                  <th className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.detail')}</th>
                 </tr>
               </thead>
               <tbody>
                 {payments.map((payment) => (
-                  <tr key={payment.paymentId}>
-                    <td>
-                      <span className="rogym-owner-table__primary">
+                  <tr key={payment.paymentId} className="border-b border-line-subtle hover:bg-surface-card-hover transition-colors last:border-b-0">
+                    <td className="p-3.5 text-left align-top">
+                      <span className="block text-fg-primary font-semibold">
                         {formatDateTime(payment.paidAt)}
                       </span>
                     </td>
-                    <td>
-                      <span className="rogym-owner-table__mono">{transactionCode(payment)}</span>
+                    <td className="p-3.5 text-left align-top">
+                      <span className="block text-fg-muted font-mono text-xs">{transactionCode(payment)}</span>
                     </td>
-                    <td>
-                      <span className="rogym-owner-table__primary">
+                    <td className="p-3.5 text-left align-top">
+                      <span className="block text-fg-primary font-semibold">
                         {memberName(payment, translate)}
                       </span>
-                      <span className="rogym-owner-table__secondary">{memberCode(payment)}</span>
+                      <span className="block mt-1 text-fg-muted text-xs">{memberCode(payment)}</span>
                     </td>
-                    <td>
-                      <span className="rogym-owner-table__primary">{serviceName(payment)}</span>
-                      <span className="rogym-owner-table__secondary">
+                    <td className="p-3.5 text-left align-top">
+                      <span className="block text-fg-primary font-semibold">{serviceName(payment)}</span>
+                      <span className="block mt-1 text-fg-muted text-xs">
                         {t('reports.invoices.packageReference', {
                           code: payment.service?.packageCode ?? payment.subscriptionId,
                         })}
                       </span>
                     </td>
-                    <td className="is-right">
-                      <span className="rogym-owner-table__amount">{formatVnd(payment.amount)}</span>
+                    <td className="p-3.5 text-right align-top">
+                      <span className="block text-fg-primary font-bold whitespace-nowrap">{formatVnd(payment.amount)}</span>
                     </td>
-                    <td>
+                    <td className="p-3.5 text-left align-top">
                       <span className="inline-flex items-center gap-1.5 text-xs text-content-secondary">
                         <PaymentMethodIcon method={payment.method} size={15} />
                         {paymentMethodLabel(payment.method, translate)}
                       </span>
                     </td>
-                    <td>
+                    <td className="p-3.5 text-left align-top">
                       <Badge tone={paymentStatusTone(payment.status)} size="xs">
                         {paymentStatusLabel(payment.status)}
                       </Badge>
                     </td>
-                    <td>
-                      <span className="rogym-owner-table__primary">{staffName(payment)}</span>
-                      <span className="rogym-owner-table__secondary">{staffCode(payment)}</span>
+                    <td className="p-3.5 text-left align-top">
+                      <span className="block text-fg-primary font-semibold">{staffName(payment)}</span>
+                      <span className="block mt-1 text-fg-muted text-xs">{staffCode(payment)}</span>
                     </td>
-                    <td className="is-right">
-                      <div className="rogym-owner-table__actions">
+                    <td className="p-3.5 text-right align-top">
+                      <div className="flex justify-end gap-2 whitespace-nowrap">
                         <Button
-                          variant="icon"
-                          size="compact"
+                          variant="ghost"
+                          size="icon"
                           onClick={() => setSelectedPayment(payment)}
                           aria-label={t('reports.invoices.viewDetailAria', {
                             code: transactionCode(payment),

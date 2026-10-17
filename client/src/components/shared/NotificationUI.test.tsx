@@ -32,12 +32,12 @@ describe('NotificationUI', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('uses alert semantics for error alerts', () => {
-    render(<NotificationAlert tone="error" title="Failed" message="Try again" />)
+  it('uses alert semantics for danger alerts', () => {
+    render(<NotificationAlert tone="danger" title="Failed" message="Try again" />)
 
     const alert = screen.getByRole('alert')
     expect(alert).toHaveClass('rogym-notification-alert')
-    expect(alert).toHaveAttribute('data-tone', 'error')
+    expect(alert).toHaveAttribute('data-tone', 'danger')
     expect(screen.getByText('Failed')).toBeVisible()
     expect(screen.getByText('Try again')).toBeVisible()
   })

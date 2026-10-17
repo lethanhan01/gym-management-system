@@ -763,10 +763,10 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-TOKEN-009` | Cấm `dark:` thủ công | S2 | `NO_DARK_VARIANT_COLOR` | Planned | Phase 2 |
 | `SEM-TOKEN-010` | Thang Z-index 5 tầng | S2 | `NO_MAGIC_Z_INDEX` | Audited | Phase 2 |
 | `SEM-TOKEN-011` | Thang spacing bội số 4px | S2 | `NO_MAGIC_DIMENSIONS` | Audited | Phase 2 |
-| <a id="sem-props-001"></a>`SEM-PROPS-001` | Enum chung từ variants.ts | S3 | Type check & tests | Planned | Phase 6 |
-| <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm props color/bgColor | S3 | `PROPS_NO_COLOR_PROP` | Planned | Phase 2 |
-| <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum `tone` | S3 | `PROPS_TONE_ENUM` | Planned | Phase 2 |
-| <a id="sem-props-004"></a>`SEM-PROPS-004` | Component nghiệp vụ theo role | S3 | Snapshot tests | Planned | Phase 6 |
+| <a id="sem-props-001"></a>`SEM-PROPS-001` | Enum chung từ variants.ts | S3 | Type check & tests | **Enforced** | Phase 6 |
+| <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm props color/bgColor | S3 | `PROPS_NO_COLOR_PROP` | **Enforced** | Phase 6 |
+| <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum `tone` | S3 | `PROPS_TONE_ENUM` | **Enforced** | Phase 6 |
+| <a id="sem-props-004"></a>`SEM-PROPS-004` | Component nghiệp vụ theo role | S3 | Snapshot tests | **Enforced** | Phase 6 |
 | <a id="sem-props-010"></a>`SEM-PROPS-010` | DisplayName cho forwardRef | S3 | `FORWARD_REF_NAME` | **Enforced** | Phase 0 |
 | <a id="sem-props-011"></a>`SEM-PROPS-011` | Cấm key={index} | S3 | `NO_UNSTABLE_KEY` | Audited | Phase 2 |
 | <a id="sem-props-012"></a>`SEM-PROPS-012` | Cấm rò rỉ số 0 qua && | S3 | `NO_FALSY_LEAKAGE` | **Enforced** | Phase 0 |

@@ -30,7 +30,7 @@ export default function TrainersPage() {
   ]
 
   return (
-    <div className="rogym-page">
+    <div className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
       <HomeNavbar />
       <div className="max-w-[1280px] mx-auto px-10 py-28">
         <div className="mb-10">

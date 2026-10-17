@@ -252,7 +252,10 @@ const TrainingSection = memo(function TrainingSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {extraPrograms.map(([Icon, name, desc]) => (
-            <div key={name} className="rogym-mini-card p-6 rounded-2xl cursor-pointer">
+            <div
+              key={name}
+              className="border border-line-accent-subtle rounded-2xl p-6 bg-surface-card hover:bg-surface-card-hover hover:border-line-accent-hover hover:shadow-glass focus-within:border-line-accent-hover focus-within:bg-surface-card-hover focus-within:shadow-glass transition-all duration-300 cursor-pointer"
+            >
               <div className="mb-3 w-10 h-10 rounded-xl flex items-center justify-center bg-action-accent-soft">
                 <Icon size={20} className="text-action-accent" strokeWidth={2} />
               </div>
@@ -552,7 +555,7 @@ const Footer = memo(function Footer() {
 /* ── HomePage ── */
 const HomePage = memo(function HomePage() {
   return (
-    <div className="rogym-page">
+    <div className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
       <HomeNavbar />
       <HeroSection />
       <FeatureBar />

@@ -8,12 +8,14 @@ function getIcon(tone: NotificationTone) {
   switch (tone) {
     case 'success':
       return <CheckCircle2 size={16} />
-    case 'error':
+    case 'danger':
       return <AlertCircle size={16} />
     case 'warning':
       return <AlertTriangle size={16} />
     case 'info':
       return <Info size={16} />
+    default:
+      return null
   }
 }
 
@@ -71,8 +73,9 @@ function customToast(message: React.ReactNode, tone: NotificationTone, options?:
         action={
           options?.action ? (
             <Button
-              variant="text-accent"
-              size="compact"
+              variant="link"
+              tone="accent"
+              size="sm"
               onClick={(e) => {
                 if (options.action?.onClick) {
                   options.action.onClick(e)
@@ -102,7 +105,8 @@ const toastFn = (message: string | React.ReactNode, options?: ToastOptions) => c
 
 export const toast = Object.assign(toastFn, {
   success: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'success', options),
-  error: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'error', options),
+  error: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'danger', options),
+  danger: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'danger', options),
   warning: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'warning', options),
   info: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'info', options),
   loading: (message: string | React.ReactNode, options?: ToastOptions) => sonnerToast.loading(message, options),

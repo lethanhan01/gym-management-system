@@ -4,10 +4,10 @@ import { cn } from '@/lib/utils'
 import type { Tone } from '@/lib/variants'
 import { Alert } from '@/components/ui'
 
-export type NotificationTone = Tone | 'error'
+export type NotificationTone = Tone
 
 function defaultRole(tone: NotificationTone): AriaRole {
-  return tone === 'error' || tone === 'danger' || tone === 'warning' ? 'alert' : 'status'
+  return tone === 'danger' || tone === 'warning' ? 'alert' : 'status'
 }
 
 export function NotificationToast({
@@ -57,10 +57,9 @@ export function NotificationAlert({
   action?: ReactNode
   role?: AriaRole
 }>) {
-  const effectiveTone: Tone = tone === 'error' ? 'danger' : tone
   return (
     <Alert
-      tone={effectiveTone}
+      tone={tone}
       role={role ?? defaultRole(tone)}
       className="rogym-notification-alert"
       data-tone={tone}

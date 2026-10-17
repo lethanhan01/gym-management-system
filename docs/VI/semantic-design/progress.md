@@ -17,9 +17,9 @@
 | 1 | Tài liệu Semantic | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0 |
 | 2 | Refactor Audit theo 8 domain | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 0, Phase 1 |
 | 3 | Tailwind v4 | Hoàn thành (Chờ duyệt) | [ ] Đợi duyệt | – | Phase 2 (**Hard-blocking** với P4) |
-| 4 | Semantic Tokens + Dual-Theme | Chưa bắt đầu | – | – | Phase 3 (Đã qua Gate 3 Go) |
-| 5 | Migrate CSS/Token (Pixel-preserving) | Chưa bắt đầu | – | – | Phase 4 |
-| 6 | CVA Props, Archetypes & Storybook 8 | Chưa bắt đầu | – | – | Phase 5 |
+| 4 | Semantic Tokens + Dual-Theme | Hoàn thành | [x] Đã duyệt | `2ab4069` | Phase 3 (Đã qua Gate 3 Go) |
+| 5 | Migrate CSS/Token (Pixel-preserving) | Hoàn thành | [x] Đã duyệt | `2ab4069` | Phase 4 |
+| 6 | CVA Props, Archetypes & Storybook 8 | Đang thực hiện | [ ] Đợi duyệt | `b2e67d6` | Phase 5 |
 | 7 | Semantic A11y (WCAG 2.2 AA) | Chưa bắt đầu | – | – | Phase 6 (Kế thừa CVA primitives) |
 | 8 | Khóa chặt & CI/CD Gatekeeper | Chưa bắt đầu | – | – | Phase 7 |
 
@@ -134,20 +134,20 @@
 - [ ] **Gate 5** duyệt (mỗi sub-phase có Sub-Gate riêng; tổng duyệt Gate 5 với 12 DoD & bundle $\le 180\text{KB}$)
 
 ## Phase 6
-- [ ] P6-01 `class-variance-authority`, `lib/variants.ts` (Tone, Emphasis, Size), `lib/tone-styles.ts`
-- [ ] P6-02a Badge/StatusBadge/status.ts
-- [ ] P6-02b Alert
-- [ ] P6-02c Chip/FilterBar
-- [ ] P6-02d ProgressBar
-- [ ] P6-02e Icon
-- [ ] P6-02f Avatar
-- [ ] P6-02g Card (Compound pattern, polymorphic as)
-- [ ] P6-02h Button/BackButton/ConfirmDialog
-- [ ] P6-02i Input & Form Controls: Chuẩn hóa Bộ ba Primitives `<Form>`, `<FormField>`, `<SubmitButton>` từ Chuyên đề 05
-- [ ] P6-02j NotificationUI
-- [ ] P6-03 Migrate nơi dùng (codemod có kiểm soát, hấp thụ toàn bộ vỏ non-color làm rỗng `styles/components/*.css`)
-- [ ] P6-04 Component nghiệp vụ semantic (`*StatusBadge`)
-- [ ] P6-05 Bật rule, gỡ lớp tương thích props cũ
+- [x] P6-01 `class-variance-authority`, `lib/variants.ts` (Tone, Emphasis, Size), `lib/tone-styles.ts`
+- [x] P6-02a Badge/StatusBadge/status.ts
+- [x] P6-02b Alert
+- [x] P6-02c Chip/FilterBar
+- [x] P6-02d ProgressBar
+- [x] P6-02e Icon
+- [x] P6-02f Avatar
+- [x] P6-02g Card (Compound pattern, polymorphic as)
+- [x] P6-02h Button/BackButton/ConfirmDialog
+- [x] P6-02i Input & Form Controls: Chuẩn hóa Bộ ba Primitives `<Form>`, `<FormField>`, `<SubmitButton>` từ Chuyên đề 05
+- [x] P6-02j NotificationUI
+- [x] P6-03 Migrate nơi dùng (codemod có kiểm soát, hấp thụ toàn bộ vỏ non-color làm rỗng `styles/components/*.css`)
+- [x] P6-04 Component nghiệp vụ semantic (`*StatusBadge`)
+- [x] P6-05 Bật rule, gỡ lớp tương thích props cũ
 - [x] P6-06 Xây dựng 3 Enterprise Layout Archetypes (Dashboard Grid, Master-Detail Split Flow, Analytics Panel)
 - [ ] P6-07 Cài đặt & Cấu hình Storybook 8 Living Catalog (`.storybook/`, CSF 3.0, Dual-theme toolbar decorator)
 - [ ] P6-08 Xuất bản CSF 3.0 Stories & tích hợp `@storybook/addon-a11y` cho 100% UI Primitives

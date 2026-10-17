@@ -105,7 +105,7 @@ export const rules = {
     domain: 'react-props',
     canonicalId: 'SEM-PROPS-002',
     docRef: 'SEM-PROPS-002',
-    severity: 'WARNING',
+    severity: 'ERROR',
     description: 'Cấm prop nhận mã màu tự do (color, bgColor, textColor, bg) kiểu string/HEX trên UI components.',
     filter: (rel) =>
       rel.endsWith('.tsx') &&
@@ -124,7 +124,7 @@ export const rules = {
     domain: 'react-props',
     canonicalId: 'SEM-PROPS-003',
     docRef: 'SEM-PROPS-003',
-    severity: 'WARNING',
+    severity: 'ERROR',
     description: 'Bắt buộc prop tone tuân theo chuẩn {success, warning, danger, info, neutral, accent} (cấm error).',
     filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
     checkLine: (line, idx, lines, isExempt) => {

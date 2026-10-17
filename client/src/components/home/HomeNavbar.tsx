@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, ButtonLink, LanguageSwitcher } from '@/components/ui'
+import { cn } from '@/lib/utils'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
 export default function HomeNavbar() {
@@ -26,8 +27,15 @@ export default function HomeNavbar() {
   }, [])
 
   return (
-    <nav className={`rogym-navbar ${scrolled ? 'rogym-navbar--scrolled' : ''}`}>
-      <div className="rogym-container h-16 flex items-center justify-between">
+    <nav
+      className={cn(
+        'fixed z-50 top-0 right-0 left-0 min-h-16 transition-[background-color,border-color,backdrop-filter] duration-500',
+        scrolled
+          ? 'border-b border-line-accent-subtle bg-surface-overlay backdrop-blur-md'
+          : 'bg-transparent border-b border-transparent'
+      )}
+    >
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src={roGymLogo} alt="ROGYM" className="w-11 h-11 object-contain" />
           <span className="font-['Anton'] text-2xl tracking-wider text-white">ROGYM</span>
