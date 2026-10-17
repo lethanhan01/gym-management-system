@@ -333,8 +333,10 @@ export default function EmployeePerformanceReportPage() {
               }}
               aria-pressed={mode === m}
               className={cn(
-                'rogym-filter-chip rounded-lg px-4 py-1.5 text-sm font-medium transition-colors border border-line-subtle',
-                mode === m && 'is-active'
+                'rounded-lg px-4 py-1.5 text-sm font-medium transition-colors border',
+                mode === m
+                  ? 'border-status-success-border bg-status-success-bg text-action-primary'
+                  : 'border-line-subtle bg-transparent text-fg-secondary'
               )}
             >
               {getPerformanceTabLabel(m, t)}

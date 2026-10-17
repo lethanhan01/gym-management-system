@@ -24,6 +24,7 @@ import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { Button, ButtonLink, ButtonAnchor, Badge } from '@/components/ui'
+import { cn } from '@/lib/utils'
 
 type TrainingCardProps = {
   img: string
@@ -157,17 +158,10 @@ const FeatureBar = memo(function FeatureBar() {
 })
 
 /* ── Training card ── */
-const TrainingCard = memo(function TrainingCard({
-  img,
-  tag,
-  title,
-  desc,
-  width,
-  height,
-}: TrainingCardProps) {
+const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, width, height }: TrainingCardProps) {
   const { t } = useTranslation('home')
   return (
-    <div className="rogym-media-card rogym-media-card--dark relative rounded-[40px] overflow-hidden cursor-pointer h-[500px]">
+    <div className="group relative rounded-[40px] overflow-hidden cursor-pointer h-[500px] border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
       <img
         src={img}
         alt={title}
@@ -176,7 +170,7 @@ const TrainingCard = memo(function TrainingCard({
         loading="lazy"
         decoding="async"
         sizes="(min-width: 768px) 50vw, 100vw"
-        className="rogym-media-card__image absolute inset-0 w-full h-full object-cover brightness-50 saturate-[0.7]"
+        className="absolute inset-0 w-full h-full object-cover brightness-50 saturate-[0.7] transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-surface-base/95 via-surface-base/35 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -272,8 +266,8 @@ const TrainingSection = memo(function TrainingSection() {
 /* ── Coach card ── */
 const CoachCard = memo(function CoachCard({ img, name, role, bio, width, height }: CoachCardProps) {
   return (
-    <div className="rogym-media-card rogym-media-card--light relative cursor-pointer pb-20 sm:pb-24">
-      <div className="rogym-media-card__frame rounded-[40px] aspect-4/5 border border-black/5 overflow-hidden relative">
+    <div className="group relative cursor-pointer pb-20 sm:pb-24">
+      <div className="rounded-[40px] aspect-4/5 border border-line-subtle overflow-hidden relative shadow-glass transition-all duration-300 group-hover:border-action-accent group-hover:shadow-card group-focus-within:border-action-accent group-focus-within:shadow-card">
         <div className="absolute inset-0 rounded-[40px] bg-action-primary-soft mix-blend-saturation" />
         <img
           src={img}
@@ -283,9 +277,9 @@ const CoachCard = memo(function CoachCard({ img, name, role, bio, width, height 
           loading="lazy"
           decoding="async"
           sizes="(min-width: 768px) 33vw, 100vw"
-          className="rogym-media-card__image w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
         />
-        <div className="rogym-media-card__tint absolute inset-0 rounded-[40px] bg-gradient-to-t from-action-primary-soft to-transparent" />
+        <div className="absolute inset-0 rounded-[40px] bg-gradient-to-t from-action-primary-soft to-transparent opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100" />
       </div>
       <div className="text-center mt-5">
         <div className="uppercase font-heading text-2xl text-fg-on-inverse leading-tight tracking-wide">{name}</div>
@@ -337,9 +331,12 @@ const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
   const { t } = useTranslation('home')
   return (
     <div
-      className={`rogym-pricing-card relative rounded-[40px] p-8 flex flex-col cursor-pointer h-full ${
-        hot ? 'rogym-pricing-card--featured' : ''
-      }`}
+      className={cn(
+        'relative rounded-[40px] p-8 flex flex-col cursor-pointer h-full transition-all duration-300',
+        hot
+          ? 'border border-action-primary bg-action-primary text-action-primary-fg shadow-card'
+          : 'border border-line-default bg-surface-card hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card'
+      )}
     >
       {hot && (
         <Badge
@@ -350,20 +347,53 @@ const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
           {t('packages.popular')}
         </Badge>
       )}
-      <div className="rogym-pricing-card__tier text-xs font-bold uppercase tracking-[0.25em] mb-4">
+      <div
+        className={cn(
+          'text-xs font-bold uppercase tracking-[0.25em] mb-4 font-body',
+          hot ? 'text-action-primary-fg/65' : 'text-fg-muted'
+        )}
+      >
         {plan.tier}
       </div>
       <div className="flex items-baseline gap-2 mb-8">
-        <span className="rogym-pricing-card__price">{plan.price}</span>
-        <span className="rogym-pricing-card__unit">{plan.unit}</span>
+        <span
+          className={cn(
+            'font-display text-[52px] leading-none',
+            hot ? 'text-action-primary-fg-strong' : 'text-fg-primary'
+          )}
+        >
+          {plan.price}
+        </span>
+        <span
+          className={cn(
+            'text-sm font-body',
+            hot ? 'text-action-primary-fg/55' : 'text-fg-muted'
+          )}
+        >
+          {plan.unit}
+        </span>
       </div>
       <div className="flex flex-col gap-4 mb-10 flex-1">
         {plan.features.map((f) => (
           <div key={f} className="flex items-start gap-3">
-            <div className="rogym-pricing-card__check w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+            <div
+              className={cn(
+                'w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5',
+                hot
+                  ? 'bg-action-primary-soft text-action-primary-fg'
+                  : 'bg-action-accent-soft text-action-accent'
+              )}
+            >
               <Check size={11} strokeWidth={2.5} />
             </div>
-            <span className="rogym-pricing-card__feature">{f}</span>
+            <span
+              className={cn(
+                'text-sm leading-[1.55] font-body',
+                hot ? 'text-action-primary-fg/85' : 'text-fg-secondary'
+              )}
+            >
+              {f}
+            </span>
           </div>
         ))}
       </div>
@@ -513,8 +543,8 @@ const Footer = memo(function Footer() {
               {SOCIAL_LINKS.map(([Icon, label]) => (
                 <Button
                   key={label}
-                  variant="icon"
-                  className="rogym-btn--elevated"
+                  variant="secondary"
+                  size="icon"
                   aria-label={label}
                 >
                   <Icon size={14} className="text-white/60" strokeWidth={2} />

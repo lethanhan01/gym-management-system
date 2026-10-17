@@ -57,9 +57,11 @@ export function FilterDropdown({
         onClick={() => onOpenChange(!open)}
         aria-label={tc('button.filter', 'Lọc')}
         className={cn(
-          'rogym-filter-trigger flex items-center rounded-xl font-semibold transition-colors',
+          'flex items-center rounded-xl font-semibold transition-colors border',
+          activeCount > 0
+            ? 'border-line-accent-subtle bg-action-accent-soft text-action-accent w-auto px-2.5 sm:px-3.5'
+            : 'border-line-subtle bg-surface-sunken text-fg-muted',
           sizeClasses[size],
-          activeCount > 0 && 'is-active w-auto px-2.5 sm:px-3.5',
           triggerClassName
         )}
       >

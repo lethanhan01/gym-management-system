@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
@@ -13,7 +13,7 @@ import {
   StaffPageHeader,
   StaffSkeleton,
 } from '@/components/StaffUI'
-import { CardTitle } from '@/components/ui'
+import { ButtonLink, CardTitle } from '@/components/ui'
 import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
 export default function MemberDetailPage() {
@@ -66,9 +66,9 @@ export default function MemberDetailPage() {
         title={member.fullName}
         description={`${member.email} · ${member.phone ?? t('members.detail.phoneNotSet')}`}
         actions={
-          <Link className="rogym-btn" to="/staff/members">
-            <ArrowLeft size={16} /> {t('members.detail.backToList')}
-          </Link>
+          <ButtonLink variant="secondary" leftIcon={<ArrowLeft size={16} />} to="/staff/members">
+            {t('members.detail.backToList')}
+          </ButtonLink>
         }
       />
       {error && <StaffErrorState message={error} onRetry={load} />}

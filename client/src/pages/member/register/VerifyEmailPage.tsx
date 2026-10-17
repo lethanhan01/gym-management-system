@@ -52,7 +52,7 @@ export default function VerifyEmailPage() {
           <div>
             <h1 className="font-heading text-xl md:text-2xl font-bold text-fg-primary leading-tight mb-1.5">{t("verifyEmail.title")}</h1>
             <p className="font-body text-sm text-fg-muted leading-relaxed">{t("verifyEmail.subtitle")}</p>
-            {email && <p className="rogym-verify-email">{email}</p>}
+            {email && <p className="mt-0.5 text-sm font-semibold text-action-accent font-body">{email}</p>}
           </div>
         </div>
         <OtpInput value={digits} onChange={setDigits} />

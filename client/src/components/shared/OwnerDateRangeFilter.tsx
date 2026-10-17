@@ -1,5 +1,5 @@
-import { LoaderCircle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui'
 import { todayInput } from '@/lib/date'
 
 interface OwnerDateRangeFilterProps {
@@ -46,10 +46,9 @@ export function OwnerDateRangeFilter({
           className="rogym-input"
         />
       </div>
-      <button className="rogym-btn rogym-btn--primary" onClick={onLoad} disabled={loading}>
-        {loading && <LoaderCircle size={15} className="animate-spin" />}
+      <Button variant="primary" onClick={onLoad} loading={loading} disabled={loading}>
         {t('dateRange.load')}
-      </button>
+      </Button>
     </div>
   )
 }

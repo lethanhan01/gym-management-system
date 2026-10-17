@@ -16,6 +16,7 @@ import {
   type BadgeTone,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
+import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/authStore'
 
 // ── Format helpers ─────────────────────────────────────────────────────────────
@@ -77,9 +78,10 @@ function AttendanceTooltip({
 }>) {
   return (
     <div
-      className={`rogym-session-tooltip pointer-events-none absolute top-full z-30 mt-1 min-w-[140px] rounded-xl p-3 shadow-2xl ${
-        align === 'right' ? 'is-right' : ''
-      }`}
+      className={cn(
+        'pointer-events-none absolute top-full z-30 mt-1 min-w-[140px] rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
+        align === 'right' ? 'right-0 left-auto' : 'left-0'
+      )}
     >
       <div className="text-xs text-fg-secondary">
         <div className="flex items-center gap-1.5">
@@ -104,9 +106,9 @@ const AttendanceCalendarItem = memo(function AttendanceCalendarItem({
   align: 'left' | 'right'
 }) {
   return (
-    <div className="rogym-session-hover relative">
+    <div className="group relative">
       <div
-        className="rogym-calendar-session cursor-default truncate rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-tight"
+        className="cursor-default truncate rounded-md bg-surface-card text-fg-muted px-1.5 py-0.5 text-[10px] font-semibold leading-tight"
         data-status="completed"
       >
         {fmtTime(log.startTime, locale)}
@@ -209,15 +211,19 @@ function AttendanceCalendarView({
               return (
                 <div
                   key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
-                  className={`rogym-calendar-cell relative min-h-[68px] p-1 ${
-                    isToday ? 'is-today' : ''
+                  className={`relative min-h-[68px] rounded-[10px] border p-1 transition-all ${
+                    isToday
+                      ? 'border-line-accent-subtle bg-action-accent-soft'
+                      : 'border-line-subtle bg-surface-sunken'
                   }`}
                 >
                   {cell.date && (
                     <>
                       <span
-                        className={`rogym-calendar-date flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                          isToday ? 'is-today' : ''
+                        className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                          isToday
+                            ? 'bg-action-accent text-status-success-on-solid'
+                            : 'text-fg-secondary'
                         }`}
                       >
                         {cell.date.getDate()}

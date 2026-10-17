@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { PageErrorState } from '@/components/shared/PageUI'
+import { Button } from '@/components/ui'
 import { useAuthStore } from '@/stores/authStore'
 import {
   useSubscriptionStore,
@@ -50,9 +51,10 @@ export default function SubscriptionRequired() {
           retryLabel={t('subscription.access.retry')}
         />
         {requiresLogout && (
-          <button
+          <Button
             type="button"
-            className="rogym-btn rogym-btn--outline-white self-center"
+            variant="outline"
+            className="self-center"
             onClick={() => {
               clearSubscription()
               clearAuth()
@@ -60,7 +62,7 @@ export default function SubscriptionRequired() {
             }}
           >
             {t('subscription.access.logout')}
-          </button>
+          </Button>
         )}
       </div>
     )

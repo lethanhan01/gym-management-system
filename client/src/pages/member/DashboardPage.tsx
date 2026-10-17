@@ -301,7 +301,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
           <span>
             {daysUsed}/{totalDays} {t('dashboard.subscription.daysUsed')}
           </span>
-          <span className={`rogym-status-text ${isExpired ? 'is-danger' : ''}`}>
+          <span className={`font-semibold ${isExpired ? 'text-status-danger-fg' : 'text-action-accent'}`}>
             {isExpired ? t('dashboard.subscription.expired') : t('dashboard.subscription.daysLeft', { count: daysLeft })}
           </span>
         </div>

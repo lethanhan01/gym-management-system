@@ -128,7 +128,6 @@ export default function RegisterPage() {
             value={dob}
             onChange={setDob}
             aria-label={t('register.dob')}
-            className="rogym-auth-date-field"
             max={new Date().toISOString().split('T')[0]}
             fromYear={1920}
             toYear={new Date().getFullYear()}

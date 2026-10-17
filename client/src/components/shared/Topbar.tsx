@@ -6,6 +6,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useSubscriptionStore } from '../../stores/subscriptionStore';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import NotificationBell from '@/components/shared/NotificationBell';
+import { cn } from '@/lib/utils';
 
 
 export default function Topbar({ className }: { className?: string } = {}) {
@@ -79,7 +80,10 @@ export default function Topbar({ className }: { className?: string } = {}) {
       <div ref={dropdownRef} className="relative">
         <button
           onClick={() => setOpen((v) => !v)}
-          className={`rogym-topbar__avatar ${open ? 'is-open' : ''} overflow-hidden`}
+          className={cn(
+            'flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border-2 border-transparent bg-action-primary text-action-primary-fg-strong font-body text-sm font-bold cursor-pointer transition-colors overflow-hidden',
+            open && 'border-action-accent'
+          )}
         >
           {user?.avatarUrl && !imgError ? (
             <img
@@ -154,7 +158,12 @@ function DropdownItem({
   return (
     <button
       onClick={onClick}
-      className={`rogym-dropdown-item rogym-sweep ${danger ? 'is-danger' : ''}`}
+      className={cn(
+        'flex w-full items-center gap-2.5 px-4 py-2 border-0 bg-transparent text-left font-body text-xs font-medium cursor-pointer transition-colors',
+        danger
+          ? 'text-status-danger-fg hover:bg-status-danger-surface hover:text-status-danger-fg'
+          : 'text-fg-secondary hover:bg-surface-card-hover hover:text-fg-primary'
+      )}
     >
       {icon}
       {children}

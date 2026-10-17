@@ -24,6 +24,7 @@ import workoutService, { type WorkoutAssignmentSummary } from '@/services/workou
 import { useAuthStore } from '@/stores/authStore'
 import { getApiError } from '@/lib/api-error'
 import { PageLoader } from '@/components/shared/Spinner'
+import { cn } from '@/lib/utils'
 
 const MemberWeightChart = lazy(() => import('@/components/charts/MemberWeightChart'))
 
@@ -52,6 +53,12 @@ function bmiTone(bmi: number): 'warning' | 'success' | 'danger' {
   if (bmi < 25) return 'success'
   if (bmi < 30) return 'warning'
   return 'danger'
+}
+
+const BMI_TONE_CLASS: Record<'warning' | 'success' | 'danger', string> = {
+  warning: 'text-status-warning-fg',
+  success: 'text-status-success-fg',
+  danger: 'text-status-danger-fg',
 }
 
 function computeBmi(weightKg: number, heightCm: number): number {
@@ -129,7 +136,7 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
         {previewBmi != null && (
           <div className="flex items-center gap-2 text-sm">
             <span className="text-fg-dim">{t('progress.form.bmiPreview')}</span>
-            <span className="rogym-tone-text font-semibold" data-tone={bmiTone(previewBmi)}>
+            <span className={cn('font-semibold', BMI_TONE_CLASS[bmiTone(previewBmi)])}>
               {previewBmi.toFixed(1)} — {bmiLabel(previewBmi, t)}
             </span>
           </div>
@@ -303,9 +310,12 @@ function ProgressChartCard({
               key={r.label}
               type="button"
               onClick={() => onSelectRange(i)}
-              className={`rogym-range-chip rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                rangeIdx === i ? 'is-active' : ''
-              }`}
+              className={cn(
+                'rounded-full px-3 py-1 text-xs font-medium transition-colors border',
+                rangeIdx === i
+                  ? 'border-status-success-border bg-status-success-bg text-action-primary'
+                  : 'border-line-subtle bg-transparent text-fg-secondary'
+              )}
             >
               {r.label}
             </Button>
@@ -341,7 +351,7 @@ function ProgressHistoryCard({
         {filtered.map((entry) => (
           <div
             key={entry.progressId}
-            className="rogym-list-row flex items-start justify-between py-3"
+            className="flex items-start justify-between py-3"
           >
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-fg-secondary">
@@ -360,7 +370,7 @@ function ProgressHistoryCard({
                 <p className="text-xs text-fg-secondary mt-0.5">{entry.height} cm</p>
               )}
               {entry.bmi != null && (
-                <p className="rogym-tone-text text-xs mt-0.5" data-tone={bmiTone(entry.bmi)}>
+                <p className={cn('text-xs mt-0.5 font-medium', BMI_TONE_CLASS[bmiTone(entry.bmi)])}>
                   BMI {entry.bmi.toFixed(1)}
                 </p>
               )}

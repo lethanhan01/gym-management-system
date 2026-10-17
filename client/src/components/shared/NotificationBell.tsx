@@ -8,6 +8,7 @@ import { translateNotification } from '@/lib/notification-i18n'
 import { notificationService, type NotificationItem } from '@/services/notification.service'
 import { useAuthStore, type Role } from '@/stores/authStore'
 import { showRealtimeNotificationToast } from './notification-toast'
+import { cn } from '@/lib/utils'
 
 const POLL_INTERVAL_MS = 20_000
 const TOAST_COOLDOWN_MS = 4_000
@@ -310,10 +311,10 @@ export default function NotificationBell() {
   const panel = (
     <div ref={panelRef}>
       <NotificationPanel titleId={panelTitleId}>
-        <div className="rogym-notification-panel__header">
-          <div className="rogym-notification-panel__header-copy">
-            <div id={panelTitleId} className="rogym-notification-panel__title">{tr('notification.title')}</div>
-            <div className="rogym-notification-panel__meta">
+        <div className="rogym-notification-panel__header flex shrink-0 items-center justify-between gap-4 border-b border-line-subtle bg-surface-elevated px-4 py-3 max-md:sticky max-md:top-0 max-md:z-1">
+          <div className="rogym-notification-panel__header-copy min-w-0">
+            <div id={panelTitleId} className="rogym-notification-panel__title text-sm font-semibold text-fg-primary">{tr('notification.title')}</div>
+            <div className="rogym-notification-panel__meta text-xs text-fg-muted">
               {unreadCount > 0 ? tr('notification.unread', { count: unreadCount }) : tr('notification.allRead')}
             </div>
           </div>
@@ -321,25 +322,31 @@ export default function NotificationBell() {
             type="button"
             onClick={handleReadAll}
             disabled={unreadCount === 0}
-            className="rogym-notification-panel__mark-all"
+            className="rogym-notification-panel__mark-all inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent text-fg-muted cursor-pointer hover:bg-surface-card-hover hover:text-fg-primary disabled:opacity-40 disabled:cursor-not-allowed"
             aria-label={tr('notification.markAllRead')}
           >
             <CheckCheck size={16} />
           </button>
         </div>
 
-        <div className="rogym-notification-panel__list">
+        <div className="rogym-notification-panel__list max-h-[420px] overflow-y-auto py-1 max-md:max-h-none max-md:flex-1 max-md:overscroll-contain">
           {loading && (
-            <div className="rogym-notification-panel__state">
+            <div className="rogym-notification-panel__state flex items-center justify-center gap-2 py-8 px-4 text-center text-sm text-fg-muted">
               <Loader2 size={16} className="animate-spin" />
               {tr('notification.loading')}
             </div>
           )}
 
-          {!loading && error && <div className="rogym-notification-panel__state is-error">{tr('notification.loadError')}</div>}
+          {!loading && error && (
+            <div className="rogym-notification-panel__state is-error flex items-center justify-center gap-2 py-8 px-4 text-center text-sm text-status-danger-fg">
+              {tr('notification.loadError')}
+            </div>
+          )}
 
           {!loading && !error && notifications.length === 0 && (
-            <div className="rogym-notification-panel__state">{tr('notification.empty')}</div>
+            <div className="rogym-notification-panel__state flex items-center justify-center gap-2 py-8 px-4 text-center text-sm text-fg-muted">
+              {tr('notification.empty')}
+            </div>
           )}
 
           {!loading &&
@@ -351,14 +358,28 @@ export default function NotificationBell() {
                   key={item.notificationId}
                   type="button"
                   onClick={() => void handleNotificationClick(item)}
-                  className={`rogym-notification-panel__item ${item.unread ? 'is-unread' : ''}`}
+                  className={cn(
+                    'rogym-notification-panel__item block w-full min-h-[56px] border-b border-line-subtle last:border-b-0 bg-transparent text-left px-4 py-3 cursor-pointer transition-colors duration-150 hover:bg-surface-card-hover',
+                    item.unread && 'is-unread bg-status-success-bg'
+                  )}
                 >
-                  <div className="rogym-notification-panel__item-layout">
-                    <span className={`rogym-notification-panel__dot ${item.unread ? 'is-unread' : ''}`} />
-                    <span className="rogym-notification-panel__item-copy">
-                      <span className="rogym-notification-panel__item-title">{notificationText.title}</span>
-                      <span className="rogym-notification-panel__item-message">{notificationText.message}</span>
-                      <span className="rogym-notification-panel__item-time">{relativeTime(item.createdAt, tr)}</span>
+                  <div className="rogym-notification-panel__item-layout flex items-start gap-3">
+                    <span
+                      className={cn(
+                        'rogym-notification-panel__dot w-2 h-2 shrink-0 mt-1 rounded-full',
+                        item.unread ? 'is-unread bg-action-primary' : 'bg-line-strong'
+                      )}
+                    />
+                    <span className="rogym-notification-panel__item-copy min-w-0">
+                      <span className="rogym-notification-panel__item-title block text-sm font-semibold text-fg-primary truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-words">
+                        {notificationText.title}
+                      </span>
+                      <span className="rogym-notification-panel__item-message block mt-1 text-xs text-fg-muted line-clamp-2 max-md:break-words">
+                        {notificationText.message}
+                      </span>
+                      <span className="rogym-notification-panel__item-time block mt-1 text-[11px] text-fg-subtle">
+                        {relativeTime(item.createdAt, tr)}
+                      </span>
                     </span>
                   </div>
                 </button>
@@ -374,7 +395,10 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleToggle}
-        className={`rogym-btn--icon rogym-btn--elevated rogym-topbar__notification relative ${open ? 'text-action-accent' : ''}`}
+        className={cn(
+          'relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line-default bg-surface-elevated text-fg-primary transition-colors hover:border-line-hover hover:text-fg-primary focus-visible:outline-hidden',
+          open && 'text-action-accent border-line-accent-subtle'
+        )}
         aria-label={tr('notification.ariaLabel')}
       >
         <Bell size={18} />

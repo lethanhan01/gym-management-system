@@ -227,19 +227,19 @@ export default function TrainerSessionsPage() {
             return (
               <section
                 key={day.toISOString()}
-                className={`rogym-card rogym-card--compact min-h-52 p-3 ${isToday ? 'rogym-today-col' : ''}`}
+                className={`rogym-card rogym-card--compact min-h-52 p-3 ${isToday ? 'outline-2 outline-line-focus -outline-offset-2' : ''}`}
               >
                 <div
                   className={`border-b pb-3 text-sm font-semibold ${
                     isToday
-                      ? 'rogym-today-col__header'
+                      ? 'border-b-line-accent-subtle text-action-accent'
                       : 'border-line-subtle text-fg-primary'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span>{formatDate(day)}</span>
                     {isToday && (
-                      <span className="rogym-today-badge" aria-label={t('sessions.calendar.today')}>
+                      <span className="inline-flex items-center rounded-full bg-action-accent text-status-success-on-solid px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase whitespace-nowrap" aria-label={t('sessions.calendar.today')}>
                         Today
                       </span>
                     )}
@@ -253,8 +253,10 @@ export default function TrainerSessionsPage() {
                       key={session.sessionId}
                       type="button"
                       onClick={() => setOpenedId(session.sessionId)}
-                      className={`rogym-calendar-session block w-full rounded-xl p-3 text-left ${
-                        toDateInput(session.startTime) === todayStr ? 'is-today' : ''
+                      className={`block w-full rounded-xl p-3 text-left transition-colors ${
+                        toDateInput(session.startTime) === todayStr
+                          ? 'border border-line-accent-subtle bg-action-accent-soft'
+                          : 'bg-status-success-bg text-action-primary hover:bg-action-accent-soft'
                       }`}
                     >
                       <span className="text-xs font-semibold text-action-accent">

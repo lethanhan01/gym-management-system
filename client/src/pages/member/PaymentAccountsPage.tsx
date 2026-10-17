@@ -23,6 +23,7 @@ import {
   maskPaymentAccountRef,
 } from '@/components/payment/payment-method-data'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
+import { cn } from '@/lib/utils'
 
 export default function PaymentAccountsPage() {
   const { t } = useTranslation('member')
@@ -115,9 +116,10 @@ export default function PaymentAccountsPage() {
             as="article"
             key={acc.accountId}
             variant="compact"
-            className={`rogym-payment-account px-5 py-4 flex items-center gap-4 ${
-              acc.isDefault ? 'is-default' : ''
-            }`}
+            className={cn(
+              'px-5 py-4 flex items-center gap-4 transition-colors',
+              acc.isDefault && 'border-status-success-border'
+            )}
           >
             <div className="text-action-accent shrink-0">
               <PaymentMethodIcon method={acc.type} />
@@ -149,7 +151,7 @@ export default function PaymentAccountsPage() {
                 variant="icon"
                 onClick={() => handleSetDefault(acc.accountId)}
                 title={t('paymentAccounts.buttonSetDefault')}
-                className="rogym-account-action is-default-action text-fg-disabled hover:text-status-warning-fg"
+                className="text-fg-disabled hover:text-status-warning-fg"
               >
                 <Star size={15} />
               </Button>
@@ -159,7 +161,7 @@ export default function PaymentAccountsPage() {
               variant="icon"
               onClick={() => handleDelete(acc.accountId)}
               title={t('paymentAccounts.buttonDelete')}
-              className="rogym-account-action is-delete-action text-fg-disabled hover:text-status-danger-fg"
+              className="text-fg-disabled hover:text-status-danger-fg"
             >
               <Trash2 size={15} />
             </Button>
@@ -199,9 +201,12 @@ export default function PaymentAccountsPage() {
                   key={opt.value}
                   type="button"
                   onClick={() => setType(opt.value)}
-                  className={`rogym-payment-method-option flex flex-col items-center justify-center gap-1.5 rounded-xl py-3 px-3 text-xs font-medium text-center transition-all ${
-                    type === opt.value ? 'is-active' : ''
-                  }`}
+                  className={cn(
+                    'flex flex-col items-center justify-center gap-1.5 rounded-xl py-3 px-3 text-xs font-medium text-center transition-all cursor-pointer border',
+                    type === opt.value
+                      ? 'border-[1.5px] border-action-primary bg-status-success-bg text-action-primary shadow-[0_0_12px_var(--color-action-primary-soft-border)]'
+                      : 'border-line-subtle bg-surface-sunken text-fg-secondary hover:border-line-hover hover:bg-surface-card-hover hover:text-fg-primary'
+                  )}
                 >
                   <opt.Icon size={20} className="shrink-0" />
                   <span className="leading-tight">{opt.label}</span>

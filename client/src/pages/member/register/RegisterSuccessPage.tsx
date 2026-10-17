@@ -12,7 +12,7 @@ function CheckIcon() {
     <div className="relative flex items-center justify-center size-22">
       <div className="absolute inset-0 rounded-full animate-ping bg-action-primary-soft" />
       <div className="absolute size-18 rounded-full bg-action-primary-soft-border/50" />
-      <div className="rogym-register-success__check relative flex items-center justify-center rounded-full">
+      <div className="relative flex items-center justify-center size-14 rounded-full bg-action-primary">
         <Check size={26} className="text-action-primary-fg" strokeWidth={2.2} aria-hidden="true" />
       </div>
     </div>
@@ -60,7 +60,7 @@ export default function RegisterSuccessPage() {
 
           {/* Heading */}
           <div className="text-center">
-            <div className="rogym-register-success__eyebrow">
+            <div className="mb-2 text-xs font-bold uppercase tracking-[0.28em] text-action-accent font-body">
               {t("registerSuccess.eyebrow")}
             </div>
             <h1 className="font-heading text-2xl font-bold text-fg-primary leading-tight mb-2">

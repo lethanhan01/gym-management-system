@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
+import { cn } from '@/lib/utils'
 import gym from '@/assets/gym-bg-optimized.jpg'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
@@ -72,13 +73,13 @@ export function TextLink({
 }>) {
   if (to) {
     return (
-      <ButtonLink to={to} variant="text" className="rogym-auth-text-link">
+      <ButtonLink to={to} variant="link" tone="accent" size="sm" className="font-semibold text-fg-primary no-underline hover:text-action-accent">
         {children}
       </ButtonLink>
     )
   }
   return (
-    <Button type="button" variant="text" onClick={onClick} className="rogym-auth-text-link">
+    <Button type="button" variant="link" tone="accent" size="sm" onClick={onClick} className="font-semibold text-fg-primary no-underline hover:text-action-accent">
       {children}
     </Button>
   )
@@ -98,8 +99,9 @@ export function MutedLink({
     return (
       <ButtonLink
         to={to}
-        variant="text-muted"
-        className="rogym-auth-text-link is-muted"
+        variant="link"
+        size="sm"
+        className="font-medium text-fg-muted no-underline hover:text-fg-primary"
       >
         {children}
       </ButtonLink>
@@ -108,9 +110,10 @@ export function MutedLink({
   return (
     <Button
       type="button"
-      variant="text-muted"
+      variant="link"
+      size="sm"
       onClick={onClick}
-      className="rogym-auth-text-link is-muted"
+      className="font-medium text-fg-muted no-underline hover:text-fg-primary"
     >
       {children}
     </Button>
@@ -189,9 +192,9 @@ export function Field({
       <label htmlFor={id} className="text-xs font-medium text-fg-secondary">
         {label}
       </label>
-      <div className="rogym-auth-field relative">
+      <div className="group relative">
         {Icon && (
-          <div className="rogym-auth-field__icon absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+          <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle group-focus-within:text-action-accent transition-colors">
             <Icon size={15} strokeWidth={2} />
           </div>
         )}
@@ -203,9 +206,11 @@ export function Field({
           onChange={(e) => onChange(e.target.value)}
           autoComplete={autoComplete}
           name={name}
-          className={`rogym-auth-field__input w-full rounded-xl py-3 text-sm outline-hidden transition-all duration-200 ${
-            Icon ? 'has-icon' : ''
-          } ${right ? 'has-action' : ''}`}
+          className={cn(
+            'block w-full min-h-[44px] rounded-xl border border-line-subtle bg-surface-sunken text-fg-primary text-sm placeholder:text-fg-muted outline-hidden transition-all duration-200 focus:border-action-accent focus:bg-action-accent-soft',
+            Icon ? 'pl-10' : 'px-3.5',
+            right ? 'pr-11' : 'px-3.5'
+          )}
         />
         {right && <div className="absolute right-3.5 top-1/2 -translate-y-1/2">{right}</div>}
       </div>
@@ -257,7 +262,7 @@ export function AuthShell({
 
       <Link
         to={backTo}
-        className="rogym-text-link rogym-text-link--muted absolute top-6 left-6 z-20 text-xs font-medium text-fg-secondary hover:text-fg-primary no-underline transition-colors"
+        className="absolute top-6 left-6 z-20 flex items-center gap-1.5 text-xs font-medium text-fg-secondary hover:text-fg-primary no-underline transition-colors"
       >
         <ArrowLeft size={14} strokeWidth={2} className="shrink-0" />
         <span>{label}</span>
@@ -265,7 +270,10 @@ export function AuthShell({
 
       {/* pt-20 trên mobile để tránh overlap với back button absolute; sm+ căn giữa bình thường */}
       <div
-        className={`rogym-auth-shell__content relative z-10 w-full px-4 sm:px-0 pt-20 sm:pt-0 pb-8 sm:pb-0 ${maxWidth > 400 ? 'is-wide' : ''}`}
+        className={cn(
+          'relative z-10 w-full px-4 sm:px-0 pt-20 sm:pt-0 pb-8 sm:pb-0',
+          maxWidth > 400 ? 'max-w-[480px]' : 'max-w-[400px]'
+        )}
       >
         <div className="flex items-center justify-center gap-3.5 mb-8">
           <img src={roGymLogo} alt="ROGYM" className="w-16 h-16 object-contain drop-shadow-lg" />

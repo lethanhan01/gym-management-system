@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ArrowLeft, ArrowRight, Calendar, Check, CheckCircle2, Expand, UserCheck, UserX, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui'
+import { cn } from '@/lib/utils'
 import type { Package } from '@/services/package.service'
 import { formatVnd } from '@/lib/currency'
 import { parsePackageBenefits } from '@/lib/package'
@@ -82,7 +83,10 @@ function PackageImageLightbox({
       ref={dialogRef}
       aria-modal="true"
       aria-label={t('packagePicker.lightbox.dialogLabel')}
-      className={`rogym-package-lightbox ${isClosing ? 'is-closing' : ''}`}
+      className={cn(
+        'fixed inset-0 m-auto max-w-none w-[min(92vw,1000px)] max-h-[90dvh] overflow-visible border-0 bg-transparent p-0 transition-all duration-200 backdrop:bg-surface-overlay backdrop:backdrop-blur-sm',
+        isClosing ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
+      )}
       onCancel={(event) => {
         event.preventDefault()
         requestClose()
@@ -90,12 +94,12 @@ function PackageImageLightbox({
       onClose={handleNativeClose}
     >
       {image && (
-        <div className="rogym-package-lightbox__content">
+        <div className="relative grid max-h-[90dvh] place-items-center">
           <Button
             type="button"
             variant="icon"
             size="compact"
-            className="rogym-package-lightbox__close p-0 border-0"
+            className="absolute top-3 right-3 z-10 grid h-[42px] w-[42px] place-items-center rounded-full border border-line-strong bg-surface-overlay text-fg-primary cursor-pointer hover:bg-surface-elevated transition-colors p-0"
             aria-label={t('packagePicker.lightbox.close')}
             onClick={requestClose}
           >
@@ -105,24 +109,24 @@ function PackageImageLightbox({
             type="button"
             variant="icon"
             size="compact"
-            className="rogym-package-lightbox__nav is-previous p-0 border-0"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 grid h-[42px] w-[42px] place-items-center rounded-full border border-line-strong bg-surface-overlay text-fg-primary cursor-pointer hover:bg-surface-elevated transition-colors p-0"
             aria-label={t('packagePicker.lightbox.previous')}
             onClick={onPrevious}
           >
             <ArrowLeft size={22} />
           </Button>
-          <img key={activeIndex} src={image.src} alt={image.alt} className="rogym-package-lightbox__image" />
+          <img key={activeIndex} src={image.src} alt={image.alt} className="rogym-package-lightbox__image block max-w-full max-h-[86dvh] rounded-2xl shadow-glass" />
           <Button
             type="button"
             variant="icon"
             size="compact"
-            className="rogym-package-lightbox__nav is-next p-0 border-0"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 grid h-[42px] w-[42px] place-items-center rounded-full border border-line-strong bg-surface-overlay text-fg-primary cursor-pointer hover:bg-surface-elevated transition-colors p-0"
             aria-label={t('packagePicker.lightbox.next')}
             onClick={onNext}
           >
             <ArrowRight size={22} />
           </Button>
-          <p className="rogym-package-lightbox__counter">
+          <p className="absolute bottom-3 left-1/2 -translate-x-1/2 m-0 rounded-full px-2.5 py-1 bg-surface-overlay text-fg-primary text-xs">
             {t('packagePicker.lightbox.counter', { current: displayedIndex + 1, total: images.length })}
           </p>
         </div>
@@ -137,7 +141,7 @@ export function PackagePickerSkeleton() {
       {[0, 1, 2, 3].map((item) => (
         <div
           key={item}
-          className="rogym-package-picker-skeleton animate-pulse rounded-2xl bg-card/60"
+          className="h-[220px] animate-pulse rounded-2xl bg-card/60"
         />
       ))}
     </div>
@@ -297,11 +301,11 @@ export function PackagePicker({
   }, [])
 
   return (
-    <div className="rogym-package-picker space-y-5">
-      <div className="rogym-package-carousel">
+    <div className="space-y-5">
+      <div className="min-w-0 max-w-full">
         <ul
           ref={galleryRef}
-          className="rogym-package-gallery"
+          className="flex gap-3 overflow-x-auto box-border max-w-full py-0.5 px-[11%] scroll-px-[11%] snap-x snap-mandatory [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:p-0 sm:scroll-px-0 sm:snap-none lg:grid-cols-4"
           aria-label={t('packagePicker.galleryLabel')}
           onScroll={handleGalleryScroll}
         >
@@ -318,29 +322,33 @@ export function PackagePicker({
                 if (node) cardRefs.current.set(item.packageId, node)
                 else cardRefs.current.delete(item.packageId)
               }}
-              className={`rogym-package-gallery__card ${isSelected ? 'is-selected' : ''} ${isClone ? 'is-carousel-clone' : ''}`}
+              className={cn(
+                'rogym-package-gallery__card flex-[0_0_100%] overflow-hidden rounded-2xl border bg-surface-card transition-all duration-180 snap-center snap-always sm:basis-auto',
+                isSelected ? 'border-action-accent shadow-[0_0_0_2px_var(--color-action-primary-soft-border)]' : 'border-line-subtle',
+                isClone && 'pointer-events-none sm:hidden'
+              )}
               aria-hidden={isClone || undefined}
               data-package-id={item.packageId}
               data-carousel-clone={clonePosition}
             >
               {isClone ? (
                 <>
-                  <div className="rogym-package-gallery__image-button">
-                    <img src={image.src} alt="" className="rogym-package-gallery__image" />
-                    <span className="rogym-package-gallery__expand"><Expand size={16} /></span>
+                  <div className="group relative block w-full aspect-[3/2] overflow-hidden border-0 bg-surface-card-inset cursor-zoom-in">
+                    <img src={image.src} alt="" className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105" />
+                    <span className="absolute right-2 bottom-2 grid h-[30px] w-[30px] place-items-center rounded-full bg-surface-overlay text-fg-primary"><Expand size={16} /></span>
                   </div>
-                  <div className="rogym-package-gallery__select">
-                    <span className="rogym-package-gallery__heading">
+                  <div className="flex w-full min-h-[116px] flex-col justify-between gap-2.5 p-3 sm:p-3.5 border-0 bg-transparent text-inherit text-left">
+                    <span className="flex min-w-0 items-start justify-between gap-2">
                       <span className="min-w-0">
-                        <span className="rogym-package-gallery__name">{item.name}</span>
-                        <span className="rogym-package-gallery__meta"><Calendar size={12} /> {t('packagePicker.days', { count: item.durationDays })}</span>
+                        <span className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap">{item.name}</span>
+                        <span className="flex items-center gap-1 mt-1 text-fg-secondary text-[11px]"><Calendar size={12} /> {t('packagePicker.days', { count: item.durationDays })}</span>
                       </span>
-                      <span className="rogym-package-gallery__price">{formatVnd(item.price)}</span>
+                      <span className="shrink-0 text-action-accent font-display text-[15px]">{formatVnd(item.price)}</span>
                     </span>
-                    <span className="rogym-package-gallery__badges">
-                      {item.includesPt ? <span className="rogym-package-gallery__badge is-pt"><UserCheck size={11} /> {t('packagePicker.withPt')}</span> : <span className="rogym-package-gallery__badge"><UserX size={11} /> {t('packagePicker.selfTrain')}</span>}
-                      {isCurrent && <span className="rogym-package-gallery__badge is-current">{t('packagePicker.currentBadge')}</span>}
-                      {isSelected && <span className="rogym-package-gallery__selected"><Check size={13} /> {t('packagePicker.selected')}</span>}
+                    <span className="flex flex-wrap gap-1.5">
+                      {item.includesPt ? <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"><UserCheck size={11} /> {t('packagePicker.withPt')}</span> : <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-surface-card text-fg-secondary text-[10px] font-semibold"><UserX size={11} /> {t('packagePicker.selfTrain')}</span>}
+                      {isCurrent && <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-primary text-[10px] font-semibold">{t('packagePicker.currentBadge')}</span>}
+                      {isSelected && <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"><Check size={13} /> {t('packagePicker.selected')}</span>}
                     </span>
                   </div>
                 </>
@@ -349,31 +357,31 @@ export function PackagePicker({
                   <Button
                     type="button"
                     variant="plain"
-                    className="rogym-package-gallery__image-button"
+                    className="group relative block w-full aspect-[3/2] overflow-hidden border-0 bg-surface-card-inset cursor-zoom-in focus-visible:outline-2 focus-visible:outline-action-accent focus-visible:-outline-offset-2"
                     aria-label={t('packagePicker.viewImage', { name: item.name })}
                     onClick={() => setActiveImageIndex(index)}
                   >
-                    <img src={image.src} alt={image.alt} className="rogym-package-gallery__image" />
-                    <span className="rogym-package-gallery__expand" aria-hidden="true"><Expand size={16} /></span>
+                    <img src={image.src} alt={image.alt} className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105 group-focus-visible:scale-105" />
+                    <span className="absolute right-2 bottom-2 grid h-[30px] w-[30px] place-items-center rounded-full bg-surface-overlay text-fg-primary" aria-hidden="true"><Expand size={16} /></span>
                   </Button>
                   <Button
                     type="button"
                     variant="plain"
-                    className="rogym-package-gallery__select w-full text-left"
+                    className="flex w-full min-h-[116px] flex-col justify-between gap-2.5 p-3 sm:p-3.5 border-0 bg-transparent text-inherit text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-action-accent focus-visible:-outline-offset-2"
                     aria-pressed={isSelected}
                     onClick={() => handlePackageSelect(item.packageId)}
                   >
-                    <span className="rogym-package-gallery__heading">
+                    <span className="flex min-w-0 items-start justify-between gap-2">
                       <span className="min-w-0">
-                        <span className="rogym-package-gallery__name">{item.name}</span>
-                        <span className="rogym-package-gallery__meta"><Calendar size={12} /> {t('packagePicker.days', { count: item.durationDays })}</span>
+                        <span className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap">{item.name}</span>
+                        <span className="flex items-center gap-1 mt-1 text-fg-secondary text-[11px]"><Calendar size={12} /> {t('packagePicker.days', { count: item.durationDays })}</span>
                       </span>
-                      <span className="rogym-package-gallery__price">{formatVnd(item.price)}</span>
+                      <span className="shrink-0 text-action-accent font-display text-[15px]">{formatVnd(item.price)}</span>
                     </span>
-                    <span className="rogym-package-gallery__badges">
-                      {item.includesPt ? <span className="rogym-package-gallery__badge is-pt"><UserCheck size={11} /> {t('packagePicker.withPt')}</span> : <span className="rogym-package-gallery__badge"><UserX size={11} /> {t('packagePicker.selfTrain')}</span>}
-                      {isCurrent && <span className="rogym-package-gallery__badge is-current">{t('packagePicker.currentBadge')}</span>}
-                      {isSelected && <span className="rogym-package-gallery__selected"><Check size={13} /> {t('packagePicker.selected')}</span>}
+                    <span className="flex flex-wrap gap-1.5">
+                      {item.includesPt ? <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"><UserCheck size={11} /> {t('packagePicker.withPt')}</span> : <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-surface-card text-fg-secondary text-[10px] font-semibold"><UserX size={11} /> {t('packagePicker.selfTrain')}</span>}
+                      {isCurrent && <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-primary text-[10px] font-semibold">{t('packagePicker.currentBadge')}</span>}
+                      {isSelected && <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"><Check size={13} /> {t('packagePicker.selected')}</span>}
                     </span>
                   </Button>
                 </>
@@ -384,34 +392,34 @@ export function PackagePicker({
         </ul>
       </div>
 
-      <div className="rogym-package-picker__details rogym-card rogym-card--compact p-5 sm:p-6">
+      <div className="rogym-package-picker__details rounded-2xl border border-line-subtle bg-surface-card p-5 sm:p-6 shadow-sm">
         {selectedPackage ? (
           <>
-            <div className="mb-4 border-b border-white/5 pb-4">
-              <p className="mb-1 text-xs rogym-text-secondary">{t('packagePicker.selectedLabel')}</p>
-              <p className="text-base font-bold text-white">{selectedPackage.name}</p>
+            <div className="mb-4 border-b border-line-subtle pb-4">
+              <p className="mb-1 text-xs text-fg-secondary">{t('packagePicker.selectedLabel')}</p>
+              <p className="text-base font-bold text-fg-primary">{selectedPackage.name}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
-                <span className="flex items-center gap-1 text-xs rogym-text-secondary"><Calendar size={10} /> {t('packagePicker.days', { count: selectedPackage.durationDays })}</span>
-                <span className="text-base text-action-primary font-heading">{formatVnd(selectedPackage.price)}</span>
+                <span className="flex items-center gap-1 text-xs text-fg-secondary"><Calendar size={10} /> {t('packagePicker.days', { count: selectedPackage.durationDays })}</span>
+                <span className="text-base text-action-primary font-display">{formatVnd(selectedPackage.price)}</span>
               </div>
             </div>
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest rogym-text-secondary">{t('packagePicker.benefits')}</p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-fg-secondary">{t('packagePicker.benefits')}</p>
               {benefits.length ? (
                 <ul className="grid gap-2.5 md:grid-cols-2">
                   {benefits.map((benefit) => (
-                    <li key={benefit} className="flex items-start gap-2.5 text-sm text-white/80">
-                      <CheckCircle2 size={14} className="mt-0.5 shrink-0 rogym-text-green" />
+                    <li key={benefit} className="flex items-start gap-2.5 text-sm text-fg-primary/80">
+                      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-action-primary" />
                       <span>{benefit}</span>
                     </li>
                   ))}
                 </ul>
-              ) : <p className="text-sm rogym-text-dim">{t('packagePicker.noBenefits')}</p>}
+              ) : <p className="text-sm text-fg-muted">{t('packagePicker.noBenefits')}</p>}
             </div>
-            <div className="mt-5 flex flex-col gap-4 border-t border-white/5 pt-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex flex-col gap-1.5 text-xs rogym-text-secondary">
-                <div className="flex justify-between gap-8"><span>{t('packagePicker.start')}</span><span className="text-white">{formatDate(startDate)}</span></div>
-                {endDate && <div className="flex justify-between gap-8"><span>{endDateLabel}</span><span className="text-white">{formatDate(endDate)}</span></div>}
+            <div className="mt-5 flex flex-col gap-4 border-t border-line-subtle pt-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-1.5 text-xs text-fg-secondary">
+                <div className="flex justify-between gap-8"><span>{t('packagePicker.start')}</span><span className="text-fg-primary">{formatDate(startDate)}</span></div>
+                {endDate && <div className="flex justify-between gap-8"><span>{endDateLabel}</span><span className="text-fg-primary">{formatDate(endDate)}</span></div>}
               </div>
               <Button
                 type="button"
@@ -423,7 +431,7 @@ export function PackagePicker({
               </Button>
             </div>
           </>
-        ) : <p className="py-8 text-center text-sm rogym-text-dim">{t('packagePicker.scrollToSelect')}</p>}
+        ) : <p className="py-8 text-center text-sm text-fg-muted">{t('packagePicker.scrollToSelect')}</p>}
       </div>
 
       <PackageImageLightbox

@@ -1,5 +1,6 @@
 import { ClipboardEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import { TextLink } from "./_authui";
 
 export const OTP_LENGTH = 6;
@@ -42,7 +43,10 @@ export function OtpInput({ value, onChange }: Readonly<{ value: string[]; onChan
           onKeyDown={(event) => handleKeyDown(index, event)}
           onPaste={handlePaste}
           onFocus={(event) => event.currentTarget.select()}
-          className={`rogym-otp-input rounded-xl text-center text-lg font-bold outline-hidden transition-all duration-150 ${value[index] ? "has-value" : ""}`}
+          className={cn(
+            "h-[52px] w-11 rounded-xl border-[1.5px] bg-surface-sunken text-center text-lg font-bold text-fg-primary caret-action-accent outline-hidden transition-all duration-150 focus:border-action-accent focus:bg-action-accent-soft",
+            value[index] ? "border-line-accent-subtle" : "border-line-default"
+          )}
         />
       ))}
     </div>
@@ -60,6 +64,6 @@ export function ResendOtpButton({ onResend }: Readonly<{ onResend: () => Promise
     return () => window.clearTimeout(id);
   }, [seconds]);
   async function handleClick() { await onResend(); setSeconds(RESEND_SECONDS); }
-  if (seconds > 0) return <span className="text-xs text-fg-muted">{t("verifyEmail.resendCountdown")} <span className="rogym-auth-highlight">{seconds}s</span></span>;
+  if (seconds > 0) return <span className="text-xs text-fg-muted">{t("verifyEmail.resendCountdown")} <span className="font-semibold text-action-accent">{seconds}s</span></span>;
   return <TextLink onClick={() => { void handleClick(); }}>{t("verifyEmail.resendBtn")}</TextLink>;
 }

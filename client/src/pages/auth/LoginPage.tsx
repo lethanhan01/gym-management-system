@@ -191,18 +191,18 @@ export default function LoginPage() {
 
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10" />
+              <div className="w-full border-t border-line-subtle" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="rogym-login-divider-chip px-2 text-on-surface-variant">{t('login.or')}</span>
+              <span className="bg-surface-deep px-2 text-fg-muted">{t('login.or')}</span>
             </div>
           </div>
 
           <BtnPrimary 
-          type="button" 
-          onClick={handleLineLogin} 
-          disabled={lineLoading || loading}
-          className="rogym-btn-line-login h-[52px]"
+            type="button" 
+            onClick={handleLineLogin} 
+            disabled={lineLoading || loading}
+            className="h-[52px] bg-[var(--brand-line-green)] text-[var(--brand-line-contrast)] hover:bg-[var(--brand-line-green-hover)]"
           >
             {lineLoading ? (
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />

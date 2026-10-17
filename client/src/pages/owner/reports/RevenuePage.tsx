@@ -748,8 +748,10 @@ export default function RevenuePage() {
                 }}
                 aria-pressed={mode === m}
                 className={cn(
-                  'rogym-filter-chip rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap border border-line-subtle',
-                  mode === m && 'is-active'
+                  'rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap border',
+                  mode === m
+                    ? 'border-status-success-border bg-status-success-bg text-action-primary'
+                    : 'border-line-subtle bg-transparent text-fg-secondary'
                 )}
               >
                 {getRevenueTabLabel(m, t)}

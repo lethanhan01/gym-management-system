@@ -19,7 +19,7 @@ import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
-import { Badge } from '@/components/ui'
+import { Badge, ButtonLink } from '@/components/ui'
 import {
   OwnerEmptyState,
   OwnerErrorState,
@@ -32,9 +32,9 @@ import {
 const OwnerReportAction = memo(function OwnerReportAction() {
   const { t } = useTranslation('owner')
   return (
-    <Link className="rogym-btn rogym-btn--primary" to="/owner/revenue">
-      <TrendingUp size={16} /> {t('dashboard.viewReports')}
-    </Link>
+    <ButtonLink variant="primary" leftIcon={<TrendingUp size={16} />} to="/owner/revenue">
+      {t('dashboard.viewReports')}
+    </ButtonLink>
   )
 })
 
@@ -298,11 +298,16 @@ const QuickLink = memo(function QuickLink({
   icon: ReactNode
 }) {
   return (
-    <Link className="rogym-btn rogym-btn--outline-white w-full justify-between py-4" to={to}>
+    <ButtonLink
+      variant="outline"
+      fullWidth
+      rightIcon={<ArrowRight size={15} />}
+      className="justify-between py-4"
+      to={to}
+    >
       <span className="flex items-center gap-2 whitespace-nowrap">
         {icon} {label}
       </span>
-      <ArrowRight size={15} />
-    </Link>
+    </ButtonLink>
   )
 })

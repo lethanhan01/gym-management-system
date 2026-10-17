@@ -71,7 +71,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
   const isDone = session.status === 'completed' || session.status === 'cancelled'
 
   return (
-    <div className="rogym-session-row is-today flex-col items-stretch">
+    <div className="flex flex-col items-stretch gap-3 rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4 transition-colors">
       {/* Hàng 1: tên + badge */}
       <div className="flex items-center gap-2">
         <p className="min-w-0 flex-1 truncate font-semibold text-fg-primary">
@@ -101,7 +101,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
                 onClick={() => {
                   onUpdateStatus(session.sessionId, 'in_progress')
                 }}
-                className="rogym-inline-action rogym-inline-action--start"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-status-warning-border bg-status-warning-surface text-status-warning-fg hover:bg-status-warning-bg px-3 py-1.5 text-xs font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50"
                 data-no-sweep
               >
                 <Play size={12} />
@@ -117,7 +117,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
                 onClick={() => {
                   onUpdateStatus(session.sessionId, 'completed')
                 }}
-                className="rogym-inline-action rogym-inline-action--complete"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-status-success-border bg-status-success-surface text-status-success-fg hover:bg-status-success-bg px-3 py-1.5 text-xs font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50"
                 data-no-sweep
               >
                 <CheckCircle size={12} />
@@ -151,7 +151,7 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
       variant="plain"
       type="button"
       onClick={() => onOpen(session.sessionId)}
-      className="rogym-upcoming-session flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left"
+      className="flex w-full items-center gap-3 rounded-xl border border-line-subtle bg-surface-sunken hover:bg-action-accent-soft px-3 py-2.5 text-left transition-colors"
     >
       <span className="w-11 shrink-0 font-mono text-xs text-fg-dim">
         {formatDayMonth(session.startTime)}
@@ -177,10 +177,10 @@ const ExpiringStudentLink = memo(function ExpiringStudentLink({
   return (
     <Link
       to={`/trainer/students/${student.memberId}`}
-      className="rogym-upcoming-session block rounded-xl p-4"
+      className="block rounded-xl border border-line-subtle bg-surface-sunken hover:bg-action-accent-soft p-4 transition-colors"
     >
       <div className="font-semibold text-fg-primary">{student.fullName}</div>
-      <div className="mt-1 text-xs rogym-tone-text" data-tone="warning">
+      <div className="mt-1 text-xs font-medium text-status-warning-fg">
         {t('dashboard.expiring.expiresOn', { date: formatDate(student.activeSubscription?.endDate) })}
       </div>
     </Link>
