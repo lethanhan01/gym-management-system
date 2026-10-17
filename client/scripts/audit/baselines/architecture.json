@@ -29,6 +29,9 @@
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
+  "src/components/ui/Avatar.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_TS_ANY": 1
   },
@@ -63,24 +66,6 @@
     "NO_TS_ANY": 1
   },
   "src/pages/auth/_authui.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/LineMockInboxPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/showcase/sections/NavigationShowcase.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/home/HomePage.tsx": {
@@ -119,7 +104,7 @@
   "src/pages/member/progress/ProgressPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/member/subscription/CurrentPackagePage.tsx": {
+  "src/pages/member/subscription/ActiveSubscriptionDetails.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/member/subscription/PackageHistoryPage.tsx": {
@@ -236,7 +221,7 @@
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/trainer/ProfilePage.tsx": {
+  "src/pages/trainer/profile/TrainerMainCard.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/trainer/sessions/CalendarPage.tsx": {

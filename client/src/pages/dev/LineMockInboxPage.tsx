@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev LINE LIFF mock & testing tool - Phase 5 OQ5 isolation]
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,

@@ -1,66 +1,15 @@
 {
-  "src/components/chat/ChatInput.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/chat/FloatingChatWidget.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/Combobox.tsx": {
-    "A11Y_OUTLINE_NONE": 2
-  },
-  "src/components/ui/DropdownMenu.tsx": {
-    "A11Y_OUTLINE_NONE": 4
-  },
-  "src/components/ui/Input.tsx": {
-    "A11Y_OUTLINE_NONE": 2
-  },
-  "src/components/ui/Modal.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/Popover.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/SearchInput.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/Sheet.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/components/ui/TagInput.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/auth/_authui.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "A11Y_HEADING_ORDER": 1
   },
   "src/pages/auth/NewPasswordPage.tsx": {
     "A11Y_HEADING_ORDER": 1
   },
-  "src/pages/auth/OtpInput.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/dev/LineMockInboxPage.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/dev/showcase/components/QuickComponentFinder.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
-    "A11Y_HEADING_ORDER": 1
-  },
   "src/pages/member/chat/MemberChatPage.tsx": {
     "A11Y_HEADING_ORDER": 1
   },
-  "src/pages/member/feedback/SendFeedbackPage.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "A11Y_OUTLINE_NONE": 1
-  },
-  "src/pages/trainer/chat/TrainerChatPage.tsx": {
-    "A11Y_HEADING_ORDER": 1
+  "src/pages/member/workout/WorkoutSessionPage.tsx": {
+    "A11Y_OUTLINE_NONE": 2
   },
   "src/styles/components/checkout.css": {
     "A11Y_OUTLINE_NONE": 1
@@ -72,9 +21,6 @@
     "A11Y_REDUCED_MOTION": 1
   },
   "src/styles/components/package-picker.css": {
-    "A11Y_REDUCED_MOTION": 1
-  },
-  "src/styles/generated.css": {
     "A11Y_REDUCED_MOTION": 1
   }
 }

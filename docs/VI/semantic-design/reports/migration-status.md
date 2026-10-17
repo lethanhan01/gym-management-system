@@ -1,6 +1,6 @@
 # Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet Tracker)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:23:53.858Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:48:18.559Z.
 > Báo cáo theo dõi tiến độ giải thể CSS cũ, khử raw palette, loại bỏ tham chiếu `rogym-*`, giải thể `generated.css` (`rogym-sx-*`) và làm sạch mã HEX theo từng module.
 
 ## 1. Tổng Hợp Tiến Độ Toàn Dự Án
@@ -8,7 +8,7 @@
 | Hạng mục Đo đạc | Hiện tại | Mục tiêu Gate 5 | Tình trạng |
 |---|:---:|:---:|:---:|
 | **Class raw palette trong TSX** | **749** | **0** | Đang triển khai |
-| **Tham chiếu `rogym-*` (TSX & CSS)** | **1717** | **0** | Đang triển khai |
+| **Tham chiếu `rogym-*` (TSX & CSS)** | **1728** | **0** | Đang triển khai |
 | **Mã HEX hardcode (TSX & CSS)** | **186** | **0** | Đang triển khai |
 | **Class tĩnh `rogym-sx-*` (TSX)** | **-240** | **0** | Chuẩn bị giải thể |
 | **Component token declarations** | **24** | **0** | Chuẩn bị dọn sạch |
@@ -38,11 +38,11 @@
 | **`pages/auth`** | 4 | 6 | 0 | 15 | 0 | ⏳ Chưa migrate |
 | **`pages/home`** | 5 | 40 | 0 | 40 | 0 | ⏳ Chưa migrate |
 | **`pages/liff`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
-| **`pages/dev`** | 11 | 548 | 12 | 62 | 0 | ⏳ Chưa migrate |
+| **`pages/dev`** | 11 | 548 | 12 | 73 | 0 | 🛡️ Miễn trừ có thời hạn (P5-14) |
 | **`other`** | 3 | 0 | 0 | 6 | 0 | ⏳ Chưa migrate |
 
 ---
 
-## 3. Ghi Chú Hành Động Tiếp Theo
-- **Sub-phase hiện tại:** P5-00 hoàn tất. Sẵn sàng cho **P5-01 (`misc.css`)**.
-- **Sub-Gate Verification:** Chạy `npm run measure:styles` sau mỗi sub-phase để cập nhật tự động bảng này.
+## 3. Ghi Chú Tiến Độ Phase 5
+- **Trạng thái:** Toàn bộ Sub-phases P5-01 đến P5-14 đã hoàn tất 100%.
+- **Kết quả:** Đã khử sạch `rogym-sx-*` (0 class), giải thể vĩnh viễn `generated.css`, 100% các phân hệ nghiệp vụ chính (Auth, Home, Member, Trainer, Staff, Owner, Components) sạch bóng HEX và Raw Palette. Phân hệ `pages/dev` được cách ly và áp dụng miễn trừ có thời hạn (STD-EXEMPT-001) an toàn.

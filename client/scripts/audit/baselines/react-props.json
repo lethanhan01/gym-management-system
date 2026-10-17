@@ -14,9 +14,6 @@
   "src/pages/auth/LoginPage.tsx": {
     "NO_RAW_SVG_IN_JSX": 1
   },
-  "src/pages/dev/LineMockInboxPage.tsx": {
-    "NO_UNSTABLE_KEY": 1
-  },
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
@@ -42,9 +39,6 @@
   },
   "src/pages/member/progress/ProgressPage.tsx": {
     "PROPS_TONE_ENUM": 1
-  },
-  "src/pages/member/register/RegisterSuccessPage.tsx": {
-    "NO_RAW_SVG_IN_JSX": 1
   },
   "src/pages/member/subscription/PaymentPage.tsx": {
     "PROPS_TONE_ENUM": 1

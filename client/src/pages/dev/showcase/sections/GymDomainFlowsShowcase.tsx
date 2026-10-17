@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev domain flows showcase section - Phase 5 OQ5 isolation]
 import { useState } from 'react'
 import {
   Bell,
@@ -45,6 +46,12 @@ import {
 import type { Exercise } from '@/services/workout.service'
 import { formatVnd } from '@/lib/currency'
 import { toast } from '@/lib/toast'
+
+const CHART_RANGE_LABELS: Record<'3m' | '6m' | '1y', string> = {
+  '3m': '3 Tháng',
+  '6m': '6 Tháng',
+  '1y': '1 Năm',
+}
 
 export function GymDomainFlowsShowcase() {
   // Flow 1: Package Picker State
@@ -363,7 +370,7 @@ export function GymDomainFlowsShowcase() {
                   toast.info(`Lọc dữ liệu biểu đồ: ${range.toUpperCase()}`)
                 }}
               >
-                {range === '3m' ? '3 Tháng' : range === '6m' ? '6 Tháng' : '1 Năm'}
+                {CHART_RANGE_LABELS[range]}
               </Button>
             ))}
           </div>

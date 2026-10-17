@@ -109,7 +109,7 @@ function SessionEditBody({
   return (
     <Form
       id="session-edit-form"
-      onSubmit={(e) => void handleSaveEdit(e)}
+      onSubmit={handleSaveEdit}
       className="space-y-4"
     >
       {error && (
@@ -205,6 +205,307 @@ function SessionStatusConfirmBody({ memberName, statusTarget }: Readonly<Session
         : t('sessionModal.confirmCompleteBody', { name: memberName })}
     </p>
   )
+}
+
+interface StatusConfirmFooterProps {
+  updatingStatus: boolean
+  statusTarget: 'in_progress' | 'completed' | null
+  onDiscard: () => void
+  onConfirm: () => void
+}
+
+function StatusConfirmFooter({
+  updatingStatus,
+  statusTarget,
+  onDiscard,
+  onConfirm,
+}: Readonly<StatusConfirmFooterProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline-white"
+        onClick={onDiscard}
+        disabled={updatingStatus}
+      >
+        {t('sessionModal.btnDiscard')}
+      </Button>
+      <Button
+        type="button"
+        variant="primary"
+        onClick={onConfirm}
+        disabled={updatingStatus}
+      >
+        {updatingStatus && <LoaderCircle size={14} className="animate-spin" />}
+        {statusTarget === 'in_progress'
+          ? t('sessionModal.btnConfirmStart')
+          : t('sessionModal.btnConfirmComplete')}
+      </Button>
+    </>
+  )
+}
+
+interface CancelFooterProps {
+  cancelling: boolean
+  onKeep: () => void
+  onConfirm: () => void
+}
+
+function CancelFooter({ cancelling, onKeep, onConfirm }: Readonly<CancelFooterProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline-white"
+        onClick={onKeep}
+        disabled={cancelling}
+      >
+        {t('sessionModal.btnKeepSchedule')}
+      </Button>
+      <Button
+        type="button"
+        variant="danger"
+        onClick={onConfirm}
+        disabled={cancelling}
+      >
+        {cancelling ? (
+          <LoaderCircle size={14} className="animate-spin" />
+        ) : (
+          <XCircle size={14} />
+        )}
+        {t('sessionModal.btnConfirmCancel')}
+      </Button>
+    </>
+  )
+}
+
+interface EditFooterProps {
+  saving: boolean
+  canSubmit: boolean
+  onCancel: () => void
+}
+
+function EditFooter({ saving, canSubmit, onCancel }: Readonly<EditFooterProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline-white"
+        onClick={onCancel}
+        disabled={saving}
+      >
+        {t('sessionModal.btnCancel')}
+      </Button>
+      <Button
+        type="submit"
+        form="session-edit-form"
+        variant="primary"
+        disabled={!canSubmit || saving}
+      >
+        {saving && <LoaderCircle size={14} className="animate-spin" />}
+        {t('sessionModal.btnSave')}
+      </Button>
+    </>
+  )
+}
+
+interface ViewFooterProps {
+  editable: boolean
+  canStart: boolean
+  canComplete: boolean
+  onStart: () => void
+  onComplete: () => void
+  onEdit: () => void
+  onCancel: () => void
+}
+
+function ViewFooter({
+  editable,
+  canStart,
+  canComplete,
+  onStart,
+  onComplete,
+  onEdit,
+  onCancel,
+}: Readonly<ViewFooterProps>) {
+  const { t } = useTranslation('trainer')
+  if (!editable && !canStart && !canComplete) return null
+  return (
+    <div className="flex flex-wrap gap-2">
+      {canStart && (
+        <Button type="button" variant="outline-white" onClick={onStart}>
+          <Play size={14} /> {t('sessionModal.btnStart')}
+        </Button>
+      )}
+      {canComplete && (
+        <Button type="button" variant="primary" onClick={onComplete}>
+          <CheckCircle size={14} /> {t('sessionModal.btnComplete')}
+        </Button>
+      )}
+      {editable && (
+        <Button type="button" variant="outline-white" onClick={onEdit}>
+          <Pencil size={14} /> {t('sessionModal.btnEdit')}
+        </Button>
+      )}
+      {editable && (
+        <Button type="button" variant="danger" onClick={onCancel}>
+          <XCircle size={14} /> {t('sessionModal.btnCancelSession')}
+        </Button>
+      )}
+    </div>
+  )
+}
+
+type TrainerTFunction = ReturnType<typeof useTranslation<'trainer'>>['t']
+
+interface ResolveModalPartsParams {
+  t: TrainerTFunction
+  mode: ModalMode
+  session: TrainingSessionDetail | null
+  fetchLoading: boolean
+  error: string | null
+  statusTarget: 'in_progress' | 'completed' | null
+  updatingStatus: boolean
+  onDiscardStatus: () => void
+  onConfirmStatus: () => void
+  cancelReason: string
+  setCancelReason: (reason: string) => void
+  cancelling: boolean
+  onKeepSchedule: () => void
+  onConfirmCancel: () => void
+  rooms: GymRoom[]
+  editRoomId: string
+  setEditRoomId: (id: string) => void
+  editStartTime: string
+  setEditStartTime: (time: string) => void
+  editDuration: number
+  setEditDuration: (duration: number) => void
+  editEndTime: string
+  handleSaveEdit: (e: FormEvent) => void
+  saving: boolean
+  onCancelEdit: () => void
+  editable: boolean
+  canStart: boolean
+  canComplete: boolean
+  onStartSession: () => void
+  onCompleteSession: () => void
+  enterEdit: () => void
+  onOpenCancel: () => void
+}
+
+function resolveModalParts(p: ResolveModalPartsParams) {
+  if (p.fetchLoading || !p.session) {
+    return {
+      title: p.fetchLoading ? p.t('sessionModal.titleLoading') : (p.error ?? p.t('sessionModal.titleError')),
+      body: p.fetchLoading ? (
+        <div className="flex justify-center py-10">
+          <LoaderCircle size={26} className="animate-spin text-action-accent" />
+        </div>
+      ) : (
+        <p className="text-sm text-fg-secondary">{p.error}</p>
+      ),
+      footer: null,
+    }
+  }
+
+  if (p.mode === 'status-confirm') {
+    return {
+      title: p.statusTarget === 'in_progress'
+        ? p.t('sessionModal.titleStartSession')
+        : p.t('sessionModal.titleCompleteSession'),
+      body: (
+        <SessionStatusConfirmBody
+          memberName={p.session.memberName}
+          statusTarget={p.statusTarget}
+        />
+      ),
+      footer: (
+        <StatusConfirmFooter
+          updatingStatus={p.updatingStatus}
+          statusTarget={p.statusTarget}
+          onDiscard={p.onDiscardStatus}
+          onConfirm={p.onConfirmStatus}
+        />
+      ),
+    }
+  }
+
+  if (p.mode === 'cancel') {
+    return {
+      title: p.t('sessionModal.titleCancelSession'),
+      body: (
+        <SessionCancelBody
+          error={p.error}
+          cancelReason={p.cancelReason}
+          setCancelReason={p.setCancelReason}
+        />
+      ),
+      footer: (
+        <CancelFooter
+          cancelling={p.cancelling}
+          onKeep={p.onKeepSchedule}
+          onConfirm={p.onConfirmCancel}
+        />
+      ),
+    }
+  }
+
+  if (p.mode === 'edit') {
+    const canSubmit = Boolean(
+      p.editRoomId &&
+      p.editEndTime &&
+      Number.isFinite(p.editDuration) &&
+      p.editDuration > 0,
+    )
+    return {
+      title: p.t('sessionModal.titleEditSession'),
+      body: (
+        <SessionEditBody
+          error={p.error}
+          rooms={p.rooms}
+          editRoomId={p.editRoomId}
+          setEditRoomId={p.setEditRoomId}
+          editStartTime={p.editStartTime}
+          setEditStartTime={p.setEditStartTime}
+          editDuration={p.editDuration}
+          setEditDuration={p.setEditDuration}
+          editEndTime={p.editEndTime}
+          handleSaveEdit={p.handleSaveEdit}
+        />
+      ),
+      footer: (
+        <EditFooter
+          saving={p.saving}
+          canSubmit={canSubmit}
+          onCancel={p.onCancelEdit}
+        />
+      ),
+    }
+  }
+
+  return {
+    title: (
+      <span className="flex flex-wrap items-center gap-2">
+        {p.session.memberName}
+        <TrainerStatusBadge status={p.session.status} />
+      </span>
+    ),
+    body: <SessionViewBody session={p.session} error={p.error} />,
+    footer: (
+      <ViewFooter
+        editable={p.editable}
+        canStart={p.canStart}
+        canComplete={p.canComplete}
+        onStart={p.onStartSession}
+        onComplete={p.onCompleteSession}
+        onEdit={p.enterEdit}
+        onCancel={p.onOpenCancel}
+      />
+    ),
+  }
 }
 
 export function SessionDetailModal({ sessionId, onClose, onUpdate }: Readonly<Props>) {
@@ -331,211 +632,73 @@ export function SessionDetailModal({ sessionId, onClose, onUpdate }: Readonly<Pr
   const canStart = session?.status === 'scheduled'
   const canComplete = session?.status === 'scheduled' || session?.status === 'in_progress'
 
-  let modalTitle: React.ReactNode
-  let modalBody: React.ReactNode
-  let modalFooter: React.ReactNode = null
-
-  if (fetchLoading || !session) {
-    modalTitle = fetchLoading ? t('sessionModal.titleLoading') : (error ?? t('sessionModal.titleError'))
-    modalBody = fetchLoading ? (
-      <div className="flex justify-center py-10">
-        <LoaderCircle size={26} className="animate-spin text-action-accent" />
-      </div>
-    ) : (
-      <p className="text-sm text-fg-secondary">{error}</p>
-    )
-  } else if (mode === 'status-confirm') {
-    modalTitle = statusTarget === 'in_progress'
-      ? t('sessionModal.titleStartSession')
-      : t('sessionModal.titleCompleteSession')
-    modalBody = (
-      <SessionStatusConfirmBody
-        memberName={session.memberName}
-        statusTarget={statusTarget}
-      />
-    )
-    modalFooter = (
-      <>
-        <Button
-          type="button"
-          variant="outline-white"
-          onClick={() => {
-            setStatusTarget(null)
-            setMode('view')
-            setError(null)
-          }}
-          disabled={updatingStatus}
-        >
-          {t('sessionModal.btnDiscard')}
-        </Button>
-        <Button
-          type="button"
-          variant="primary"
-          onClick={() => void handleStatusUpdate()}
-          disabled={updatingStatus}
-        >
-          {updatingStatus && <LoaderCircle size={14} className="animate-spin" />}
-          {statusTarget === 'in_progress'
-            ? t('sessionModal.btnConfirmStart')
-            : t('sessionModal.btnConfirmComplete')}
-        </Button>
-      </>
-    )
-  } else if (mode === 'cancel') {
-    modalTitle = t('sessionModal.titleCancelSession')
-    modalBody = (
-      <SessionCancelBody
-        error={error}
-        cancelReason={cancelReason}
-        setCancelReason={setCancelReason}
-      />
-    )
-    modalFooter = (
-      <>
-        <Button
-          type="button"
-          variant="outline-white"
-          onClick={() => {
-            setMode('view')
-            setError(null)
-          }}
-          disabled={cancelling}
-        >
-          {t('sessionModal.btnKeepSchedule')}
-        </Button>
-        <Button
-          type="button"
-          variant="danger"
-          onClick={() => void handleCancel()}
-          disabled={cancelling}
-        >
-          {cancelling ? (
-            <LoaderCircle size={14} className="animate-spin" />
-          ) : (
-            <XCircle size={14} />
-          )}
-          {t('sessionModal.btnConfirmCancel')}
-        </Button>
-      </>
-    )
-  } else if (mode === 'edit') {
-    modalTitle = t('sessionModal.titleEditSession')
-    modalBody = (
-      <SessionEditBody
-        error={error}
-        rooms={rooms}
-        editRoomId={editRoomId}
-        setEditRoomId={setEditRoomId}
-        editStartTime={editStartTime}
-        setEditStartTime={setEditStartTime}
-        editDuration={editDuration}
-        setEditDuration={setEditDuration}
-        editEndTime={editEndTime}
-        handleSaveEdit={handleSaveEdit}
-      />
-    )
-    modalFooter = (
-      <>
-        <Button
-          type="button"
-          variant="outline-white"
-          onClick={() => {
-            setMode('view')
-            setError(null)
-          }}
-          disabled={saving}
-        >
-          {t('sessionModal.btnCancel')}
-        </Button>
-        <Button
-          type="submit"
-          form="session-edit-form"
-          variant="primary"
-          disabled={
-            saving ||
-            !editRoomId ||
-            !editEndTime ||
-            !Number.isFinite(editDuration) ||
-            editDuration <= 0
-          }
-        >
-          {saving && <LoaderCircle size={14} className="animate-spin" />}
-          {t('sessionModal.btnSave')}
-        </Button>
-      </>
-    )
-  } else {
-    // view mode
-    modalTitle = (
-      <span className="flex flex-wrap items-center gap-2">
-        {session.memberName}
-        <TrainerStatusBadge status={session.status} />
-      </span>
-    )
-    modalBody = <SessionViewBody session={session} error={error} />
-    const hasActions = editable || canStart || canComplete
-    if (hasActions) {
-      modalFooter = (
-        <div className="flex flex-wrap gap-2">
-          {canStart && (
-            <Button
-              type="button"
-              variant="outline-white"
-              onClick={() => {
-                setStatusTarget('in_progress')
-                setMode('status-confirm')
-              }}
-            >
-              <Play size={14} /> {t('sessionModal.btnStart')}
-            </Button>
-          )}
-          {canComplete && (
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => {
-                setStatusTarget('completed')
-                setMode('status-confirm')
-              }}
-            >
-              <CheckCircle size={14} /> {t('sessionModal.btnComplete')}
-            </Button>
-          )}
-          {editable && (
-            <Button
-              type="button"
-              variant="outline-white"
-              onClick={enterEdit}
-            >
-              <Pencil size={14} /> {t('sessionModal.btnEdit')}
-            </Button>
-          )}
-          {editable && (
-            <Button
-              type="button"
-              variant="danger"
-              onClick={() => {
-                setMode('cancel')
-                setError(null)
-              }}
-            >
-              <XCircle size={14} /> {t('sessionModal.btnCancelSession')}
-            </Button>
-          )}
-        </div>
-      )
-    }
-  }
+  const { title, body, footer } = resolveModalParts({
+    t,
+    mode,
+    session,
+    fetchLoading,
+    error,
+    statusTarget,
+    updatingStatus,
+    onDiscardStatus: () => {
+      setStatusTarget(null)
+      setMode('view')
+      setError(null)
+    },
+    onConfirmStatus: () => {
+      void handleStatusUpdate()
+    },
+    cancelReason,
+    setCancelReason,
+    cancelling,
+    onKeepSchedule: () => {
+      setMode('view')
+      setError(null)
+    },
+    onConfirmCancel: () => {
+      void handleCancel()
+    },
+    rooms,
+    editRoomId,
+    setEditRoomId,
+    editStartTime,
+    setEditStartTime,
+    editDuration,
+    setEditDuration,
+    editEndTime,
+    handleSaveEdit,
+    saving,
+    onCancelEdit: () => {
+      setMode('view')
+      setError(null)
+    },
+    editable,
+    canStart,
+    canComplete,
+    onStartSession: () => {
+      setStatusTarget('in_progress')
+      setMode('status-confirm')
+    },
+    onCompleteSession: () => {
+      setStatusTarget('completed')
+      setMode('status-confirm')
+    },
+    enterEdit,
+    onOpenCancel: () => {
+      setMode('cancel')
+      setError(null)
+    },
+  })
 
   return (
     <Modal
       open={Boolean(sessionId)}
       onClose={onClose}
-      title={modalTitle}
-      footer={modalFooter}
+      title={title}
+      footer={footer}
       size="lg"
     >
-      {modalBody}
+      {body}
     </Modal>
   )
 }

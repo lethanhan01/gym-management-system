@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev feedback showcase section - Phase 5 OQ5 isolation]
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import {
@@ -11,10 +12,35 @@ import {
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
 
+const ALERT_SAMPLE_CONTENT: Record<AlertTone, { title: string; description: string }> = {
+  neutral: {
+    title: 'Thông tin chung',
+    description: 'Thời gian mở cửa áp dụng từ 05:30 đến 22:00 hàng ngày.',
+  },
+  success: {
+    title: 'Kích hoạt thẻ thành công',
+    description: 'Gói hội viên VIP 12 tháng đã sẵn sàng sử dụng.',
+  },
+  warning: {
+    title: 'Cảnh báo hạn sử dụng',
+    description: 'Gói tập của hội viên còn lại 3 ngày, vui lòng liên hệ lễ tân gia hạn.',
+  },
+  error: {
+    title: 'Lỗi kết nối máy quẹt thẻ',
+    description: 'Không thể ghi nhận lượt check-in của thẻ RFID #984210.',
+  },
+  info: {
+    title: 'Lịch bảo trì phòng tập',
+    description: 'Khu vực bơi lội và xông hơi sẽ bảo trì từ 22:00 hôm nay.',
+  },
+}
+
 export function FeedbackShowcase() {
   const [alertTone, setAlertTone] = useState<AlertTone>('success')
   const [alertVariant, setAlertVariant] = useState<AlertVariant>('subtle')
   const [showAlert, setShowAlert] = useState(true)
+
+  const currentAlert = ALERT_SAMPLE_CONTENT[alertTone] ?? ALERT_SAMPLE_CONTENT.info
 
   const handlePromiseToast = () => {
     toast.promise(
@@ -90,24 +116,8 @@ export function FeedbackShowcase() {
             <Alert
               tone={alertTone}
               variant={alertVariant}
-              title={
-                alertTone === 'success'
-                  ? 'Kích hoạt thẻ thành công'
-                  : alertTone === 'warning'
-                  ? 'Cảnh báo hạn sử dụng'
-                  : alertTone === 'error'
-                  ? 'Lỗi kết nối máy quẹt thẻ'
-                  : 'Lịch bảo trì phòng tập'
-              }
-              description={
-                alertTone === 'success'
-                  ? 'Gói hội viên VIP 12 tháng đã sẵn sàng sử dụng.'
-                  : alertTone === 'warning'
-                  ? 'Gói tập của hội viên còn lại 3 ngày, vui lòng liên hệ lễ tân gia hạn.'
-                  : alertTone === 'error'
-                  ? 'Không thể ghi nhận lượt check-in của thẻ RFID #984210.'
-                  : 'Khu vực bơi lội và xông hơi sẽ bảo trì từ 22:00 hôm nay.'
-              }
+              title={currentAlert.title}
+              description={currentAlert.description}
             />
           )}
 

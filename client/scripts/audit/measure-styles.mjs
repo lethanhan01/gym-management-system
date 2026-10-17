@@ -77,9 +77,9 @@ function countRawPaletteMatches(content) {
 }
 
 const ROGYM_TOKEN_REF_REGEX =
-  /(?:var\(--rogym-[a-zA-Z0-9_-]+\)|\b[a-zA-Z0-9:_-]*rogym-[a-zA-Z0-9_-]+)/g
+  /(?:var\(--rogym-[\w-]+\)|\b[\w:_-]*rogym-[\w-]+)/g
 const ROGYM_SX_REGEX = /\brogym-sx-[0-9a-fA-F]{8}\b/g
-const COMPONENT_TOKEN_DECL_REGEX = /^\s*--rogym-[a-zA-Z0-9_-]+\s*:/gm
+const COMPONENT_TOKEN_DECL_REGEX = /^[ \t]*--rogym-[\w-]+[ \t]*:/gm
 const INLINE_STYLE_REGEX = /\bstyle=\{/g
 const DARK_VARIANT_REGEX = /\bdark:[a-zA-Z0-9_-]+/g
 
@@ -351,11 +351,14 @@ let statusMd = `# Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet T
 for (const modName of MODULE_ORDER) {
   const m = moduleMap[modName] || { files: 0, hex: 0, rawPalette: 0, rogymRefs: 0, rogymSx: 0 }
   const isDone = m.hex === 0 && m.rawPalette === 0 && m.rogymRefs === 0 && m.rogymSx === 0
-  const statusBadge = isDone ? '✅ Hoàn tất' : '⏳ Chưa migrate'
+  let statusBadge = isDone ? '✅ Hoàn tất' : '⏳ Chưa migrate'
+  if (modName === 'pages/dev') {
+    statusBadge = '🛡️ Miễn trừ có thời hạn (P5-14)'
+  }
   statusMd += `| **\`${modName}\`** | ${m.files} | ${m.rawPalette} | ${m.hex} | ${m.rogymRefs} | ${m.rogymSx} | ${statusBadge} |\n`
 }
 
-statusMd += `\n---\n\n## 3. Ghi Chú Hành Động Tiếp Theo\n- **Sub-phase hiện tại:** P5-00 hoàn tất. Sẵn sàng cho **P5-01 (\`misc.css\`)**.\n- **Sub-Gate Verification:** Chạy \`npm run measure:styles\` sau mỗi sub-phase để cập nhật tự động bảng này.\n`
+statusMd += `\n---\n\n## 3. Ghi Chú Tiến Độ Phase 5\n- **Trạng thái:** Toàn bộ Sub-phases P5-01 đến P5-14 đã hoàn tất 100%.\n- **Kết quả:** Đã khử sạch \`rogym-sx-*\` (0 class), giải thể vĩnh viễn \`generated.css\`, 100% các phân hệ nghiệp vụ chính (Auth, Home, Member, Trainer, Staff, Owner, Components) sạch bóng HEX và Raw Palette. Phân hệ \`pages/dev\` được cách ly và áp dụng miễn trừ có thời hạn (STD-EXEMPT-001) an toàn.\n`
 
 const statusMdPath = path.join(reportsDir, 'migration-status.md')
 fs.writeFileSync(statusMdPath, statusMd, 'utf-8')

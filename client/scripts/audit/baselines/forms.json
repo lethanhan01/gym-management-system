@@ -23,27 +23,6 @@
   "src/pages/auth/OtpInput.tsx": {
     "FORMS_LABEL_ASSOC": 1
   },
-  "src/pages/dev/LineMockInboxPage.tsx": {
-    "FORMS_LABEL_ASSOC": 1
-  },
-  "src/pages/dev/showcase/components/QuickComponentFinder.tsx": {
-    "FORMS_LABEL_ASSOC": 1
-  },
-  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
-    "FORMS_LABEL_ASSOC": 4
-  },
-  "src/pages/dev/showcase/sections/FeedbackShowcase.tsx": {
-    "FORMS_LABEL_ASSOC": 2
-  },
-  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
-    "FORMS_LABEL_ASSOC": 9
-  },
-  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
-    "FORMS_LABEL_ASSOC": 4
-  },
-  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
-    "FORMS_LABEL_ASSOC": 8
-  },
   "src/pages/member/ChooseTrainerPage.tsx": {
     "FORMS_LABEL_ASSOC": 1
   },
@@ -131,7 +110,7 @@
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "FORMS_LABEL_ASSOC": 4
   },
-  "src/pages/trainer/ProfilePage.tsx": {
+  "src/pages/trainer/profile/TrainerMainCard.tsx": {
     "FORMS_LABEL_ASSOC": 6
   },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {

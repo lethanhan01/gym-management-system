@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev UI primitives showcase playground - Phase 5 OQ5 isolation]
 import { useState, useCallback } from 'react'
 import {
   Activity,

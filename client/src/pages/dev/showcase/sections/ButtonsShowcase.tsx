@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev buttons showcase section - Phase 5 OQ5 isolation]
 import { useState } from 'react'
 import { Sparkles, ArrowRight } from 'lucide-react'
 import {

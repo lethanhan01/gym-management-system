@@ -83,6 +83,21 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
       expect(exemptions.list[1].reason).toBe('Canvas animation')
     })
 
+    it('parseExemptions supports ALL keyword and file-level exemptions (P5-14)', () => {
+      const lines = [
+        '// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev mock & showcase tool]',
+        'import React from "react"',
+        '<div className="bg-red-500" style={{ color: "#fff" }}>',
+      ]
+
+      const exemptions = parseExemptions(lines)
+      expect(exemptions.isAllExempt).toBe(true)
+      expect(exemptions.fileLevelRules.has('ALL')).toBe(true)
+      expect(exemptions.list.length).toBe(1)
+      expect(exemptions.list[0].untilDate).toBe('2026-12-31')
+      expect(exemptions.list[0].reason).toBe('Dev mock & showcase tool')
+    })
+
     it('loadBaselines and saveBaselines perform Dual-sync between domain files and audit-baseline.json', () => {
       const tempDir = path.join(clientRoot, 'scripts/audit/baselines-test-temp')
       if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true })
@@ -542,6 +557,16 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         it('FAIL: expired exemption date', () => {
           const lines = ['// rogym-convention-exempt: NO_TS_ANY [until: 2020-01-01] [Expired mock]']
           const violations = rule.checkFile(lines.join('\n'), 'src/lib/test.ts', lines, noExempt)
+          expect(violations.length).toBe(1)
+          expect(violations[0].text).toContain('đã quá hạn vào ngày 2020-01-01')
+        })
+        it('PASS: future exemption date with ALL keyword', () => {
+          const lines = ['// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev tool]']
+          expect(rule.checkFile(lines.join('\n'), 'src/pages/dev/test.tsx', lines, noExempt)).toEqual([])
+        })
+        it('FAIL: expired exemption date with ALL keyword', () => {
+          const lines = ['// rogym-convention-exempt: ALL [until: 2020-01-01] [Expired dev tool]']
+          const violations = rule.checkFile(lines.join('\n'), 'src/pages/dev/test.tsx', lines, noExempt)
           expect(violations.length).toBe(1)
           expect(violations[0].text).toContain('đã quá hạn vào ngày 2020-01-01')
         })

@@ -1,6 +1,6 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:23:53.858Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:48:18.559Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án
@@ -11,7 +11,7 @@
 | **Số files có vết style/token** | 121 | – |
 | **HEX hardcode (TSX & CSS ngoài tokens.css)** | **186** | **0** |
 | **Class raw palette Tailwind** | **749** | **0** |
-| **Tham chiếu token cũ (`rogym-*`)** | **1717** | **0** |
+| **Tham chiếu token cũ (`rogym-*`)** | **1728** | **0** |
 | **Tham chiếu class tĩnh (`rogym-sx-*`)** | **0** | **0** |
 | **Khai báo token cục bộ trong `components/*.css`** | **24** | **0** |
 | **Inline styles (`style={{...}}`)** | 33 | Giảm thiểu |
@@ -70,17 +70,17 @@
 | `src/pages/auth/LoginPage.tsx` | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
 | `src/pages/auth/OtpInput.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `src/pages/auth/ResetPasswordPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/DesignSystemShowcasePage.tsx` | 7 | 12 | 5 | 0 | 0 | 2 | 0 |
-| `src/pages/dev/LineMockInboxPage.tsx` | 4 | 340 | 29 | 0 | 0 | 6 | 0 |
-| `src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx` | 0 | 9 | 1 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/components/QuickComponentFinder.tsx` | 0 | 27 | 6 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/ButtonsShowcase.tsx` | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/DataDisplayShowcase.tsx` | 0 | 30 | 9 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/FeedbackShowcase.tsx` | 1 | 4 | 0 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/FormsShowcase.tsx` | 0 | 21 | 2 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx` | 0 | 66 | 9 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/NavigationShowcase.tsx` | 0 | 11 | 1 | 0 | 0 | 0 | 0 |
-| `src/pages/dev/showcase/sections/OverlaysShowcase.tsx` | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/DesignSystemShowcasePage.tsx` | 7 | 12 | 6 | 0 | 0 | 2 | 0 |
+| `src/pages/dev/LineMockInboxPage.tsx` | 4 | 340 | 30 | 0 | 0 | 6 | 0 |
+| `src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx` | 0 | 9 | 2 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/components/QuickComponentFinder.tsx` | 0 | 27 | 7 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/ButtonsShowcase.tsx` | 0 | 14 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/DataDisplayShowcase.tsx` | 0 | 30 | 10 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/FeedbackShowcase.tsx` | 1 | 4 | 1 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/FormsShowcase.tsx` | 0 | 21 | 3 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx` | 0 | 66 | 10 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/NavigationShowcase.tsx` | 0 | 11 | 2 | 0 | 0 | 0 | 0 |
+| `src/pages/dev/showcase/sections/OverlaysShowcase.tsx` | 0 | 14 | 1 | 0 | 0 | 0 | 0 |
 | `src/pages/home/ContactPage.tsx` | 0 | 19 | 8 | 0 | 0 | 0 | 0 |
 | `src/pages/home/HomePage.tsx` | 0 | 5 | 21 | 0 | 0 | 0 | 0 |
 | `src/pages/home/PackagesPage.tsx` | 0 | 6 | 7 | 0 | 0 | 0 | 0 |

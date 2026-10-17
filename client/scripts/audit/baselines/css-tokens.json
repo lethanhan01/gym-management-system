@@ -93,35 +93,6 @@
   "src/pages/auth/LoginPage.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/pages/dev/DesignSystemShowcasePage.tsx": {
-    "NO_INLINE_STYLE": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 3
-  },
-  "src/pages/dev/LineMockInboxPage.tsx": {
-    "NO_INLINE_STYLE": 6,
-    "NO_MAGIC_DIMENSIONS": 4,
-    "NO_PRIMITIVE_IN_COMPONENT": 18,
-    "NO_RAW_TAILWIND_PALETTE": 63
-  },
-  "src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/dev/showcase/sections/ButtonsShowcase.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1
-  },
-  "src/pages/dev/showcase/sections/DataDisplayShowcase.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 4
-  },
-  "src/pages/dev/showcase/sections/FormsShowcase.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 2
-  },
-  "src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 9
-  },
-  "src/pages/dev/showcase/sections/OverlaysShowcase.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 3
-  },
   "src/pages/home/HomePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 3
   },

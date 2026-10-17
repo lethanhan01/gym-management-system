@@ -75,6 +75,41 @@ function extractBrackets(line) {
   return brackets
 }
 
+function processExemptionLine(line, idx, exemptions) {
+  if (!line.includes('rogym-convention-exempt:')) return
+
+  // Trích xuất các khối [...] trong dòng
+  const bracketMatches = extractBrackets(line)
+  if (bracketMatches.length === 0) return
+
+  // Trích xuất phần rules trước dấu [ đầu tiên
+  const rulesList = parseExemptionPrefix(line)
+  if (!rulesList) return
+
+  const { untilDate, reason } = parseBracketMetadata(bracketMatches)
+  if (!reason && !untilDate) return
+
+  // Hỗ trợ File-level exemption: khi comment chứa 'ALL' hoặc nằm ở top 5 dòng đầu file
+  if (rulesList.includes('ALL')) {
+    exemptions.isAllExempt = true
+  }
+  if (idx < 5) {
+    for (const r of rulesList) {
+      exemptions.fileLevelRules.add(r)
+    }
+  }
+
+  recordExemptionRules(exemptions, idx + 1, rulesList)
+  recordExemptionRules(exemptions, idx + 2, rulesList)
+
+  exemptions.list.push({
+    line: idx + 1,
+    rules: rulesList,
+    untilDate,
+    reason: reason || '(Không có lý do chi tiết)',
+  })
+}
+
 /**
  * Phân tích các comment ngoại lệ có cấu trúc:
  * {/* rogym-convention-exempt: RULE_1, RULE_2 [until: YYYY-MM-DD] [Lý do kỹ thuật] *}
@@ -85,34 +120,14 @@ function extractBrackets(line) {
  * @returns {Map<number, Set<string>> & { list: Array<{ line: number, rules: string[], untilDate: string | null, reason: string }> }}
  */
 export function parseExemptions(rawLines) {
-  /** @type {Map<number, Set<string>> & { list: Array<{ line: number, rules: string[], untilDate: string | null, reason: string }> }} */
+  /** @type {Map<number, Set<string>> & { list: Array<{ line: number, rules: string[], untilDate: string | null, reason: string }>, isAllExempt?: boolean, fileLevelRules?: Set<string> }} */
   const exemptions = new Map()
   exemptions.list = []
+  exemptions.isAllExempt = false
+  exemptions.fileLevelRules = new Set()
 
   for (let idx = 0; idx < rawLines.length; idx++) {
-    const line = rawLines[idx]
-    if (!line.includes('rogym-convention-exempt:')) continue
-
-    // Trích xuất các khối [...] trong dòng
-    const bracketMatches = extractBrackets(line)
-    if (bracketMatches.length === 0) continue
-
-    // Trích xuất phần rules trước dấu [ đầu tiên
-    const rulesList = parseExemptionPrefix(line)
-    if (!rulesList) continue
-
-    const { untilDate, reason } = parseBracketMetadata(bracketMatches)
-    if (!reason && !untilDate) continue
-
-    recordExemptionRules(exemptions, idx + 1, rulesList)
-    recordExemptionRules(exemptions, idx + 2, rulesList)
-
-    exemptions.list.push({
-      line: idx + 1,
-      rules: rulesList,
-      untilDate,
-      reason: reason || '(Không có lý do chi tiết)',
-    })
+    processExemptionLine(rawLines[idx], idx, exemptions)
   }
 
   return exemptions

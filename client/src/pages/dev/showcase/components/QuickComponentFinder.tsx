@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev showcase search utility - Phase 5 OQ5 isolation]
 import { useState, useEffect, useRef } from 'react'
 import { Search, ArrowRight } from 'lucide-react'
 import { Badge, Button, Input } from '@/components/ui'

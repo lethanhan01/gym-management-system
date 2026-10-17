@@ -1,3 +1,4 @@
+// rogym-convention-exempt: ALL [until: 2026-12-31] [Dev showcase UI card wrapper - Phase 5 OQ5 isolation]
 import { useState, type ReactNode } from 'react'
 import { Check, Code2, Copy, Sliders } from 'lucide-react'
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui'
@@ -27,12 +28,16 @@ export function ComponentPlaygroundCard({
   const [showCode, setShowCode] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!codeSnippet) return
-    navigator.clipboard.writeText(codeSnippet)
-    setCopied(true)
-    toast.success(`Đã sao chép mã JSX của "${title}"`)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(codeSnippet)
+      setCopied(true)
+      toast.success(`Đã sao chép mã JSX của "${title}"`)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      toast.error('Không thể sao chép mã')
+    }
   }
 
   return (

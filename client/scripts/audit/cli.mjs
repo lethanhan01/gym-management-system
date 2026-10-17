@@ -153,8 +153,13 @@ function scanSingleFile(filePath, clientRoot, matchingRules, ruleStats) {
   const maskedLines = maskedContent.split('\n')
 
   const isExempt = (ruleId, lineIdx) => {
+    const rId = ruleId.toUpperCase()
+    if (rId === 'EXEMPTION_EXPIRED') return false
+    if (exemptions.isAllExempt) return true
+    if (exemptions.fileLevelRules?.has(rId)) return true
     const lineNum = lineIdx + 1
-    return exemptions.get(lineNum)?.has(ruleId.toUpperCase()) ?? false
+    const lineRules = exemptions.get(lineNum)
+    return lineRules?.has('ALL') || (lineRules?.has(rId) ?? false)
   }
 
   for (const rk of matchingRules) {
