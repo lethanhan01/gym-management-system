@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { cn } from '@/lib/utils'
 import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
-import { Button, Form, Modal } from '@/components/ui'
+import { Button, Card, Form, Modal } from '@/components/ui'
 import {
   OwnerEmptyState,
   OwnerErrorState,
@@ -329,9 +329,12 @@ export default function GroupsPage() {
   function renderGroupCard(group: Group) {
     const isSystem = SYSTEM_GROUPS.has(group.name)
     return (
-      <div
+      <Card
+        as="article"
         key={group.groupId}
-        className="rogym-card rogym-card--compact p-5 flex flex-col gap-4"
+        variant="compact"
+        padding="sm"
+        className="flex flex-col gap-4"
       >
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
@@ -419,7 +422,7 @@ export default function GroupsPage() {
             </Button>
           )}
         </div>
-      </div>
+      </Card>
     )
   }
 

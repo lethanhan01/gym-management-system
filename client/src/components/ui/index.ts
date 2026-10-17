@@ -19,14 +19,17 @@ export {
   ButtonLink,
   ButtonAnchor,
   ButtonContent,
+  buttonVariants,
   type ButtonVariant,
   type ButtonSize,
+  type ModernButtonVariant,
+  type ModernButtonSize,
   type BaseButtonProps,
   type ButtonProps,
   type ButtonLinkProps,
   type ButtonAnchorProps,
 } from './Button'
-export { getButtonClasses, normalizeButtonSize } from './button-utils'
+export { getButtonClasses, normalizeButtonSize, normalizeButtonVariant } from './button-utils'
 export { SubmitButton, type SubmitButtonProps } from './SubmitButton'
 export { BackButton, type BackButtonProps } from './BackButton'
 
@@ -38,14 +41,14 @@ export {
   type BaseInputProps,
   type InputProps,
 } from './Input'
-export { getInputClasses, normalizeInputSize } from './input-utils'
+export { getInputClasses, normalizeInputSize, inputVariants, type InputVariantsProps } from './input-utils'
 
 export {
   Textarea,
   type BaseTextareaProps,
   type TextareaProps,
 } from './Textarea'
-export { getTextareaClasses } from './textarea-utils'
+export { getTextareaClasses, textareaVariants, type TextareaVariantsProps } from './textarea-utils'
 
 export { FormField, type FormFieldProps } from './FormField'
 export {
@@ -204,8 +207,12 @@ export {
   TableRow,
   TableHead,
   TableCell,
+  TableCaption,
+  TableEmpty,
+  tableVariants,
   type TableProps,
   type TableContainerProps,
+  type TableVariantsProps,
 } from './Table'
 export {
   ResponsiveTable,
@@ -237,6 +244,13 @@ export {
   type AvatarStatus,
   type AvatarTone,
 } from './Avatar'
+export {
+  avatarVariants,
+  type AvatarVariantProps,
+  hashTone,
+  resolveAvatarToneClasses,
+  getInitials,
+} from './avatar-utils'
 export { Separator, type SeparatorProps } from './Separator'
 export {
   EmptyState,

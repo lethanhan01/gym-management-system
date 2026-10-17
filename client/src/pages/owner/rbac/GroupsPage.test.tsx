@@ -61,7 +61,7 @@ const customGroup = makeGroup({
 
 function getCard(groupName: string): HTMLElement {
   const heading = screen.getByRole('heading', { level: 3, name: groupName })
-  const card = heading.closest('.rogym-card')
+  const card = heading.closest('article')
   if (!(card instanceof HTMLElement)) throw new Error(`Card for ${groupName} not found`)
   return card
 }

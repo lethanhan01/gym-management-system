@@ -98,7 +98,7 @@ describe('Owner RevenuePage', () => {
     // Verify member count rendered inside new members stat card
     const membersCard = screen
       .getByText(tOwner('reports.revenue.kpi.newMembers'))
-      .closest('.rogym-card')
+      .closest('article')
     expect(membersCard).not.toBeNull()
     expect(within(membersCard as HTMLElement).getByText('25')).toBeInTheDocument()
 

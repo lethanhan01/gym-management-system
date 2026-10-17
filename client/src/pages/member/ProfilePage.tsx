@@ -448,7 +448,7 @@ export default function MemberProfilePage() {
                     name={displayName}
                     size="lg"
                     shape="rounded"
-                    tone="teal"
+                    tone="accent"
                     border
                   />
                 }

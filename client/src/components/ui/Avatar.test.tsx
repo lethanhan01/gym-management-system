@@ -2,6 +2,8 @@ import { createRef } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Avatar, AvatarGroup } from './Avatar'
+import { hashTone, type AvatarSize } from './avatar-utils'
+import { TONES } from '@/lib/variants'
 
 describe('Avatar Component', () => {
   it('generates initials from full name when image is not provided', () => {
@@ -23,9 +25,38 @@ describe('Avatar Component', () => {
     expect(screen.getByText('TB')).toBeInTheDocument()
   })
 
-  it('renders status indicator', () => {
-    render(<Avatar name="Coach Mike" status="online" />)
-    expect(screen.getByLabelText('Status: online')).toBeInTheDocument()
+  it('renders status indicator for all statuses', () => {
+    const statuses = ['online', 'busy', 'away', 'offline'] as const
+    for (const status of statuses) {
+      const { unmount } = render(<Avatar name="Coach Mike" status={status} />)
+      expect(screen.getByLabelText(`Status: ${status}`)).toBeInTheDocument()
+      unmount()
+    }
+  })
+
+  it('supports all semantic tones explicitly', () => {
+    for (const tone of TONES) {
+      const { container, unmount } = render(<Avatar name="Test User" tone={tone} />)
+      const avatarEl = container.firstChild as HTMLElement
+      expect(avatarEl).toBeInTheDocument()
+      unmount()
+    }
+  })
+
+  it('deterministically hashes name to a valid tone when tone="auto"', () => {
+    const tone = hashTone('Nguyễn Văn An')
+    expect(['accent', 'success', 'info', 'warning', 'danger']).toContain(tone)
+    expect(hashTone('Nguyễn Văn An')).toBe(tone)
+  })
+
+  it('supports predefined size variants and shapes', () => {
+    const sizes: AvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'hero']
+    for (const size of sizes) {
+      const { container, unmount } = render(<Avatar name="Size Test" size={size} shape="rounded" />)
+      const avatarEl = container.firstChild as HTMLElement
+      expect(avatarEl).toHaveClass('rounded-2xl')
+      unmount()
+    }
   })
 
   it('renders AvatarGroup with overflow count', () => {
@@ -57,4 +88,3 @@ describe('Avatar Component', () => {
     expect(groupRef.current).toBeInstanceOf(HTMLDivElement)
   })
 })
-

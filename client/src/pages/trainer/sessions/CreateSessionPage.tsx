@@ -653,7 +653,7 @@ export default function CreateSessionPage() {
         description={t('sessions.create.description')}
         actions={
           <ButtonLink
-            variant="outline-white"
+            variant="outline"
             to={id ? `/trainer/sessions/${id}` : '/trainer/sessions'}
           >
             <ArrowLeft size={16} /> {t('sessions.create.back')}

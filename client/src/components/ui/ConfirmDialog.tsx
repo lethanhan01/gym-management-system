@@ -53,7 +53,7 @@ export function ConfirmDialog({
       onClose={onClose}
       footer={
         <>
-          <Button variant="outline-white" onClick={onClose} disabled={loading}>
+          <Button variant="outline" onClick={onClose} disabled={loading}>
             {effectiveCancelLabel}
           </Button>
           <Button

@@ -260,7 +260,8 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
             <TrainerCard
               as="section"
               key={assignment.assignmentId}
-              variant={assignment.assignedByStaffId ? 'accent' : 'compact'}
+              variant="compact"
+              tone={assignment.assignedByStaffId ? 'accent' : undefined}
               padding="md"
               className="relative lg:col-span-2"
             >

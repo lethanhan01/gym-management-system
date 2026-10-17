@@ -313,7 +313,7 @@ export type FgRole = 'primary' | 'secondary' | 'muted' | 'dim' | 'faint' | 'inhe
 - [ ] Toàn bộ kích thước trong CVA tuân thủ 100% thang đo Tailwind tiêu chuẩn (bội số 4px, không có arbitrary pixels).
 - [ ] Không còn bất kỳ prop legacy nào (`muted`, `error`, `badgeSize`, `inputSize`, `outline-white`...) tồn tại trong toàn bộ `src/`.
 - [ ] Bộ components nghiệp vụ (`MemberStatusBadge`, `SessionStatusBadge`...) hoạt động đồng nhất, có unit tests bảo đảm.
-- [ ] 3 Enterprise Layout Archetypes được xây dựng hoàn chỉnh và trình diễn trực quan.
+- [x] 3 Enterprise Layout Archetypes được xây dựng hoàn chỉnh và trình diễn trực quan.
 - [ ] Storybook 8 Living Catalog được cấu hình thành công với Theme Decorator và 100% stories CSF 3.0 đạt 0 lỗi `@storybook/addon-a11y`.
 - [ ] Lệnh `npm run build-storybook` thành công 100%.
 - [ ] `npm run audit:props` và `npm run audit:strict` đều đạt kết quả PASS xanh.

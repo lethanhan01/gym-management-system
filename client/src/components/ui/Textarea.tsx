@@ -1,5 +1,8 @@
 import { forwardRef, type TextareaHTMLAttributes } from 'react'
+import { useFormField } from './form-field-context'
 import { getTextareaClasses } from './textarea-utils'
+
+export { textareaVariants, getTextareaClasses } from './textarea-utils'
 
 export interface BaseTextareaProps {
   error?: boolean | string
@@ -12,18 +15,49 @@ export interface TextareaProps
     BaseTextareaProps {}
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, error, disabled, fullWidth, mobileFull, rows = 3, ...props }, ref) => {
+  (
+    {
+      id,
+      className,
+      error,
+      disabled,
+      fullWidth = true,
+      mobileFull,
+      rows = 3,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalidProp,
+      ...props
+    },
+    ref
+  ) => {
+    const formField = useFormField()
+    const resolvedId = id ?? formField?.id
+    const resolvedDisabled = disabled ?? formField?.disabled ?? false
+    const resolvedRequired = props.required ?? formField?.required
+    const resolvedError = error ?? formField?.error
+    const hasError = Boolean(resolvedError)
+
+    const resolvedDescribedBy = [
+      ariaDescribedBy,
+      formField?.hasError ? formField.errorId : formField?.hintId,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined
+
     return (
       <textarea
         ref={ref}
+        id={resolvedId}
         rows={rows}
-        disabled={disabled}
-        aria-invalid={!!error}
+        disabled={resolvedDisabled}
+        required={resolvedRequired}
+        aria-invalid={ariaInvalidProp ?? hasError}
+        aria-describedby={resolvedDescribedBy}
         className={getTextareaClasses({
-          hasError: !!error,
+          hasError,
           fullWidth,
           mobileFull,
-          disabled,
+          disabled: resolvedDisabled,
           className,
         })}
         {...props}

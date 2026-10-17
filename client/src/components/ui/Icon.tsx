@@ -1,17 +1,19 @@
 import * as React from 'react'
 import type { LucideIcon, LucideProps } from 'lucide-react'
+import type { Tone, FgRole, Size } from '@/lib/variants'
 
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-export type IconTone = 'primary' | 'muted' | 'dim' | 'teal' | 'error' | 'inherit'
+export type IconSize = Size
+export type IconTone = Tone
 
 export interface IconProps extends Omit<LucideProps, 'size'> {
   icon: LucideIcon
-  size?: IconSize | number
-  tone?: IconTone
+  size?: Size | number
+  fg?: FgRole
+  tone?: Tone
   label?: string
 }
 
-const SIZE_MAP: Record<IconSize, number> = {
+const SIZE_MAP: Record<Size, number> = {
   xs: 14,
   sm: 16,
   md: 20,
@@ -19,13 +21,22 @@ const SIZE_MAP: Record<IconSize, number> = {
   xl: 32,
 }
 
-const TONE_CLASSES: Record<IconTone, string> = {
-  primary: 'text-primary',
-  muted: 'text-muted-foreground',
-  dim: 'text-dim',
-  teal: 'text-accent',
-  error: 'text-destructive',
+const FG_CLASSES: Record<FgRole, string> = {
+  primary: 'text-fg-primary',
+  secondary: 'text-fg-secondary',
+  muted: 'text-fg-muted',
+  dim: 'text-fg-subtle',
+  faint: 'text-fg-disabled',
   inherit: '',
+}
+
+const TONE_CLASSES: Record<Tone, string> = {
+  accent: 'text-action-accent',
+  success: 'text-status-success-fg',
+  warning: 'text-status-warning-fg',
+  danger: 'text-status-danger-fg',
+  info: 'text-status-info-fg',
+  neutral: 'text-fg-muted',
 }
 
 /**
@@ -36,7 +47,8 @@ export const Icon = React.forwardRef<SVGSVGElement, IconProps>(
     {
       icon: Component,
       size = 'md',
-      tone = 'inherit',
+      fg = 'inherit',
+      tone,
       label,
       className = '',
       ...rest
@@ -44,8 +56,9 @@ export const Icon = React.forwardRef<SVGSVGElement, IconProps>(
     ref
   ) => {
     const pixelSize = typeof size === 'number' ? size : SIZE_MAP[size]
-    const toneClass = TONE_CLASSES[tone]
-    const combinedClassName = `${toneClass} ${className}`.trim()
+    // Tone có độ ưu tiên cao hơn fg khi được truyền trực tiếp
+    const colorClass = tone ? TONE_CLASSES[tone] : FG_CLASSES[fg]
+    const combinedClassName = `${colorClass} ${className}`.trim()
 
     return (
       <Component

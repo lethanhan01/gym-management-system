@@ -53,7 +53,7 @@ export function TrainerPreviewCard({
           name={liveFullName}
           size="lg"
           shape="circle"
-          tone="teal"
+          tone="accent"
           className="shadow-md ring-2 ring-action-accent/40"
         />
 

@@ -696,7 +696,7 @@ export default function TrainerPlanBuilderPage() {
       </TrainerModal>
 
       <div className="text-right">
-        <ButtonLink variant="text-accent" to="/trainer/exercises">
+        <ButtonLink variant="link" tone="accent" to="/trainer/exercises">
           {t('plans.builder.openExerciseLib')}
         </ButtonLink>
       </div>

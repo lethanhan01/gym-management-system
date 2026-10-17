@@ -120,7 +120,7 @@ export default function ChooseTrainerPage() {
                 onChange={setSearchQuery}
                 placeholder={t('chooseTrainer.searchPlaceholder')}
                 aria-label={t('chooseTrainer.searchPlaceholder')}
-                inputSize="md"
+                size="md"
               />
             </div>
             <div className="w-full sm:w-56">
@@ -173,7 +173,7 @@ export default function ChooseTrainerPage() {
                         name={trainer.fullName}
                         size="lg"
                         shape="circle"
-                        tone="teal"
+                        tone="accent"
                       />
 
                       <div className="space-y-1">

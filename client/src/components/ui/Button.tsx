@@ -1,4 +1,3 @@
-import { cn } from '@/lib/utils'
 import {
   type ButtonHTMLAttributes,
   type AnchorHTMLAttributes,
@@ -6,75 +5,29 @@ import {
   forwardRef,
 } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
-import { getButtonClasses, normalizeButtonSize } from './button-utils'
+import { cn } from '@/lib/utils'
+import {
+  type BaseButtonProps,
+  getButtonClasses,
+  getSpinnerClass,
+} from './button-utils'
 
-export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'danger'
-  | 'outline-white'
-  | 'outline-green'
-  | 'outline-green-light'
-  | 'dark'
-  | 'elevated'
-  | 'icon'
-  | 'text'
-  | 'text-muted'
-  | 'text-accent'
-  | 'nav-link'
-  | 'plain'
-
-export type ButtonSize =
-  | 'xs'
-  | 'sm'
-  | 'md'
-  | 'lg'
-  | 'xl'
-  | 'default'
-  | 'compact'
-  | 'wide'
-  | 'hero'
-  | 'nav'
-
-export interface BaseButtonProps {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  leftIcon?: ReactNode
-  rightIcon?: ReactNode
-  loading?: boolean
-  loadingText?: string
-  fullWidth?: boolean
-  wide?: boolean
-  mobileFull?: boolean
-  responsiveIconOnly?: boolean
-  truncate?: boolean
-  'data-no-sweep'?: string | boolean
-}
-
-function getSpinnerClass(size: ButtonSize = 'default') {
-  const normalizedSize = normalizeButtonSize(size)
-  switch (normalizedSize) {
-    case 'xs':
-      return 'h-3 w-3 border-[1.5px]'
-    case 'sm':
-      return 'h-3.5 w-3.5 border-2'
-    case 'lg':
-    case 'xl':
-      return 'h-5 w-5 border-2'
-    case 'md':
-    case 'nav':
-    case 'wide':
-    default:
-      return 'h-4 w-4 border-2'
-  }
-}
+export type {
+  ButtonVariant,
+  ButtonSize,
+  ModernButtonVariant,
+  ModernButtonSize,
+  BaseButtonProps,
+  ButtonVariantsProps,
+} from './button-utils'
+export { buttonVariants, normalizeButtonVariant, normalizeButtonSize, getButtonClasses } from './button-utils'
 
 interface ButtonContentProps extends BaseButtonProps {
   children?: ReactNode
 }
 
 export function ButtonContent({
-  size = 'default',
+  size = 'md',
   leftIcon,
   rightIcon,
   loading,
@@ -152,7 +105,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       variant = 'primary',
-      size = 'default',
+      tone,
+      size = 'md',
+      iconSize,
       leftIcon,
       rightIcon,
       loading = false,
@@ -172,7 +127,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const isActuallyDisabled = disabled || loading
-    const resolvedDataNoSweep = variant === 'plain' ? '' : dataNoSweepProp
+    const isLinkOrPlain = variant === 'plain' || variant === 'link' || variant === 'text' || variant === 'text-accent' || variant === 'text-muted' || variant === 'nav-link'
+    const resolvedDataNoSweep = isLinkOrPlain ? '' : dataNoSweepProp
 
     return (
       <button
@@ -184,7 +140,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         data-no-sweep={resolvedDataNoSweep}
         className={getButtonClasses({
           variant,
+          tone,
           size,
+          iconSize,
           fullWidth,
           wide,
           mobileFull,
@@ -218,7 +176,9 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   (
     {
       variant = 'primary',
-      size = 'default',
+      tone,
+      size = 'md',
+      iconSize,
       leftIcon,
       rightIcon,
       loading = false,
@@ -258,7 +218,9 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         className={cn(
           getButtonClasses({
             variant,
+            tone,
             size,
+            iconSize,
             fullWidth,
             wide,
             mobileFull,
@@ -296,7 +258,9 @@ export const ButtonAnchor = forwardRef<HTMLAnchorElement, ButtonAnchorProps>(
   (
     {
       variant = 'primary',
-      size = 'default',
+      tone,
+      size = 'md',
+      iconSize,
       leftIcon,
       rightIcon,
       loading = false,
@@ -336,7 +300,9 @@ export const ButtonAnchor = forwardRef<HTMLAnchorElement, ButtonAnchorProps>(
         className={cn(
           getButtonClasses({
             variant,
+            tone,
             size,
+            iconSize,
             fullWidth,
             wide,
             mobileFull,

@@ -1,45 +1,5 @@
 @layer components {
-  /* Cards and surfaces */
-  .rogym-card,
-  .card {
-    border: 1px solid var(--rogym-border-teal-dim);
-    border-radius: 2.5rem;
-    padding: 1.5rem;
-    color: var(--rogym-text-primary);
-    background: var(--rogym-bg-card);
-    transition:
-      border-color 300ms ease,
-      background-color 300ms ease,
-      box-shadow 350ms ease;
-  }
-
-  .rogym-card:hover,
-  .card:hover {
-    border-color: var(--rogym-border-teal-hover);
-    box-shadow: var(--rogym-shadow-card);
-  }
-
-  .rogym-card--compact {
-    border-radius: 1rem;
-  }
-
-  .rogym-card--md {
-    border-radius: 1.25rem;
-  }
-
-  .rogym-card--glass,
-  .rogym-auth-card {
-    border: 1px solid var(--rogym-border-subtle);
-    border-radius: 1rem;
-    background: var(--rogym-bg-glass);
-    box-shadow: var(--rogym-shadow-glass);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-  }
-
-  .rogym-card--interactive:hover {
-    background: var(--rogym-bg-card-hover);
-  }
+  /* Cards and surfaces — Đã hấp thụ trọn vẹn vào CVA cardVariants (@/components/ui/card-utils.ts) */
 
   .rogym-mini-card {
     border: 1px solid var(--rogym-border-teal-dim);

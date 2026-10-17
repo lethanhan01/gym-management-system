@@ -92,15 +92,16 @@ export default function StudentsListPage() {
       render: (student) => (
         <div className="flex justify-end gap-3">
           <ButtonLink
-            variant="text-accent"
-            size="compact"
+            variant="link"
+            tone="accent"
+            size="sm"
             to={`/trainer/students/${student.memberId}`}
           >
             {t('students.list.actionDetail')}
           </ButtonLink>
           <ButtonLink
-            variant="text"
-            size="compact"
+            variant="link"
+            size="sm"
             to={`/trainer/students/${student.memberId}/progress`}
           >
             {t('students.list.actionProgress')}
@@ -187,7 +188,7 @@ export default function StudentsListPage() {
             </div>
             <div className="mt-4 flex gap-3">
               <ButtonLink
-                variant="outline-white"
+                variant="outline"
                 className="flex-1"
                 to={`/trainer/students/${student.memberId}`}
               >

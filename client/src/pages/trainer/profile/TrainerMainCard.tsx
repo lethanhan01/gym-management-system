@@ -54,7 +54,7 @@ function TrainerAvatarSection({
           name={liveFullName}
           size="xl"
           shape="circle"
-          tone="teal"
+          tone="accent"
           className="ring-2 ring-action-accent/30 shadow-lg"
         />
         {avatarUploading && (
@@ -525,7 +525,7 @@ export function TrainerMainCard({
           </>
         ) : (
           <>
-            <Button variant="outline-white" className="flex-1" onClick={startEdit}>
+            <Button variant="outline" className="flex-1" onClick={startEdit}>
               <Edit3 size={15} /> {t('profile.actions.edit')}
             </Button>
             <Button variant="danger" className="flex-1" onClick={logout}>

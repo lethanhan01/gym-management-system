@@ -37,9 +37,6 @@
     "NO_NONSEMANTIC_TAGS": 6,
     "NO_PRIMITIVE_IN_COMPONENT": 1
   },
-  "src/components/OwnerUI.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
   "src/components/PackagePicker.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_NONSEMANTIC_TAGS": 38
@@ -87,17 +84,11 @@
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/components/ui/Avatar.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_MAGIC_DIMENSIONS": 1,
     "NO_TS_ANY": 1
   },
   "src/components/ui/Button.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/components/ui/Card.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/Checkbox.tsx": {
@@ -256,22 +247,19 @@
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 20,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 20
   },
   "src/pages/member/components/TrainerReviewsModal.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
     "NO_HARDCODED_API_URL": 3,
-    "NO_NONSEMANTIC_TAGS": 30,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 30
   },
   "src/pages/member/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_NONSEMANTIC_TAGS": 46,
     "NO_RAW_TAILWIND_PALETTE": 1,
-    "NO_UNSTABLE_KEY": 1,
-    "PROPS_TONE_ENUM": 1
+    "NO_UNSTABLE_KEY": 1
   },
   "src/pages/member/feedback/MyFeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -280,29 +268,25 @@
   "src/pages/member/feedback/SendFeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_NONSEMANTIC_TAGS": 27,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 27
   },
   "src/pages/member/PaymentAccountsPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 5,
     "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 6,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/member/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
     "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 17,
-    "NO_RAW_SVG_IN_JSX": 1,
-    "PROPS_TONE_ENUM": 1
+    "NO_RAW_SVG_IN_JSX": 1
   },
   "src/pages/member/progress/ProgressPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 23,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 23
   },
   "src/pages/member/register/RegisterPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
@@ -332,8 +316,7 @@
   },
   "src/pages/member/subscription/PaymentPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 12,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 12
   },
   "src/pages/member/subscription/RenewPackagePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 3
@@ -372,8 +355,7 @@
   "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 13,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 13
   },
   "src/pages/member/workout/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -403,8 +385,7 @@
     "A11Y_OUTLINE_NONE": 2,
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 12,
-    "PROPS_TONE_ENUM": 1
+    "NO_NONSEMANTIC_TAGS": 12
   },
   "src/pages/owner/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -429,7 +410,7 @@
   "src/pages/owner/rbac/GroupsPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 30
+    "NO_NONSEMANTIC_TAGS": 29
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 8
@@ -499,7 +480,7 @@
   "src/pages/staff/feedback/FeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 63
+    "NO_NONSEMANTIC_TAGS": 60
   },
   "src/pages/staff/members/MemberDetailPage.tsx": {
     "NO_EFFECT_FETCH": 1,
@@ -522,7 +503,7 @@
   "src/pages/staff/renewal/RenewalPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 103
+    "NO_NONSEMANTIC_TAGS": 99
   },
   "src/pages/staff/SchedulePage.tsx": {
     "NO_EFFECT_FETCH": 1,
@@ -576,8 +557,7 @@
     "FORMS_LABEL_ASSOC": 1,
     "NO_EFFECT_FETCH": 1,
     "NO_NONSEMANTIC_TAGS": 20,
-    "NO_UNSTABLE_KEY": 1,
-    "PROPS_TONE_ENUM": 1
+    "NO_UNSTABLE_KEY": 1
   },
   "src/pages/trainer/students/AddProgressPage.tsx": {
     "FORMS_LABEL_ASSOC": 4,
@@ -599,7 +579,7 @@
     "NO_PRIMITIVE_IN_COMPONENT": 4
   },
   "src/styles/components/cards.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 17
+    "NO_PRIMITIVE_IN_COMPONENT": 11
   },
   "src/styles/components/checkout.css": {
     "A11Y_OUTLINE_NONE": 1

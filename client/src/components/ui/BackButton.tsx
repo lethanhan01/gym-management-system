@@ -17,8 +17,8 @@ export function BackButton({
   to,
   label = 'Quay lại',
   onClick,
-  variant = 'outline-white',
-  size = 'compact',
+  variant = 'outline',
+  size = 'sm',
   className,
   iconOnly = false,
 }: Readonly<BackButtonProps>) {
@@ -28,8 +28,9 @@ export function BackButton({
     return (
       <ButtonLink
         to={to}
-        variant={iconOnly ? 'icon' : variant}
-        size={iconOnly ? 'sm' : size}
+        variant={iconOnly ? 'secondary' : variant}
+        size={iconOnly ? 'icon' : size}
+        iconSize={iconOnly ? 'sm' : undefined}
         leftIcon={<ArrowLeft size={16} />}
         className={cn('shrink-0', className)}
         aria-label={label}
@@ -42,8 +43,9 @@ export function BackButton({
   return (
     <Button
       type="button"
-      variant={iconOnly ? 'icon' : variant}
-      size={iconOnly ? 'sm' : size}
+      variant={iconOnly ? 'secondary' : variant}
+      size={iconOnly ? 'icon' : size}
+      iconSize={iconOnly ? 'sm' : undefined}
       leftIcon={<ArrowLeft size={16} />}
       onClick={onClick ?? (() => navigate(-1))}
       className={cn('shrink-0', className)}

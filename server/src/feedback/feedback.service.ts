@@ -63,24 +63,7 @@ export class FeedbackService {
     dto: ListFeedbackDto,
     caller: { userId: bigint; roles: Role[]; memberId?: bigint; staffId?: bigint }
   ) {
-    const {
-      page = 1,
-      pageSize = 20,
-      memberId,
-      feedbackType,
-      rating,
-      severity,
-      status,
-      handledByStaffId,
-      subjectStaffId,
-      subjectEquipmentId,
-      subjectRoomId,
-      sessionId,
-      overdue,
-      from,
-      to,
-      sort = 'created_at:desc',
-    } = dto
+    const { page = 1, pageSize = 20, sort = 'created_at:desc' } = dto
     const where = this.buildListFeedbackWhere(dto, caller)
     const [sortField, sortDir] = sort.split(':')
     const sortColumn = this.resolveSortColumn(sortField)
@@ -302,56 +285,23 @@ export class FeedbackService {
     caller: { userId: bigint; roles: Role[]; memberId?: bigint }
   ) {
     const isMember = caller.roles.includes('member')
-
-    let memberId: bigint
-    if (isMember) {
-      if (dto.memberId && BigInt(dto.memberId) !== caller.memberId) {
-        throw new ForbiddenException({
-          success: false,
-          code: 'FORBIDDEN',
-          message: 'Không được tạo feedback cho member khác',
-        })
-      }
-      memberId = caller.memberId!
-    } else {
-      if (!dto.memberId)
-        throw new BadRequestException({
-          success: false,
-          code: 'VALIDATION_ERROR',
-          message: 'memberId là bắt buộc khi staff tạo feedback',
-        })
-      memberId = BigInt(dto.memberId)
-    }
+    const memberId = this.resolveMemberIdForCreate(caller, dto.memberId)
 
     const member = await this.prisma.member.findFirst({ where: { memberId, deletedAt: null } })
-    if (!member)
+    if (!member) {
       throw new BadRequestException({
         success: false,
         code: 'FK_CONSTRAINT',
         message: 'Member không tồn tại',
       })
+    }
 
-    const feedbackType = dto.feedbackType as FeedbackType
     const rating = dto.rating ?? 5
     this.validateFeedbackSubject(dto)
     const { status, severity } = this.determineInitialStatusAndSeverity(rating, dto.severity)
 
     const feedback = await this.prisma.feedback.create({
-      data: {
-        memberId,
-        feedbackType,
-        content: dto.content,
-        rating,
-        tags: dto.tags ?? [],
-        isAnonymous: dto.isAnonymous ?? false,
-        imageUrls: dto.imageUrls ?? [],
-        severity,
-        status,
-        subjectStaffId: dto.subjectStaffId ? BigInt(dto.subjectStaffId) : null,
-        subjectEquipmentId: dto.subjectEquipmentId ? BigInt(dto.subjectEquipmentId) : null,
-        subjectRoomId: dto.subjectRoomId ? BigInt(dto.subjectRoomId) : null,
-        sessionId: dto.sessionId ? BigInt(dto.sessionId) : null,
-      },
+      data: this.buildCreateFeedbackData(memberId, dto, status, severity, rating),
       include: {
         member: {
           select: {
@@ -373,7 +323,7 @@ export class FeedbackService {
       },
     })
 
-    this.audit.log({
+    await this.audit.log({
       actorUserId: caller.userId,
       action: 'feedback.create',
       resourceType: 'feedback',
@@ -382,21 +332,7 @@ export class FeedbackService {
     })
 
     if (isMember) {
-      await this.notifications.safeNotifyGroups(
-        ['owner', 'staff'],
-        {
-          type: 'feedback.created',
-          title: rating >= 4 ? 'Đánh giá tích cực mới' : 'Phản hồi cần xử lý',
-          message:
-            rating >= 4
-              ? `Hội viên vừa đánh giá ${rating} sao.`
-              : `Có một phản hồi (${rating} sao) cần xử lý từ hội viên.`,
-          resourceType: 'feedback',
-          resourceId: feedback.feedbackId.toString(),
-          dedupeKey: `feedback:${feedback.feedbackId.toString()}:created`,
-        },
-        { excludeActorUserId: caller.userId }
-      )
+      await this.notifyFeedbackCreated(feedback.feedbackId, rating, caller.userId)
     }
 
     return { data: this.serialize(feedback as unknown as FeedbackRow, false, caller) }
@@ -429,7 +365,7 @@ export class FeedbackService {
       where: { feedbackId: id },
       data: { deletedAt: new Date() },
     })
-    this.audit.log({
+    await this.audit.log({
       actorUserId: caller.userId,
       action: 'feedback.delete',
       resourceType: 'feedback',
@@ -498,7 +434,7 @@ export class FeedbackService {
       },
     })
 
-    this.audit.log({
+    await this.audit.log({
       actorUserId: caller.userId,
       action: 'feedback.assign',
       resourceType: 'feedback',
@@ -584,7 +520,7 @@ export class FeedbackService {
     })
 
     const action = this.resolveAuditAction(newStatus)
-    this.audit.log({
+    await this.audit.log({
       actorUserId: caller.userId,
       action,
       resourceType: 'feedback',
@@ -696,69 +632,20 @@ export class FeedbackService {
     dto: ListFeedbackDto,
     caller: { userId: bigint; roles: Role[]; memberId?: bigint; staffId?: bigint }
   ): Prisma.FeedbackWhereInput {
-    const {
-      memberId,
-      feedbackType,
-      rating,
-      severity,
-      status,
-      handledByStaffId,
-      subjectStaffId,
-      subjectEquipmentId,
-      subjectRoomId,
-      sessionId,
-      overdue,
-      from,
-      to,
-    } = dto
-
-    const isMember = caller.roles.includes('member')
     const where: Prisma.FeedbackWhereInput = { deletedAt: null }
 
-    if (isMember) {
-      if (!caller.memberId) {
-        throw new ForbiddenException({
-          success: false,
-          code: 'FORBIDDEN',
-          message: 'Không tìm thấy member profile',
-        })
-      }
-      where.memberId = caller.memberId
-    } else {
-      if (memberId) where.memberId = BigInt(memberId)
-      if (handledByStaffId) where.handledByStaffId = BigInt(handledByStaffId)
-    }
+    this.applyCallerFilter(where, caller, dto.memberId, dto.handledByStaffId)
 
-    if (feedbackType) where.feedbackType = feedbackType as FeedbackType
-    if (rating) where.rating = rating
-    if (severity) where.severity = severity as FeedbackSeverity
-    if (status) where.status = status as FeedbackStatus
-    if (subjectStaffId) where.subjectStaffId = BigInt(subjectStaffId)
-    if (subjectEquipmentId) where.subjectEquipmentId = BigInt(subjectEquipmentId)
-    if (subjectRoomId) where.subjectRoomId = BigInt(subjectRoomId)
-    if (sessionId) where.sessionId = BigInt(sessionId)
+    if (dto.feedbackType) where.feedbackType = dto.feedbackType as FeedbackType
+    if (dto.rating) where.rating = dto.rating
+    if (dto.severity) where.severity = dto.severity as FeedbackSeverity
+    if (dto.status) where.status = dto.status as FeedbackStatus
+    if (dto.subjectStaffId) where.subjectStaffId = BigInt(dto.subjectStaffId)
+    if (dto.subjectEquipmentId) where.subjectEquipmentId = BigInt(dto.subjectEquipmentId)
+    if (dto.subjectRoomId) where.subjectRoomId = BigInt(dto.subjectRoomId)
+    if (dto.sessionId) where.sessionId = BigInt(dto.sessionId)
 
-    if (from) {
-      where.createdAt = {
-        ...(where.createdAt as object as Record<string, unknown>),
-        gte: new Date(from),
-      }
-    }
-    if (to) {
-      where.createdAt = {
-        ...(where.createdAt as object as Record<string, unknown>),
-        lte: new Date(to),
-      }
-    }
-
-    if (overdue) {
-      const now = new Date()
-      where.status = { in: ['open', 'in_progress'] }
-      where.createdAt = {
-        ...(where.createdAt as object as Record<string, unknown>),
-        lte: new Date(now.getTime() - SLA_DAYS[severity ?? 'low'] * 24 * 60 * 60 * 1000),
-      }
-    }
+    this.applyDateAndOverdueFilter(where, dto)
 
     return where
   }
@@ -838,7 +725,11 @@ export class FeedbackService {
     return 'feedback.update'
   }
 
-  private async notifyStatusTransition(updated: any, newStatus: FeedbackStatus, id: bigint) {
+  private async notifyStatusTransition(
+    updated: { member: { userId: bigint } },
+    newStatus: FeedbackStatus,
+    id: bigint
+  ) {
     if (newStatus === FeedbackStatus.resolved || newStatus === FeedbackStatus.rejected) {
       await this.notifications.safeNotifyUser(updated.member.userId, {
         type: newStatus === FeedbackStatus.resolved ? 'feedback.resolved' : 'feedback.rejected',
@@ -881,6 +772,123 @@ export class FeedbackService {
       memberId: f.member?.memberId ? f.member.memberId.toString() : f.memberId.toString(),
       memberCode: f.member?.memberCode ?? '',
       fullName: f.member?.user?.fullName ?? '',
+    }
+  }
+
+  private resolveMemberIdForCreate(
+    caller: { roles: Role[]; memberId?: bigint },
+    dtoMemberId?: string
+  ): bigint {
+    const isMember = caller.roles.includes('member')
+    if (isMember) {
+      if (dtoMemberId && BigInt(dtoMemberId) !== caller.memberId) {
+        throw new ForbiddenException({
+          success: false,
+          code: 'FORBIDDEN',
+          message: 'Không được tạo feedback cho member khác',
+        })
+      }
+      return caller.memberId!
+    }
+
+    if (!dtoMemberId) {
+      throw new BadRequestException({
+        success: false,
+        code: 'VALIDATION_ERROR',
+        message: 'memberId là bắt buộc khi staff tạo feedback',
+      })
+    }
+    return BigInt(dtoMemberId)
+  }
+
+  private buildCreateFeedbackData(
+    memberId: bigint,
+    dto: CreateFeedbackDto,
+    status: FeedbackStatus,
+    severity: FeedbackSeverity,
+    rating: number
+  ): Prisma.FeedbackUncheckedCreateInput {
+    return {
+      memberId,
+      feedbackType: dto.feedbackType as FeedbackType,
+      content: dto.content,
+      rating,
+      tags: dto.tags ?? [],
+      isAnonymous: dto.isAnonymous ?? false,
+      imageUrls: dto.imageUrls ?? [],
+      severity,
+      status,
+      subjectStaffId: dto.subjectStaffId ? BigInt(dto.subjectStaffId) : null,
+      subjectEquipmentId: dto.subjectEquipmentId ? BigInt(dto.subjectEquipmentId) : null,
+      subjectRoomId: dto.subjectRoomId ? BigInt(dto.subjectRoomId) : null,
+      sessionId: dto.sessionId ? BigInt(dto.sessionId) : null,
+    }
+  }
+
+  private async notifyFeedbackCreated(
+    feedbackId: bigint,
+    rating: number,
+    actorUserId: bigint
+  ): Promise<void> {
+    const isPositive = rating >= 4
+    await this.notifications.safeNotifyGroups(
+      ['owner', 'staff'],
+      {
+        type: 'feedback.created',
+        title: isPositive ? 'Đánh giá tích cực mới' : 'Phản hồi cần xử lý',
+        message: isPositive
+          ? `Hội viên vừa đánh giá ${rating} sao.`
+          : `Có một phản hồi (${rating} sao) cần xử lý từ hội viên.`,
+        resourceType: 'feedback',
+        resourceId: feedbackId.toString(),
+        dedupeKey: `feedback:${feedbackId.toString()}:created`,
+      },
+      { excludeActorUserId: actorUserId }
+    )
+  }
+
+  private applyCallerFilter(
+    where: Prisma.FeedbackWhereInput,
+    caller: { roles: Role[]; memberId?: bigint },
+    memberId?: string,
+    handledByStaffId?: string
+  ): void {
+    if (caller.roles.includes('member')) {
+      if (!caller.memberId) {
+        throw new ForbiddenException({
+          success: false,
+          code: 'FORBIDDEN',
+          message: 'Không tìm thấy member profile',
+        })
+      }
+      where.memberId = caller.memberId
+      return
+    }
+
+    if (memberId) where.memberId = BigInt(memberId)
+    if (handledByStaffId) where.handledByStaffId = BigInt(handledByStaffId)
+  }
+
+  private applyDateAndOverdueFilter(
+    where: Prisma.FeedbackWhereInput,
+    dto: Pick<ListFeedbackDto, 'from' | 'to' | 'overdue' | 'severity'>
+  ): void {
+    const createdAt: Prisma.DateTimeFilter = {}
+    if (dto.from) {
+      createdAt.gte = new Date(dto.from)
+    }
+    if (dto.to) {
+      createdAt.lte = new Date(dto.to)
+    }
+    if (dto.overdue) {
+      const now = new Date()
+      where.status = { in: ['open', 'in_progress'] }
+      const severity = dto.severity ?? 'low'
+      createdAt.lte = new Date(now.getTime() - SLA_DAYS[severity] * 24 * 60 * 60 * 1000)
+    }
+
+    if (Object.keys(createdAt).length > 0) {
+      where.createdAt = createdAt
     }
   }
 }

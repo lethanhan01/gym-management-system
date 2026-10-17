@@ -44,7 +44,7 @@ const TrainerDashboardActions = memo(function TrainerDashboardActions() {
   const { t } = useTranslation('trainer')
   return (
     <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-      <ButtonLink variant="outline-white" className="justify-center" to="/trainer/sessions">
+      <ButtonLink variant="outline" className="justify-center" to="/trainer/sessions">
         <CalendarDays size={16} /> {t('dashboard.viewSchedule')}
       </ButtonLink>
       <ButtonLink variant="primary" className="justify-center" to="/trainer/sessions/create">
@@ -348,7 +348,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
                   {t('dashboard.todaySchedule.description')}
                 </p>
               </div>
-              <ButtonLink variant="text-accent" className="shrink-0 whitespace-nowrap text-sm" to="/trainer/sessions">
+              <ButtonLink variant="link" tone="accent" className="shrink-0 whitespace-nowrap text-sm" to="/trainer/sessions">
                 {t('dashboard.todaySchedule.allSessions')}
               </ButtonLink>
             </div>
@@ -376,7 +376,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.upcoming.title')}</h2>
-                <ButtonLink variant="text-accent" to="/trainer/sessions">
+                <ButtonLink variant="link" tone="accent" to="/trainer/sessions">
                   {t('dashboard.upcoming.viewAll')}
                 </ButtonLink>
               </div>
@@ -403,7 +403,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.expiring.title')}</h2>
-                <ButtonLink variant="text-accent" to="/trainer/students">
+                <ButtonLink variant="link" tone="accent" to="/trainer/students">
                   {t('dashboard.expiring.students')}
                 </ButtonLink>
               </div>

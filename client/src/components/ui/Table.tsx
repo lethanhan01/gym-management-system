@@ -1,5 +1,24 @@
 import { forwardRef, type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
+
+export const tableVariants = cva(
+  'w-full caption-bottom border-collapse text-left text-sm',
+  {
+    variants: {
+      variant: {
+        default: '',
+        striped: '[&_tbody_tr:nth-child(even)]:bg-surface-sunken/40',
+        compact: '[&_th]:py-2.5 [&_th]:px-3 [&_td]:py-2.5 [&_td]:px-3 text-xs',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  }
+)
+
+export type TableVariantsProps = VariantProps<typeof tableVariants>
 
 export interface TableContainerProps extends HTMLAttributes<HTMLDivElement> {
   bordered?: boolean
@@ -24,16 +43,18 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
 )
 TableContainer.displayName = 'TableContainer'
 
-export interface TableProps extends HTMLAttributes<HTMLTableElement> {
+export interface TableProps
+  extends HTMLAttributes<HTMLTableElement>,
+    VariantProps<typeof tableVariants> {
   containerBordered?: boolean
 }
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, variant, ...props }, ref) => {
     return (
       <table
         ref={ref}
-        className={cn('w-full caption-bottom border-collapse text-left text-sm', className)}
+        className={cn(tableVariants({ variant }), className)}
         {...props}
       />
     )
@@ -118,3 +139,34 @@ export const TableCell = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLT
   }
 )
 TableCell.displayName = 'TableCell'
+
+export const TableCaption = forwardRef<HTMLTableCaptionElement, HTMLAttributes<HTMLTableCaptionElement>>(
+  ({ className, ...props }, ref) => {
+    return (
+      <caption
+        ref={ref}
+        className={cn('mt-4 text-xs text-fg-dim', className)}
+        {...props}
+      />
+    )
+  }
+)
+TableCaption.displayName = 'TableCaption'
+
+export const TableEmpty = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLTableCellElement>>(
+  ({ className, colSpan, children, ...props }, ref) => {
+    return (
+      <tr>
+        <td
+          ref={ref}
+          colSpan={colSpan}
+          className={cn('p-8 text-center text-sm text-fg-dim', className)}
+          {...props}
+        >
+          {children}
+        </td>
+      </tr>
+    )
+  }
+)
+TableEmpty.displayName = 'TableEmpty'

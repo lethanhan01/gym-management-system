@@ -298,7 +298,7 @@ function SelectMemberStep({
               <Button
                 key={f.value}
                 type="button"
-                variant={statusFilter === f.value ? 'primary' : 'outline-white'}
+                variant={statusFilter === f.value ? 'primary' : 'outline'}
                 size="xs"
                 onClick={() => changeStatus(f.value)}
               >
@@ -604,7 +604,7 @@ function SelectPackageStep({
       {packagesContent}
 
       <div className="flex justify-between">
-        <Button type="button" variant="outline-white" onClick={onBack}>
+        <Button type="button" variant="outline" onClick={onBack}>
           {t('renewal.back')}
         </Button>
         <Button
@@ -710,7 +710,7 @@ function SelectTrainerStep({
       {trainersContent}
 
       <div className="flex justify-between">
-        <Button type="button" variant="outline-white" onClick={onBack}>
+        <Button type="button" variant="outline" onClick={onBack}>
           {t('renewal.back')}
         </Button>
         <Button
@@ -856,7 +856,7 @@ function PaymentStep({
             <Button
               key={m.value}
               type="button"
-              variant={method === m.value ? 'primary' : 'outline-white'}
+              variant={method === m.value ? 'primary' : 'outline'}
               size="compact"
               onClick={() => setMethod(m.value)}
             >
@@ -883,7 +883,7 @@ function PaymentStep({
       <div className="flex justify-between">
         <Button
           type="button"
-          variant="outline-white"
+          variant="outline"
           onClick={onBack}
           disabled={submitting}
         >

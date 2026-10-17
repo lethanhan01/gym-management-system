@@ -10,7 +10,7 @@ export function SubmitButton({
   loading = false,
   disabled = false,
   variant = 'primary',
-  size = 'default',
+  size = 'md',
   form,
   ...props
 }: Readonly<SubmitButtonProps>) {

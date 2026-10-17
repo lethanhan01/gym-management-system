@@ -184,7 +184,7 @@ export default function TrainerReviewsModal({
             name={activeTrainer.fullName}
             size="xl"
             shape="circle"
-            tone="teal"
+            tone="accent"
             className="ring-2 ring-action-accent/40"
           />
           <div className="flex-1 text-center sm:text-left space-y-1.5">
@@ -395,7 +395,7 @@ export default function TrainerReviewsModal({
                         name={r.reviewerName || t('chooseTrainer.modal.anonymousUser')}
                         size="sm"
                         shape="circle"
-                        tone={r.isAnonymous ? 'neutral' : 'teal'}
+                        tone={r.isAnonymous ? 'neutral' : 'accent'}
                       />
                       <div>
                         <div className="flex items-center gap-2">

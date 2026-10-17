@@ -10,11 +10,19 @@ import {
 } from 'react'
 import { User } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import {
+  avatarVariants,
+  getInitials,
+  resolveAvatarToneClasses,
+  SIZE_CLASSES,
+  STATUS_COLORS,
+  type AvatarShape,
+  type AvatarSize,
+  type AvatarStatus,
+  type AvatarTone,
+} from './avatar-utils'
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'hero'
-export type AvatarShape = 'circle' | 'rounded'
-export type AvatarStatus = 'online' | 'offline' | 'busy' | 'away'
-export type AvatarTone = 'auto' | 'emerald' | 'teal' | 'sky' | 'purple' | 'amber' | 'rose' | 'neutral'
+export type { AvatarShape, AvatarSize, AvatarStatus, AvatarTone }
 
 export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   src?: string | null
@@ -28,44 +36,6 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   border?: boolean
   className?: string
   imageClassName?: string
-}
-
-const SIZE_CLASSES: Record<AvatarSize, { container: string; text: string; iconSize: number; statusSize: string }> = {
-  xs: { container: 'w-6 h-6', text: 'text-[10px]', iconSize: 12, statusSize: 'w-1.5 h-1.5 ring-1' },
-  sm: { container: 'w-8 h-8', text: 'text-xs', iconSize: 15, statusSize: 'w-2 h-2 ring-1' },
-  md: { container: 'w-10 h-10', text: 'text-sm font-semibold', iconSize: 18, statusSize: 'w-2.5 h-2.5 ring-2' },
-  lg: { container: 'w-12 h-12', text: 'text-base font-semibold', iconSize: 22, statusSize: 'w-3 h-3 ring-2' },
-  xl: { container: 'w-16 h-16', text: 'text-lg font-bold', iconSize: 28, statusSize: 'w-3.5 h-3.5 ring-2' },
-  '2xl': { container: 'w-20 h-20', text: 'text-xl font-bold', iconSize: 36, statusSize: 'w-4 h-4 ring-2' },
-  hero: { container: 'w-24 h-24', text: 'text-2xl font-black', iconSize: 44, statusSize: 'w-5 h-5 ring-2' },
-}
-
-const STATUS_COLORS: Record<AvatarStatus, string> = {
-  online: 'bg-status-success-solid',
-  busy: 'bg-status-danger-solid',
-  away: 'bg-status-warning-solid',
-  offline: 'bg-fg-muted',
-}
-
-const TONE_CLASSES: Record<Exclude<AvatarTone, 'auto'>, string> = {
-  emerald: 'bg-status-success-bg text-status-success-fg border-status-success-border',
-  teal: 'bg-action-accent-soft text-action-accent border-line-accent-subtle',
-  sky: 'bg-status-info-bg text-status-info-fg border-status-info-border',
-  purple: 'bg-status-accent-bg text-status-accent-fg border-status-accent-border',
-  amber: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border',
-  rose: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border',
-  neutral: 'bg-surface-sunken text-fg-secondary border-line-subtle',
-}
-
-const AUTO_TONES: Exclude<AvatarTone, 'auto'>[] = ['teal', 'emerald', 'sky', 'purple', 'amber', 'rose']
-
-function getInitials(name?: string): string {
-  if (!name) return ''
-  const parts = name.trim().split(/\s+/)
-  if (parts.length === 1) {
-    return parts[0].slice(0, 2).toUpperCase()
-  }
-  return (parts[0][0] + (parts.at(-1)?.[0] ?? '')).toUpperCase()
 }
 
 interface RenderAvatarContentOptions {
@@ -115,16 +85,6 @@ function renderAvatarContent({
   return <User size={sizeCfg.iconSize} className="opacity-70" />
 }
 
-function hashTone(name?: string): Exclude<AvatarTone, 'auto'> {
-  if (!name) return 'teal'
-  let hash = 0
-  for (let i = 0; i < name.length; i++) {
-    hash = (name.codePointAt(i) ?? 0) + ((hash << 5) - hash)
-  }
-  const index = Math.abs(hash) % AUTO_TONES.length
-  return AUTO_TONES[index]
-}
-
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
   (
     {
@@ -151,24 +111,18 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
       return getInitials(name)
     }, [fallback, name])
 
-    const resolvedTone = useMemo(() => {
-      if (tone !== 'auto') return tone
-      return hashTone(name || alt)
+    const toneClass = useMemo(() => {
+      return resolveAvatarToneClasses(tone, name, alt)
     }, [tone, name, alt])
 
     const sizeCfg = SIZE_CLASSES[size]
     const roundedClass = shape === 'circle' ? 'rounded-full' : 'rounded-2xl'
-    const toneClass = TONE_CLASSES[resolvedTone]
-    const borderClass = border ? 'border shadow-xs' : ''
 
     return (
       <div
         ref={ref}
         className={cn(
-          'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden',
-          sizeCfg.container,
-          roundedClass,
-          borderClass,
+          avatarVariants({ size, shape, border }),
           toneClass,
           className
         )}
@@ -250,4 +204,3 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
   }
 )
 AvatarGroup.displayName = 'AvatarGroup'
-

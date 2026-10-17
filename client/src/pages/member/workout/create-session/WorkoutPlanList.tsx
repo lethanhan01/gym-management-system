@@ -47,7 +47,8 @@ function WorkoutPlanCard({
   return (
     <Card
       as="article"
-      variant={isPT ? 'accent' : 'default'}
+      variant="default"
+      tone={isPT ? 'accent' : undefined}
       padding="none"
       className="overflow-hidden"
     >

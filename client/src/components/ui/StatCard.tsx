@@ -1,12 +1,16 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
+import type { Tone } from '@/lib/variants'
+import { Card } from './Card'
+import { Badge } from './Badge'
 
 export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
   icon: ReactNode
   label: string
   value: ReactNode
   hint?: string
+  tone?: Tone
+  /** @deprecated Dùng prop `tone` thay thế */
   accent?: boolean
   trend?: {
     value: number | string
@@ -17,6 +21,15 @@ export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
   to?: string
 }
 
+const TONE_ICON_BG: Record<Tone, string> = {
+  accent: 'bg-action-accent/15 text-action-accent',
+  success: 'bg-status-success-bg text-status-success-fg',
+  warning: 'bg-status-warning-bg text-status-warning-fg',
+  danger: 'bg-status-danger-bg text-status-danger-fg',
+  info: 'bg-status-info-bg text-status-info-fg',
+  neutral: 'bg-surface-sunken text-fg-secondary',
+}
+
 export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
   (
     {
@@ -24,6 +37,7 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
       label,
       value,
       hint,
+      tone,
       accent = true,
       trend,
       loading = false,
@@ -33,22 +47,23 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
     },
     ref
   ) => {
-    const cardClass = cn(
-      'rogym-card rogym-card--compact p-5 flex flex-col justify-between transition-all duration-200',
-      to &&
-        'cursor-pointer hover:border-line-accent-hover hover:bg-surface-card-hover active:scale-[0.99] touch-manipulation',
-      className
-    )
+    const resolvedTone: Tone = tone ?? (accent ? 'accent' : 'neutral')
 
-    const content = (
-      <>
+    return (
+      <Card
+        as="article"
+        variant="compact"
+        padding="none"
+        to={to}
+        ref={ref}
+        className={cn('p-5 flex flex-col justify-between', className)}
+        {...props}
+      >
         <div className="flex items-center justify-between mb-4">
           <div
             className={cn(
               'flex h-10 w-10 items-center justify-center rounded-xl transition-colors shrink-0',
-              accent
-                ? 'bg-action-accent/15 text-action-accent'
-                : 'bg-surface-sunken text-fg-secondary'
+              TONE_ICON_BG[resolvedTone]
             )}
             aria-hidden="true"
           >
@@ -56,17 +71,14 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
           </div>
 
           {trend && !loading && (
-            <span
-              className={cn(
-                'inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full',
-                trend.isPositive
-                  ? 'bg-status-success-bg text-status-success-fg'
-                  : 'bg-status-danger-bg text-status-danger-fg'
-              )}
+            <Badge
+              tone={trend.isPositive ? 'success' : 'danger'}
+              size="xs"
+              emphasis="subtle"
             >
               {trend.isPositive ? '+' : ''}
               {trend.value}
-            </span>
+            </Badge>
           )}
         </div>
 
@@ -90,21 +102,7 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             )}
           </div>
         )}
-      </>
-    )
-
-    if (to) {
-      return (
-        <Link to={to} className={cardClass}>
-          {content}
-        </Link>
-      )
-    }
-
-    return (
-      <div ref={ref} className={cardClass} {...props}>
-        {content}
-      </div>
+      </Card>
     )
   }
 )

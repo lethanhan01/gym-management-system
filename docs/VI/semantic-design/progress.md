@@ -148,7 +148,7 @@
 - [ ] P6-03 Migrate nơi dùng (codemod có kiểm soát, hấp thụ toàn bộ vỏ non-color làm rỗng `styles/components/*.css`)
 - [ ] P6-04 Component nghiệp vụ semantic (`*StatusBadge`)
 - [ ] P6-05 Bật rule, gỡ lớp tương thích props cũ
-- [ ] P6-06 Xây dựng 3 Enterprise Layout Archetypes (Dashboard Grid, Master-Detail Split Flow, Analytics Panel)
+- [x] P6-06 Xây dựng 3 Enterprise Layout Archetypes (Dashboard Grid, Master-Detail Split Flow, Analytics Panel)
 - [ ] P6-07 Cài đặt & Cấu hình Storybook 8 Living Catalog (`.storybook/`, CSF 3.0, Dual-theme toolbar decorator)
 - [ ] P6-08 Xuất bản CSF 3.0 Stories & tích hợp `@storybook/addon-a11y` cho 100% UI Primitives
 - [ ] **Gate 6** duyệt (nghiệm thu Primitives, Archetypes & build Storybook 8 thành công)

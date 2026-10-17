@@ -14,9 +14,6 @@
   "src/components/home/HomeNavbar.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
   },
-  "src/components/OwnerUI.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
   "src/components/PackagePicker.tsx": {
     "NO_NONSEMANTIC_TAGS": 38
   },
@@ -197,7 +194,7 @@
     "NO_NONSEMANTIC_TAGS": 17
   },
   "src/pages/owner/rbac/GroupsPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 30
+    "NO_NONSEMANTIC_TAGS": 29
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 8
@@ -239,7 +236,7 @@
     "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/staff/feedback/FeedbackPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 63
+    "NO_NONSEMANTIC_TAGS": 60
   },
   "src/pages/staff/members/MemberDetailPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 7
@@ -254,7 +251,7 @@
     "NO_NONSEMANTIC_TAGS": 10
   },
   "src/pages/staff/renewal/RenewalPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 103
+    "NO_NONSEMANTIC_TAGS": 99
   },
   "src/pages/staff/SchedulePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 3

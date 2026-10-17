@@ -6,9 +6,14 @@ import {
 } from 'react'
 import { Eye, EyeOff, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { getInputClasses } from './input-utils'
+import { useFormField } from './form-field-context'
+import {
+  type InputSize,
+  getInputClasses,
+} from './input-utils'
 
-export type InputSize = 'sm' | 'md' | 'lg' | 'default'
+export type { InputSize } from './input-utils'
+export { inputVariants, normalizeInputSize, getInputClasses } from './input-utils'
 
 export interface BaseInputProps {
   leftIcon?: ReactNode
@@ -16,8 +21,8 @@ export interface BaseInputProps {
   rightIcon?: ReactNode
   trailingIcon?: ReactNode
   error?: boolean | string
-  inputSize?: 'sm' | 'md' | 'lg'
-  size?: 'sm' | 'md' | 'lg'
+  inputSize?: InputSize
+  size?: InputSize
   showPasswordToggle?: boolean
   clearable?: boolean
   onClear?: () => void
@@ -33,6 +38,7 @@ export interface InputProps
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
+      id,
       className,
       type = 'text',
       leftIcon,
@@ -40,21 +46,39 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       rightIcon,
       trailingIcon,
       error,
-      inputSize = 'md',
-      size,
+      inputSize,
+      size: sizeProp,
       showPasswordToggle,
       clearable,
       onClear,
       loading,
-      fullWidth,
+      fullWidth = true,
       mobileFull,
       disabled,
       value,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalidProp,
       ...props
     },
     ref
   ) => {
     const [showPassword, setShowPassword] = useState(false)
+    const formField = useFormField()
+
+    const resolvedId = id ?? formField?.id
+    const resolvedDisabled = disabled ?? formField?.disabled ?? false
+    const resolvedRequired = props.required ?? formField?.required
+    const resolvedError = error ?? formField?.error
+    const hasError = Boolean(resolvedError)
+    const effectiveSize = sizeProp ?? inputSize ?? 'md'
+
+    const resolvedDescribedBy = [
+      ariaDescribedBy,
+      formField?.hasError ? formField.errorId : formField?.hintId,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined
+
     const effectiveLeftIcon = leftIcon ?? leadingIcon
     const effectiveRightIcon = rightIcon ?? trailingIcon
     const isPasswordType = type === 'password' && showPasswordToggle
@@ -64,7 +88,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         : 'password'
       : type
     const hasValue = value !== undefined && value !== ''
-    const showClearButton = clearable && hasValue && !disabled && !loading
+    const showClearButton = clearable && hasValue && !resolvedDisabled && !loading
     const hasRightContent =
       effectiveRightIcon || isPasswordType || showClearButton || loading
 
@@ -88,20 +112,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
         <input
           ref={ref}
+          id={resolvedId}
           type={actualType}
-          disabled={disabled || loading}
-          aria-invalid={!!error}
+          disabled={resolvedDisabled || loading}
+          required={resolvedRequired}
+          aria-invalid={ariaInvalidProp ?? hasError}
+          aria-describedby={resolvedDescribedBy}
           aria-busy={loading ? 'true' : undefined}
           value={value}
           className={getInputClasses({
-            inputSize,
-            size,
+            size: effectiveSize,
             hasLeftIcon: !!effectiveLeftIcon,
             hasRightIcon: !!hasRightContent,
-            hasError: !!error,
+            hasError,
             fullWidth,
             mobileFull,
-            disabled: disabled || loading,
+            disabled: resolvedDisabled || loading,
             className,
           })}
           {...props}

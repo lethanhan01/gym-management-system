@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
@@ -71,6 +71,106 @@ export default function ProgressListPage() {
     return !user?.staffId || item.staffId === user.staffId
   }
 
+  let content: ReactNode
+  if (loading) {
+    content = <TrainerSkeleton rows={5} />
+  } else if (error) {
+    content = <TrainerErrorState message={error} onRetry={load} />
+  } else if (progress.length === 0) {
+    content = (
+      <TrainerEmptyState
+        title={t('students.progressList.noData')}
+        action={
+          <ButtonLink variant="primary" to={`/trainer/students/${id}/progress`}>
+            {t('students.progressList.addFirst')}
+          </ButtonLink>
+        }
+      />
+    )
+  } else {
+    content = (
+      <>
+        <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
+              <tr>
+                <th className="px-5 py-4">{t('students.progressList.colDate')}</th>
+                <th className="px-5 py-4">{t('students.progressList.colWeight')}</th>
+                <th className="px-5 py-4">{t('students.progressList.colBmi')}</th>
+                <th className="px-5 py-4">{t('students.progressList.colGoal')}</th>
+                <th className="px-5 py-4">{t('students.progressList.colNotes')}</th>
+                <th className="px-5 py-4 text-right">{t('students.progressList.colAction')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {progress.map((item) => (
+                <tr
+                  key={item.progressId}
+                  className="border-t border-line-subtle bg-surface-card"
+                >
+                  <td className="px-5 py-4 text-fg-primary">{formatDate(item.recordedAt)}</td>
+                  <td className="px-5 py-4 text-fg-secondary">
+                    {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'}
+                  </td>
+                  <td className="px-5 py-4 text-fg-secondary">
+                    {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
+                  </td>
+                  <td className="px-5 py-4 text-fg-secondary">
+                    {item.goal ?? '--'}
+                  </td>
+                  <td className="max-w-xs px-5 py-4 text-fg-dim">
+                    {item.notes ?? '--'}
+                  </td>
+                  <td className="px-5 py-4 text-right">
+                    {canDelete(item) && (
+                      <Button
+                        variant="text"
+                        className="text-status-danger-fg"
+                        onClick={() => setDeleting(item)}
+                      >
+                        {t('students.progressList.delete')}
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="grid gap-4 md:hidden">
+          {progress.map((item) => (
+            <article key={item.progressId} className="rounded-2xl border border-border-default bg-surface-card p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="font-semibold text-fg-primary">{formatDate(item.recordedAt)}</div>
+                  <div className="mt-1 text-sm text-fg-secondary">
+                    {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'} · BMI{' '}
+                    {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
+                  </div>
+                </div>
+                {canDelete(item) && (
+                  <Button
+                    variant="icon"
+                    onClick={() => setDeleting(item)}
+                    aria-label={t('students.progressList.deleteModal.ariaDelete')}
+                  >
+                    <Trash2 size={15} />
+                  </Button>
+                )}
+              </div>
+              <div className="mt-4 text-sm text-fg-primary">
+                {item.goal ?? t('students.progressList.noGoal')}
+              </div>
+              <p className="mt-2 text-sm text-fg-dim">
+                {item.notes ?? t('students.progressList.noNotes')}
+              </p>
+            </article>
+          ))}
+        </div>
+      </>
+    )
+  }
+
   return (
     <TrainerPage>
       <TrainerPageHeader
@@ -83,7 +183,7 @@ export default function ProgressListPage() {
         actions={
           <>
             <ButtonLink
-              variant="text-muted"
+              variant="ghost"
               to={`/trainer/students/${id}?tab=progress`}
             >
               <ArrowLeft size={15} /> {t('students.progressList.backToDetail')}
@@ -94,100 +194,7 @@ export default function ProgressListPage() {
           </>
         }
       />
-      {loading ? (
-        <TrainerSkeleton rows={5} />
-      ) : error ? (
-        <TrainerErrorState message={error} onRetry={load} />
-      ) : progress.length === 0 ? (
-        <TrainerEmptyState
-          title={t('students.progressList.noData')}
-          action={
-            <ButtonLink variant="primary" to={`/trainer/students/${id}/progress`}>
-              {t('students.progressList.addFirst')}
-            </ButtonLink>
-          }
-        />
-      ) : (
-        <>
-          <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
-                <tr>
-                  <th className="px-5 py-4">{t('students.progressList.colDate')}</th>
-                  <th className="px-5 py-4">{t('students.progressList.colWeight')}</th>
-                  <th className="px-5 py-4">{t('students.progressList.colBmi')}</th>
-                  <th className="px-5 py-4">{t('students.progressList.colGoal')}</th>
-                  <th className="px-5 py-4">{t('students.progressList.colNotes')}</th>
-                  <th className="px-5 py-4 text-right">{t('students.progressList.colAction')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {progress.map((item) => (
-                  <tr
-                    key={item.progressId}
-                    className="border-t border-line-subtle bg-surface-card"
-                  >
-                    <td className="px-5 py-4 text-fg-primary">{formatDate(item.recordedAt)}</td>
-                    <td className="px-5 py-4 text-fg-secondary">
-                      {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'}
-                    </td>
-                    <td className="px-5 py-4 text-fg-secondary">
-                      {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
-                    </td>
-                    <td className="px-5 py-4 text-fg-secondary">
-                      {item.goal ?? '--'}
-                    </td>
-                    <td className="max-w-xs px-5 py-4 text-fg-dim">
-                      {item.notes ?? '--'}
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      {canDelete(item) && (
-                        <Button
-                          variant="text"
-                          className="text-status-danger-fg"
-                          onClick={() => setDeleting(item)}
-                        >
-                          {t('students.progressList.delete')}
-                        </Button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="grid gap-4 md:hidden">
-            {progress.map((item) => (
-              <article key={item.progressId} className="rounded-2xl border border-border-default bg-surface-card p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="font-semibold text-fg-primary">{formatDate(item.recordedAt)}</div>
-                    <div className="mt-1 text-sm text-fg-secondary">
-                      {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'} · BMI{' '}
-                      {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
-                    </div>
-                  </div>
-                  {canDelete(item) && (
-                    <Button
-                      variant="icon"
-                      onClick={() => setDeleting(item)}
-                      aria-label={t('students.progressList.deleteModal.ariaDelete')}
-                    >
-                      <Trash2 size={15} />
-                    </Button>
-                  )}
-                </div>
-                <div className="mt-4 text-sm text-fg-primary">
-                  {item.goal ?? t('students.progressList.noGoal')}
-                </div>
-                <p className="mt-2 text-sm text-fg-dim">
-                  {item.notes ?? t('students.progressList.noNotes')}
-                </p>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
+      {content}
       <TrainerModal
         open={Boolean(deleting)}
         title={t('students.progressList.deleteModal.title')}
@@ -195,7 +202,7 @@ export default function ProgressListPage() {
         footer={
           <>
             <Button
-              variant="outline-white"
+              variant="outline"
               mobileFull
               onClick={() => setDeleting(null)}
             >

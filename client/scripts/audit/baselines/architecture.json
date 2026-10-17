@@ -29,16 +29,10 @@
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/components/ui/Avatar.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_TS_ANY": 1
   },
   "src/components/ui/Button.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/components/ui/Card.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/DatePickerInput.tsx": {
