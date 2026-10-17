@@ -95,7 +95,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
           'focus-within:border-[var(--rogym-teal)] focus-within:ring-1 focus-within:ring-[var(--rogym-teal)]/30',
           effectiveDisabled && 'pointer-events-none opacity-40 bg-white/[0.02]',
           hasError &&
-            'border-red-500/80 focus-within:border-red-400 focus-within:ring-red-400/30',
+            'border-status-error-border focus-within:border-status-error-fg focus-within:ring-1 focus-within:ring-status-error-border',
           className
         )}
       >

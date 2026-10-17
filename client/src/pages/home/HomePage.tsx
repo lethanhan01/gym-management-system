@@ -25,12 +25,6 @@ import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { Button, ButtonLink, ButtonAnchor, Badge } from '@/components/ui'
 
-const T = '#42e09e'
-const GD = '#00492f'
-
-
-
-
 type TrainingCardProps = {
   img: string
   tag: string
@@ -88,22 +82,22 @@ const HeroSection = memo(function HeroSection() {
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="absolute w-full h-full object-cover object-center rogym-sx-a5d3f05c"
+          className="absolute w-full h-full object-cover object-center brightness-[0.4] saturate-[0.75]"
         />
-        <div className="absolute inset-0 rogym-sx-c255490f" />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface-base/70 to-transparent" />
       </div>
       <div className="relative max-w-[1280px] mx-auto px-10 w-full pt-24 pb-20">
         <div className="max-w-[640px]">
           <div className="flex items-center gap-3 mb-6">
-            <div className="h-px w-10 rounded-full rogym-sx-c3c1e2cb" />
-            <span className="rogym-sx-e07a83ed">{t('hero.tagline')}</span>
+            <div className="h-px w-10 rounded-full bg-action-accent" />
+            <span className="text-action-accent font-body text-xs font-bold tracking-[0.28em] uppercase">{t('hero.tagline')}</span>
           </div>
-          <h1 className="uppercase mb-6 rogym-sx-5ba16c42">
+          <h1 className="uppercase mb-6 font-heading font-black text-fg-primary text-[clamp(3.5rem,8.5vw,6.75rem)] leading-[1.15] tracking-[0.035em]">
             {t('hero.heading1')}
             <br />
-            <span className="rogym-sx-f27dac31">{t('hero.heading2')}</span>
+            <span className="text-action-accent">{t('hero.heading2')}</span>
           </h1>
-          <p className="mb-8 max-w-[500px] rogym-sx-f2f202e3">
+          <p className="mb-8 max-w-[500px] font-body text-lg text-fg-secondary leading-[1.75]">
             {t('hero.body')}
           </p>
           <div className="flex flex-wrap gap-4">
@@ -113,15 +107,15 @@ const HeroSection = memo(function HeroSection() {
           <div className="mt-14 flex gap-10 flex-wrap">
             {HERO_STATS_NUMBERS.map((n, i) => (
               <div key={n}>
-                <div className="rogym-sx-7cd3ffb3">{n}</div>
-                <div className="rogym-sx-d26a35f2">{heroStatLabels[i]}</div>
+                <div className="font-heading text-4xl text-action-accent leading-[1.1] tracking-[0.02em]">{n}</div>
+                <div className="font-body text-xs text-fg-muted tracking-[0.12em] mt-1 uppercase">{heroStatLabels[i]}</div>
               </div>
             ))}
           </div>
         </div>
       </div>
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 rogym-sx-448054ab">
-        <span className="rogym-sx-a3416a9a">{t('hero.scrollDown')}</span>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-35">
+        <span className="font-body text-[10px] text-fg-primary tracking-[0.18em] uppercase">{t('hero.scrollDown')}</span>
         <ChevronDown size={16} className="text-white" />
       </div>
     </section>
@@ -142,16 +136,16 @@ const FeatureBar = memo(function FeatureBar() {
   ]
 
   return (
-    <div className="rogym-marquee w-full overflow-hidden py-5 border-y rogym-sx-45cdf5dd">
+    <div className="rogym-marquee w-full overflow-hidden py-5 border-y bg-action-primary border-black/10">
       <div className="rogym-marquee__track">
         {MARQUEE_GROUPS.map((groupIndex) => (
           <div key={groupIndex} className="rogym-marquee__group" aria-hidden={groupIndex === 1}>
             {FEATURE_ICONS.map((Icon, idx) => (
               <span
                 key={`${groupIndex}-${featureTexts[idx]}`}
-                className="flex items-center gap-3 font-bold text-sm uppercase tracking-[0.18em] rogym-sx-d684cd20"
+                className="flex items-center gap-3 font-bold text-sm uppercase tracking-[0.18em] text-action-primary-fg-strong font-body"
               >
-                <Icon size={15} color={GD} strokeWidth={2.5} />
+                <Icon size={15} className="text-action-primary-fg-strong" strokeWidth={2.5} />
                 {featureTexts[idx]}
               </span>
             ))}
@@ -173,7 +167,7 @@ const TrainingCard = memo(function TrainingCard({
 }: TrainingCardProps) {
   const { t } = useTranslation('home')
   return (
-    <div className="rogym-media-card rogym-media-card--dark relative rounded-[40px] overflow-hidden cursor-pointer rogym-sx-6063d874">
+    <div className="rogym-media-card rogym-media-card--dark relative rounded-[40px] overflow-hidden cursor-pointer h-[500px]">
       <img
         src={img}
         alt={title}
@@ -182,21 +176,21 @@ const TrainingCard = memo(function TrainingCard({
         loading="lazy"
         decoding="async"
         sizes="(min-width: 768px) 50vw, 100vw"
-        className="rogym-media-card__image absolute inset-0 w-full h-full object-cover rogym-sx-e36c668b"
+        className="rogym-media-card__image absolute inset-0 w-full h-full object-cover brightness-50 saturate-[0.7]"
       />
-      <div className="absolute inset-0 rogym-sx-23c73807" />
+      <div className="absolute inset-0 bg-gradient-to-t from-surface-base/95 via-surface-base/35 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-8">
         <div className="mb-3">
           <Badge tone="accent" size="sm" className="font-bold tracking-widest uppercase">
             {tag}
           </Badge>
         </div>
-        <div className="uppercase mb-3 rogym-sx-7989cb59">{title}</div>
-        <p className="rogym-sx-0d114162">{desc}</p>
+        <div className="uppercase mb-3 font-heading text-3xl sm:text-4xl text-fg-primary leading-tight tracking-wider">{title}</div>
+        <p className="font-body text-sm text-fg-secondary leading-relaxed">{desc}</p>
         <ButtonLink
           to="/programs"
           variant="text-accent"
-          rightIcon={<ArrowRight size={14} color={T} />}
+          rightIcon={<ArrowRight size={14} className="text-action-accent" />}
           className="mt-4 p-0 text-sm font-bold uppercase tracking-widest inline-flex items-center"
         >
           {t('programs.detail')}
@@ -236,20 +230,20 @@ const TrainingSection = memo(function TrainingSection() {
   ]
 
   return (
-    <section className="w-full py-32 relative rogym-sx-d8b3875b">
+    <section className="w-full py-32 relative bg-surface-base border-y border-line-subtle">
       <div className="max-w-[1280px] mx-auto px-10">
         <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.3em] mb-4 rogym-sx-9cd1aaa6">
+            <div className="text-xs font-bold uppercase tracking-[0.3em] mb-4 text-action-accent font-body">
               {t('programs.sectionLabel')}
             </div>
-            <h2 className="uppercase rogym-sx-37943c0d">
+            <h2 className="uppercase font-heading font-black text-fg-primary text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.1]">
               {t('programs.heading1')}
               <br />
               {t('programs.heading2')}
             </h2>
           </div>
-          <div className="h-1 w-32 rounded-full rogym-sx-c3c1e2cb" />
+          <div className="h-1 w-32 rounded-full bg-action-accent" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-4 md:mb-8">
           {trainingPrograms.map((program) => (
@@ -259,11 +253,11 @@ const TrainingSection = memo(function TrainingSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {extraPrograms.map(([Icon, name, desc]) => (
             <div key={name} className="rogym-mini-card p-6 rounded-2xl cursor-pointer">
-              <div className="mb-3 w-10 h-10 rounded-xl flex items-center justify-center rogym-sx-30aed1d5">
-                <Icon size={20} color={T} strokeWidth={2} />
+              <div className="mb-3 w-10 h-10 rounded-xl flex items-center justify-center bg-action-accent-soft">
+                <Icon size={20} className="text-action-accent" strokeWidth={2} />
               </div>
-              <div className="font-semibold mb-1 rogym-sx-8c53a34a">{name}</div>
-              <div className="rogym-sx-add1c712">{desc}</div>
+              <div className="font-semibold mb-1 text-fg-primary font-body text-[15px]">{name}</div>
+              <div className="text-fg-secondary font-body text-xs leading-normal">{desc}</div>
             </div>
           ))}
         </div>
@@ -275,9 +269,9 @@ const TrainingSection = memo(function TrainingSection() {
 /* ── Coach card ── */
 const CoachCard = memo(function CoachCard({ img, name, role, bio, width, height }: CoachCardProps) {
   return (
-    <div className="rogym-media-card rogym-media-card--light relative cursor-pointer rogym-sx-38f967f1">
-      <div className="rogym-media-card__frame rounded-[40px] rogym-sx-cbae9426">
-        <div className="absolute inset-0 rounded-[40px] rogym-sx-a428c28c" />
+    <div className="rogym-media-card rogym-media-card--light relative cursor-pointer pb-20 sm:pb-24">
+      <div className="rogym-media-card__frame rounded-[40px] aspect-4/5 border border-black/5 overflow-hidden relative">
+        <div className="absolute inset-0 rounded-[40px] bg-action-primary-soft mix-blend-saturation" />
         <img
           src={img}
           alt={name}
@@ -288,12 +282,12 @@ const CoachCard = memo(function CoachCard({ img, name, role, bio, width, height 
           sizes="(min-width: 768px) 33vw, 100vw"
           className="rogym-media-card__image w-full h-full object-cover"
         />
-        <div className="rogym-media-card__tint absolute inset-0 rounded-[40px] rogym-sx-3592cfe5" />
+        <div className="rogym-media-card__tint absolute inset-0 rounded-[40px] bg-gradient-to-t from-action-primary-soft to-transparent" />
       </div>
       <div className="text-center mt-5">
-        <div className="uppercase rogym-sx-f7b2327a">{name}</div>
-        <div className="font-semibold uppercase tracking-wider mt-1 rogym-sx-7479d1c6">{role}</div>
-        <div className="mt-1.5 rogym-sx-dde31fe9">{bio}</div>
+        <div className="uppercase font-heading text-2xl text-fg-on-inverse leading-tight tracking-wide">{name}</div>
+        <div className="font-semibold uppercase tracking-wider mt-1 font-body text-xs text-action-primary">{role}</div>
+        <div className="mt-1.5 font-body text-xs text-fg-on-inverse-muted leading-normal">{bio}</div>
       </div>
     </div>
   )
@@ -310,12 +304,12 @@ const CoachSection = memo(function CoachSection() {
   ]
 
   return (
-    <section className="w-full py-32 bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none rogym-sx-bee9a30c" />
+    <section className="w-full py-32 bg-surface-inverse relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,var(--color-action-primary-soft),transparent_70%)]" />
       <div className="max-w-[1280px] mx-auto px-10 relative">
         <div className="text-center mb-20">
-          <h2 className="uppercase mb-5 rogym-sx-339ac6c6">{t('trainers.sectionTitle')}</h2>
-          <p className="uppercase font-semibold tracking-[0.15em] opacity-50 rogym-sx-8b36c264">
+          <h2 className="uppercase mb-5 font-heading font-black text-fg-on-inverse text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[1.15] tracking-[0.035em]">{t('trainers.sectionTitle')}</h2>
+          <p className="uppercase font-semibold tracking-[0.15em] opacity-50 font-body text-[15px] text-fg-on-inverse">
             {t('trainers.sectionSubtitle')}
           </p>
         </div>
@@ -426,19 +420,19 @@ const PricingSection = memo(function PricingSection() {
   ]
 
   return (
-    <section className="w-full py-32 relative rogym-sx-7b5fda64">
-      <div className="absolute inset-0 pointer-events-none rogym-sx-49e5c51a" />
+    <section className="w-full py-32 relative bg-surface-base">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_30%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]" />
       <div className="max-w-[1280px] mx-auto px-10 relative">
         <div className="text-center mb-20">
-          <h2 className="uppercase mb-5 rogym-sx-37943c0d">{t('packages.sectionTitle')}</h2>
-          <div className="h-1 w-24 rounded-full mx-auto rogym-sx-c3c1e2cb" />
+          <h2 className="uppercase mb-5 font-heading font-black text-fg-primary text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.1]">{t('packages.sectionTitle')}</h2>
+          <div className="h-1 w-24 rounded-full mx-auto bg-action-accent" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mt-8">
           {pricingPlans.map((p) => (
             <PricingCard key={p.tier} plan={p} />
           ))}
         </div>
-        <p className="text-center mt-12 rogym-sx-0ac692a1">
+        <p className="text-center mt-12 font-body text-xs text-fg-muted">
           {t('packages.disclaimer')}
         </p>
       </div>
@@ -450,18 +444,18 @@ const PricingSection = memo(function PricingSection() {
 const CTABanner = memo(function CTABanner() {
   const { t } = useTranslation('home')
   return (
-    <section className="w-full py-28 relative overflow-hidden rogym-sx-3645accf">
-      <div className="absolute inset-0 pointer-events-none rogym-sx-4c20acf6" />
+    <section className="w-full py-28 relative overflow-hidden bg-surface-sunken">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_55%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]" />
       <div className="max-w-[1280px] mx-auto px-10 text-center relative">
-        <p className="uppercase font-bold tracking-[0.28em] mb-4 rogym-sx-4c894103">
+        <p className="uppercase font-bold tracking-[0.28em] mb-4 font-body text-xs text-action-accent">
           {t('cta.eyebrow')}
         </p>
-        <h2 className="uppercase mb-8 rogym-sx-1297467b">
+        <h2 className="uppercase mb-8 font-heading font-black text-fg-primary text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.18] tracking-[0.035em]">
           {t('cta.heading1')}
           <br />
-          <span className="rogym-sx-f27dac31">{t('cta.heading2')}</span>
+          <span className="text-action-accent">{t('cta.heading2')}</span>
         </h2>
-        <p className="max-w-md mx-auto mb-10 rogym-sx-31cf2166">
+        <p className="max-w-md mx-auto mb-10 font-body text-base text-fg-secondary leading-[1.7]">
           {t('cta.body')}
         </p>
         <div className="flex items-center justify-center gap-4 flex-wrap">
@@ -499,17 +493,17 @@ const Footer = memo(function Footer() {
   ]
 
   return (
-    <footer className="w-full py-20 border-t rogym-sx-12fc93c6">
+    <footer className="w-full py-20 border-t bg-surface-sunken border-line-subtle">
       <div className="max-w-[1280px] mx-auto px-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div>
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 rogym-sx-1c639e32">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-action-primary">
                 <Dumbbell size={16} className="text-white" strokeWidth={2.2} />
               </div>
-              <span className="rogym-sx-7722cdfa">ROGYM</span>
+              <span className="font-heading text-lg text-fg-primary tracking-[0.12em]">ROGYM</span>
             </div>
-            <p className="mb-6 rogym-sx-6c6fd0c8">
+            <p className="mb-6 font-body text-xs text-fg-muted leading-[1.75]">
               {t('footer.tagline')}
             </p>
             <div className="flex gap-3">
@@ -527,7 +521,7 @@ const Footer = memo(function Footer() {
           </div>
           {footerColumns.map(({ category, links }) => (
             <div key={category}>
-              <div className="text-xs font-bold uppercase tracking-[0.2em] mb-5 rogym-sx-e539da0b">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] mb-5 font-body text-xs font-bold text-fg-secondary tracking-[0.2em]">
                 {category}
               </div>
               <div className="flex flex-col gap-3">
@@ -536,7 +530,7 @@ const Footer = memo(function Footer() {
                     key={link}
                     href="#"
                     variant="text-muted"
-                    className="text-sm rogym-sx-8b0393ce"
+                    className="text-sm font-body text-sm text-fg-muted hover:text-fg-primary transition-colors"
                     onClick={(e) => e.preventDefault()}
                   >
                     {link}
@@ -546,9 +540,9 @@ const Footer = memo(function Footer() {
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between flex-wrap gap-4 pt-8 border-t rogym-sx-3636a8d8">
-          <span className="rogym-sx-f419f934">{t('footer.copyright')}</span>
-          <span className="rogym-sx-f419f934">{t('footer.address')}</span>
+        <div className="flex items-center justify-between flex-wrap gap-4 pt-8 border-t border-line-subtle">
+          <span className="font-body text-xs text-fg-disabled">{t('footer.copyright')}</span>
+          <span className="font-body text-xs text-fg-disabled">{t('footer.address')}</span>
         </div>
       </div>
     </footer>

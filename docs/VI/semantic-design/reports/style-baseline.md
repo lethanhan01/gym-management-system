@@ -1,6 +1,6 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:47:26.432Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:23:53.858Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án
@@ -8,28 +8,27 @@
 | Chỉ số | Giá trị Hiện tại | Mục tiêu Sau Dự án |
 |---|---|---|
 | **Tổng số files quét** | 307 | – |
-| **Số files có vết style/token** | 133 | – |
-| **HEX hardcode (TSX & CSS ngoài tokens.css)** | **500** | **0** |
-| **Class raw palette Tailwind** | **892** | **0** |
-| **Tham chiếu token cũ (`rogym-*`)** | **2176** | **0** |
-| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **319** | **0** |
+| **Số files có vết style/token** | 121 | – |
+| **HEX hardcode (TSX & CSS ngoài tokens.css)** | **186** | **0** |
+| **Class raw palette Tailwind** | **749** | **0** |
+| **Tham chiếu token cũ (`rogym-*`)** | **1717** | **0** |
+| **Tham chiếu class tĩnh (`rogym-sx-*`)** | **0** | **0** |
 | **Khai báo token cục bộ trong `components/*.css`** | **24** | **0** |
-| **Inline styles (`style={{...}}`)** | 42 | Giảm thiểu |
+| **Inline styles (`style={{...}}`)** | 33 | Giảm thiểu |
 | **Dark variant Tailwind (`dark:*`)** | 3 | Chuẩn hóa |
 
 ## 2. Thống Kê Chi Tiết Từng File
 
 | File | HEX | Raw Palette | `rogym-*` Refs | `rogym-sx-*` | Component Decls | Inline Styles | Dark Variants |
 |---|---|---|---|---|---|---|---|
-| `src/components/charts/MemberWeightChart.tsx` | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `src/components/chat/ChatImageModal.tsx` | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| `src/components/chat/ChatInput.tsx` | 0 | 20 | 11 | 0 | 0 | 0 | 0 |
-| `src/components/chat/ChatWindow.tsx` | 0 | 21 | 15 | 0 | 0 | 0 | 0 |
-| `src/components/chat/FloatingChatWidget.tsx` | 0 | 18 | 21 | 0 | 0 | 2 | 0 |
+| `src/components/chat/ChatInput.tsx` | 0 | 18 | 11 | 0 | 0 | 0 | 0 |
+| `src/components/chat/ChatWindow.tsx` | 0 | 13 | 15 | 0 | 0 | 0 | 0 |
+| `src/components/chat/FloatingChatWidget.tsx` | 0 | 14 | 21 | 0 | 0 | 2 | 0 |
 | `src/components/chat/LazyEmojiPicker.tsx` | 0 | 2 | 2 | 0 | 0 | 1 | 0 |
 | `src/components/home/HomeNavbar.tsx` | 0 | 3 | 8 | 0 | 0 | 0 | 0 |
 | `src/components/OwnerUI.tsx` | 0 | 0 | 2 | 0 | 0 | 1 | 0 |
-| `src/components/PackagePicker.tsx` | 0 | 8 | 50 | 1 | 0 | 0 | 0 |
+| `src/components/PackagePicker.tsx` | 0 | 7 | 48 | 0 | 0 | 0 | 0 |
 | `src/components/profile/ProfileInfoRow.tsx` | 0 | 3 | 1 | 0 | 0 | 0 | 0 |
 | `src/components/shared/BottomNav.tsx` | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | `src/components/shared/NotificationBell.tsx` | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
@@ -58,7 +57,7 @@
 | `src/components/ui/Skeleton.tsx` | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `src/components/ui/StatCard.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `src/components/ui/Tabs.tsx` | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| `src/components/ui/TagInput.tsx` | 0 | 10 | 3 | 0 | 0 | 0 | 0 |
+| `src/components/ui/TagInput.tsx` | 0 | 7 | 3 | 0 | 0 | 0 | 0 |
 | `src/components/ui/textarea-utils.ts` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/components/ui/VirtualDataTable.tsx` | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
 | `src/components/workout/ExerciseSearchPicker.tsx` | 0 | 16 | 17 | 0 | 0 | 0 | 0 |
@@ -66,15 +65,11 @@
 | `src/components/workout/PlanBuilderUI.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `src/layouts/DashboardLayout.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `src/lib/liff.ts` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
-| `src/lib/owner-constants.ts` | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `src/lib/score-utils.ts` | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `src/lib/toast.tsx` | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
-| `src/pages/auth/_authui.tsx` | 3 | 0 | 23 | 13 | 0 | 0 | 0 |
-| `src/pages/auth/ForgotPasswordPage.tsx` | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| `src/pages/auth/_authui.tsx` | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
 | `src/pages/auth/LoginPage.tsx` | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
-| `src/pages/auth/NewPasswordPage.tsx` | 0 | 0 | 6 | 5 | 0 | 0 | 0 |
-| `src/pages/auth/OtpInput.tsx` | 0 | 0 | 3 | 1 | 0 | 0 | 0 |
-| `src/pages/auth/ResetPasswordPage.tsx` | 0 | 0 | 6 | 4 | 0 | 0 | 0 |
+| `src/pages/auth/OtpInput.tsx` | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| `src/pages/auth/ResetPasswordPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/pages/dev/DesignSystemShowcasePage.tsx` | 7 | 12 | 5 | 0 | 0 | 2 | 0 |
 | `src/pages/dev/LineMockInboxPage.tsx` | 4 | 340 | 29 | 0 | 0 | 6 | 0 |
 | `src/pages/dev/showcase/components/ComponentPlaygroundCard.tsx` | 0 | 9 | 1 | 0 | 0 | 0 | 0 |
@@ -86,13 +81,13 @@
 | `src/pages/dev/showcase/sections/GymDomainFlowsShowcase.tsx` | 0 | 66 | 9 | 0 | 0 | 0 | 0 |
 | `src/pages/dev/showcase/sections/NavigationShowcase.tsx` | 0 | 11 | 1 | 0 | 0 | 0 | 0 |
 | `src/pages/dev/showcase/sections/OverlaysShowcase.tsx` | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
-| `src/pages/home/ContactPage.tsx` | 0 | 19 | 9 | 1 | 0 | 0 | 0 |
-| `src/pages/home/HomePage.tsx` | 2 | 4 | 76 | 55 | 0 | 0 | 0 |
-| `src/pages/home/PackagesPage.tsx` | 0 | 6 | 8 | 1 | 0 | 0 | 0 |
-| `src/pages/home/ProgramsPage.tsx` | 0 | 5 | 3 | 1 | 0 | 0 | 0 |
-| `src/pages/home/TrainersPage.tsx` | 0 | 5 | 3 | 1 | 0 | 0 | 0 |
+| `src/pages/home/ContactPage.tsx` | 0 | 19 | 8 | 0 | 0 | 0 | 0 |
+| `src/pages/home/HomePage.tsx` | 0 | 5 | 21 | 0 | 0 | 0 | 0 |
+| `src/pages/home/PackagesPage.tsx` | 0 | 6 | 7 | 0 | 0 | 0 | 0 |
+| `src/pages/home/ProgramsPage.tsx` | 0 | 5 | 2 | 0 | 0 | 0 | 0 |
+| `src/pages/home/TrainersPage.tsx` | 0 | 5 | 2 | 0 | 0 | 0 | 0 |
 | `src/pages/member/attendance/AttendancePage.tsx` | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| `src/pages/member/DashboardPage.tsx` | 1 | 17 | 22 | 3 | 0 | 0 | 0 |
+| `src/pages/member/DashboardPage.tsx` | 1 | 17 | 19 | 0 | 0 | 0 | 0 |
 | `src/pages/member/PaymentAccountsPage.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `src/pages/member/progress/ProgressPage.tsx` | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `src/pages/member/register/RegisterPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -100,19 +95,13 @@
 | `src/pages/member/register/VerifyEmailPage.tsx` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/pages/member/workout/create-session/WorkoutFocusModal.tsx` | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | `src/pages/member/workout/MyPlanPage.tsx` | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| `src/pages/owner/DashboardPage.tsx` | 0 | 15 | 20 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/equipment/EquipmentPage.tsx` | 0 | 4 | 5 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/packages/PackagesPage.tsx` | 4 | 5 | 4 | 0 | 0 | 1 | 0 |
-| `src/pages/owner/ProfilePage.tsx` | 0 | 9 | 14 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/rbac/GroupsPage.tsx` | 0 | 23 | 22 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/rbac/PermissionsPage.tsx` | 11 | 6 | 5 | 0 | 0 | 1 | 0 |
-| `src/pages/owner/reports/EmployeePerformanceReportPage.tsx` | 0 | 29 | 28 | 0 | 0 | 1 | 0 |
-| `src/pages/owner/reports/RevenuePage.tsx` | 0 | 17 | 32 | 0 | 0 | 5 | 0 |
-| `src/pages/owner/reports/TransactionInvoicesPage.tsx` | 2 | 0 | 27 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/staff-management/SchedulePage.tsx` | 0 | 6 | 5 | 0 | 0 | 0 | 0 |
-| `src/pages/owner/staff-management/UserDetailPage.tsx` | 4 | 7 | 6 | 0 | 0 | 2 | 0 |
-| `src/pages/owner/staff-management/UsersPage.tsx` | 4 | 1 | 2 | 0 | 0 | 2 | 0 |
-| `src/pages/owner/users/UsersOverviewPage.tsx` | 6 | 4 | 16 | 0 | 0 | 3 | 0 |
+| `src/pages/owner/DashboardPage.tsx` | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| `src/pages/owner/ProfilePage.tsx` | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| `src/pages/owner/rbac/GroupsPage.tsx` | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| `src/pages/owner/reports/EmployeePerformanceReportPage.tsx` | 0 | 0 | 6 | 0 | 0 | 1 | 0 |
+| `src/pages/owner/reports/invoice-excel.ts` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `src/pages/owner/reports/RevenuePage.tsx` | 0 | 0 | 9 | 0 | 0 | 5 | 0 |
+| `src/pages/owner/reports/TransactionInvoicesPage.tsx` | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
 | `src/pages/staff/attendance/AttendancePage.tsx` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | `src/pages/staff/check-in/CheckInPage.tsx` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | `src/pages/staff/DashboardPage.tsx` | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
@@ -143,7 +132,6 @@
 | `src/styles/components/sessions.css` | 0 | 0 | 45 | 0 | 0 | 0 | 0 |
 | `src/styles/components/sidebar.css` | 0 | 1 | 102 | 0 | 2 | 0 | 0 |
 | `src/styles/components/tables.css` | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
-| `src/styles/generated.css` | 262 | 0 | 230 | 225 | 0 | 0 | 0 |
 | `src/styles/globals.css` | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | `src/styles/reset.css` | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | `src/styles/theme.css` | 0 | 0 | 38 | 0 | 0 | 0 | 0 |

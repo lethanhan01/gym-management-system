@@ -185,7 +185,7 @@ function TrainerConversationList({
                   {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
                 </p>
                 {conv.unreadCount > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shrink-0">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-error-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0">
                     {conv.unreadCount}
                   </span>
                 )}
@@ -312,7 +312,7 @@ export function FloatingChatWidget() {
             {unreadTotal > 0 && (
               <span
                 data-testid="chat-widget-unread-badge"
-                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-500 border-2 border-[var(--rogym-bg-base)] px-1.5 text-xs font-bold text-white shadow-md animate-in fade-in zoom-in-75 duration-200"
+                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-error-solid border-2 border-[var(--rogym-bg-base)] px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
                 aria-hidden="true"
               >
                 {unreadTotal > 99 ? '99+' : unreadTotal}

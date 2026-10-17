@@ -177,10 +177,10 @@ describe('TransactionInvoicesPage', () => {
     expect(await screen.findByText(tOwner('reports.invoices.detailModal.title'))).toBeInTheDocument()
 
     // Verify modal content includes transaction reference
-    expect(screen.getByText('TXN-101', { selector: '.rogym-detail-item__value' })).toBeInTheDocument()
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByText('TXN-101')).toBeInTheDocument()
 
     // Click the Close button inside modal dialog footer
-    const dialog = screen.getByRole('dialog')
     const closeButtons = within(dialog).getAllByRole('button', { name: tCommon('button.close') })
     fireEvent.click(closeButtons[closeButtons.length - 1])
 

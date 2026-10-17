@@ -392,7 +392,7 @@ export function PackagePicker({
               <p className="text-base font-bold text-white">{selectedPackage.name}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
                 <span className="flex items-center gap-1 text-xs rogym-text-secondary"><Calendar size={10} /> {t('packagePicker.days', { count: selectedPackage.durationDays })}</span>
-                <span className="text-base rogym-text-green rogym-sx-d63063a8">{formatVnd(selectedPackage.price)}</span>
+                <span className="text-base text-action-primary font-heading">{formatVnd(selectedPackage.price)}</span>
               </div>
             </div>
             <div>

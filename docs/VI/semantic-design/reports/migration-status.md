@@ -1,16 +1,16 @@
 # Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet Tracker)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:47:26.432Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-17T04:23:53.858Z.
 > Báo cáo theo dõi tiến độ giải thể CSS cũ, khử raw palette, loại bỏ tham chiếu `rogym-*`, giải thể `generated.css` (`rogym-sx-*`) và làm sạch mã HEX theo từng module.
 
 ## 1. Tổng Hợp Tiến Độ Toàn Dự Án
 
 | Hạng mục Đo đạc | Hiện tại | Mục tiêu Gate 5 | Tình trạng |
 |---|:---:|:---:|:---:|
-| **Class raw palette trong TSX** | **892** | **0** | Đang triển khai |
-| **Tham chiếu `rogym-*` (TSX & CSS)** | **2176** | **0** | Đang triển khai |
-| **Mã HEX hardcode (TSX & CSS)** | **500** | **0** | Đang triển khai |
-| **Class tĩnh `rogym-sx-*` (TSX)** | **79** | **0** | Chuẩn bị giải thể |
+| **Class raw palette trong TSX** | **749** | **0** | Đang triển khai |
+| **Tham chiếu `rogym-*` (TSX & CSS)** | **1717** | **0** | Đang triển khai |
+| **Mã HEX hardcode (TSX & CSS)** | **186** | **0** | Đang triển khai |
+| **Class tĩnh `rogym-sx-*` (TSX)** | **-240** | **0** | Chuẩn bị giải thể |
 | **Component token declarations** | **24** | **0** | Chuẩn bị dọn sạch |
 
 ---
@@ -20,26 +20,26 @@
 | Module / Phân Vùng | Số Files | Raw Palette | HEX Cứng | Tham chiếu `rogym-*` | `rogym-sx-*` | Mục tiêu = 0 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **`styles/components`** | 13 | 18 | 0 | 867 | 0 | ⏳ Chưa migrate |
-| **`styles/generated`** | 1 | 0 | 262 | 230 | 225 | ⏳ Chưa migrate |
+| **`styles/generated`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
 | **`styles/foundation`** | 10 | 20 | 171 | 187 | 0 | ⏳ Chưa migrate |
-| **`components/ui`** | 20 | 22 | 0 | 94 | 0 | ⏳ Chưa migrate |
+| **`components/ui`** | 20 | 19 | 0 | 94 | 0 | ⏳ Chưa migrate |
 | **`components/shared`** | 8 | 0 | 0 | 66 | 0 | ⏳ Chưa migrate |
-| **`components/business`** | 15 | 96 | 1 | 148 | 1 | ⏳ Chưa migrate |
+| **`components/business`** | 14 | 81 | 0 | 146 | 0 | ⏳ Chưa migrate |
 | **`layouts`** | 1 | 0 | 0 | 2 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Batch a - Components/Reg)`** | 3 | 0 | 0 | 4 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Batch b - Utilities/Progress)`** | 3 | 0 | 0 | 13 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Batch c - Chat/Feedback/Sub)`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
 | **`pages/member (Batch d - Workout Hotspot)`** | 2 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
-| **`pages/member (Batch e - Dashboard)`** | 1 | 17 | 1 | 22 | 3 | ⏳ Chưa migrate |
+| **`pages/member (Batch e - Dashboard)`** | 1 | 17 | 1 | 19 | 0 | ⏳ Chưa migrate |
 | **`pages/member (Other)`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
 | **`pages/trainer`** | 9 | 0 | 0 | 79 | 0 | ⏳ Chưa migrate |
 | **`pages/staff`** | 7 | 0 | 0 | 63 | 0 | ⏳ Chưa migrate |
-| **`pages/owner`** | 13 | 126 | 31 | 186 | 0 | ⏳ Chưa migrate |
-| **`pages/auth`** | 6 | 6 | 3 | 48 | 31 | ⏳ Chưa migrate |
-| **`pages/home`** | 5 | 39 | 2 | 99 | 59 | ⏳ Chưa migrate |
+| **`pages/owner`** | 7 | 0 | 2 | 54 | 0 | ⏳ Chưa migrate |
+| **`pages/auth`** | 4 | 6 | 0 | 15 | 0 | ⏳ Chưa migrate |
+| **`pages/home`** | 5 | 40 | 0 | 40 | 0 | ⏳ Chưa migrate |
 | **`pages/liff`** | 0 | 0 | 0 | 0 | 0 | ✅ Hoàn tất |
 | **`pages/dev`** | 11 | 548 | 12 | 62 | 0 | ⏳ Chưa migrate |
-| **`other`** | 5 | 0 | 17 | 6 | 0 | ⏳ Chưa migrate |
+| **`other`** | 3 | 0 | 0 | 6 | 0 | ⏳ Chưa migrate |
 
 ---
 

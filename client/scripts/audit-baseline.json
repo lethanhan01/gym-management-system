@@ -19,8 +19,7 @@
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
     "NO_NONSEMANTIC_TAGS": 38,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 4
+    "NO_PRIMITIVE_IN_COMPONENT": 2
   },
   "src/components/chat/FloatingChatWidget.tsx": {
     "A11Y_OUTLINE_NONE": 1,
@@ -29,7 +28,6 @@
     "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 25,
     "NO_PRIMITIVE_IN_COMPONENT": 6,
-    "NO_RAW_TAILWIND_PALETTE": 2,
     "NO_UNSTABLE_KEY": 1
   },
   "src/components/chat/LazyEmojiPicker.tsx": {
@@ -229,7 +227,6 @@
   "src/pages/auth/NewPasswordPage.tsx": {
     "A11Y_HEADING_ORDER": 1,
     "NO_NONSEMANTIC_TAGS": 2,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
     "SEMANTIC_CLICK": 2
   },
   "src/pages/auth/OtpInput.tsx": {
@@ -308,9 +305,8 @@
   },
   "src/pages/home/HomePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 80,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 3,
+    "NO_NONSEMANTIC_TAGS": 80
   },
   "src/pages/home/PackagesPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 14
@@ -493,46 +489,36 @@
   "src/pages/owner/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 30,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 30
   },
   "src/pages/owner/equipment/EquipmentPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 9,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/owner/packages/PackagesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_INLINE_STYLE": 1,
-    "NO_NONSEMANTIC_TAGS": 10,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 10
   },
   "src/pages/owner/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 17,
-    "NO_RAW_TAILWIND_PALETTE": 3
+    "NO_NONSEMANTIC_TAGS": 17
   },
   "src/pages/owner/rbac/GroupsPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 30,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 5
+    "NO_NONSEMANTIC_TAGS": 30
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
-    "NO_INLINE_STYLE": 1,
     "NO_NONSEMANTIC_TAGS": 10
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
     "NO_INLINE_STYLE": 1,
-    "NO_NONSEMANTIC_TAGS": 32,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 6
+    "NO_NONSEMANTIC_TAGS": 32
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -540,8 +526,6 @@
     "NO_INLINE_STYLE": 5,
     "NO_MAGIC_DIMENSIONS": 4,
     "NO_NONSEMANTIC_TAGS": 52,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 3,
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
@@ -550,25 +534,21 @@
   },
   "src/pages/owner/staff-management/SchedulePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 7,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/owner/staff-management/UserDetailPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_INLINE_STYLE": 2,
     "NO_NONSEMANTIC_TAGS": 13
   },
   "src/pages/owner/staff-management/UsersPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_INLINE_STYLE": 2,
     "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/owner/users/UsersOverviewPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
-    "NO_INLINE_STYLE": 3,
     "NO_NONSEMANTIC_TAGS": 29
   },
   "src/pages/staff/attendance/AttendancePage.tsx": {

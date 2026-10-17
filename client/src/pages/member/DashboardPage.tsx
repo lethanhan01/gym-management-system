@@ -190,13 +190,13 @@ const PtInfoCard = memo(function PtInfoCard({
         <div className="space-y-2 pt-1 border-t border-white/5">
           {trainerPhone && (
             <div className="flex items-center gap-2.5 text-sm rogym-text-secondary">
-              <Phone size={14} className="shrink-0 rogym-sx-f27dac31" />
+              <Phone size={14} className="shrink-0 text-action-accent" />
               <span>{trainerPhone}</span>
             </div>
           )}
           {trainerEmail && (
             <div className="flex items-center gap-2.5 text-sm rogym-text-secondary">
-              <Mail size={14} className="shrink-0 rogym-sx-f27dac31" />
+              <Mail size={14} className="shrink-0 text-action-accent" />
               <span className="truncate">{trainerEmail}</span>
             </div>
           )}
@@ -280,7 +280,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
   return (
     <Card as="article" variant="compact" padding="md" className="flex flex-col gap-4">
       <div className="flex items-center gap-3 flex-wrap">
-        <span className="rogym-sx-3c31803f">
+        <span className="font-heading text-xl text-fg-primary tracking-wider">
           {packageName || subscription.packageName || t('dashboard.subscription.sectionTitle')}
         </span>
         <StatusBadge

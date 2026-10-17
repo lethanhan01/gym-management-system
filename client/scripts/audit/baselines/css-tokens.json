@@ -9,14 +9,12 @@
   },
   "src/components/chat/ChatWindow.tsx": {
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 4
+    "NO_PRIMITIVE_IN_COMPONENT": 2
   },
   "src/components/chat/FloatingChatWidget.tsx": {
     "NO_INLINE_STYLE": 2,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 6,
-    "NO_RAW_TAILWIND_PALETTE": 2
+    "NO_PRIMITIVE_IN_COMPONENT": 6
   },
   "src/components/chat/LazyEmojiPicker.tsx": {
     "NO_INLINE_STYLE": 1,
@@ -95,9 +93,6 @@
   "src/pages/auth/LoginPage.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/pages/auth/NewPasswordPage.tsx": {
-    "NO_PRIMITIVE_IN_COMPONENT": 1
-  },
   "src/pages/dev/DesignSystemShowcasePage.tsx": {
     "NO_INLINE_STYLE": 1,
     "NO_PRIMITIVE_IN_COMPONENT": 1,
@@ -128,8 +123,7 @@
     "NO_RAW_TAILWIND_PALETTE": 3
   },
   "src/pages/home/HomePage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 2,
-    "NO_RAW_TAILWIND_PALETTE": 1
+    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 2
@@ -165,49 +159,15 @@
   "src/pages/member/workout/WorkoutSchedulePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 2
   },
-  "src/pages/owner/DashboardPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/owner/equipment/EquipmentPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/owner/packages/PackagesPage.tsx": {
-    "NO_INLINE_STYLE": 1,
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/owner/ProfilePage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 3
-  },
   "src/pages/owner/rbac/GroupsPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 2,
-    "NO_PRIMITIVE_IN_COMPONENT": 2,
-    "NO_RAW_TAILWIND_PALETTE": 5
-  },
-  "src/pages/owner/rbac/PermissionsPage.tsx": {
-    "NO_INLINE_STYLE": 1
+    "NO_MAGIC_DIMENSIONS": 2
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
-    "NO_INLINE_STYLE": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 6
+    "NO_INLINE_STYLE": 1
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
     "NO_INLINE_STYLE": 5,
-    "NO_MAGIC_DIMENSIONS": 4,
-    "NO_PRIMITIVE_IN_COMPONENT": 1,
-    "NO_RAW_TAILWIND_PALETTE": 3
-  },
-  "src/pages/owner/staff-management/SchedulePage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/owner/staff-management/UserDetailPage.tsx": {
-    "NO_INLINE_STYLE": 2
-  },
-  "src/pages/owner/staff-management/UsersPage.tsx": {
-    "NO_INLINE_STYLE": 2
-  },
-  "src/pages/owner/users/UsersOverviewPage.tsx": {
-    "NO_INLINE_STYLE": 3
+    "NO_MAGIC_DIMENSIONS": 4
   },
   "src/pages/staff/attendance/AttendancePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 4

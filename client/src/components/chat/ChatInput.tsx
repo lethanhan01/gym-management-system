@@ -245,7 +245,7 @@ export function ChatInput({
               variant="icon"
               size="xs"
               onClick={handleRemoveSelectedFile}
-              className="absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-white hover:bg-red-600 transition-colors p-0 border-0"
+              className="absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-white hover:bg-status-error-solid transition-colors p-0 border-0"
               aria-label={t('deletePhoto', 'Xóa ảnh')}
             >
               <X size={12} />
@@ -351,7 +351,7 @@ export function ChatInput({
             className={cn(
               'flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 p-0 border-0',
               canSubmit
-                ? 'text-[var(--rogym-teal)] hover:text-emerald-400 hover:bg-[var(--rogym-teal)]/15 active:scale-95 cursor-pointer'
+                ? 'text-[var(--rogym-teal)] hover:text-action-accent hover:bg-[var(--rogym-teal)]/15 active:scale-95 cursor-pointer'
                 : 'text-white/25 cursor-not-allowed pointer-events-none'
             )}
           >

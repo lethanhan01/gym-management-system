@@ -174,7 +174,7 @@ export function ChatWindow({
     <div className={cn('relative flex h-full flex-col overflow-hidden bg-black/20', className)}>
       {/* Banner thông báo nếu hội thoại đã lưu trữ */}
       {isArchived && (
-        <div className="flex items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 py-2.5 px-4 text-xs font-medium text-amber-300">
+        <div className="flex items-center justify-center gap-2 border-b border-status-warning-border bg-status-warning-bg py-2.5 px-4 text-xs font-medium text-status-warning-fg">
           <Lock size={14} className="shrink-0" />
           <span>{t('archivedNotice', 'Cuộc trò chuyện đã lưu trữ (chế độ chỉ đọc).')}</span>
         </div>
@@ -365,9 +365,9 @@ export function ChatWindow({
                       <span>{timeStr}</span>
                       {isMine && (
                         <span>
-                          {isSending && <Clock size={11} className="text-amber-400 animate-spin" />}
+                          {isSending && <Clock size={11} className="text-status-warning-fg animate-spin" />}
                           {isFailed && (
-                            <span className="flex items-center gap-1 text-red-400">
+                            <span className="flex items-center gap-1 text-status-error-fg">
                               <AlertCircle size={11} />
                               <span>{t('sendFailed', 'Lỗi')}</span>
                             </span>
@@ -386,7 +386,7 @@ export function ChatWindow({
                       variant="text"
                       size="sm"
                       onClick={() => onRetryMessage(msg.tempId!)}
-                      className="h-8 px-2 text-xs text-red-400 hover:text-white hover:bg-red-500/20 rounded-lg shrink-0"
+                      className="h-8 px-2 text-xs text-status-error-fg hover:text-fg-on-solid hover:bg-status-error-bg rounded-lg shrink-0"
                       title={t('retry', 'Thử lại')}
                     >
                       <RotateCcw size={13} className="mr-1" />

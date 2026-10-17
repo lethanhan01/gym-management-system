@@ -7,10 +7,6 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import gym from '@/assets/gym-bg-optimized.jpg'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
-export const G = '#06c384'
-export const T = '#42e09e'
-export const GD = '#00492f'
-
 /* ── Pill sweep — primary (green) ── */
 export function BtnPrimary({
   children,
@@ -155,7 +151,7 @@ export function PasswordField({
           type="button"
           variant="plain"
           onClick={() => setShow((s) => !s)}
-          className="rogym-sx-4baf3f03"
+          className="bg-transparent border-0 text-fg-disabled cursor-pointer p-0 hover:text-fg-primary transition-colors"
           aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
         >
           {show ? <EyeOff size={15} strokeWidth={2} /> : <Eye size={15} strokeWidth={2} />}
@@ -190,7 +186,7 @@ export function Field({
   const id = useId()
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="rogym-sx-c72a6bf5">
+      <label htmlFor={id} className="text-xs font-medium text-fg-secondary">
         {label}
       </label>
       <div className="rogym-auth-field relative">
@@ -219,16 +215,16 @@ export function Field({
 
 /* ── Error message ── */
 export function ErrorMsg({ message }: Readonly<{ message: string }>) {
-  return <p className="rogym-sx-d50aacc0">{message}</p>
+  return <p className="text-xs text-status-danger-fg text-center">{message}</p>
 }
 
 /* ── Divider ── */
 export function Divider({ label }: Readonly<{ label: string }>) {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex-1 h-px rogym-sx-0881c59b" />
-      <span className="rogym-sx-7d3000c1">{label}</span>
-      <div className="flex-1 h-px rogym-sx-0881c59b" />
+      <div className="flex-1 h-px bg-line-subtle" />
+      <span className="text-xs text-fg-muted">{label}</span>
+      <div className="flex-1 h-px bg-line-subtle" />
     </div>
   )
 }
@@ -248,20 +244,20 @@ export function AuthShell({
   const { t } = useTranslation('auth')
   const label = backLabel ?? t('login.backHome')
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-start sm:justify-center relative overflow-hidden rogym-sx-7b5fda64">
+    <div className="min-h-screen w-full flex flex-col items-center justify-start sm:justify-center relative overflow-hidden bg-surface-base">
       <div className="absolute inset-0">
         <img
           src={gym}
           alt=""
-          className="absolute w-full h-full object-cover object-center rogym-sx-27af414f"
+          className="absolute w-full h-full object-cover object-center blur-[10px] brightness-[0.28] saturate-[0.55] scale-[1.06]"
         />
-        <div className="absolute inset-0 rogym-sx-3e33f998" />
-        <div className="absolute inset-0 rogym-sx-7bbccc2e" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]" />
+        <div className="absolute inset-0 bg-surface-base/50" />
       </div>
 
       <Link
         to={backTo}
-        className="rogym-text-link rogym-text-link--muted absolute top-6 left-6 z-20 rogym-sx-aa61ae66"
+        className="rogym-text-link rogym-text-link--muted absolute top-6 left-6 z-20 text-xs font-medium text-fg-secondary hover:text-fg-primary no-underline transition-colors"
       >
         <ArrowLeft size={14} strokeWidth={2} className="shrink-0" />
         <span>{label}</span>
@@ -273,11 +269,11 @@ export function AuthShell({
       >
         <div className="flex items-center justify-center gap-3.5 mb-8">
           <img src={roGymLogo} alt="ROGYM" className="w-16 h-16 object-contain drop-shadow-lg" />
-          <span className="rogym-sx-f326e6e8">ROGYM</span>
+          <span className="font-heading text-3xl font-black text-fg-primary tracking-[0.15em] drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</span>
         </div>
 
         {/* p-5 trên mobile, p-8 trên sm+ để tránh form bị chật trên màn hình nhỏ */}
-        <div className="rounded-2xl p-5 sm:p-8 rogym-sx-a4968112">{children}</div>
+        <div className="rounded-2xl p-5 sm:p-8 backdrop-blur-[28px] bg-surface-card/85 border border-line-subtle shadow-glass">{children}</div>
       </div>
     </div>
   )

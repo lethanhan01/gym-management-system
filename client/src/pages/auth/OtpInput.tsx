@@ -60,6 +60,6 @@ export function ResendOtpButton({ onResend }: Readonly<{ onResend: () => Promise
     return () => window.clearTimeout(id);
   }, [seconds]);
   async function handleClick() { await onResend(); setSeconds(RESEND_SECONDS); }
-  if (seconds > 0) return <span className="rogym-sx-a3c9452a">{t("verifyEmail.resendCountdown")} <span className="rogym-auth-highlight">{seconds}s</span></span>;
+  if (seconds > 0) return <span className="text-xs text-fg-muted">{t("verifyEmail.resendCountdown")} <span className="rogym-auth-highlight">{seconds}s</span></span>;
   return <TextLink onClick={() => { void handleClick(); }}>{t("verifyEmail.resendBtn")}</TextLink>;
 }

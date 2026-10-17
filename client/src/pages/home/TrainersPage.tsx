@@ -34,7 +34,7 @@ export default function TrainersPage() {
       <HomeNavbar />
       <div className="max-w-[1280px] mx-auto px-10 py-28">
         <div className="mb-10">
-          <h1 className="uppercase rogym-sx-37943c0d text-3xl md:text-4xl font-bold">
+          <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('trainers.pageTitle')}
           </h1>
           <p className="mt-4 max-w-2xl text-white/70">
