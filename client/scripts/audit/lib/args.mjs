@@ -2,6 +2,8 @@
  * @fileoverview CLI Argument Parsing & Flag Normalization
  */
 
+import process from 'node:process'
+
 export function parseArgs(rawArgs = process.argv.slice(2)) {
   const hasFlag = (flag) => rawArgs.includes(flag)
 

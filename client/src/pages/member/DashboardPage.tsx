@@ -149,7 +149,7 @@ const PtInfoCard = memo(function PtInfoCard({
       <Card as="article" variant="compact" padding="sm" className="flex flex-col items-center gap-3 text-center">
         <Avatar size="xl" fallback={<User size={24} />} tone="neutral" />
         <p className="text-sm font-medium text-white">{t('dashboard.pt.sectionTitle')}</p>
-        <p className="text-xs rogym-text-secondary">{t('dashboard.pt.noPackagePt')}</p>
+        <p className="text-xs text-fg-secondary">{t('dashboard.pt.noPackagePt')}</p>
       </Card>
     )
   }
@@ -160,7 +160,7 @@ const PtInfoCard = memo(function PtInfoCard({
         <Avatar size="xl" fallback={<User size={24} />} tone="neutral" />
         <div>
           <p className="text-sm font-medium text-white">{t('dashboard.pt.sectionTitle')}</p>
-          <p className="mt-1 text-xs rogym-text-secondary">{t('dashboard.pt.noTrainerAssigned')}</p>
+          <p className="mt-1 text-xs text-fg-secondary">{t('dashboard.pt.noTrainerAssigned')}</p>
         </div>
         <Button
           variant="outline-white"
@@ -181,7 +181,7 @@ const PtInfoCard = memo(function PtInfoCard({
         <Avatar name={trainerName} size="xl" status="online" />
         <div className="text-center">
           <h3 className="text-base font-bold text-white">{trainerName}</h3>
-          <p className="mt-1 text-xs rogym-text-secondary">{t('dashboard.pt.trainerIncluded')}</p>
+          <p className="mt-1 text-xs text-fg-secondary">{t('dashboard.pt.trainerIncluded')}</p>
         </div>
       </div>
 
@@ -189,13 +189,13 @@ const PtInfoCard = memo(function PtInfoCard({
       {(trainerPhone || trainerEmail) && (
         <div className="space-y-2 pt-1 border-t border-white/5">
           {trainerPhone && (
-            <div className="flex items-center gap-2.5 text-sm rogym-text-secondary">
+            <div className="flex items-center gap-2.5 text-sm text-fg-secondary">
               <Phone size={14} className="shrink-0 text-action-accent" />
               <span>{trainerPhone}</span>
             </div>
           )}
           {trainerEmail && (
-            <div className="flex items-center gap-2.5 text-sm rogym-text-secondary">
+            <div className="flex items-center gap-2.5 text-sm text-fg-secondary">
               <Mail size={14} className="shrink-0 text-action-accent" />
               <span className="truncate">{trainerEmail}</span>
             </div>
@@ -254,7 +254,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
           <span className="text-base font-bold text-white">{t('dashboard.subscription.sectionTitle')}</span>
           <Badge tone="neutral">{t('dashboard.subscription.noPackage')}</Badge>
         </div>
-        <p className="text-sm rogym-text-secondary">
+        <p className="text-sm text-fg-secondary">
           {t('dashboard.subscription.noPackageDesc')}
         </p>
         <Button
@@ -297,7 +297,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
           size="md"
         />
 
-        <div className="flex justify-between text-xs rogym-text-secondary">
+        <div className="flex justify-between text-xs text-fg-secondary">
           <span>
             {daysUsed}/{totalDays} {t('dashboard.subscription.daysUsed')}
           </span>
@@ -307,7 +307,7 @@ const SubscriptionCard = memo(function SubscriptionCard({
         </div>
       </div>
 
-      <div className="flex items-center gap-4 flex-wrap text-sm rogym-text-secondary">
+      <div className="flex items-center gap-4 flex-wrap text-sm text-fg-secondary">
         <span>
           {t('dashboard.subscription.startDate')} <b className="text-white">{fmtDate(subscription.startDate, i18n.language)}</b>
         </span>
@@ -370,8 +370,8 @@ const SessionsWidget = memo(function SessionsWidget({
       </div>
       {sessions.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-6">
-          <CalendarX size={32} className="rogym-text-secondary" />
-          <span className="text-sm rogym-text-secondary">{t('workout.schedule.noUpcoming')}</span>
+          <CalendarX size={32} className="text-fg-secondary" />
+          <span className="text-sm text-fg-secondary">{t('workout.schedule.noUpcoming')}</span>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -389,7 +389,7 @@ const SessionsWidget = memo(function SessionsWidget({
                 <div>
                   <p className="text-sm font-semibold text-white">{fmtDatetime(s.startTime, i18n.language)}</p>
                   {s.trainerName && (
-                    <p className="text-xs rogym-text-secondary">
+                    <p className="text-xs text-fg-secondary">
                       {t('dashboard.trainerPrefix')}: {s.trainerName}
                       {s.roomName ? ` · ${s.roomName}` : ''}
                     </p>
@@ -440,14 +440,14 @@ const WorkoutWidget = memo(function WorkoutWidget({
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-semibold text-white">{plan.name}</p>
-            <p className="text-xs rogym-text-secondary mt-0.5">{t('dashboard.subStatusLabel.active')}</p>
+            <p className="text-xs text-fg-secondary mt-0.5">{t('dashboard.subStatusLabel.active')}</p>
           </div>
         </div>
       ) : (
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ClipboardList size={16} className="rogym-text-secondary" />
-            <span className="text-sm rogym-text-secondary">{t('workout.myPlan.emptyTitle')}</span>
+            <ClipboardList size={16} className="text-fg-secondary" />
+            <span className="text-sm text-fg-secondary">{t('workout.myPlan.emptyTitle')}</span>
           </div>
         </div>
       )}
@@ -484,8 +484,8 @@ const FeedbackWidget = memo(function FeedbackWidget({
       </div>
       {feedbacks.length === 0 ? (
         <div className="flex items-center gap-2 py-2">
-          <MessageSquareOff size={16} className="rogym-text-secondary" />
-          <span className="text-sm rogym-text-secondary">{t('feedback.list.emptyNone')}</span>
+          <MessageSquareOff size={16} className="text-fg-secondary" />
+          <span className="text-sm text-fg-secondary">{t('feedback.list.emptyNone')}</span>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -503,7 +503,7 @@ const FeedbackWidget = memo(function FeedbackWidget({
                     {t('dashboard.feedbackStatusLabel.' + fb.status, fb.status)}
                   </Badge>
                 </div>
-                <p className="text-xs rogym-text-secondary line-clamp-1">{fb.content}</p>
+                <p className="text-xs text-fg-secondary line-clamp-1">{fb.content}</p>
               </div>
             </div>
           ))}

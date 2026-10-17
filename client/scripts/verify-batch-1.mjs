@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -9,25 +10,14 @@ const stylesDir = path.join(clientRoot, 'src', 'styles')
 
 const TARGET_CSS_FILES = [
   'globals.css',
-  'typography.css',
   'tokens.css',
-  'utilities.css',
   'reset.css',
-  'third-party.css',
-  'generated.css',
-  'components/auth.css',
-  'components/buttons.css',
-  'components/cards.css',
-  'components/checkout.css',
-  'components/date-picker.css',
-  'components/forms.css',
-  'components/layout.css',
-  'components/misc.css',
-  'components/notification.css',
-  'components/package-picker.css',
-  'components/sessions.css',
-  'components/sidebar.css',
-  'components/tables.css',
+  'theme.css',
+  'tokens/primitive.css',
+  'tokens/semantic.css',
+  'tokens/non-color.css',
+  'tokens/compat.css',
+  'tokens/shadcn.css',
 ]
 
 const NON_HEX_PATTERN = /rgba?\(|hsla?\(|color-mix\(/g
@@ -88,6 +78,7 @@ const indexExportsForm =
 console.log(`- Form.tsx exists: ${formExists ? 'YES' : 'NO'}`)
 console.log(`- Form.test.tsx exists: ${testExists ? 'YES' : 'NO'}`)
 console.log(`- ui/index.ts exports Form: ${indexExportsForm ? 'YES' : 'NO'}`)
+console.log(`- Đã kiểm tra thành công: ${filesChecked}/${TARGET_CSS_FILES.length} stylesheets CSS.`)
 
 if (formExists && testExists && indexExportsForm) {
   console.log('\n[INFO] Micro-Step 1.1 UI Primitive Component artifacts verified.')

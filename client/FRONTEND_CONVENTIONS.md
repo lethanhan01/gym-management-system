@@ -324,7 +324,7 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 ### Nhóm 2: Giao Diện, Design System & Tương Tác
 5. **Biểu Mẫu Nghiệp Vụ & Form Architecture:** [`docs/05-forms-and-validation.md`](./docs/05-forms-and-validation.md) — Bộ ba Primitive, Wizard Form, Dynamic useFieldArray & Async Zod.  
-6. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) — Tokens trung tính 100% HEX, Dark Mode chống FOUC, Container Queries `@container`.  
+6. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) | [**Hướng Dẫn Styles & Tokens** (`src/styles/README.md`)](./src/styles/README.md) — Tokens trung tính 100% HEX, Dark Mode chống FOUC, Container Queries `@container`, Bảng tra cứu Semantic Tokens 1-1.  
 7. **Semantic Design System & Token Architecture:** [`docs/08-semantic-design-system.md`](./docs/08-semantic-design-system.md) — Trụ cột S1-S4, CVA Multi-axis, Storybook Catalog & SEM-* Rules.  
 8. **Tiêu Chuẩn Trợ Năng & WCAG 2.2 AA:** [`docs/09-accessibility.md`](./docs/09-accessibility.md) — W3C WAI-ARIA APG, WCAG 2.2 AA, Widget Navigation & Reduced Motion.  
 

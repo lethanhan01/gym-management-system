@@ -156,7 +156,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
   const renderExerciseListContent = () => {
     if (loading && exercises.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
+        <div className="flex flex-col items-center justify-center py-8 text-center text-xs text-fg-subtle">
           <Loader2 className="mb-2 h-5 w-5 animate-spin text-[var(--rogym-teal)]" />
           <p>{t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })}</p>
         </div>
@@ -165,7 +165,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
 
     if (exercises.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center py-8 text-center text-xs rogym-text-dim">
+        <div className="flex flex-col items-center justify-center py-8 text-center text-xs text-fg-subtle">
           <Dumbbell className="mb-2 h-7 w-7 opacity-40" />
           <p>
             {t('plans.builder.exerciseModal.notFound', {
@@ -205,7 +205,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
                     loading="lazy"
                   />
                 ) : (
-                  <Dumbbell size={18} className="rogym-text-dim" />
+                  <Dumbbell size={18} className="text-fg-subtle" />
                 )}
               </div>
 
@@ -219,7 +219,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
                 >
                   {item.name}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] rogym-text-dim">
+                <p className="mt-0.5 truncate text-[11px] text-fg-subtle">
                   <span>{item.targetMuscle?.name ?? item.bodyPart?.name ?? '—'}</span>
                   {item.equipment?.name && <span> · {item.equipment.name}</span>}
                 </p>
@@ -315,7 +315,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
       />
 
       {/* Result Count Info */}
-      <div className="flex items-center justify-between px-1 text-xs rogym-text-dim">
+      <div className="flex items-center justify-between px-1 text-xs text-fg-subtle">
         <span>
           {loading
             ? t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })
@@ -366,7 +366,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
             </div>
           ) : (
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10">
-              <Dumbbell size={24} className="rogym-text-dim" />
+              <Dumbbell size={24} className="text-fg-subtle" />
             </div>
           )}
 
@@ -377,7 +377,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
                 {t('plans.builder.exerciseModal.selected', { defaultValue: 'Đã chọn' })}
               </span>
             </div>
-            <p className="text-[11px] rogym-text-dim">
+            <p className="text-[11px] text-fg-subtle">
               {selectedExercise.targetMuscle?.name ?? '—'} ·{' '}
               {selectedExercise.bodyPart?.name ?? '—'} ·{' '}
               {selectedExercise.equipment?.name ?? t('workout.exercises.equipmentNone', { defaultValue: 'Không thiết bị' })}

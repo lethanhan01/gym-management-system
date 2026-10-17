@@ -4,18 +4,13 @@
 @import "./tokens.css";
 @import "./theme.css";
 @import "./reset.css";
-@import "./typography.css";
-@import "./utilities.css";
 
 /*
  * Button sweep animation contract
  * Unlayered CSS so it takes natural precedence over layered styles
  */
 button:not(.rogym-text-link):not([data-no-sweep]),
-.rogym-btn,
-.rogym-sweep,
-.btn-primary,
-.btn-secondary {
+.rogym-sweep {
   --rogym-button-sweep: var(--color-line-strong);
   background-image:
     linear-gradient(
@@ -46,23 +41,14 @@ button:not(.rogym-text-link):not([data-no-sweep]),
 @media (hover: hover) and (pointer: fine) {
   button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):hover,
   button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):focus-visible,
-  .rogym-btn:not(:disabled):not([aria-disabled="true"]):hover,
-  .rogym-btn:not(:disabled):not([aria-disabled="true"]):focus-visible,
   .rogym-sweep:not(:disabled):not([aria-disabled="true"]):hover,
-  .rogym-sweep:not(:disabled):not([aria-disabled="true"]):focus-visible,
-  .btn-primary:not(:disabled):not([aria-disabled="true"]):hover,
-  .btn-primary:not(:disabled):not([aria-disabled="true"]):focus-visible,
-  .btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
-  .btn-secondary:not(:disabled):not([aria-disabled="true"]):focus-visible {
+  .rogym-sweep:not(:disabled):not([aria-disabled="true"]):focus-visible {
     background-position: 0 0;
   }
 }
 
 button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):active,
-.rogym-btn:not(:disabled):not([aria-disabled="true"]):active,
-.rogym-sweep:not(:disabled):not([aria-disabled="true"]):active,
-.btn-primary:not(:disabled):not([aria-disabled="true"]):active,
-.btn-secondary:not(:disabled):not([aria-disabled="true"]):active {
+.rogym-sweep:not(:disabled):not([aria-disabled="true"]):active {
   transform: scale(0.98);
 }
 
@@ -160,8 +146,7 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
     font-weight: 500;
   }
 
-  .rogym-input,
-  .input-base {
+  .rogym-input {
     display: block;
     width: 100%;
     min-height: 44px; /* WCAG 2.1 AA touch target */
@@ -178,32 +163,36 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
       box-shadow 200ms ease;
   }
 
-  .rogym-input::placeholder,
-  .input-base::placeholder {
+  .rogym-input::placeholder {
     color: var(--color-fg-disabled);
   }
 
   .rogym-input:focus,
-  .rogym-input:focus-visible,
-  .input-base:focus,
-  .input-base:focus-visible {
+  .rogym-input:focus-visible {
     outline: none;
     border-color: var(--color-line-accent-hover);
     background: var(--color-action-accent-soft);
     box-shadow: 0 0 0 3px var(--color-line-accent-subtle);
   }
 
-  .rogym-input:disabled,
-  .input-base:disabled {
+  .rogym-input:disabled {
     cursor: not-allowed;
     opacity: 0.55;
   }
 
   @media (max-width: 767px) {
-    .rogym-input,
-    .input-base {
+    .rogym-input {
       font-size: 16px;
     }
+  }
+
+  /* Eyebrow badge / Section subtitle (Chuyển từ typography.css) */
+  .rogym-eyebrow {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
 
   /* Marquee */
@@ -620,5 +609,17 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
       text-overflow: ellipsis;
       text-align: center;
     }
+  }
+}
+
+@layer utilities {
+  /* Utility ẩn thanh cuộn nhưng vẫn cho phép cuộn nội dung qua gesture/touch/wheel (Zero Layout Shift - Chuyển từ utilities.css) */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, WebKit */
   }
 }

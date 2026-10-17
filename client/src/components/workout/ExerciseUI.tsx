@@ -62,7 +62,7 @@ export const ExerciseCard = memo(function ExerciseCard({
         className={activeMediaSrc ? 'bg-white' : undefined}
       >
         {!activeMediaSrc && (
-          <div className="flex h-full items-center justify-center rogym-text-dim">
+          <div className="flex h-full items-center justify-center text-fg-subtle">
             <ImageIcon size={32} />
           </div>
         )}
@@ -74,7 +74,7 @@ export const ExerciseCard = memo(function ExerciseCard({
             <CardTitle size="md" as="h2" className="truncate">
               {exercise.name}
             </CardTitle>
-            <p className="mt-1 truncate text-xs uppercase tracking-wider rogym-text-dim">
+            <p className="mt-1 truncate text-xs uppercase tracking-wider text-fg-subtle">
               {exercise.targetMuscle?.name ?? '—'}
             </p>
           </div>
@@ -89,11 +89,11 @@ export const ExerciseCard = memo(function ExerciseCard({
 
         <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/5 pt-3 text-xs">
           <div>
-            <span className="rogym-text-dim">{t('workout.exercises.fieldBodyPart', 'Body Part')}</span>
+            <span className="text-fg-subtle">{t('workout.exercises.fieldBodyPart', 'Body Part')}</span>
             <div className="mt-0.5 truncate text-white">{exercise.bodyPart?.name ?? '—'}</div>
           </div>
           <div>
-            <span className="rogym-text-dim">{t('workout.exercises.fieldEquipment', 'Equipment')}</span>
+            <span className="text-fg-subtle">{t('workout.exercises.fieldEquipment', 'Equipment')}</span>
             <div className="mt-0.5 truncate text-white">{exercise.equipment?.name ?? t('workout.exercises.equipmentNone', 'None')}</div>
           </div>
         </div>

@@ -26,6 +26,7 @@ import {
   TrainerSkeleton,
 } from '@/components/TrainerUI'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
+import type { TrainingSession } from '@/services/training-session.service'
 
 function startOfWeekVN(value: Date) {
   const vnDateStr = toDateInput(value)
@@ -36,6 +37,108 @@ function startOfWeekVN(value: Date) {
 }
 
 const LIST_PAGE_SIZE = 12
+
+interface CalendarGridViewProps {
+  loading: boolean
+  error: string | null
+  onRetry: () => void
+  days: Date[]
+  view: 'week' | 'day'
+  todayStr: string
+  sessionsByDay: Map<string, TrainingSession[]>
+  onSelectSession: (id: string) => void
+}
+
+function CalendarGridView({
+  loading,
+  error,
+  onRetry,
+  days,
+  view,
+  todayStr,
+  sessionsByDay,
+  onSelectSession,
+}: CalendarGridViewProps) {
+  const { t } = useTranslation('trainer')
+  if (loading) {
+    return <TrainerSkeleton rows={5} />
+  }
+  if (error) {
+    return <TrainerErrorState message={error} onRetry={onRetry} />
+  }
+
+  return (
+    <div className={`grid gap-3 ${view === 'week' ? 'lg:grid-cols-7' : ''}`}>
+      {days.map((day) => {
+        const dayKey = toDateInput(day)
+        const isToday = dayKey === todayStr
+        const daySessions = sessionsByDay.get(dayKey) ?? []
+
+        return (
+          <section
+            key={day.toISOString()}
+            className={`rogym-card rogym-card--compact min-h-52 p-3 ${isToday ? 'outline-2 outline-line-focus -outline-offset-2' : ''}`}
+          >
+            <div
+              className={`border-b pb-3 text-sm font-semibold ${
+                isToday
+                  ? 'border-b-line-accent-subtle text-action-accent'
+                  : 'border-line-subtle text-fg-primary'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span>{formatDate(day)}</span>
+                {isToday && (
+                  <span
+                    className="inline-flex items-center rounded-full bg-action-accent text-status-success-on-solid px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase whitespace-nowrap"
+                    aria-label={t('sessions.calendar.today')}
+                  >
+                    Today
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-3 space-y-2">
+              {daySessions.map((session) => (
+                <Button
+                  variant="plain"
+                  key={session.sessionId}
+                  type="button"
+                  onClick={() => onSelectSession(session.sessionId)}
+                  className={`block w-full rounded-xl p-3 text-left transition-colors ${
+                    toDateInput(session.startTime) === todayStr
+                      ? 'border border-line-accent-subtle bg-action-accent-soft'
+                      : 'bg-status-success-bg text-action-primary hover:bg-action-accent-soft'
+                  }`}
+                >
+                  <span className="text-xs font-semibold text-action-accent">
+                    {formatTime(session.startTime)}
+                  </span>
+                  <div className="mt-1 truncate text-sm font-medium text-fg-primary">
+                    {session.memberName}
+                  </div>
+                  <div className="mt-1 truncate text-xs text-fg-muted">
+                    {session.roomName ?? t('sessions.calendar.noRoom')}
+                  </div>
+                  <div className="mt-2">
+                    <SessionStatusBadge status={session.status} />
+                  </div>
+                </Button>
+              ))}
+
+              {daySessions.length === 0 && (
+                <p className="py-6 text-center text-xs text-fg-muted">
+                  {t('sessions.calendar.noSession')}
+                </p>
+              )}
+            </div>
+          </section>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function TrainerSessionsPage() {
   const { t } = useTranslation('trainer')
@@ -213,78 +316,16 @@ export default function TrainerSessionsPage() {
       </div>
 
       {/* Calendar grid */}
-      {calLoading ? (
-        <TrainerSkeleton rows={5} />
-      ) : calError ? (
-        <TrainerErrorState message={calError} onRetry={calReload} />
-      ) : (
-        <div className={`grid gap-3 ${calView === 'week' ? 'lg:grid-cols-7' : ''}`}>
-          {calDays.map((day) => {
-            const dayKey = toDateInput(day)
-            const isToday = dayKey === todayStr
-            const daySessions = sessionsByDay.get(dayKey) ?? []
-
-            return (
-              <section
-                key={day.toISOString()}
-                className={`rogym-card rogym-card--compact min-h-52 p-3 ${isToday ? 'outline-2 outline-line-focus -outline-offset-2' : ''}`}
-              >
-                <div
-                  className={`border-b pb-3 text-sm font-semibold ${
-                    isToday
-                      ? 'border-b-line-accent-subtle text-action-accent'
-                      : 'border-line-subtle text-fg-primary'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span>{formatDate(day)}</span>
-                    {isToday && (
-                      <span className="inline-flex items-center rounded-full bg-action-accent text-status-success-on-solid px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase whitespace-nowrap" aria-label={t('sessions.calendar.today')}>
-                        Today
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-3 space-y-2">
-                  {daySessions.map((session) => (
-                    <Button
-                      variant="plain"
-                      key={session.sessionId}
-                      type="button"
-                      onClick={() => setOpenedId(session.sessionId)}
-                      className={`block w-full rounded-xl p-3 text-left transition-colors ${
-                        toDateInput(session.startTime) === todayStr
-                          ? 'border border-line-accent-subtle bg-action-accent-soft'
-                          : 'bg-status-success-bg text-action-primary hover:bg-action-accent-soft'
-                      }`}
-                    >
-                      <span className="text-xs font-semibold text-action-accent">
-                        {formatTime(session.startTime)}
-                      </span>
-                      <div className="mt-1 truncate text-sm font-medium text-fg-primary">
-                        {session.memberName}
-                      </div>
-                      <div className="mt-1 truncate text-xs text-fg-muted">
-                        {session.roomName ?? t('sessions.calendar.noRoom')}
-                      </div>
-                      <div className="mt-2">
-                        <SessionStatusBadge status={session.status} />
-                      </div>
-                    </Button>
-                  ))}
-
-                  {daySessions.length === 0 && (
-                    <p className="py-6 text-center text-xs text-fg-muted">
-                      {t('sessions.calendar.noSession')}
-                    </p>
-                  )}
-                </div>
-              </section>
-            )
-          })}
-        </div>
-      )}
+      <CalendarGridView
+        loading={calLoading}
+        error={calError}
+        onRetry={calReload}
+        days={calDays}
+        view={calView}
+        todayStr={todayStr}
+        sessionsByDay={sessionsByDay}
+        onSelectSession={setOpenedId}
+      />
 
       {/* List section */}
       <section className="rogym-card rogym-card--compact p-5 space-y-4">
@@ -442,8 +483,8 @@ export default function TrainerSessionsPage() {
           sessionId={openedId}
           onClose={() => setOpenedId(null)}
           onUpdate={() => {
-            calReload()
-            listReload()
+            void calReload()
+            void listReload()
           }}
         />
       )}

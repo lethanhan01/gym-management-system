@@ -184,6 +184,101 @@ export default function OwnerDashboardPage() {
       .finally(() => setLoading(false))
   }, [tCommon])
 
+  let content: ReactNode
+  if (loading) {
+    content = <OwnerSkeleton rows={6} />
+  } else if (error) {
+    content = <OwnerErrorState message={error} />
+  } else {
+    content = (
+      <>
+        {/* KPI Cards — 1 cột mobile, 2 cột sm, 4 cột lg */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+          <OwnerStatCard
+            icon={<Users size={20} />}
+            label={t('dashboard.totalMembers')}
+            value={memberTotal}
+            hint={t('dashboard.membersInSystem')}
+            tone="accent"
+            to="/staff/members"
+          />
+          <OwnerStatCard
+            icon={<Package size={20} />}
+            label={t('dashboard.activePackages')}
+            value={totalPackages}
+            hint={t('dashboard.activePackagesInSystem')}
+            to="/owner/packages"
+          />
+          <OwnerStatCard
+            icon={<MessageSquare size={20} />}
+            label={t('dashboard.feedbackPending')}
+            value={openFeedbackCount}
+            hint={
+              openFeedbackCount > 0 ? t('dashboard.needsAttention') : t('dashboard.allHandled')
+            }
+            tone={openFeedbackCount > 0 ? 'accent' : 'neutral'}
+            to="/owner/feedback"
+          />
+          <OwnerStatCard
+            icon={<Wrench size={20} />}
+            label={t('dashboard.equipmentBrokenRepairing')}
+            value={equipmentBroken + equipmentRepairing}
+            hint={
+              equipmentBroken + equipmentRepairing > 0
+                ? t('dashboard.equipmentAlertDetails', {
+                    broken: equipmentBroken,
+                    repairing: equipmentRepairing,
+                  })
+                : t('dashboard.allEquipmentOk')
+            }
+            tone={equipmentBroken + equipmentRepairing > 0 ? 'accent' : 'neutral'}
+            to="/owner/equipment"
+          />
+        </div>
+
+        {/* Equipment Alert */}
+        {(equipmentBroken > 0 || equipmentRepairing > 0) && (
+          <EquipmentAlert
+            equipmentBroken={equipmentBroken}
+            equipmentRepairing={equipmentRepairing}
+          />
+        )}
+
+        {/* Bottom 2-col grid */}
+        <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+          {/* Member summary */}
+          <MemberPackageSummary memberTotal={memberTotal} totalPackages={totalPackages} />
+
+          {/* Open feedback */}
+          <section className="rogym-card rogym-card--compact p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-content-primary">{t('dashboard.pendingFeedback')}</h2>
+              <Link className="text-sm font-medium text-brand-secondary hover:underline" to="/owner/feedback">
+                {t('dashboard.allFeedback')}
+              </Link>
+            </div>
+            {openFeedbacks.length === 0 ? (
+              <OwnerEmptyState title={t('dashboard.noNewFeedback')} />
+            ) : (
+              <div className="space-y-2">
+                {openFeedbacks.map((fb) => (
+                  <OpenFeedbackItem key={fb.feedbackId} feedback={fb} />
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Quick Actions — 1 cột mobile, 2 cột sm, 4 cột lg */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+          {QUICK_LINKS.map((link) => (
+            <QuickLink key={link.to} {...link} />
+          ))}
+        </section>
+      </>
+    )
+  }
+
   return (
     <OwnerPage>
       <OwnerPageHeader
@@ -193,97 +288,7 @@ export default function OwnerDashboardPage() {
         actions={<OwnerReportAction />}
       />
 
-      {loading ? (
-        <OwnerSkeleton rows={6} />
-      ) : error ? (
-        <OwnerErrorState message={error} />
-      ) : (
-        <>
-          {/* KPI Cards — 1 cột mobile, 2 cột sm, 4 cột lg */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-            <OwnerStatCard
-              icon={<Users size={20} />}
-              label={t('dashboard.totalMembers')}
-              value={memberTotal}
-              hint={t('dashboard.membersInSystem')}
-              accent
-              to="/staff/members"
-            />
-            <OwnerStatCard
-              icon={<Package size={20} />}
-              label={t('dashboard.activePackages')}
-              value={totalPackages}
-              hint={t('dashboard.activePackagesInSystem')}
-              to="/owner/packages"
-            />
-            <OwnerStatCard
-              icon={<MessageSquare size={20} />}
-              label={t('dashboard.feedbackPending')}
-              value={openFeedbackCount}
-              hint={
-                openFeedbackCount > 0 ? t('dashboard.needsAttention') : t('dashboard.allHandled')
-              }
-              accent={openFeedbackCount > 0}
-              to="/owner/feedback"
-            />
-            <OwnerStatCard
-              icon={<Wrench size={20} />}
-              label={t('dashboard.equipmentBrokenRepairing')}
-              value={equipmentBroken + equipmentRepairing}
-              hint={
-                equipmentBroken + equipmentRepairing > 0
-                  ? t('dashboard.equipmentAlertDetails', {
-                      broken: equipmentBroken,
-                      repairing: equipmentRepairing,
-                    })
-                  : t('dashboard.allEquipmentOk')
-              }
-              accent={equipmentBroken + equipmentRepairing > 0}
-              to="/owner/equipment"
-            />
-          </div>
-
-          {/* Equipment Alert */}
-          {(equipmentBroken > 0 || equipmentRepairing > 0) && (
-            <EquipmentAlert
-              equipmentBroken={equipmentBroken}
-              equipmentRepairing={equipmentRepairing}
-            />
-          )}
-
-          {/* Bottom 2-col grid */}
-          <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
-            {/* Member summary */}
-            <MemberPackageSummary memberTotal={memberTotal} totalPackages={totalPackages} />
-
-            {/* Open feedback */}
-            <section className="rogym-card rogym-card--compact p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-content-primary">{t('dashboard.pendingFeedback')}</h2>
-                <Link className="text-sm font-medium text-brand-secondary hover:underline" to="/owner/feedback">
-                  {t('dashboard.allFeedback')}
-                </Link>
-              </div>
-              {openFeedbacks.length === 0 ? (
-                <OwnerEmptyState title={t('dashboard.noNewFeedback')} />
-              ) : (
-                <div className="space-y-2">
-                  {openFeedbacks.map((fb) => (
-                    <OpenFeedbackItem key={fb.feedbackId} feedback={fb} />
-                  ))}
-                </div>
-              )}
-            </section>
-          </div>
-
-          {/* Quick Actions — 1 cột mobile, 2 cột sm, 4 cột lg */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-            {QUICK_LINKS.map((link) => (
-              <QuickLink key={link.to} {...link} />
-            ))}
-          </section>
-        </>
-      )}
+      {content}
     </OwnerPage>
   )
 }

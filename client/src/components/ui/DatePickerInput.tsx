@@ -289,15 +289,15 @@ export function DatePickerInput({
               day: cn(
                 'h-8 w-8 p-0 font-normal rounded-lg',
                 'text-fg-secondary',
-                'hover:bg-[var(--rogym-green)] hover:rogym-text-green-dark',
+                'hover:bg-action-primary hover:text-action-primary-fg',
                 'transition-colors'
               ),
               day_selected: cn(
-                'bg-action-primary rogym-text-green-dark',
+                'bg-action-primary text-action-primary-fg',
                 'font-semibold',
-                'hover:bg-[var(--rogym-green-hover)]'
+                'hover:bg-action-primary-hover'
               ),
-              day_today: 'border border-action-accent rogym-text-accent font-semibold',
+              day_today: 'border border-action-accent text-accent font-semibold',
               day_outside: 'text-white/20',
               day_disabled: 'text-white/15 cursor-not-allowed',
               day_hidden: 'invisible',

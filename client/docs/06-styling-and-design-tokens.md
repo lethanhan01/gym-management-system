@@ -1,7 +1,7 @@
 # Chuyên Đề 06: Styling, Design Tokens 100% HEX, Brand Namespacing & Theming Kiến Trúc Doanh Nghiệp
 
 > **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
-> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
+> **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md) | [**Bản Đồ Styles & Tokens** (`src/styles/README.md`)](../src/styles/README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [W3C CSS Containment Module Level 3 (Container Queries)](https://www.w3.org/TR/css-contain-3/)  

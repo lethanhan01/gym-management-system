@@ -19,7 +19,7 @@ export function LazyEmojiPicker({ onEmojiClick }: Readonly<LazyEmojiPickerProps>
       fallback={
         <output
           aria-label="Loading emoji picker"
-          className="flex h-[340px] w-[280px] sm:w-[320px] items-center justify-center rounded-2xl bg-[var(--rogym-bg-card)] border border-white/10 text-white shadow-2xl"
+          className="flex h-[340px] w-[280px] sm:w-[320px] items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl"
         >
           <Loader2 className="h-6 w-6 animate-spin text-[var(--rogym-teal)]" />
         </output>

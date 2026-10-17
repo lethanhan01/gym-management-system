@@ -6,14 +6,13 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../..')
-const tokensPairsFilePath = path.join(clientRoot, 'src', 'styles', 'tokens', 'contrast-pairs.json')
-const legacyPairsFilePath = path.join(clientRoot, 'src', 'styles', 'contrast-pairs.json')
-const pairsFilePath = fs.existsSync(tokensPairsFilePath) ? tokensPairsFilePath : legacyPairsFilePath
+const pairsFilePath = path.join(clientRoot, 'src', 'styles', 'tokens', 'contrast-pairs.json')
 
 // ANSI Color Helpers
 export const c = {

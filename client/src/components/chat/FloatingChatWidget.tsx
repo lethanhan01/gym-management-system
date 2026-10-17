@@ -70,7 +70,7 @@ function ChatWidgetHeaderInfo({
           <h3 className="text-sm font-semibold text-white truncate">
             {currentConversation.participant?.fullName || t('student', 'Học viên')}
           </h3>
-          <p className="text-[11px] text-[var(--rogym-text-dim)] truncate">
+          <p className="text-[11px] text-fg-subtle truncate">
             {t('student', 'Học viên')}
           </p>
         </div>
@@ -175,13 +175,13 @@ function TrainerConversationList({
                   {conv.participant?.fullName || t('student', 'Học viên')}
                 </h4>
                 {timeAgo && (
-                  <span className="text-[10px] text-[var(--rogym-text-dim)] shrink-0">
+                  <span className="text-[10px] text-fg-subtle shrink-0">
                     {timeAgo}
                   </span>
                 )}
               </div>
               <div className="flex items-center justify-between gap-1 mt-0.5">
-                <p className="text-[11px] text-[var(--rogym-text-secondary)] truncate">
+                <p className="text-[11px] text-fg-secondary truncate">
                   {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
                 </p>
                 {conv.unreadCount > 0 && (
@@ -293,7 +293,7 @@ export function FloatingChatWidget() {
               size="lg"
               data-no-sweep
               onClick={toggleFloating}
-              className="flex h-14 w-14 items-center justify-center rounded-full focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)] ring-offset-2 ring-offset-[var(--rogym-bg-base)] p-0 border-0"
+              className="flex h-14 w-14 items-center justify-center rounded-full focus:outline-hidden focus:ring-2 focus:ring-[var(--rogym-teal)] ring-offset-2 ring-offset-surface-base p-0 border-0"
               style={{
                 backgroundColor: 'var(--rogym-teal)',
                 color: 'var(--rogym-green-dark)',
@@ -312,7 +312,7 @@ export function FloatingChatWidget() {
             {unreadTotal > 0 && (
               <span
                 data-testid="chat-widget-unread-badge"
-                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-error-solid border-2 border-[var(--rogym-bg-base)] px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
+                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-error-solid border-2 border-surface-base px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
                 aria-hidden="true"
               >
                 {unreadTotal > 99 ? '99+' : unreadTotal}
@@ -326,10 +326,10 @@ export function FloatingChatWidget() {
       {isFloatingOpen && (
         <div
           data-testid="floating-chat-card"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-[500px] sm:h-[520px] max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)] backdrop-blur-2xl animate-in zoom-in-95 duration-200"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-[500px] sm:h-[520px] max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-surface-card shadow-[var(--rogym-shadow-glass)] backdrop-blur-2xl animate-in zoom-in-95 duration-200"
         >
           {/* Header Popup */}
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-[var(--rogym-bg-card)]/90 backdrop-blur-md">
+          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-surface-card/90 backdrop-blur-md">
             {/* Phía Trainer: Nút quay lại danh sách học viên */}
             {isTrainer && !isTrainerListView && (
               <Button
@@ -339,7 +339,7 @@ export function FloatingChatWidget() {
                   setIsTrainerListView(true)
                   void setActiveConversation(null)
                 }}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-white"
                 aria-label={t('studentList', 'Danh sách học viên')}
               >
                 <ArrowLeft size={16} />
@@ -364,7 +364,7 @@ export function FloatingChatWidget() {
                 size="sm"
                 onClick={handleExpandToFullPage}
                 title={t('fullscreen', 'Mở toàn màn hình')}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-white"
                 aria-label={t('fullscreen', 'Mở toàn màn hình')}
               >
                 <Maximize2 size={15} />
@@ -374,7 +374,7 @@ export function FloatingChatWidget() {
                 size="sm"
                 onClick={closeFloating}
                 title={t('close', 'Đóng')}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-white"
                 aria-label={t('close', 'Đóng')}
               >
                 <X size={16} />
@@ -406,7 +406,7 @@ export function FloatingChatWidget() {
                       }
                     />
                     {currentConversation.status === 'active' && (
-                      <div className="p-2 border-t border-white/5 bg-[var(--rogym-bg-card)]">
+                      <div className="p-2 border-t border-white/5 bg-surface-card">
                         <ChatInput
                           conversationId={currentConversation.conversationId}
                           isUploading={isUploading}
@@ -479,7 +479,7 @@ export function FloatingChatWidget() {
                       }
                     />
                     {currentConversation.status === 'active' && (
-                      <div className="p-2 border-t border-white/5 bg-[var(--rogym-bg-card)]">
+                      <div className="p-2 border-t border-white/5 bg-surface-card">
                         <ChatInput
                           conversationId={currentConversation.conversationId}
                           isUploading={isUploading}

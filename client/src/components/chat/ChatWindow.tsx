@@ -243,7 +243,7 @@ export function ChatWindow({
             {/* Phân cách ngày */}
             {group.dateKey !== 'unknown' && (
               <div className="flex items-center justify-center my-4">
-                <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-[var(--rogym-text-secondary)] shadow-xs">
+                <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-fg-secondary shadow-xs">
                   {formatDateSeparator(group.dateKey)}
                 </span>
               </div>
@@ -288,7 +288,7 @@ export function ChatWindow({
                             type="button"
                             variant="icon"
                             size="compact"
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0 border-0"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0 border-0"
                             aria-label={t('messageOptions', 'Tùy chọn tin nhắn')}
                           >
                             <MoreVertical size={16} />
@@ -314,7 +314,7 @@ export function ChatWindow({
                       'relative max-w-[78%] sm:max-w-[70%] rounded-2xl p-3 shadow-md transition-all',
                       isMine
                         ? 'bg-[var(--rogym-green)]/15 border border-[var(--rogym-teal)]/30 text-white rounded-br-xs'
-                        : 'bg-[var(--rogym-bg-card)] border border-white/5 text-white/95 rounded-bl-xs'
+                        : 'bg-surface-card border border-white/5 text-white/95 rounded-bl-xs'
                     )}
                   >
                     {/* Hiển thị tên người gửi nếu là tin đối phương */}
@@ -359,7 +359,7 @@ export function ChatWindow({
                     <div
                       className={cn(
                         'mt-1.5 flex items-center gap-1.5 text-[10px]',
-                        isMine ? 'justify-end text-[var(--rogym-text-secondary)]' : 'text-[var(--rogym-text-dim)]'
+                        isMine ? 'justify-end text-fg-secondary' : 'text-fg-subtle'
                       )}
                     >
                       <span>{timeStr}</span>
@@ -401,15 +401,15 @@ export function ChatWindow({
 
         {/* Chỉ báo Typing Indicator */}
         {activeTypers.length > 0 && (
-          <div className="flex items-center gap-2 text-xs text-[var(--rogym-text-secondary)] pl-2 pt-1 animate-fade-in">
+          <div className="flex items-center gap-2 text-xs text-fg-secondary pl-2 pt-1 animate-fade-in">
             <Avatar
               name={activeTypers[0].fullName}
               size="xs"
               className="shrink-0"
             />
-            <div className="flex items-center gap-1.5 rounded-2xl bg-[var(--rogym-bg-card)] border border-white/5 py-2 px-3">
+            <div className="flex items-center gap-1.5 rounded-2xl bg-surface-card border border-white/5 py-2 px-3">
               <span className="font-medium text-white/80">{activeTypers[0].fullName}</span>
-              <span className="text-[var(--rogym-text-dim)]">{t('someoneTyping', 'đang nhập...')}</span>
+              <span className="text-fg-subtle">{t('someoneTyping', 'đang nhập...')}</span>
               <span className="flex gap-1 items-center ml-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--rogym-teal)] animate-bounce [animation-delay:-0.3s]" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--rogym-teal)] animate-bounce [animation-delay:-0.15s]" />

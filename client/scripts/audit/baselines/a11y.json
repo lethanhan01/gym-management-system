@@ -11,16 +11,7 @@
   "src/pages/member/workout/WorkoutSessionPage.tsx": {
     "A11Y_OUTLINE_NONE": 2
   },
-  "src/styles/components/checkout.css": {
+  "src/styles/globals.css": {
     "A11Y_OUTLINE_NONE": 1
-  },
-  "src/styles/components/forms.css": {
-    "A11Y_OUTLINE_NONE": 3
-  },
-  "src/styles/components/misc.css": {
-    "A11Y_REDUCED_MOTION": 1
-  },
-  "src/styles/components/package-picker.css": {
-    "A11Y_REDUCED_MOTION": 1
   }
 }

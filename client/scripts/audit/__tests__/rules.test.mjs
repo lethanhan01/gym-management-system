@@ -6,12 +6,11 @@ import { fileURLToPath } from 'node:url'
 import { ALL_RULES, ruleDomainMap } from '../cli.mjs'
 import { maskFileContent } from '../lib/mask.mjs'
 import { parseExemptions } from '../lib/exemptions.mjs'
-import { DOMAINS, loadBaselines, saveBaselines } from '../lib/baseline.mjs'
+import { DOMAINS, loadBaselines } from '../lib/baseline.mjs'
 import {
   getContrastRatio,
   hexToRgba,
   alphaComposite,
-  getRelativeLuminance,
   evaluateContrastPairs,
 } from '../contrast-check.mjs'
 
@@ -20,9 +19,9 @@ const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../../..')
 
 describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () => {
-  it('registers all 33 rules without duplicate IDs and adheres to domain boundaries', () => {
+  it('registers all 34 rules without duplicate IDs and adheres to domain boundaries', () => {
     const ruleKeys = Object.keys(ALL_RULES)
-    expect(ruleKeys.length).toBe(33)
+    expect(ruleKeys.length).toBe(34)
 
     // Check uniqueness of rule IDs
     const uniqueIds = new Set(ruleKeys)
@@ -226,6 +225,21 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         expect(rule.checkLine('<div className="bg-[#0f1c16]" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
         expect(rule.checkLine('<div style={{ color: "#06c384" }} />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
         expect(rule.checkLine('<svg fill="#ffffff" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+      })
+    })
+
+    describe('NO_ARBITRARY_CLASSES_OR_TOKENS', () => {
+      const rule = ALL_RULES.NO_ARBITRARY_CLASSES_OR_TOKENS
+
+      it('PASS: semantic token classes', () => {
+        expect(rule.checkLine('<p className="text-fg-secondary text-sm">Hello</p>', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+        expect(rule.checkLine('<div className="text-fg-subtle bg-surface-card" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+      })
+
+      it('FAIL: dissolved legacy classes', () => {
+        expect(rule.checkLine('<p className="rogym-text-secondary">Text</p>', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+        expect(rule.checkLine('<span className="rogym-text-dim">Text</span>', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+        expect(rule.checkLine('<div className="rogym-bg-card">Card</div>', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
       })
     })
 
@@ -612,8 +626,8 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         expect(brandOnDark).toBeGreaterThanOrEqual(7.0)
       })
 
-      it('evaluateContrastPairs passes 100% on contrast-pairs.json', () => {
-        const matrixPath = path.join(clientRoot, 'src/styles/contrast-pairs.json')
+      it('evaluateContrastPairs passes 100% on tokens/contrast-pairs.json', () => {
+        const matrixPath = path.join(clientRoot, 'src/styles/tokens/contrast-pairs.json')
         expect(fs.existsSync(matrixPath)).toBe(true)
         const data = JSON.parse(fs.readFileSync(matrixPath, 'utf-8'))
         const { passCount, failCount } = evaluateContrastPairs(data.pairs)

@@ -227,5 +227,20 @@ export const rules = {
     },
     message: 'Gán biến thể màu thủ công dark:... thay vì chuyển đổi đối xứng qua CSS variables',
   },
+
+  NO_ARBITRARY_CLASSES_OR_TOKENS: {
+    id: 'NO_ARBITRARY_CLASSES_OR_TOKENS',
+    domain: 'css-tokens',
+    canonicalId: 'SEM-TOKEN-012',
+    docRef: 'SEM-TOKEN-012',
+    severity: 'ERROR',
+    description: 'Cấm sử dụng class CSS legacy đã giải thể (rogym-text-*, rogym-bg-*, rogym-display, rogym-logo, rogym-body, rogym-muted, rogym-section-title, rogym-brand-text).',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_ARBITRARY_CLASSES_OR_TOKENS')) return false
+      return /\brogym-(?:text-(?:primary|secondary|muted|accent|dim|faint|green|green-dark|base)|bg-(?:base|card)|display|logo|body|muted|section-title|brand-text)\b/.test(line)
+    },
+    message: 'Sử dụng class CSS tùy tiện hoặc class legacy đã bị giải thể. Bắt buộc dùng Semantic Tokens (bg-surface-*, text-fg-*, border-line-*, bg-action-*, status-*) hoặc Primitive Components đã được phê duyệt.',
+  },
 }
 

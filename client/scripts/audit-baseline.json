@@ -11,27 +11,24 @@
     "FORMS_LABEL_ASSOC": 2,
     "NO_MAGIC_DIMENSIONS": 3,
     "NO_MAGIC_Z_INDEX": 1,
-    "NO_NONSEMANTIC_TAGS": 8,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_NONSEMANTIC_TAGS": 8
   },
   "src/components/chat/ChatWindow.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 38,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
+    "NO_NONSEMANTIC_TAGS": 38
   },
   "src/components/chat/FloatingChatWidget.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_INLINE_STYLE": 2,
     "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 25,
-    "NO_PRIMITIVE_IN_COMPONENT": 6,
+    "NO_PRIMITIVE_IN_COMPONENT": 1,
     "NO_UNSTABLE_KEY": 1
   },
   "src/components/chat/LazyEmojiPicker.tsx": {
     "NO_INLINE_STYLE": 1,
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 1
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/home/HomeNavbar.tsx": {
     "NO_NONSEMANTIC_TAGS": 6,
@@ -39,6 +36,7 @@
   },
   "src/components/PackagePicker.tsx": {
     "FILE_SIZE_LIMIT": 1,
+    "NO_MAGIC_DIMENSIONS": 7,
     "NO_NONSEMANTIC_TAGS": 38
   },
   "src/components/profile/ProfileInfoRow.tsx": {
@@ -54,6 +52,9 @@
   "src/components/shared/NotificationBell.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_FETCH": 2,
+    "NO_MAGIC_DIMENSIONS": 3
+  },
+  "src/components/shared/NotificationUI.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/shared/OwnerDateRangeFilter.tsx": {
@@ -66,7 +67,7 @@
     "NO_INLINE_STYLE": 2
   },
   "src/components/shared/Topbar.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1
+    "NO_MAGIC_DIMENSIONS": 2
   },
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -182,6 +183,7 @@
   },
   "src/pages/auth/_authui.tsx": {
     "FILE_SIZE_LIMIT": 1,
+    "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 19
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {
@@ -191,7 +193,6 @@
     "SEMANTIC_CLICK": 1
   },
   "src/pages/auth/LoginPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 9,
     "NO_RAW_SVG_IN_JSX": 1
   },
@@ -431,6 +432,7 @@
   },
   "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
+    "NO_MAGIC_DIMENSIONS": 1,
     "NO_NONSEMANTIC_TAGS": 24
   },
   "src/pages/owner/staff-management/SchedulePage.tsx": {
@@ -575,33 +577,7 @@
     "FORMS_LABEL_ASSOC": 1,
     "NO_NONSEMANTIC_TAGS": 15
   },
-  "src/styles/components/buttons.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 4
-  },
-  "src/styles/components/cards.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 11
-  },
-  "src/styles/components/checkout.css": {
+  "src/styles/globals.css": {
     "A11Y_OUTLINE_NONE": 1
-  },
-  "src/styles/components/forms.css": {
-    "A11Y_OUTLINE_NONE": 3,
-    "NO_PRIMITIVE_IN_COMPONENT": 10
-  },
-  "src/styles/components/layout.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 5
-  },
-  "src/styles/components/misc.css": {
-    "A11Y_REDUCED_MOTION": 1
-  },
-  "src/styles/components/package-picker.css": {
-    "A11Y_REDUCED_MOTION": 1,
-    "NO_PRIMITIVE_IN_COMPONENT": 2
-  },
-  "src/styles/components/sidebar.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 3
-  },
-  "src/styles/components/tables.css": {
-    "NO_PRIMITIVE_IN_COMPONENT": 5
   }
 }

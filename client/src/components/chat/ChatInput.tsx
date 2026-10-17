@@ -255,7 +255,7 @@ export function ChatInput({
             <span className="font-medium text-white max-w-[130px] sm:max-w-[160px] truncate">
               {selectedFile?.name}
             </span>
-            <span className="text-[var(--rogym-text-secondary)]">
+            <span className="text-fg-secondary">
               {((selectedFile?.size || 0) / 1024).toFixed(0)} KB
             </span>
           </div>
@@ -280,7 +280,7 @@ export function ChatInput({
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled || isSending || isUploading}
             aria-label={t('uploadImage', 'Đính kèm hình ảnh')}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
           >
             <Image size={20} />
           </Button>
@@ -300,7 +300,7 @@ export function ChatInput({
                   'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0',
                   isEmojiOpen
                     ? 'text-[var(--rogym-teal)] bg-white/10'
-                    : 'text-[var(--rogym-text-secondary)] hover:text-white hover:bg-white/10'
+                    : 'text-fg-secondary hover:text-white hover:bg-white/10'
                 )}
               >
                 <Smile size={20} />
@@ -316,7 +316,7 @@ export function ChatInput({
             {isEmojiOpen && (
               <Suspense
                 fallback={
-                  <div className="flex h-[340px] w-[280px] sm:w-[320px] items-center justify-center rounded-2xl bg-[var(--rogym-bg-card)] border border-white/10 text-white shadow-2xl">
+                  <div className="flex h-[340px] w-[280px] sm:w-[320px] items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl">
                     <Loader2 className="h-6 w-6 animate-spin text-[var(--rogym-teal)]" />
                   </div>
                 }
@@ -336,7 +336,7 @@ export function ChatInput({
           placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
           disabled={disabled || isSending || isUploading}
           rows={1}
-          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-[var(--rogym-text-dim)] focus:outline-hidden min-h-[38px] h-[38px] max-h-[120px] leading-5"
+          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-fg-subtle focus:outline-hidden min-h-[38px] h-[38px] max-h-[120px] leading-5"
         />
 
         {/* Nút gửi */}
