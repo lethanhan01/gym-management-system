@@ -1,6 +1,6 @@
 # Báo Cáo Đo Đạc Style Baseline (Phase 0)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:29:18.608Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:47:26.432Z.
 > Phạm vi quét: `client/src/` (bỏ qua test files).
 
 ## 1. Tổng Hợp Toàn Dự Án

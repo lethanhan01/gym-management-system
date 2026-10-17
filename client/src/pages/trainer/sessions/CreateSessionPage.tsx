@@ -53,6 +53,328 @@ type Slot = {
 
 const DAY_KEYS = ['', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 
+interface CreateSessionPlanSectionProps {
+  editing: boolean
+  linkedPlanName: string | null
+  linkedPlanDayName: string | null
+  memberId: string
+  activeAssignment: WorkoutAssignmentSummary | null
+  assignmentLoading: boolean
+  assignmentError: string | null
+  selectedPlanId: string
+  setSelectedPlanId: (id: string) => void
+  plans: WorkoutPlan[]
+  selectedPlanDayId: string
+  setSelectedPlanDayId: (id: string) => void
+  planDayOptions: PlanDayOption[]
+  formatPlanDayOption: (day: PlanDayOption) => string
+}
+
+function CreateSessionPlanSection({
+  editing,
+  linkedPlanName,
+  linkedPlanDayName,
+  memberId,
+  activeAssignment,
+  assignmentLoading,
+  assignmentError,
+  selectedPlanId,
+  setSelectedPlanId,
+  plans,
+  selectedPlanDayId,
+  setSelectedPlanDayId,
+  planDayOptions,
+  formatPlanDayOption,
+}: Readonly<CreateSessionPlanSectionProps>) {
+  const { t } = useTranslation(['trainer', 'common'])
+  if (editing) {
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        <FormField label={t('sessions.create.fieldWorkoutPlan')}>
+          <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+            <Dumbbell size={16} className="text-action-accent shrink-0" />
+            <span className="truncate">{linkedPlanName ?? t('sessions.create.notLinked')}</span>
+          </div>
+        </FormField>
+        <FormField label={t('sessions.create.fieldPlanDay')}>
+          <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+            <CalendarIcon size={16} className="text-action-accent shrink-0" />
+            <span className="truncate">{linkedPlanDayName ?? t('sessions.create.noPlanDay')}</span>
+          </div>
+        </FormField>
+      </div>
+    )
+  }
+
+  if (!memberId) {
+    return null
+  }
+
+  return (
+    <div className="space-y-4 rounded-xl border border-line-subtle bg-surface-sunken p-4">
+      <FormField
+        label={t('sessions.create.fieldWorkoutPlan')}
+        required={!activeAssignment?.plan}
+        error={assignmentError ?? undefined}
+      >
+        {assignmentLoading && <Skeleton className="h-11 w-full rounded-xl" />}
+        {!assignmentLoading && activeAssignment?.plan && (
+          <Card
+            variant="glass"
+            padding="sm"
+            className="border-line-accent-subtle bg-action-accent/5"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <Dumbbell size={16} className="text-action-accent shrink-0" />
+                  <p className="text-sm font-semibold text-fg-primary truncate">
+                    {activeAssignment.plan.name}
+                  </p>
+                </div>
+                {activeAssignment.plan.description && (
+                  <p className="text-xs text-fg-secondary line-clamp-2">
+                    {activeAssignment.plan.description}
+                  </p>
+                )}
+              </div>
+              <Badge tone="accent" size="sm" className="shrink-0">
+                {t('sessions.create.assignedPlanBadge')}
+              </Badge>
+            </div>
+          </Card>
+        )}
+        {!assignmentLoading && !activeAssignment?.plan && (
+          <>
+            <TrainerSelect
+              value={selectedPlanId}
+              onValueChange={setSelectedPlanId}
+              required
+            >
+              <option value="">{t('sessions.create.selectPlan')}</option>
+              {plans.map((plan) => (
+                <option key={plan.planId} value={plan.planId}>
+                  {plan.name}
+                </option>
+              ))}
+            </TrainerSelect>
+            {plans.length === 0 && (
+              <p className="text-xs text-fg-secondary mt-1">
+                {t('sessions.create.noActivePlan')}
+              </p>
+            )}
+          </>
+        )}
+      </FormField>
+
+      <FormField
+        label={t('sessions.create.fieldPlanDay')}
+        required
+      >
+        {assignmentLoading ? (
+          <Skeleton className="h-11 w-full rounded-xl" />
+        ) : (
+          <TrainerSelect
+            value={selectedPlanDayId}
+            onValueChange={setSelectedPlanDayId}
+            disabled={planDayOptions.length === 0}
+            required
+          >
+            <option value="">
+              {planDayOptions.length > 0
+                ? t('sessions.create.selectPlanDay')
+                : t('sessions.create.selectPlanFirst')}
+            </option>
+            {planDayOptions.map((day) => (
+              <option key={day.planDayId} value={day.planDayId}>
+                {formatPlanDayOption(day)}
+              </option>
+            ))}
+          </TrainerSelect>
+        )}
+      </FormField>
+    </div>
+  )
+}
+
+function getSessionSlotButtonClassName(isSelected: boolean, available: boolean): string {
+  if (isSelected) {
+    return 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
+  }
+  if (available) {
+    return 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-action-accent/40 hover:bg-surface-elevated'
+  }
+  return 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-muted opacity-50'
+}
+
+interface CreateSessionTimeSectionProps {
+  editing: boolean
+  memberId: string
+  selectedDate: string
+  setSelectedDate: (date: string) => void
+  slotsLoading: boolean
+  availabilitySlots: Slot[]
+  selectedSlot: { startTime: string; endTime: string } | null
+  setSelectedSlot: (slot: { startTime: string; endTime: string } | null) => void
+  currentLocale: string
+  startTime: string
+  setStartTime: (time: string) => void
+  duration: number
+  setDuration: (duration: number) => void
+  editBlocked: boolean
+}
+
+function CreateSessionTimeSection({
+  editing,
+  memberId,
+  selectedDate,
+  setSelectedDate,
+  slotsLoading,
+  availabilitySlots,
+  selectedSlot,
+  setSelectedSlot,
+  currentLocale,
+  startTime,
+  setStartTime,
+  duration,
+  setDuration,
+  editBlocked,
+}: Readonly<CreateSessionTimeSectionProps>) {
+  const { t } = useTranslation(['trainer', 'common'])
+  if (editing) {
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        <FormField
+          label={t('sessions.create.fieldStartTime')}
+          required
+        >
+          <DateTimePickerInput
+            value={startTime}
+            onChange={setStartTime}
+            placeholder={t('sessions.create.startTimePlaceholder')}
+            aria-label={t('sessions.create.fieldStartTime')}
+            disabled={editBlocked}
+          />
+        </FormField>
+
+        <FormField
+          label={t('sessions.create.fieldDuration')}
+          required
+          hint={t('sessions.create.durationHint')}
+        >
+          <Input
+            type="number"
+            min={15}
+            max={360}
+            step={15}
+            value={duration}
+            onChange={(event) => setDuration(Number(event.target.value))}
+            disabled={editBlocked}
+            required
+            trailingIcon={
+              <span className="text-xs text-fg-muted">
+                {t('sessions.create.minutesUnit')}
+              </span>
+            }
+          />
+        </FormField>
+      </div>
+    )
+  }
+
+  if (!memberId) {
+    return null
+  }
+
+  const formatIsoTime = (iso: string) =>
+    new Date(iso).toLocaleTimeString(currentLocale, {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Ho_Chi_Minh',
+    })
+
+  return (
+    <div className="space-y-4">
+      <FormField
+        label={t('sessions.create.fieldStartTime')}
+        required
+        hint={t('sessions.create.selectDateHint')}
+      >
+        <DatePickerInput
+          value={selectedDate}
+          onChange={setSelectedDate}
+          min={new Date().toISOString().slice(0, 10)}
+          aria-label={t('sessions.create.fieldStartTime')}
+          required
+        />
+      </FormField>
+
+      <div className="space-y-2">
+        <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-primary select-none">
+          <span>{t('sessions.create.availableSlots')}</span>
+          <span className="text-status-danger-fg font-bold" aria-hidden="true">*</span>
+        </span>
+
+        {slotsLoading && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 py-1">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-14 rounded-xl" />
+            ))}
+          </div>
+        )}
+
+        {!slotsLoading && availabilitySlots.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {availabilitySlots.map((slot) => {
+              const isSelected =
+                selectedSlot?.startTime === slot.startTime &&
+                selectedSlot?.endTime === slot.endTime
+              return (
+                <Button
+                  variant="plain"
+                  key={slot.slotIndex}
+                  type="button"
+                  disabled={!slot.available}
+                  onClick={() => setSelectedSlot(slot)}
+                  className={cn(
+                    'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
+                    getSessionSlotButtonClassName(Boolean(isSelected), slot.available)
+                  )}
+                >
+                  <span>
+                    {formatIsoTime(slot.startTime)} - {formatIsoTime(slot.endTime)}
+                  </span>
+                  {!slot.available && (
+                    <Badge
+                      tone={slot.reason === 'PAST_TIME' ? 'muted' : 'danger'}
+                      size="sm"
+                      className="mt-1.5 text-[10px] py-0 px-1.5 font-normal"
+                    >
+                      {slot.reason === 'PAST_TIME'
+                        ? t('sessions.create.slotPast')
+                        : t('sessions.create.slotBusy')}
+                    </Badge>
+                  )}
+                </Button>
+              )
+            })}
+          </div>
+        )}
+
+        {!slotsLoading && availabilitySlots.length === 0 && (
+          <Alert
+            tone="neutral"
+            variant="subtle"
+            className="py-3"
+            description={t('sessions.create.noSlots')}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function CreateSessionPage() {
   const { t, i18n } = useTranslation(['trainer', 'common'])
   const { id } = useParams()
@@ -376,106 +698,22 @@ export default function CreateSessionPage() {
             </FormField>
 
             {/* 2. Workout Plan & Plan Day */}
-            {editing ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                <FormField label={t('sessions.create.fieldWorkoutPlan')}>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
-                    <Dumbbell size={16} className="text-action-accent shrink-0" />
-                    <span className="truncate">{linkedPlanName ?? t('sessions.create.notLinked')}</span>
-                  </div>
-                </FormField>
-                <FormField label={t('sessions.create.fieldPlanDay')}>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
-                    <CalendarIcon size={16} className="text-action-accent shrink-0" />
-                    <span className="truncate">{linkedPlanDayName ?? t('sessions.create.noPlanDay')}</span>
-                  </div>
-                </FormField>
-              </div>
-            ) : memberId ? (
-              <div className="space-y-4 rounded-xl border border-line-subtle bg-surface-sunken p-4">
-                <FormField
-                  label={t('sessions.create.fieldWorkoutPlan')}
-                  required={!activeAssignment?.plan}
-                  error={assignmentError ?? undefined}
-                >
-                  {assignmentLoading ? (
-                    <Skeleton className="h-11 w-full rounded-xl" />
-                  ) : activeAssignment?.plan ? (
-                    <Card
-                      variant="glass"
-                      padding="sm"
-                      className="border-line-accent-subtle bg-action-accent/5"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <Dumbbell size={16} className="text-action-accent shrink-0" />
-                            <p className="text-sm font-semibold text-fg-primary truncate">
-                              {activeAssignment.plan.name}
-                            </p>
-                          </div>
-                          {activeAssignment.plan.description && (
-                            <p className="text-xs text-fg-secondary line-clamp-2">
-                              {activeAssignment.plan.description}
-                            </p>
-                          )}
-                        </div>
-                        <Badge tone="accent" size="sm" className="shrink-0">
-                          {t('sessions.create.assignedPlanBadge')}
-                        </Badge>
-                      </div>
-                    </Card>
-                  ) : (
-                    <>
-                      <TrainerSelect
-                        value={selectedPlanId}
-                        onValueChange={setSelectedPlanId}
-                        required
-                      >
-                        <option value="">{t('sessions.create.selectPlan')}</option>
-                        {plans.map((plan) => (
-                          <option key={plan.planId} value={plan.planId}>
-                            {plan.name}
-                          </option>
-                        ))}
-                      </TrainerSelect>
-                      {plans.length === 0 && (
-                        <p className="text-xs text-fg-secondary mt-1">
-                          {t('sessions.create.noActivePlan')}
-                        </p>
-                      )}
-                    </>
-                  )}
-                </FormField>
-
-                <FormField
-                  label={t('sessions.create.fieldPlanDay')}
-                  required
-                >
-                  {assignmentLoading ? (
-                    <Skeleton className="h-11 w-full rounded-xl" />
-                  ) : (
-                    <TrainerSelect
-                      value={selectedPlanDayId}
-                      onValueChange={setSelectedPlanDayId}
-                      disabled={planDayOptions.length === 0}
-                      required
-                    >
-                      <option value="">
-                        {planDayOptions.length > 0
-                          ? t('sessions.create.selectPlanDay')
-                          : t('sessions.create.selectPlanFirst')}
-                      </option>
-                      {planDayOptions.map((day) => (
-                        <option key={day.planDayId} value={day.planDayId}>
-                          {formatPlanDayOption(day)}
-                        </option>
-                      ))}
-                    </TrainerSelect>
-                  )}
-                </FormField>
-              </div>
-            ) : null}
+            <CreateSessionPlanSection
+              editing={editing}
+              linkedPlanName={linkedPlanName}
+              linkedPlanDayName={linkedPlanDayName}
+              memberId={memberId}
+              activeAssignment={activeAssignment}
+              assignmentLoading={assignmentLoading}
+              assignmentError={assignmentError}
+              selectedPlanId={selectedPlanId}
+              setSelectedPlanId={setSelectedPlanId}
+              plans={plans}
+              selectedPlanDayId={selectedPlanDayId}
+              setSelectedPlanDayId={setSelectedPlanDayId}
+              planDayOptions={planDayOptions}
+              formatPlanDayOption={formatPlanDayOption}
+            />
 
             {/* 3. Room Selection */}
             <FormField
@@ -493,129 +731,22 @@ export default function CreateSessionPage() {
             </FormField>
 
             {/* 4. Date & Slots (Create Mode) / Start Time & Duration (Edit Mode) */}
-            {memberId && !editing ? (
-              <div className="space-y-4">
-                <FormField
-                  label={t('sessions.create.fieldStartTime')}
-                  required
-                  hint={t('sessions.create.selectDateHint')}
-                >
-                  <DatePickerInput
-                    value={selectedDate}
-                    onChange={setSelectedDate}
-                    min={new Date().toISOString().slice(0, 10)}
-                    aria-label={t('sessions.create.fieldStartTime')}
-                    required
-                  />
-                </FormField>
-
-                <div className="space-y-2">
-                  <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-primary select-none">
-                    <span>{t('sessions.create.availableSlots')}</span>
-                    <span className="text-status-danger-fg font-bold" aria-hidden="true">*</span>
-                  </span>
-
-                  {slotsLoading ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 py-1">
-                      {Array.from({ length: 6 }).map((_, i) => (
-                        <Skeleton key={i} className="h-14 rounded-xl" />
-                      ))}
-                    </div>
-                  ) : availabilitySlots.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                      {availabilitySlots.map((slot) => {
-                        const isSelected =
-                          selectedSlot?.startTime === slot.startTime &&
-                          selectedSlot?.endTime === slot.endTime
-                        const fmt = (iso: string) =>
-                          new Date(iso).toLocaleTimeString(currentLocale, {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            hour12: false,
-                            timeZone: 'Asia/Ho_Chi_Minh',
-                          })
-                        return (
-                          <Button
-                            variant="plain"
-                            key={slot.slotIndex}
-                            type="button"
-                            disabled={!slot.available}
-                            onClick={() => setSelectedSlot(slot)}
-                            className={cn(
-                              'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
-                              isSelected
-                                ? 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
-                                : slot.available
-                                  ? 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-action-accent/40 hover:bg-surface-elevated'
-                                  : 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-muted opacity-50'
-                            )}
-                          >
-                            <span>
-                              {fmt(slot.startTime)} - {fmt(slot.endTime)}
-                            </span>
-                            {!slot.available && (
-                              <Badge
-                                tone={slot.reason === 'PAST_TIME' ? 'muted' : 'danger'}
-                                size="sm"
-                                className="mt-1.5 text-[10px] py-0 px-1.5 font-normal"
-                              >
-                                {slot.reason === 'PAST_TIME'
-                                  ? t('sessions.create.slotPast')
-                                  : t('sessions.create.slotBusy')}
-                              </Badge>
-                            )}
-                          </Button>
-                        )
-                      })}
-                    </div>
-                  ) : (
-                    <Alert
-                      tone="neutral"
-                      variant="subtle"
-                      className="py-3"
-                      description={t('sessions.create.noSlots')}
-                    />
-                  )}
-                </div>
-              </div>
-            ) : editing ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                <FormField
-                  label={t('sessions.create.fieldStartTime')}
-                  required
-                >
-                  <DateTimePickerInput
-                    value={startTime}
-                    onChange={setStartTime}
-                    placeholder={t('sessions.create.startTimePlaceholder')}
-                    aria-label={t('sessions.create.fieldStartTime')}
-                    disabled={editBlocked}
-                  />
-                </FormField>
-
-                <FormField
-                  label={t('sessions.create.fieldDuration')}
-                  required
-                  hint={t('sessions.create.durationHint')}
-                >
-                  <Input
-                    type="number"
-                    min={15}
-                    max={360}
-                    step={15}
-                    value={duration}
-                    onChange={(event) => setDuration(Number(event.target.value))}
-                    disabled={editBlocked}
-                    required
-                    trailingIcon={
-                      <span className="text-xs text-fg-muted">
-                        {t('sessions.create.minutesUnit')}
-                      </span>
-                    }
-                  />
-                </FormField>
-              </div>
-            ) : null}
+            <CreateSessionTimeSection
+              editing={editing}
+              memberId={memberId}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              slotsLoading={slotsLoading}
+              availabilitySlots={availabilitySlots}
+              selectedSlot={selectedSlot}
+              setSelectedSlot={setSelectedSlot}
+              currentLocale={currentLocale}
+              startTime={startTime}
+              setStartTime={setStartTime}
+              duration={duration}
+              setDuration={setDuration}
+              editBlocked={editBlocked}
+            />
 
             {/* 5. Summary Feedback Banner */}
             <Alert

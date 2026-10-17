@@ -65,7 +65,7 @@ export default function Topbar({ className }: { className?: string } = {}) {
       {showSubCta && (
         <button
           onClick={() => navigate('/member/subscription/setup')}
-          className="rogym-topbar__subscription-cta rogym-btn--primary inline-flex items-center gap-1.5 rounded-full border-0 bg-action-primary px-3.5 py-1.5 text-xs font-bold tracking-wide text-action-primary-fg transition-colors hover:bg-action-primary-hover"
+          className="rogym-topbar__subscription-cta rogym-btn--primary hidden sm:inline-flex items-center gap-1.5 rounded-full border-0 bg-action-primary px-3.5 py-1.5 text-xs font-bold tracking-wide text-action-primary-fg transition-colors hover:bg-action-primary-hover"
         >
           <ShoppingBag size={13} /> {tMember('subscription.setup.title')}
         </button>

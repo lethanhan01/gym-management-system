@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { PieChart, Pie, Cell, Tooltip, Label } from 'recharts'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import { Button, Modal } from '@/components/ui'
+import { Button, Modal, Badge } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatTime, todayInput } from '@/lib/date'
@@ -17,10 +17,10 @@ import {
   OwnerPage,
   OwnerPageHeader,
   OwnerSkeleton,
-  OwnerBadge,
   OwnerSelect,
 } from '@/components/OwnerUI'
-import { scoreColor, scoreLabel } from '@/lib/score-utils'
+import { scoreLabel, scoreTone } from '@/lib/score-utils'
+import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
 
 type FilterMode = 'month' | 'quarter' | 'custom'
 type MonthPeriod = { year: number; month: number }
@@ -94,16 +94,16 @@ function PerfTooltipContent({
   const { t } = useTranslation('owner')
   if (!active) return null
   return (
-    <div className="rounded-xl border border-white/10 bg-[var(--rogym-bg-card)] px-3 py-2 text-xs shadow-xl">
-      <p className="rogym-text-secondary">
+    <div className="rounded-xl border border-line-subtle bg-surface-card px-3 py-2 text-xs shadow-xl">
+      <p className="text-fg-secondary">
         {t('reports.performance.actual')}{' '}
-        <span className="font-semibold text-white">
+        <span className="font-semibold text-fg-primary">
           {t('reports.performance.hoursValue', { hours: minutesToHours(actualMinutes) })}
         </span>
       </p>
-      <p className="rogym-text-secondary">
+      <p className="text-fg-secondary">
         {t('reports.performance.expected')}{' '}
-        <span className="font-semibold text-white">
+        <span className="font-semibold text-fg-primary">
           {t('reports.performance.hoursValue', { hours: minutesToHours(expectedMinutes) })}
         </span>
       </p>
@@ -128,9 +128,9 @@ function PerformancePieCard({
   return (
     <div className="rogym-card flex flex-col items-center gap-3 p-5 text-center">
       <div>
-        <p className="font-mono text-xs rogym-text-dim">{emp.staffCode}</p>
-        <p className="mt-0.5 font-semibold text-white leading-tight">{emp.fullName}</p>
-        <p className="text-xs rogym-text-secondary capitalize">{emp.position}</p>
+        <p className="font-mono text-xs text-fg-dim">{emp.staffCode}</p>
+        <p className="mt-0.5 font-semibold text-fg-primary leading-tight">{emp.fullName}</p>
+        <p className="text-xs text-fg-secondary capitalize">{emp.position}</p>
       </div>
 
       <PieChart width={140} height={140}>
@@ -148,11 +148,11 @@ function PerformancePieCard({
           <Label
             value={`${perf}%`}
             position="center"
-            fill="white"
+            fill={SEMANTIC_TOKEN_COLORS.fgPrimary}
             style={{ fontSize: '20px', fontWeight: 700 }}
           />
-          <Cell fill="var(--rogym-green)" />
-          <Cell fill="rgba(255,255,255,0.08)" />
+          <Cell fill={SEMANTIC_TOKEN_COLORS.actionPrimary} />
+          <Cell fill={SEMANTIC_TOKEN_COLORS.lineSubtle} />
         </Pie>
         <Tooltip
           content={
@@ -164,31 +164,33 @@ function PerformancePieCard({
         />
       </PieChart>
 
-      <div className="text-xs rogym-text-dim space-y-0.5">
+      <div className="text-xs text-fg-dim space-y-0.5">
         <p>
           {t('reports.performance.actual')}{' '}
-          <span className="text-white font-medium">
+          <span className="text-fg-primary font-medium">
             {t('reports.performance.hoursValue', { hours: minutesToHours(emp.actualMinutes) })}
           </span>
         </p>
         <p>
           {t('reports.performance.expected')}{' '}
-          <span className="text-white font-medium">
+          <span className="text-fg-primary font-medium">
             {t('reports.performance.hoursValue', { hours: minutesToHours(emp.expectedMinutes) })}
           </span>
         </p>
       </div>
 
       {emp.avgRating != null ? (
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-xs font-semibold text-amber-400">
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-xs font-semibold text-status-warning-fg">
           <span>⭐ {emp.avgRating}/5</span>
-          <span className="text-[10px] text-slate-400 font-normal">({emp.totalRatings ?? 0} lượt)</span>
+          <span className="text-[10px] text-fg-dim font-normal">({emp.totalRatings ?? 0} lượt)</span>
         </div>
       ) : (
-        <OwnerBadge
-          label={scoreLabel(emp.avgFeedbackSeverityScore)}
-          color={scoreColor(emp.avgFeedbackSeverityScore)}
-        />
+        <Badge
+          tone={scoreTone(emp.avgFeedbackSeverityScore)}
+          size="sm"
+        >
+          {scoreLabel(emp.avgFeedbackSeverityScore)}
+        </Badge>
       )}
 
       <Button
@@ -319,7 +321,7 @@ export default function EmployeePerformanceReportPage() {
 
       {/* Bộ lọc */}
       <div className="rogym-card rogym-card--compact space-y-4 p-5">
-        <div className="flex gap-1 rounded-xl bg-white/[0.04] p-1 w-fit">
+        <div className="flex gap-1 rounded-xl bg-surface-sunken p-1 w-fit">
           {(['month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
             <Button
               key={m}
@@ -331,7 +333,7 @@ export default function EmployeePerformanceReportPage() {
               }}
               aria-pressed={mode === m}
               className={cn(
-                'rogym-filter-chip rounded-lg px-4 py-1.5 text-sm font-medium transition-colors border border-white/10',
+                'rogym-filter-chip rounded-lg px-4 py-1.5 text-sm font-medium transition-colors border border-line-subtle',
                 mode === m && 'is-active'
               )}
             >
@@ -344,7 +346,7 @@ export default function EmployeePerformanceReportPage() {
           {(mode === 'month' || mode === 'quarter') && (
             <>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium rogym-text-dim">
+                <label className="text-xs font-medium text-fg-dim">
                   {t('reports.performance.filter.year')}
                 </label>
                 <OwnerSelect
@@ -362,7 +364,7 @@ export default function EmployeePerformanceReportPage() {
 
               {mode === 'month' && (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium rogym-text-dim">
+                  <label className="text-xs font-medium text-fg-dim">
                     {t('reports.performance.filter.month')}
                   </label>
                   <OwnerSelect
@@ -381,7 +383,7 @@ export default function EmployeePerformanceReportPage() {
 
               {mode === 'quarter' && (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium rogym-text-dim">
+                  <label className="text-xs font-medium text-fg-dim">
                     {t('reports.performance.filter.quarter')}
                   </label>
                   <OwnerSelect
@@ -403,7 +405,7 @@ export default function EmployeePerformanceReportPage() {
           {mode === 'custom' && (
             <>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium rogym-text-dim">
+                <label className="text-xs font-medium text-fg-dim">
                   {t('reports.performance.filter.from')}
                 </label>
                 <input
@@ -415,7 +417,7 @@ export default function EmployeePerformanceReportPage() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium rogym-text-dim">
+                <label className="text-xs font-medium text-fg-dim">
                   {t('reports.performance.filter.to')}
                 </label>
                 <input
@@ -457,17 +459,17 @@ export default function EmployeePerformanceReportPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-6 rounded-xl border border-white/5 bg-white/[0.025] p-4 text-xs rogym-text-dim">
+          <div className="flex items-center gap-6 rounded-xl border border-line-subtle bg-surface-sunken p-4 text-xs text-fg-dim">
             <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-green-500" />{' '}
+              <span className="h-2 w-2 rounded-full bg-status-success-solid" />{' '}
               {t('reports.performance.legend.good')}
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />{' '}
+              <span className="h-2 w-2 rounded-full bg-status-warning-solid" />{' '}
               {t('reports.performance.legend.average')}
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-red-500" />{' '}
+              <span className="h-2 w-2 rounded-full bg-status-danger-solid" />{' '}
               {t('reports.performance.legend.needsImprovement')}
             </span>
           </div>
@@ -484,21 +486,21 @@ export default function EmployeePerformanceReportPage() {
         {detailLoading ? (
           <OwnerSkeleton rows={5} />
         ) : detailError ? (
-          <p className="text-sm text-red-400">{detailError}</p>
+          <p className="text-sm text-status-danger-fg">{detailError}</p>
         ) : detailData ? (
           <div className="space-y-6">
             {/* Danh sách chấm công */}
             <section>
-              <h3 className="mb-3 text-sm font-semibold text-white">
+              <h3 className="mb-3 text-sm font-semibold text-fg-primary">
                 {t('reports.performance.attendanceSectionTitle')}
               </h3>
               {detailData.attendanceLogs.length === 0 ? (
-                <p className="text-xs rogym-text-dim">{t('reports.performance.noAttendance')}</p>
+                <p className="text-xs text-fg-dim">{t('reports.performance.noAttendance')}</p>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-white/5">
+                <div className="overflow-x-auto rounded-xl border border-line-subtle">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b border-white/5 text-left rogym-text-dim">
+                      <tr className="border-b border-line-subtle text-left text-fg-dim">
                         <th className="px-4 py-2.5 font-medium">
                           {t('reports.performance.attendanceTable.date')}
                         </th>
@@ -513,25 +515,25 @@ export default function EmployeePerformanceReportPage() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line-subtle">
                       {detailData.attendanceLogs.map((log) => (
-                        <tr key={log.logId} className="hover:bg-white/[0.02]">
-                          <td className="px-4 py-2.5 text-white">{log.date}</td>
-                          <td className="px-4 py-2.5 rogym-text-secondary">
+                        <tr key={log.logId} className="hover:bg-surface-card-hover">
+                          <td className="px-4 py-2.5 text-fg-primary">{log.date}</td>
+                          <td className="px-4 py-2.5 text-fg-secondary">
                             {formatTime(log.checkIn)}
                           </td>
-                          <td className="px-4 py-2.5 rogym-text-secondary">
+                          <td className="px-4 py-2.5 text-fg-secondary">
                             {log.checkOut ? (
                               formatTime(log.checkOut)
                             ) : (
-                              <span className="rogym-text-dim">—</span>
+                              <span className="text-fg-dim">—</span>
                             )}
                           </td>
-                          <td className="px-4 py-2.5 text-right text-white">
+                          <td className="px-4 py-2.5 text-right text-fg-primary">
                             {log.durationMinutes != null ? (
                               minutesToHours(log.durationMinutes)
                             ) : (
-                              <span className="rogym-text-dim">—</span>
+                              <span className="text-fg-dim">—</span>
                             )}
                           </td>
                         </tr>
@@ -544,16 +546,16 @@ export default function EmployeePerformanceReportPage() {
 
             {/* Danh sách ca làm việc */}
             <section>
-              <h3 className="mb-3 text-sm font-semibold text-white">
+              <h3 className="mb-3 text-sm font-semibold text-fg-primary">
                 {t('reports.performance.scheduleSectionTitle')}
               </h3>
               {detailData.schedules.length === 0 ? (
-                <p className="text-xs rogym-text-dim">{t('reports.performance.noSchedule')}</p>
+                <p className="text-xs text-fg-dim">{t('reports.performance.noSchedule')}</p>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-white/5">
+                <div className="overflow-x-auto rounded-xl border border-line-subtle">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b border-white/5 text-left rogym-text-dim">
+                      <tr className="border-b border-line-subtle text-left text-fg-dim">
                         <th className="px-4 py-2.5 font-medium">
                           {t('reports.performance.scheduleTable.date')}
                         </th>
@@ -562,11 +564,11 @@ export default function EmployeePerformanceReportPage() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line-subtle">
                       {detailData.schedules.map((s) => (
-                        <tr key={s.scheduleId} className="hover:bg-white/[0.02]">
-                          <td className="px-4 py-2.5 text-white">{s.workDate}</td>
-                          <td className="px-4 py-2.5 rogym-text-secondary">
+                        <tr key={s.scheduleId} className="hover:bg-surface-card-hover">
+                          <td className="px-4 py-2.5 text-fg-primary">{s.workDate}</td>
+                          <td className="px-4 py-2.5 text-fg-secondary">
                             {SHIFT_LABEL[s.shift] ?? s.shift}
                           </td>
                         </tr>

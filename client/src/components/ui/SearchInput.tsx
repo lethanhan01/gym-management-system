@@ -1,4 +1,11 @@
-import { forwardRef, useEffect, useRef, useState } from 'react'
+import {
+  forwardRef,
+  type ReactNode,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { Search, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
@@ -20,6 +27,26 @@ export interface SearchInputProps {
   autoFocus?: boolean
   className?: string
   'aria-label'?: string
+}
+
+type NormalizedSize = 'sm' | 'md' | 'lg'
+
+const SEARCH_ICON_SIZE: Record<NormalizedSize, number> = {
+  sm: 14,
+  md: 16,
+  lg: 18,
+}
+
+const CLEAR_ICON_SIZE: Record<NormalizedSize, number> = {
+  sm: 13,
+  md: 15,
+  lg: 15,
+}
+
+const SIZE_CLASSES: Record<NormalizedSize, string> = {
+  sm: 'min-h-[38px] py-1.5 pl-8.5 pr-8 text-xs',
+  md: 'min-h-[44px] py-2.5 pl-10 pr-9 text-sm',
+  lg: 'min-h-[50px] py-3.5 pl-11 pr-10 text-base',
 }
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
@@ -47,11 +74,20 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     const effectiveAriaLabel = ariaLabel ?? t('button.search')
     const [localValue, setLocalValue] = useState(value)
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const inputRef = useRef<HTMLInputElement | null>(null)
     const effectiveSize = normalizeInputSize(size ?? inputSize)
+
+    useImperativeHandle(ref, () => inputRef.current as HTMLInputElement)
 
     useEffect(() => {
       setLocalValue(value)
     }, [value])
+
+    useEffect(() => {
+      if (autoFocus) {
+        inputRef.current?.focus()
+      }
+    }, [autoFocus])
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const next = e.target.value
@@ -79,10 +115,29 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       }
     }
 
-    const sizeClasses = {
-      sm: 'min-h-[38px] py-1.5 pl-8.5 pr-8 text-xs',
-      md: 'min-h-[44px] py-2.5 pl-10 pr-9 text-sm',
-      lg: 'min-h-[50px] py-3.5 pl-11 pr-10 text-base',
+    let trailingAdornment: ReactNode = null
+    if (loading) {
+      trailingAdornment = (
+        <div
+          className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
+          aria-hidden="true"
+        >
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+        </div>
+      )
+    } else if (localValue) {
+      trailingAdornment = (
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={handleClear}
+          disabled={disabled}
+          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
+          aria-label={t('search.clear')}
+        >
+          <X size={CLEAR_ICON_SIZE[effectiveSize]} />
+        </button>
+      )
     }
 
     return (
@@ -96,15 +151,14 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         )}
       >
         <Search
-          size={effectiveSize === 'sm' ? 14 : effectiveSize === 'lg' ? 18 : 16}
+          size={SEARCH_ICON_SIZE[effectiveSize]}
           className="pointer-events-none absolute left-3.5 text-fg-dim shrink-0"
           aria-hidden="true"
         />
 
         <input
-          ref={ref}
+          ref={inputRef}
           type="search"
-          autoFocus={autoFocus}
           disabled={disabled}
           value={localValue}
           onChange={handleChange}
@@ -116,30 +170,12 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             fullWidth && 'w-full',
             mobileFull && 'w-full sm:w-auto',
             !fullWidth && !mobileFull && 'w-full',
-            sizeClasses[effectiveSize],
+            SIZE_CLASSES[effectiveSize],
             disabled && 'cursor-not-allowed opacity-50'
           )}
         />
 
-        {loading ? (
-          <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
-            aria-hidden="true"
-          >
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-          </div>
-        ) : localValue ? (
-          <button
-            type="button"
-            tabIndex={-1}
-            onClick={handleClear}
-            disabled={disabled}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
-            aria-label={t('search.clear')}
-          >
-            <X size={effectiveSize === 'sm' ? 13 : 15} />
-          </button>
-        ) : null}
+        {trailingAdornment}
       </div>
     )
   }

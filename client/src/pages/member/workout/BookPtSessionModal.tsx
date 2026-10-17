@@ -46,6 +46,237 @@ function formatSlotTime(iso: string): string {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
+function getAvailableDayLabel(
+  idx: number,
+  dateObj: Date,
+  locale: string,
+  todayLabel: string,
+  tomorrowLabel: string
+): string {
+  if (idx === 0) return todayLabel
+  if (idx === 1) return tomorrowLabel
+  return dateObj.toLocaleDateString(locale, { weekday: 'short' })
+}
+
+function getSlotButtonClassName(isSelected: boolean, available: boolean, scheduledCount: number): string {
+  if (isSelected) {
+    return 'border border-action-accent bg-action-accent/20 text-fg-primary shadow-md'
+  }
+  if (available && scheduledCount < 3) {
+    return 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
+  }
+  return 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/40 opacity-50'
+}
+
+function renderSlotBadge(
+  slot: TrainerAvailabilitySlot,
+  isSelected: boolean,
+  labels: { available: string; past: string; occupied: string }
+) {
+  if (slot.available) {
+    return (
+      <span className={isSelected ? 'font-bold text-action-accent' : 'text-status-success-fg'}>
+        {labels.available}
+      </span>
+    )
+  }
+  if (slot.reason === 'PAST_TIME') {
+    return <span className="text-fg-muted">{labels.past}</span>
+  }
+  return <span className="text-status-danger-fg">{labels.occupied}</span>
+}
+
+interface BookingSlotsSectionProps {
+  loadingAvailability: boolean
+  slots?: TrainerAvailabilitySlot[]
+  selectedSlot: TrainerAvailabilitySlot | null
+  scheduledCount: number
+  onSelectSlot: (slot: TrainerAvailabilitySlot) => void
+}
+
+function BookingSlotsSection({
+  loadingAvailability,
+  slots,
+  selectedSlot,
+  scheduledCount,
+  onSelectSlot,
+}: Readonly<BookingSlotsSectionProps>) {
+  const { t } = useTranslation('member')
+
+  if (loadingAvailability) {
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <Skeleton key={i} height={48} rounded="xl" />
+        ))}
+      </div>
+    )
+  }
+
+  if (!slots || slots.length === 0) {
+    return (
+      <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center text-sm text-fg-muted">
+        {t('workout.schedule.noUpcoming')}
+      </div>
+    )
+  }
+
+  const badgeLabels = {
+    available: t('workout.schedule.booking.slotAvailable'),
+    past: t('workout.schedule.booking.slotPast'),
+    occupied: t('workout.schedule.booking.slotOccupied'),
+  }
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
+      {slots.map((slot) => {
+        const isSelected =
+          selectedSlot?.startTime === slot.startTime &&
+          selectedSlot?.endTime === slot.endTime
+        const startTimeFmt = formatSlotTime(slot.startTime)
+        const endTimeFmt = formatSlotTime(slot.endTime)
+
+        return (
+          <Button
+            variant="plain"
+            size="compact"
+            key={slot.slotIndex}
+            type="button"
+            disabled={!slot.available || scheduledCount >= 3}
+            onClick={() => onSelectSlot(slot)}
+            className={`relative flex flex-col items-center justify-center rounded-xl p-2.5 text-center transition-all ${getSlotButtonClassName(
+              isSelected,
+              slot.available,
+              scheduledCount
+            )}`}
+          >
+            <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold whitespace-nowrap">
+              <Clock size={12} className={isSelected ? 'text-action-accent' : 'text-fg-muted'} />
+              <span>
+                {startTimeFmt} - {endTimeFmt}
+              </span>
+            </div>
+            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium whitespace-nowrap">
+              {renderSlotBadge(slot, isSelected, badgeLabels)}
+            </span>
+          </Button>
+        )
+      })}
+    </div>
+  )
+}
+
+function getPlanDayButtonClassName(
+  isSelected: boolean,
+  isAvailable: boolean,
+  isCompleted: boolean
+): string {
+  if (isSelected) {
+    return 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-md ring-1 ring-action-accent'
+  }
+  if (isAvailable) {
+    return 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
+  }
+  if (isCompleted) {
+    return 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/60 opacity-60'
+  }
+  return 'cursor-not-allowed border border-status-warning-border/50 bg-status-warning-subtle/30 text-fg-muted opacity-75'
+}
+
+interface BookingPlanDaysSectionProps {
+  loadingPlan: boolean
+  planBookingData: MemberActivePlanBookingData
+  selectedPlanDayId: string
+  onSelectPlanDay: (planDayId: string) => void
+}
+
+function BookingPlanDaysSection({
+  loadingPlan,
+  planBookingData,
+  selectedPlanDayId,
+  onSelectPlanDay,
+}: Readonly<BookingPlanDaysSectionProps>) {
+  const { t } = useTranslation('member')
+  if (loadingPlan) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-1">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <Skeleton key={i} height={68} rounded="xl" />
+        ))}
+      </div>
+    )
+  }
+
+  if (!planBookingData.days?.length) {
+    return null
+  }
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+      {planBookingData.days.map((day) => {
+        const isSelected = selectedPlanDayId === day.planDayId
+        const isCompleted = day.status === 'completed'
+        const isScheduled = day.status === 'scheduled'
+        const isAvailable = day.status === 'available'
+
+        return (
+          <Button
+            variant="plain"
+            size="compact"
+            key={day.planDayId}
+            type="button"
+            disabled={!isAvailable}
+            onClick={() => onSelectPlanDay(day.planDayId)}
+            className={`relative flex flex-col justify-between rounded-xl p-3 text-left transition-all ${getPlanDayButtonClassName(
+              isSelected,
+              isAvailable,
+              isCompleted
+            )}`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className={`text-sm font-semibold truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
+                {day.name || t('workout.schedule.dayWeek', { day: day.dayNumber, week: day.weekNumber })}
+              </span>
+              {isCompleted && (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-success-border/50 bg-status-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-success-fg">
+                  <CheckCircle2 size={11} />
+                  {t('workout.schedule.booking.dayStatusCompleted')}
+                </span>
+              )}
+              {isScheduled && (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-warning-border/50 bg-status-warning-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-warning-fg">
+                  <Clock size={11} />
+                  {t('workout.schedule.booking.dayStatusScheduled')}
+                </span>
+              )}
+              {isAvailable && (
+                <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
+                  isSelected
+                    ? 'border-action-accent/40 bg-action-accent/20 text-action-accent font-bold'
+                    : 'border-status-info-border bg-status-info-subtle text-status-info-fg'
+                }`}>
+                  {t('workout.schedule.booking.dayStatusAvailable')}
+                </span>
+              )}
+            </div>
+
+            <div className="mt-2 flex items-center justify-between text-xs text-fg-muted">
+              <span>
+                {t('workout.schedule.booking.dayExercisesCount', { count: day.exerciseCount })}
+              </span>
+              {day.notes && (
+                <span className="truncate max-w-[130px] italic text-fg-muted/70 text-[11px]">
+                  {day.notes}
+                </span>
+              )}
+            </div>
+          </Button>
+        )
+      })}
+    </div>
+  )
+}
+
 export interface BookPtSessionModalProps {
   open: boolean
   onClose: () => void
@@ -332,12 +563,13 @@ export function BookPtSessionModal({
             <div className="flex gap-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar -mx-1 px-1">
               {availableDays.map(({ dateStr, dateObj }, idx) => {
                 const isSelected = selectedDate === dateStr
-                const dayName =
-                  idx === 0
-                    ? t('workout.schedule.today')
-                    : idx === 1
-                      ? t('workout.schedule.tomorrow')
-                      : dateObj.toLocaleDateString(locale, { weekday: 'short' })
+                const dayName = getAvailableDayLabel(
+                  idx,
+                  dateObj,
+                  locale,
+                  t('workout.schedule.today'),
+                  t('workout.schedule.tomorrow')
+                )
                 const dayNum = dateObj.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' })
 
                 return (
@@ -380,66 +612,13 @@ export function BookPtSessionModal({
               )}
             </div>
 
-            {loadingAvailability ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <Skeleton
-                    key={i}
-                    height={48}
-                    rounded="xl"
-                  />
-                ))}
-              </div>
-            ) : availability?.slots?.length ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
-                {availability.slots.map((slot) => {
-                  const isSelected =
-                    selectedSlot?.startTime === slot.startTime &&
-                    selectedSlot?.endTime === slot.endTime
-                  const startTimeFmt = formatSlotTime(slot.startTime)
-                  const endTimeFmt = formatSlotTime(slot.endTime)
-
-                  return (
-                    <Button
-                      variant="plain"
-                      size="compact"
-                      key={slot.slotIndex}
-                      type="button"
-                      disabled={!slot.available || scheduledCount >= 3}
-                      onClick={() => setSelectedSlot(slot)}
-                      className={`relative flex flex-col items-center justify-center rounded-xl p-2.5 text-center transition-all ${isSelected
-                          ? 'border border-action-accent bg-action-accent/20 text-fg-primary shadow-md'
-                          : slot.available && scheduledCount < 3
-                            ? 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
-                            : 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/40 opacity-50'
-                        }`}
-                    >
-                      <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold whitespace-nowrap">
-                        <Clock size={12} className={isSelected ? 'text-action-accent' : 'text-fg-muted'} />
-                        <span>
-                          {startTimeFmt} - {endTimeFmt}
-                        </span>
-                      </div>
-                      <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium whitespace-nowrap">
-                        {slot.available ? (
-                          <span className={isSelected ? 'font-bold text-action-accent' : 'text-status-success-fg'}>
-                            {t('workout.schedule.booking.slotAvailable')}
-                          </span>
-                        ) : slot.reason === 'PAST_TIME' ? (
-                          <span className="text-fg-muted">{t('workout.schedule.booking.slotPast')}</span>
-                        ) : (
-                          <span className="text-status-danger-fg">{t('workout.schedule.booking.slotOccupied')}</span>
-                        )}
-                      </span>
-                    </Button>
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center text-sm text-fg-muted">
-                {t('workout.schedule.noUpcoming')}
-              </div>
-            )}
+            <BookingSlotsSection
+              loadingAvailability={loadingAvailability}
+              slots={availability?.slots}
+              selectedSlot={selectedSlot}
+              scheduledCount={scheduledCount}
+              onSelectSlot={setSelectedSlot}
+            />
           </div>
         )}
 
@@ -462,80 +641,12 @@ export function BookPtSessionModal({
               {t('workout.schedule.booking.workoutPlanRequiredDesc')}
             </p>
 
-            {loadingPlan ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-1">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} height={68} rounded="xl" />
-                ))}
-              </div>
-            ) : planBookingData.days?.length ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {planBookingData.days.map((day) => {
-                  const isSelected = selectedPlanDayId === day.planDayId
-                  const isCompleted = day.status === 'completed'
-                  const isScheduled = day.status === 'scheduled'
-                  const isAvailable = day.status === 'available'
-
-                  return (
-                    <Button
-                      variant="plain"
-                      size="compact"
-                      key={day.planDayId}
-                      type="button"
-                      disabled={!isAvailable}
-                      onClick={() => setSelectedPlanDayId(day.planDayId)}
-                      className={`relative flex flex-col justify-between rounded-xl p-3 text-left transition-all ${
-                        isSelected
-                          ? 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-md ring-1 ring-action-accent'
-                          : isAvailable
-                            ? 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
-                            : isCompleted
-                              ? 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/60 opacity-60'
-                              : 'cursor-not-allowed border border-status-warning-border/50 bg-status-warning-subtle/30 text-fg-muted opacity-75'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={`text-sm font-semibold truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
-                          {day.name || t('workout.schedule.dayWeek', { day: day.dayNumber, week: day.weekNumber })}
-                        </span>
-                        {isCompleted && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-success-border/50 bg-status-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-success-fg">
-                            <CheckCircle2 size={11} />
-                            {t('workout.schedule.booking.dayStatusCompleted')}
-                          </span>
-                        )}
-                        {isScheduled && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-warning-border/50 bg-status-warning-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-warning-fg">
-                            <Clock size={11} />
-                            {t('workout.schedule.booking.dayStatusScheduled')}
-                          </span>
-                        )}
-                        {isAvailable && (
-                          <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
-                            isSelected
-                              ? 'border-action-accent/40 bg-action-accent/20 text-action-accent font-bold'
-                              : 'border-status-info-border bg-status-info-subtle text-status-info-fg'
-                          }`}>
-                            {t('workout.schedule.booking.dayStatusAvailable')}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-2 flex items-center justify-between text-xs text-fg-muted">
-                        <span>
-                          {t('workout.schedule.booking.dayExercisesCount', { count: day.exerciseCount })}
-                        </span>
-                        {day.notes && (
-                          <span className="truncate max-w-[130px] italic text-fg-muted/70 text-[11px]">
-                            {day.notes}
-                          </span>
-                        )}
-                      </div>
-                    </Button>
-                  )
-                })}
-              </div>
-            ) : null}
+            <BookingPlanDaysSection
+              loadingPlan={loadingPlan}
+              planBookingData={planBookingData}
+              selectedPlanDayId={selectedPlanDayId}
+              onSelectPlanDay={setSelectedPlanDayId}
+            />
           </div>
         )}
       </div>

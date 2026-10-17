@@ -5,7 +5,7 @@ import { ArrowLeft, Save, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
-import { STAFF_POSITION_COLOR, USER_STATUS_COLOR } from '@/lib/owner-constants'
+import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import {
   type StaffPosition,
   staffService,
@@ -200,7 +200,7 @@ export default function UserDetailPage() {
               }}
               className="space-y-5"
             >
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-content-primary">
                 {isNew
                   ? t('staffManagement.detail.newInfoTitle')
                   : t('staffManagement.detail.editInfoTitle')}
@@ -285,7 +285,7 @@ export default function UserDetailPage() {
           {!isNew && (
             <Card variant="compact">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-base font-bold text-white">
+                <h2 className="text-base font-bold text-content-primary">
                   {t('staffManagement.detail.scheduleTitle')}
                 </h2>
               </div>
@@ -296,13 +296,13 @@ export default function UserDetailPage() {
                   {schedules.map((s) => (
                     <div
                       key={s.scheduleId}
-                      className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.025] px-4 py-3"
+                      className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle px-4 py-3"
                     >
                       <div>
-                        <div className="text-sm font-semibold text-white">
+                        <div className="text-sm font-semibold text-content-primary">
                           {formatDate(s.workDate)}
                         </div>
-                        <div className="text-xs rogym-text-dim">
+                        <div className="text-xs text-content-muted">
                           {SHIFT_LABEL[s.shift] ?? s.shift}
                         </div>
                       </div>
@@ -317,8 +317,8 @@ export default function UserDetailPage() {
         {!isNew && staff && (
           <aside className="space-y-5">
             <Card variant="compact">
-              <div className="rogym-avatar-ring mb-4 flex h-14 w-14 items-center justify-center rounded-full">
-                <span className="rogym-font-display text-2xl text-[var(--rogym-teal)]">
+              <div className="border border-brand-secondary/30 bg-brand-secondary/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full">
+                <span className="font-display text-2xl text-brand-secondary">
                   {staff.fullName
                     .split(' ')
                     .map((w) => w[0])
@@ -328,24 +328,14 @@ export default function UserDetailPage() {
                     .toUpperCase()}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white">{staff.fullName}</h3>
-              <p className="text-sm rogym-text-secondary">{staff.email}</p>
-              {staff.phone && <p className="text-sm rogym-text-dim">{staff.phone}</p>}
+              <h3 className="text-lg font-bold text-content-primary">{staff.fullName}</h3>
+              <p className="text-sm text-content-secondary">{staff.email}</p>
+              {staff.phone && <p className="text-sm text-content-muted">{staff.phone}</p>}
               <div className="mt-3 flex flex-wrap gap-2">
-                <Badge
-                  style={{
-                    borderColor: `${STAFF_POSITION_COLOR[staff.position] ?? '#6b7280'}40`,
-                    color: STAFF_POSITION_COLOR[staff.position] ?? '#6b7280',
-                  }}
-                >
+                <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'muted'}>
                   {POSITION_LABEL[staff.position] ?? staff.position}
                 </Badge>
-                <Badge
-                  style={{
-                    borderColor: `${USER_STATUS_COLOR[staff.status] ?? '#6b7280'}40`,
-                    color: USER_STATUS_COLOR[staff.status] ?? '#6b7280',
-                  }}
-                >
+                <Badge tone={USER_STATUS_TONE[staff.status] ?? 'muted'}>
                   {USER_STATUS_LABEL[staff.status] ?? staff.status}
                 </Badge>
               </div>
@@ -353,7 +343,7 @@ export default function UserDetailPage() {
 
             {staff.staffId !== currentUser?.staffId && (
               <Card variant="compact">
-                <h3 className="mb-3 text-sm font-semibold text-white">
+                <h3 className="mb-3 text-sm font-semibold text-content-primary">
                   {t('staffManagement.detail.actions')}
                 </h3>
                 <Button

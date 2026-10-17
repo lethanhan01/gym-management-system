@@ -68,18 +68,31 @@ function getInitials(name?: string): string {
   return (parts[0][0] + (parts.at(-1)?.[0] ?? '')).toUpperCase()
 }
 
-function renderAvatarContent(
-  hasImage: boolean,
-  src: string | null | undefined,
-  alt: string | undefined,
-  name: string | undefined,
-  roundedClass: string,
-  imageClassName: string | undefined,
-  setImageError: (err: boolean) => void,
-  fallback: ReactNode | undefined,
-  initials: string,
+interface RenderAvatarContentOptions {
+  hasImage: boolean
+  src?: string | null
+  alt?: string
+  name?: string
+  roundedClass: string
+  imageClassName?: string
+  setImageError: (err: boolean) => void
+  fallback?: ReactNode
+  initials: string
   sizeCfg: (typeof SIZE_CLASSES)[AvatarSize]
-): ReactNode {
+}
+
+function renderAvatarContent({
+  hasImage,
+  src,
+  alt,
+  name,
+  roundedClass,
+  imageClassName,
+  setImageError,
+  fallback,
+  initials,
+  sizeCfg,
+}: Readonly<RenderAvatarContentOptions>): ReactNode {
   if (hasImage && src) {
     return (
       <img
@@ -161,7 +174,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         )}
         {...props}
       >
-        {renderAvatarContent(
+        {renderAvatarContent({
           hasImage,
           src,
           alt,
@@ -171,8 +184,8 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
           setImageError,
           fallback,
           initials,
-          sizeCfg
-        )}
+          sizeCfg,
+        })}
 
         {status && (
           <span

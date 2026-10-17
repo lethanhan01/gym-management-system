@@ -6,7 +6,7 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { type StaffPosition, staffService, type StaffProfile } from '@/services/staff.service'
-import { STAFF_POSITION_COLOR, USER_STATUS_COLOR } from '@/lib/owner-constants'
+import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import {
   Page,
   PageHeader,
@@ -113,8 +113,8 @@ export default function UsersOverviewPage() {
       header: t('usersOverview.memberTable.name'),
       render: (member) => (
         <div>
-          <div className="font-semibold text-white">{member.fullName}</div>
-          <div className="mt-1 text-xs rogym-text-dim">
+          <div className="font-semibold text-content-primary">{member.fullName}</div>
+          <div className="mt-1 text-xs text-content-muted">
             {member.memberCode} · {member.email}
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function UsersOverviewPage() {
       key: 'package',
       header: t('usersOverview.memberTable.package'),
       render: (member) => (
-        <span className="rogym-text-secondary">
+        <span className="text-content-secondary">
           {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}
         </span>
       ),
@@ -133,7 +133,7 @@ export default function UsersOverviewPage() {
       key: 'expiry',
       header: t('usersOverview.memberTable.expiry'),
       render: (member) => (
-        <span className="rogym-text-secondary">
+        <span className="text-content-secondary">
           {formatDate(member.activeSubscription?.endDate)}
         </span>
       ),
@@ -180,8 +180,8 @@ export default function UsersOverviewPage() {
       header: t('usersOverview.staffTable.name'),
       render: (s) => (
         <div>
-          <div className="font-semibold text-white">{s.fullName}</div>
-          <div className="mt-1 text-xs rogym-text-dim">{s.staffCode}</div>
+          <div className="font-semibold text-content-primary">{s.fullName}</div>
+          <div className="mt-1 text-xs text-content-muted">{s.staffCode}</div>
         </div>
       ),
     },
@@ -189,9 +189,7 @@ export default function UsersOverviewPage() {
       key: 'position',
       header: t('usersOverview.staffTable.position'),
       render: (s) => (
-        <Badge
-          style={{ borderColor: `${STAFF_POSITION_COLOR[s.position] ?? '#6b7280'}40`, color: STAFF_POSITION_COLOR[s.position] ?? '#6b7280' }}
-        >
+        <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'muted'}>
           {POSITION_LABEL[s.position] ?? s.position}
         </Badge>
       ),
@@ -200,9 +198,9 @@ export default function UsersOverviewPage() {
       key: 'contact',
       header: t('usersOverview.staffTable.contact'),
       render: (s) => (
-        <div className="rogym-text-secondary">
+        <div className="text-content-secondary">
           <div>{s.email}</div>
-          {s.phone && <div className="text-xs rogym-text-dim">{s.phone}</div>}
+          {s.phone && <div className="text-xs text-content-muted">{s.phone}</div>}
         </div>
       ),
     },
@@ -210,9 +208,7 @@ export default function UsersOverviewPage() {
       key: 'status',
       header: t('usersOverview.staffTable.status'),
       render: (s) => (
-        <Badge
-          style={{ borderColor: `${USER_STATUS_COLOR[s.status ?? 'active'] ?? '#6b7280'}40`, color: USER_STATUS_COLOR[s.status ?? 'active'] ?? '#6b7280' }}
-        >
+        <Badge tone={USER_STATUS_TONE[s.status ?? 'active'] ?? 'muted'}>
           {USER_STATUS_LABEL[s.status ?? 'active'] ?? s.status ?? 'active'}
         </Badge>
       ),
@@ -308,20 +304,20 @@ export default function UsersOverviewPage() {
             <Card variant="compact">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
                     <UserRound size={19} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{member.fullName}</div>
-                    <div className="text-xs rogym-text-dim">{member.memberCode}</div>
+                    <div className="font-semibold text-content-primary">{member.fullName}</div>
+                    <div className="text-xs text-content-muted">{member.memberCode}</div>
                   </div>
                 </div>
                 <StatusBadge status={member.activeSubscription?.status ?? member.status} />
               </div>
-              <div className="mt-3 text-sm rogym-text-secondary">
+              <div className="mt-3 text-sm text-content-secondary">
                 {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}
                 {member.activeSubscription?.endDate && (
-                  <span className="ml-2 text-xs rogym-text-dim">
+                  <span className="ml-2 text-xs text-content-muted">
                     ·{' '}
                     {t('usersOverview.expiresOn', {
                       date: formatDate(member.activeSubscription.endDate),
@@ -366,23 +362,21 @@ export default function UsersOverviewPage() {
             <Card variant="compact">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
                     <UserRound size={19} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{s.fullName}</div>
-                    <div className="text-xs rogym-text-dim">{s.staffCode}</div>
+                    <div className="font-semibold text-content-primary">{s.fullName}</div>
+                    <div className="text-xs text-content-muted">{s.staffCode}</div>
                   </div>
                 </div>
-                <Badge
-                  style={{ borderColor: `${STAFF_POSITION_COLOR[s.position] ?? '#6b7280'}40`, color: STAFF_POSITION_COLOR[s.position] ?? '#6b7280' }}
-                >
+                <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'muted'}>
                   {POSITION_LABEL[s.position] ?? s.position}
                 </Badge>
               </div>
-              <div className="mt-3 text-sm rogym-text-secondary">
+              <div className="mt-3 text-sm text-content-secondary">
                 {s.email}
-                {s.phone && <span className="ml-2 text-xs rogym-text-dim">· {s.phone}</span>}
+                {s.phone && <span className="ml-2 text-xs text-content-muted">· {s.phone}</span>}
               </div>
             </Card>
           )}

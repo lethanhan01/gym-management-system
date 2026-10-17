@@ -14,7 +14,6 @@ import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/lib/currency'
 import { todayInput } from '@/lib/date'
-import { OWNER_ACCENT } from '@/lib/owner-constants'
 import {
   reportService,
   type RevenueBreakdown,
@@ -128,12 +127,12 @@ function buildWeeks(from: string, to: string): (string | null)[][] {
 }
 
 function getCellColor(amount: number, max: number): string {
-  if (max === 0 || amount === 0) return 'rgba(255,255,255,0.05)'
+  if (max === 0 || amount === 0) return 'color-mix(in srgb, var(--color-surface-card) 60%, transparent)'
   const r = amount / max
-  if (r < 0.25) return 'rgba(6,195,132,0.18)'
-  if (r < 0.5) return 'rgba(6,195,132,0.38)'
-  if (r < 0.75) return 'rgba(6,195,132,0.60)'
-  return 'rgba(6,195,132,0.82)'
+  if (r < 0.25) return 'color-mix(in srgb, var(--color-action-primary) 18%, transparent)'
+  if (r < 0.5) return 'color-mix(in srgb, var(--color-action-primary) 38%, transparent)'
+  if (r < 0.75) return 'color-mix(in srgb, var(--color-action-primary) 60%, transparent)'
+  return 'color-mix(in srgb, var(--color-action-primary) 82%, transparent)'
 }
 
 function formatVndShort(amount: number): string {
@@ -160,7 +159,7 @@ function getWeekCellBackground(
   maxAmount: number
 ): string {
   if (!date) return 'transparent'
-  if (isFuture) return 'rgba(255,255,255,0.03)'
+  if (isFuture) return 'color-mix(in srgb, var(--color-surface-card) 30%, transparent)'
   return getCellColor(amount, maxAmount)
 }
 
@@ -171,7 +170,7 @@ function getMonthQuarterCellBackground(
   maxAmount: number
 ): string {
   if (!date) return 'transparent'
-  if (isFuture) return 'rgba(255,255,255,0.02)'
+  if (isFuture) return 'color-mix(in srgb, var(--color-surface-card) 20%, transparent)'
   return getCellColor(amount, maxAmount)
 }
 
@@ -182,16 +181,16 @@ function renderWeekCellAmount(
   emptyLabel: string
 ) {
   if (isFuture) {
-    return <span className="text-[10px] rogym-text-dim">—</span>
+    return <span className="text-[10px] text-fg-dim">—</span>
   }
   if (hasRevenue) {
     return (
-      <span className="text-xs font-semibold rogym-text-green leading-tight text-center">
+      <span className="text-xs font-semibold text-action-primary leading-tight text-center">
         {formatVndShort(amount)}
       </span>
     )
   }
-  return <span className="text-[10px] rogym-text-dim">{emptyLabel}</span>
+  return <span className="text-[10px] text-fg-dim">{emptyLabel}</span>
 }
 
 function formatGrowthValue(growth: number | null): string {
@@ -215,17 +214,17 @@ function GridTooltip({
 }>) {
   return (
     <div
-      className="fixed z-50 rounded-xl border border-white/10 bg-[var(--rogym-bg-elevated-green)] px-3 py-2 text-sm shadow-xl pointer-events-none"
+      className="fixed z-50 rounded-xl border border-line-accent-subtle bg-surface-elevated px-3 py-2 text-sm shadow-xl pointer-events-none"
       style={{ left: x + 14, top: y - 58 }}
     >
-      <p className="text-xs rogym-text-dim">
+      <p className="text-xs text-fg-dim">
         {new Date(date + 'T00:00:00').toLocaleDateString('vi-VN', {
           day: 'numeric',
           month: 'numeric',
           year: 'numeric',
         })}
       </p>
-      <p className="font-bold rogym-text-green">{formatVnd(amount)}</p>
+      <p className="font-bold text-action-primary">{formatVnd(amount)}</p>
     </div>
   )
 }
@@ -281,7 +280,7 @@ function RevenueDayGrid({
                 className="rounded-xl flex flex-col items-center justify-center gap-1 min-h-[84px] px-1 py-3 transition-colors"
                 style={{
                   backgroundColor: getWeekCellBackground(date, isFuture, amount, maxAmount),
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  border: '1px solid var(--color-line-subtle)',
                 }}
                 onMouseMove={
                   hasRevenue
@@ -291,8 +290,8 @@ function RevenueDayGrid({
               >
                 {date && (
                   <>
-                    <span className="text-[11px] rogym-text-dim font-medium">{DOW_HEADERS[di]}</span>
-                    <span className="text-sm font-bold text-white">
+                    <span className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</span>
+                    <span className="text-sm font-bold text-fg-primary">
                       {d!.getDate()}/{d!.getMonth() + 1}
                     </span>
                     {renderWeekCellAmount(
@@ -328,7 +327,7 @@ function RevenueDayGrid({
       {/* DOW header */}
       <div className={`grid grid-cols-7 ${gap} mb-1 min-w-[300px]`}>
         {DOW_HEADERS.map((h) => (
-          <div key={h} className="text-center text-[10px] font-semibold rogym-text-dim py-1">
+          <div key={h} className="text-center text-[10px] font-semibold text-fg-dim py-1">
             {h}
           </div>
         ))}
@@ -345,7 +344,7 @@ function RevenueDayGrid({
           return (
             <div key={firstReal ? `rev-week-${firstReal}` : `week-${wi}`}>
               {showMonthLabel && firstReal && (
-                <p className="text-[10px] font-semibold rogym-text-dim pt-2 pb-0.5 pl-0.5">
+                <p className="text-[10px] font-semibold text-fg-dim pt-2 pb-0.5 pl-0.5">
                   {t('reports.revenue.monthLabel', {
                     month: new Date(firstReal + 'T00:00:00').getMonth() + 1,
                   })}
@@ -379,14 +378,14 @@ function RevenueDayGrid({
                         <>
                           <span
                             className={`${dateSize} font-medium leading-tight ${
-                              isFuture ? 'rogym-text-dim opacity-40' : 'rogym-text-dim'
+                              isFuture ? 'text-fg-dim opacity-40' : 'text-fg-dim'
                             }`}
                           >
                             {d!.getDate()}
                           </span>
                           {hasRevenue && (
                             <span
-                              className={`${amtSize} font-semibold text-white leading-tight text-center`}
+                              className={`${amtSize} font-semibold text-fg-primary leading-tight text-center`}
                             >
                               {formatVndShort(amount)}
                             </span>
@@ -406,17 +405,20 @@ function RevenueDayGrid({
 
       {/* Color legend */}
       <div className="flex items-center gap-1.5 mt-4">
-        <span className="text-[10px] rogym-text-dim">{t('reports.revenue.legend.less')}</span>
+        <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.less')}</span>
         {[0, 0.18, 0.38, 0.6, 0.82].map((op, i) => (
           <div
             key={i}
             className="w-3 h-3 rounded-[3px]"
             style={{
-              backgroundColor: op === 0 ? 'rgba(255,255,255,0.05)' : `rgba(6,195,132,${op})`,
+              backgroundColor:
+                op === 0
+                  ? 'var(--color-surface-sunken)'
+                  : `color-mix(in srgb, var(--color-action-primary) ${Math.round(op * 100)}%, transparent)`,
             }}
           />
         ))}
-        <span className="text-[10px] rogym-text-dim">{t('reports.revenue.legend.more')}</span>
+        <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.more')}</span>
       </div>
 
       {tip && <GridTooltip {...tip} />}
@@ -560,13 +562,13 @@ export default function RevenuePage() {
     return (
       <div className="rogym-card rogym-card--compact p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-fg-primary">
             {t('reports.revenue.chartTitle')}
           </h2>
           {isPartial && (
-            <div className="flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-1.5">
-              <Info size={13} className="text-amber-400 shrink-0" />
-              <span className="text-xs text-amber-300">
+            <div className="flex items-center gap-1.5 rounded-xl bg-status-warning-bg border border-status-warning-border px-3 py-1.5">
+              <Info size={13} className="text-status-warning-fg shrink-0" />
+              <span className="text-xs text-status-warning-fg">
                 {t('reports.revenue.partialNote', {
                   from: new Date(loadedDisplay.from + 'T00:00:00').toLocaleDateString(
                     'vi-VN',
@@ -598,14 +600,14 @@ export default function RevenuePage() {
     return (
       <div className="rogym-card rogym-card--compact p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-fg-primary">
             {t('reports.revenue.topPackages')}
           </h2>
           {topPackages.length > 3 && (
             <Button
               type="button"
               variant="plain"
-              className="text-xs rogym-text-dim hover:text-white transition-colors p-0 h-auto"
+              className="text-xs text-fg-dim hover:text-fg-primary transition-colors p-0 h-auto"
               onClick={() => setShowAllPackages((prev) => !prev)}
             >
               {showAllPackages
@@ -620,31 +622,30 @@ export default function RevenuePage() {
             const barWidth = maxCount > 0 ? (pkg.count / maxCount) * 100 : 0
             return (
               <div key={pkg.packageId} className="flex items-center gap-4">
-                <span className="w-5 shrink-0 text-center text-sm font-bold rogym-text-dim">
+                <span className="w-5 shrink-0 text-center text-sm font-bold text-fg-dim">
                   {index + 1}
                 </span>
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-semibold text-white">
+                    <span className="truncate text-sm font-semibold text-fg-primary">
                       {pkg.name}
                     </span>
-                    <span className="shrink-0 text-xs rogym-text-dim">
+                    <span className="shrink-0 text-xs text-fg-dim">
                       {t('reports.revenue.packageSalesCount', { count: pkg.count })}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-surface-sunken overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition-all duration-500 bg-action-primary"
                         style={{
                           width: `${barWidth}%`,
-                          backgroundColor: OWNER_ACCENT,
                           opacity:
                             index === 0 ? 1 : 0.5 + 0.15 * (1 - index / topPackages.length),
                         }}
                       />
                     </div>
-                    <span className="shrink-0 text-xs rogym-text-secondary">
+                    <span className="shrink-0 text-xs text-fg-secondary">
                       {t('reports.revenue.packageDurationPrice', {
                         days: pkg.durationDays,
                         price: formatVnd(Number(pkg.price)),
@@ -693,7 +694,7 @@ export default function RevenuePage() {
         />
         <OwnerStatCard
           icon={
-            <span className={!isPositive ? 'text-red-400' : ''}>
+            <span className={!isPositive ? 'text-status-danger-fg' : ''}>
               {isPositive ? <TrendingUp size={18} /> : <TrendingDown size={18} />}
             </span>
           }
@@ -735,7 +736,7 @@ export default function RevenuePage() {
       {/* Bộ lọc */}
       <div className="rogym-card rogym-card--compact space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-1 rounded-xl bg-white/[0.04] p-1">
+          <div className="flex gap-1 rounded-xl bg-surface-sunken p-1">
             {(['week', 'month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
               <Button
                 key={m}
@@ -747,7 +748,7 @@ export default function RevenuePage() {
                 }}
                 aria-pressed={mode === m}
                 className={cn(
-                  'rogym-filter-chip rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap border border-white/10',
+                  'rogym-filter-chip rounded-lg px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors whitespace-nowrap border border-line-subtle',
                   mode === m && 'is-active'
                 )}
               >
@@ -771,7 +772,7 @@ export default function RevenuePage() {
         <div className="flex flex-wrap items-end gap-4">
           {(mode === 'week' || mode === 'month' || mode === 'quarter') && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium rogym-text-dim">
+              <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.year')}
               </label>
               <OwnerSelect
@@ -790,7 +791,7 @@ export default function RevenuePage() {
 
           {mode === 'week' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium rogym-text-dim">
+              <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.week')}
               </label>
               <OwnerSelect
@@ -809,7 +810,7 @@ export default function RevenuePage() {
 
           {mode === 'month' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium rogym-text-dim">
+              <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.month')}
               </label>
               <OwnerSelect
@@ -828,7 +829,7 @@ export default function RevenuePage() {
 
           {mode === 'quarter' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium rogym-text-dim">
+              <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.quarter')}
               </label>
               <OwnerSelect
@@ -848,7 +849,7 @@ export default function RevenuePage() {
           {mode === 'custom' && (
             <>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium rogym-text-dim">
+                <label className="text-xs font-medium text-fg-dim">
                   {t('reports.revenue.filter.from')}
                 </label>
                 <input
@@ -860,7 +861,7 @@ export default function RevenuePage() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium rogym-text-dim">
+                <label className="text-xs font-medium text-fg-dim">
                   {t('reports.revenue.filter.to')}
                 </label>
                 <input

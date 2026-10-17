@@ -1,6 +1,6 @@
 # Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet Tracker)
 
-> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:29:18.608Z.
+> Tự động tạo bởi `scripts/audit/measure-styles.mjs` vào lúc 2026-10-16T20:47:26.432Z.
 > Báo cáo theo dõi tiến độ giải thể CSS cũ, khử raw palette, loại bỏ tham chiếu `rogym-*`, giải thể `generated.css` (`rogym-sx-*`) và làm sạch mã HEX theo từng module.
 
 ## 1. Tổng Hợp Tiến Độ Toàn Dự Án

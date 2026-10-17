@@ -13,12 +13,13 @@ import {
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
-import { FEEDBACK_SEVERITY_COLOR } from '@/lib/owner-constants'
+import { FEEDBACK_SEVERITY_TONE } from '@/lib/owner-constants'
 import { useAuthStore } from '@/stores/authStore'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
+import { Badge } from '@/components/ui'
 import {
   OwnerEmptyState,
   OwnerErrorState,
@@ -26,7 +27,6 @@ import {
   OwnerPageHeader,
   OwnerSkeleton,
   OwnerStatCard,
-  OwnerBadge,
 } from '@/components/OwnerUI'
 
 const OwnerReportAction = memo(function OwnerReportAction() {
@@ -47,8 +47,8 @@ const EquipmentAlert = memo(function EquipmentAlert({
 }) {
   const { t } = useTranslation('owner')
   return (
-    <div className="rogym-error-alert flex items-center gap-4">
-      <AlertTriangle size={20} className="shrink-0 text-red-400" />
+    <div className="flex items-center gap-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+      <AlertTriangle size={20} className="shrink-0 text-status-danger-fg" />
       <div className="flex-1 text-sm">
         <span className="font-semibold">{t('dashboard.equipmentAlert')}: </span>
         {equipmentBroken > 0 && (
@@ -73,37 +73,37 @@ const MemberPackageSummary = memo(function MemberPackageSummary({
   return (
     <section className="rogym-card rogym-card--compact p-6">
       <div className="mb-5 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-white">{t('dashboard.membersAndPackages')}</h2>
-        <Link className="rogym-text-link rogym-text-link--accent" to="/owner/staff">
+        <h2 className="text-lg font-bold text-content-primary">{t('dashboard.membersAndPackages')}</h2>
+        <Link className="text-sm font-medium text-brand-secondary hover:underline" to="/owner/staff">
           {t('dashboard.viewDetail')}
         </Link>
       </div>
       <div className="space-y-3">
-        <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.025] p-4">
+        <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
           <div className="flex items-center gap-3">
-            <div className="rogym-icon-wrap flex h-9 w-9 items-center justify-center rounded-xl">
-              <Users size={18} className="rogym-text-green" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+              <Users size={18} />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white">{t('dashboard.totalMembers')}</div>
-              <div className="text-xs rogym-text-dim">{t('dashboard.systemWide')}</div>
+              <div className="text-sm font-semibold text-content-primary">{t('dashboard.totalMembers')}</div>
+              <div className="text-xs text-content-muted">{t('dashboard.systemWide')}</div>
             </div>
           </div>
-          <div className="text-xl font-bold text-white">{memberTotal}</div>
+          <div className="text-xl font-bold text-content-primary">{memberTotal}</div>
         </div>
-        <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.025] p-4">
+        <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
           <div className="flex items-center gap-3">
-            <div className="rogym-icon-wrap flex h-9 w-9 items-center justify-center rounded-xl">
-              <Package size={18} className="rogym-text-green" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+              <Package size={18} />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-content-primary">
                 {t('dashboard.activePackages')}
               </div>
-              <div className="text-xs rogym-text-dim">{t('dashboard.activeStatus')}</div>
+              <div className="text-xs text-content-muted">{t('dashboard.activeStatus')}</div>
             </div>
           </div>
-          <div className="text-xl font-bold text-white">{totalPackages}</div>
+          <div className="text-xl font-bold text-content-primary">{totalPackages}</div>
         </div>
       </div>
     </section>
@@ -125,15 +125,17 @@ const OpenFeedbackItem = memo(function OpenFeedbackItem({ feedback }: { feedback
   }
 
   return (
-    <div className="rounded-xl border border-white/5 p-3">
+    <div className="rounded-xl border border-border-subtle bg-surface-subtle p-3">
       <div className="flex items-start justify-between gap-3">
-        <div className="text-sm font-medium text-white line-clamp-2 flex-1">{feedback.content}</div>
-        <OwnerBadge
-          label={severityLabel[feedback.severity]}
-          color={FEEDBACK_SEVERITY_COLOR[feedback.severity]}
-        />
+        <div className="text-sm font-medium text-content-primary line-clamp-2 flex-1">{feedback.content}</div>
+        <Badge
+          tone={FEEDBACK_SEVERITY_TONE[feedback.severity] ?? 'muted'}
+          size="xs"
+        >
+          {severityLabel[feedback.severity]}
+        </Badge>
       </div>
-      <div className="mt-1 text-xs rogym-text-dim">
+      <div className="mt-1 text-xs text-content-muted">
         {formatDate(feedback.createdAt)} · {feedbackTypeLabel[feedback.feedbackType]}
       </div>
     </div>
@@ -257,8 +259,8 @@ export default function OwnerDashboardPage() {
             {/* Open feedback */}
             <section className="rogym-card rogym-card--compact p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white">{t('dashboard.pendingFeedback')}</h2>
-                <Link className="rogym-text-link rogym-text-link--accent" to="/owner/feedback">
+                <h2 className="text-lg font-bold text-content-primary">{t('dashboard.pendingFeedback')}</h2>
+                <Link className="text-sm font-medium text-brand-secondary hover:underline" to="/owner/feedback">
                   {t('dashboard.allFeedback')}
                 </Link>
               </div>

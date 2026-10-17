@@ -115,14 +115,14 @@ export default function OwnerProfilePage() {
         {/* Card 1: Personal Info */}
         <div className="rogym-card rogym-card--compact p-6 flex flex-col">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
               <User size={22} />
             </div>
             <h2 className="rogym-eyebrow">{t('profile.personalInfo')}</h2>
           </div>
 
           {saveError && (
-            <div className="mb-4 rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+            <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
               {saveError}
             </div>
           )}
@@ -131,7 +131,7 @@ export default function OwnerProfilePage() {
             <Form onSubmit={handleSave} className="flex flex-col flex-1">
               <div className="space-y-4">
                 <div>
-                  <label className="rogym-field-label mb-1.5 block">{t('profile.fullName')}</label>
+                  <label className="text-xs font-medium text-content-secondary mb-1.5 block">{t('profile.fullName')}</label>
                   <input
                     type="text"
                     value={editName}
@@ -141,7 +141,7 @@ export default function OwnerProfilePage() {
                   />
                 </div>
                 <div>
-                  <label className="rogym-field-label mb-1.5 block">{t('profile.phone')}</label>
+                  <label className="text-xs font-medium text-content-secondary mb-1.5 block">{t('profile.phone')}</label>
                   <input
                     type="tel"
                     value={editPhone}
@@ -205,19 +205,19 @@ export default function OwnerProfilePage() {
         {/* Card 2: Change Password */}
         <div className="rogym-card rogym-card--compact p-6 flex flex-col">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--rogym-teal-soft)] rogym-text-accent">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
               <KeyRound size={22} />
             </div>
             <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
           </div>
 
           {pwError && (
-            <div className="mb-4 rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+            <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
               {pwError}
             </div>
           )}
           {pwSuccess && (
-            <div className="mb-4 rounded-xl border border-green-400/20 bg-green-400/10 p-3 text-sm text-green-200">
+            <div className="mb-4 rounded-xl border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-fg">
               {t('profile.changePasswordSuccess')}
             </div>
           )}

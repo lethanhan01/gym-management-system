@@ -4,7 +4,6 @@ import type { TFunction } from 'i18next'
 import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { formatVnd } from '@/lib/currency'
-import { PACKAGE_STATUS_COLOR } from '@/lib/owner-constants'
 import packageService, {
   type Package,
   type CreatePackageDto,
@@ -24,7 +23,7 @@ import {
   Form,
   Input,
   Textarea,
-  Badge,
+  StatusBadge,
   type ColumnDef,
 } from '@/components/ui'
 
@@ -130,13 +129,13 @@ function PackageModal({
     >
       <Form id="pkg-form" onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
             {error}
           </div>
         )}
 
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/80">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-content-secondary">
             {t('packages.form.includesPt')}
           </label>
           <div className="flex gap-3">
@@ -303,19 +302,19 @@ export default function PackagesPage() {
       key: 'code',
       header: t('packages.table.code'),
       render: (pkg) => (
-        <span className="font-mono text-xs rogym-text-dim">{pkg.packageCode}</span>
+        <span className="font-mono text-xs text-content-muted">{pkg.packageCode}</span>
       ),
     },
     {
       key: 'name',
       header: t('packages.table.name'),
-      render: (pkg) => <span className="font-semibold text-white">{pkg.name}</span>,
+      render: (pkg) => <span className="font-semibold text-content-primary">{pkg.name}</span>,
     },
     {
       key: 'duration',
       header: t('packages.table.duration'),
       render: (pkg) => (
-        <span className="rogym-text-secondary">
+        <span className="text-content-secondary">
           {t('packages.daysCount', { days: pkg.durationDays })}
         </span>
       ),
@@ -324,7 +323,7 @@ export default function PackagesPage() {
       key: 'price',
       header: t('packages.table.price'),
       render: (pkg) => (
-        <span className="font-semibold text-[var(--rogym-teal)]">
+        <span className="font-semibold text-brand-secondary">
           {formatVnd(Number(pkg.price))}
         </span>
       ),
@@ -333,14 +332,10 @@ export default function PackagesPage() {
       key: 'status',
       header: t('packages.table.status'),
       render: (pkg) => (
-        <Badge
-          style={{
-            borderColor: `${(pkg.deletedAt ? '#6b7280' : PACKAGE_STATUS_COLOR[pkg.status] ?? '#6b7280')}40`,
-            color: pkg.deletedAt ? '#6b7280' : (PACKAGE_STATUS_COLOR[pkg.status] ?? '#6b7280'),
-          }}
-        >
-          {getPackageStatusLabel(pkg, t)}
-        </Badge>
+        <StatusBadge
+          status={pkg.deletedAt ? 'deleted' : pkg.status}
+          label={getPackageStatusLabel(pkg, t)}
+        />
       ),
     },
     {
@@ -350,7 +345,7 @@ export default function PackagesPage() {
       render: (pkg) => (
         <div className="flex items-center justify-end gap-2">
           {pkg.deletedAt ? (
-            <span className="text-xs rogym-text-dim">{t('packages.noActions')}</span>
+            <span className="text-xs text-content-muted">{t('packages.noActions')}</span>
           ) : (
             <>
               <Button

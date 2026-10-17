@@ -1,7 +1,7 @@
 @layer components {
   @media (max-width: 639px) {
     .rogym-topbar__subscription-cta {
-      display: none !important;
+      display: none;
     }
   }
 

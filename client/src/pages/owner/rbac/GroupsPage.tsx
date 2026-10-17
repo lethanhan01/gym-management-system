@@ -82,7 +82,7 @@ function EditGroupModal({
         className="space-y-5"
       >
         {error && (
-          <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
             {error}
           </div>
         )}
@@ -194,7 +194,7 @@ function PermissionsModal({
       }
     >
       {error && (
-        <div className="mx-6 mt-4 rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+        <div className="mx-6 mt-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
           {error}
         </div>
       )}
@@ -202,14 +202,14 @@ function PermissionsModal({
       <div className="space-y-6 p-6">
         {Object.entries(grouped).map(([resource, perms]) => (
           <div key={resource}>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-widest rogym-text-accent">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-action-accent">
               {resource}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {perms.map((p) => {
                 const isOn = selected.has(p.permissionId)
                 return (
-                  // `border` + `bg-white/[0.04]` override the plain variant's `border-0 bg-transparent`
+                  // `border` + `bg-surface-sunken` override the plain variant's `border-0 bg-transparent`
                   // (utilities layer beats .rogym-choice-chip); `.is-active` still wins by specificity.
                   <Button
                     key={p.permissionId}
@@ -218,17 +218,17 @@ function PermissionsModal({
                     aria-pressed={isOn}
                     onClick={() => toggle(p.permissionId)}
                     className={cn(
-                      'rogym-choice-chip flex items-center gap-2 border bg-white/[0.04] px-3 py-2.5 text-left text-sm',
+                      'rogym-choice-chip flex items-center gap-2 border border-line-subtle bg-surface-sunken px-3 py-2.5 text-left text-sm',
                       isOn && 'is-active'
                     )}
                   >
                     <span
                       className={cn(
                         'flex h-5 w-5 shrink-0 items-center justify-center rounded-md',
-                        isOn ? 'bg-rogym-green' : 'bg-white/[0.08]'
+                        isOn ? 'bg-action-primary' : 'bg-surface-card'
                       )}
                     >
-                      {isOn && <Check size={12} className="text-rogym-bg-base" />}
+                      {isOn && <Check size={12} className="text-action-primary-fg" />}
                     </span>
                     <span className="block">
                       <span className="block font-medium">{p.code}</span>
@@ -337,27 +337,27 @@ export default function GroupsPage() {
           <div className="flex items-center gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-white">{group.name}</h3>
+                <h3 className="font-bold text-fg-primary">{group.name}</h3>
                 {isSystem && (
-                  <span className="rounded-sm border border-white/15 bg-white/[0.06] px-1.5 py-0.5 text-[10px] uppercase tracking-wider rogym-text-dim">
+                  <span className="rounded-sm border border-line-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-fg-dim">
                     {t('rbac.groups.systemBadge')}
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs rogym-text-dim line-clamp-1">
+              <p className="mt-0.5 text-xs text-fg-dim line-clamp-1">
                 {group.description}
               </p>
             </div>
           </div>
         </div>
-        <div className="flex gap-4 text-sm rogym-text-secondary">
+        <div className="flex gap-4 text-sm text-fg-secondary">
           <span className="flex items-center gap-1">
             <Users size={13} /> {t('rbac.groups.memberCount', { count: group.memberCount })}
           </span>
           <span>{t('rbac.groups.permissionCount', { count: group.permissionCount })}</span>
         </div>
-        <div className="mb-1 min-h-[88px] rounded-xl border border-white/5 bg-white/[0.025] p-3">
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider rogym-text-dim">
+        <div className="mb-1 min-h-[88px] rounded-xl border border-line-subtle bg-surface-sunken p-3">
+          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
             {t('rbac.groups.assignedPermissions')}
           </div>
           {group.permissions && group.permissions.length > 0 ? (
@@ -365,25 +365,25 @@ export default function GroupsPage() {
               {group.permissions.slice(0, 6).map((permission) => (
                 <span
                   key={permission.permissionId}
-                  className="max-w-full truncate rounded-lg border border-[var(--rogym-green-soft-border)] bg-[var(--rogym-green-soft)] px-2 py-1 text-[11px] font-medium rogym-text-accent"
+                  className="max-w-full truncate rounded-lg border border-action-primary-soft-border bg-action-primary-soft px-2 py-1 text-[11px] font-medium text-action-accent"
                   title={`${permission.code} - ${permission.name}`}
                 >
                   {permission.code}
                 </span>
               ))}
               {group.permissions.length > 6 && (
-                <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] font-medium rogym-text-secondary">
+                <span className="rounded-lg border border-line-subtle bg-surface-sunken px-2 py-1 text-[11px] font-medium text-fg-secondary">
                   {t('rbac.groups.morePermissions', { count: group.permissions.length - 6 })}
                 </span>
               )}
             </div>
           ) : (
-            <p className="text-xs rogym-text-dim">{t('rbac.groups.noPermissions')}</p>
+            <p className="text-xs text-fg-dim">{t('rbac.groups.noPermissions')}</p>
           )}
         </div>
         <div className="mt-auto flex gap-2 pt-2">
           {group.name === 'owner' ? (
-            <div className="flex-1 rounded-xl border border-[var(--rogym-amber-soft-border)] bg-[var(--rogym-amber-soft)] px-3 py-2 text-xs font-medium text-amber-200">
+            <div className="flex-1 rounded-xl border border-status-warning-border bg-status-warning-bg px-3 py-2 text-xs font-medium text-status-warning-fg">
               {t('rbac.groups.ownerNote')}
             </div>
           ) : (
@@ -472,13 +472,13 @@ export default function GroupsPage() {
       />
 
       {deleteError && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
           {deleteError}
         </div>
       )}
 
       {permissionsError && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
           {permissionsError}
         </div>
       )}

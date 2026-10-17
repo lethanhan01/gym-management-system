@@ -203,7 +203,8 @@ export default function NotificationBell() {
         if (cancelled || items.length === 0) return
 
         const sorted = [...items].sort((a, b) => toNumberId(a.notificationId) - toNumberId(b.notificationId))
-        const newest = sorted[sorted.length - 1]
+        const newest = sorted.at(-1)
+        if (!newest) return
 
         // Chỉ hiển thị toast khi panel không mở và thỏa mãn cooldown
         if (!openRef.current) {

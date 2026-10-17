@@ -29,13 +29,13 @@ function ChatWidgetHeaderInfo({
   isTrainerListView,
   currentConversation,
   unreadTotal,
-}: {
+}: Readonly<{
   isMember: boolean
   isTrainer: boolean
   isTrainerListView: boolean
   currentConversation: ConversationSummary | null
   unreadTotal: number
-}) {
+}>) {
   const { t } = useTranslation('chat')
   if (isMember && currentConversation) {
     return (
@@ -99,11 +99,11 @@ function TrainerConversationList({
   isLoadingConversations,
   conversations,
   onSelectConversation,
-}: {
+}: Readonly<{
   isLoadingConversations: boolean
   conversations: ConversationSummary[]
   onSelectConversation: (conversationId: string) => void
-}) {
+}>) {
   const { t, i18n } = useTranslation('chat')
   const isJa = i18n.language.startsWith('ja')
   if (isLoadingConversations && conversations.length === 0) {
@@ -277,6 +277,10 @@ export function FloatingChatWidget() {
     ? typingUsers[activeConversationId] || {}
     : {}
 
+  const unreadCountLabel = unreadTotal > 99 ? '99+' : unreadTotal
+  const unreadSuffix = unreadTotal > 0 ? ` (${unreadCountLabel} ${t('unreadShort', 'tin chưa đọc')})` : ''
+  const openChatAriaLabel = `${t('openChat', 'Mở khung trò chuyện')}${unreadSuffix}`
+
   return (
     <>
       {/* Nút bong bóng tròn nổi ở góc dưới phải */}
@@ -295,7 +299,7 @@ export function FloatingChatWidget() {
                 color: 'var(--rogym-green-dark)',
                 boxShadow: '0 8px 28px rgba(66, 224, 158, 0.45), 0 0 16px rgba(6, 195, 132, 0.35)',
               }}
-              aria-label={`${t('openChat', 'Mở khung trò chuyện')}${unreadTotal > 0 ? ` (${unreadTotal > 99 ? '99+' : unreadTotal} ${t('unreadShort', 'tin chưa đọc')})` : ''}`}
+              aria-label={openChatAriaLabel}
             >
               <MessageSquare
                 size={26}

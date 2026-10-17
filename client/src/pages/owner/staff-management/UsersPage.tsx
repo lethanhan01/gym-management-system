@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { CalendarDays, Eye, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
-import { STAFF_POSITION_COLOR, USER_STATUS_COLOR } from '@/lib/owner-constants'
+import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import {
   type StaffPosition,
   staffService,
@@ -117,21 +117,21 @@ export default function UsersPage() {
       key: 'code',
       header: t('staffManagement.users.table.code'),
       render: (staff) => (
-        <span className="font-mono text-xs rogym-text-dim">{staff.staffCode}</span>
+        <span className="font-mono text-xs text-content-muted">{staff.staffCode}</span>
       ),
     },
     {
       key: 'name',
       header: t('staffManagement.users.table.name'),
       render: (staff) => (
-        <span className="font-semibold text-white">{staff.fullName}</span>
+        <span className="font-semibold text-content-primary">{staff.fullName}</span>
       ),
     },
     {
       key: 'email',
       header: t('staffManagement.users.table.email'),
       render: (staff) => (
-        <span className="rogym-text-secondary">{staff.email}</span>
+        <span className="text-content-secondary">{staff.email}</span>
       ),
     },
     {
@@ -139,12 +139,7 @@ export default function UsersPage() {
       header: t('staffManagement.users.table.position'),
       align: 'right',
       render: (staff) => (
-        <Badge
-          style={{
-            borderColor: `${STAFF_POSITION_COLOR[staff.position] ?? '#6b7280'}40`,
-            color: STAFF_POSITION_COLOR[staff.position] ?? '#6b7280',
-          }}
-        >
+        <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'muted'}>
           {positionLabel[staff.position] ?? staff.position}
         </Badge>
       ),
@@ -153,12 +148,7 @@ export default function UsersPage() {
       key: 'status',
       header: t('staffManagement.users.table.status'),
       render: (staff) => (
-        <Badge
-          style={{
-            borderColor: `${USER_STATUS_COLOR[staff.status] ?? '#6b7280'}40`,
-            color: USER_STATUS_COLOR[staff.status] ?? '#6b7280',
-          }}
-        >
+        <Badge tone={USER_STATUS_TONE[staff.status] ?? 'muted'}>
           {userStatusLabel[staff.status] ?? staff.status}
         </Badge>
       ),

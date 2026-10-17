@@ -32,6 +32,31 @@ const columnClasses = {
   4: 'grid-cols-2 sm:grid-cols-4',
 }
 
+function getSlotReasonLabel(reason?: string) {
+  switch (reason) {
+    case 'PAST_TIME':
+      return 'Đã qua'
+    case 'BUSY':
+    case 'BOOKED':
+    case 'TRAINER_BUSY':
+      return 'Đã kín'
+    case 'ROOM_FULL':
+      return 'Hết phòng'
+    default:
+      return reason ?? 'Không khả dụng'
+  }
+}
+
+function getSlotItemClassName(isSelected: boolean, available: boolean): string {
+  if (isSelected) {
+    return 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
+  }
+  if (available) {
+    return 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-line-accent-subtle hover:bg-surface-card-hover'
+  }
+  return 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-disabled opacity-50'
+}
+
 export function TimeSlotPicker({
   slots,
   selectedSlot,
@@ -57,20 +82,7 @@ export function TimeSlotPicker({
     }
   }
 
-  function getSlotReasonLabel(reason?: string) {
-    switch (reason) {
-      case 'PAST_TIME':
-        return 'Đã qua'
-      case 'BUSY':
-      case 'BOOKED':
-      case 'TRAINER_BUSY':
-        return 'Đã kín'
-      case 'ROOM_FULL':
-        return 'Hết phòng'
-      default:
-        return reason ?? 'Không khả dụng'
-    }
-  }
+
 
   if (loading) {
     return (
@@ -110,11 +122,7 @@ export function TimeSlotPicker({
             onClick={() => onSelectSlot(slot)}
             className={cn(
               'relative flex flex-col items-center justify-center rounded-xl p-3 text-center text-sm font-semibold transition-all touch-manipulation',
-              isSelected
-                ? 'border-2 border-action-accent bg-action-accent/20 text-fg-primary shadow-xs ring-1 ring-action-accent/40'
-                : slot.available
-                  ? 'border border-line-subtle bg-surface-sunken text-fg-primary hover:border-line-accent-subtle hover:bg-surface-card-hover'
-                  : 'cursor-not-allowed border border-line-subtle bg-surface-sunken text-fg-disabled opacity-50',
+              getSlotItemClassName(Boolean(isSelected), slot.available),
               slotClassName
             )}
           >

@@ -208,20 +208,20 @@ export default function EquipmentPage() {
       key: 'code',
       header: t('equipment.table.code'),
       render: (eq) => (
-        <span className="font-mono text-xs rogym-text-dim">{eq.equipmentCode}</span>
+        <span className="font-mono text-xs text-content-muted">{eq.equipmentCode}</span>
       ),
     },
     {
       key: 'name',
       header: t('equipment.table.name'),
-      render: (eq) => <span className="font-semibold text-white">{eq.name}</span>,
+      render: (eq) => <span className="font-semibold text-content-primary">{eq.name}</span>,
     },
     {
       key: 'room',
       header: t('equipment.table.room'),
       render: (eq) => (
-        <span className="rogym-text-secondary">
-          {eq.roomName ?? <span className="rogym-text-dim italic">{t('equipment.noRoom')}</span>}
+        <span className="text-content-secondary">
+          {eq.roomName ?? <span className="text-content-muted italic">{t('equipment.noRoom')}</span>}
         </span>
       ),
     },
@@ -229,14 +229,14 @@ export default function EquipmentPage() {
       key: 'importDate',
       header: t('equipment.table.importDate'),
       render: (eq) => (
-        <span className="rogym-text-secondary">{formatDate(eq.importDate)}</span>
+        <span className="text-content-secondary">{formatDate(eq.importDate)}</span>
       ),
     },
     {
       key: 'warrantyUntil',
       header: t('equipment.table.warrantyUntil'),
       render: (eq) => (
-        <span className="rogym-text-secondary">{formatDate(eq.warrantyUntil)}</span>
+        <span className="text-content-secondary">{formatDate(eq.warrantyUntil)}</span>
       ),
     },
     {
@@ -360,7 +360,7 @@ export default function EquipmentPage() {
       >
         <Form id="equipment-form" className="space-y-4" onSubmit={handleSubmit}>
           {formError && (
-            <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+            <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
               {formError}
             </div>
           )}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Badge, type BadgeTone } from '@/components/ui'
 import { rbacService, type Permission } from '@/services/rbac.service'
 import {
   OwnerEmptyState,
@@ -12,22 +13,22 @@ import {
   OwnerSearchToolbar,
 } from '@/components/OwnerUI'
 
-const ACTION_COLOR: Record<string, string> = {
-  read: '#3b82f6',
-  create: '#22c55e',
-  update: '#f59e0b',
-  delete: '#ef4444',
-  manage: '#8b5cf6',
-  view: '#3b82f6',
-  handle: '#f97316',
-  checkin: '#06bbfb',
-  report: '#ec4899',
-  resolve: '#06c384',
+const ACTION_TONE: Record<string, BadgeTone> = {
+  read: 'info',
+  create: 'success',
+  update: 'warning',
+  delete: 'danger',
+  manage: 'purple',
+  view: 'info',
+  handle: 'warning',
+  checkin: 'primary',
+  report: 'purple',
+  resolve: 'primary',
 }
 
-function getActionColor(code: string): string {
+function getActionTone(code: string): BadgeTone {
   const parts = code.split('.')
-  return ACTION_COLOR[parts[1]] ?? '#6b7280'
+  return ACTION_TONE[parts[1]] ?? 'muted'
 }
 
 export default function PermissionsPage() {
@@ -139,34 +140,27 @@ export default function PermissionsPage() {
           {Object.entries(grouped).map(([res, perms]) => (
             <div key={res}>
               <div className="mb-3 flex items-center gap-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider rogym-text-accent">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-action-accent">
                   {RESOURCES.find((r) => r.value === res)?.label ?? res}
                 </h2>
-                <div className="h-px flex-1 border-t border-white/5" />
-                <span className="text-xs rogym-text-dim">{t('rbac.permissions.sectionCount', { count: perms.length })}</span>
+                <div className="h-px flex-1 border-t border-line-subtle" />
+                <span className="text-xs text-fg-dim">{t('rbac.permissions.sectionCount', { count: perms.length })}</span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {perms.map((p) => (
                   <div
                     key={p.permissionId}
-                    className="rounded-xl border border-white/5 bg-white/[0.025] p-4"
+                    className="rounded-xl border border-line-subtle bg-surface-sunken p-4"
                   >
                     <div className="mb-2 flex items-start justify-between gap-2">
-                      <code className="text-xs font-mono rogym-text-accent">{p.code}</code>
-                      <span
-                        className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                        style={{
-                          background: `${getActionColor(p.code)}22`,
-                          color: getActionColor(p.code),
-                          border: `1px solid ${getActionColor(p.code)}44`,
-                        }}
-                      >
+                      <code className="text-xs font-mono text-action-accent">{p.code}</code>
+                      <Badge size="xs" tone={getActionTone(p.code)} className="uppercase">
                         {getAction(p.code)}
-                      </span>
+                      </Badge>
                     </div>
-                    <p className="text-sm font-medium text-white">{p.name}</p>
+                    <p className="text-sm font-medium text-fg-primary">{p.name}</p>
                     {p.description && (
-                      <p className="mt-1 text-xs rogym-text-dim">{p.description}</p>
+                      <p className="mt-1 text-xs text-fg-dim">{p.description}</p>
                     )}
                   </div>
                 ))}
@@ -182,7 +176,7 @@ export default function PermissionsPage() {
         </div>
       )}
 
-      <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.025] p-4 text-xs rogym-text-dim">
+      <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-4 text-xs text-fg-dim">
         <Lock size={14} />
         {t('rbac.permissions.readonlyNote')}
       </div>

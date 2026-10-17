@@ -23,7 +23,7 @@ export function OtpInput({ value, onChange }: Readonly<{ value: string[]; onChan
   function handlePaste(event: Readonly<ClipboardEvent<HTMLInputElement>>) {
     event.preventDefault();
     const digits = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, OTP_LENGTH);
-    const next = Array(OTP_LENGTH).fill("");
+    const next = new Array(OTP_LENGTH).fill("");
     for (let index = 0; index < digits.length; index += 1) next[index] = digits[index];
     onChange(next); refs.current[Math.min(digits.length, OTP_LENGTH - 1)]?.focus();
   }
@@ -52,7 +52,13 @@ export function OtpInput({ value, onChange }: Readonly<{ value: string[]; onChan
 export function ResendOtpButton({ onResend }: Readonly<{ onResend: () => Promise<void> | void }>) {
   const [seconds, setSeconds] = useState(RESEND_SECONDS);
   const { t } = useTranslation("auth");
-  useEffect(() => { if (seconds <= 0) return; const id = window.setTimeout(() => setSeconds((current) => current - 1), 1000); return () => window.clearTimeout(id); }, [seconds]);
+  useEffect(() => {
+    if (seconds <= 0) {
+      return;
+    }
+    const id = window.setTimeout(() => setSeconds((current) => current - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [seconds]);
   async function handleClick() { await onResend(); setSeconds(RESEND_SECONDS); }
   if (seconds > 0) return <span className="rogym-sx-a3c9452a">{t("verifyEmail.resendCountdown")} <span className="rogym-auth-highlight">{seconds}s</span></span>;
   return <TextLink onClick={() => { void handleClick(); }}>{t("verifyEmail.resendBtn")}</TextLink>;

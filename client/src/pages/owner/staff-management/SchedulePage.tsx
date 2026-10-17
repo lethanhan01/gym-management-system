@@ -170,11 +170,11 @@ export default function OwnerSchedulePage() {
           </Button>
         }
         renderEntry={(schedule) => (
-          <div className="group flex items-center justify-between gap-2 rounded-lg bg-[var(--rogym-teal-soft)] px-3 py-2">
+          <div className="group flex items-center justify-between gap-2 rounded-lg bg-brand-secondary/15 px-3 py-2">
             <div>
-              <span className="text-sm font-medium text-white">{schedule.fullName}</span>
+              <span className="text-sm font-medium text-content-primary">{schedule.fullName}</span>
               {schedule.staffCode && (
-                <span className="ml-2 text-xs rogym-text-dim">{schedule.staffCode}</span>
+                <span className="ml-2 text-xs text-content-muted">{schedule.staffCode}</span>
               )}
             </div>
             <Button
@@ -184,7 +184,7 @@ export default function OwnerSchedulePage() {
                 void handleDelete(schedule)
               }}
               disabled={deleting.has(schedule.scheduleId)}
-              className="shrink-0 p-1 text-white/30 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-400 disabled:opacity-50"
+              className="shrink-0 p-1 text-content-muted opacity-0 transition-opacity group-hover:opacity-100 hover:text-status-danger-fg disabled:opacity-50"
               aria-label={t('staffManagement.schedule.removeAriaLabel', {
                 name: schedule.fullName,
               })}
@@ -239,16 +239,16 @@ export default function OwnerSchedulePage() {
           }}
         >
           {addError && (
-            <div className="rounded-xl border border-red-400/20 bg-red-400/8 px-4 py-3 text-sm text-red-200">
+            <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
               {addError}
             </div>
           )}
           {availableStaff.length === 0 ? (
-            <p className="text-sm rogym-text-dim">{t('staffManagement.schedule.allAssigned')}</p>
+            <p className="text-sm text-content-muted">{t('staffManagement.schedule.allAssigned')}</p>
           ) : (
             <>
               <label className="block space-y-2">
-                <span className="rogym-field-label">
+                <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.shiftLabel')}
                 </span>
                 <OwnerSelect
@@ -264,7 +264,7 @@ export default function OwnerSchedulePage() {
                 </OwnerSelect>
               </label>
               <label className="block space-y-2">
-                <span className="rogym-field-label">
+                <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.staffLabel')}
                 </span>
                 <OwnerSelect value={addStaffId} onValueChange={setAddStaffId} required>

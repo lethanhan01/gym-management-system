@@ -9,14 +9,13 @@ import {
   Pencil,
   Play,
   UserRound,
-  X,
   XCircle,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput, Button, Form } from '@/components/ui'
+import { DateTimePickerInput, Button, Form, Modal } from '@/components/ui'
 import { TrainerSelect, TrainerStatusBadge } from '@/components/TrainerUI'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
@@ -44,6 +43,167 @@ function DetailRow({
         <div className="mt-0.5 font-medium text-fg-primary">{value}</div>
       </div>
     </div>
+  )
+}
+
+interface SessionViewBodyProps {
+  session: TrainingSessionDetail
+  error: string | null
+}
+
+function SessionViewBody({ session, error }: Readonly<SessionViewBodyProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <div>
+      {error && (
+        <div className="mb-3 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          {error}
+        </div>
+      )}
+      <DetailRow icon={<UserRound size={16} />} label={t('sessionModal.labelStudent')} value={session.memberName} />
+      <DetailRow
+        icon={<CalendarClock size={16} />}
+        label={t('sessionModal.labelStart')}
+        value={formatDateTime(session.startTime)}
+      />
+      <DetailRow
+        icon={<CalendarClock size={16} />}
+        label={t('sessionModal.labelEnd')}
+        value={formatDateTime(session.endTime)}
+      />
+      <DetailRow
+        icon={<MapPin size={16} />}
+        label={t('sessionModal.labelRoom')}
+        value={session.roomName ?? t('sessionModal.noRoom')}
+      />
+    </div>
+  )
+}
+
+interface SessionEditBodyProps {
+  error: string | null
+  rooms: GymRoom[]
+  editRoomId: string
+  setEditRoomId: (id: string) => void
+  editStartTime: string
+  setEditStartTime: (time: string) => void
+  editDuration: number
+  setEditDuration: (duration: number) => void
+  editEndTime: string
+  handleSaveEdit: (e: FormEvent) => void
+}
+
+function SessionEditBody({
+  error,
+  rooms,
+  editRoomId,
+  setEditRoomId,
+  editStartTime,
+  setEditStartTime,
+  editDuration,
+  setEditDuration,
+  editEndTime,
+  handleSaveEdit,
+}: Readonly<SessionEditBodyProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <Form
+      id="session-edit-form"
+      onSubmit={(e) => void handleSaveEdit(e)}
+      className="space-y-4"
+    >
+      {error && (
+        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          {error}
+        </div>
+      )}
+      <label className="block space-y-2">
+        <span className="rogym-field-label">{t('sessionModal.fieldRoom')}</span>
+        <TrainerSelect value={editRoomId} onValueChange={setEditRoomId} required>
+          <option value="">{t('sessionModal.selectRoom')}</option>
+          {rooms.map((room) => (
+            <option key={room.roomId} value={room.roomId}>
+              {room.roomCode} - {room.name} ({room.capacity} {t('sessionModal.capacityUnit')})
+            </option>
+          ))}
+        </TrainerSelect>
+      </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <span className="block rogym-field-label">{t('sessionModal.fieldStartTime')}</span>
+          <DateTimePickerInput
+            value={editStartTime}
+            onChange={setEditStartTime}
+            aria-label={t('sessionModal.fieldStartTime')}
+          />
+        </div>
+        <label className="block space-y-2">
+          <span className="rogym-field-label">{t('sessionModal.fieldDuration')}</span>
+          <input
+            className="rogym-input"
+            type="number"
+            min={15}
+            max={360}
+            step={15}
+            value={editDuration}
+            onChange={(e) => setEditDuration(Number(e.target.value))}
+            required
+          />
+        </label>
+      </div>
+      <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
+        <Clock3 size={15} className="shrink-0 text-action-accent" />
+        {t('sessionModal.endTimePrefix')}{' '}
+        {editEndTime ? toDateTimeLocalInput(editEndTime).replace('T', ' ') : t('sessionModal.endTimeUnknown')}
+      </div>
+    </Form>
+  )
+}
+
+interface SessionCancelBodyProps {
+  error: string | null
+  cancelReason: string
+  setCancelReason: (reason: string) => void
+}
+
+function SessionCancelBody({
+  error,
+  cancelReason,
+  setCancelReason,
+}: Readonly<SessionCancelBodyProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <div className="space-y-4">
+      {error && (
+        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          {error}
+        </div>
+      )}
+      <label className="block space-y-2">
+        <span className="rogym-field-label">{t('sessionModal.cancelReasonLabel')}</span>
+        <textarea
+          className="rogym-input min-h-24"
+          value={cancelReason}
+          onChange={(e) => setCancelReason(e.target.value)}
+        />
+      </label>
+    </div>
+  )
+}
+
+interface SessionStatusConfirmBodyProps {
+  memberName: string
+  statusTarget: 'in_progress' | 'completed' | null
+}
+
+function SessionStatusConfirmBody({ memberName, statusTarget }: Readonly<SessionStatusConfirmBodyProps>) {
+  const { t } = useTranslation('trainer')
+  return (
+    <p className="text-sm leading-6 text-fg-secondary">
+      {statusTarget === 'in_progress'
+        ? t('sessionModal.confirmStartBody', { name: memberName })
+        : t('sessionModal.confirmCompleteBody', { name: memberName })}
+    </p>
   )
 }
 
@@ -77,7 +237,7 @@ export function SessionDetailModal({ sessionId, onClose, onUpdate }: Readonly<Pr
     setCancelReason('')
     setStatusTarget(null)
     try {
-const data = await trainingSessionService.getSession(sessionId)
+      const data = await trainingSessionService.getSession(sessionId)
       setSession(data)
     } catch (err) {
       setError(getApiError(err, t('sessionModal.error.loadFailed')))
@@ -121,7 +281,7 @@ const data = await trainingSessionService.getSession(sessionId)
     setSaving(true)
     setError(null)
     try {
-await trainingSessionService.updateSession(sessionId, {
+      await trainingSessionService.updateSession(sessionId, {
         roomId: editRoomId,
         startTime: startIso,
         endTime: editEndTime,
@@ -139,7 +299,7 @@ await trainingSessionService.updateSession(sessionId, {
     setCancelling(true)
     setError(null)
     try {
-await trainingSessionService.cancelSession(sessionId, cancelReason.trim() || undefined)
+      await trainingSessionService.cancelSession(sessionId, cancelReason.trim() || undefined)
       onUpdate?.()
       await load()
     } catch (err) {
@@ -153,7 +313,7 @@ await trainingSessionService.cancelSession(sessionId, cancelReason.trim() || und
     setUpdatingStatus(true)
     setError(null)
     try {
-await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
+      await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
       onUpdate?.()
       await load()
     } catch (err) {
@@ -171,7 +331,6 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
   const canStart = session?.status === 'scheduled'
   const canComplete = session?.status === 'scheduled' || session?.status === 'in_progress'
 
-  // ── Render helpers ────────────────────────────────────────────────────────
   let modalTitle: React.ReactNode
   let modalBody: React.ReactNode
   let modalFooter: React.ReactNode = null
@@ -190,11 +349,10 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
       ? t('sessionModal.titleStartSession')
       : t('sessionModal.titleCompleteSession')
     modalBody = (
-      <p className="text-sm leading-6 text-fg-secondary">
-        {statusTarget === 'in_progress'
-          ? t('sessionModal.confirmStartBody', { name: session.memberName })
-          : t('sessionModal.confirmCompleteBody', { name: session.memberName })}
-      </p>
+      <SessionStatusConfirmBody
+        memberName={session.memberName}
+        statusTarget={statusTarget}
+      />
     )
     modalFooter = (
       <>
@@ -226,21 +384,11 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
   } else if (mode === 'cancel') {
     modalTitle = t('sessionModal.titleCancelSession')
     modalBody = (
-      <div className="space-y-4">
-        {error && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-            {error}
-          </div>
-        )}
-        <label className="block space-y-2">
-          <span className="rogym-field-label">{t('sessionModal.cancelReasonLabel')}</span>
-          <textarea
-            className="rogym-input min-h-24"
-            value={cancelReason}
-            onChange={(e) => setCancelReason(e.target.value)}
-          />
-        </label>
-      </div>
+      <SessionCancelBody
+        error={error}
+        cancelReason={cancelReason}
+        setCancelReason={setCancelReason}
+      />
     )
     modalFooter = (
       <>
@@ -273,56 +421,18 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
   } else if (mode === 'edit') {
     modalTitle = t('sessionModal.titleEditSession')
     modalBody = (
-      <Form
-        id="session-edit-form"
-        onSubmit={(e) => void handleSaveEdit(e)}
-        className="space-y-4"
-      >
-        {error && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-            {error}
-          </div>
-        )}
-        <label className="block space-y-2">
-          <span className="rogym-field-label">{t('sessionModal.fieldRoom')}</span>
-          <TrainerSelect value={editRoomId} onValueChange={setEditRoomId} required>
-            <option value="">{t('sessionModal.selectRoom')}</option>
-            {rooms.map((room) => (
-              <option key={room.roomId} value={room.roomId}>
-                {room.roomCode} - {room.name} ({room.capacity} {t('sessionModal.capacityUnit')})
-              </option>
-            ))}
-          </TrainerSelect>
-        </label>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <span className="block rogym-field-label">{t('sessionModal.fieldStartTime')}</span>
-            <DateTimePickerInput
-              value={editStartTime}
-              onChange={setEditStartTime}
-              aria-label={t('sessionModal.fieldStartTime')}
-            />
-          </div>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('sessionModal.fieldDuration')}</span>
-            <input
-              className="rogym-input"
-              type="number"
-              min={15}
-              max={360}
-              step={15}
-              value={editDuration}
-              onChange={(e) => setEditDuration(Number(e.target.value))}
-              required
-            />
-          </label>
-        </div>
-        <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
-          <Clock3 size={15} className="shrink-0 text-action-accent" />
-          {t('sessionModal.endTimePrefix')}{' '}
-          {editEndTime ? toDateTimeLocalInput(editEndTime).replace('T', ' ') : t('sessionModal.endTimeUnknown')}
-        </div>
-      </Form>
+      <SessionEditBody
+        error={error}
+        rooms={rooms}
+        editRoomId={editRoomId}
+        setEditRoomId={setEditRoomId}
+        editStartTime={editStartTime}
+        setEditStartTime={setEditStartTime}
+        editDuration={editDuration}
+        setEditDuration={setEditDuration}
+        editEndTime={editEndTime}
+        handleSaveEdit={handleSaveEdit}
+      />
     )
     modalFooter = (
       <>
@@ -362,31 +472,7 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
         <TrainerStatusBadge status={session.status} />
       </span>
     )
-    modalBody = (
-      <div>
-        {error && (
-          <div className="mb-3 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-            {error}
-          </div>
-        )}
-        <DetailRow icon={<UserRound size={16} />} label={t('sessionModal.labelStudent')} value={session.memberName} />
-        <DetailRow
-          icon={<CalendarClock size={16} />}
-          label={t('sessionModal.labelStart')}
-          value={formatDateTime(session.startTime)}
-        />
-        <DetailRow
-          icon={<CalendarClock size={16} />}
-          label={t('sessionModal.labelEnd')}
-          value={formatDateTime(session.endTime)}
-        />
-        <DetailRow
-          icon={<MapPin size={16} />}
-          label={t('sessionModal.labelRoom')}
-          value={session.roomName ?? t('sessionModal.noRoom')}
-        />
-      </div>
-    )
+    modalBody = <SessionViewBody session={session} error={error} />
     const hasActions = editable || canStart || canComplete
     if (hasActions) {
       modalFooter = (
@@ -442,42 +528,14 @@ await trainingSessionService.updateSessionStatus(sessionId, statusTarget)
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-surface-overlay p-4"
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') onClose()
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
+    <Modal
+      open={Boolean(sessionId)}
+      onClose={onClose}
+      title={modalTitle}
+      footer={modalFooter}
+      size="lg"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="session-detail-modal-title"
-        tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line-subtle bg-surface-card shadow-2xl"
-      >
-        <div className="flex items-center justify-between border-b border-line-subtle px-6 py-4">
-          <h2 id="session-detail-modal-title" className="text-base font-bold text-fg-primary">{modalTitle}</h2>
-          <Button
-            type="button"
-            variant="icon"
-            size="compact"
-            className="shrink-0"
-            onClick={onClose}
-            aria-label={t('sessionModal.ariaClose')}
-          >
-            <X size={17} />
-          </Button>
-        </div>
-        <div className="p-6">{modalBody}</div>
-        {modalFooter && (
-          <div className="flex flex-wrap justify-end gap-3 border-t border-line-subtle px-6 py-4">
-            {modalFooter}
-          </div>
-        )}
-      </div>
-    </div>
+      {modalBody}
+    </Modal>
   )
 }

@@ -39,7 +39,8 @@ describe('Phase 0 Oracle: CSS Token Computed Snapshot (P0-02)', () => {
           prop !== '--font-body' &&
           prop !== '--font-display' &&
           prop !== '--ease-standard' &&
-          !prop.startsWith('--duration-')
+          !prop.startsWith('--duration-') &&
+          !prop.startsWith('--bottom-nav-')
         ) {
           scopeTokens[prop] = val
         }

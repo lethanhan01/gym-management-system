@@ -22,6 +22,94 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
 import { cn } from '@/lib/utils'
+import type { ConversationSummary } from '@/@types/chat'
+
+interface TrainerConversationItemProps {
+  conv: ConversationSummary
+  isSelected: boolean
+  onSelect: (id: string) => void
+  isJa: boolean
+}
+
+function TrainerConversationItem({
+  conv,
+  isSelected,
+  onSelect,
+  isJa,
+}: Readonly<TrainerConversationItemProps>) {
+  const { t } = useTranslation('chat')
+  const isNewConversation = !conv.lastMessageAt && !conv.lastMessageContent
+  let timeAgo = ''
+  if (conv.lastMessageAt) {
+    try {
+      const d = parseISO(conv.lastMessageAt)
+      if (isValid(d)) {
+        timeAgo = formatDistanceToNow(d, { addSuffix: true, locale: isJa ? ja : vi })
+      }
+    } catch {
+      timeAgo = ''
+    }
+  }
+
+  let statusBadge: React.ReactNode = null
+  if (timeAgo) {
+    statusBadge = <span className="text-[10px] text-fg-dim shrink-0">{timeAgo}</span>
+  } else if (isNewConversation) {
+    statusBadge = (
+      <Badge tone="primary" size="xs" className="text-[9px] px-1 py-0 h-4">
+        {t('newBadge', 'Mới')}
+      </Badge>
+    )
+  }
+
+  let messageTextClass = 'text-fg-dim'
+  if (conv.unreadCount > 0) {
+    messageTextClass = 'text-fg-primary font-medium'
+  } else if (isNewConversation) {
+    messageTextClass = 'text-fg-dim italic'
+  }
+
+  return (
+    <Button
+      variant="plain"
+      key={conv.conversationId}
+      type="button"
+      onClick={() => onSelect(conv.conversationId)}
+      className={cn(
+        'flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all border',
+        isSelected
+          ? 'border-action-accent/40 bg-action-primary/10 text-fg-primary shadow-xs'
+          : 'border-transparent hover:bg-surface-elevated text-fg-secondary',
+        conv.unreadCount > 0 && !isSelected && 'bg-surface-elevated'
+      )}
+    >
+      <Avatar
+        src={conv.participant.avatarUrl}
+        name={conv.participant.fullName}
+        size="md"
+        className="shrink-0"
+      />
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-1">
+          <h4 className="text-sm font-semibold truncate text-fg-primary">
+            {conv.participant.fullName}
+          </h4>
+          {statusBadge}
+        </div>
+        <div className="flex items-center justify-between gap-2 mt-0.5">
+          <p className={cn('text-xs truncate', messageTextClass)}>
+            {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
+          </p>
+          {conv.unreadCount > 0 && (
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0 shadow-xs">
+              {conv.unreadCount}
+            </span>
+          )}
+        </div>
+      </div>
+    </Button>
+  )
+}
 
 export default function TrainerChatPage() {
   const { t, i18n } = useTranslation('chat')
@@ -160,7 +248,7 @@ export default function TrainerChatPage() {
 
         {/* Danh sách các cuộc trò chuyện */}
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
-          {isLoadingConversations && conversations.length === 0 ? (
+          {isLoadingConversations && conversations.length === 0 && (
             <div className="space-y-2 p-2">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="flex items-center gap-3 p-2.5">
@@ -172,7 +260,9 @@ export default function TrainerChatPage() {
                 </div>
               ))}
             </div>
-          ) : filteredConversations.length === 0 ? (
+          )}
+
+          {(!isLoadingConversations || conversations.length > 0) && filteredConversations.length === 0 && (
             <div className="flex h-full items-center justify-center p-4">
               <EmptyState
                 icon={<Search size={28} />}
@@ -195,82 +285,19 @@ export default function TrainerChatPage() {
                 size="sm"
               />
             </div>
-          ) : (
-            filteredConversations.map((conv) => {
-              const isSelected = activeConversationId === conv.conversationId
-              const isNewConversation = !conv.lastMessageAt && !conv.lastMessageContent
-              const timeAgo = conv.lastMessageAt
-                ? (() => {
-                    try {
-                      const d = parseISO(conv.lastMessageAt)
-                      return isValid(d)
-                        ? formatDistanceToNow(d, { addSuffix: true, locale: isJa ? ja : vi })
-                        : ''
-                    } catch {
-                      return ''
-                    }
-                  })()
-                : ''
-
-              return (
-                <Button
-                  variant="plain"
-                  key={conv.conversationId}
-                  type="button"
-                  onClick={() => handleSelectConversation(conv.conversationId)}
-                  className={cn(
-                    'flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all border',
-                    isSelected
-                      ? 'border-action-accent/40 bg-action-primary/10 text-fg-primary shadow-xs'
-                      : 'border-transparent hover:bg-surface-elevated text-fg-secondary',
-                    conv.unreadCount > 0 && !isSelected && 'bg-surface-elevated'
-                  )}
-                >
-                  <Avatar
-                    src={conv.participant.avatarUrl}
-                    name={conv.participant.fullName}
-                    size="md"
-                    className="shrink-0"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <h4 className="text-sm font-semibold truncate text-fg-primary">
-                        {conv.participant.fullName}
-                      </h4>
-                      {timeAgo ? (
-                        <span className="text-[10px] text-fg-dim shrink-0">
-                          {timeAgo}
-                        </span>
-                      ) : isNewConversation ? (
-                        <Badge tone="primary" size="xs" className="text-[9px] px-1 py-0 h-4">
-                          {t('newBadge', 'Mới')}
-                        </Badge>
-                      ) : null}
-                    </div>
-                    <div className="flex items-center justify-between gap-2 mt-0.5">
-                      <p
-                        className={cn(
-                          'text-xs truncate',
-                          conv.unreadCount > 0
-                            ? 'text-fg-primary font-medium'
-                            : isNewConversation
-                            ? 'text-fg-dim italic'
-                            : 'text-fg-dim'
-                        )}
-                      >
-                        {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
-                      </p>
-                      {conv.unreadCount > 0 && (
-                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0 shadow-xs">
-                          {conv.unreadCount}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Button>
-              )
-            })
           )}
+
+          {(!isLoadingConversations || conversations.length > 0) &&
+            filteredConversations.length > 0 &&
+            filteredConversations.map((conv) => (
+              <TrainerConversationItem
+                key={conv.conversationId}
+                conv={conv}
+                isSelected={activeConversationId === conv.conversationId}
+                onSelect={handleSelectConversation}
+                isJa={isJa}
+              />
+            ))}
         </div>
       </div>
 

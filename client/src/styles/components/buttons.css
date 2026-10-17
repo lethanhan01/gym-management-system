@@ -1,61 +1,71 @@
-@layer components {
-  /*
-   * Button sweep animation contract
-   *
-   * WHY !important: Tailwind's @layer utilities has higher cascade priority than
-   * @layer components. Without !important, Tailwind transition-* and bg-*
-   * utilities applied to <button> elements would silently override the sweep,
-   * causing the hover animation to break with no error.
-   *
-   * This is an intentional trade-off. Consequence: do NOT use Tailwind
-   * transition-* or background-* utilities on elements covered by this selector.
-   *
-   * Opt-out: Add data-no-sweep attribute to remove the sweep from a specific button.
-   * Example: <button data-no-sweep className="transition-colors ...">
-   *
-   * Opt-in alternative (if you need full Tailwind compatibility on a button):
-   * Use .rogym-sweep class explicitly instead of relying on the global selector.
-   *
-   * Selector scope: button:not(.rogym-text-link):not([data-no-sweep])
-   * covers ALL <button> elements in the app by default.
-   */
-  /*
-   * Motion contract for buttons and button-like links.
-   * The animation properties are important so inline background shorthands and
-   * Tailwind transition utilities cannot silently disable the sweep.
-   */
-  button:not(.rogym-text-link):not([data-no-sweep]),
+/*
+ * Button sweep animation contract
+ *
+ * Placed in unlayered CSS so it naturally takes precedence over layered styles
+ * (@layer components and @layer utilities) according to CSS Cascade Layers 5,
+ * without requiring any !important declarations.
+ *
+ * Opt-out: Add data-no-sweep attribute to remove the sweep from a specific button.
+ * Example: <button data-no-sweep className="transition-colors ...">
+ *
+ * Opt-in alternative (if you need full Tailwind compatibility on a button):
+ * Use .rogym-sweep class explicitly instead of relying on the global selector.
+ *
+ * Selector scope: button:not(.rogym-text-link):not([data-no-sweep])
+ * covers ALL <button> elements in the app by default.
+ */
+button:not(.rogym-text-link):not([data-no-sweep]),
   .rogym-btn,
   .rogym-sweep,
   .btn-primary,
   .btn-secondary {
-    --rogym-button-sweep: var(--color-line-strong);
-    background-image:
-      linear-gradient(
-        to right,
-        var(--rogym-button-sweep) 0 50%,
-        transparent 50% 100%
-      ) !important;
-    background-repeat: no-repeat !important;
-    background-size: 205% 100% !important;
-    background-position: 100% 0 !important;
-    transition-property:
-      background-position,
-      border-color,
-      color,
-      box-shadow,
-      opacity,
-      transform !important;
-    transition-duration:
-      var(--rogym-duration-button),
-      var(--rogym-duration-button),
-      var(--rogym-duration-button),
-      var(--rogym-duration-button),
-      180ms,
-      120ms !important;
-    transition-timing-function: var(--rogym-ease-standard) !important;
-  }
+  --rogym-button-sweep: var(--color-line-strong);
+  background-image:
+    linear-gradient(
+      to right,
+      var(--rogym-button-sweep) 0 50%,
+      transparent 50% 100%
+    );
+  background-repeat: no-repeat;
+  background-size: 205% 100%;
+  background-position: 100% 0;
+  transition-property:
+    background-position,
+    border-color,
+    color,
+    box-shadow,
+    opacity,
+    transform;
+  transition-duration:
+    var(--rogym-duration-button),
+    var(--rogym-duration-button),
+    var(--rogym-duration-button),
+    var(--rogym-duration-button),
+    180ms,
+    120ms;
+  transition-timing-function: var(--rogym-ease-standard);
+}
 
+/*
+ * Hover sweep is scoped to devices supporting hover (mouse/trackpad).
+ * Prevents sticky hover state on iOS/Android touchscreens.
+ */
+@media (hover: hover) and (pointer: fine) {
+  button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):hover,
+  button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):focus-visible,
+  .rogym-btn:not(:disabled):not([aria-disabled="true"]):hover,
+  .rogym-btn:not(:disabled):not([aria-disabled="true"]):focus-visible,
+  .rogym-sweep:not(:disabled):not([aria-disabled="true"]):hover,
+  .rogym-sweep:not(:disabled):not([aria-disabled="true"]):focus-visible,
+  .btn-primary:not(:disabled):not([aria-disabled="true"]):hover,
+  .btn-primary:not(:disabled):not([aria-disabled="true"]):focus-visible,
+  .btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
+  .btn-secondary:not(:disabled):not([aria-disabled="true"]):focus-visible {
+    background-position: 0 0;
+  }
+}
+
+@layer components {
   .rogym-btn,
   .btn-primary,
   .btn-secondary {
@@ -105,25 +115,6 @@
     .btn-secondary {
       --btn-padding-y: 0.75rem;
       --btn-padding-x: 1.5rem;
-    }
-  }
-
-  /*
-   * Hover sweep is scoped to devices supporting hover (mouse/trackpad).
-   * Prevents sticky hover state on iOS/Android touchscreens.
-   */
-  @media (hover: hover) and (pointer: fine) {
-    button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):hover,
-    button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):focus-visible,
-    .rogym-btn:not(:disabled):not([aria-disabled="true"]):hover,
-    .rogym-btn:not(:disabled):not([aria-disabled="true"]):focus-visible,
-    .rogym-sweep:not(:disabled):not([aria-disabled="true"]):hover,
-    .rogym-sweep:not(:disabled):not([aria-disabled="true"]):focus-visible,
-    .btn-primary:not(:disabled):not([aria-disabled="true"]):hover,
-    .btn-primary:not(:disabled):not([aria-disabled="true"]):focus-visible,
-    .btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
-    .btn-secondary:not(:disabled):not([aria-disabled="true"]):focus-visible {
-      background-position: 0 0 !important;
     }
   }
 
