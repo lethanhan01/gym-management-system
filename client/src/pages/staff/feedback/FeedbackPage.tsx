@@ -15,7 +15,7 @@ import {
   StaffSkeleton,
   SubmitButton,
 } from '@/components/StaffUI'
-import { Button, Card, Form, Badge, StatusBadge } from '@/components/ui'
+import { Button, Card, Form, Badge, StatusBadge, FormField, Textarea } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import type { Tone } from '@/lib/variants'
 
@@ -508,15 +508,14 @@ export default function StaffFeedbackPage() {
                     ))}
                   </StaffSelect>
                 </label>
-                <label className="block space-y-2">
-                  <span className="rogym-field-label">{t('feedback.responseContent')}</span>
-                  <textarea
-                    className="rogym-input min-h-24"
+                <FormField label={t('feedback.responseContent')} fullWidth>
+                  <Textarea
+                    className="min-h-24"
                     value={response}
                     onChange={(event) => setResponse(event.target.value)}
                     placeholder={t('feedback.responsePlaceholder')}
                   />
-                </label>
+                </FormField>
                 <Button type="submit" variant="plain" className="hidden" aria-hidden="true" tabIndex={-1} />
               </Form>
             )}

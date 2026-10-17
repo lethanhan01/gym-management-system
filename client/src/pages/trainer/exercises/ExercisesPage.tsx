@@ -1,6 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState, useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Form } from '@/components/ui/Form'
+import { Button, Form, FormField, Input, Textarea } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { Pencil, Plus, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
@@ -269,10 +268,8 @@ export default function ExercisesPage() {
         }
       >
         <Form id="exercise-form" className="space-y-4" noValidate onSubmit={submit}>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('exercises.modal.fieldName')}</span>
-            <input
-              className="rogym-input"
+          <FormField label={t('exercises.modal.fieldName')} fullWidth required>
+            <Input
               value={name}
               onChange={(event) => setName(event.target.value)}
               minLength={1}
@@ -280,7 +277,7 @@ export default function ExercisesPage() {
               required
               autoFocus
             />
-          </label>
+          </FormField>
           <label className="block space-y-2">
             <span className="rogym-field-label">{tm('workout.exercises.fieldBodyPart', 'Body Part')}</span>
             <TrainerSelect
@@ -325,21 +322,20 @@ export default function ExercisesPage() {
               </TrainerSelect>
             </label>
           </div>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('exercises.modal.fieldDescription')}</span>
-            <textarea
-              className="rogym-input min-h-28"
+          <FormField label={t('exercises.modal.fieldDescription')} fullWidth>
+            <Textarea
+              className="min-h-28"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
-          </label>
+          </FormField>
           <div className="block space-y-2">
             <span className="rogym-field-label">{tm('workout.exercises.fieldInstructions', 'Instructions')}</span>
             <div className="space-y-2">
               {instructions.map((step, idx) => (
                 <div key={step.id} className="flex gap-2">
-                  <input
-                    className="rogym-input flex-1"
+                  <Input
+                    className="flex-1"
                     value={step.text}
                     onChange={(e) => {
                       const newInst = [...instructions]
@@ -347,6 +343,7 @@ export default function ExercisesPage() {
                       setInstructions(newInst)
                     }}
                     placeholder={`Step ${idx + 1}`}
+                    aria-label={`Step ${idx + 1}`}
                   />
                   <Button
                     variant="outline-white"
@@ -371,26 +368,22 @@ export default function ExercisesPage() {
               Add Step
             </Button>
           </div>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('exercises.modal.fieldImageUrl', 'Image URL')}</span>
-            <input
-              className="rogym-input"
+          <FormField label={t('exercises.modal.fieldImageUrl', 'Image URL')} fullWidth>
+            <Input
               value={imageUrl}
               onChange={(event) => setImageUrl(event.target.value)}
               maxLength={1000}
               placeholder="https://example.com/images/squat.jpg"
             />
-          </label>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('exercises.modal.fieldGifUrl')}</span>
-            <input
-              className="rogym-input"
+          </FormField>
+          <FormField label={t('exercises.modal.fieldGifUrl')} fullWidth>
+            <Input
               value={gifUrl}
               onChange={(event) => setGifUrl(event.target.value)}
               maxLength={1000}
               placeholder="https://example.com/gifs/squat.gif"
             />
-          </label>
+          </FormField>
         </Form>
       </TrainerModal>
     </TrainerPage>

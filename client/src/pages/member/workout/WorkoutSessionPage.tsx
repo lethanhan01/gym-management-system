@@ -6,6 +6,7 @@ import {
   Alert,
   Button,
   Card,
+  Input,
   Modal,
   Page,
   PageErrorState,
@@ -102,9 +103,9 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
               <span className={`text-sm font-medium ${s.completed ? 'text-action-primary' : 'text-fg-secondary'}`}>
                 {setIdx + 1}
               </span>
-              <input
+              <Input
                 type="number"
-                className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-1.5 text-sm text-fg-primary focus:border-action-accent focus:outline-none"
+                size="sm"
                 min={0}
                 value={isCardio ? s.actualDurationSec : s.actualReps}
                 onChange={(e) =>
@@ -116,10 +117,11 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                   )
                 }
                 placeholder={isCardio ? t('workout.session.unitSeconds') : 'reps'}
+                aria-label={`Set ${setIdx + 1} ${isCardio ? t('workout.session.unitSeconds') : 'reps'}`}
               />
-              <input
+              <Input
                 type="number"
-                className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-1.5 text-sm text-fg-primary focus:border-action-accent focus:outline-none"
+                size="sm"
                 min={0}
                 step={0.25}
                 value={s.actualWeightKg}
@@ -127,6 +129,7 @@ const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                   updateSet(exIdx, setIdx, 'actualWeightKg', e.target.value)
                 }
                 placeholder="kg"
+                aria-label={`Set ${setIdx + 1} kg`}
               />
               <Button
                 variant="plain"

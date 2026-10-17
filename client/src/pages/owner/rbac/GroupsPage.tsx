@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { cn } from '@/lib/utils'
 import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
-import { Button, Card, Form, Modal } from '@/components/ui'
+import { Button, Card, Form, Modal, FormField, Input, Textarea } from '@/components/ui'
 import {
   OwnerEmptyState,
   OwnerErrorState,
@@ -86,25 +86,19 @@ function EditGroupModal({
             {error}
           </div>
         )}
-        <div>
-          <label htmlFor="edit-group-name" className="rogym-field-label mb-1.5 block">
-            {t('rbac.groups.editModal.groupName')}
-          </label>
-          <input id="edit-group-name" type="text" value={group.name} className="rogym-input" disabled />
-        </div>
-        <div>
-          <label htmlFor="edit-group-description" className="rogym-field-label mb-1.5 block">
-            {t('rbac.groups.editModal.description')}
-          </label>
-          <textarea
+        <FormField id="edit-group-name" label={t('rbac.groups.editModal.groupName')} fullWidth>
+          <Input id="edit-group-name" type="text" value={group.name} disabled />
+        </FormField>
+        <FormField id="edit-group-description" label={t('rbac.groups.editModal.description')} fullWidth>
+          <Textarea
             id="edit-group-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="rogym-input min-h-[80px] resize-none"
+            className="min-h-[80px] resize-none"
             placeholder={t('rbac.groups.editModal.descPlaceholder')}
             required
           />
-        </div>
+        </FormField>
       </Form>
     </Modal>
   )

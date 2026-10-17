@@ -1,7 +1,6 @@
 import { FormEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Button, ButtonLink } from '@/components/ui/Button'
-import { Form } from '@/components/ui/Form'
+import { Button, ButtonLink, Form, FormField, Input, Textarea, StatusBadge } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Lock, Pencil, Plus, Trash2, Zap } from 'lucide-react'
 import { toast } from '@/lib/toast'
@@ -22,7 +21,6 @@ import {
   TrainerSelect,
   TrainerSkeleton,
 } from '@/components/TrainerUI'
-import { StatusBadge } from '@/components/ui'
 import { ExerciseTargetFields, NumberField } from '@/components/workout/PlanBuilderUI'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
 
@@ -528,25 +526,22 @@ export default function TrainerPlanBuilderPage() {
             </label>
             <NumberField label={t('plans.builder.dayModal.fieldDayNumber')} min={1} value={dayNumber} onChange={setDayNumber} />
           </div>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.dayModal.fieldName')}</span>
-            <input
+          <FormField label={t('plans.builder.dayModal.fieldName')} fullWidth required>
+            <Input
               ref={dayNameInputRef}
-              className="rogym-input"
               value={dayName}
               onChange={(event) => setDayName(event.target.value)}
               maxLength={100}
               required
             />
-          </label>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.dayModal.fieldNotes')}</span>
-            <textarea
-              className="rogym-input min-h-24"
+          </FormField>
+          <FormField label={t('plans.builder.dayModal.fieldNotes')} fullWidth>
+            <Textarea
+              className="min-h-24"
               value={dayNotes}
               onChange={(event) => setDayNotes(event.target.value)}
             />
-          </label>
+          </FormField>
         </Form>
       </TrainerModal>
 
@@ -600,14 +595,13 @@ export default function TrainerPlanBuilderPage() {
               restSeconds: setRestSeconds,
             }}
           />
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.exerciseModal.fieldNotes')}</span>
-            <textarea
-              className="rogym-input min-h-24"
+          <FormField label={t('plans.builder.exerciseModal.fieldNotes')} fullWidth>
+            <Textarea
+              className="min-h-24"
               value={exerciseNotes}
               onChange={(event) => setExerciseNotes(event.target.value)}
             />
-          </label>
+          </FormField>
           <p className="text-xs text-fg-dim">
             {t('plans.builder.exerciseModal.hint')}
           </p>
@@ -654,14 +648,13 @@ export default function TrainerPlanBuilderPage() {
               restSeconds: setRestSeconds,
             }}
           />
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.editExerciseModal.fieldNotes')}</span>
-            <textarea
-              className="rogym-input min-h-24"
+          <FormField label={t('plans.builder.editExerciseModal.fieldNotes')} fullWidth>
+            <Textarea
+              className="min-h-24"
               value={exerciseNotes}
               onChange={(event) => setExerciseNotes(event.target.value)}
             />
-          </label>
+          </FormField>
         </Form>
       </TrainerModal>
 
@@ -735,25 +728,21 @@ function PlanMetadataForm({
         void onSave(name, description)
       }}
     >
-      <label className="block space-y-2">
-        <span className="rogym-field-label">{t('plans.builder.metadata.fieldName')}</span>
-        <input
-          className="rogym-input"
+      <FormField label={t('plans.builder.metadata.fieldName')} fullWidth required>
+        <Input
           value={name}
           onChange={(event) => setName(event.target.value)}
           disabled={readonly}
           required
         />
-      </label>
-      <label className="block space-y-2">
-        <span className="rogym-field-label">{t('plans.builder.metadata.fieldDescription')}</span>
-        <input
-          className="rogym-input"
+      </FormField>
+      <FormField label={t('plans.builder.metadata.fieldDescription')} fullWidth>
+        <Input
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           disabled={readonly}
         />
-      </label>
+      </FormField>
       {!readonly && (
         <div className="self-end">
           <SubmitButton loading={submitting} disabled={!name.trim()}>

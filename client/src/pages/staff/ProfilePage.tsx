@@ -13,7 +13,7 @@ import {
   StaffErrorState,
   SubmitButton,
 } from '@/components/StaffUI'
-import { Button, Form } from '@/components/ui'
+import { Button, Form, FormField, Input } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
@@ -132,15 +132,14 @@ export default function StaffProfilePage() {
 
           {isEditing ? (
             <div className="border-b border-line-subtle py-3">
-              <label className="mb-1.5 block rogym-field-label">{t('profile.fullName')}</label>
-              <input
-                type="text"
-                className="rogym-input"
-                value={editFullName}
-                onChange={(e) => setEditFullName(e.target.value)}
-                required
-              />
-              {nameError && <p className="mt-1 text-xs text-status-danger-fg">{nameError}</p>}
+              <FormField label={t('profile.fullName')} error={nameError} fullWidth>
+                <Input
+                  type="text"
+                  value={editFullName}
+                  onChange={(e) => setEditFullName(e.target.value)}
+                  required
+                />
+              </FormField>
             </div>
           ) : (
             <ProfileInfoRow label={t('profile.fullName')} value={profile?.fullName ?? user?.fullName ?? '--'} />
@@ -151,14 +150,14 @@ export default function StaffProfilePage() {
 
           {isEditing ? (
             <div className="border-b border-line-subtle py-3">
-              <label className="mb-1.5 block rogym-field-label">{t('profile.phone')}</label>
-              <input
-                type="tel"
-                className="rogym-input"
-                value={editPhone}
-                onChange={(e) => setEditPhone(e.target.value)}
-                placeholder="0901234567"
-              />
+              <FormField label={t('profile.phone')} fullWidth>
+                <Input
+                  type="tel"
+                  value={editPhone}
+                  onChange={(e) => setEditPhone(e.target.value)}
+                  placeholder="0901234567"
+                />
+              </FormField>
             </div>
           ) : (
             <ProfileInfoRow label={t('profile.phone')} value={profile?.phone ?? t('profile.phoneNotSet')} />

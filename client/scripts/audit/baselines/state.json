@@ -29,9 +29,6 @@
   "src/pages/staff/equipment/EquipmentPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },
-  "src/pages/staff/members/MemberDetailPage.tsx": {
-    "NO_EFFECT_FETCH": 1
-  },
   "src/pages/staff/SchedulePage.tsx": {
     "NO_EFFECT_FETCH": 1
   },

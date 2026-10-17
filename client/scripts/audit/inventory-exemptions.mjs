@@ -19,6 +19,8 @@ if (!fs.existsSync(reportsDir)) {
 const RULE_DOMAIN_MAP = {
   // HTML Semantic
   NO_RAW_INTERACTIVE_ELEMENTS: 'html-semantic',
+  NO_RAW_TABLE_ELEMENTS: 'html-semantic',
+  NO_RAW_FORM_ELEMENTS: 'html-semantic',
   NO_NONSEMANTIC_TAGS: 'html-semantic',
   SEMANTIC_CLICK: 'html-semantic',
   NO_DANGEROUS_HTML: 'html-semantic',

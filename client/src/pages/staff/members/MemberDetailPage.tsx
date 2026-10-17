@@ -13,7 +13,16 @@ import {
   StaffPageHeader,
   StaffSkeleton,
 } from '@/components/StaffUI'
-import { ButtonLink, CardTitle } from '@/components/ui'
+import {
+  ButtonLink,
+  CardTitle,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui'
 import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
 export default function MemberDetailPage() {
@@ -113,36 +122,36 @@ export default function MemberDetailPage() {
         <StaffCard as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.packageHistory')}</CardTitle>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-line-subtle text-xs uppercase tracking-wider text-fg-dim">
-                <tr>
-                  <th className="py-3 pr-6">{t('members.detail.colPackage')}</th>
-                  <th className="py-3 pr-6">{t('members.detail.colStart')}</th>
-                  <th className="py-3 pr-6">{t('members.detail.colEnd')}</th>
-                  <th className="py-3 pr-6">{t('members.detail.colStatus')}</th>
-                  <th className="py-3">{t('members.detail.colCancelledAt')}</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table className="w-full border-collapse text-left text-sm">
+              <TableHeader className="border-b border-line-subtle text-xs uppercase tracking-wider text-fg-dim">
+                <TableRow>
+                  <TableHead className="py-3 pr-6">{t('members.detail.colPackage')}</TableHead>
+                  <TableHead className="py-3 pr-6">{t('members.detail.colStart')}</TableHead>
+                  <TableHead className="py-3 pr-6">{t('members.detail.colEnd')}</TableHead>
+                  <TableHead className="py-3 pr-6">{t('members.detail.colStatus')}</TableHead>
+                  <TableHead className="py-3">{t('members.detail.colCancelledAt')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {subscriptionHistory.map((sub) => (
-                  <tr key={sub.subscriptionId} className="border-t border-line-subtle">
-                    <td className="py-3 pr-6 font-medium text-fg-primary">{sub.packageName}</td>
-                    <td className="py-3 pr-6 text-fg-secondary">
+                  <TableRow key={sub.subscriptionId} className="border-t border-line-subtle">
+                    <TableCell className="py-3 pr-6 font-medium text-fg-primary">{sub.packageName}</TableCell>
+                    <TableCell className="py-3 pr-6 text-fg-secondary">
                       {formatDate(sub.startDate)}
-                    </td>
-                    <td className="py-3 pr-6 text-fg-secondary">
+                    </TableCell>
+                    <TableCell className="py-3 pr-6 text-fg-secondary">
                       {formatDate(sub.endDate)}
-                    </td>
-                    <td className="py-3 pr-6">
+                    </TableCell>
+                    <TableCell className="py-3 pr-6">
                       <SubscriptionStatusBadge status={sub.status} />
-                    </td>
-                    <td className="py-3 text-fg-secondary text-sm">
+                    </TableCell>
+                    <TableCell className="py-3 text-fg-secondary text-sm">
                       {sub.cancelledAt ? formatDate(sub.cancelledAt) : '—'}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </StaffCard>
       )}

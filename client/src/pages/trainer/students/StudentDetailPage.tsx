@@ -4,7 +4,22 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, CalendarPlus, ClipboardList, MessageSquare, Plus, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput, Form, TabsBar, ProgressBar, CardTitle } from '@/components/ui'
+import {
+  DatePickerInput,
+  Form,
+  TabsBar,
+  ProgressBar,
+  CardTitle,
+  FormField,
+  Textarea,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  StatusBadge,
+} from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, todayInput } from '@/lib/date'
 import {
@@ -28,7 +43,6 @@ import {
   TrainerSelect,
   TrainerSkeleton,
 } from '@/components/TrainerUI'
-import { StatusBadge } from '@/components/ui'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 
@@ -344,36 +358,36 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
             <TrainerCard as="section" variant="compact" padding="md" className="lg:col-span-2">
               <CardTitle as="h2" size="md" className="mb-4">{t('students.detail.progress.historyTitle')}</CardTitle>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-line-subtle">
-                      <th className="pb-2 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colDate')}</th>
-                      <th className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colWeight')}</th>
-                      <th className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colBmi')}</th>
-                      <th className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colGoal')}</th>
-                      <th className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colNotes')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="w-full text-sm">
+                  <TableHeader>
+                    <TableRow className="border-b border-line-subtle">
+                      <TableHead className="pb-2 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colDate')}</TableHead>
+                      <TableHead className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colWeight')}</TableHead>
+                      <TableHead className="pb-2 text-right text-xs font-medium text-fg-dim">{t('students.detail.progress.colBmi')}</TableHead>
+                      <TableHead className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colGoal')}</TableHead>
+                      <TableHead className="pb-2 pl-4 text-left text-xs font-medium text-fg-dim">{t('students.detail.progress.colNotes')}</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {progress.map((item) => (
-                      <tr key={item.progressId} className="border-b border-line-subtle last:border-0">
-                        <td className="py-2.5 text-fg-primary">{formatDate(item.recordedAt)}</td>
-                        <td className="py-2.5 text-right text-fg-primary">
+                      <TableRow key={item.progressId} className="border-b border-line-subtle last:border-0">
+                        <TableCell className="py-2.5 text-fg-primary">{formatDate(item.recordedAt)}</TableCell>
+                        <TableCell className="py-2.5 text-right text-fg-primary">
                           {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '—'}
-                        </td>
-                        <td className="py-2.5 text-right text-fg-primary">
+                        </TableCell>
+                        <TableCell className="py-2.5 text-right text-fg-primary">
                           {item.bmi ? Number(item.bmi).toFixed(1) : '—'}
-                        </td>
-                        <td className="py-2.5 pl-4 text-fg-secondary">
+                        </TableCell>
+                        <TableCell className="py-2.5 pl-4 text-fg-secondary">
                           {item.goal ?? '—'}
-                        </td>
-                        <td className="py-2.5 pl-4 text-fg-secondary">
+                        </TableCell>
+                        <TableCell className="py-2.5 pl-4 text-fg-secondary">
                           {item.notes ?? '—'}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </TrainerCard>
           )}
@@ -598,8 +612,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
         }
       >
         <Form id="assign-plan-form" className="space-y-4" noValidate onSubmit={handleAssign}>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('students.detail.assignModal.fieldPlan')}</span>
+          <FormField label={t('students.detail.assignModal.fieldPlan')} required>
             <TrainerSelect value={assignPlanId} onValueChange={setAssignPlanId} required>
               <option value="">{t('students.detail.assignModal.selectPlan')}</option>
               {plans.map((plan) => (
@@ -608,19 +621,17 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                 </option>
               ))}
             </TrainerSelect>
-          </label>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('students.detail.assignModal.fieldStartDate')}</span>
+          </FormField>
+          <FormField label={t('students.detail.assignModal.fieldStartDate')}>
             <DatePickerInput value={assignDate} onChange={(value) => setAssignDate(value)} />
-          </label>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('students.detail.assignModal.fieldNotes')}</span>
-            <textarea
-              className="rogym-input min-h-24"
+          </FormField>
+          <FormField label={t('students.detail.assignModal.fieldNotes')}>
+            <Textarea
+              className="min-h-24"
               value={assignNotes}
               onChange={(event) => setAssignNotes(event.target.value)}
             />
-          </label>
+          </FormField>
           <p className="text-xs leading-5 text-status-warning-fg">
             {t('students.detail.assignModal.warning')}
           </p>

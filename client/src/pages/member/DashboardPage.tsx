@@ -309,13 +309,13 @@ const SubscriptionCard = memo(function SubscriptionCard({
 
       <div className="flex items-center gap-4 flex-wrap text-sm text-fg-secondary">
         <span>
-          {t('dashboard.subscription.startDate')} <b className="text-white">{fmtDate(subscription.startDate, i18n.language)}</b>
+          {t('dashboard.subscription.startDate')} <strong className="text-white font-semibold">{fmtDate(subscription.startDate, i18n.language)}</strong>
         </span>
         <span>
           {t('dashboard.subscription.endDate')}{' '}
-          <b className={isExpired ? 'text-red-400' : 'text-white'}>
+          <strong className={isExpired ? 'text-red-400 font-semibold' : 'text-white font-semibold'}>
             {fmtDate(subscription.endDate, i18n.language)}
-          </b>
+          </strong>
         </span>
       </div>
 

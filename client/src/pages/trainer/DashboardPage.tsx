@@ -1,6 +1,7 @@
 import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
+import { Separator } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, CheckCircle, CheckCircle2, Clock3, Play, Plus, Users } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
@@ -386,7 +387,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
                 <div>
                   {groupedUpcoming.map((group, groupIdx) => (
                     <Fragment key={group.date}>
-                      {groupIdx > 0 && <hr className="my-1 border-line-subtle" />}
+                      {groupIdx > 0 && <Separator className="my-1" />}
                       {group.sessions.map((session) => (
                         <UpcomingSessionButton
                           key={session.sessionId}

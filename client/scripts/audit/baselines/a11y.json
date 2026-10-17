@@ -8,9 +8,6 @@
   "src/pages/member/chat/MemberChatPage.tsx": {
     "A11Y_HEADING_ORDER": 1
   },
-  "src/pages/member/workout/WorkoutSessionPage.tsx": {
-    "A11Y_OUTLINE_NONE": 2
-  },
   "src/styles/globals.css": {
     "A11Y_OUTLINE_NONE": 1
   }

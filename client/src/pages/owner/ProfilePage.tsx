@@ -7,7 +7,7 @@ import { authService } from '@/services/auth.service'
 import { ownerService, type OwnerProfile } from '@/services/owner.service'
 import { useAuthStore } from '@/stores/authStore'
 import { OwnerPage, OwnerPageHeader, OwnerSkeleton, OwnerErrorState } from '@/components/OwnerUI'
-import { Button, Form } from '@/components/ui'
+import { Button, Form, FormField, Input } from '@/components/ui'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
@@ -130,26 +130,22 @@ export default function OwnerProfilePage() {
           {isEditing ? (
             <Form onSubmit={handleSave} className="flex flex-col flex-1">
               <div className="space-y-4">
-                <div>
-                  <label className="text-xs font-medium text-content-secondary mb-1.5 block">{t('profile.fullName')}</label>
-                  <input
+                <FormField label={t('profile.fullName')} fullWidth>
+                  <Input
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="rogym-input"
                     required
                   />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-content-secondary mb-1.5 block">{t('profile.phone')}</label>
-                  <input
+                </FormField>
+                <FormField label={t('profile.phone')} fullWidth>
+                  <Input
                     type="tel"
                     value={editPhone}
                     onChange={(e) => setEditPhone(e.target.value)}
-                    className="rogym-input"
                     placeholder="0901234567"
                   />
-                </div>
+                </FormField>
               </div>
               <div className="mt-auto pt-6 flex gap-3">
                 <Button

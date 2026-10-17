@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableContainer,
+} from '@/components/ui'
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
@@ -90,38 +99,38 @@ export default function ProgressListPage() {
   } else {
     content = (
       <>
-        <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
-              <tr>
-                <th className="px-5 py-4">{t('students.progressList.colDate')}</th>
-                <th className="px-5 py-4">{t('students.progressList.colWeight')}</th>
-                <th className="px-5 py-4">{t('students.progressList.colBmi')}</th>
-                <th className="px-5 py-4">{t('students.progressList.colGoal')}</th>
-                <th className="px-5 py-4">{t('students.progressList.colNotes')}</th>
-                <th className="px-5 py-4 text-right">{t('students.progressList.colAction')}</th>
-              </tr>
-            </thead>
-            <tbody>
+        <TableContainer className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block" bordered={false}>
+          <Table className="w-full text-left text-sm">
+            <TableHeader className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
+              <TableRow>
+                <TableHead className="px-5 py-4">{t('students.progressList.colDate')}</TableHead>
+                <TableHead className="px-5 py-4">{t('students.progressList.colWeight')}</TableHead>
+                <TableHead className="px-5 py-4">{t('students.progressList.colBmi')}</TableHead>
+                <TableHead className="px-5 py-4">{t('students.progressList.colGoal')}</TableHead>
+                <TableHead className="px-5 py-4">{t('students.progressList.colNotes')}</TableHead>
+                <TableHead className="px-5 py-4 text-right">{t('students.progressList.colAction')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {progress.map((item) => (
-                <tr
+                <TableRow
                   key={item.progressId}
                   className="border-t border-line-subtle bg-surface-card"
                 >
-                  <td className="px-5 py-4 text-fg-primary">{formatDate(item.recordedAt)}</td>
-                  <td className="px-5 py-4 text-fg-secondary">
+                  <TableCell className="px-5 py-4 text-fg-primary">{formatDate(item.recordedAt)}</TableCell>
+                  <TableCell className="px-5 py-4 text-fg-secondary">
                     {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'}
-                  </td>
-                  <td className="px-5 py-4 text-fg-secondary">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-fg-secondary">
                     {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
-                  </td>
-                  <td className="px-5 py-4 text-fg-secondary">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-fg-secondary">
                     {item.goal ?? '--'}
-                  </td>
-                  <td className="max-w-xs px-5 py-4 text-fg-dim">
+                  </TableCell>
+                  <TableCell className="max-w-xs px-5 py-4 text-fg-dim">
                     {item.notes ?? '--'}
-                  </td>
-                  <td className="px-5 py-4 text-right">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-right">
                     {canDelete(item) && (
                       <Button
                         variant="text"
@@ -131,12 +140,12 @@ export default function ProgressListPage() {
                         {t('students.progressList.delete')}
                       </Button>
                     )}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </TableContainer>
         <div className="grid gap-4 md:hidden">
           {progress.map((item) => (
             <article key={item.progressId} className="rounded-2xl border border-border-default bg-surface-card p-5">

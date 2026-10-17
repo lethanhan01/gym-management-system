@@ -189,7 +189,7 @@ export function PackagePicker({
   const benefits = parsePackageBenefits(selectedPackage?.benefits ?? null)
   const galleryEntries = packages.length > 1
     ? [
-        { item: packages[packages.length - 1], index: packages.length - 1, clonePosition: 'leading' as const },
+        { item: packages.at(-1)!, index: packages.length - 1, clonePosition: 'leading' as const },
         ...packages.map((item, index) => ({ item, index, clonePosition: undefined })),
         { item: packages[0], index: 0, clonePosition: 'trailing' as const },
       ]

@@ -2,7 +2,19 @@ import { useEffect, useState, useCallback } from 'react'
 import { PieChart, Pie, Cell, Tooltip, Label } from 'recharts'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import { Button, Modal, Badge } from '@/components/ui'
+import {
+  Button,
+  Modal,
+  Badge,
+  FormField,
+  Input,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatTime, todayInput } from '@/lib/date'
@@ -347,10 +359,7 @@ export default function EmployeePerformanceReportPage() {
         <div className="flex flex-wrap items-end gap-4">
           {(mode === 'month' || mode === 'quarter') && (
             <>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-fg-dim">
-                  {t('reports.performance.filter.year')}
-                </label>
+              <FormField label={t('reports.performance.filter.year')}>
                 <OwnerSelect
                   value={String(selectedYear)}
                   onValueChange={handleYearChange}
@@ -362,13 +371,10 @@ export default function EmployeePerformanceReportPage() {
                     </option>
                   ))}
                 </OwnerSelect>
-              </div>
+              </FormField>
 
               {mode === 'month' && (
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-fg-dim">
-                    {t('reports.performance.filter.month')}
-                  </label>
+                <FormField label={t('reports.performance.filter.month')}>
                   <OwnerSelect
                     value={String(month)}
                     onValueChange={(v) => setMonth(Number(v))}
@@ -380,14 +386,11 @@ export default function EmployeePerformanceReportPage() {
                       </option>
                     ))}
                   </OwnerSelect>
-                </div>
+                </FormField>
               )}
 
               {mode === 'quarter' && (
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-fg-dim">
-                    {t('reports.performance.filter.quarter')}
-                  </label>
+                <FormField label={t('reports.performance.filter.quarter')}>
                   <OwnerSelect
                     value={String(quarter)}
                     onValueChange={(v) => setQuarter(Number(v))}
@@ -399,38 +402,30 @@ export default function EmployeePerformanceReportPage() {
                       </option>
                     ))}
                   </OwnerSelect>
-                </div>
+                </FormField>
               )}
             </>
           )}
 
           {mode === 'custom' && (
             <>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-fg-dim">
-                  {t('reports.performance.filter.from')}
-                </label>
-                <input
+              <FormField label={t('reports.performance.filter.from')}>
+                <Input
                   type="date"
                   value={customFrom}
                   max={customTo}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="rogym-input"
                 />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-fg-dim">
-                  {t('reports.performance.filter.to')}
-                </label>
-                <input
+              </FormField>
+              <FormField label={t('reports.performance.filter.to')}>
+                <Input
                   type="date"
                   value={customTo}
                   min={customFrom}
                   max={todayInput()}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="rogym-input"
                 />
-              </div>
+              </FormField>
               <Button
                 variant="primary"
                 className="self-end"
@@ -500,48 +495,48 @@ export default function EmployeePerformanceReportPage() {
                 <p className="text-xs text-fg-dim">{t('reports.performance.noAttendance')}</p>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-line-subtle">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b border-line-subtle text-left text-fg-dim">
-                        <th className="px-4 py-2.5 font-medium">
+                  <Table variant="compact" className="w-full text-xs">
+                    <TableHeader>
+                      <TableRow className="border-b border-line-subtle text-left text-fg-dim">
+                        <TableHead className="px-4 py-2.5 font-medium">
                           {t('reports.performance.attendanceTable.date')}
-                        </th>
-                        <th className="px-4 py-2.5 font-medium">
+                        </TableHead>
+                        <TableHead className="px-4 py-2.5 font-medium">
                           {t('reports.performance.attendanceTable.checkIn')}
-                        </th>
-                        <th className="px-4 py-2.5 font-medium">
+                        </TableHead>
+                        <TableHead className="px-4 py-2.5 font-medium">
                           {t('reports.performance.attendanceTable.checkOut')}
-                        </th>
-                        <th className="px-4 py-2.5 font-medium text-right">
+                        </TableHead>
+                        <TableHead className="px-4 py-2.5 font-medium text-right">
                           {t('reports.performance.attendanceTable.hours')}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line-subtle">
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-line-subtle">
                       {detailData.attendanceLogs.map((log) => (
-                        <tr key={log.logId} className="hover:bg-surface-card-hover">
-                          <td className="px-4 py-2.5 text-fg-primary">{log.date}</td>
-                          <td className="px-4 py-2.5 text-fg-secondary">
+                        <TableRow key={log.logId} className="hover:bg-surface-card-hover">
+                          <TableCell className="px-4 py-2.5 text-fg-primary">{log.date}</TableCell>
+                          <TableCell className="px-4 py-2.5 text-fg-secondary">
                             {formatTime(log.checkIn)}
-                          </td>
-                          <td className="px-4 py-2.5 text-fg-secondary">
+                          </TableCell>
+                          <TableCell className="px-4 py-2.5 text-fg-secondary">
                             {log.checkOut ? (
                               formatTime(log.checkOut)
                             ) : (
                               <span className="text-fg-dim">—</span>
                             )}
-                          </td>
-                          <td className="px-4 py-2.5 text-right text-fg-primary">
+                          </TableCell>
+                          <TableCell className="px-4 py-2.5 text-right text-fg-primary">
                             {log.durationMinutes != null ? (
                               minutesToHours(log.durationMinutes)
                             ) : (
                               <span className="text-fg-dim">—</span>
                             )}
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </section>
@@ -555,28 +550,28 @@ export default function EmployeePerformanceReportPage() {
                 <p className="text-xs text-fg-dim">{t('reports.performance.noSchedule')}</p>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-line-subtle">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b border-line-subtle text-left text-fg-dim">
-                        <th className="px-4 py-2.5 font-medium">
+                  <Table variant="compact" className="w-full text-xs">
+                    <TableHeader>
+                      <TableRow className="border-b border-line-subtle text-left text-fg-dim">
+                        <TableHead className="px-4 py-2.5 font-medium">
                           {t('reports.performance.scheduleTable.date')}
-                        </th>
-                        <th className="px-4 py-2.5 font-medium">
+                        </TableHead>
+                        <TableHead className="px-4 py-2.5 font-medium">
                           {t('reports.performance.scheduleTable.shift')}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line-subtle">
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-line-subtle">
                       {detailData.schedules.map((s) => (
-                        <tr key={s.scheduleId} className="hover:bg-surface-card-hover">
-                          <td className="px-4 py-2.5 text-fg-primary">{s.workDate}</td>
-                          <td className="px-4 py-2.5 text-fg-secondary">
+                        <TableRow key={s.scheduleId} className="hover:bg-surface-card-hover">
+                          <TableCell className="px-4 py-2.5 text-fg-primary">{s.workDate}</TableCell>
+                          <TableCell className="px-4 py-2.5 text-fg-secondary">
                             {SHIFT_LABEL[s.shift] ?? s.shift}
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </section>

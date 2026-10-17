@@ -1,9 +1,10 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
+import { FormField, Input } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import gym from '@/assets/gym-bg-optimized.jpg'
 import roGymLogo from '@/assets/rogym_logo.svg'
@@ -186,35 +187,19 @@ export function Field({
   autoComplete?: string
   name?: string
 }>) {
-  const id = useId()
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-fg-secondary">
-        {label}
-      </label>
-      <div className="group relative">
-        {Icon && (
-          <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle group-focus-within:text-action-accent transition-colors">
-            <Icon size={15} strokeWidth={2} />
-          </div>
-        )}
-        <input
-          id={id}
-          type={type}
-          placeholder={placeholder}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          autoComplete={autoComplete}
-          name={name}
-          className={cn(
-            'block w-full min-h-[44px] rounded-xl border border-line-subtle bg-surface-sunken text-fg-primary text-sm placeholder:text-fg-muted outline-hidden transition-all duration-200 focus:border-action-accent focus:bg-action-accent-soft',
-            Icon ? 'pl-10' : 'px-3.5',
-            right ? 'pr-11' : 'px-3.5'
-          )}
-        />
-        {right && <div className="absolute right-3.5 top-1/2 -translate-y-1/2">{right}</div>}
-      </div>
-    </div>
+    <FormField label={label} fullWidth>
+      <Input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+        name={name}
+        leftIcon={Icon ? <Icon size={15} strokeWidth={2} /> : undefined}
+        rightIcon={right}
+      />
+    </FormField>
   )
 }
 

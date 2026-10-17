@@ -93,9 +93,6 @@
   "src/components/workout/ExerciseUI.tsx": {
     "NO_RAW_TAILWIND_PALETTE": 1
   },
-  "src/pages/auth/_authui.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1
-  },
   "src/pages/home/HomePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 3
   },
@@ -134,7 +131,7 @@
     "NO_MAGIC_DIMENSIONS": 2
   },
   "src/pages/owner/rbac/GroupsPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
     "NO_INLINE_STYLE": 1

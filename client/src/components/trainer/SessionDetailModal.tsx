@@ -15,11 +15,12 @@ import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput, Button, Form, Modal } from '@/components/ui'
+import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Textarea } from '@/components/ui'
 import { TrainerSelect } from '@/components/TrainerUI'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
+type SessionStatusTarget = 'in_progress' | 'completed' | null
 
 interface Props {
   sessionId: string | null
@@ -138,19 +139,16 @@ function SessionEditBody({
             aria-label={t('sessionModal.fieldStartTime')}
           />
         </div>
-        <label className="block space-y-2">
-          <span className="rogym-field-label">{t('sessionModal.fieldDuration')}</span>
-          <input
-            className="rogym-input"
-            type="number"
+        <FormField label={t('sessionModal.fieldDuration')} fullWidth>
+          <NumberInput
             min={15}
             max={360}
             step={15}
             value={editDuration}
-            onChange={(e) => setEditDuration(Number(e.target.value))}
+            onChange={(val) => setEditDuration(val)}
             required
           />
-        </label>
+        </FormField>
       </div>
       <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
         <Clock3 size={15} className="shrink-0 text-action-accent" />
@@ -180,21 +178,20 @@ function SessionCancelBody({
           {error}
         </div>
       )}
-      <label className="block space-y-2">
-        <span className="rogym-field-label">{t('sessionModal.cancelReasonLabel')}</span>
-        <textarea
-          className="rogym-input min-h-24"
+      <FormField label={t('sessionModal.cancelReasonLabel')} fullWidth>
+        <Textarea
+          className="min-h-24"
           value={cancelReason}
           onChange={(e) => setCancelReason(e.target.value)}
         />
-      </label>
+      </FormField>
     </div>
   )
 }
 
 interface SessionStatusConfirmBodyProps {
   memberName: string
-  statusTarget: 'in_progress' | 'completed' | null
+  statusTarget: SessionStatusTarget
 }
 
 function SessionStatusConfirmBody({ memberName, statusTarget }: Readonly<SessionStatusConfirmBodyProps>) {
@@ -210,7 +207,7 @@ function SessionStatusConfirmBody({ memberName, statusTarget }: Readonly<Session
 
 interface StatusConfirmFooterProps {
   updatingStatus: boolean
-  statusTarget: 'in_progress' | 'completed' | null
+  statusTarget: SessionStatusTarget
   onDiscard: () => void
   onConfirm: () => void
 }
@@ -368,7 +365,7 @@ interface ResolveModalPartsParams {
   session: TrainingSessionDetail | null
   fetchLoading: boolean
   error: string | null
-  statusTarget: 'in_progress' | 'completed' | null
+  statusTarget: SessionStatusTarget
   updatingStatus: boolean
   onDiscardStatus: () => void
   onConfirmStatus: () => void
@@ -528,7 +525,7 @@ export function SessionDetailModal({ sessionId, onClose, onUpdate }: Readonly<Pr
   const [cancelling, setCancelling] = useState(false)
 
   // Status confirm state
-  const [statusTarget, setStatusTarget] = useState<'in_progress' | 'completed' | null>(null)
+  const [statusTarget, setStatusTarget] = useState<SessionStatusTarget>(null)
   const [updatingStatus, setUpdatingStatus] = useState(false)
 
   const load = useCallback(async () => {

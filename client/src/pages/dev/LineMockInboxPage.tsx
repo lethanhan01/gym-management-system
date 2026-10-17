@@ -43,6 +43,15 @@ import api from '@/services/api'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Form } from '@/components/ui/Form'
+import { Separator } from '@/components/ui'
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui/Table'
 
 type MockMessage = {
   id: string
@@ -302,7 +311,7 @@ function FlexButtonComponent({
 function FlexSeparatorComponent({ component }: Readonly<{ component: JsonRecord }>) {
   const color = stringValue(component.color) || '#1a2520'
   const marginClass = getSeparatorMarginClass(stringValue(component.margin))
-  return <hr className={`w-full border-t ${marginClass}`} style={{ borderColor: color }} />
+  return <Separator className={`w-full ${marginClass}`} style={{ backgroundColor: color }} />
 }
 
 function FlexComponent({
@@ -652,26 +661,26 @@ function RichMenuPreview({
 
       {/* Target URLs Table */}
       <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/20">
-        <table className="w-full text-left text-xs">
-          <thead className="border-b border-white/10 bg-white/5 text-white/70">
-            <tr>
-              <th className="p-2.5 font-semibold">Vùng chạm (Tap Zone)</th>
-              <th className="p-2.5 font-semibold">Canonical URI Action</th>
-              <th className="p-2.5 text-right font-semibold">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-white/5 text-white/80">
+        <Table className="w-full text-left text-xs">
+          <TableHeader className="border-b border-white/10 bg-white/5 text-white/70">
+            <TableRow>
+              <TableHead className="p-2.5 font-semibold">Vùng chạm (Tap Zone)</TableHead>
+              <TableHead className="p-2.5 font-semibold">Canonical URI Action</TableHead>
+              <TableHead className="p-2.5 text-right font-semibold">Thao tác</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody className="divide-y divide-white/5 text-white/80">
             {areas.map((area, index) => {
               const action = isRecord(area.action) ? area.action : undefined
               const uri = stringValue(action?.uri) ?? '—'
               const label = stringValue(action?.label) ?? `Zone ${index + 1}`
               return (
-                <tr key={`area-row-${label}-${uri}`} className="transition-colors hover:bg-white/[0.02]">
-                  <td className="p-2.5 font-bold text-white">
+                <TableRow key={`area-row-${label}-${uri}`} className="transition-colors hover:bg-white/[0.02]">
+                  <TableCell className="p-2.5 font-bold text-white">
                     {index + 1}. {label}
-                  </td>
-                  <td className="p-2.5 font-mono text-[11px] text-emerald-400 break-all">{uri}</td>
-                  <td className="p-2.5 text-right whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="p-2.5 font-mono text-[11px] text-emerald-400 break-all">{uri}</TableCell>
+                  <TableCell className="p-2.5 text-right whitespace-nowrap">
                     {uri !== '—' && (
                       <Button variant="plain"
                         type="button"
@@ -682,12 +691,12 @@ function RichMenuPreview({
                         <span>Mô phỏng</span>
                       </Button>
                     )}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               )
             })}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </div>
   )

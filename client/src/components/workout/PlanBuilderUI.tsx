@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
+import { FormField, Input, NumberInput } from '@/components/ui'
 
 export type ExerciseTargetValues = {
   sets: number
@@ -31,17 +32,14 @@ export function NumberField({
   className?: string
 }>) {
   return (
-    <label className={cn('block space-y-2', className)}>
-      <span className="rogym-field-label">{label}</span>
-      <input
-        className="rogym-input"
-        type="number"
+    <FormField label={label} className={className} fullWidth>
+      <NumberInput
         min={min}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={onChange}
         required
       />
-    </label>
+    </FormField>
   )
 }
 
@@ -106,10 +104,8 @@ export function ExerciseTargetFields({
             className={fieldClassName}
           />
         )}
-        <label className={cn('block space-y-2', fieldClassName)}>
-          <span className="rogym-field-label">{t('workout.planBuilder.fieldWeight')}</span>
-          <input
-            className="rogym-input"
+        <FormField label={t('workout.planBuilder.fieldWeight')} className={fieldClassName} fullWidth>
+          <Input
             type="number"
             min={0}
             step={0.25}
@@ -117,7 +113,7 @@ export function ExerciseTargetFields({
             onChange={(event) => onChange.weight(event.target.value)}
             placeholder={weightPlaceholder}
           />
-        </label>
+        </FormField>
         {!restOutsideGrid && restField}
       </div>
       {restOutsideGrid && restField}

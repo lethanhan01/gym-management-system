@@ -23,6 +23,9 @@ import {
   CardTitle,
   CardDescription,
   Form,
+  FormField,
+  Input,
+  Textarea,
   Page,
   PageHeader,
   PageSkeleton,
@@ -527,10 +530,8 @@ export default function MemberPlanBuilderPage() {
           }
         />
         <Form onSubmit={(e) => void createPlan(e)} noValidate aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')} className="space-y-4 rounded-2xl border border-action-accent/10 bg-bg-surface p-6">
-          <label className="block space-y-2">
-            <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.fieldName')}</span>
-            <input
-              className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
+          <FormField label={t('workout.planBuilder.fieldName')} fullWidth required>
+            <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={100}
@@ -538,16 +539,15 @@ export default function MemberPlanBuilderPage() {
               autoFocus
               placeholder={t('workout.planBuilder.fieldNamePlaceholder2')}
             />
-          </label>
-          <label className="block space-y-2">
-            <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.fieldDesc')}</span>
-            <textarea
-              className="min-h-20 w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
+          </FormField>
+          <FormField label={t('workout.planBuilder.fieldDesc')} fullWidth>
+            <Textarea
+              className="min-h-20"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t('workout.planBuilder.fieldDescPlaceholder')}
             />
-          </label>
+          </FormField>
 
           {/* Start date */}
           <div className="block space-y-2">
@@ -992,10 +992,8 @@ function AddDayForm({
       className="space-y-3 rounded-2xl border border-action-accent/15 bg-bg-surface p-5"
     >
       <p className="text-sm font-semibold text-fg-primary">{t('workout.planBuilder.addDayForm.title')}</p>
-      <label className="block space-y-1.5">
-        <span className="text-xs font-semibold text-fg-secondary">{t('workout.planBuilder.addDayForm.fieldName')}</span>
-        <input
-          className="w-full rounded-lg border border-border-subtle bg-bg-elevated px-3 py-2 text-sm text-fg-primary placeholder:text-fg-muted focus:border-action-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-action-accent"
+      <FormField label={t('workout.planBuilder.addDayForm.fieldName')} fullWidth required>
+        <Input
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={100}
@@ -1003,7 +1001,7 @@ function AddDayForm({
           autoFocus
           placeholder={t('workout.planBuilder.addDayForm.namePlaceholder')}
         />
-      </label>
+      </FormField>
       <div className="flex justify-end gap-2">
         <Button variant="secondary" size="sm" onClick={onCancel}>
           {t('workout.planBuilder.buttonCancel')}

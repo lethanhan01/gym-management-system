@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui'
+import { Button, FormField, Input } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/lib/currency'
@@ -669,14 +669,14 @@ export default function RevenuePage() {
           label={t('reports.revenue.kpi.totalRevenue')}
           value={formatVndCompact(total, i18n.language)}
           hint={t('reports.revenue.transactionDays', { count: uniqueDays })}
-          accent
+          tone="accent"
         />
         <OwnerStatCard
           icon={<UserPlus size={18} />}
           label={t('reports.revenue.kpi.newMembers')}
           value={String(newMembers)}
           hint={t('reports.revenue.newSubscriptions')}
-          accent={false}
+          tone="neutral"
         />
         <OwnerStatCard
           icon={<RefreshCw size={18} />}
@@ -690,7 +690,7 @@ export default function RevenuePage() {
                 })
               : t('reports.revenue.noDataYet')
           }
-          accent={false}
+          tone="neutral"
         />
         <OwnerStatCard
           icon={
@@ -703,7 +703,7 @@ export default function RevenuePage() {
           hint={t('reports.revenue.prevPeriod', {
             amount: formatVndCompact(Number(prevTotal), i18n.language),
           })}
-          accent={isPositive}
+          tone={isPositive ? 'accent' : 'neutral'}
         />
       </div>
     )
@@ -850,30 +850,22 @@ export default function RevenuePage() {
 
           {mode === 'custom' && (
             <>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-fg-dim">
-                  {t('reports.revenue.filter.from')}
-                </label>
-                <input
+              <FormField label={t('reports.revenue.filter.from')} className="min-w-[140px]">
+                <Input
                   type="date"
                   value={customFrom}
                   max={customTo}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="rogym-input"
                 />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-fg-dim">
-                  {t('reports.revenue.filter.to')}
-                </label>
-                <input
+              </FormField>
+              <FormField label={t('reports.revenue.filter.to')} className="min-w-[140px]">
+                <Input
                   type="date"
                   value={customTo}
                   min={customFrom}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="rogym-input"
                 />
-              </div>
+              </FormField>
               <Button
                 variant="primary"
                 className="self-end"

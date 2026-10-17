@@ -3,7 +3,16 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { useTranslation } from 'react-i18next'
 import { CalendarPlus, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
-import { DatePickerInput } from '@/components/ui'
+import {
+  DatePickerInput,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableContainer,
+} from '@/components/ui'
 import { useTrainerSessions } from '@/hooks/useTrainerSessions'
 import { useTrainerStudents } from '@/hooks/useTrainerStudents'
 import {
@@ -58,7 +67,7 @@ function CalendarGridView({
   todayStr,
   sessionsByDay,
   onSelectSession,
-}: CalendarGridViewProps) {
+}: Readonly<CalendarGridViewProps>) {
   const { t } = useTranslation('trainer')
   if (loading) {
     return <TrainerSkeleton rows={5} />
@@ -381,48 +390,48 @@ export default function TrainerSessionsPage() {
           />
         ) : (
           <>
-            <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
-                  <tr>
-                    <th className="px-5 py-4">{t('sessions.calendar.list.colTime')}</th>
-                    <th className="px-5 py-4">{t('sessions.calendar.list.colStudent')}</th>
-                    <th className="px-5 py-4">{t('sessions.calendar.list.colRoom')}</th>
-                    <th className="px-5 py-4">{t('sessions.calendar.list.colStatus')}</th>
-                    <th className="px-5 py-4 text-right">{t('sessions.calendar.list.colAction')}</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <TableContainer className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block" bordered={false}>
+              <Table className="w-full border-collapse text-left text-sm">
+                <TableHeader className="bg-surface-elevated text-xs uppercase tracking-wider text-fg-dim">
+                  <TableRow>
+                    <TableHead className="px-5 py-4">{t('sessions.calendar.list.colTime')}</TableHead>
+                    <TableHead className="px-5 py-4">{t('sessions.calendar.list.colStudent')}</TableHead>
+                    <TableHead className="px-5 py-4">{t('sessions.calendar.list.colRoom')}</TableHead>
+                    <TableHead className="px-5 py-4">{t('sessions.calendar.list.colStatus')}</TableHead>
+                    <TableHead className="px-5 py-4 text-right">{t('sessions.calendar.list.colAction')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {listData.map((session) => (
-                    <tr
+                    <TableRow
                       key={session.sessionId}
                       className="border-t border-line-subtle bg-surface-card"
                     >
-                      <td className="px-5 py-4 text-fg-primary">
+                      <TableCell className="px-5 py-4 text-fg-primary">
                         {formatDateTime(session.startTime)}
-                      </td>
-                      <td className="px-5 py-4 text-fg-secondary">
+                      </TableCell>
+                      <TableCell className="px-5 py-4 text-fg-secondary">
                         {session.memberName}
-                      </td>
-                      <td className="px-5 py-4 text-fg-secondary">
+                      </TableCell>
+                      <TableCell className="px-5 py-4 text-fg-secondary">
                         {session.roomName ?? t('sessions.calendar.noRoom')}
-                      </td>
-                      <td className="px-5 py-4">
+                      </TableCell>
+                      <TableCell className="px-5 py-4">
                         <SessionStatusBadge status={session.status} />
-                      </td>
-                      <td className="px-5 py-4 text-right">
+                      </TableCell>
+                      <TableCell className="px-5 py-4 text-right">
                         <Button
                           variant="text-accent"
                           onClick={() => setOpenedId(session.sessionId)}
                         >
                           {t('sessions.calendar.list.detail')}
                         </Button>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </TableBody>
+              </Table>
+            </TableContainer>
 
             <div className="grid gap-4 md:hidden">
               {listData.map((session) => (

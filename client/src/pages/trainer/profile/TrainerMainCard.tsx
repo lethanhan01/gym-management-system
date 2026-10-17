@@ -13,7 +13,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { Avatar, Button, Card } from '@/components/ui'
+import { Avatar, Button, Card, FormField, Input, Textarea } from '@/components/ui'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 import type { StaffProfile } from '@/services/staff.service'
@@ -66,13 +66,14 @@ function TrainerAvatarSection({
 
       <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-          <input
+          <Input
             type="file"
             ref={fileInputRef}
             className="hidden"
             accept="image/jpeg,image/png,image/webp"
             onChange={handleAvatarFileChange}
             disabled={avatarUploading}
+            aria-label="Upload avatar"
           />
           <Button
             variant="outline-white"
@@ -150,18 +151,15 @@ function TrainerProfileFields({
       <div className="space-y-3">
         {isEditing ? (
           <div className="border-b border-line-subtle py-3">
-            <label className="mb-1.5 block rogym-field-label">
-              {t('profile.personalInfo.fullName')}{' '}
-              <span className="text-status-danger-fg">*</span>
-            </label>
-            <input
-              type="text"
-              className="rogym-input"
-              value={editFullName}
-              onChange={(e) => setEditFullName(e.target.value)}
-              placeholder={t('profile.personalInfo.fullName')}
-              required
-            />
+            <FormField label={t('profile.personalInfo.fullName')} fullWidth required>
+              <Input
+                type="text"
+                value={editFullName}
+                onChange={(e) => setEditFullName(e.target.value)}
+                placeholder={t('profile.personalInfo.fullName')}
+                required
+              />
+            </FormField>
           </div>
         ) : (
           <ProfileInfoRow
@@ -172,16 +170,14 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle py-3">
-            <label className="mb-1.5 block rogym-field-label">
-              {t('profile.personalInfo.phone')}
-            </label>
-            <input
-              type="tel"
-              className="rogym-input"
-              value={editPhone}
-              onChange={(e) => setEditPhone(e.target.value)}
-              placeholder="0901234567"
-            />
+            <FormField label={t('profile.personalInfo.phone')} fullWidth>
+              <Input
+                type="tel"
+                value={editPhone}
+                onChange={(e) => setEditPhone(e.target.value)}
+                placeholder="0901234567"
+              />
+            </FormField>
           </div>
         ) : (
           <ProfileInfoRow
@@ -214,17 +210,16 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle pb-3">
-            <label className="mb-1.5 block rogym-field-label">
-              {t('profile.professionalInfo.specialty')}
-            </label>
-            <input
-              type="text"
-              className="rogym-input mb-2"
-              value={editSpecialty}
-              onChange={(e) => setEditSpecialty(e.target.value)}
-              placeholder={t('profile.professionalInfo.specialtyPlaceholder')}
-              maxLength={100}
-            />
+            <FormField label={t('profile.professionalInfo.specialty')} fullWidth>
+              <Input
+                type="text"
+                className="mb-2"
+                value={editSpecialty}
+                onChange={(e) => setEditSpecialty(e.target.value)}
+                placeholder={t('profile.professionalInfo.specialtyPlaceholder')}
+                maxLength={100}
+              />
+            </FormField>
             <div className="space-y-1.5">
               <span className="text-[11px] text-fg-muted">
                 {t('profile.professionalInfo.specialtySuggestions')}
@@ -265,27 +260,26 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle pb-3">
-            <label className="mb-1.5 block rogym-field-label">
-              {t('profile.professionalInfo.experienceYears')} (0 - 50)
-            </label>
-            <div className="relative max-w-xs">
-              <input
-                type="number"
-                min="0"
-                max="50"
-                className="rogym-input pr-12"
-                value={editExperienceYears}
-                onChange={(e) =>
-                  setEditExperienceYears(
-                    e.target.value === '' ? '' : Math.max(0, Number.parseInt(e.target.value, 10))
-                  )
-                }
-                placeholder={t('profile.professionalInfo.experienceYearsPlaceholder')}
-              />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted">
-                {t('profile.professionalInfo.years')}
-              </span>
-            </div>
+            <FormField label={`${t('profile.professionalInfo.experienceYears')} (0 - 50)`} fullWidth>
+              <div className="relative max-w-xs">
+                <Input
+                  type="number"
+                  min={0}
+                  max={50}
+                  className="pr-12"
+                  value={editExperienceYears}
+                  onChange={(e) =>
+                    setEditExperienceYears(
+                      e.target.value === '' ? '' : Math.max(0, Number.parseInt(e.target.value, 10))
+                    )
+                  }
+                  placeholder={t('profile.professionalInfo.experienceYearsPlaceholder')}
+                />
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted pointer-events-none">
+                  {t('profile.professionalInfo.years')}
+                </span>
+              </div>
+            </FormField>
           </div>
         ) : (
           <ProfileInfoRow
@@ -307,26 +301,20 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="pt-2">
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="rogym-field-label">
-                {t('profile.professionalInfo.bio')}
-              </label>
-              <span
-                className={`text-[11px] ${
-                  editBio.length > 900 ? 'text-status-warning-fg font-bold' : 'text-fg-muted'
-                }`}
-              >
-                {editBio.length} / 1000
-              </span>
-            </div>
-            <textarea
-              rows={4}
-              className="rogym-input resize-y py-2 text-sm leading-relaxed"
-              value={editBio}
-              onChange={(e) => setEditBio(e.target.value)}
-              placeholder={t('profile.professionalInfo.bioPlaceholder')}
-              maxLength={1000}
-            />
+            <FormField
+              label={t('profile.professionalInfo.bio')}
+              hint={`${editBio.length} / 1000`}
+              fullWidth
+            >
+              <Textarea
+                rows={4}
+                className="resize-y py-2 text-sm leading-relaxed"
+                value={editBio}
+                onChange={(e) => setEditBio(e.target.value)}
+                placeholder={t('profile.professionalInfo.bioPlaceholder')}
+                maxLength={1000}
+              />
+            </FormField>
           </div>
         ) : (
           <div className="pt-2 space-y-1.5">

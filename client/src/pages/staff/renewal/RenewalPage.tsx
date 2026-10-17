@@ -17,7 +17,20 @@ import {
   StaffSearchToolbar,
   StaffSkeleton,
 } from '@/components/StaffUI'
-import { Button, Card, Badge } from '@/components/ui'
+import {
+  Button,
+  Card,
+  Badge,
+  FormField,
+  Input,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableContainer,
+} from '@/components/ui'
 import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
 import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
@@ -164,35 +177,35 @@ function SelectMemberStep({
     memberListContent = (
       <>
         {/* Desktop table */}
-        <div className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-surface-sunken text-xs uppercase tracking-wider text-fg-dim">
-              <tr>
-                <th className="px-5 py-4">{t('renewal.colMember')}</th>
-                <th className="px-5 py-4">{t('renewal.colPackage')}</th>
-                <th className="px-5 py-4">{t('renewal.colExpiry')}</th>
-                <th className="px-5 py-4">{t('renewal.colSubStatus')}</th>
-                <th className="px-5 py-4 text-right">{t('renewal.colActions')}</th>
-              </tr>
-            </thead>
-            <tbody>
+        <TableContainer className="hidden overflow-hidden rounded-2xl border border-line-accent-subtle md:block" bordered={false}>
+          <Table className="w-full border-collapse text-left text-sm">
+            <TableHeader className="bg-surface-sunken text-xs uppercase tracking-wider text-fg-dim">
+              <TableRow>
+                <TableHead className="px-5 py-4">{t('renewal.colMember')}</TableHead>
+                <TableHead className="px-5 py-4">{t('renewal.colPackage')}</TableHead>
+                <TableHead className="px-5 py-4">{t('renewal.colExpiry')}</TableHead>
+                <TableHead className="px-5 py-4">{t('renewal.colSubStatus')}</TableHead>
+                <TableHead className="px-5 py-4 text-right">{t('renewal.colActions')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {members.map((m) => (
-                <tr key={m.memberId} className="border-t border-line-subtle bg-surface-card">
-                  <td className="px-5 py-4">
+                <TableRow key={m.memberId} className="border-t border-line-subtle bg-surface-card">
+                  <TableCell className="px-5 py-4">
                     <div className="font-semibold text-fg-primary">{m.fullName}</div>
                     <div className="mt-0.5 text-xs text-fg-dim">
                       {m.memberCode} · {m.email}
                     </div>
-                  </td>
-                  <td className="px-5 py-4 text-fg-secondary">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-fg-secondary">
                     {m.activeSubscription?.packageName ?? (
                       <span className="text-fg-dim italic">{t('renewal.noPackage')}</span>
                     )}
-                  </td>
-                  <td className="px-5 py-4 text-fg-secondary">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-fg-secondary">
                     {m.activeSubscription?.endDate ? formatDate(m.activeSubscription.endDate) : '—'}
-                  </td>
-                  <td className="px-5 py-4 min-w-0">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 min-w-0">
                     {m.activeSubscription ? (
                       <SubscriptionStatusBadge status={m.activeSubscription.status} />
                     ) : (
@@ -200,8 +213,8 @@ function SelectMemberStep({
                         {t('renewal.noPackageBadge')}
                       </Badge>
                     )}
-                  </td>
-                  <td className="px-5 py-4 text-right">
+                  </TableCell>
+                  <TableCell className="px-5 py-4 text-right">
                     <Button
                       type="button"
                       variant="text-accent"
@@ -209,12 +222,12 @@ function SelectMemberStep({
                     >
                       {t('renewal.select')}
                     </Button>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </TableContainer>
 
         {/* Mobile cards */}
         <div className="grid gap-3 md:hidden">
@@ -866,15 +879,13 @@ function PaymentStep({
         </div>
 
         {method !== 'cash' && (
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('renewal.transactionRef')}</span>
-            <input
-              className="rogym-input"
+          <FormField label={t('renewal.transactionRef')}>
+            <Input
               value={txRef}
               onChange={(e) => setTxRef(e.target.value)}
               placeholder={t('renewal.transactionRefPlaceholder')}
             />
-          </label>
+          </FormField>
         )}
       </div>
 

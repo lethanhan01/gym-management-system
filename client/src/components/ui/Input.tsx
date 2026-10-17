@@ -162,8 +162,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </button>
         ) : effectiveRightIcon ? (
           <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
-            aria-hidden="true"
+            className="absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
           >
             {effectiveRightIcon}
           </div>

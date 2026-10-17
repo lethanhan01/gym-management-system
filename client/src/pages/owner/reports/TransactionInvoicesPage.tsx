@@ -2,7 +2,19 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Eye, FileDown, ReceiptText, RotateCcw, WalletCards } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
-import { Badge, DatePickerInput, Modal } from '@/components/ui'
+import {
+  Badge,
+  DatePickerInput,
+  FormField,
+  Modal,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
 import { Button } from '@/components/ui/Button'
 import {
@@ -237,7 +249,7 @@ export default function TransactionInvoicesPage() {
           label={t('reports.invoices.kpi.totalTransactions')}
           value={String(totalItems)}
           hint={t('reports.invoices.byCurrentFilter')}
-          accent
+          tone="accent"
         />
         <OwnerStatCard
           icon={<WalletCards size={18} />}
@@ -254,8 +266,7 @@ export default function TransactionInvoicesPage() {
       </div>
 
       <div className="rounded-2xl border border-line-subtle bg-surface-card grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] items-end gap-4 p-5">
-        <label className="block space-y-2">
-          <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.from')}</span>
+        <FormField label={t('reports.invoices.filter.from')}>
           <DatePickerInput
             value={from}
             max={to}
@@ -265,9 +276,8 @@ export default function TransactionInvoicesPage() {
             }}
             aria-label={t('reports.invoices.filter.from')}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.to')}</span>
+        </FormField>
+        <FormField label={t('reports.invoices.filter.to')}>
           <DatePickerInput
             value={to}
             min={from}
@@ -278,9 +288,8 @@ export default function TransactionInvoicesPage() {
             }}
             aria-label={t('reports.invoices.filter.to')}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.method')}</span>
+        </FormField>
+        <FormField label={t('reports.invoices.filter.method')}>
           <OwnerSelect
             value={method}
             onValueChange={(value) => {
@@ -295,9 +304,8 @@ export default function TransactionInvoicesPage() {
               </option>
             ))}
           </OwnerSelect>
-        </label>
-        <label className="block space-y-2">
-          <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.status')}</span>
+        </FormField>
+        <FormField label={t('reports.invoices.filter.status')}>
           <OwnerSelect
             value={status}
             onValueChange={(value) => {
@@ -312,9 +320,8 @@ export default function TransactionInvoicesPage() {
               </option>
             ))}
           </OwnerSelect>
-        </label>
-        <label className="block space-y-2">
-          <span className="text-xs font-medium text-content-secondary">{t('reports.invoices.filter.sort')}</span>
+        </FormField>
+        <FormField label={t('reports.invoices.filter.sort')}>
           <OwnerSelect
             value={sort}
             onValueChange={(value) => {
@@ -329,7 +336,7 @@ export default function TransactionInvoicesPage() {
               </option>
             ))}
           </OwnerSelect>
-        </label>
+        </FormField>
         <Button
           variant="primary"
           className="self-end"
@@ -359,65 +366,65 @@ export default function TransactionInvoicesPage() {
         />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-2xl border border-line-subtle bg-surface-card">
-            <table className="w-full min-w-[800px] lg:min-w-[1120px] border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-line-subtle">
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.date')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.id')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.member')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.package')}</th>
-                  <th className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.amount')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.method')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.status')}</th>
-                  <th className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.staff')}</th>
-                  <th className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.detail')}</th>
-                </tr>
-              </thead>
-              <tbody>
+          <TableContainer className="overflow-x-auto rounded-2xl border border-line-subtle bg-surface-card" bordered={false}>
+            <Table className="w-full min-w-[800px] lg:min-w-[1120px] border-collapse text-sm">
+              <TableHeader>
+                <TableRow className="border-b border-line-subtle">
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.date')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.id')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.member')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.package')}</TableHead>
+                  <TableHead className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.amount')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.method')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.status')}</TableHead>
+                  <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.staff')}</TableHead>
+                  <TableHead className="p-3.5 text-right text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.detail')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {payments.map((payment) => (
-                  <tr key={payment.paymentId} className="border-b border-line-subtle hover:bg-surface-card-hover transition-colors last:border-b-0">
-                    <td className="p-3.5 text-left align-top">
+                  <TableRow key={payment.paymentId} className="border-b border-line-subtle hover:bg-surface-card-hover transition-colors last:border-b-0">
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="block text-fg-primary font-semibold">
                         {formatDateTime(payment.paidAt)}
                       </span>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="block text-fg-muted font-mono text-xs">{transactionCode(payment)}</span>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="block text-fg-primary font-semibold">
                         {memberName(payment, translate)}
                       </span>
                       <span className="block mt-1 text-fg-muted text-xs">{memberCode(payment)}</span>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="block text-fg-primary font-semibold">{serviceName(payment)}</span>
                       <span className="block mt-1 text-fg-muted text-xs">
                         {t('reports.invoices.packageReference', {
                           code: payment.service?.packageCode ?? payment.subscriptionId,
                         })}
                       </span>
-                    </td>
-                    <td className="p-3.5 text-right align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-right align-top">
                       <span className="block text-fg-primary font-bold whitespace-nowrap">{formatVnd(payment.amount)}</span>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="inline-flex items-center gap-1.5 text-xs text-content-secondary">
                         <PaymentMethodIcon method={payment.method} size={15} />
                         {paymentMethodLabel(payment.method, translate)}
                       </span>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <Badge tone={paymentStatusTone(payment.status)} size="xs">
                         {paymentStatusLabel(payment.status)}
                       </Badge>
-                    </td>
-                    <td className="p-3.5 text-left align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-left align-top">
                       <span className="block text-fg-primary font-semibold">{staffName(payment)}</span>
                       <span className="block mt-1 text-fg-muted text-xs">{staffCode(payment)}</span>
-                    </td>
-                    <td className="p-3.5 text-right align-top">
+                    </TableCell>
+                    <TableCell className="p-3.5 text-right align-top">
                       <div className="flex justify-end gap-2 whitespace-nowrap">
                         <Button
                           variant="ghost"
@@ -431,12 +438,12 @@ export default function TransactionInvoicesPage() {
                           <Eye size={16} />
                         </Button>
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </TableContainer>
 
           <OwnerPagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </>

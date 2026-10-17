@@ -13,7 +13,7 @@ import { Image, Smile, Send, X, Loader2 } from 'lucide-react'
 import type { EmojiClickData } from 'emoji-picker-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/Popover'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { Button } from '@/components/ui'
+import { Button, Input, Textarea } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
@@ -264,13 +264,14 @@ export function ChatInput({
 
       <div className="flex items-end gap-1 sm:gap-1.5">
         {/* Nút đính kèm ảnh */}
-        <input
+        <Input
           ref={fileInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="hidden"
           onChange={handleFileSelect}
           disabled={disabled || isSending || isUploading}
+          aria-label="Tệp ảnh đính kèm"
         />
         <Tooltip content={t('uploadImage', 'Đính kèm hình ảnh')}>
           <Button
@@ -328,7 +329,7 @@ export function ChatInput({
         </Popover>
 
         {/* Ô nhập nội dung tin nhắn */}
-        <textarea
+        <Textarea
           ref={textareaRef}
           value={text}
           onChange={handleTextChange}
@@ -336,7 +337,9 @@ export function ChatInput({
           placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
           disabled={disabled || isSending || isUploading}
           rows={1}
-          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-fg-subtle focus:outline-hidden min-h-[38px] h-[38px] max-h-[120px] leading-5"
+          aria-label={t('inputPlaceholder', 'Nhập tin nhắn...')}
+          fullWidth={false}
+          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-fg-subtle focus:outline-hidden min-h-[38px] h-[38px] max-h-[120px] leading-5 border-0 focus:ring-0 shadow-none"
         />
 
         {/* Nút gửi */}

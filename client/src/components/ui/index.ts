@@ -42,6 +42,8 @@ export {
   type InputProps,
 } from './Input'
 export { getInputClasses, normalizeInputSize, inputVariants, type InputVariantsProps } from './input-utils'
+export { NumberInput, type NumberInputProps } from './NumberInput'
+export { OtpInput, type OtpInputProps, type OtpInputRef } from './OtpInput'
 
 export {
   Textarea,

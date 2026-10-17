@@ -9,6 +9,7 @@ import {
   Chip,
   FormField,
   Form,
+  Input,
   Page,
   PageHeader,
   PageSkeleton,
@@ -709,12 +710,13 @@ export default function SendFeedbackPage() {
                     <span className="text-xs font-medium text-center px-1 truncate max-w-full">
                       {t('feedback.send.uploadAdd', 'Thêm ảnh')}
                     </span>
-                    <input
+                    <Input
                       type="file"
                       accept="image/*"
                       multiple
                       onChange={handleImageUpload}
                       className="hidden"
+                      aria-label={t('feedback.send.uploadAdd', 'Thêm ảnh')}
                     />
                   </label>
                 )}

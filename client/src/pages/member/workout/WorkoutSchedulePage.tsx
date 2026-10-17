@@ -29,6 +29,13 @@ import {
   PageErrorState,
   PageHeader,
   PageSkeleton,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
 } from '@/components/ui'
 
 
@@ -247,9 +254,9 @@ const CalendarCell = memo(function CalendarCell({
 }) {
   if (!cell.date || !cell.key) {
     return (
-      <td className="p-0.5 sm:p-1 align-top">
+      <TableCell className="p-0.5 sm:p-1 align-top">
         <div className="aspect-square p-1 lg:aspect-auto lg:min-h-[76px] pointer-events-none" />
-      </td>
+      </TableCell>
     )
   }
 
@@ -267,7 +274,7 @@ const CalendarCell = memo(function CalendarCell({
   }
 
   return (
-    <td className="p-0.5 sm:p-1 align-top">
+    <TableCell className="p-0.5 sm:p-1 align-top">
       <div
         className={`flex flex-col justify-between aspect-square rounded-[10px] border p-1 transition-all outline-hidden cursor-pointer sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${cellState}`}
       >
@@ -331,7 +338,7 @@ const CalendarCell = memo(function CalendarCell({
           ))}
         </div>
       </div>
-    </td>
+    </TableCell>
   )
 })
 
@@ -545,26 +552,26 @@ function CalendarView({
       </div>
 
       {/* Calendar table */}
-      <table className="w-full border-collapse table-fixed">
-        <caption className="sr-only">{fmtMonthYear(month, locale)}</caption>
-        <thead>
-          <tr>
+      <Table className="w-full border-collapse table-fixed">
+        <TableCaption className="sr-only">{fmtMonthYear(month, locale)}</TableCaption>
+        <TableHeader>
+          <TableRow>
             {dowLabels.map((d) => (
-              <th
+              <TableHead
                 key={d}
                 scope="col"
-                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fg-muted"
+                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fg-dim"
               >
                 {d}
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {grid.map((row, rIdx) => {
             const rowKey = row.find((c) => c.key)?.key ?? `cal-row-${rIdx + 1}`
             return (
-              <tr key={rowKey}>
+              <TableRow key={rowKey}>
                 {row.map((cell, cIdx) => (
                   <CalendarCell
                     key={cell.key ?? `cal-pad-${rowKey}-${cIdx}`}
@@ -578,11 +585,11 @@ function CalendarView({
                     onSelectSession={onSelect}
                   />
                 ))}
-              </tr>
+              </TableRow>
             )
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       {/* Selected Date Section */}
       <SelectedDateSection
