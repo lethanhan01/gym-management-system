@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { LanguageSwitcher, ThemeToggle } from '@/components/ui'
 import { FullScreenLoader } from '@/components/shared/Spinner'
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
 
@@ -29,7 +29,8 @@ export default function AuthLayout() {
 
   return (
     <>
-      <div className="fixed top-4 right-5 z-50">
+      <div className="fixed top-4 right-5 z-50 flex items-center gap-2.5">
+        <ThemeToggle />
         <LanguageSwitcher />
       </div>
       <Suspense fallback={<FullScreenLoader />}>

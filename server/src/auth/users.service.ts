@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { User } from '@prisma/client'
 import { PrismaService } from '../prisma/prisma.service'
 import { normalizeEmail } from '../common/normalization'
+import { isTransientDatabaseError } from '../prisma/database-errors'
 
 export type Role = 'owner' | 'staff' | 'trainer' | 'member'
 
@@ -25,6 +26,20 @@ export class UsersService {
 
   /** Tim user theo email kem danh sach role (de issue JWT). Khong tra user da xoa. */
   async findByEmailWithRoles(email: string): Promise<UserWithRoles | null> {
+    try {
+      return await this.fetchByEmailWithRoles(email)
+    } catch (error) {
+      if (isTransientDatabaseError(error) && typeof this.prisma.recoverConnection === 'function') {
+        const recovered = await this.prisma.recoverConnection()
+        if (recovered) {
+          return await this.fetchByEmailWithRoles(email)
+        }
+      }
+      throw error
+    }
+  }
+
+  private async fetchByEmailWithRoles(email: string): Promise<UserWithRoles | null> {
     const normalized = normalizeEmail(email)
     const row = await this.prisma.user.findFirst({
       where: { deletedAt: null, OR: [{ emailNormalized: normalized }, { email: normalized }] },
@@ -77,6 +92,20 @@ export class UsersService {
    * trong database, thay vi tin cac role/profile claim cu trong token.
    */
   async findByIdWithRoles(userId: bigint): Promise<UserWithRoles | null> {
+    try {
+      return await this.fetchUserWithRoles(userId)
+    } catch (error) {
+      if (isTransientDatabaseError(error) && typeof this.prisma.recoverConnection === 'function') {
+        const recovered = await this.prisma.recoverConnection()
+        if (recovered) {
+          return await this.fetchUserWithRoles(userId)
+        }
+      }
+      throw error
+    }
+  }
+
+  private async fetchUserWithRoles(userId: bigint): Promise<UserWithRoles | null> {
     const row = await this.prisma.user.findFirst({
       where: { userId, deletedAt: null },
       include: {

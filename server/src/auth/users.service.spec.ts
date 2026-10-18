@@ -2,6 +2,7 @@ import { UsersService } from './users.service'
 
 const mockPrisma = {
   user: { findFirst: jest.fn() },
+  recoverConnection: jest.fn(),
 }
 
 const baseUser = {
@@ -205,6 +206,32 @@ describe('UsersService', () => {
       expect((result as any).groups).toBeUndefined()
       expect((result as any).member).toBeUndefined()
       expect((result as any).staff).toBeUndefined()
+    })
+
+    it('recovers connection and retries when transient error occurs', async () => {
+      mockPrisma.recoverConnection.mockResolvedValue(true)
+      mockPrisma.user.findFirst
+        .mockRejectedValueOnce(new Error('Engine is not yet connected.'))
+        .mockResolvedValueOnce({
+          ...baseUser,
+          groups: [{ group: { name: 'owner' } }],
+          member: null,
+          staff: null,
+        })
+
+      const result = await service.findByIdWithRoles(1n)
+
+      expect(mockPrisma.recoverConnection).toHaveBeenCalledTimes(1)
+      expect(result).not.toBeNull()
+      expect(result!.roles).toEqual(['owner'])
+    })
+
+    it('rethrows error when connection recovery fails', async () => {
+      mockPrisma.recoverConnection.mockResolvedValue(false)
+      mockPrisma.user.findFirst.mockRejectedValue(new Error('Engine is not yet connected.'))
+
+      await expect(service.findByIdWithRoles(1n)).rejects.toThrow('Engine is not yet connected.')
+      expect(mockPrisma.recoverConnection).toHaveBeenCalledTimes(1)
     })
   })
 })

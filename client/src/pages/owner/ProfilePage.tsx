@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { Button, Form, FormField, Input, Page, PageHeader, PageSkeleton, PageErrorState } from '@/components/ui'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
+import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 
 export default function OwnerProfilePage() {
   const { t } = useTranslation('owner')
@@ -197,55 +198,58 @@ export default function OwnerProfilePage() {
           )}
         </div>
 
-        {/* Card 2: Change Password */}
-        <div className="rogym-card rogym-card--compact p-6 flex flex-col">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
-              <KeyRound size={22} />
+        {/* Card 2: Cài đặt hiển thị & Đổi mật khẩu */}
+        <div className="flex flex-col gap-6">
+          <ProfileAppearanceCard />
+          <div className="rogym-card rogym-card--compact p-6 flex flex-col">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+                <KeyRound size={22} />
+              </div>
+              <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
             </div>
-            <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
+
+            {pwError && (
+              <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+                {pwError}
+              </div>
+            )}
+            {pwSuccess && (
+              <div className="mb-4 rounded-xl border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-fg">
+                {t('profile.changePasswordSuccess')}
+              </div>
+            )}
+
+            <Form onSubmit={handleChangePassword} className="flex flex-col flex-1">
+              <div className="space-y-4">
+                <ProfilePasswordField
+                  label={t('profile.currentPassword')}
+                  value={currentPw}
+                  onChange={setCurrentPw}
+                />
+                <ProfilePasswordField
+                  label={t('profile.newPassword')}
+                  value={newPw}
+                  onChange={setNewPw}
+                />
+                <ProfilePasswordField
+                  label={t('profile.confirmPassword')}
+                  value={confirmPw}
+                  onChange={setConfirmPw}
+                />
+              </div>
+              <div className="mt-auto pt-4">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="w-full"
+                  loading={pwSaving}
+                >
+                  {t('profile.changePasswordBtn')}
+                </Button>
+              </div>
+            </Form>
           </div>
-
-          {pwError && (
-            <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-              {pwError}
-            </div>
-          )}
-          {pwSuccess && (
-            <div className="mb-4 rounded-xl border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-fg">
-              {t('profile.changePasswordSuccess')}
-            </div>
-          )}
-
-          <Form onSubmit={handleChangePassword} className="flex flex-col flex-1">
-            <div className="space-y-4">
-              <ProfilePasswordField
-                label={t('profile.currentPassword')}
-                value={currentPw}
-                onChange={setCurrentPw}
-              />
-              <ProfilePasswordField
-                label={t('profile.newPassword')}
-                value={newPw}
-                onChange={setNewPw}
-              />
-              <ProfilePasswordField
-                label={t('profile.confirmPassword')}
-                value={confirmPw}
-                onChange={setConfirmPw}
-              />
-            </div>
-            <div className="mt-auto pt-4">
-              <Button
-                type="submit"
-                variant="primary"
-                className="w-full"
-                loading={pwSaving}
-              >
-                {t('profile.changePasswordBtn')}
-              </Button>
-            </div>
-          </Form>
         </div>
       </div>
     </Page>

@@ -34,7 +34,7 @@ export default function ProgramsPage() {
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('programs.pageTitle')}
           </h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('programs.pageSubtitle')}
           </p>
         </div>
@@ -43,19 +43,19 @@ export default function ProgramsPage() {
           {programs.map((x) => (
             <Card
               key={x.t}
-              variant="glass"
+              variant="compact"
               padding="lg"
-              className="rounded-[40px] border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--rogym-teal)]/40 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex flex-col justify-start"
+              className="rounded-[40px] border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
             >
               <div className="mb-3">
                 <Badge tone="accent" size="sm" className="font-bold tracking-widest uppercase">
                   {x.t}
                 </Badge>
               </div>
-              <CardTitle size="md" className="mt-1 font-bold text-white text-lg sm:text-xl">
+              <CardTitle size="md" className="mt-1 font-bold text-fg-primary text-lg sm:text-xl">
                 {x.d.split('—')[0]}
               </CardTitle>
-              <CardDescription className="mt-2.5 text-white/70 leading-relaxed">
+              <CardDescription className="mt-2.5 text-fg-secondary leading-relaxed">
                 {x.d}
               </CardDescription>
             </Card>
@@ -72,7 +72,7 @@ export default function ProgramsPage() {
           </ButtonLink>
           <ButtonLink
             to="/contact"
-            variant="outline-white"
+            variant="outline"
             size="hero"
           >
             {t('programs.contactBtn')}

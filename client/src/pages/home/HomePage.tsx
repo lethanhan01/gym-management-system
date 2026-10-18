@@ -117,7 +117,7 @@ const HeroSection = memo(function HeroSection() {
       </div>
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-35">
         <span className="font-body text-[10px] text-fg-primary tracking-[0.18em] uppercase">{t('hero.scrollDown')}</span>
-        <ChevronDown size={16} className="text-white" />
+        <ChevronDown size={16} className="text-fg-primary" />
       </div>
     </section>
   )
@@ -532,7 +532,7 @@ const Footer = memo(function Footer() {
           <div>
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-action-primary">
-                <Dumbbell size={16} className="text-white" strokeWidth={2.2} />
+                <Dumbbell size={16} className="text-action-primary-fg-strong" strokeWidth={2.2} />
               </div>
               <span className="font-heading text-lg text-fg-primary tracking-[0.12em]">ROGYM</span>
             </div>
@@ -547,7 +547,7 @@ const Footer = memo(function Footer() {
                   size="icon"
                   aria-label={label}
                 >
-                  <Icon size={14} className="text-white/60" strokeWidth={2} />
+                  <Icon size={14} className="text-fg-muted" strokeWidth={2} />
                 </Button>
               ))}
             </div>

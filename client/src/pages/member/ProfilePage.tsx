@@ -34,6 +34,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { toast } from '@/lib/toast'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
+import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 import { getCleanLiffRedirectUri } from '../liff/liff-redirect'
 
 function isSyntheticLineEmail(email?: string | null): boolean {
@@ -643,7 +644,10 @@ export default function MemberProfilePage() {
           onUnlink={handleUnlinkLine}
         />
 
-          {/* Card 4: Quản lý tài khoản & Đăng xuất */}
+        {/* Card 4: Giao diện & Hiển thị */}
+        <ProfileAppearanceCard className="flex flex-col justify-between p-6" />
+
+        {/* Card 5: Quản lý tài khoản & Đăng xuất */}
           <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
             <header className="mb-4 border-b border-border-default pb-4">
               <CardHeader

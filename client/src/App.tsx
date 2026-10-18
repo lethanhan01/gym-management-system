@@ -10,6 +10,7 @@ import { Toaster } from 'sonner'
 import { FullScreenLoader } from './components/shared/Spinner'
 import { ErrorBoundary } from './components/shared/ErrorBoundary'
 import { isLiffMockEnabled } from './lib/liff'
+import { useTheme } from './stores/themeStore'
 
 const DashboardLayout = lazy(() => import('./layouts/DashboardLayout'))
 
@@ -134,6 +135,8 @@ const TransactionInvoicesPage = lazy(
 
 export default function App() {
   const { i18n } = useTranslation()
+  const { resolvedTheme } = useTheme()
+
   useEffect(() => {
     document.documentElement.lang = i18n.language
   }, [i18n.language])
@@ -141,6 +144,7 @@ export default function App() {
   return (
     <Suspense fallback={<FullScreenLoader />}>
       <Toaster
+        theme={resolvedTheme}
         position="top-right"
         duration={3500}
         visibleToasts={3}

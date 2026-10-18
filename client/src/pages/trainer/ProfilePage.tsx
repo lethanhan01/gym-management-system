@@ -8,6 +8,7 @@ import { useTrainerProfileForm } from './profile/useTrainerProfileForm'
 import { TrainerMainCard } from './profile/TrainerMainCard'
 import { TrainerPreviewCard } from './profile/TrainerPreviewCard'
 import { TrainerPasswordCard } from './profile/TrainerPasswordCard'
+import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 
 export default function TrainerProfilePage() {
   const form = useTrainerProfileForm()
@@ -81,6 +82,8 @@ export default function TrainerProfilePage() {
               savingPassword={form.savingPassword}
               changePassword={form.changePassword}
             />
+
+            <ProfileAppearanceCard />
           </section>
         </div>
       )}

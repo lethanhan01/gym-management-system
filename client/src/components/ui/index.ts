@@ -320,6 +320,8 @@ export {
   type StepperSize,
 } from './Stepper'
 export { LanguageSwitcher } from './LanguageSwitcher'
+export { ThemeToggle, type ThemeToggleProps } from './ThemeToggle'
+export { ThemeSegmentedControl, type ThemeSegmentedControlProps } from './ThemeSegmentedControl'
 
 // Feedback & Loading
 export {

@@ -48,7 +48,7 @@ export default function PackagesPage() {
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('packages.pageTitle')}
           </h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('packages.pageSubtitle')}
           </p>
         </div>
@@ -57,11 +57,11 @@ export default function PackagesPage() {
           {packages.map((p) => (
             <Card
               key={p.tier}
-              variant="glass"
+              variant="compact"
               padding="lg"
               className={cn(
-                'rounded-[40px] border border-white/10 bg-white/5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)]',
-                p.hot && 'border-[var(--rogym-teal)] ring-1 ring-[var(--rogym-teal)]/40 bg-[var(--rogym-teal)]/[0.04]'
+                'rounded-[40px] border border-line-subtle bg-surface-card flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-tone-sm',
+                p.hot && 'border-action-accent ring-1 ring-action-accent/40 bg-action-accent-soft'
               )}
             >
               <div>
@@ -81,17 +81,17 @@ export default function PackagesPage() {
                 </div>
 
                 <div className="mt-5 flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold text-white tracking-tight">{p.price}</span>
-                  <span className="text-sm text-white/60 font-medium">{t('packages.perMonth')}</span>
+                  <span className="text-4xl font-extrabold text-fg-primary tracking-tight">{p.price}</span>
+                  <span className="text-sm text-fg-muted font-medium">{t('packages.perMonth')}</span>
                 </div>
 
                 <div className="mt-8 space-y-3.5">
                   {p.f.map((x) => (
                     <div key={x} className="flex items-start gap-3">
-                      <div className="w-5 h-5 rounded-full bg-[var(--rogym-teal)]/15 border border-[var(--rogym-teal)]/40 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                      <div className="w-5 h-5 rounded-full bg-action-accent-soft border border-line-accent-subtle flex items-center justify-center shrink-0 mt-0.5 text-action-accent">
                         <Check size={12} strokeWidth={2.5} />
                       </div>
-                      <span className="text-sm text-white/75 leading-relaxed">{x}</span>
+                      <span className="text-sm text-fg-secondary leading-relaxed">{x}</span>
                     </div>
                   ))}
                 </div>
@@ -100,7 +100,7 @@ export default function PackagesPage() {
               <div className="mt-10">
                 <ButtonLink
                   to="/member/subscription/setup"
-                  variant={p.hot ? 'dark' : 'outline-white'}
+                  variant={p.hot ? 'primary' : 'outline'}
                   size="wide"
                   fullWidth
                 >

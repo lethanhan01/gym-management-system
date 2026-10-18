@@ -37,7 +37,7 @@ export default function TrainersPage() {
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('trainers.pageTitle')}
           </h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('trainers.pageSubtitle')}
           </p>
         </div>
@@ -46,11 +46,11 @@ export default function TrainersPage() {
           {trainers.map((c) => (
             <Card
               key={c.n}
-              variant="glass"
+              variant="compact"
               padding="lg"
-              className="rounded-[40px] border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--rogym-teal)]/40 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex flex-col justify-start"
+              className="rounded-[40px] border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
             >
-              <CardTitle size="lg" className="font-bold text-white tracking-wide">
+              <CardTitle size="lg" className="font-bold text-fg-primary tracking-wide">
                 {c.n}
               </CardTitle>
               <div className="mt-2.5">
@@ -58,7 +58,7 @@ export default function TrainersPage() {
                   {c.r}
                 </Badge>
               </div>
-              <CardDescription className="mt-4 text-white/70 leading-relaxed text-sm">
+              <CardDescription className="mt-4 text-fg-secondary leading-relaxed text-sm">
                 {c.b}
               </CardDescription>
             </Card>
@@ -75,7 +75,7 @@ export default function TrainersPage() {
           </ButtonLink>
           <ButtonLink
             to="/contact"
-            variant="outline-white"
+            variant="outline"
             size="hero"
           >
             {t('trainers.contactBtn')}

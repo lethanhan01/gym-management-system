@@ -41,16 +41,16 @@ export default function ContactPage() {
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('contact.pageTitle')}
           </h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('contact.pageSubtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card
-            variant="glass"
+            variant="compact"
             padding="lg"
-            className="rounded-[40px] border border-white/10 bg-white/5"
+            className="rounded-[40px] border border-line-subtle bg-surface-card shadow-sm"
           >
             <Form onSubmit={handleSubmit} noValidate className="space-y-5">
               <FormField label={t('contact.name')} htmlFor="contact-name" required>
@@ -97,7 +97,7 @@ export default function ContactPage() {
               </Button>
 
               {submitted && (
-                <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-[var(--rogym-teal)]/15 border border-[var(--rogym-teal)]/30 text-[var(--rogym-teal)] text-sm font-medium animate-in fade-in duration-200">
+                <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-action-accent-soft border border-line-accent-subtle text-action-accent text-sm font-medium animate-in fade-in duration-200">
                   <CheckCircle2 size={18} className="shrink-0" />
                   <span>
                     {t('contact.successMsg', {
@@ -107,59 +107,59 @@ export default function ContactPage() {
                 </div>
               )}
 
-              <div className="text-xs text-white/50">
+              <div className="text-xs text-fg-disabled">
                 {t('contact.demoNote')}
               </div>
             </Form>
           </Card>
 
           <Card
-            variant="glass"
+            variant="compact"
             padding="lg"
-            className="rounded-[40px] border border-white/10 bg-white/5 flex flex-col justify-between"
+            className="rounded-[40px] border border-line-subtle bg-surface-card shadow-sm flex flex-col justify-between"
           >
             <div>
               <Badge tone="accent" size="sm" className="mb-4 tracking-widest uppercase font-bold">
                 {t('contact.sectionTitle')}
               </Badge>
 
-              <div className="space-y-5 text-white/70">
+              <div className="space-y-5 text-fg-secondary">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                  <div className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle flex items-center justify-center shrink-0 mt-0.5 text-action-accent">
                     <MapPin size={17} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{t('contact.address')}</div>
+                    <div className="font-semibold text-fg-primary">{t('contact.address')}</div>
                     <div className="text-sm mt-0.5">{t('contact.addressValue')}</div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                  <div className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle flex items-center justify-center shrink-0 mt-0.5 text-action-accent">
                     <Phone size={17} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{t('contact.hotline')}</div>
+                    <div className="font-semibold text-fg-primary">{t('contact.hotline')}</div>
                     <div className="text-sm mt-0.5">(+84) 865 797 312</div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                  <div className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle flex items-center justify-center shrink-0 mt-0.5 text-action-accent">
                     <Mail size={17} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{t('contact.email')}</div>
+                    <div className="font-semibold text-fg-primary">{t('contact.email')}</div>
                     <div className="text-sm mt-0.5">An.LT235631@sis.hust.edu.vn</div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                  <div className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle flex items-center justify-center shrink-0 mt-0.5 text-action-accent">
                     <Clock size={17} />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{t('contact.hours')}</div>
+                    <div className="font-semibold text-fg-primary">{t('contact.hours')}</div>
                     <div className="text-sm mt-0.5">{t('contact.hoursValue')}</div>
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function ContactPage() {
             <div className="mt-8">
               <ButtonLink
                 to="/member/register"
-                variant="outline-white"
+                variant="outline"
                 size="wide"
                 fullWidth
               >

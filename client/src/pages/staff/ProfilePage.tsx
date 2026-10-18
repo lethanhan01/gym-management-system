@@ -10,6 +10,7 @@ import { Button, Form, FormField, Input, Page, PageHeader, PageSkeleton, PageErr
 import { toast } from '@/lib/toast'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
+import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 
 export default function StaffProfilePage() {
   const { t } = useTranslation('staff')
@@ -206,38 +207,41 @@ export default function StaffProfilePage() {
           </div>
         </section>
 
-        <section className="rogym-card rogym-card--compact p-6 flex flex-col">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <KeyRound size={22} />
+        <div className="flex flex-col gap-5">
+          <ProfileAppearanceCard />
+          <section className="rogym-card rogym-card--compact p-6 flex flex-col">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <KeyRound size={22} />
+              </div>
+              <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
             </div>
-            <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
-          </div>
-          <Form className="flex flex-col flex-1" noValidate onSubmit={changePassword}>
-            <div className="space-y-4">
-              <ProfilePasswordField
-                label={t('profile.currentPassword')}
-                value={currentPassword}
-                onChange={setCurrentPassword}
-              />
-              <ProfilePasswordField
-                label={t('profile.newPassword')}
-                value={newPassword}
-                onChange={setNewPassword}
-              />
-              <ProfilePasswordField
-                label={t('profile.confirmPassword')}
-                value={confirmPassword}
-                onChange={setConfirmPassword}
-              />
-            </div>
-            <div className="mt-auto pt-4">
-              <SubmitButton loading={saving}>
-                <KeyRound size={16} /> {t('profile.updatePassword')}
-              </SubmitButton>
-            </div>
-          </Form>
-        </section>
+            <Form className="flex flex-col flex-1" noValidate onSubmit={changePassword}>
+              <div className="space-y-4">
+                <ProfilePasswordField
+                  label={t('profile.currentPassword')}
+                  value={currentPassword}
+                  onChange={setCurrentPassword}
+                />
+                <ProfilePasswordField
+                  label={t('profile.newPassword')}
+                  value={newPassword}
+                  onChange={setNewPassword}
+                />
+                <ProfilePasswordField
+                  label={t('profile.confirmPassword')}
+                  value={confirmPassword}
+                  onChange={setConfirmPassword}
+                />
+              </div>
+              <div className="mt-auto pt-4">
+                <SubmitButton loading={saving}>
+                  <KeyRound size={16} /> {t('profile.updatePassword')}
+                </SubmitButton>
+              </div>
+            </Form>
+          </section>
+        </div>
       </div>
     )
   }

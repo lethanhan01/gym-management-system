@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button, ButtonLink, LanguageSwitcher } from '@/components/ui'
+import { Button, ButtonLink, LanguageSwitcher, ThemeToggle } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
@@ -38,7 +38,7 @@ export default function HomeNavbar() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src={roGymLogo} alt="ROGYM" className="w-11 h-11 object-contain" />
-          <span className="font-['Anton'] text-2xl tracking-wider text-white">ROGYM</span>
+          <span className="font-['Anton'] text-2xl tracking-wider text-fg-primary">ROGYM</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -54,6 +54,7 @@ export default function HomeNavbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <LanguageSwitcher />
           <ButtonLink to="/login" variant="primary" size="nav">
             {tHome('nav.login')}
@@ -65,7 +66,7 @@ export default function HomeNavbar() {
 
         <Button
           variant="icon"
-          className="md:hidden text-white"
+          className="md:hidden text-fg-primary"
           onClick={() => setOpen(!open)}
           aria-label={open ? tCommon('nav.closeMenu') : tCommon('nav.openMenu')}
         >
@@ -74,7 +75,7 @@ export default function HomeNavbar() {
       </div>
 
       {open && (
-        <div className="md:hidden px-10 pb-6 flex flex-col gap-1 border-b border-white/10 bg-[var(--rogym-bg-glass)] backdrop-blur-xl">
+        <div className="md:hidden px-10 pb-6 flex flex-col gap-1 border-b border-line-subtle bg-surface-glass backdrop-blur-xl">
           {navLinks.map((l) => (
             <Link
               key={l.to}
@@ -86,6 +87,7 @@ export default function HomeNavbar() {
             </Link>
           ))}
           <div className="flex items-center gap-3 mt-2">
+            <ThemeToggle />
             <LanguageSwitcher />
             <ButtonLink to="/login" variant="primary" size="nav" className="flex-1">
               {tHome('nav.login')}

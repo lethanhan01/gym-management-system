@@ -4,7 +4,7 @@ import { User, CreditCard, LogOut, ShoppingBag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../stores/authStore';
 import { useSubscriptionStore } from '../../stores/subscriptionStore';
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { LanguageSwitcher, ThemeToggle, ThemeSegmentedControl } from '@/components/ui';
 import NotificationBell from '@/components/shared/NotificationBell';
 import { cn } from '@/lib/utils';
 
@@ -72,6 +72,8 @@ export default function Topbar({ className }: { className?: string } = {}) {
         </button>
       )}
 
+      <ThemeToggle />
+
       <LanguageSwitcher />
 
       <NotificationBell />
@@ -130,6 +132,13 @@ export default function Topbar({ className }: { className?: string } = {}) {
                   {tMember('paymentAccounts.title')}
                 </DropdownItem>
               )}
+            </div>
+
+            <div className="border-t border-line-subtle px-4 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted mb-2">
+                {tCommon('theme.title')}
+              </div>
+              <ThemeSegmentedControl size="sm" fullWidth />
             </div>
 
             <div className="border-t border-line-subtle py-1.5">
