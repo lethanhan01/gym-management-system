@@ -30,7 +30,7 @@ import {
   TimeSlotPicker,
   type TimeSlot,
 } from '@/components/ui'
-import { PackagePicker } from '@/components/PackagePicker'
+import { PackagePicker } from '@/components/subscription/PackagePicker'
 import { ExerciseCard } from '@/components/workout/ExerciseUI'
 import MemberWeightChart from '@/components/charts/MemberWeightChart'
 import StudentProgressChart from '@/components/charts/StudentProgressChart'

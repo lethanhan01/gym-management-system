@@ -6,15 +6,17 @@ import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import { formatDate, formatTime, todayInput, startOfLocalDayIso, endOfLocalDayIso } from '@/lib/date'
 import { attendanceService, type AttendanceLog, type QrTokenResponse } from '@/services/attendance.service'
 import {
-  StaffEmptyState,
-  StaffErrorState,
-  StaffPage,
-  StaffPageHeader,
-  StaffSearchInput,
-  StaffSkeleton,
+  Button,
+  Form,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  SearchInput,
+  StatusBadge,
   SubmitButton,
-} from '@/components/StaffUI'
-import { Button, Form, StatusBadge } from '@/components/ui'
+} from '@/components/ui'
 import { toast } from '@/lib/toast'
 
 export default function CheckInPage() {
@@ -111,9 +113,9 @@ attendanceService
 
   let qrContent: React.ReactNode = null
   if (loadingQr) {
-    qrContent = <StaffSkeleton rows={3} />
+    qrContent = <PageSkeleton rows={3} />
   } else if (qrError) {
-    qrContent = <StaffErrorState message={qrError} onRetry={loadQrToken} />
+    qrContent = <PageErrorState message={qrError} onRetry={loadQrToken} />
   } else if (qrToken) {
     qrContent = (
       <div className="space-y-4">
@@ -139,8 +141,8 @@ attendanceService
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('checkIn.eyebrow')}
         title={t('checkIn.title')}
         description={t('checkIn.description')}
@@ -153,7 +155,7 @@ attendanceService
             <Form className="space-y-4" noValidate onSubmit={handleCheckin}>
               <label className="block space-y-2">
                 <span className="rogym-field-label">{t('checkIn.memberCode')}</span>
-                <StaffSearchInput
+                <SearchInput
                   value={memberCode}
                   onChange={(val) => setMemberCode(val.toUpperCase())}
                   placeholder={t('checkIn.memberCodePlaceholder')}
@@ -245,11 +247,11 @@ attendanceService
           </div>
 
           {loadingLogs ? (
-            <StaffSkeleton rows={5} />
+            <PageSkeleton rows={5} />
           ) : logsError ? (
-            <StaffErrorState message={logsError} onRetry={loadTodayLogs} />
+            <PageErrorState message={logsError} onRetry={loadTodayLogs} />
           ) : todayLogs.length === 0 ? (
-            <StaffEmptyState title={t('checkIn.noCheckIns')} />
+            <PageEmptyState title={t('checkIn.noCheckIns')} />
           ) : (
             <div className="space-y-2">
               {todayLogs.map((log) => (
@@ -277,6 +279,6 @@ attendanceService
           )}
         </section>
       </div>
-    </StaffPage>
+    </Page>
   )
 }

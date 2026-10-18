@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
-import { StaffErrorState, StaffPage, StaffPageHeader, StaffSkeleton } from '@/components/StaffUI'
+import { Page, PageHeader, PageSkeleton, PageErrorState } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { getScheduleMonthRange } from '@/lib/staff-schedule-calendar'
 import { staffService, type StaffProfile, type StaffSchedule } from '@/services/staff.service'
@@ -39,9 +39,9 @@ export default function StaffSchedulePage() {
 
   let scheduleContent: React.ReactNode
   if (loading) {
-    scheduleContent = <StaffSkeleton />
+    scheduleContent = <PageSkeleton />
   } else if (error) {
-    scheduleContent = <StaffErrorState message={error} onRetry={loadSchedules} />
+    scheduleContent = <PageErrorState message={error} onRetry={loadSchedules} />
   } else {
     scheduleContent = (
       <StaffScheduleCalendar
@@ -70,14 +70,14 @@ export default function StaffSchedulePage() {
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('schedule.eyebrow')}
         title={t('schedule.title')}
         description={t('schedule.description')}
       />
 
       {scheduleContent}
-    </StaffPage>
+    </Page>
   )
 }

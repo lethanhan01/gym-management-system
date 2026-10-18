@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CLIENT_DIR = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(CLIENT_DIR, '..');
 const DOCS_DIR = path.resolve(CLIENT_DIR, 'docs');
 const APPENDIX_B_PATH = path.resolve(CLIENT_DIR, '../docs/VI/semantic-design/appendix-b-audit-rule-map.md');
 
@@ -28,6 +29,42 @@ const TARGET_FILES = [
   path.resolve(DOCS_DIR, '14-internationalization-and-localization.md'),
   path.resolve(DOCS_DIR, '15-release-engineering-and-devops.md'),
 ];
+
+function findMarkdownFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (['node_modules', '.git', 'dist', '.aider-desk', '.next', 'coverage'].includes(entry.name)) continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...findMarkdownFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function getExtendedMarkdownFiles() {
+  const targetDirs = [
+    path.join(CLIENT_DIR, 'docs'),
+    path.join(CLIENT_DIR, 'src'),
+    path.join(REPO_ROOT, '.agents', 'rules'),
+    path.join(REPO_ROOT, '.agents', 'skills', 'rogym-frontend-conventions'),
+  ];
+  const standalone = [
+    path.join(CLIENT_DIR, 'FRONTEND_CONVENTIONS.md'),
+    path.join(CLIENT_DIR, 'AGENTS.md'),
+    path.join(CLIENT_DIR, 'README.md'),
+    path.join(REPO_ROOT, 'AGENTS.md'),
+  ];
+  const collected = [...standalone];
+  for (const dir of targetDirs) {
+    collected.push(...findMarkdownFiles(dir));
+  }
+  return [...new Set(collected.filter(f => fs.existsSync(f)))];
+}
 
 const REQUIRED_KEYWORDS_BY_FILE = {
   'QUICK_REFERENCE.md': [
@@ -178,6 +215,19 @@ function extractMermaidBlocks(content) {
   return blocks;
 }
 
+function checkNoAbsolutePaths(fileName, content) {
+  let errors = 0;
+  const lines = content.split('\n');
+  lines.forEach((line, idx) => {
+    const stripped = line.replace(/`[^`\n]*`/g, '');
+    if (stripped.includes('file:///') || /file:\/\/[a-zA-Z]:/.test(stripped)) {
+      console.error(`❌ [${fileName}:${idx + 1}] Phát hiện đường dẫn absolute bị CẤM: "${line.trim()}"`);
+      errors++;
+    }
+  });
+  return errors;
+}
+
 function checkMermaidSyntax(fileName, content) {
   let errors = 0;
   const blocks = extractMermaidBlocks(content);
@@ -187,6 +237,18 @@ function checkMermaidSyntax(fileName, content) {
       console.error(`❌ [${fileName}] Khối Mermaid #${idx + 1} thiếu chỉ định loại biểu đồ hợp lệ!`);
       errors++;
     }
+
+    const lines = code.split('\n');
+    lines.forEach((line, lineIdx) => {
+      if (/\(\[[^"]*?\([^"]*?\]\)/.test(line)) {
+        console.error(`❌ [${fileName}] Khối Mermaid #${idx + 1} dòng ${lineIdx + 1}: Chứa dấu ngoặc đơn chưa bọc nháy kép trong stadium node ([...])!`);
+        errors++;
+      }
+      if (/-->\|[^"|\n]*?\([^"|\n]*?\|/.test(line)) {
+        console.error(`❌ [${fileName}] Khối Mermaid #${idx + 1} dòng ${lineIdx + 1}: Chứa dấu ngoặc đơn chưa bọc nháy kép trong nhãn cạnh (-->|...|)!`);
+        errors++;
+      }
+    });
   });
   return errors;
 }
@@ -241,6 +303,13 @@ function getFileAnchors(fPath, fileAnchorsCache) {
 
 function validateSingleLink(linkHref, linkText, filePath, fileName, fileAnchorsCache) {
   const href = linkHref.trim();
+
+  // 1. Check for forbidden absolute paths
+  if (href.startsWith('file:') || /^[a-zA-Z]:[/\\]/.test(href) || href.startsWith('/Users/') || href.startsWith('/home/')) {
+    console.error(`❌ [${fileName}] Phát hiện đường dẫn tuyệt đối bị CẤM trong liên kết: "${href}" (Text: "${linkText}")`);
+    return { error: true, counted: true };
+  }
+
   if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
     return { error: false, counted: false };
   }
@@ -360,6 +429,9 @@ function verifyFiles() {
   let totalWarnings = 0;
   const fileStats = {};
 
+  const extendedFiles = getExtendedMarkdownFiles();
+  console.log(`📋 Tổng số tệp Markdown được quét toàn diện: ${extendedFiles.length} tệp.`);
+
   for (const filePath of TARGET_FILES) {
     const fileData = validateTargetFile(filePath);
     if (!fileData) {
@@ -369,23 +441,30 @@ function verifyFiles() {
     const fileName = path.basename(filePath);
     fileStats[fileName] = collectFileMetrics(fileData.lines);
     totalWarnings += checkDocKeywords(fileName, fileData.content);
-    totalErrors += checkMermaidSyntax(fileName, fileData.content);
     totalWarnings += checkDocVersion(fileName, fileData.content);
   }
 
+  console.log('\n🔍 Kiểm tra quy chuẩn đường dẫn và cú pháp Mermaid trên toàn bộ các tệp Markdown...');
+  for (const filePath of extendedFiles) {
+    const fileName = path.basename(filePath);
+    const content = fs.readFileSync(filePath, 'utf-8');
+    totalErrors += checkNoAbsolutePaths(fileName, content);
+    totalErrors += checkMermaidSyntax(fileName, content);
+  }
+
   const fileAnchorsCache = new Map();
-  totalErrors += checkDocLinksAndAnchors(TARGET_FILES, fileAnchorsCache);
+  totalErrors += checkDocLinksAndAnchors(extendedFiles, fileAnchorsCache);
   totalErrors += checkSemHeadingUniqueness(TARGET_FILES);
 
   const appendixResult = checkAppendixBSync(TARGET_FILES);
   totalErrors += appendixResult.errors;
   totalWarnings += appendixResult.warnings;
 
-  console.log('\n📊 Thống kê cấu trúc hiện tại:');
+  console.log('\n📊 Thống kê cấu trúc hiện tại (Core Docs):');
   console.table(fileStats);
 
   if (totalErrors === 0) {
-    console.log(`\n✅ Kiểm tra hoàn tất! Không có lỗi toàn vẹn nghiêm trọng (Warnings: ${totalWarnings}).`);
+    console.log(`\n✅ Kiểm tra hoàn tất! 100% tệp Markdown tuân thủ quy chuẩn (Warnings: ${totalWarnings}).`);
   } else {
     console.error(`\n❌ Phát hiện ${totalErrors} lỗi toàn vẹn nghiêm trọng! (Warnings: ${totalWarnings})`);
   }

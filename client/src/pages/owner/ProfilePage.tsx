@@ -6,8 +6,7 @@ import { getApiError } from '@/lib/api-error'
 import { authService } from '@/services/auth.service'
 import { ownerService, type OwnerProfile } from '@/services/owner.service'
 import { useAuthStore } from '@/stores/authStore'
-import { OwnerPage, OwnerPageHeader, OwnerSkeleton, OwnerErrorState } from '@/components/OwnerUI'
-import { Button, Form, FormField, Input } from '@/components/ui'
+import { Button, Form, FormField, Input, Page, PageHeader, PageSkeleton, PageErrorState } from '@/components/ui'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
@@ -92,20 +91,20 @@ export default function OwnerProfilePage() {
 
   if (loading)
     return (
-      <OwnerPage>
-        <OwnerSkeleton rows={5} />
-      </OwnerPage>
+      <Page>
+        <PageSkeleton rows={5} />
+      </Page>
     )
   if (error)
     return (
-      <OwnerPage>
-        <OwnerErrorState message={error} />
-      </OwnerPage>
+      <Page>
+        <PageErrorState message={error} />
+      </Page>
     )
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('profile.title')}
         title={t('profile.accountTitle')}
         description={t('profile.subtitle')}
@@ -249,6 +248,6 @@ export default function OwnerProfilePage() {
           </Form>
         </div>
       </div>
-    </OwnerPage>
+    </Page>
   )
 }

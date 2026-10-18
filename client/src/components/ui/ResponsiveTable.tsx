@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react'
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from './Table'
 import { Pagination, type PaginationProps } from './Pagination'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/shared/PageUI'
+import { PageEmptyState, PageErrorState, PageSkeleton } from './PageUI'
 import { Card } from './Card'
 import { cn } from '@/lib/utils'
 

@@ -12,14 +12,7 @@ import workoutService, {
   type WorkoutPlan,
   type WorkoutPlanDay,
 } from '@/services/workout.service'
-import {
-  StudentCombobox,
-  SubmitButton,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSelect,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
+import { StudentCombobox } from '@/components/trainer/StudentCombobox'
 import {
   Alert,
   Badge,
@@ -33,7 +26,12 @@ import {
   Form,
   FormField,
   Input,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  Select,
   Skeleton,
+  SubmitButton,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { cn } from '@/lib/utils'
@@ -146,7 +144,7 @@ function CreateSessionPlanSection({
         )}
         {!assignmentLoading && !activeAssignment?.plan && (
           <>
-            <TrainerSelect
+            <Select
               value={selectedPlanId}
               onValueChange={setSelectedPlanId}
               required
@@ -157,7 +155,7 @@ function CreateSessionPlanSection({
                   {plan.name}
                 </option>
               ))}
-            </TrainerSelect>
+            </Select>
             {plans.length === 0 && (
               <p className="text-xs text-fg-secondary mt-1">
                 {t('sessions.create.noActivePlan')}
@@ -174,7 +172,7 @@ function CreateSessionPlanSection({
         {assignmentLoading ? (
           <Skeleton className="h-11 w-full rounded-xl" />
         ) : (
-          <TrainerSelect
+          <Select
             value={selectedPlanDayId}
             onValueChange={setSelectedPlanDayId}
             disabled={planDayOptions.length === 0}
@@ -190,7 +188,7 @@ function CreateSessionPlanSection({
                 {formatPlanDayOption(day)}
               </option>
             ))}
-          </TrainerSelect>
+          </Select>
         )}
       </FormField>
     </div>
@@ -640,14 +638,14 @@ export default function CreateSessionPage() {
 
   if (loading)
     return (
-      <TrainerPage>
-        <TrainerSkeleton rows={5} />
-      </TrainerPage>
+      <Page>
+        <PageSkeleton rows={5} />
+      </Page>
     )
 
   return (
-    <TrainerPage className="max-w-3xl">
-      <TrainerPageHeader
+    <Page className="max-w-3xl">
+      <PageHeader
         eyebrow={t('sessions.create.eyebrow')}
         title={editing ? t('sessions.create.titleEdit') : t('sessions.create.title')}
         description={t('sessions.create.description')}
@@ -720,14 +718,14 @@ export default function CreateSessionPage() {
               label={t('sessions.create.fieldRoom')}
               required
             >
-              <TrainerSelect value={roomId} onValueChange={setRoomId} required>
+              <Select value={roomId} onValueChange={setRoomId} required>
                 <option value="">{t('sessions.create.selectRoom')}</option>
                 {rooms.map((room) => (
                   <option key={room.roomId} value={room.roomId}>
                     {room.roomCode} - {room.name} ({room.capacity} {t('sessions.create.capacityUnit')})
                   </option>
                 ))}
-              </TrainerSelect>
+              </Select>
             </FormField>
 
             {/* 4. Date & Slots (Create Mode) / Start Time & Duration (Edit Mode) */}
@@ -796,6 +794,6 @@ export default function CreateSessionPage() {
           </CardFooter>
         </Form>
       </Card>
-    </TrainerPage>
+    </Page>
   )
 }

@@ -18,15 +18,15 @@ import { attendanceService, type AttendanceLog } from '@/services/attendance.ser
 import { type StaffAttendanceLog } from '@/services/staffAttendance.service'
 import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
 import {
-  StaffEmptyState,
-  StaffErrorState,
-  StaffPage,
-  StaffPageHeader,
-  StaffSkeleton,
-  StaffStatCard,
-  StaffStatusBadge,
-} from '@/components/StaffUI'
-import { Button } from '@/components/ui/Button'
+  Button,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  StatCard,
+  StatusBadge,
+} from '@/components/ui'
 
 // ── Staff attendance widget ────────────────────────────────────────────────────
 
@@ -176,7 +176,7 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
     <div className="rounded-xl border border-line-subtle p-3">
       <div className="flex items-start justify-between gap-3">
         <div className="text-sm font-medium text-fg-primary line-clamp-2">{feedback.content}</div>
-        <StaffStatusBadge
+        <StatusBadge
           status={feedback.severity}
           tone={
             feedback.severity === 'high'
@@ -239,35 +239,35 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
   const visiblePendingFeedback = useMemo(() => pendingFeedback.slice(0, 6), [pendingFeedback])
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('dashboard.eyebrow')}
         title={t('dashboard.todayOverview')}
         description={t('dashboard.greeting', { name: profile ? `, ${profile.fullName}` : '' })}
       />
 
       {loading ? (
-        <StaffSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : error ? (
-        <StaffErrorState message={error} />
+        <PageErrorState message={error} />
       ) : (
         <>
           {/* Top row: 3 stat cards + attendance widget — 2 cột từ mobile, 4 cột ở desktop */}
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-[1fr_1fr_1fr_1.5fr]">
-            <StaffStatCard
+            <StatCard
               icon={<Users size={20} />}
               label={t('dashboard.totalMembers')}
               value={memberTotal}
               to="/staff/members"
             />
-            <StaffStatCard
+            <StatCard
               icon={<CheckCircle2 size={20} />}
               label={t('dashboard.checkInToday')}
               value={attendance.length}
               hint={t('dashboard.checkInCount')}
               to="/staff/check-in"
             />
-            <StaffStatCard
+            <StatCard
               icon={<MessageSquare size={20} />}
               label={t('dashboard.pendingFeedback')}
               value={pendingFeedback.length}
@@ -296,7 +296,7 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
                 </Link>
               </div>
               {attendance.length === 0 ? (
-                <StaffEmptyState title={t('dashboard.noCheckIns')} />
+                <PageEmptyState title={t('dashboard.noCheckIns')} />
               ) : (
                 <div className="space-y-2">
                   {visibleAttendance.map((log) => (
@@ -317,7 +317,7 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
                 </Link>
               </div>
               {pendingFeedback.length === 0 ? (
-                <StaffEmptyState title={t('dashboard.noFeedback')} />
+                <PageEmptyState title={t('dashboard.noFeedback')} />
               ) : (
                 <div className="space-y-2">
                   {visiblePendingFeedback.map((fb) => (
@@ -329,7 +329,7 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
           </div>
         </>
       )}
-    </StaffPage>
+    </Page>
   )
 }
 

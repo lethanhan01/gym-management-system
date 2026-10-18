@@ -6,14 +6,7 @@ import { getApiError } from '@/lib/api-error'
 import { authService } from '@/services/auth.service'
 import { staffService, type StaffProfile } from '@/services/staff.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  StaffPage,
-  StaffPageHeader,
-  StaffSkeleton,
-  StaffErrorState,
-  SubmitButton,
-} from '@/components/StaffUI'
-import { Button, Form, FormField, Input } from '@/components/ui'
+import { Button, Form, FormField, Input, Page, PageHeader, PageSkeleton, PageErrorState, SubmitButton } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
@@ -116,9 +109,9 @@ export default function StaffProfilePage() {
 
   let profileContent: React.ReactNode
   if (loading) {
-    profileContent = <StaffSkeleton rows={5} />
+    profileContent = <PageSkeleton rows={5} />
   } else if (error) {
-    profileContent = <StaffErrorState message={error} />
+    profileContent = <PageErrorState message={error} />
   } else {
     profileContent = (
       <div className="grid gap-5 xl:grid-cols-2">
@@ -250,13 +243,13 @@ export default function StaffProfilePage() {
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('profile.eyebrow')}
         title={t('profile.title')}
         description={t('profile.description')}
       />
       {profileContent}
-    </StaffPage>
+    </Page>
   )
 }

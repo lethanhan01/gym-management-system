@@ -1,6 +1,22 @@
 import { FormEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Button, ButtonLink, Form, FormField, Input, Textarea, StatusBadge } from '@/components/ui'
+import {
+  Button,
+  ButtonLink,
+  Form,
+  FormField,
+  Input,
+  Modal,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  Select,
+  StatusBadge,
+  SubmitButton,
+  Textarea,
+} from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Lock, Pencil, Plus, Trash2, Zap } from 'lucide-react'
 import { toast } from '@/lib/toast'
@@ -11,16 +27,6 @@ import workoutService, {
   type WorkoutPlanDay,
   type WorkoutPlanExercise,
 } from '@/services/workout.service'
-import {
-  SubmitButton,
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerModal,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSelect,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 import { ExerciseTargetFields, NumberField } from '@/components/workout/PlanBuilderUI'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
 
@@ -357,21 +363,21 @@ export default function TrainerPlanBuilderPage() {
 
   if (loading)
     return (
-      <TrainerPage>
-        <TrainerSkeleton rows={7} />
-      </TrainerPage>
+      <Page>
+        <PageSkeleton rows={7} />
+      </Page>
     )
   if (error && !plan)
     return (
-      <TrainerPage>
-        <TrainerErrorState message={error} onRetry={load} />
-      </TrainerPage>
+      <Page>
+        <PageErrorState message={error} onRetry={load} />
+      </Page>
     )
   if (!plan) return null
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('plans.builder.eyebrow')}
         title={plan.name}
         description={
@@ -440,7 +446,7 @@ export default function TrainerPlanBuilderPage() {
         )}
       </div>
       {!plan.days?.length ? (
-        <TrainerEmptyState
+        <PageEmptyState
           title={t('plans.builder.noDay')}
           description={t('plans.builder.noDayDesc')}
           action={
@@ -490,7 +496,7 @@ export default function TrainerPlanBuilderPage() {
       )}
 
       {/* Day create/edit modal */}
-      <TrainerModal
+      <Modal
         open={dayOpen}
         title={editingDay ? t('plans.builder.dayModal.editTitle') : t('plans.builder.dayModal.createTitle')}
         onClose={() => setDayOpen(false)}
@@ -513,7 +519,7 @@ export default function TrainerPlanBuilderPage() {
             <NumberField label={t('plans.builder.dayModal.fieldWeek')} min={1} value={weekNumber} onChange={setWeekNumber} />
             <label className="block space-y-2">
               <span className="rogym-field-label">{t('plans.builder.dayModal.fieldDayOfWeek')}</span>
-              <TrainerSelect
+              <Select
                 value={String(dayOfWeek)}
                 onValueChange={(value) => setDayOfWeek(Number(value))}
               >
@@ -522,7 +528,7 @@ export default function TrainerPlanBuilderPage() {
                     {label}
                   </option>
                 ))}
-              </TrainerSelect>
+              </Select>
             </label>
             <NumberField label={t('plans.builder.dayModal.fieldDayNumber')} min={1} value={dayNumber} onChange={setDayNumber} />
           </div>
@@ -543,10 +549,10 @@ export default function TrainerPlanBuilderPage() {
             />
           </FormField>
         </Form>
-      </TrainerModal>
+      </Modal>
 
       {/* Add exercise to day modal */}
-      <TrainerModal
+      <Modal
         open={Boolean(exerciseDay)}
         title={t('plans.builder.exerciseModal.title', { dayName: exerciseDay?.name ?? '' })}
         onClose={() => setExerciseDay(null)}
@@ -606,10 +612,10 @@ export default function TrainerPlanBuilderPage() {
             {t('plans.builder.exerciseModal.hint')}
           </p>
         </Form>
-      </TrainerModal>
+      </Modal>
 
       {/* Edit exercise target modal */}
-      <TrainerModal
+      <Modal
         open={Boolean(editingPlanExercise)}
         title={t('plans.builder.editExerciseModal.title', {
           name: editingPlanExercise?.exercise.exercise?.name ?? t('plans.builder.editExerciseModal.defaultName'),
@@ -656,10 +662,10 @@ export default function TrainerPlanBuilderPage() {
             />
           </FormField>
         </Form>
-      </TrainerModal>
+      </Modal>
 
       {/* Delete day / exercise modal */}
-      <TrainerModal
+      <Modal
         open={Boolean(deleteTarget)}
         title={deleteTarget?.type === 'day' ? t('plans.builder.deleteModal.deleteDay') : t('plans.builder.deleteModal.deleteExercise')}
         onClose={() => setDeleteTarget(null)}
@@ -686,14 +692,14 @@ export default function TrainerPlanBuilderPage() {
             ? t('plans.builder.deleteModal.confirmDay')
             : t('plans.builder.deleteModal.confirmExercise')}
         </p>
-      </TrainerModal>
+      </Modal>
 
       <div className="text-right">
         <ButtonLink variant="link" tone="accent" to="/trainer/exercises">
           {t('plans.builder.openExerciseLib')}
         </ButtonLink>
       </div>
-    </TrainerPage>
+    </Page>
   )
 }
 

@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { PageErrorState } from '@/components/shared/PageUI'
-import { Button } from '@/components/ui'
+import { Button, PageErrorState } from '@/components/ui'
 import { useAuthStore } from '@/stores/authStore'
 import {
   useSubscriptionStore,

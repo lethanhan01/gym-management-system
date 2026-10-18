@@ -1,8 +1,7 @@
 import { type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KeyRound } from 'lucide-react'
-import { Card, Form } from '@/components/ui'
-import { SubmitButton } from '@/components/TrainerUI'
+import { Card, Form, SubmitButton } from '@/components/ui'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
 export interface TrainerPasswordCardProps {

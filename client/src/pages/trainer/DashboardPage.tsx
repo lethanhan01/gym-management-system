@@ -1,21 +1,21 @@
 import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { Separator } from '@/components/ui'
+import {
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  Separator,
+  StatCard,
+} from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, CheckCircle, CheckCircle2, Clock3, Play, Plus, Users } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, formatTime, todayInput } from '@/lib/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
-import {
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSkeleton,
-  TrainerStatCard,
-} from '@/components/TrainerUI'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 import { toast } from '@/lib/toast'
@@ -303,37 +303,37 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
   }, [t])
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('dashboard.eyebrow')}
         title={t('dashboard.pageTitle')}
         description={t('dashboard.description')}
         actions={<TrainerDashboardActions />}
       />
       {loading ? (
-        <TrainerSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : error ? (
-        <TrainerErrorState message={error} />
+        <PageErrorState message={error} />
       ) : (
         <>
           {/* Mobile: 1 cột stat cards; desktop: 4 cột */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-            <TrainerStatCard
+            <StatCard
               icon={<Users size={20} />}
               label={t('dashboard.stats.managedStudents')}
               value={students.length}
             />
-            <TrainerStatCard
+            <StatCard
               icon={<CalendarDays size={20} />}
               label={t('dashboard.stats.todaySessions')}
               value={todaySessions.length}
             />
-            <TrainerStatCard
+            <StatCard
               icon={<CheckCircle2 size={20} />}
               label={t('dashboard.stats.completedThisMonth')}
               value={completedThisMonth}
             />
-            <TrainerStatCard
+            <StatCard
               icon={<Clock3 size={20} />}
               label={t('dashboard.stats.nextSession')}
               value={upcoming[0] ? formatDateTime(upcoming[0].startTime) : t('dashboard.stats.noUpcoming')}
@@ -354,7 +354,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
               </ButtonLink>
             </div>
             {todaySessions.length === 0 ? (
-              <TrainerEmptyState
+              <PageEmptyState
                 title={t('dashboard.todaySchedule.noSessions')}
                 description={t('dashboard.todaySchedule.noSessionsDesc')}
               />
@@ -382,7 +382,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
                 </ButtonLink>
               </div>
               {upcoming.length === 0 ? (
-                <TrainerEmptyState title={t('dashboard.upcoming.noUpcoming')} />
+                <PageEmptyState title={t('dashboard.upcoming.noUpcoming')} />
               ) : (
                 <div>
                   {groupedUpcoming.map((group, groupIdx) => (
@@ -409,7 +409,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
                 </ButtonLink>
               </div>
               {expiringStudents.length === 0 ? (
-                <TrainerEmptyState title={t('dashboard.expiring.noExpiring')} />
+                <PageEmptyState title={t('dashboard.expiring.noExpiring')} />
               ) : (
                 <div className="space-y-3">
                   {visibleExpiringStudents.map((student) => (
@@ -434,7 +434,7 @@ const updated = await trainingSessionService.updateSessionStatus(sessionId, stat
           />
         </Suspense>
       )}
-    </TrainerPage>
+    </Page>
   )
 }
 

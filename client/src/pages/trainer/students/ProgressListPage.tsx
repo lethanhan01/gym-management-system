@@ -2,13 +2,19 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import {
+  Modal,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
   TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@/components/ui'
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -20,14 +26,6 @@ import {
   type TrainerStudentDetail,
 } from '@/services/member.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerModal,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 
 export default function ProgressListPage() {
   const { t } = useTranslation('trainer')
@@ -82,12 +80,12 @@ export default function ProgressListPage() {
 
   let content: ReactNode
   if (loading) {
-    content = <TrainerSkeleton rows={5} />
+    content = <PageSkeleton rows={5} />
   } else if (error) {
-    content = <TrainerErrorState message={error} onRetry={load} />
+    content = <PageErrorState message={error} onRetry={load} />
   } else if (progress.length === 0) {
     content = (
-      <TrainerEmptyState
+      <PageEmptyState
         title={t('students.progressList.noData')}
         action={
           <ButtonLink variant="primary" to={`/trainer/students/${id}/progress`}>
@@ -181,8 +179,8 @@ export default function ProgressListPage() {
   }
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('students.progressList.eyebrow')}
         title={
           student
@@ -204,7 +202,7 @@ export default function ProgressListPage() {
         }
       />
       {content}
-      <TrainerModal
+      <Modal
         open={Boolean(deleting)}
         title={t('students.progressList.deleteModal.title')}
         onClose={() => setDeleting(null)}
@@ -235,7 +233,7 @@ export default function ProgressListPage() {
             date: formatDate(deleting?.recordedAt),
           })}
         </p>
-      </TrainerModal>
-    </TrainerPage>
+      </Modal>
+    </Page>
   )
 }

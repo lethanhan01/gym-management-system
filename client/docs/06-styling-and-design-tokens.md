@@ -980,7 +980,7 @@ export function MobileBackButton({ onBack }: { onBack: () => void }) {
 
 Trình duyệt nội bộ của LINE trên iOS và Android thường chứa thanh tiêu đề (Header bar) và thanh điều hướng cảm ứng phía dưới (Home indicator bar). Nếu không tính toán khoảng đệm an toàn, các nút bấm thao tác ở chân trang sẽ bị che khuất hoặc khó chạm vào.
 
-Quy định bắt buộc trong [`utilities.css`](../src/styles/utilities.css) và các trang hội viên:
+Quy định bắt buộc trong [`globals.css`](../src/styles/globals.css) và các trang hội viên:
 
 ```css
 /* Tối ưu hóa Safe Area Insets cho LINE LIFF */

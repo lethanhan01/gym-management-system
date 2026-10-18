@@ -1,5 +1,20 @@
 import { FormEvent, useCallback, useEffect, useState, useMemo } from 'react'
-import { Button, Form, FormField, Input, Textarea } from '@/components/ui'
+import {
+  Button,
+  Form,
+  FormField,
+  Input,
+  Modal,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  SearchToolbar,
+  Select,
+  SubmitButton,
+  Textarea,
+} from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { Pencil, Plus, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
@@ -11,17 +26,6 @@ import workoutService, {
 } from '@/services/workout.service'
 import { ExerciseCard, ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { filterExercises } from '@/components/workout/exercise-data'
-import {
-  SubmitButton,
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerModal,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSearchToolbar,
-  TrainerSelect,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 
 export default function ExercisesPage() {
   const { t } = useTranslation('trainer')
@@ -169,8 +173,8 @@ export default function ExercisesPage() {
   }
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('exercises.eyebrow')}
         title={t('exercises.title')}
         description={t('exercises.description')}
@@ -180,7 +184,7 @@ export default function ExercisesPage() {
           </Button>
         }
       />
-      <TrainerSearchToolbar
+      <SearchToolbar
         value={search}
         onChange={setSearch}
         placeholder={t('exercises.searchPlaceholder')}
@@ -220,11 +224,11 @@ export default function ExercisesPage() {
           />
         }
       />
-      {error && <TrainerErrorState message={error} onRetry={load} />}
+      {error && <PageErrorState message={error} onRetry={load} />}
       {loading ? (
-        <TrainerSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : filtered.length === 0 ? (
-        <TrainerEmptyState
+        <PageEmptyState
           title={t('exercises.notFound')}
           description={t('exercises.notFoundDesc')}
         />
@@ -249,7 +253,7 @@ export default function ExercisesPage() {
           ))}
         </div>
       )}
-      <TrainerModal
+      <Modal
         open={modalOpen}
         title={editing ? t('exercises.modal.editTitle') : t('exercises.modal.createTitle')}
         onClose={() => setModalOpen(false)}
@@ -280,7 +284,7 @@ export default function ExercisesPage() {
           </FormField>
           <label className="block space-y-2">
             <span className="rogym-field-label">{tm('workout.exercises.fieldBodyPart', 'Body Part')}</span>
-            <TrainerSelect
+            <Select
               value={String(formBodyPartId)}
               onValueChange={(val) => setFormBodyPartId(val ? Number(val) : '')}
             >
@@ -290,12 +294,12 @@ export default function ExercisesPage() {
                   {item.name}
                 </option>
               ))}
-            </TrainerSelect>
+            </Select>
           </label>
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block space-y-2">
               <span className="rogym-field-label">{tm('workout.exercises.fieldTargetMuscle', 'Target Muscle')}</span>
-              <TrainerSelect
+              <Select
                 value={String(formTargetMuscleId)}
                 onValueChange={(val) => setFormTargetMuscleId(val ? Number(val) : '')}
               >
@@ -305,11 +309,11 @@ export default function ExercisesPage() {
                     {item.name}
                   </option>
                 ))}
-              </TrainerSelect>
+              </Select>
             </label>
             <label className="block space-y-2">
               <span className="rogym-field-label">{tm('workout.exercises.fieldEquipment', 'Equipment')}</span>
-              <TrainerSelect
+              <Select
                 value={String(formEquipmentId)}
                 onValueChange={(val) => setFormEquipmentId(val ? Number(val) : '')}
               >
@@ -319,7 +323,7 @@ export default function ExercisesPage() {
                     {item.name}
                   </option>
                 ))}
-              </TrainerSelect>
+              </Select>
             </label>
           </div>
           <FormField label={t('exercises.modal.fieldDescription')} fullWidth>
@@ -385,7 +389,7 @@ export default function ExercisesPage() {
             />
           </FormField>
         </Form>
-      </TrainerModal>
-    </TrainerPage>
+      </Modal>
+    </Page>
   )
 }

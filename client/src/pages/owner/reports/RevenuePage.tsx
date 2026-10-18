@@ -9,7 +9,18 @@ import {
 } from 'lucide-react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import { Button, FormField, Input } from '@/components/ui'
+import {
+  Button,
+  FormField,
+  Input,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Select,
+  StatCard,
+} from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/lib/currency'
@@ -20,15 +31,6 @@ import {
   type RenewalData,
   type TopPackageItem,
 } from '@/services/report.service'
-import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSkeleton,
-  OwnerSelect,
-  OwnerStatCard,
-} from '@/components/OwnerUI'
 
 type FilterMode = 'week' | 'month' | 'quarter' | 'custom'
 
@@ -552,7 +554,7 @@ export default function RevenuePage() {
   function renderChartCard() {
     if (data.length === 0 && !loading) {
       return (
-        <OwnerEmptyState
+        <PageEmptyState
           title={t('reports.revenue.noData')}
           description={t('reports.revenue.tryOtherPeriod')}
         />
@@ -664,21 +666,21 @@ export default function RevenuePage() {
   function renderKpiCards() {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-        <OwnerStatCard
+        <StatCard
           icon={<DollarSign size={18} />}
           label={t('reports.revenue.kpi.totalRevenue')}
           value={formatVndCompact(total, i18n.language)}
           hint={t('reports.revenue.transactionDays', { count: uniqueDays })}
           tone="accent"
         />
-        <OwnerStatCard
+        <StatCard
           icon={<UserPlus size={18} />}
           label={t('reports.revenue.kpi.newMembers')}
           value={String(newMembers)}
           hint={t('reports.revenue.newSubscriptions')}
           tone="neutral"
         />
-        <OwnerStatCard
+        <StatCard
           icon={<RefreshCw size={18} />}
           label={t('reports.revenue.kpi.renewalRate')}
           value={renewals?.renewalRate != null ? `${renewals.renewalRate.toFixed(1)}%` : '—'}
@@ -692,7 +694,7 @@ export default function RevenuePage() {
           }
           tone="neutral"
         />
-        <OwnerStatCard
+        <StatCard
           icon={
             <span className={!isPositive ? 'text-status-danger-fg' : ''}>
               {isPositive ? <TrendingUp size={18} /> : <TrendingDown size={18} />}
@@ -711,10 +713,10 @@ export default function RevenuePage() {
 
   function renderContent() {
     if (loading && data.length === 0) {
-      return <OwnerSkeleton rows={4} />
+      return <PageSkeleton rows={4} />
     }
     if (error) {
-      return <OwnerErrorState message={error} onRetry={handleLoad} />
+      return <PageErrorState message={error} onRetry={handleLoad} />
     }
     return (
       <>
@@ -726,8 +728,8 @@ export default function RevenuePage() {
   }
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('reports.revenue.eyebrow')}
         title={t('reports.revenue.title')}
         description={t('reports.revenue.subtitle')}
@@ -758,7 +760,7 @@ export default function RevenuePage() {
               </Button>
             ))}
           </div>
-          <OwnerSelect
+          <Select
             value={paymentMethod}
             onValueChange={setPaymentMethod}
             ariaLabel={t('reports.revenue.filter.method')}
@@ -768,7 +770,7 @@ export default function RevenuePage() {
                 {opt.label}
               </option>
             ))}
-          </OwnerSelect>
+          </Select>
         </div>
 
         <div className="flex flex-wrap items-end gap-4">
@@ -777,7 +779,7 @@ export default function RevenuePage() {
               <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.year')}
               </label>
-              <OwnerSelect
+              <Select
                 value={String(year)}
                 onValueChange={(v) => setYear(Number(v))}
                 ariaLabel={t('reports.revenue.filter.year')}
@@ -787,7 +789,7 @@ export default function RevenuePage() {
                     {y}
                   </option>
                 ))}
-              </OwnerSelect>
+              </Select>
             </div>
           )}
 
@@ -796,7 +798,7 @@ export default function RevenuePage() {
               <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.week')}
               </label>
-              <OwnerSelect
+              <Select
                 value={String(week)}
                 onValueChange={(v) => setWeek(Number(v))}
                 ariaLabel={t('reports.revenue.filter.week')}
@@ -806,7 +808,7 @@ export default function RevenuePage() {
                     {t('reports.revenue.filter.week')} {w}
                   </option>
                 ))}
-              </OwnerSelect>
+              </Select>
             </div>
           )}
 
@@ -815,7 +817,7 @@ export default function RevenuePage() {
               <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.month')}
               </label>
-              <OwnerSelect
+              <Select
                 value={String(month)}
                 onValueChange={(v) => setMonth(Number(v))}
                 ariaLabel={t('reports.revenue.filter.month')}
@@ -825,7 +827,7 @@ export default function RevenuePage() {
                     {opt.label}
                   </option>
                 ))}
-              </OwnerSelect>
+              </Select>
             </div>
           )}
 
@@ -834,7 +836,7 @@ export default function RevenuePage() {
               <label className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.quarter')}
               </label>
-              <OwnerSelect
+              <Select
                 value={String(quarter)}
                 onValueChange={(v) => setQuarter(Number(v))}
                 ariaLabel={t('reports.revenue.filter.quarter')}
@@ -844,7 +846,7 @@ export default function RevenuePage() {
                     {opt.label}
                   </option>
                 ))}
-              </OwnerSelect>
+              </Select>
             </div>
           )}
 
@@ -880,6 +882,6 @@ export default function RevenuePage() {
       </div>
 
       {renderContent()}
-    </OwnerPage>
+    </Page>
   )
 }

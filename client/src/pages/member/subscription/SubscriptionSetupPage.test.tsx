@@ -9,7 +9,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { makeSubscription } from '@/test/subscriptionFactory'
 
 
-vi.mock('@/components/PackagePicker', () => ({
+vi.mock('@/components/subscription/PackagePicker', () => ({
   PackagePicker: ({ packages }: { packages: Package[] }) => (
     <div>Packages loaded {packages.length}</div>
   ),

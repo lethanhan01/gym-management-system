@@ -6,16 +6,14 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
 import {
-  StaffCard,
-  StaffEmptyState,
-  StaffErrorState,
-  StaffPage,
-  StaffPageHeader,
-  StaffSkeleton,
-} from '@/components/StaffUI'
-import {
   ButtonLink,
+  Card,
   CardTitle,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
   Table,
   TableHeader,
   TableBody,
@@ -51,16 +49,16 @@ export default function MemberDetailPage() {
 
   if (loading)
     return (
-      <StaffPage>
-        <StaffSkeleton rows={6} />
-      </StaffPage>
+      <Page>
+        <PageSkeleton rows={6} />
+      </Page>
     )
 
   if (error && !member)
     return (
-      <StaffPage>
-        <StaffErrorState message={error} onRetry={load} />
-      </StaffPage>
+      <Page>
+        <PageErrorState message={error} onRetry={load} />
+      </Page>
     )
 
   if (!member) return null
@@ -69,8 +67,8 @@ export default function MemberDetailPage() {
   const subscriptionHistory = member.subscriptions.filter((s) => s.status !== 'active')
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={member.memberCode}
         title={member.fullName}
         description={`${member.email} · ${member.phone ?? t('members.detail.phoneNotSet')}`}
@@ -80,10 +78,10 @@ export default function MemberDetailPage() {
           </ButtonLink>
         }
       />
-      {error && <StaffErrorState message={error} onRetry={load} />}
+      {error && <PageErrorState message={error} onRetry={load} />}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <StaffCard as="section" variant="compact" padding="md">
+        <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.personalInfo')}</CardTitle>
           <Info label={t('members.detail.memberCode')} value={member.memberCode} />
           <Info label={t('members.detail.email')} value={member.email} />
@@ -95,9 +93,9 @@ export default function MemberDetailPage() {
             value={member.primaryTrainer?.fullName ?? t('members.detail.trainerNotAssigned')}
           />
           <Info label={t('members.detail.joinedAt')} value={formatDate(member.createdAt)} />
-        </StaffCard>
+        </Card>
 
-        <StaffCard as="section" variant="compact" padding="md">
+        <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.currentPackage')}</CardTitle>
           {activeSubscription ? (
             <>
@@ -110,16 +108,16 @@ export default function MemberDetailPage() {
               </div>
             </>
           ) : (
-            <StaffEmptyState
+            <PageEmptyState
               title={t('members.detail.noActivePackage')}
               description={t('members.detail.noActivePackageDesc')}
             />
           )}
-        </StaffCard>
+        </Card>
       </div>
 
       {subscriptionHistory.length > 0 && (
-        <StaffCard as="section" variant="compact" padding="md">
+        <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.packageHistory')}</CardTitle>
           <div className="overflow-x-auto">
             <Table className="w-full border-collapse text-left text-sm">
@@ -153,9 +151,9 @@ export default function MemberDetailPage() {
               </TableBody>
             </Table>
           </div>
-        </StaffCard>
+        </Card>
       )}
-    </StaffPage>
+    </Page>
   )
 }
 

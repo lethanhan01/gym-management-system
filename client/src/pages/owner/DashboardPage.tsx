@@ -19,15 +19,16 @@ import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
-import { Badge, ButtonLink } from '@/components/ui'
 import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSkeleton,
-  OwnerStatCard,
-} from '@/components/OwnerUI'
+  Badge,
+  ButtonLink,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  StatCard,
+} from '@/components/ui'
 
 const OwnerReportAction = memo(function OwnerReportAction() {
   const { t } = useTranslation('owner')
@@ -186,15 +187,15 @@ export default function OwnerDashboardPage() {
 
   let content: ReactNode
   if (loading) {
-    content = <OwnerSkeleton rows={6} />
+    content = <PageSkeleton rows={6} />
   } else if (error) {
-    content = <OwnerErrorState message={error} />
+    content = <PageErrorState message={error} />
   } else {
     content = (
       <>
         {/* KPI Cards — 1 cột mobile, 2 cột sm, 4 cột lg */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-          <OwnerStatCard
+          <StatCard
             icon={<Users size={20} />}
             label={t('dashboard.totalMembers')}
             value={memberTotal}
@@ -202,14 +203,14 @@ export default function OwnerDashboardPage() {
             tone="accent"
             to="/staff/members"
           />
-          <OwnerStatCard
+          <StatCard
             icon={<Package size={20} />}
             label={t('dashboard.activePackages')}
             value={totalPackages}
             hint={t('dashboard.activePackagesInSystem')}
             to="/owner/packages"
           />
-          <OwnerStatCard
+          <StatCard
             icon={<MessageSquare size={20} />}
             label={t('dashboard.feedbackPending')}
             value={openFeedbackCount}
@@ -219,7 +220,7 @@ export default function OwnerDashboardPage() {
             tone={openFeedbackCount > 0 ? 'accent' : 'neutral'}
             to="/owner/feedback"
           />
-          <OwnerStatCard
+          <StatCard
             icon={<Wrench size={20} />}
             label={t('dashboard.equipmentBrokenRepairing')}
             value={equipmentBroken + equipmentRepairing}
@@ -258,7 +259,7 @@ export default function OwnerDashboardPage() {
               </Link>
             </div>
             {openFeedbacks.length === 0 ? (
-              <OwnerEmptyState title={t('dashboard.noNewFeedback')} />
+              <PageEmptyState title={t('dashboard.noNewFeedback')} />
             ) : (
               <div className="space-y-2">
                 {openFeedbacks.map((fb) => (
@@ -280,8 +281,8 @@ export default function OwnerDashboardPage() {
   }
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('dashboard.title')}
         title={t('dashboard.greeting', { name: user?.fullName ?? 'Owner' })}
         description={t('dashboard.subtitle')}
@@ -289,7 +290,7 @@ export default function OwnerDashboardPage() {
       />
 
       {content}
-    </OwnerPage>
+    </Page>
   )
 }
 

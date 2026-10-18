@@ -14,19 +14,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Pagination,
+  Select,
+  StatCard,
 } from '@/components/ui'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
 import { Button } from '@/components/ui/Button'
-import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerPagination,
-  OwnerSelect,
-  OwnerSkeleton,
-  OwnerStatCard,
-} from '@/components/OwnerUI'
 import { formatVnd } from '@/lib/currency'
 import { formatDateTime, monthStart, todayInput } from '@/lib/date'
 import { getApiError } from '@/lib/api-error'
@@ -223,8 +221,8 @@ export default function TransactionInvoicesPage() {
   const refundableCount = payments.filter((payment) => payment.canRefund).length
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('reports.invoices.eyebrow')}
         title={t('reports.invoices.title')}
         description={t('reports.invoices.subtitle')}
@@ -244,20 +242,20 @@ export default function TransactionInvoicesPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <OwnerStatCard
+        <StatCard
           icon={<ReceiptText size={18} />}
           label={t('reports.invoices.kpi.totalTransactions')}
           value={String(totalItems)}
           hint={t('reports.invoices.byCurrentFilter')}
           tone="accent"
         />
-        <OwnerStatCard
+        <StatCard
           icon={<WalletCards size={18} />}
           label={t('reports.invoices.kpi.pageTotal')}
           value={formatVnd(pageTotal)}
           hint={t('reports.invoices.pageTransactionsHint', { count: payments.length })}
         />
-        <OwnerStatCard
+        <StatCard
           icon={<RotateCcw size={18} />}
           label={t('reports.invoices.kpi.refundable')}
           value={String(refundableCount)}
@@ -290,7 +288,7 @@ export default function TransactionInvoicesPage() {
           />
         </FormField>
         <FormField label={t('reports.invoices.filter.method')}>
-          <OwnerSelect
+          <Select
             value={method}
             onValueChange={(value) => {
               setMethod(value as '' | PaymentMethod)
@@ -303,10 +301,10 @@ export default function TransactionInvoicesPage() {
                 {option.label}
               </option>
             ))}
-          </OwnerSelect>
+          </Select>
         </FormField>
         <FormField label={t('reports.invoices.filter.status')}>
-          <OwnerSelect
+          <Select
             value={status}
             onValueChange={(value) => {
               setStatus(value as '' | PaymentStatus)
@@ -319,10 +317,10 @@ export default function TransactionInvoicesPage() {
                 {option.label}
               </option>
             ))}
-          </OwnerSelect>
+          </Select>
         </FormField>
         <FormField label={t('reports.invoices.filter.sort')}>
-          <OwnerSelect
+          <Select
             value={sort}
             onValueChange={(value) => {
               setSort(value)
@@ -335,7 +333,7 @@ export default function TransactionInvoicesPage() {
                 {option.label}
               </option>
             ))}
-          </OwnerSelect>
+          </Select>
         </FormField>
         <Button
           variant="primary"
@@ -356,11 +354,11 @@ export default function TransactionInvoicesPage() {
       )}
 
       {loading && payments.length === 0 ? (
-        <OwnerSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : error ? (
-        <OwnerErrorState message={error} onRetry={() => load(page)} />
+        <PageErrorState message={error} onRetry={() => load(page)} />
       ) : payments.length === 0 ? (
-        <OwnerEmptyState
+        <PageEmptyState
           title={t('reports.invoices.noTransactions')}
           description={t('reports.invoices.tryOtherFilter')}
         />
@@ -445,7 +443,7 @@ export default function TransactionInvoicesPage() {
             </Table>
           </TableContainer>
 
-          <OwnerPagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </>
       )}
 
@@ -504,6 +502,6 @@ export default function TransactionInvoicesPage() {
           </div>
         )}
       </Modal>
-    </OwnerPage>
+    </Page>
   )
 }

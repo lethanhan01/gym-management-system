@@ -4,12 +4,12 @@ import { CalendarX, ChevronLeft, ChevronRight, Clock, LogIn, LogOut, Timer } fro
 import staffAttendanceService, { type StaffAttendanceLog } from '@/services/staffAttendance.service'
 import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
 import {
-  StaffPage,
-  StaffPageHeader,
-  StaffSkeleton,
-  StaffErrorState,
-} from '@/components/StaffUI'
-import { Button } from '@/components/ui/Button'
+  Button,
+  Page,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+} from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { cn } from '@/lib/utils'
 
@@ -199,9 +199,9 @@ function AttendanceCalendarView({
       </div>
 
       {loading ? (
-        <StaffSkeleton rows={5} />
+        <PageSkeleton rows={5} />
       ) : error ? (
-        <StaffErrorState message={error} onRetry={onRetry} />
+        <PageErrorState message={error} onRetry={onRetry} />
       ) : (
         <div className="space-y-0.5 min-w-[320px]">
           {grid.map((row, ri) => (
@@ -421,8 +421,8 @@ export default function StaffAttendancePage() {
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('attendance.eyebrow')}
         title={t('attendance.title')}
         description={t('attendance.description')}
@@ -446,6 +446,6 @@ export default function StaffAttendancePage() {
           onRetry={loadCalLogs}
         />
       </div>
-    </StaffPage>
+    </Page>
   )
 }

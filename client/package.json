@@ -38,7 +38,8 @@
     "verify:batch-1": "node scripts/verify-batch-1.mjs",
     "verify:batch-2": "node scripts/verify-batch-2.mjs --all",
     "verify:batch-3": "node scripts/verify-batch-3.mjs --all",
-    "verify:batch-4": "node scripts/verify-batch-4.mjs --all"
+    "verify:batch-4": "node scripts/verify-batch-4.mjs --all",
+    "verify:docs": "node scripts/verify-docs-integrity.mjs"
   },
   "dependencies": {
     "@line/liff": "^2.29.0",

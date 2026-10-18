@@ -3,17 +3,21 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui'
+import {
+  DatePickerInput,
+  Form,
+  FormField,
+  Input,
+  Page,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  SubmitButton,
+  Textarea,
+} from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/lib/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
-import {
-  SubmitButton,
-  TrainerErrorState,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 import { toast } from '@/lib/toast'
 
 export default function AddProgressPage() {
@@ -82,8 +86,8 @@ export default function AddProgressPage() {
   }
 
   return (
-    <TrainerPage className="max-w-3xl">
-      <TrainerPageHeader
+    <Page className="max-w-3xl">
+      <PageHeader
         eyebrow={t('students.addProgress.eyebrow')}
         title={
           student
@@ -100,9 +104,9 @@ export default function AddProgressPage() {
         }
       />
       {loading ? (
-        <TrainerSkeleton rows={3} />
+        <PageSkeleton rows={3} />
       ) : error && !student ? (
-        <TrainerErrorState message={error} />
+        <PageErrorState message={error} />
       ) : (
         <Form className="rounded-2xl border border-border-default bg-surface-card space-y-5 p-6" noValidate onSubmit={handleSubmit}>
           <div className="grid gap-5 md:grid-cols-2">
@@ -173,6 +177,6 @@ export default function AddProgressPage() {
           </div>
         </Form>
       )}
-    </TrainerPage>
+    </Page>
   )
 }

@@ -5,20 +5,29 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { ArrowLeft, CalendarPlus, ClipboardList, MessageSquare, Plus, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
+  Card,
+  CardTitle,
   DatePickerInput,
   Form,
-  TabsBar,
-  ProgressBar,
-  CardTitle,
   FormField,
-  Textarea,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
+  Modal,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  ProgressBar,
+  Select,
   StatusBadge,
+  SubmitButton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TabsBar,
+  Textarea,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, todayInput } from '@/lib/date'
@@ -32,17 +41,6 @@ import workoutService, {
   type WorkoutAssignmentSummary,
   type WorkoutPlan,
 } from '@/services/workout.service'
-import {
-  SubmitButton,
-  TrainerCard,
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerModal,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSelect,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 
@@ -181,20 +179,20 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
 
   if (loading)
     return (
-      <TrainerPage>
-        <TrainerSkeleton rows={6} />
-      </TrainerPage>
+      <Page>
+        <PageSkeleton rows={6} />
+      </Page>
     )
   if (error && !student)
     return (
-      <TrainerPage>
-        <TrainerErrorState message={error} onRetry={load} />
-      </TrainerPage>
+      <Page>
+        <PageErrorState message={error} onRetry={load} />
+      </Page>
     )
   if (!student) return null
 
   return (
-    <TrainerPage>
+    <Page>
       <ButtonLink
         variant="text"
         to="/trainer/students"
@@ -202,7 +200,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
       >
         <ArrowLeft size={13} /> {t('students.detail.backToList')}
       </ButtonLink>
-      <TrainerPageHeader
+      <PageHeader
         eyebrow={student.memberCode}
         title={student.fullName}
         description={`${student.email} · ${student.phone ?? t('students.detail.profile.noPhone')}`}
@@ -226,7 +224,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           </>
         }
       />
-      {error && <TrainerErrorState message={error} onRetry={load} />}
+      {error && <PageErrorState message={error} onRetry={load} />}
 
       <TabsBar
         items={[
@@ -242,16 +240,16 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
 
       {tab === 'overview' && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <TrainerCard as="section" variant="compact" padding="md">
+          <Card as="section" variant="compact" padding="md">
             <CardTitle as="h2" size="md" className="mb-5">{t('students.detail.profile.title')}</CardTitle>
             <Info label={t('students.detail.profile.memberCode')} value={student.memberCode} />
             <Info label={t('students.detail.profile.email')} value={student.email} />
             <Info label={t('students.detail.profile.phone')} value={student.phone ?? t('students.detail.profile.noPhone')} />
             <Info label={t('students.detail.profile.dob')} value={formatDate(student.dateOfBirth)} />
             <Info label={t('students.detail.profile.address')} value={student.address ?? t('students.detail.profile.noAddress')} />
-          </TrainerCard>
+          </Card>
 
-          <TrainerCard as="section" variant="compact" padding="md">
+          <Card as="section" variant="compact" padding="md">
             <CardTitle as="h2" size="md" className="mb-5">{t('students.detail.training.title')}</CardTitle>
             <Info
               label={t('students.detail.training.currentPackage')}
@@ -268,10 +266,10 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               }
             />
             <Info label={t('students.detail.training.goal')} value={latestProgress?.goal ?? t('students.detail.training.noGoal')} />
-          </TrainerCard>
+          </Card>
 
           {activeAssignments.map((assignment) => (
-            <TrainerCard
+            <Card
               as="section"
               key={assignment.assignmentId}
               variant="compact"
@@ -330,10 +328,10 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
               >
                 {t('students.detail.workout.detail')}
               </Button>
-            </TrainerCard>
+            </Card>
           ))}
 
-          <TrainerCard as="section" variant="compact" padding="md" className="lg:col-span-2">
+          <Card as="section" variant="compact" padding="md" className="lg:col-span-2">
             <div className="mb-4 flex items-center justify-between">
               <CardTitle as="h2" size="md">{t('students.detail.progress.title')}</CardTitle>
               <ButtonLink
@@ -352,10 +350,10 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                 </Suspense>
               </div>
             )}
-          </TrainerCard>
+          </Card>
 
           {progress.length > 0 && (
-            <TrainerCard as="section" variant="compact" padding="md" className="lg:col-span-2">
+            <Card as="section" variant="compact" padding="md" className="lg:col-span-2">
               <CardTitle as="h2" size="md" className="mb-4">{t('students.detail.progress.historyTitle')}</CardTitle>
               <div className="overflow-x-auto">
                 <Table className="w-full text-sm">
@@ -389,14 +387,14 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                   </TableBody>
                 </Table>
               </div>
-            </TrainerCard>
+            </Card>
           )}
         </div>
       )}
 
       {tab === 'sessions' &&
         (sessions.length === 0 ? (
-          <TrainerEmptyState
+          <PageEmptyState
             title={t('students.detail.sessions.noSessions')}
             action={
               <ButtonLink
@@ -442,7 +440,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
             </Button>
           </div>
           {!activePlan ? (
-            <TrainerEmptyState
+            <PageEmptyState
               title={t('students.detail.workout.noActivePlan')}
               description={t('students.detail.workout.noActivePlanDesc')}
             />
@@ -593,7 +591,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
         </div>
       )}
 
-      <TrainerModal
+      <Modal
         open={assignOpen}
         title={t('students.detail.assignModal.title')}
         onClose={() => setAssignOpen(false)}
@@ -613,14 +611,14 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
       >
         <Form id="assign-plan-form" className="space-y-4" noValidate onSubmit={handleAssign}>
           <FormField label={t('students.detail.assignModal.fieldPlan')} required>
-            <TrainerSelect value={assignPlanId} onValueChange={setAssignPlanId} required>
+            <Select value={assignPlanId} onValueChange={setAssignPlanId} required>
               <option value="">{t('students.detail.assignModal.selectPlan')}</option>
               {plans.map((plan) => (
                 <option key={plan.planId} value={plan.planId}>
                   {plan.name}
                 </option>
               ))}
-            </TrainerSelect>
+            </Select>
           </FormField>
           <FormField label={t('students.detail.assignModal.fieldStartDate')}>
             <DatePickerInput value={assignDate} onChange={(value) => setAssignDate(value)} />
@@ -637,9 +635,9 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           </p>
           <Button type="submit" variant="plain" className="hidden" aria-hidden="true" tabIndex={-1} />
         </Form>
-      </TrainerModal>
+      </Modal>
 
-      <TrainerModal
+      <Modal
         open={unassignOpen}
         title={t('students.detail.unassignModal.title')}
         onClose={() => setUnassignOpen(false)}
@@ -667,14 +665,14 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
         <p className="text-sm text-fg-secondary">
           {t('students.detail.unassignModal.confirm', { name: activePlan?.name ?? '' })}
         </p>
-      </TrainerModal>
+      </Modal>
 
       <SessionDetailModal
         sessionId={openedSessionId}
         onClose={() => setOpenedSessionId(null)}
         onUpdate={load}
       />
-    </TrainerPage>
+    </Page>
   )
 }
 

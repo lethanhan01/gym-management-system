@@ -6,16 +6,22 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import {
-  StaffEmptyState,
-  StaffErrorState,
-  StaffModal,
-  StaffPage,
-  StaffPageHeader,
-  StaffSelect,
-  StaffSkeleton,
+  Button,
+  Card,
+  Form,
+  Badge,
+  StatusBadge,
+  FormField,
+  Textarea,
+  Modal,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Select,
   SubmitButton,
-} from '@/components/StaffUI'
-import { Button, Card, Form, Badge, StatusBadge, FormField, Textarea } from '@/components/ui'
+} from '@/components/ui'
 import { toast } from '@/lib/toast'
 import type { Tone } from '@/lib/variants'
 
@@ -156,12 +162,12 @@ export default function StaffFeedbackPage() {
 
   let feedbackContent: React.ReactNode
   if (loading) {
-    feedbackContent = <StaffSkeleton rows={6} />
+    feedbackContent = <PageSkeleton rows={6} />
   } else if (error) {
-    feedbackContent = <StaffErrorState message={error} onRetry={load} />
+    feedbackContent = <PageErrorState message={error} onRetry={load} />
   } else if (data.length === 0) {
     feedbackContent = (
-      <StaffEmptyState
+      <PageEmptyState
         title={t('feedback.noFeedback')}
         description={t('feedback.noFeedbackDesc')}
       />
@@ -275,8 +281,8 @@ export default function StaffFeedbackPage() {
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('feedback.eyebrow')}
         title={t('feedback.title')}
         description={
@@ -287,7 +293,7 @@ export default function StaffFeedbackPage() {
       />
 
       <div className="rogym-card rogym-card--compact flex flex-wrap gap-3 p-4">
-        <StaffSelect
+        <Select
           value={status}
           onValueChange={(value) => updateParam('status', value)}
           ariaLabel={t('feedback.filterByStatus')}
@@ -297,9 +303,9 @@ export default function StaffFeedbackPage() {
               {opt.label}
             </option>
           ))}
-        </StaffSelect>
+        </Select>
 
-        <StaffSelect
+        <Select
           value={feedbackType}
           onValueChange={(value) => updateParam('type', value)}
           ariaLabel={t('feedback.filterByType')}
@@ -308,9 +314,9 @@ export default function StaffFeedbackPage() {
           <option value="staff">{t('feedback.staff')}</option>
           <option value="facility">{t('feedback.facility', { defaultValue: 'Cơ sở vật chất' })}</option>
           <option value="equipment">{t('feedback.equipment')}</option>
-        </StaffSelect>
+        </Select>
 
-        <StaffSelect
+        <Select
           value={rating}
           onValueChange={(value) => updateParam('rating', value)}
           ariaLabel="Lọc theo mức sao"
@@ -320,7 +326,7 @@ export default function StaffFeedbackPage() {
               {opt.label}
             </option>
           ))}
-        </StaffSelect>
+        </Select>
       </div>
 
       {feedbackContent}
@@ -351,7 +357,7 @@ export default function StaffFeedbackPage() {
         </div>
       )}
 
-      <StaffModal
+      <Modal
         open={!!selected}
         title={t('feedback.detailTitle')}
         onClose={closeDetail}
@@ -500,13 +506,13 @@ export default function StaffFeedbackPage() {
               <Form id="feedback-handle-form" className="space-y-4" onSubmit={handleUpdate}>
                 <label className="block space-y-2">
                   <span className="rogym-field-label">{t('feedback.action')}</span>
-                  <StaffSelect value={nextStatus} onValueChange={setNextStatus} required>
+                  <Select value={nextStatus} onValueChange={setNextStatus} required>
                     {NEXT_STATUS_OPTIONS[selected.status].map((opt) => (
                       <option key={opt.value} value={opt.value}>
                         {opt.label}
                       </option>
                     ))}
-                  </StaffSelect>
+                  </Select>
                 </label>
                 <FormField label={t('feedback.responseContent')} fullWidth>
                   <Textarea
@@ -521,10 +527,10 @@ export default function StaffFeedbackPage() {
             )}
           </div>
         )}
-      </StaffModal>
+      </Modal>
 
       {/* Lightbox for staff */}
-      <StaffModal
+      <Modal
         open={Boolean(previewImage)}
         onClose={() => setPreviewImage(null)}
         title={t('feedback.previewImageTitle', { defaultValue: 'Xem ảnh đính kèm' })}
@@ -540,8 +546,8 @@ export default function StaffFeedbackPage() {
             />
           </div>
         )}
-      </StaffModal>
-    </StaffPage>
+      </Modal>
+    </Page>
   )
 }
 

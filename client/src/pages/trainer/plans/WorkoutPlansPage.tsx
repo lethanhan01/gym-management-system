@@ -42,7 +42,7 @@ import {
   DatePickerInput,
   StatusBadge,
 } from '@/components/ui'
-import { StudentCombobox } from '@/components/TrainerUI'
+import { StudentCombobox } from '@/components/trainer/StudentCombobox'
 import { toast } from '@/lib/toast'
 
 type PlanAction = { type: 'archive' | 'delete'; plan: WorkoutPlan } | null

@@ -14,6 +14,12 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Select,
 } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { getApiError } from '@/lib/api-error'
@@ -23,14 +29,6 @@ import {
   type EmployeePerformanceItem,
   type EmployeePerformanceDetail,
 } from '@/services/report.service'
-import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSkeleton,
-  OwnerSelect,
-} from '@/components/OwnerUI'
 import { scoreLabel, scoreTone } from '@/lib/score-utils'
 import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
 
@@ -324,8 +322,8 @@ export default function EmployeePerformanceReportPage() {
   const detailStaffName = detailData?.fullName ?? '...'
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('reports.performance.eyebrow')}
         title={t('reports.performance.title')}
         description={t('reports.performance.subtitle')}
@@ -360,7 +358,7 @@ export default function EmployeePerformanceReportPage() {
           {(mode === 'month' || mode === 'quarter') && (
             <>
               <FormField label={t('reports.performance.filter.year')}>
-                <OwnerSelect
+                <Select
                   value={String(selectedYear)}
                   onValueChange={handleYearChange}
                   ariaLabel={t('reports.performance.filter.year')}
@@ -370,12 +368,12 @@ export default function EmployeePerformanceReportPage() {
                       {y}
                     </option>
                   ))}
-                </OwnerSelect>
+                </Select>
               </FormField>
 
               {mode === 'month' && (
                 <FormField label={t('reports.performance.filter.month')}>
-                  <OwnerSelect
+                  <Select
                     value={String(month)}
                     onValueChange={(v) => setMonth(Number(v))}
                     ariaLabel={t('reports.performance.filter.month')}
@@ -385,13 +383,13 @@ export default function EmployeePerformanceReportPage() {
                         {opt.label}
                       </option>
                     ))}
-                  </OwnerSelect>
+                  </Select>
                 </FormField>
               )}
 
               {mode === 'quarter' && (
                 <FormField label={t('reports.performance.filter.quarter')}>
-                  <OwnerSelect
+                  <Select
                     value={String(quarter)}
                     onValueChange={(v) => setQuarter(Number(v))}
                     ariaLabel={t('reports.performance.filter.quarter')}
@@ -401,7 +399,7 @@ export default function EmployeePerformanceReportPage() {
                         {opt.label}
                       </option>
                     ))}
-                  </OwnerSelect>
+                  </Select>
                 </FormField>
               )}
             </>
@@ -440,11 +438,11 @@ export default function EmployeePerformanceReportPage() {
       </div>
 
       {loading && data.length === 0 ? (
-        <OwnerSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : error ? (
-        <OwnerErrorState message={error} onRetry={handleLoad} />
+        <PageErrorState message={error} onRetry={handleLoad} />
       ) : data.length === 0 ? (
-        <OwnerEmptyState
+        <PageEmptyState
           title={t('reports.performance.noDataTitle')}
           description={t('reports.performance.noStaff')}
         />
@@ -481,7 +479,7 @@ export default function EmployeePerformanceReportPage() {
         size="2xl"
       >
         {detailLoading ? (
-          <OwnerSkeleton rows={5} />
+          <PageSkeleton rows={5} />
         ) : detailError ? (
           <p className="text-sm text-status-danger-fg">{detailError}</p>
         ) : detailData ? (
@@ -578,6 +576,6 @@ export default function EmployeePerformanceReportPage() {
           </div>
         ) : null}
       </Modal>
-    </OwnerPage>
+    </Page>
   )
 }

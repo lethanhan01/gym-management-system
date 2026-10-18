@@ -2,15 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { staffService, type ScheduleWithStaff, type StaffProfile } from '@/services/staff.service'
-import { Button, Form, Modal } from '@/components/ui'
+import { Button, Form, Modal, Page, PageErrorState, PageHeader, PageSkeleton, Select } from '@/components/ui'
 import { toast } from '@/lib/toast'
-import {
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSelect,
-  OwnerSkeleton,
-} from '@/components/OwnerUI'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
 import {
   getScheduleMonthRange,
@@ -114,23 +107,23 @@ export default function OwnerSchedulePage() {
 
   if (loading) {
     return (
-      <OwnerPage>
-        <OwnerSkeleton />
-      </OwnerPage>
+      <Page>
+        <PageSkeleton />
+      </Page>
     )
   }
 
   if (error) {
     return (
-      <OwnerPage>
-        <OwnerErrorState message={error} onRetry={loadSchedules} />
-      </OwnerPage>
+      <Page>
+        <PageErrorState message={error} onRetry={loadSchedules} />
+      </Page>
     )
   }
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('staffManagement.schedule.eyebrow')}
         title={t('staffManagement.schedule.title')}
         description={t('staffManagement.schedule.description')}
@@ -251,7 +244,7 @@ export default function OwnerSchedulePage() {
                 <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.shiftLabel')}
                 </span>
-                <OwnerSelect
+                <Select
                   value={addShift}
                   onValueChange={(value) => setAddShift(value as StaffScheduleShift)}
                   required
@@ -261,25 +254,25 @@ export default function OwnerSchedulePage() {
                       {tCommon(`shift.${shift}` as const)}
                     </option>
                   ))}
-                </OwnerSelect>
+                </Select>
               </label>
               <label className="block space-y-2">
                 <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.staffLabel')}
                 </span>
-                <OwnerSelect value={addStaffId} onValueChange={setAddStaffId} required>
+                <Select value={addStaffId} onValueChange={setAddStaffId} required>
                   <option value="">{t('staffManagement.schedule.selectStaff')}</option>
                   {availableStaff.map((staff) => (
                     <option key={staff.staffId} value={staff.staffId}>
                       {staff.fullName} ({staff.staffCode})
                     </option>
                   ))}
-                </OwnerSelect>
+                </Select>
               </label>
             </>
           )}
         </Form>
       </Modal>
-    </OwnerPage>
+    </Page>
   )
 }

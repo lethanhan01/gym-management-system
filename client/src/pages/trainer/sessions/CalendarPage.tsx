@@ -3,15 +3,22 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { useTranslation } from 'react-i18next'
 import { CalendarPlus, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
+import { StudentCombobox } from '@/components/trainer/StudentCombobox'
 import {
   DatePickerInput,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+  Select,
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
   TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@/components/ui'
 import { useTrainerSessions } from '@/hooks/useTrainerSessions'
 import { useTrainerStudents } from '@/hooks/useTrainerStudents'
@@ -25,15 +32,6 @@ import {
   todayInput,
 } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
-import {
-  StudentCombobox,
-  TrainerEmptyState,
-  TrainerErrorState,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSelect,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import type { TrainingSession } from '@/services/training-session.service'
 
@@ -70,10 +68,10 @@ function CalendarGridView({
 }: Readonly<CalendarGridViewProps>) {
   const { t } = useTranslation('trainer')
   if (loading) {
-    return <TrainerSkeleton rows={5} />
+    return <PageSkeleton rows={5} />
   }
   if (error) {
-    return <TrainerErrorState message={error} onRetry={onRetry} />
+    return <PageErrorState message={error} onRetry={onRetry} />
   }
 
   return (
@@ -251,8 +249,8 @@ export default function TrainerSessionsPage() {
   const listTotalPages = Math.max(1, Math.ceil(listTotal / LIST_PAGE_SIZE))
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('sessions.calendar.eyebrow')}
         title={t('sessions.calendar.title')}
         description={t('sessions.calendar.description')}
@@ -346,7 +344,7 @@ export default function TrainerSessionsPage() {
             value={listMemberId}
             onChange={setListFilter(setListMemberId)}
           />
-          <TrainerSelect
+          <Select
             value={listRoomId}
             onValueChange={setListFilter(setListRoomId)}
           >
@@ -356,8 +354,8 @@ export default function TrainerSessionsPage() {
                 {room.roomCode} - {room.name}
               </option>
             ))}
-          </TrainerSelect>
-          <TrainerSelect
+          </Select>
+          <Select
             value={listStatus}
             onValueChange={setListFilter(setListStatus)}
           >
@@ -366,7 +364,7 @@ export default function TrainerSessionsPage() {
             <option value="in_progress">{t('sessions.calendar.list.inProgress')}</option>
             <option value="completed">{t('sessions.calendar.list.completed')}</option>
             <option value="cancelled">{t('sessions.calendar.list.cancelled')}</option>
-          </TrainerSelect>
+          </Select>
           <DatePickerInput
             aria-label={t('sessions.calendar.list.fromDate')}
             value={listFrom}
@@ -380,11 +378,11 @@ export default function TrainerSessionsPage() {
         </div>
 
         {listLoading ? (
-          <TrainerSkeleton rows={3} />
+          <PageSkeleton rows={3} />
         ) : listError ? (
-          <TrainerErrorState message={listError} onRetry={listReload} />
+          <PageErrorState message={listError} onRetry={listReload} />
         ) : listData.length === 0 ? (
-          <TrainerEmptyState
+          <PageEmptyState
             title={t('sessions.calendar.list.noSessions')}
             description={t('sessions.calendar.list.noSessionsDesc')}
           />
@@ -497,6 +495,6 @@ export default function TrainerSessionsPage() {
           }}
         />
       )}
-    </TrainerPage>
+    </Page>
   )
 }

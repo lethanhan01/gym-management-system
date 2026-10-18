@@ -8,7 +8,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import trainerService, { type Trainer } from '@/services/trainer.service'
 import { useAuthStore } from '@/stores/authStore'
 import { Button, Card, Page, PageHeader } from '@/components/ui'
-import { PackagePicker, PackagePickerSkeleton } from '@/components/PackagePicker'
+import { PackagePicker, PackagePickerSkeleton } from '@/components/subscription/PackagePicker'
 
 export default function SubscriptionSetupPage() {
   const { t } = useTranslation('member')

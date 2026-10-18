@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Badge, type BadgeTone } from '@/components/ui'
-import { rbacService, type Permission } from '@/services/rbac.service'
 import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSkeleton,
-  OwnerSelect,
-  OwnerSearchToolbar,
-} from '@/components/OwnerUI'
+  Badge,
+  type BadgeTone,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Select,
+  SearchToolbar,
+} from '@/components/ui'
+import { rbacService, type Permission } from '@/services/rbac.service'
 
 const ACTION_TONE: Record<string, BadgeTone> = {
   read: 'info',
@@ -104,20 +105,20 @@ export default function PermissionsPage() {
   }, {})
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('rbac.permissions.eyebrow')}
         title={t('rbac.permissions.catalogTitle')}
         description={t('rbac.permissions.totalCount', { count: permissions.length })}
       />
 
       {/* Filters */}
-      <OwnerSearchToolbar
+      <SearchToolbar
         value={search}
         onChange={setSearch}
         placeholder={t('rbac.permissions.searchPlaceholder')}
         filters={
-          <OwnerSelect
+          <Select
             value={resource}
             onValueChange={setResource}
             className="w-full sm:w-[160px]"
@@ -127,14 +128,14 @@ export default function PermissionsPage() {
                 {r.label}
               </option>
             ))}
-          </OwnerSelect>
+          </Select>
         }
       />
 
       {loading ? (
-        <OwnerSkeleton rows={8} />
+        <PageSkeleton rows={8} />
       ) : error ? (
-        <OwnerErrorState message={error} onRetry={() => window.location.reload()} />
+        <PageErrorState message={error} onRetry={() => window.location.reload()} />
       ) : (
         <div className="space-y-4 md:space-y-8">
           {Object.entries(grouped).map(([res, perms]) => (
@@ -168,7 +169,7 @@ export default function PermissionsPage() {
             </div>
           ))}
           {Object.keys(grouped).length === 0 && (
-            <OwnerEmptyState
+            <PageEmptyState
               title={t('rbac.permissions.notFound')}
               description={t('rbac.permissions.notFoundDesc')}
             />
@@ -180,6 +181,6 @@ export default function PermissionsPage() {
         <Lock size={14} />
         {t('rbac.permissions.readonlyNote')}
       </div>
-    </OwnerPage>
+    </Page>
   )
 }

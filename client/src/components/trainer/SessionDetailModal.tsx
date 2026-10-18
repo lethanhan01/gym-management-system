@@ -15,8 +15,7 @@ import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Textarea } from '@/components/ui'
-import { TrainerSelect } from '@/components/TrainerUI'
+import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Select, Textarea } from '@/components/ui'
 import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
@@ -121,14 +120,14 @@ function SessionEditBody({
       )}
       <label className="block space-y-2">
         <span className="rogym-field-label">{t('sessionModal.fieldRoom')}</span>
-        <TrainerSelect value={editRoomId} onValueChange={setEditRoomId} required>
+        <Select value={editRoomId} onValueChange={setEditRoomId} required>
           <option value="">{t('sessionModal.selectRoom')}</option>
           {rooms.map((room) => (
             <option key={room.roomId} value={room.roomId}>
               {room.roomCode} - {room.name} ({room.capacity} {t('sessionModal.capacityUnit')})
             </option>
           ))}
-        </TrainerSelect>
+        </Select>
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">

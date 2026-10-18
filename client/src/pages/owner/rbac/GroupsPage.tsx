@@ -4,16 +4,22 @@ import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { cn } from '@/lib/utils'
 import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
-import { Button, Card, Form, Modal, FormField, Input, Textarea } from '@/components/ui'
 import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerPagination,
-  OwnerSearchToolbar,
-  OwnerSkeleton,
-} from '@/components/OwnerUI'
+  Button,
+  Card,
+  Form,
+  Modal,
+  FormField,
+  Input,
+  Textarea,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  Pagination,
+  SearchToolbar,
+} from '@/components/ui'
 
 const PAGE_SIZE = 20
 
@@ -421,10 +427,10 @@ export default function GroupsPage() {
   }
 
   function renderContent() {
-    if (loading) return <OwnerSkeleton rows={6} />
+    if (loading) return <PageSkeleton rows={6} />
     if (error) {
       return (
-        <OwnerErrorState
+        <PageErrorState
           message={error}
           onRetry={() => {
             void fetchGroups(page)
@@ -434,7 +440,7 @@ export default function GroupsPage() {
     }
     if (groups.length === 0) {
       return (
-        <OwnerEmptyState
+        <PageEmptyState
           title={t('rbac.groups.notFound')}
           description={t('rbac.groups.notFoundDesc')}
         />
@@ -446,20 +452,20 @@ export default function GroupsPage() {
           {groups.map(renderGroupCard)}
         </div>
 
-        <OwnerPagination page={page} totalPages={totalPages} onPageChange={setPage} />
+        <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
       </>
     )
   }
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('rbac.groups.eyebrow')}
         title={t('rbac.groups.title')}
         description={t('rbac.groups.totalCount', { total })}
       />
 
-      <OwnerSearchToolbar
+      <SearchToolbar
         value={search}
         onChange={(v: string) => {
           setSearch(v)
@@ -500,6 +506,6 @@ export default function GroupsPage() {
           }}
         />
       )}
-    </OwnerPage>
+    </Page>
   )
 }

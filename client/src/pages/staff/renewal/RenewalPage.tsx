@@ -10,19 +10,17 @@ import paymentService from '@/services/payment.service'
 import packageService, { type Package } from '@/services/package.service'
 import trainerService, { type Trainer } from '@/services/trainer.service'
 import {
-  StaffEmptyState,
-  StaffErrorState,
-  StaffPage,
-  StaffPageHeader,
-  StaffSearchToolbar,
-  StaffSkeleton,
-} from '@/components/StaffUI'
-import {
   Button,
   Card,
   Badge,
   FormField,
   Input,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  PageErrorState,
+  PageEmptyState,
+  SearchToolbar,
   Table,
   TableHeader,
   TableBody,
@@ -166,12 +164,12 @@ function SelectMemberStep({
 
   let memberListContent: React.ReactNode
   if (loading) {
-    memberListContent = <StaffSkeleton rows={5} />
+    memberListContent = <PageSkeleton rows={5} />
   } else if (error) {
-    memberListContent = <StaffErrorState message={error} onRetry={load} />
+    memberListContent = <PageErrorState message={error} onRetry={load} />
   } else if (members.length === 0) {
     memberListContent = (
-      <StaffEmptyState title={t('renewal.noMembers')} description={t('renewal.noMembersDesc')} />
+      <PageEmptyState title={t('renewal.noMembers')} description={t('renewal.noMembersDesc')} />
     )
   } else {
     memberListContent = (
@@ -300,7 +298,7 @@ function SelectMemberStep({
   return (
     <div className="space-y-4">
       {/* Search + filter chips */}
-      <StaffSearchToolbar
+      <SearchToolbar
         value={search}
         onChange={setSearch}
         onSearch={applySearch}
@@ -389,7 +387,7 @@ function ReviewSubscriptionStep({
   if (loading) {
     return (
       <div className="space-y-4">
-        <StaffSkeleton rows={3} />
+        <PageSkeleton rows={3} />
       </div>
     )
   }
@@ -410,7 +408,7 @@ function ReviewSubscriptionStep({
         <MemberStatusBadge status={member.status} />
       </div>
 
-      {error && <StaffErrorState message={error} />}
+      {error && <PageErrorState message={error} />}
 
       {noRenewable && !error && (
         <div className="rogym-card rogym-card--compact p-6 text-center space-y-4">
@@ -544,12 +542,12 @@ function SelectPackageStep({
 
   let packagesContent: React.ReactNode
   if (loading) {
-    packagesContent = <StaffSkeleton rows={3} />
+    packagesContent = <PageSkeleton rows={3} />
   } else if (error) {
-    packagesContent = <StaffErrorState message={error} />
+    packagesContent = <PageErrorState message={error} />
   } else if (packages.length === 0) {
     packagesContent = (
-      <StaffEmptyState title={t('renewal.noPackages')} description={t('renewal.noPackagesDesc')} />
+      <PageEmptyState title={t('renewal.noPackages')} description={t('renewal.noPackagesDesc')} />
     )
   } else {
     packagesContent = (
@@ -663,12 +661,12 @@ function SelectTrainerStep({
 
   let trainersContent: React.ReactNode
   if (loading) {
-    trainersContent = <StaffSkeleton rows={4} />
+    trainersContent = <PageSkeleton rows={4} />
   } else if (error) {
-    trainersContent = <StaffErrorState message={error} />
+    trainersContent = <PageErrorState message={error} />
   } else if (trainers.length === 0) {
     trainersContent = (
-      <StaffEmptyState title={t('renewal.noPt')} description={t('renewal.noPtDesc')} />
+      <PageEmptyState title={t('renewal.noPt')} description={t('renewal.noPtDesc')} />
     )
   } else {
     trainersContent = (
@@ -889,7 +887,7 @@ function PaymentStep({
         )}
       </div>
 
-      {error && <StaffErrorState message={error} />}
+      {error && <PageErrorState message={error} />}
 
       <div className="flex justify-between">
         <Button
@@ -1034,8 +1032,8 @@ export default function RenewalPage() {
   }
 
   return (
-    <StaffPage>
-      <StaffPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('renewal.eyebrow')}
         title={t('renewal.title')}
         description={t('renewal.description')}
@@ -1096,6 +1094,6 @@ export default function RenewalPage() {
           onReset={reset}
         />
       )}
-    </StaffPage>
+    </Page>
   )
 }

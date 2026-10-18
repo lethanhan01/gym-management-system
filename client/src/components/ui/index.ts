@@ -357,6 +357,12 @@ export {
   type IconSize,
   type IconTone,
 } from './Icon'
+export {
+  LineIcon,
+  type LineIconProps,
+  type LineIconSize,
+  type LineIconTone,
+} from './LineIcon'
 
 // Security & Data Optimization
 export { SanitizedHTML, type SanitizedHTMLProps } from './SanitizedHTML'

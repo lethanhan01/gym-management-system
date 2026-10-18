@@ -53,8 +53,6 @@
 - **Toast & Error**: Dùng `@/lib/toast` (Sonner), parse lỗi từ `@/lib/api-error`. Tuyệt đối cấm `console.log`.
 - **LINE LIFF & Mobile**: Touch target tối thiểu **$44 \times 44\text{px}$** (`min-h-[44px]`).
 
----
-
 ## 5. Tiêu Chuẩn Kiểm Thử & Kiểm Soát Chất Lượng
 
 - Vitest 2.1: Ưu tiên `getByRole` có accessible name. Cấm lạm dụng `getByTestId`.
@@ -66,4 +64,14 @@
   npm --prefix client test
   ```
 
+---
+
+## 6. Quy Chuẩn Tài Liệu Markdown & Biểu Đồ Mermaid
+
+- **CẤM TUYỆT ĐỐI đường dẫn tuyệt đối**: Không dùng `file:///...`, `c:/...`, `C:\...` trong bất kỳ file tài liệu `.md` nào. Bắt buộc dùng đường dẫn tương đối (Relative Paths) tính từ vị trí tệp hiện tại (ví dụ: `ui/Button.tsx`).
+- **Đồng bộ nhãn và liên kết**: Nhãn hiển thị phải đồng bộ với đích trỏ (ví dụ: nhãn `ui/SubmitButton.tsx` trỏ tới `ui/SubmitButton.tsx`).
+- **Mermaid Syntax Safety**: Bọc nhãn node có chứa ngoặc đơn trong `["..."]` và nhãn cạnh `|...|` trong `|"..."|` để triệt tiêu lỗi `got 'PS'`.
+- Tham chiếu chi tiết: [`.agents/rules/markdown-standards.md`](../.agents/rules/markdown-standards.md).
+
 > Tra cứu cẩm nang hướng dẫn đầy đủ qua skill `rogym-frontend-conventions` hoặc tài liệu [`client/FRONTEND_CONVENTIONS.md`](./FRONTEND_CONVENTIONS.md).
+

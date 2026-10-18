@@ -1,9 +1,9 @@
-import { ConfirmDialog } from '@/components/ui'
 import {
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
+  ConfirmDialog,
+  Page,
+  PageHeader,
+  PageSkeleton,
+} from '@/components/ui'
 import { useTrainerProfileForm } from './profile/useTrainerProfileForm'
 import { TrainerMainCard } from './profile/TrainerMainCard'
 import { TrainerPreviewCard } from './profile/TrainerPreviewCard'
@@ -14,15 +14,15 @@ export default function TrainerProfilePage() {
   const { t, loading, profile, user } = form
 
   return (
-    <TrainerPage>
-      <TrainerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('profile.eyebrow')}
         title={t('profile.title')}
         description={t('profile.description')}
       />
 
       {loading ? (
-        <TrainerSkeleton rows={6} />
+        <PageSkeleton rows={6} />
       ) : (
         <div className="grid gap-6 xl:grid-cols-12">
           {/* CỘT TRÁI (7 cols): Card Hồ sơ Huấn luyện viên */}
@@ -95,6 +95,6 @@ export default function TrainerProfilePage() {
         description={t('profile.avatar.removeConfirmDesc')}
         loading={form.avatarRemoving}
       />
-    </TrainerPage>
+    </Page>
   )
 }
