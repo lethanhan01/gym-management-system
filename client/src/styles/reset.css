@@ -9,9 +9,9 @@
   html {
     min-width: 320px;
     scroll-behavior: smooth;
-    background: var(--rogym-bg-base);
-    color: var(--rogym-text-primary);
-    font-family: var(--rogym-font-body);
+    background: var(--color-surface-base);
+    color: var(--color-fg-primary);
+    font-family: var(--font-body);
   }
 
   body {
@@ -19,9 +19,9 @@
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
-    background: var(--rogym-bg-base);
-    color: var(--rogym-text-primary);
-    font-family: var(--rogym-font-body);
+    background: var(--color-surface-base);
+    color: var(--color-fg-primary);
+    font-family: var(--font-body);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

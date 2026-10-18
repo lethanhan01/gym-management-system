@@ -13,7 +13,6 @@ import {
 } from './input-utils'
 
 export type { InputSize } from './input-utils'
-export { inputVariants, normalizeInputSize, getInputClasses } from './input-utils'
 
 export interface BaseInputProps {
   leftIcon?: ReactNode
@@ -34,6 +33,82 @@ export interface BaseInputProps {
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>,
     BaseInputProps {}
+
+function resolveInputType(type: string, isPasswordType: boolean, showPassword: boolean): string {
+  if (!isPasswordType) {
+    return type
+  }
+  return showPassword ? 'text' : 'password'
+}
+
+interface InputTrailingAdornmentProps {
+  loading?: boolean
+  isPasswordType?: boolean
+  showPassword?: boolean
+  onTogglePassword?: () => void
+  showClearButton?: boolean
+  onClear?: () => void
+  effectiveRightIcon?: ReactNode
+}
+
+function InputTrailingAdornment({
+  loading,
+  isPasswordType,
+  showPassword,
+  onTogglePassword,
+  showClearButton,
+  onClear,
+  effectiveRightIcon,
+}: Readonly<InputTrailingAdornmentProps>) {
+  if (loading) {
+    return (
+      <div
+        className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
+        aria-hidden="true"
+      >
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+      </div>
+    )
+  }
+
+  if (isPasswordType) {
+    return (
+      <button
+        type="button"
+        tabIndex={-1}
+        onClick={onTogglePassword}
+        className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
+        aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+      >
+        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    )
+  }
+
+  if (showClearButton) {
+    return (
+      <button
+        type="button"
+        tabIndex={-1}
+        onClick={onClear}
+        className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
+        aria-label="Xóa nội dung"
+      >
+        <X size={15} />
+      </button>
+    )
+  }
+
+  if (effectiveRightIcon) {
+    return (
+      <div className="absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0">
+        {effectiveRightIcon}
+      </div>
+    )
+  }
+
+  return null
+}
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
@@ -81,12 +156,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const effectiveLeftIcon = leftIcon ?? leadingIcon
     const effectiveRightIcon = rightIcon ?? trailingIcon
-    const isPasswordType = type === 'password' && showPasswordToggle
-    const actualType = isPasswordType
-      ? showPassword
-        ? 'text'
-        : 'password'
-      : type
+    const isPasswordType = Boolean(type === 'password' && showPasswordToggle)
+    const actualType = resolveInputType(type, isPasswordType, showPassword)
     const hasValue = value !== undefined && value !== ''
     const showClearButton = clearable && hasValue && !resolvedDisabled && !loading
     const hasRightContent =
@@ -133,40 +204,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
 
-        {loading ? (
-          <div
-            className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
-            aria-hidden="true"
-          >
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-          </div>
-        ) : isPasswordType ? (
-          <button
-            type="button"
-            tabIndex={-1}
-            onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
-            aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-          >
-            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-          </button>
-        ) : showClearButton ? (
-          <button
-            type="button"
-            tabIndex={-1}
-            onClick={onClear}
-            className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
-            aria-label="Xóa nội dung"
-          >
-            <X size={15} />
-          </button>
-        ) : effectiveRightIcon ? (
-          <div
-            className="absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
-          >
-            {effectiveRightIcon}
-          </div>
-        ) : null}
+        <InputTrailingAdornment
+          loading={loading}
+          isPasswordType={isPasswordType}
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((prev) => !prev)}
+          showClearButton={showClearButton}
+          onClear={onClear}
+          effectiveRightIcon={effectiveRightIcon}
+        />
       </div>
     )
   }
