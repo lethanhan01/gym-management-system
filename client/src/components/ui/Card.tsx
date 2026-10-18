@@ -157,4 +157,3 @@ export {
   type CardHeadingTag,
   type CardAspectRatio,
 } from './card-subcomponents'
-export { cardVariants } from './card-utils'

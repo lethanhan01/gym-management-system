@@ -9,6 +9,7 @@ import {
   PageSkeleton,
   Separator,
   StatCard,
+  Badge,
 } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, CheckCircle, CheckCircle2, Clock3, Play, Plus, Users } from 'lucide-react'
@@ -16,7 +17,6 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, formatTime, todayInput } from '@/lib/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
-import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 import { toast } from '@/lib/toast'
 
@@ -79,7 +79,7 @@ const TodaySessionRow = memo(function TodaySessionRow({
           {session.memberName}
         </p>
         <span className="shrink-0">
-          <SessionStatusBadge status={session.status} />
+          <Badge status={session.status} domain="session" />
         </span>
       </div>
 
@@ -164,7 +164,7 @@ const UpcomingSessionButton = memo(function UpcomingSessionButton({
           {session.roomName ? ` · ${session.roomName}` : ''}
         </div>
       </div>
-      <SessionStatusBadge status={session.status} />
+      <Badge status={session.status} domain="session" />
     </Button>
   )
 })

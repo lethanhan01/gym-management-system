@@ -186,8 +186,7 @@ body,
   }
 
   .rogym-input:focus,
-  .rogym-input:focus-visible {
-    outline: none;
+  .rogym-input:focus-visible { outline: none;
     border-color: var(--color-line-accent-hover);
     background: var(--color-action-accent-soft);
     box-shadow: 0 0 0 3px var(--color-line-accent-subtle);

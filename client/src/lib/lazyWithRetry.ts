@@ -1,3 +1,4 @@
+// rogym-convention-exempt: NO_TS_ANY [React.lazy internal generic constraint requires ComponentType<any>]
 import { lazy, ComponentType, LazyExoticComponent } from 'react'
 
 /**

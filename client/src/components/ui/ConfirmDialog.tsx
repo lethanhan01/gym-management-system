@@ -12,7 +12,7 @@ export interface ConfirmDialogProps {
   description: ReactNode
   confirmLabel?: string
   cancelLabel?: string
-  variant?: 'danger' | 'primary'
+  variant?: 'danger' | 'primary' | 'warning'
   loading?: boolean
   icon?: ReactNode
 }
@@ -31,12 +31,17 @@ export function ConfirmDialog({
 }: Readonly<ConfirmDialogProps>) {
   const { t } = useTranslation('common')
   const isDanger = variant === 'danger'
+  const isWarning = variant === 'warning'
 
   const effectiveConfirmLabel = confirmLabel ?? (isDanger ? t('button.delete', 'Xác nhận') : t('button.confirm', 'Xác nhận'))
   const effectiveCancelLabel = cancelLabel ?? t('button.cancel', 'Hủy')
 
   const defaultIcon = isDanger ? (
     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-status-danger-bg text-status-danger-fg">
+      <AlertTriangle size={24} />
+    </div>
+  ) : isWarning ? (
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-status-warning-bg text-status-warning-fg">
       <AlertTriangle size={24} />
     </div>
   ) : (
@@ -58,6 +63,11 @@ export function ConfirmDialog({
           </Button>
           <Button
             variant={isDanger ? 'danger' : 'primary'}
+            className={
+              isWarning
+                ? 'bg-status-warning-solid text-status-warning-on-solid hover:opacity-90 border-transparent shadow-xs'
+                : undefined
+            }
             loading={loading}
             onClick={onConfirm}
           >

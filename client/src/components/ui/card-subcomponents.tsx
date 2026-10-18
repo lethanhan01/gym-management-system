@@ -8,7 +8,6 @@ export type {
   CardSkeletonProps,
 } from './card-addons'
 export {
-  ASPECT_CLASSES,
   CardMedia,
   CardRibbon,
   CardSkeleton,

@@ -51,7 +51,6 @@ export default function WorkoutPlansPage() {
   const { t } = useTranslation('trainer')
   const navigate = useNavigate()
   const { data: plansData, isLoading: loading, error: queryError, refetch: reload } = useTrainerPlansQuery()
-  const data = plansData ?? []
   const error = queryError ? getApiError(queryError, 'Không thể tải kế hoạch tập.') : null
   const { data: studentsResponse } = useTrainerStudentsQuery({ pageSize: 100 })
   const students = studentsResponse?.data ?? []
@@ -76,12 +75,12 @@ export default function WorkoutPlansPage() {
 
   const plans = useMemo(() => {
     const query = search.trim().toLocaleLowerCase('vi')
-    return data.filter(
+    return (plansData ?? []).filter(
       (plan) =>
         (!status || plan.status === status) &&
         (!query || plan.name.toLocaleLowerCase('vi').includes(query))
     )
-  }, [data, search, status])
+  }, [plansData, search, status])
 
   async function createPlan(event: FormEvent) {
     event.preventDefault()

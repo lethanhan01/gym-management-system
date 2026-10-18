@@ -1,31 +1,49 @@
 import { forwardRef } from 'react'
-import { statusLabel, statusTone } from '@/lib/status'
 import type { Tone, Emphasis, Size } from '@/lib/variants'
+import type { StatusDomain } from '@/lib/status'
 import { Badge, type BadgeProps } from './Badge'
 
 export interface StatusBadgeProps extends Omit<BadgeProps, 'tone' | 'children'> {
   status?: string | null
+  domain?: StatusDomain
   tone?: Tone
   emphasis?: Emphasis
   label?: string
   size?: Size
+  dot?: boolean
+  pulse?: boolean
 }
 
 export const StatusBadge = forwardRef<HTMLSpanElement, StatusBadgeProps>(
-  ({ status, tone, emphasis, label, size = 'md', className, ...props }, ref) => {
-    const effectiveTone = tone ?? statusTone(status)
-    const effectiveLabel = label ?? statusLabel(status)
-
+  (
+    {
+      status,
+      domain = 'general',
+      tone,
+      emphasis,
+      label,
+      size = 'md',
+      dot,
+      pulse,
+      className,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <Badge
         ref={ref}
-        tone={effectiveTone}
+        status={status}
+        domain={domain}
+        tone={tone}
         emphasis={emphasis}
         size={size}
+        dot={dot}
+        pulse={pulse}
         className={className}
         {...props}
       >
-        {effectiveLabel}
+        {label}
       </Badge>
     )
   }

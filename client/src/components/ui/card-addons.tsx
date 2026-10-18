@@ -1,10 +1,11 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import type { Tone } from '@/lib/variants'
+import { type CardAspectRatio, ASPECT_CLASSES } from './card-utils'
+
+export type { CardAspectRatio }
 
 /* ── Card Media ──────────────────────────────────────────────── */
-
-export type CardAspectRatio = '16/9' | '6/4' | '4/3' | '1/1' | '21/9' | 'auto'
 
 export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
   src?: string
@@ -24,15 +25,6 @@ const OBJECT_FIT_CLASSES: Record<'cover' | 'contain' | 'fill' | 'scale-down' | '
   fill: 'object-fill',
   'scale-down': 'object-scale-down',
   none: 'object-none',
-}
-
-export const ASPECT_CLASSES: Record<CardAspectRatio, string> = {
-  '16/9': 'aspect-[16/9]',
-  '6/4': 'aspect-[6/4]',
-  '4/3': 'aspect-[4/3]',
-  '1/1': 'aspect-square',
-  '21/9': 'aspect-[21/9]',
-  auto: 'aspect-auto',
 }
 
 function renderCardMediaOverlay(overlay?: boolean | 'dark' | 'gradient') {

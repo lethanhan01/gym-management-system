@@ -15,8 +15,7 @@ import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Select, Textarea } from '@/components/ui'
-import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
+import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Select, Textarea, Badge } from '@/components/ui'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
 type SessionStatusTarget = 'in_progress' | 'completed' | null
@@ -487,7 +486,7 @@ function resolveModalParts(p: ResolveModalPartsParams) {
     title: (
       <span className="flex flex-wrap items-center gap-2">
         {p.session.memberName}
-        <SessionStatusBadge status={p.session.status} />
+        <Badge status={p.session.status} domain="session" />
       </span>
     ),
     body: <SessionViewBody session={p.session} error={p.error} />,

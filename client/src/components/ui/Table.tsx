@@ -1,24 +1,8 @@
 import { forwardRef, type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes } from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
+import { tableVariants, type TableVariantsProps } from './table-utils'
 
-export const tableVariants = cva(
-  'w-full caption-bottom border-collapse text-left text-sm',
-  {
-    variants: {
-      variant: {
-        default: '',
-        striped: '[&_tbody_tr:nth-child(even)]:bg-surface-sunken/40',
-        compact: '[&_th]:py-2.5 [&_th]:px-3 [&_td]:py-2.5 [&_td]:px-3 text-xs',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  }
-)
-
-export type TableVariantsProps = VariantProps<typeof tableVariants>
+export type { TableVariantsProps }
 
 export interface TableContainerProps extends HTMLAttributes<HTMLDivElement> {
   bordered?: boolean
@@ -45,7 +29,7 @@ TableContainer.displayName = 'TableContainer'
 
 export interface TableProps
   extends HTMLAttributes<HTMLTableElement>,
-    VariantProps<typeof tableVariants> {
+    TableVariantsProps {
   containerBordered?: boolean
 }
 

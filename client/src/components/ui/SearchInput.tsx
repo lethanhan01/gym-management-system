@@ -1,6 +1,7 @@
 import {
   forwardRef,
   type ReactNode,
+  startTransition,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -93,23 +94,37 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       const next = e.target.value
       setLocalValue(next)
       if (timerRef.current) clearTimeout(timerRef.current)
+      if (debounceMs <= 0) {
+        onChange(next)
+        startTransition(() => {
+          onSearch?.(next)
+        })
+        return
+      }
       timerRef.current = setTimeout(() => {
         onChange(next)
-        onSearch?.(next)
+        startTransition(() => {
+          onSearch?.(next)
+        })
       }, debounceMs)
     }
 
     const handleClear = () => {
       setLocalValue('')
+      if (timerRef.current) clearTimeout(timerRef.current)
       onChange('')
-      onSearch?.('')
+      startTransition(() => {
+        onSearch?.('')
+      })
     }
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === 'Enter') {
         if (timerRef.current) clearTimeout(timerRef.current)
         onChange(localValue)
-        onSearch?.(localValue)
+        startTransition(() => {
+          onSearch?.(localValue)
+        })
       } else if (e.key === 'Escape' && localValue) {
         handleClear()
       }
@@ -119,7 +134,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     if (loading) {
       trailingAdornment = (
         <div
-          className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
+          className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-muted shrink-0"
           aria-hidden="true"
         >
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -132,7 +147,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           tabIndex={-1}
           onClick={handleClear}
           disabled={disabled}
-          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
+          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
           aria-label={t('search.clear')}
         >
           <X size={CLEAR_ICON_SIZE[effectiveSize]} />

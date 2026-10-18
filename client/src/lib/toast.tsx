@@ -90,8 +90,8 @@ function customToast(message: React.ReactNode, tone: NotificationTone, options?:
         }
         onClose={() => {
           if (options?.onDismiss) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            options.onDismiss(t as any)
+            const onDismissFn = options.onDismiss as unknown as (id: string | number) => void
+            onDismissFn(t)
           }
           sonnerToast.dismiss(t)
         }}

@@ -29,8 +29,6 @@ import {
   TableCell,
   TableContainer,
 } from '@/components/ui'
-import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
-import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'
 
 type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
 type WizardStep =
@@ -205,7 +203,7 @@ function SelectMemberStep({
                   </TableCell>
                   <TableCell className="px-5 py-4 min-w-0">
                     {m.activeSubscription ? (
-                      <SubscriptionStatusBadge status={m.activeSubscription.status} />
+                      <Badge status={m.activeSubscription.status} domain="subscription" />
                     ) : (
                       <Badge tone="neutral">
                         {t('renewal.noPackageBadge')}
@@ -246,8 +244,9 @@ function SelectMemberStep({
                     <div className="text-xs text-fg-dim">{m.memberCode}</div>
                   </div>
                 </div>
-                <SubscriptionStatusBadge
+                <Badge
                   status={m.activeSubscription?.status}
+                  domain="subscription"
                   className="shrink-0"
                 />
               </div>
@@ -405,7 +404,7 @@ function ReviewSubscriptionStep({
             {member.memberCode} · {member.email}
           </div>
         </div>
-        <MemberStatusBadge status={member.status} />
+        <Badge status={member.status} domain="member" />
       </div>
 
       {error && <PageErrorState message={error} />}
@@ -430,7 +429,7 @@ function ReviewSubscriptionStep({
             <InfoPair label={t('renewal.subName')} value={subscription.packageName ?? '—'} />
             <InfoPair
               label={t('renewal.subStatus')}
-              value={<SubscriptionStatusBadge status={subscription.status} />}
+              value={<Badge status={subscription.status} domain="subscription" />}
             />
             <InfoPair label={t('renewal.subStart')} value={formatDate(subscription.startDate)} />
             <InfoPair label={t('renewal.subEnd')} value={formatDate(subscription.endDate)} />

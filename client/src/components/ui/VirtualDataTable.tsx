@@ -134,3 +134,5 @@ export function VirtualDataTable<T>({
 }
 
 VirtualDataTable.displayName = 'VirtualDataTable'
+
+export default VirtualDataTable

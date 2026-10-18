@@ -20,7 +20,6 @@ export type {
   BaseButtonProps,
   ButtonVariantsProps,
 } from './button-utils'
-export { buttonVariants, normalizeButtonVariant, normalizeButtonSize, getButtonClasses } from './button-utils'
 
 interface ButtonContentProps extends BaseButtonProps {
   children?: ReactNode

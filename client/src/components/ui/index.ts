@@ -19,7 +19,6 @@ export {
   ButtonLink,
   ButtonAnchor,
   ButtonContent,
-  buttonVariants,
   type ButtonVariant,
   type ButtonSize,
   type ModernButtonVariant,
@@ -29,7 +28,12 @@ export {
   type ButtonLinkProps,
   type ButtonAnchorProps,
 } from './Button'
-export { getButtonClasses, normalizeButtonSize, normalizeButtonVariant } from './button-utils'
+export {
+  buttonVariants,
+  getButtonClasses,
+  normalizeButtonSize,
+  normalizeButtonVariant,
+} from './button-utils'
 export { SubmitButton, type SubmitButtonProps } from './SubmitButton'
 export { BackButton, type BackButtonProps } from './BackButton'
 
@@ -105,13 +109,13 @@ export {
 export { FilterBar, type FilterBarProps, type FilterChipItem } from './FilterBar'
 export {
   Chip,
-  chipVariants,
   type ChipProps,
   type ChipTone,
   type ChipEmphasis,
   type ChipSize,
   type ChipVariantProps,
 } from './Chip'
+export { chipVariants } from './chip-utils'
 export { TagInput, type TagInputProps } from './TagInput'
 
 // Overlays, Menus & Dialogs (Radix UI Primitives)
@@ -199,6 +203,7 @@ export {
   type CardRibbonProps,
   type CardSkeletonProps,
 } from './Card'
+export { cardVariants, resolveTabIndex } from './card-utils'
 export { StatCard, type StatCardProps } from './StatCard'
 export {
   Table,
@@ -211,11 +216,11 @@ export {
   TableCell,
   TableCaption,
   TableEmpty,
-  tableVariants,
   type TableProps,
   type TableContainerProps,
   type TableVariantsProps,
 } from './Table'
+export { tableVariants } from './table-utils'
 export {
   ResponsiveTable,
   type ColumnDef,
@@ -224,13 +229,27 @@ export {
 export { Pagination, type PaginationProps } from './Pagination'
 export {
   Badge,
+  BadgeDot,
+  BadgeIcon,
+  BadgeText,
   type BadgeTone,
   type BadgeEmphasis,
   type BadgeSize,
+  type BadgeShapeVariant,
+  type StatusDomain,
   type BaseBadgeProps,
   type BadgeProps,
+  type BadgeDotProps,
+  type BadgeIconProps,
+  type BadgeTextProps,
 } from './Badge'
-export { getBadgeClasses, badgeVariants, type BadgeVariantProps } from './badge-utils'
+export {
+  getBadgeClasses,
+  badgeVariants,
+  TONE_DOT_CLASSES,
+  type BadgeVariantProps,
+  type BadgeShapeVariant as BadgeShape,
+} from './badge-utils'
 export {
   StatusBadge,
   type StatusBadgeProps,
@@ -328,21 +347,23 @@ export {
   Alert,
   AlertTitle,
   AlertDescription,
-  alertVariants,
   type AlertProps,
   type AlertTone,
   type AlertEmphasis,
   type AlertVariantProps,
 } from './Alert'
+export { alertVariants } from './alert-utils'
 export {
   ProgressBar,
-  progressBarTrackVariants,
-  progressBarIndicatorVariants,
   type ProgressBarProps,
   type ProgressBarTone,
   type ProgressBarSize,
   type ProgressBarVariantProps,
 } from './ProgressBar'
+export {
+  progressBarTrackVariants,
+  progressBarIndicatorVariants,
+} from './progress-bar-utils'
 export {
   Skeleton,
   SkeletonText,

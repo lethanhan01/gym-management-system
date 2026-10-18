@@ -55,8 +55,12 @@ export const BreadcrumbLink = React.forwardRef<
 
   if (to) {
     return (
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      <Link ref={ref} to={to} className={linkClasses} {...(props as any)}>
+      <Link
+        ref={ref}
+        to={to}
+        className={linkClasses}
+        {...(props as Omit<React.ComponentPropsWithoutRef<typeof Link>, 'to'>)}
+      >
         {children}
       </Link>
     )

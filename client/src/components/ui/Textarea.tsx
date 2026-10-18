@@ -2,8 +2,6 @@ import { forwardRef, type TextareaHTMLAttributes } from 'react'
 import { useFormField } from './form-field-context'
 import { getTextareaClasses } from './textarea-utils'
 
-export { textareaVariants, getTextareaClasses } from './textarea-utils'
-
 export interface BaseTextareaProps {
   error?: boolean | string
   fullWidth?: boolean

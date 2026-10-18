@@ -1,73 +1,85 @@
 # RoGym Design System & Components Architecture (README)
 
 > **Tiêu chuẩn Kỹ thuật Frontend Doanh nghiệp RoGym (client/src/components/)**  
-> *Phiên bản:* 2.0.0 (Strict Enterprise Standard)  
+> *Phiên bản:* 2.2.0 (Strict Enterprise, Maximum Internal Reusability & Refactoring Blueprint)  
 > *Cập nhật lần cuối:* 2026-10-18  
-> *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi tạo mới, chỉnh sửa, hoặc tái cấu trúc giao diện trong RoGym Management System.
+> *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi tạo mới, chỉnh sửa, hoặc tái cấu trúc giao diện trong RoGym Management System. Phục vụ chuyên biệt cho hai phân hệ cốt lõi: UI Primitives ([`ui/`](ui/index.ts)) và Application Composites ([`shared/`](shared/)).
 
 ---
 
 ## MỤC LỤC TỔNG QUAN
 
-1. [Chương 1: Kiến Trúc Thư Viện Component & Tháp Ngữ Nghĩa APG](#chương-1-kiến-trúc-thư-viện-component--tháp-ngữ-nghĩa-apg)
-2. [Chương 2: Bản Đồ Cấu Trúc Thư Mục & Kỷ Luật Import Tuyệt Đối](#chương-2-bản-đồ-cấu-trúc-thư-mục--kỷ-luật-import-tuyệt-đối)
-3. [Chương 3: Cây Quyết Định Chọn Component (6 Decision Trees)](#chương-3-cây-quyết-định-chọn-component-6-decision-trees)
-4. [Chương 4: Catalog Toàn Diện 100% UI Primitives (`ui/`)](#chương-4-catalog-toàn-diện-100-ui-primitives-ui)
-   - [4.1 Buttons & Actions](#41-buttons--actions)
-   - [4.2 Form Controls & Inputs](#42-form-controls--inputs)
-   - [4.3 Filter & Search Controls](#43-filter--search-controls)
-   - [4.4 Overlays, Modals & Dialogs](#44-overlays-modals--dialogs)
-   - [4.5 Data Display, Cards & Badges](#45-data-display-cards--badges)
-   - [4.6 Tables & Lists](#46-tables--lists)
-   - [4.7 Navigation & Page Layout Structure](#47-navigation--page-layout-structure)
-   - [4.8 Feedback, Loaders & States](#48-feedback-loaders--states)
-   - [4.9 Security & Performance Primitives](#49-security--performance-primitives)
-5. [Chương 5: Catalog Shared Composites & Domain Shells (`shared/`)](#chương-5-catalog-shared-composites--domain-shells-shared)
-6. [Chương 6: Kỷ Luật Thép Chống Trùng Lặp & Nghiêm Cấm Facades](#chương-6-kỷ-luật-thép-chống-trùng-lặp--nghiêm-cấm-facades)
-7. [Chương 7: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-7-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
+1. [Chương 1: Kiến Trúc Thư Viện Component & Tháp Tái Sử Dụng Nội Bộ 3 Cấp](#chương-1-kiến-trúc-thư-viện-component--tháp-tái-sử-dụng-nội-bộ-3-cấp)
+2. [Chương 2: Bản Đồ Cấu Trúc Thư Mục & Kỷ Luật Import Chống Vòng Lặp](#chương-2-bản-đồ-cấu-trúc-thư-mục--kỷ-luật-import-chống-vòng-lặp)
+3. [Chương 3: Quy Chuẩn Vercel Composition Patterns & Hiệu Năng](#chương-3-quy-chuẩn-vercel-composition-patterns--hiệu-năng)
+   - [3.1 Compound Components thay thế Boolean Props Proliferation](#31-compound-components-thay-thế-boolean-props-proliferation)
+   - [3.2 Explicit CVA Variants thay thế Boolean Modes](#32-explicit-cva-variants-thay-thế-boolean-modes)
+   - [3.3 Heavy Primitives & Kỷ Luật Bundle Size / Lazy Loading](#33-heavy-primitives--kỷ-luật-bundle-size--lazy-loading)
+   - [3.4 Tách Biệt State Nội Bộ & Context Decoupling](#34-tách-biệt-state-nội-bộ--context-decoupling)
+   - [3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals](#35-tối-ưu-re-render--ngăn-chặn-suy-giảm-web-vitals)
+4. [Chương 4: Cẩm Nang & Lộ Trình Refactor Tái Cấu Trúc Toàn Diện](#chương-4-cẩm-nang--lộ-trình-refactor-tái-cấu-trúc-toàn-diện)
+   - [4.1 Bảng Nhận Diện 6 Anti-Patterns & Code Smells](#41-bảng-nhận-diện-6-anti-patterns--code-smells)
+   - [4.2 Bốn Công Thức Chuyển Đổi Refactoring Chuẩn Vercel](#42-bốn-công-thức-chuyển-đổi-refactoring-chuẩn-vercel)
+   - [4.3 Ma Trận Lộ Trình Refactor 3 Giai Đoạn](#43-ma-trận-lộ-trình-refactor-3-giai-đoạn)
+5. [Chương 5: Cây Quyết Định Chọn Component (6 Decision Trees)](#chương-5-cây-quyết-định-chọn-component-6-decision-trees)
+6. [Chương 6: Catalog Toàn Diện 100% UI Primitives (`ui/`)](#chương-6-catalog-toàn-diện-100-ui-primitives-ui)
+   - [6.1 Buttons & Actions](#61-buttons--actions)
+   - [6.2 Form Controls & Inputs](#62-form-controls--inputs)
+   - [6.3 Filter & Search Controls](#63-filter--search-controls)
+   - [6.4 Overlays, Modals & Dialogs](#64-overlays-modals--dialogs)
+   - [6.5 Data Display, Cards, Badges & Separator](#65-data-display-cards-badges--separator)
+   - [6.6 Tables & Lists](#66-tables--lists)
+   - [6.7 Navigation, Accordion & Layout Controls](#67-navigation-accordion--layout-controls)
+   - [6.8 Feedback, Loaders & Progress States](#68-feedback-loaders--progress-states)
+   - [6.9 Security & Data Optimization](#69-security--data-optimization)
+   - [6.10 Icons & Graphics](#610-icons--graphics)
+7. [Chương 7: Catalog Shared Composites & Application Shells (`shared/`)](#chương-7-catalog-shared-composites--application-shells-shared)
+8. [Chương 8: Kỷ Luật Thép Chống Trùng Lặp & Nghiêm Cấm Facades](#chương-8-kỷ-luật-thép-chống-trùng-lặp--nghiêm-cấm-facades)
+9. [Chương 9: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-9-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
 
 ---
 
-## CHƯƠNG 1: KIẾN TRÚC THƯ VIỆN COMPONENT & THÁP NGỮ NGHĨA APG
+## CHƯƠNG 1: KIẾN TRÚC THƯ VIỆN COMPONENT & THÁP TÁI SỬ DỤNG NỘI BỘ 3 CẤP
 
-Hệ thống thành phần giao diện RoGym được xây dựng trên nền tảng **Design System 2 lớp (Two-Layer Token System)** và tuân thủ tuyệt đối chuẩn tiếp cận **W3C WAI-ARIA Authoring Practices Guide (APG)**.
+Hệ thống thành phần giao diện RoGym được xây dựng trên nền tảng **Design System 2 lớp (Two-Layer Token System)**, tuân thủ chuẩn tiếp cận **W3C WAI-ARIA Authoring Practices Guide (APG)** và áp dụng triệt để mô hình **Tái sử dụng nội bộ tối đa (Maximum Internal Composition & Reusability)**.
 
 ```mermaid
 graph TD
-    subgraph "Design System Architecture"
-        Primitives["Level 1: UI Primitives (@/components/ui)<br/>- 100% Semantic Tokens (bg-surface-*, text-fg-*, border-line-*)<br/>- Radix UI Headless Accessible Primitives<br/>- CVA Multi-Axis Variants<br/>- ZERO Domain Logic & ZERO Data Fetching"]
-        Composites["Level 2: Shared Composites (@/components/shared)<br/>- Application Layout Shells (PageShell, Topbar, Sidebar)<br/>- Multi-Domain Widgets (NotificationBell, SessionStatusBadge)<br/>- Global Guards (SubscriptionRequired, ErrorBoundary)"]
-        FeatureComponents["Level 3: Domain Features (@/components/{role})<br/>- trainer/StudentCombobox, profile/ProfileInfoRow<br/>- Chat, Workout, Attendance Specific Widgets"]
-        Pages["Level 4: Views & Pages (@/pages/{role}/*)<br/>- Routing, TanStack Query, Zustand, Forms, Tables"]
+    subgraph "Internal Reusability & Composition Hierarchy"
+        L1["Cấp 1: Atomic UI Primitives (@/components/ui)<br/>- Button, Input, Badge, Icon, Avatar, Skeleton, Separator<br/>- Radix UI Headless Accessible Primitives<br/>- 100% Semantic Tokens, Zero Business Logic"]
+        L2["Cấp 2: Molecular & Compound Primitives (@/components/ui)<br/>- SearchToolbar, FilterBar, ConfirmDialog, ResponsiveTable<br/>- Accordion, Card, Tabs, Modal, ThemeSegmentedControl<br/>- TÁI SỬ DỤNG các Primitives Cấp 1 qua relative import"]
+        L3["Cấp 3: Application Shells & Composites (@/components/shared)<br/>- Sidebar, Topbar, BottomNav, NotificationBell, NotificationUI<br/>- ProtectedRoute, SubscriptionRequired, ErrorBoundary<br/>- TÁI SỬ DỤNG Primitives Cấp 1, Cấp 2 và tái sử dụng lẫn nhau"]
+        L4["Tầng Tiêu Thụ: Pages & Domain Features (@/pages/**, @/components/{domain})<br/>- Views, Routing, TanStack Query, Zustand, Forms, Tables"]
     end
-    Primitives --> Composites
-    Primitives --> FeatureComponents
-    Composites --> Pages
-    FeatureComponents --> Pages
-    Primitives --> Pages
+    L1 -->|"Tái sử dụng nội bộ (Relative Import)"| L2
+    L1 -->|"Import từ @/components/ui"| L3
+    L2 -->|"Import từ @/components/ui"| L3
+    L3 -->|"Lắp ráp Application Shell"| L4
+    L2 -->|"Dựng màn hình nghiệp vụ"| L4
+    L1 -->|"Dựng tương tác nguyên tử"| L4
 ```
 
-### 1.1 Ranh Giới Ngữ Nghĩa Bắt Buộc (Semantic Primitive Boundary)
-1. **`client/src/components/ui/` (Design System Primitives)**:
-   - Đóng vai trò là các viên gạch nguyên tử (Atomic Primitives).
-   - **Tuyệt đối không chứa:** Business logic, query keys, API calls, role-based conditions (`if (role === 'owner')`), hoặc Zustand store hooks của nghiệp vụ.
-   - **Tất cả màu sắc & styling:** BẮT BUỘC sử dụng 100% Semantic Tokens (Tailwind utility classes: `bg-action-primary`, `bg-surface-card`, `text-fg-primary`, `text-fg-secondary`, `border-line-subtle`, hoặc CSS Variables cấp ngữ nghĩa `var(--color-...)`, `var(--rogym-...)`). TUYỆT ĐỐI CẤM sử dụng trực tiếp Primitive Tokens (`--primitive-...`), CẤM dùng mã HEX thô (`#...`), và CẤM các class màu tùy tiện ngoài hệ thống Design Tokens.
-   - **Khả năng tiếp cận (Accessibility):** Tự động sinh `id`, `aria-describedby`, `aria-invalid`, `aria-expanded`, và hỗ trợ điều hướng bàn phím chuẩn WAI-ARIA.
-   > [!IMPORTANT]
-   > **Kiến Trúc Token 2 Lớp (2-Layer Token Architecture):**
-   > - **Layer 1: Primitive Tokens (`tokens/primitive.css`)**: Nơi duy nhất định nghĩa các giá trị màu HEX vật lý thuần túy (ví dụ: `--rogym-green: #06c384`).
-   > - **Layer 2: Semantic Tokens (`tokens/semantic.css` & `theme.css`)**: Ánh xạ Layer 1 sang vai trò ngữ cảnh (ví dụ: `--color-action-primary: var(--rogym-green)`, class `bg-action-primary`, `text-fg-primary`).
-   > - **Nguyên tắc vàng:** Toàn bộ components (bao gồm cả UI Primitives lẫn Feature Components và Pages) **CHỈ ĐƯỢC PHÉP tiêu thụ Semantic Tokens ở Layer 2**, tuyệt đối không chạm vào Layer 1 Primitive Tokens hay mã HEX thô để bảo đảm tự động tương thích 100% Dark/Light Mode.
-2. **`client/src/components/shared/` (Application Composites)**:
-   - Các tổ hợp giao diện dùng chung xuyên suốt hệ thống (Multi-domain Shells): `BottomNav`, `Sidebar`, `Topbar`, `SessionStatusBadge`, `MemberStatusBadge`, `ErrorBoundary`, `SubscriptionRequired`, `NotificationBell`.
-   - Được phép nhận dữ liệu domain models nhưng phải đảm bảo tính tái sử dụng cao trên ít nhất 2 roles khác nhau.
-3. **`client/src/components/{domain}/` (Domain Feature Components)**:
-   - Chứa các thành phần đặc thù của từng module nghiệp vụ:
-     - `components/trainer/StudentCombobox.tsx`: Combobox chọn học viên chuyên biệt cho Trainer.
-     - `components/trainer/SessionDetailModal.tsx`: Modal chi tiết buổi tập PT.
-     - `components/subscription/PackagePicker.tsx`: Trình chọn gói tập luyện kèm Lightbox Gallery cho hội viên.
-     - `components/profile/ProfileInfoRow.tsx`: Dòng thông tin hồ sơ người dùng.
-     - `components/workout/PlanBuilderUI.tsx`: Bộ điều khiển tạo giáo án tập luyện.
+### 1.1 Nguyên Tắc Vàng về Tái Sử Dụng Nội Bộ Tối Đa (Internal Maximum Reusability)
+
+1. **Tuyệt đối không tái phát minh bánh xe (Never Re-invent Primitives):**  
+   - Bất kỳ thành phần nào trong `shared/` (như [`Topbar`](shared/Topbar.tsx), [`Sidebar`](shared/Sidebar.tsx), [`NotificationBell`](shared/NotificationBell.tsx)) khi cần hiển thị nút bấm, avatar, huy hiệu số, menu thả nổi hay popover **BẮT BUỘC PHẢI TÁI SỬ DỤNG** các component từ `ui/` ([`Button`](ui/Button.tsx), [`Avatar`](ui/Avatar.tsx), [`Badge`](ui/Badge.tsx), [`DropdownMenu`](ui/DropdownMenu.tsx), [`Popover`](ui/Popover.tsx)).
+   - Tuyệt đối cấm viết lại thẻ HTML trần (`<button>`, `<span>`, `<div>`) hay tự viết các sự kiện click-outside thủ công trong `shared/`.
+
+2. **Tái sử dụng nội bộ ngay trong chính `ui/` (Molecular Composition):**  
+   - Các UI Primitives phức hợp cấp cao (Molecular Primitives) được khuyến khích mạnh mẽ tái sử dụng các primitives nguyên tử anh em:
+     - [`SearchToolbar`](ui/SearchToolbar.tsx) tái sử dụng [`SearchInput`](ui/SearchInput.tsx) và [`Button`](ui/Button.tsx).
+     - [`FilterBar`](ui/FilterBar.tsx) tái sử dụng [`Chip`](ui/Chip.tsx) và [`Button`](ui/Button.tsx).
+     - [`ConfirmDialog`](ui/ConfirmDialog.tsx) tái sử dụng [`Modal`](ui/Modal.tsx) và [`Button`](ui/Button.tsx).
+     - [`ResponsiveTable`](ui/ResponsiveTable.tsx) tái sử dụng [`Table`](ui/Table.tsx) và [`Card`](ui/Card.tsx).
+     - [`ThemeSegmentedControl`](ui/ThemeSegmentedControl.tsx) tái sử dụng icon primitives và token variables.
+
+3. **Tái sử dụng giữa các Shared Composites:**  
+   - Các component trong `shared/` có thể tái sử dụng lẫn nhau: [`Topbar`](shared/Topbar.tsx) tái sử dụng [`NotificationBell`](shared/NotificationBell.tsx); [`NotificationBell`](shared/NotificationBell.tsx) tái sử dụng [`NotificationUI`](shared/NotificationUI.tsx) (`NotificationPanel`).
+
+4. **Kiến Trúc Token 2 Lớp (2-Layer Token Architecture):**
+   - **Layer 1: Primitive Tokens (`tokens/primitive.css`)**: Nơi duy nhất định nghĩa các giá trị màu HEX vật lý thuần túy (ví dụ: `--rogym-green: #06c384`).
+   - **Layer 2: Semantic Tokens (`tokens/semantic.css` & `theme.css`)**: Ánh xạ Layer 1 sang vai trò ngữ cảnh (ví dụ: `--color-action-primary: var(--rogym-green)`, class `bg-action-primary`, `text-fg-primary`).
+   - **Nguyên tắc:** Toàn bộ components (cả trong `ui/` lẫn `shared/`) **CHỈ ĐƯỢC PHÉP tiêu thụ Semantic Tokens ở Layer 2**, tự động tương thích 100% Dark/Light Mode.
 
 ### 1.2 Danh Sách Cấm Tuyệt Đối (Strictly Banned HTML Elements on Pages)
 Theo quy ước phát triển RoGym Frontend, việc viết thẻ HTML tương tác trần trụi (Raw Interactive Elements) trên các trang (`client/src/pages/**`) bị nghiêm cấm hoàn toàn qua hệ thống Static Audit:
@@ -83,100 +95,403 @@ Theo quy ước phát triển RoGym Frontend, việc viết thẻ HTML tương t
 
 ---
 
-## CHƯƠNG 2: BẢN ĐỒ CẤU TRÚC THƯ MỤC & KỶ LUẬT IMPORT TUYỆT ĐỐI
+## CHƯƠNG 2: BẢN ĐỒ CẤU TRÚC THƯ MỤC & KỶ LUẬT IMPORT CHỐNG VÒNG LẶP
 
-### 2.1 Cấu Trúc Thư Mục Thực Tế
+### 2.1 Cấu Trúc Thư Mục Chuẩn Hóa
 ```
 client/src/components/
 ├── ui/                     # 100% Design System Primitives (Radix Headless + CVA)
-│   ├── Button.tsx          # Button, ButtonLink, ButtonAnchor
-│   ├── SubmitButton.tsx    # Nút submit tự động tích hợp loading & icon
+│   ├── Button.tsx          # Button, ButtonLink, ButtonAnchor, ButtonContent
+│   ├── SubmitButton.tsx    # Nút submit tự động tích hợp loading & disabled states
+│   ├── BackButton.tsx      # Nút quay lại trang trước tích hợp i18n
 │   ├── Input.tsx           # Text input chuẩn token
-│   ├── Select.tsx          # Radix Custom Select
-│   ├── Modal.tsx           # Radix Dialog với animations & overlay
-│   ├── Card.tsx            # Card Container, CardHeader, CardTitle, CardContent, CardFooter
-│   ├── Table.tsx           # Table, TableContainer, TableHeader, TableRow, TableCell...
-│   ├── ResponsiveTable.tsx # Bảng responsive tự động thu gọn thẻ trên mobile
+│   ├── NumberInput.tsx     # Number input tiền tệ / số học
+│   ├── OtpInput.tsx        # Ô nhập mã OTP 6 số
+│   ├── Textarea.tsx        # Textarea tự co giãn
+│   ├── Form.tsx            # Form wrapper noValidate
+│   ├── FormField.tsx       # FormField tự liên kết label, aria-describedby, error
+│   ├── Select.tsx          # Radix Custom Accessible Select
+│   ├── Combobox.tsx        # Combobox tìm kiếm gõ lọc danh sách
+│   ├── Checkbox.tsx        # Accessible checkbox
+│   ├── Switch.tsx          # Accessible toggle switch
+│   ├── RadioGroup.tsx      # RadioGroup & RadioCard
+│   ├── DatePickerInput.tsx # Popover lịch chọn ngày chuẩn ISO
+│   ├── DateTimePickerInput.tsx # Chọn ngày & giờ
+│   ├── TimeSlotPicker.tsx  # Bộ chọn khung ca tập slot-based
+│   ├── FileUpload.tsx      # Tải file / ảnh kéo thả
+│   ├── SearchInput.tsx     # Ô tìm kiếm tích hợp debounce & clear icon
+│   ├── SearchToolbar.tsx   # Thanh công cụ tìm kiếm kèm slot filter & actions
+│   ├── FilterBar.tsx       # Thanh lọc trạng thái đa chip
+│   ├── FilterDropdown.tsx  # Dropdown lọc nhiều tiêu chí
+│   ├── Modal.tsx           # Radix Dialog (Modal & ModalFooter)
+│   ├── ConfirmDialog.tsx   # Hộp thoại xác nhận thao tác nguy hiểm
+│   ├── Sheet.tsx           # Drawer trượt từ cạnh màn hình (Radix Sheet)
+│   ├── DropdownMenu.tsx    # Menu ngữ cảnh (Radix DropdownMenu)
+│   ├── Popover.tsx         # Popup thả nổi (Radix Popover)
+│   ├── Tooltip.tsx         # Gợi ý ngữ cảnh khi hover (Radix Tooltip)
+│   ├── Card.tsx            # Card Container, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardFooter, CardRibbon, CardSkeleton
+│   ├── StatCard.tsx        # Thẻ KPI thống kê Dashboard
+│   ├── Table.tsx           # Semantic Table, TableContainer, TableHeader, TableRow, TableCell...
+│   ├── ResponsiveTable.tsx # Bảng dữ liệu tự động chuyển thẻ Card trên mobile
+│   ├── VirtualDataTable.tsx# [HEAVY PRIMITIVE] Bảng ảo hóa DOM cho danh sách cực lớn
 │   ├── PageUI.tsx          # Page, PageHeader, PageSkeleton, PageErrorState, PageEmptyState
-│   ├── ...                 # (Toàn bộ 35+ primitives xem chi tiết ở Chương 4)
-│   └── index.ts            # Canonical Export Barrel (Điểm nhập duy nhất của DS)
+│   ├── Accordion.tsx       # Accordion, AccordionItem, AccordionTrigger, AccordionContent, AccordionGroup
+│   ├── Tabs.tsx            # Tabs, TabsList, TabsTrigger, TabsContent, TabsBar
+│   ├── SegmentedControl.tsx# Thanh chọn phân đoạn
+│   ├── Stepper.tsx         # Thanh tiến trình bước (Wizard stepper)
+│   ├── LanguageSwitcher.tsx# Bộ chuyển ngôn ngữ giao diện (VI/JA)
+│   ├── ThemeToggle.tsx     # Nút chuyển đổi Dark/Light theme dạng toggle
+│   ├── ThemeSegmentedControl.tsx # Điều khiển Dark/Light/System theme dạng radio group
+│   ├── Separator.tsx       # Đường phân cách ngữ nghĩa (Radix Separator + label)
+│   ├── ProgressBar.tsx     # Thanh tiến trình định lượng có label & animation
+│   ├── Skeleton.tsx        # Skeleton, SkeletonText, SkeletonCircle
+│   ├── EmptyState.tsx      # Khối trống dữ liệu trong container/card
+│   ├── Alert.tsx           # Hộp thông báo cảnh báo inline
+│   ├── StatusBadge.tsx     # Nhãn trạng thái hệ thống
+│   ├── Badge.tsx           # Nhãn phân loại tag/chip
+│   ├── Chip.tsx            # Thẻ chip lọc có thể xóa
+│   ├── TagInput.tsx        # Ô nhập thẻ tag tương tác
+│   ├── Avatar.tsx          # Ảnh đại diện cá nhân & AvatarGroup
+│   ├── Icon.tsx            # Wrapper biểu tượng chuẩn a11y & token
+│   ├── LineIcon.tsx        # Biểu tượng LINE Messenger chuẩn LIFF
+│   ├── SanitizedHTML.tsx   # [HEAVY PRIMITIVE] Render HTML an toàn qua DOMPurify
+│   └── index.ts            # Canonical Export Barrel (Điểm nhập chuẩn hóa duy nhất)
 ├── shared/                 # Multi-domain Composites & Application Shells
-│   ├── SessionStatusBadge.tsx
-│   ├── MemberStatusBadge.tsx
-│   ├── SubscriptionStatusBadge.tsx
-│   ├── NotificationBell.tsx
+│   ├── Sidebar.tsx         # Shell thanh điều hướng cạnh bên màn hình lớn
+│   ├── Topbar.tsx          # Shell thanh tiêu đề đỉnh ứng dụng
+│   ├── BottomNav.tsx       # Shell thanh điều hướng đáy ứng dụng trên di động/LIFF
+│   ├── ProtectedRoute.tsx  # Component bọc bảo vệ Route theo quyền & trạng thái đăng nhập
+│   ├── NotificationUI.tsx  # Hệ thống UI hiển thị thông báo (Toast, Panel, Alert)
+│   ├── NotificationBell.tsx# Chuông thông báo Realtime tích hợp WebSocket
 │   ├── Spinner.tsx         # PageLoader, ComponentLoader
-│   ├── SubscriptionRequired.tsx
-│   └── ErrorBoundary.tsx
-├── chat/                   # Domain: Chat Widgets
-├── profile/                # Domain: Profile Components
-├── subscription/           # Domain: Subscription & Package Components (PackagePicker)
-├── trainer/                # Domain: Trainer-specific Components (StudentCombobox, SessionDetailModal)
-├── workout/                # Domain: Exercise & Workout Plan Components
+│   ├── SubscriptionRequired.tsx # Khóa màn hình khi chưa có gói tập hợp lệ
+│   └── ErrorBoundary.tsx   # Bắt lỗi sập React runtime
 └── README.md               # Tài liệu chuẩn hóa kiến trúc này
 ```
 
-### 2.2 Kỷ Luật Import Duy Nhất (Canonical Import Rule)
+### 2.2 Kỷ Luật Import Chống Vòng Lặp Tuyệt Đối (Anti-Circular Dependency Import Rule)
+
+Để triệt tiêu 100% rủi ro tạo vòng lặp phụ thuộc (Circular Dependency) trong bundler Rollup/Vite khi các component tái sử dụng lẫn nhau, quy tắc import được phân định rành mạch như sau:
 
 > [!IMPORTANT]
-> **ĐIỂM NHẬP DUY NHẤT:** Toàn bộ UI Primitives PHẢI được import trực tiếp từ `@/components/ui`. Không được phép tạo file trung gian facade proxy (như `MemberUI.tsx`, `OwnerUI.tsx`, `StaffUI.tsx`, `TrainerUI.tsx`).
+> **QUY TẮC BẮT BUỘC:**
+> 1. **Ngoại cảnh (Pages, Features, Shared -> UI):** Toàn bộ component bên ngoài (bao gồm `shared/`, `pages/`, `{domain}/`) PHẢI import UI Primitives thông qua điểm nhập duy nhất: `@/components/ui`.
+> 2. **Nội bộ `ui/` tái sử dụng `ui/`:** Khi một component bên trong thư mục `client/src/components/ui/` cần tái sử dụng một primitive anh em (ví dụ: `SearchToolbar` cần `SearchInput` và `Button`), **BẮT BUỘC PHẢI import tương đối trực tiếp từ file sibling** (ví dụ: `import { Button } from './Button'`, `import { SearchInput } from './SearchInput'`). **TUYỆT ĐỐI CẤM** import từ barrel `./index` hoặc `@/components/ui` bên trong thư mục `ui/`.
+> 3. **Nội bộ `shared/` tái sử dụng `shared/`:** Import tương đối trực tiếp từ file sibling (ví dụ: `import { NotificationPanel } from './NotificationUI'`).
 
-#### ❌ CÁC MẪU CODE SAI PHẠM BỊ NGHIÊM CẤM:
+#### ❌ CÁC MẪU CODE SAI PHẠM:
 ```tsx
-// ❌ SAI: Import từ các file Facade trung gian (ĐÃ BỊ XÓA BỎ VĨNH VIỄN)
-import { OwnerPage, OwnerPageHeader, OwnerSelect } from '@/components/OwnerUI'
-import { StaffPage, StaffStatusBadge, StaffSkeleton } from '@/components/StaffUI'
-import { TrainerPage, StudentCombobox } from '@/components/TrainerUI'
-import { OwnerPagination } from '@/components/shared/OwnerPagination'
+// ❌ SAI: Import từ chính barrel @/components/ui ngay bên trong một file thuộc ui/ (gây circular loop)
+// Trong file client/src/components/ui/SearchToolbar.tsx:
+import { Button, SearchInput } from '@/components/ui' 
 
-// ❌ SAI: Tự tạo file role-wrapper dạng proxy:
-// export const AdminButton = (props) => <Button {...props} />
+// ❌ SAI: Import từ các file Facade trung gian đã bị xóa bỏ:
+import { OwnerPage, OwnerPageHeader } from '@/components/OwnerUI'
 ```
 
 #### ✅ MẪU CODE CHUẨN MỰC:
 ```tsx
-// ✅ ĐÚNG: Import trực tiếp từ @/components/ui
-import {
-  Button,
-  ButtonLink,
-  Card,
-  CardTitle,
-  Form,
-  FormField,
-  Input,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Select,
-  StatusBadge,
-  SubmitButton,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui'
+// ✅ ĐÚNG: Trong nội bộ client/src/components/ui/SearchToolbar.tsx (Relative direct import)
+import { Button } from './Button'
+import { SearchInput } from './SearchInput'
 
-// ✅ ĐÚNG: Component nghiệp vụ chuyên biệt của trainer
-import { StudentCombobox } from '@/components/trainer/StudentCombobox'
+// ✅ ĐÚNG: Trong client/src/components/shared/Topbar.tsx (Import UI qua barrel, Shared qua relative)
+import { Avatar, Button, DropdownMenu, LanguageSwitcher, ThemeToggle } from '@/components/ui'
+import NotificationBell from './NotificationBell'
 
-// ✅ ĐÚNG: Shared Composites
-import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
-import { PageLoader } from '@/components/shared/Spinner'
+// ✅ ĐÚNG: Trên các trang Pages (import trực tiếp từ @/components/ui và @/components/shared)
+import { Button, Card, Page, PageHeader } from '@/components/ui'
+import { Sidebar } from '@/components/shared/Sidebar'
 ```
 
 ---
 
-## CHƯƠNG 3: CÂY QUYẾT ĐỊNH CHỌN COMPONENT (6 DECISION TREES)
+## CHƯƠNG 3: QUY CHUẨN VERCEL COMPOSITION PATTERNS & HIỆU NĂNG
+
+### 3.1 Compound Components thay thế Boolean Props Proliferation
+
+> **Nguyên tắc Vercel (`architecture-avoid-boolean-props` & `architecture-compound-components`):**  
+> Tuyệt đối không thêm hàng loạt props kiểu boolean (`hasHeader`, `isCompact`, `showFooter`, `withIcon`, `showBadge`) để tùy biến cấu trúc bên trong component. Hãy phân rã thành các **Compound Subcomponents** chia sẻ ngữ cảnh (Context) nội bộ.
+
+#### ❌ MẪU CODE SAI PHẠM (Boolean Prop Proliferation):
+```tsx
+// ❌ SAI: Nhồi nhét vô số boolean props tạo component "God Object" khó mở rộng
+<Card
+  hasHeader
+  title="Thông Tin Học Viên"
+  showRibbon
+  ribbonText="VIP"
+  hasMedia
+  mediaSrc="/gym.jpg"
+  showFooter
+  hasAction
+  actionText="Chỉnh sửa"
+  isCompact
+/>
+```
+
+#### ✅ MẪU CODE CHUẨN MỰC (Compound Components Composition):
+```tsx
+// ✅ ĐÚNG: Linh hoạt, tường minh, tự do sắp xếp qua các Compound Subcomponents
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardMedia,
+  CardContent,
+  CardFooter,
+  CardRibbon,
+  Button,
+} from '@/components/ui'
+
+<Card as="article" variant="compact">
+  <CardRibbon tone="accent">VIP</CardRibbon>
+  <CardMedia src="/gym.jpg" alt="Phòng tập RoGym" aspectRatio="video" />
+  <CardHeader>
+    <CardTitle as="h2" size="md">Thông Tin Học Viên</CardTitle>
+    <CardDescription>Cập nhật lần cuối: Hôm nay</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p className="text-sm text-fg-secondary">Nội dung chi tiết...</p>
+  </CardContent>
+  <CardFooter align="end">
+    <Button variant="primary" size="sm">Chỉnh Sửa</Button>
+  </CardFooter>
+</Card>
+```
+
+### 3.2 Explicit CVA Variants thay thế Boolean Modes
+
+> **Nguyên tắc Vercel (`patterns-explicit-variants`):**  
+> Thay vì tạo các props boolean như `primary`, `danger`, `outline`, `large`, component phải sử dụng các trục phân loại rõ ràng (Multi-axis variants) định nghĩa qua Class Variance Authority (CVA): `variant`, `tone`, `emphasis`, `size`.
+
+```tsx
+// ❌ SAI: Boolean modes gây xung đột khi truyền nhiều cờ cùng lúc
+<Button isPrimary isDanger isOutline isLarge>Xóa Bản Ghi</Button>
+
+// ✅ ĐÚNG: Explicit multi-axis variants qua CVA
+<Button variant="danger" size="lg">Xóa Bản Ghi</Button>
+<Alert tone="warning" emphasis="subtle">Gói tập sắp hết hạn!</Alert>
+<ProgressBar tone="accent" size="md" value={75} />
+```
+
+### 3.3 Heavy Primitives & Kỷ Luật Bundle Size / Lazy Loading
+
+> **Nguyên tắc Vercel (`bundle-barrel-imports` & `bundle-dynamic-imports`):**  
+> Trong hệ thống UI Primitives, hầu hết các component có kích thước rất nhỏ (< 5KB) và được đóng gói tối ưu. Tuy nhiên, có **hai Heavy Primitives** mang theo thư viện bên thứ ba có dung lượng lớn:
+> 1. [`VirtualDataTable`](ui/VirtualDataTable.tsx): Sử dụng `@tanstack/react-virtual` để ảo hóa DOM cho bảng hàng nghìn dòng.
+> 2. [`SanitizedHTML`](ui/SanitizedHTML.tsx): Sử dụng `dompurify` (~20KB gzip) để làm sạch mã HTML chống XSS.
+
+#### Kỷ Luật Sử Dụng Heavy Primitives:
+- **Tránh import đồng bộ ở màn hình Landing / Critical Path:** Không được import `VirtualDataTable` hoặc `SanitizedHTML` tại các trang đầu tiên cần First Contentful Paint (FCP) nhanh nếu trang đó chỉ cần bảng nhỏ hoặc hiển thị văn bản tĩnh.
+- **Sử dụng React.lazy / Dynamic Import:** Khi trang cần hiển thị bảng dữ liệu ảo hóa hoặc nội dung HTML người dùng, bắt buộc dùng `React.lazy()` kết hợp `<Suspense>`:
+
+```tsx
+// ✅ ĐÚNG: Tải động Heavy Primitive để bảo vệ Initial JS Bundle
+import { lazy, Suspense } from 'react'
+import { PageLoader } from '@/components/shared/Spinner'
+
+const VirtualDataTable = lazy(() =>
+  import('@/components/ui/VirtualDataTable').then((mod) => ({ default: mod.VirtualDataTable }))
+)
+
+export function LargeAttendanceLogView({ records }: { records: AttendanceRecord[] }) {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <VirtualDataTable data={records} columns={columns} height={600} />
+    </Suspense>
+  )
+}
+```
+
+### 3.4 Tách Biệt State Nội Bộ & Context Decoupling
+
+> **Nguyên tắc Vercel (`state-decouple-implementation` & `state-lift-state`):**  
+> Khi xây dựng hoặc mở rộng các Compound Components tương tác phức tạp ([`Accordion`](ui/Accordion.tsx), [`Tabs`](ui/Tabs.tsx), [`FormField`](ui/FormField.tsx), [`RadioGroup`](ui/RadioGroup.tsx)), việc quản lý trạng thái mở/đóng, tiêu điểm hoặc giá trị chọn PHẢI được đóng gói hoàn toàn bên trong Provider Component thông qua React Context. Người tiêu thụ bên ngoài chỉ tương tác qua props `value` / `defaultValue` / `onValueChange` mà không cần quản lý DOM ref thủ công.
+
+### 3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals
+
+1. **Ngăn chặn Layout Shift (CLS = 0):**  
+   Khi dữ liệu đang tải, PHẢI sử dụng [`PageSkeleton`](ui/PageUI.tsx), `TableSkeleton`, hoặc [`ProgressBar`](ui/ProgressBar.tsx) với chiều cao cố định (`min-h-[...]`, `h-[...]`) tương đương nội dung thực tế thay vì để trống khiến layout bị nhảy khi dữ liệu về.
+2. **Ngăn chặn trễ tương tác (INP):**  
+   Đối với các ô tìm kiếm nhập liệu văn bản liên tục, PHẢI sử dụng [`SearchToolbar`](ui/SearchToolbar.tsx) hoặc [`SearchInput`](ui/SearchInput.tsx) (đã tích hợp sẵn `useDebounce` 300ms) để không gây block Main Thread khi người dùng gõ phím.
+3. **Tránh định nghĩa component con bên trong hàm render (`rerender-no-inline-components`):**  
+   Tuyệt đối không viết `const ActionButton = () => <Button ... />` bên trong thân của một React Component vì nó sẽ khiến React hủy bỏ và tạo mới DOM node ở mỗi lần re-render.
+
+---
+
+## CHƯƠNG 4: CẨM NANG & LỘ TRÌNH REFACTOR TÁI CẤU TRÚC TOÀN DIỆN
+
+Để hệ thống component RoGym luôn đáp ứng tiêu chuẩn Enterprise và loại bỏ hoàn toàn nợ kỹ thuật (Technical Debt), toàn bộ các đợt tái cấu trúc (Refactoring) cho `ui/` và `shared/` phải tuân theo cẩm nang và lộ trình dưới đây:
+
+### 4.1 Bảng Nhận Diện 6 Anti-Patterns & Code Smells
+
+Trước khi bắt tay refactor bất kỳ component nào, hãy đối chiếu với bảng 6 dấu hiệu vi phạm cần xóa bỏ:
+
+| STT | Dấu Hiệu Vi Phạm (Code Smell) | Triệu chứng trong Codebase | Nguyên tắc vi phạm | Hướng khắc phục chuẩn |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Monolithic God File** | Tệp component vượt quá 250 dòng vật lý (`Sidebar.tsx` 461 dòng, `NotificationBell.tsx` 416 dòng). | `SEM-ARCH-001` (Single Responsibility) | Phân rã thành các subcomponents hoặc tách hook xử lý logic riêng biệt. |
+| **2** | **Raw HTML Interactive Leaks** | Sử dụng trực tiếp thẻ `<button>`, `<input>`, `<table>` trong các shared shell (`Topbar.tsx:67`, `Sidebar.tsx:71`). | `SEM-HTML-001` - `SEM-HTML-005` | Thay thế bằng [`Button`](ui/Button.tsx), [`Input`](ui/Input.tsx), [`Table`](ui/Table.tsx). |
+| **3** | **Re-inventing Dropdowns / Popovers** | Tự gắn sự kiện `document.addEventListener('mousedown')` để đóng mở menu (`Topbar.tsx:37`). | WAI-ARIA APG & `rerender-defer-reads` | Tái sử dụng [`DropdownMenu`](ui/DropdownMenu.tsx) hoặc [`Popover`](ui/Popover.tsx) chuẩn Radix. |
+| **4** | **Hardcoded Badges & Tokens** | Tự code class `bg-status-danger-solid rounded-full text-[10px]` để hiển thị số đếm badge (`Sidebar.tsx:85`). | DRY & Two-Layer Tokens | Tái sử dụng [`Badge`](ui/Badge.tsx) với `tone="danger"` và `size="sm"`. |
+| **5** | **`NO_EFFECT_FETCH` Polling** | Gọi API hoặc polling WebSocket trực tiếp trong `useEffect` (`NotificationBell.tsx:173`). | `SEM-STATE-001` & Vercel Waterfall | Chuyển toàn bộ việc truy vấn dữ liệu sang TanStack Query v5 hooks. |
+| **6** | **Boolean Props Explosion** | Nhồi nhét hơn 4 props boolean để thay đổi giao diện hoặc logic hiển thị. | `architecture-avoid-boolean-props` | Chuyển đổi sang Compound Components Pattern hoặc CVA Explicit Variants. |
+
+---
+
+### 4.2 Bốn Công Thức Chuyển Đổi Refactoring Chuẩn Vercel
+
+#### Công Thức 1: Chuyển đổi Monolithic Shell sang Compound Subcomponents (VD: `Sidebar.tsx`)
+```tsx
+// ❌ TRƯỚC REFACTOR: Monolithic 461 lines với hardcoded badge và custom collapse
+export function Sidebar() {
+  return (
+    <nav>
+      {items.map(item => (
+        <NavLink to={item.to}>
+          <span className="bg-status-danger-solid ...">{item.badge}</span>
+        </NavLink>
+      ))}
+    </nav>
+  )
+}
+
+// ✅ SAU REFACTOR: Phân rã Compound Subcomponents, tái sử dụng Badge
+import { Badge } from '@/components/ui'
+
+export function Sidebar({ children }: { children: ReactNode }) {
+  return <aside className="rogym-sidebar">{children}</aside>
+}
+
+Sidebar.Nav = function SidebarNav({ children }: { children: ReactNode }) {
+  return <nav className="flex flex-col gap-1">{children}</nav>
+}
+
+Sidebar.Item = function SidebarItem({ to, icon, label, badgeCount }: SidebarItemProps) {
+  return (
+    <NavLink to={to} className="rogym-sidebar__item">
+      {icon}
+      <span>{label}</span>
+      {badgeCount > 0 && <Badge tone="danger" size="sm">{badgeCount}</Badge>}
+    </NavLink>
+  )
+}
+```
+
+#### Công Thức 2: Thay thế Custom Click-Outside Dropdown bằng Radix UI (VD: `Topbar.tsx`)
+```tsx
+// ❌ TRƯỚC REFACTOR: Dùng useEffect gắn listener, raw button, tự render avatar
+const [open, setOpen] = useState(false)
+useEffect(() => { /* addEventListener mousedown... */ }, [])
+return (
+  <div ref={dropdownRef}>
+    <button onClick={() => setOpen(!open)}>
+      <img src={user.avatarUrl} />
+    </button>
+    {open && <div className="dropdown-menu">...</div>}
+  </div>
+)
+
+// ✅ SAU REFACTOR: Tái sử dụng DropdownMenu và Avatar từ @/components/ui
+import {
+  Avatar,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from '@/components/ui'
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <button type="button" className="cursor-pointer rounded-full focus-visible:ring-2">
+      <Avatar src={user?.avatarUrl} name={user?.fullName} size="md" />
+    </button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end" className="w-56">
+    <DropdownMenuItem onClick={goProfile}>Hồ sơ cá nhân</DropdownMenuItem>
+    <DropdownMenuItem onClick={goPayment}>Tài khoản thanh toán</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem onClick={handleLogout} className="text-status-danger-fg">
+      Đăng xuất
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+#### Công Thức 3: Chuyển Đổi useEffect Fetching sang TanStack Query + Popover (VD: `NotificationBell.tsx`)
+```tsx
+// ❌ TRƯỚC REFACTOR: 416 dòng với raw useEffect direct API call và manual fixed popup
+// -> Vi phạm SEM-STATE-001 (NO_EFFECT_FETCH) và FILE_SIZE_LIMIT
+
+// ✅ SAU REFACTOR: Tách custom hook useNotifications() + Popover từ @/components/ui
+import { Popover, PopoverTrigger, PopoverContent, Button, Badge } from '@/components/ui'
+import { NotificationPanel } from './NotificationUI'
+import { useNotifications } from '@/hooks/useNotifications'
+
+export function NotificationBell() {
+  const { notifications, unreadCount, markAllAsRead } = useNotifications()
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Thông báo" className="relative">
+          <Bell size={18} />
+          {unreadCount > 0 && (
+            <Badge tone="danger" size="sm" className="absolute -top-1 -right-1">
+              {unreadCount}
+            </Badge>
+          )}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-80 p-0 sm:w-96">
+        <NotificationPanel items={notifications} onMarkAll={markAllAsRead} />
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+#### Công Thức 4: Chuẩn Hóa Tái Sử Dụng Chéo Bảng Dữ Liệu (VD: `ResponsiveTable.tsx`)
+- Khi render trên Desktop (>= 768px): Tái sử dụng trực tiếp [`Table`](ui/Table.tsx), `TableHeader`, `TableRow`, `TableCell`.
+- Khi render trên Mobile (< 768px): Tái sử dụng [`Card`](ui/Card.tsx), `CardHeader`, `CardTitle`, `CardContent`.
+- Khi tải dữ liệu: Tái sử dụng `TableSkeleton` hoặc `CardSkeleton`.
+
+---
+
+### 4.3 Ma Trận Lộ Trình Refactor 3 Giai Đoạn
+
+Lộ trình tái cấu trúc được phân kỳ theo mức độ ưu tiên từ cao xuống thấp nhằm tối đa hóa độ ổn định và khả năng tái sử dụng:
+
+```mermaid
+graph TD
+    M1["Giai Đoạn 1 (Ưu tiên P0): Refactor Application Shells<br/>- Topbar: Thay custom dropdown bằng DropdownMenu + Avatar<br/>- Sidebar: Tách subcomponents, tái sử dụng Badge<br/>- NotificationBell: Chuyển sang useQuery + Popover"]
+    M2["Giai Đoạn 2 (Ưu tiên P1): Chuẩn Hóa Tái Sử Dụng Chéo trong ui/<br/>- ResponsiveTable: Đồng bộ Table & Card composition<br/>- ConfirmDialog: Tái sử dụng Modal & Button chuẩn<br/>- SearchToolbar & FilterBar: Đồng bộ hóa primitives"]
+    M3["Giai Đoạn 3 (Ưu tiên P2): Dọn Dẹp Phế Phẩm & Bundle Splitting<br/>- Xóa bỏ dead-code OwnerDateRangeFilter<br/>- Áp dụng React.lazy cho VirtualDataTable & SanitizedHTML"]
+    M1 --> M2 --> M3
+```
+
+#### Chi Tiết Các Hạng Mục Refactor Theo Giai Đoạn:
+
+| Giai Đoạn | Component Mục Tiêu | Vị Trí File | Component Nội Bộ Cần Tái Sử Dụng | Mục Tiêu & Lợi Ích Đo Lường Được |
+| :---: | :--- | :--- | :--- | :--- |
+| **P0** | **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | [`DropdownMenu`](ui/DropdownMenu.tsx), [`Avatar`](ui/Avatar.tsx), [`Button`](ui/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
+| **P0** | **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | [`Badge`](ui/Badge.tsx), [`Accordion`](ui/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
+| **P0** | **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | [`Popover`](ui/Popover.tsx), [`Button`](ui/Button.tsx), [`Badge`](ui/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
+| **P1** | **`ResponsiveTable`** | [`ui/ResponsiveTable.tsx`](ui/ResponsiveTable.tsx) | [`Table`](ui/Table.tsx), [`Card`](ui/Card.tsx), [`Skeleton`](ui/Skeleton.tsx) | Thống nhất padding, border tokens giữa Desktop và Mobile card view. |
+| **P1** | **`ConfirmDialog`** | [`ui/ConfirmDialog.tsx`](ui/ConfirmDialog.tsx) | [`Modal`](ui/Modal.tsx), [`Button`](ui/Button.tsx) | Loại bỏ trùng lặp Radix Dialog logic, hỗ trợ đầy đủ variant danger/warning. |
+| **P1** | **`SearchToolbar`** | [`ui/SearchToolbar.tsx`](ui/SearchToolbar.tsx) | [`SearchInput`](ui/SearchInput.tsx), [`Button`](ui/Button.tsx), [`FilterDropdown`](ui/FilterDropdown.tsx) | Đồng bộ debounce 300ms, chống lag Main Thread (INP tối ưu). |
+| **P2** | **`OwnerDateRangeFilter`** | `shared/OwnerDateRangeFilter.tsx` (Đã xóa) | — | Đã xóa bỏ dead-code vi phạm quy chuẩn khỏi codebase. |
+| **P2** | **`VirtualDataTable`** | [`ui/VirtualDataTable.tsx`](ui/VirtualDataTable.tsx) | `React.lazy` | Đưa vào Dynamic Import trên các view quản lý lớn, giảm Initial Bundle ~40KB. |
+
+---
+
+## CHƯƠNG 5: CÂY QUYẾT ĐỊNH CHỌN COMPONENT (6 DECISION TREES)
 
 Khi phát triển tính năng, hãy đối chiếu nhu cầu với 6 cây quyết định sau trước khi viết bất kỳ thẻ JSX nào:
 
-### 3.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)
+### 5.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)
 
 ```mermaid
 graph TD
@@ -187,40 +502,41 @@ graph TD
     F3 -->|React Router navigate nội bộ| F4[ButtonLink]
     F3 -->|URL ngoại trang / download| F5[ButtonAnchor]
     Type -->|Thực hiện action JS in-place| F6{Cần chỉ có icon không chữ?}
-    F6 -->|Có: Icon duy nhất| F7["Button variant='icon' hoặc IconButton"]
+    F6 -->|Có: Icon duy nhất| F7["Button variant='icon'"]
     F6 -->|Không: Nút bấm chuẩn| F8["Button (variant: primary / outline / danger...)"]
 ```
 
-### 3.2 Cây 2: Hiển Thị Dữ Liệu Bảng & Danh Sách (Tables & Grids)
+### 5.2 Cây 2: Hiển Thị Dữ Liệu Bảng & Danh Sách (Tables & Grids)
 
 ```mermaid
 graph TD
     Start(["Cần hiển thị danh sách dạng bảng dữ liệu?"]) --> Volume{Số lượng records là bao nhiêu?}
-    Volume -->|Cực lớn > 200 dòng, không phân trang| V1["VirtualDataTable<br/>Virtual scrolling DOM windowing"]
-    Volume -->|Vừa phải < 100 dòng hoặc có phân trang| V2{Cần tự động co giãn card trên mobile?}
-    V2 -->|Có: Cần UX tối ưu cho mobile tự động chuyển card| V3["ResponsiveTable<br/>(Dùng ColumnDef)"]
-    V2 -->|Không: Muốn kiểm soát chặt từng ô cột HTML| V4["TableContainer + Table<br/>(TableHeader, TableRow, TableCell)"]
+    Volume -->|"Cực lớn > 500 dòng, không phân trang"| V1["VirtualDataTable (Heavy Primitive - Lazy Load)"]
+    Volume -->|"Vừa phải < 100 dòng hoặc có phân trang"| V2{Cần tự động co giãn card trên mobile?}
+    V2 -->|Có: Tối ưu UX mobile tự chuyển card bo góc| V3["ResponsiveTable (Dùng ColumnDef)"]
+    V2 -->|Không: Cần kiểm soát chặt từng ô cột HTML| V4["TableContainer + Table (TableHeader, TableRow, TableCell)"]
 ```
 
-### 3.3 Cây 3: Hiển Thị Trạng Thái Trang & Khối (States & Feedback)
+### 5.3 Cây 3: Hiển Thị Trạng Thái Trang & Tiến Trình (States, Feedback & Progress)
 
 ```mermaid
 graph TD
     Start(["Trang hoặc khối đang ở trạng thái nào?"]) --> State{Trạng thái hiện tại?}
     State -->|Đang tải dữ liệu - Loading| S1{Phạm vi loading?}
     S1 -->|Cả trang hoặc bảng dữ liệu| S2["PageSkeleton / TableSkeleton"]
-    S1 -->|Spinner toàn màn hình / tab loading| S3[PageLoader]
+    S1 -->|Spinner toàn màn hình / fallback Suspense| S3[PageLoader]
     S1 -->|Khối chữ / chi tiết nhỏ| S4["Skeleton / SkeletonText / SkeletonCircle"]
-    State -->|Bị lỗi từ API / Mạng| S5{Lỗi cấp độ nào?}
-    S5 -->|Lỗi crash React component tree| S6[ErrorBoundary]
-    S5 -->|Lỗi load dữ liệu trang / có nút thử lại| S7["PageErrorState (with onRetry)"]
-    S5 -->|Thông báo cảnh báo inline| S8["Alert (tone: danger / warning)"]
-    State -->|Danh sách trống - No Data| S9{Phạm vi hiển thị?}
-    S9 -->|Toàn trang không có dữ liệu| S10[PageEmptyState]
-    S9 -->|Bên trong Card / Tab / Popup| S11[EmptyState]
+    State -->|Hiển thị tiến trình hoàn thành %| S5["ProgressBar (tone: accent / success, animated)"]
+    State -->|Bị lỗi từ API / Mạng| S6{Lỗi cấp độ nào?}
+    S6 -->|Lỗi crash React component tree| S7[ErrorBoundary]
+    S6 -->|Lỗi load dữ liệu trang / có nút thử lại| S8["PageErrorState (with onRetry)"]
+    S6 -->|Thông báo cảnh báo inline| S9["Alert (tone: danger / warning)"]
+    State -->|Danh sách trống - No Data| S10{Phạm vi hiển thị?}
+    S10 -->|Toàn trang không có dữ liệu| S11[PageEmptyState]
+    S10 -->|Bên trong Card / Tab / Popup| S12[EmptyState]
 ```
 
-### 3.4 Cây 4: Nhập Liệu Form (Form Input Controls)
+### 5.4 Cây 4: Nhập Liệu Form (Form Input Controls)
 
 ```mermaid
 graph TD
@@ -232,7 +548,7 @@ graph TD
     InputType -->|Số lượng, tiền tệ, số học| I5[NumberInput]
     InputType -->|Văn bản dài nhiều dòng| I6[Textarea]
     InputType -->|Chọn 1 trong danh sách có sẵn| I7{Cách thức chọn?}
-    I7 -->|Danh sách dropdown chuẩn| I8[Select]
+    I7 -->|Danh sách dropdown chuẩn Radix| I8[Select]
     I7 -->|Tìm kiếm combobox gõ filter được| I9[Combobox]
     I7 -->|Nút radio card trực quan| I10["RadioGroup + RadioCard"]
     InputType -->|Ngày & Giờ| I11{Độ chi tiết thời gian?}
@@ -245,43 +561,40 @@ graph TD
     I16 -->|Tích chọn điều khoản, checkbox| I18[Checkbox]
 ```
 
-### 3.5 Cây 5: Hộp Thoại, Popup & Menu Lớp Phủ (Overlays & Dialogs)
+### 5.5 Cây 5: Hộp Thoại, Popup & Menu Lớp Phủ (Overlays & Dialogs)
 
 ```mermaid
 graph TD
     Start(["Cần hiển thị thông tin dạng lớp phủ (Overlay)?"]) --> ModalType{Mục đích chính?}
-    ModalType -->|Hỏi xác nhận hành động nguy hiểm/xóa| M1["ConfirmDialog<br/>variant='danger'"]
-    ModalType -->|Form thao tác modal giữa màn hình| M2["Modal + Form"]
+    ModalType -->|Hỏi xác nhận hành động nguy hiểm/xóa| M1["ConfirmDialog (variant='danger')"]
+    ModalType -->|Form thao tác modal giữa màn hình| M2["Modal + ModalFooter + Form"]
     ModalType -->|"Panel trượt từ cạnh phải/trái (Drawer)"| M3["Sheet (side: right / left)"]
     ModalType -->|"Menu tùy chọn ngữ cảnh (3 chấm, Action)"| M4[DropdownMenu]
     ModalType -->|Giải thích từ ngữ / Icon hint khi hover| M5[Tooltip]
     ModalType -->|Popup chứa nội dung tùy biến khi click| M6[Popover]
 ```
 
-### 3.6 Cây 6: Thẻ, Nhãn & Badge (Badges & Cards)
+### 5.6 Cây 6: Bố Cục Khối, Thẻ & Phân Cách (Layout, Cards & Badges)
 
 ```mermaid
 graph TD
-    Start(["Cần đóng gói thông tin hoặc gắn nhãn?"]) --> LabelType{Loại đối tượng?}
-    LabelType -->|Khối thông tin chính, bài viết, form| L1["Card (CardHeader, CardTitle, CardContent)"]
-    LabelType -->|"Thẻ số liệu thống kê Dashboard (KPI, doanh thu)"| L2["StatCard (value, label, icon, trend)"]
-    LabelType -->|"Nhãn trạng thái (Active, Pending, Expired...)"| L3{Trạng thái thuộc domain cụ thể?}
-    L3 -->|Học viên gym| L4[MemberStatusBadge]
-    L3 -->|Gói tập subscription| L5[SubscriptionStatusBadge]
-    L3 -->|Buổi tập PT session| L6[SessionStatusBadge]
-    L3 -->|Giao dịch thanh toán| L7[PaymentStatusBadge]
-    L3 -->|Trạng thái chung hệ thống| L8[StatusBadge]
-    LabelType -->|Nhãn gắn thẻ phân loại, từ khóa, tag| L9["Badge (tone: accent / neutral) hoặc Chip"]
-    LabelType -->|Hình ảnh đại diện người dùng| L10["Avatar / AvatarGroup"]
+    Start(["Cần cấu trúc bố cục hoặc gắn nhãn?"]) --> CompType{Loại thành phần?}
+    CompType -->|Khối thông tin chính, bài viết, form| C1["Card (Compound: Header, Title, Media, Ribbon, Footer)"]
+    CompType -->|"Thẻ số liệu thống kê Dashboard (KPI, doanh thu)"| C2["StatCard (value, label, icon, hint)"]
+    CompType -->|Khối gập mở thu gọn nội dung| C3["Accordion (AccordionItem, AccordionTrigger, AccordionContent)"]
+    CompType -->|Đường kẻ phân cách nội dung có chữ| C4["Separator (horizontal / vertical, label)"]
+    CompType -->|"Nhãn trạng thái (Active, Pending, Expired...)"| C5["Badge (status, domain) hoặc StatusBadge"]
+    CompType -->|Nhãn gắn thẻ phân loại, từ khóa, tag| C11["Badge (tone: accent / neutral) hoặc Chip"]
+    CompType -->|Hình ảnh đại diện người dùng| C12["Avatar / AvatarGroup"]
 ```
 
 ---
 
-## CHƯƠNG 4: CATALOG TOÀN DIỆN 100% UI PRIMITIVES (`ui/`)
+## CHƯƠNG 6: CATALOG TOÀN DIỆN 100% UI PRIMITIVES (`ui/`)
 
 Tất cả các thành phần dưới đây được xuất (export) chính thức tại [`ui/index.ts`](ui/index.ts).
 
-### 4.1 Buttons & Actions
+### 6.1 Buttons & Actions
 
 #### 1. `Button`
 - **File nguồn:** [`ui/Button.tsx`](ui/Button.tsx)
@@ -307,47 +620,23 @@ import { Plus } from 'lucide-react'
   Tạo Buổi Tập Mới
 </Button>
 ```
-- **Cảnh báo chống lạm dụng:** Không dùng `Button` cho mục đích điều hướng thuần túy sang trang khác. Nếu cần click để chuyển trang, PHẢI dùng `ButtonLink`.
 
 #### 2. `ButtonLink` & `ButtonAnchor`
 - **File nguồn:** [`ui/Button.tsx`](ui/Button.tsx)
-- **Vai trò ngữ nghĩa APG:** Render thẻ link (`<Link>` của React Router hoặc `<a>` ngoại vi) nhưng khoác giao diện và hiệu ứng hover/focus chuẩn của `Button`.
+- **Vai trò:** Render thẻ link (`<Link>` của React Router hoặc `<a>` ngoại vi) nhưng khoác giao diện và hiệu ứng hover/focus chuẩn của `Button`.
 - **Props:** Tương tự `Button`, kèm prop `to` (với `ButtonLink`) hoặc `href` (với `ButtonAnchor`).
-- **Code mẫu:**
-```tsx
-import { ButtonLink } from '@/components/ui'
-import { ArrowLeft } from 'lucide-react'
-
-<ButtonLink variant="outline-white" to="/trainer/students">
-  <ArrowLeft size={16} /> Quay lại danh sách
-</ButtonLink>
-```
 
 #### 3. `SubmitButton`
 - **File nguồn:** [`ui/SubmitButton.tsx`](ui/SubmitButton.tsx)
-- **Vai trò ngữ nghĩa APG:** Nút bấm chuyên biệt cho Form submit (`type="submit"`). Tự động vô hiệu hóa khi `disabled` hoặc `loading`.
-- **Code mẫu:**
-```tsx
-import { SubmitButton } from '@/components/ui'
-
-<SubmitButton loading={isPending} disabled={!isValid}>
-  Lưu Thay Đổi
-</SubmitButton>
-```
+- **Vai trò:** Nút bấm chuyên biệt cho Form submit (`type="submit"`). Tự động vô hiệu hóa khi `disabled` hoặc `loading`.
 
 #### 4. `BackButton`
 - **File nguồn:** [`ui/BackButton.tsx`](ui/BackButton.tsx)
-- **Vai trò:** Nút điều hướng quay lại trang trước, tích hợp sẵn icon mũi tên lùi và i18n fallback.
-- **Code mẫu:**
-```tsx
-import { BackButton } from '@/components/ui'
-
-<BackButton fallbackRoute="/owner/dashboard" />
-```
+- **Vai trò:** Nút điều hướng quay lại trang trước, tích hợp sẵn icon mũi tên lùi và i18n fallback route.
 
 ---
 
-### 4.2 Form Controls & Inputs
+### 6.2 Form Controls & Inputs
 
 #### 1. `Form` & `FormField`
 - **File nguồn:** [`ui/Form.tsx`](ui/Form.tsx), [`ui/FormField.tsx`](ui/FormField.tsx)
@@ -369,69 +658,44 @@ import { Form, FormField, Input } from '@/components/ui'
 </Form>
 ```
 
-#### 2. `Input` & `NumberInput`
-- **File nguồn:** [`ui/Input.tsx`](ui/Input.tsx), [`ui/NumberInput.tsx`](ui/NumberInput.tsx)
-- **Vai trò:** Input văn bản hoặc số lượng chuẩn Design Token, chống vỡ giao diện trên Safari iOS (zoom-prevention 16px font-size) và hiển thị focus-ring xanh thương hiệu RoGym.
-- **Props chính:** `size`: `'sm' | 'md' | 'lg'`, `error?: boolean`, `fullWidth?: boolean`.
+#### 2. `Input`, `NumberInput`, `OtpInput` & `Textarea`
+- **File nguồn:** [`ui/Input.tsx`](ui/Input.tsx), [`ui/NumberInput.tsx`](ui/NumberInput.tsx), [`ui/OtpInput.tsx`](ui/OtpInput.tsx), [`ui/Textarea.tsx`](ui/Textarea.tsx)
+- **Vai trò:** Input văn bản, số tiền, mã OTP 6 số và textarea chuẩn Design Token, chống vỡ giao diện trên Safari iOS (zoom-prevention 16px font-size) và hiển thị focus-ring xanh thương hiệu RoGym.
 
 #### 3. `Select` & `Combobox`
 - **File nguồn:** [`ui/Select.tsx`](ui/Select.tsx), [`ui/Combobox.tsx`](ui/Combobox.tsx)
 - **Vai trò ngữ nghĩa APG:** Select dạng Radix UI Headless. Lập trình viên truyền thẻ `<option>` bên trong như select native, component tự parse thành Radix Accessible Select Item.
-- **Code mẫu chuẩn TSX:**
-```tsx
-import { Select } from '@/components/ui'
 
-<Select value={selectedRoom} onValueChange={setSelectedRoom} required>
-  <option value="">-- Chọn phòng tập --</option>
-  {rooms.map((room) => (
-    <option key={room.id} value={room.id}>
-      {room.name} (Sức chứa: {room.capacity})
-    </option>
-  ))}
-</Select>
-```
-
-#### 4. `Checkbox`, `Switch` & `RadioGroup`
+#### 4. `Checkbox`, `Switch` & `RadioGroup` (kèm `RadioCard`)
 - **File nguồn:** [`ui/Checkbox.tsx`](ui/Checkbox.tsx), [`ui/Switch.tsx`](ui/Switch.tsx), [`ui/RadioGroup.tsx`](ui/RadioGroup.tsx)
 - **Vai trò:** Điều khiển chọn lựa đa dạng tuân thủ chuẩn APG (`role="checkbox"`, `role="switch"`, `role="radiogroup"`). Hỗ trợ `RadioCard` với viền highlight khi được active.
 
-#### 5. `DatePickerInput`, `DateTimePickerInput`, `TimeSlotPicker`
-- **File nguồn:** [`ui/DatePickerInput.tsx`](ui/DatePickerInput.tsx), [`ui/DateTimePickerInput.tsx`](ui/DateTimePickerInput.tsx), [`ui/TimeSlotPicker.tsx`](ui/TimeSlotPicker.tsx)
-- **Vai trò:** Nhập ngày tháng định dạng chuẩn ISO/Địa phương Việt Nam (`Asia/Ho_Chi_Minh`), popup lịch popover chống tràn giao diện mobile.
+#### 5. `DatePickerInput`, `DateTimePickerInput`, `TimeSlotPicker` & `FileUpload`
+- **File nguồn:** [`ui/DatePickerInput.tsx`](ui/DatePickerInput.tsx), [`ui/DateTimePickerInput.tsx`](ui/DateTimePickerInput.tsx), [`ui/TimeSlotPicker.tsx`](ui/TimeSlotPicker.tsx), [`ui/FileUpload.tsx`](ui/FileUpload.tsx)
+- **Vai trò:** Nhập ngày tháng định dạng chuẩn ISO/Địa phương Việt Nam (`Asia/Ho_Chi_Minh`), popup lịch popover chống tràn mobile và upload ảnh kéo thả.
 
 ---
 
-### 4.3 Filter & Search Controls
+### 6.3 Filter & Search Controls
 
 #### 1. `SearchInput` & `SearchToolbar`
 - **File nguồn:** [`ui/SearchInput.tsx`](ui/SearchInput.tsx), [`ui/SearchToolbar.tsx`](ui/SearchToolbar.tsx)
 - **Vai trò:** Hộp tìm kiếm có sẵn icon kính lúp, nút xóa (clear icon), debounce tự động 300ms, tích hợp slot `filters` và `actions` thành một thanh công cụ chuẩn mực.
-- **Code mẫu:**
-```tsx
-import { SearchToolbar } from '@/components/ui'
-
-<SearchToolbar
-  value={searchTerm}
-  onChange={setSearchTerm}
-  placeholder="Tìm kiếm theo mã hoặc tên học viên..."
-  filters={<FilterDropdown ... />}
-/>
-```
 
 #### 2. `FilterDropdown`, `FilterBar`, `Chip`, `TagInput`
-- Hỗ trợ xây dựng giao diện lọc dữ liệu phức tạp nhiều tiêu chí (status, date range, coach, package).
+- **File nguồn:** [`ui/FilterDropdown.tsx`](ui/FilterDropdown.tsx), [`ui/FilterBar.tsx`](ui/FilterBar.tsx), [`ui/Chip.tsx`](ui/Chip.tsx), [`ui/TagInput.tsx`](ui/TagInput.tsx)
+- **Vai trò:** Hỗ trợ xây dựng giao diện lọc dữ liệu phức tạp nhiều tiêu chí (status, date range, coach, package).
 
 ---
 
-### 4.4 Overlays, Modals & Dialogs
+### 6.4 Overlays, Modals & Dialogs
 
-#### 1. `Modal`
+#### 1. `Modal` & `ModalFooter`
 - **File nguồn:** [`ui/Modal.tsx`](ui/Modal.tsx)
 - **Vai trò ngữ nghĩa APG:** Hộp thoại Radix Dialog (`role="dialog"`, `aria-modal="true"`). Tự động khóa scroll body khi mở, bẫy tiêu điểm (focus trap), đóng bằng phím ESC.
-- **Props chính:** `open: boolean`, `onClose: () => void`, `title: ReactNode`, `footer?: ReactNode`, `size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Modal, Button, SubmitButton } from '@/components/ui'
+import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
 
 <Modal
   open={isOpen}
@@ -439,14 +703,10 @@ import { Modal, Button, SubmitButton } from '@/components/ui'
   title="Gán Giáo Án Tập Luyện"
   size="md"
   footer={
-    <>
-      <Button variant="outline-white" onClick={() => setIsOpen(false)}>
-        Hủy
-      </Button>
-      <SubmitButton form="assign-plan-form" loading={isAssigning}>
-        Xác Nhận Gán
-      </SubmitButton>
-    </>
+    <ModalFooter>
+      <Button variant="outline-white" onClick={() => setIsOpen(false)}>Hủy</Button>
+      <SubmitButton form="assign-plan-form" loading={isAssigning}>Xác Nhận</SubmitButton>
+    </ModalFooter>
   }
 >
   <Form id="assign-plan-form" onSubmit={handleAssign}>
@@ -457,77 +717,93 @@ import { Modal, Button, SubmitButton } from '@/components/ui'
 
 #### 2. `ConfirmDialog`
 - **File nguồn:** [`ui/ConfirmDialog.tsx`](ui/ConfirmDialog.tsx)
-- **Vai trò:** Hộp thoại xác nhận nhanh các thao tác nguy hiểm (Xóa tài khoản, Hủy buổi tập, Gỡ ảnh đại diện, Đăng xuất). Tích hợp nút Confirm màu đỏ khi `variant="danger"`.
-- **Code mẫu:**
-```tsx
-import { ConfirmDialog } from '@/components/ui'
-
-<ConfirmDialog
-  open={Boolean(deletingItem)}
-  title="Xác nhận xóa tiến độ"
-  description="Hành động này không thể hoàn tác. Bạn có chắc muốn xóa bản ghi này?"
-  variant="danger"
-  loading={isDeleting}
-  onConfirm={handleDelete}
-  onClose={() => setDeletingItem(null)}
-/>
-```
+- **Vai trò:** Hộp thoại xác nhận nhanh các thao tác nguy hiểm (Xóa tài khoản, Hủy buổi tập, Gỡ ảnh đại diện, Đăng xuất) với nút xác nhận màu đỏ khi `variant="danger"`. Tái sử dụng [`Button`](ui/Button.tsx).
 
 #### 3. `Sheet`, `DropdownMenu`, `Popover`, `Tooltip`
-- Radix-based primitives cho drawer trượt bên hông, menu ngữ cảnh, popup thả nổi và gợi ý tooltip.
+- **File nguồn:** [`ui/Sheet.tsx`](ui/Sheet.tsx), [`ui/DropdownMenu.tsx`](ui/DropdownMenu.tsx), [`ui/Popover.tsx`](ui/Popover.tsx), [`ui/Tooltip.tsx`](ui/Tooltip.tsx)
+- **Vai trò:** Radix-based primitives cho drawer trượt bên hông, menu ngữ cảnh, popup thả nổi và gợi ý tooltip.
 
 ---
 
-### 4.5 Data Display, Cards & Badges
+### 6.5 Data Display, Cards, Badges & Separator
 
-#### 1. `Card` & Subcomponents
+#### 1. `Card` & Toàn bộ Compound Subcomponents
 - **File nguồn:** [`ui/Card.tsx`](ui/Card.tsx)
-- **Vai trò:** Khung hiển thị nội dung khối chuẩn RoGym với viền `border-border-default`, nền `bg-surface-card` và border-radius bo tròn chuẩn mực.
-- **Subcomponents:** `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`.
-- **Code mẫu:**
-```tsx
-import { Card, CardHeader, CardTitle, CardContent, CardFooter, Button } from '@/components/ui'
-
-<Card as="article" variant="compact" padding="md">
-  <CardHeader>
-    <CardTitle as="h2" size="md">Thông Tin Gói Tập</CardTitle>
-  </CardHeader>
-  <CardContent>
-    <p className="text-sm text-fg-secondary">Nội dung chi tiết...</p>
-  </CardContent>
-  <CardFooter align="end">
-    <Button variant="primary">Gia Hạn</Button>
-  </CardFooter>
-</Card>
-```
+- **Vai trò:** Khung hiển thị nội dung khối chuẩn RoGym với viền `border-line-subtle`, nền `bg-surface-card` và border-radius bo tròn chuẩn mực.
+- **Subcomponents đầy đủ:**
+  - `CardHeader`: Khối tiêu đề đầu thẻ
+  - `CardTitle`: Thẻ tiêu đề hỗ trợ prop `as` (`h1` - `h6`) và kích cỡ `size`
+  - `CardDescription`: Dòng phụ đề mô tả
+  - `CardMedia`: Khung hình ảnh/video tỉ lệ cố định (`aspectRatio`: `'video'` | `'square'` | `'wide'`)
+  - `CardRibbon`: Dải ruy-băng gắn góc nhãn nổi bật (`tone`: `'accent'` | `'success'` | `'danger'`)
+  - `CardContent`: Vùng nội dung thân thẻ
+  - `CardFooter`: Khối chân thẻ chứa các action buttons (hỗ trợ `align`: `'start'` | `'end'` | `'between'`)
+  - `CardSkeleton`: Khung xương tải cho toàn bộ thẻ Card
 
 #### 2. `StatCard`
 - **File nguồn:** [`ui/StatCard.tsx`](ui/StatCard.tsx)
 - **Vai trò:** Thẻ số liệu thống kê chuẩn Dashboard (KPI card) với icon, nhãn, giá trị số lớn, gợi ý trend hoặc link chuyển tiếp.
-- **Code mẫu:**
-```tsx
-import { StatCard } from '@/components/ui'
-import { Users } from 'lucide-react'
 
-<StatCard
-  icon={<Users size={20} />}
-  label="Tổng Học Viên Quản Lý"
-  value={48}
-  hint="+3 học viên mới trong tuần"
-  to="/trainer/students"
-/>
+#### 3. `Badge` & `StatusBadge`
+- **File nguồn:** [`ui/Badge.tsx`](ui/Badge.tsx), [`ui/StatusBadge.tsx`](ui/StatusBadge.tsx)
+- **Vai trò:** Smart Unified Primitive hiển thị nhãn phân loại, từ khóa hoặc trạng thái hệ thống tự động suy luận tone và đa ngôn ngữ i18n theo domain.
+- **Props & Cấu hình chính:**
+  - `status?: string | null`: Mã trạng thái nghiệp vụ (ví dụ: `active`, `pending`, `expired`, `in_progress`...).
+  - `domain?: 'member' | 'payment' | 'session' | 'subscription' | 'equipment' | 'general'`: Phân vùng nghiệp vụ để tự động suy luận Semantic Tone và text dịch đa ngôn ngữ i18n.
+  - `tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'accent'`: Ghi đè màu sắc ngữ nghĩa thủ công khi không dùng status.
+  - `emphasis?: 'solid' | 'subtle' | 'outline'`: Độ nổi bật của nhãn (mặc định `'subtle'`).
+  - `variant?: 'pill' | 'rounded'`: Kiểu dáng bo tròn hoàn toàn (`pill`, mặc định) hoặc bo góc (`rounded`).
+  - `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`: Kích thước nhãn theo thang chuẩn.
+  - `dot?: boolean`, `pulse?: boolean`: Chấm chỉ báo trạng thái và hiệu ứng nhấp nháy động (tự động bật khi status là `in_progress` hoặc `realtime`).
+  - `interactive?: boolean`: Chế độ tương tác hỗ trợ click, phím bấm Enter/Space và touch-target tối thiểu 44px trên mobile (chuẩn W3C APG & LINE LIFF).
+  - **Compound Sub-components:** `<Badge.Dot />`, `<Badge.Icon />`, `<Badge.Text />`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { Badge, StatusBadge } from '@/components/ui'
+
+// 1. Shorthand Status Badge tự động suy luận tone & text tiếng Việt theo domain
+<Badge status={member.status} domain="member" />
+<Badge status={session.status} domain="session" dot pulse />
+
+// 2. Tag / Nhãn phân loại tùy biến
+<Badge tone="accent" emphasis="subtle" size="sm">Hội viên VIP</Badge>
+<Badge tone="success" variant="rounded" dot>Đang tập</Badge>
+
+// 3. Cú pháp Compound Sub-components
+<Badge tone="warning">
+  <Badge.Dot pulse />
+  <Badge.Text>Đang xử lý yêu cầu</Badge.Text>
+</Badge>
+
+// 4. Backward-compatible Alias
+<StatusBadge status="active" />
 ```
 
-#### 3. `StatusBadge` & `Badge`
-- **File nguồn:** [`ui/StatusBadge.tsx`](ui/StatusBadge.tsx), [`ui/Badge.tsx`](ui/Badge.tsx)
-- **Vai trò:** Nhãn hiển thị trạng thái hệ thống với tone màu tự động (`success`, `warning`, `danger`, `info`, `neutral`).
+#### 4. `Separator`
+- **File nguồn:** [`ui/Separator.tsx`](ui/Separator.tsx)
+- **Vai trò:** Đường phân cách ngữ nghĩa dựa trên Radix Separator. Hỗ trợ hiển thị nhãn chữ giữa dòng (`label`) và xoay chiều `orientation="horizontal" | "vertical"`.
+- **Code mẫu:**
+```tsx
+import { Separator } from '@/components/ui'
 
-#### 4. `Avatar` & `AvatarGroup`
-- Hiển thị ảnh đại diện học viên / HLV với fallback ký tự chữ cái đầu tiên (Initials) và viền chuẩn.
+// Đường kẻ ngang có nhãn chữ giữa
+<Separator label="HOẶC TIẾP TỤC VỚI" />
+
+// Đường kẻ dọc phân cách thanh công cụ
+<div className="flex h-6 items-center">
+  <span>Mục 1</span>
+  <Separator orientation="vertical" />
+  <span>Mục 2</span>
+</div>
+```
+
+#### 5. `Avatar` & `AvatarGroup`
+- **File nguồn:** [`ui/Avatar.tsx`](ui/Avatar.tsx)
+- **Vai trò:** Hiển thị ảnh đại diện học viên / HLV với fallback ký tự chữ cái đầu tiên (Initials) và viền chuẩn.
 
 ---
 
-### 4.6 Tables & Lists
+### 6.6 Tables & Lists
 
 #### 1. `Table` & `TableContainer`
 - **File nguồn:** [`ui/Table.tsx`](ui/Table.tsx)
@@ -537,118 +813,157 @@ import { Users } from 'lucide-react'
 - **File nguồn:** [`ui/ResponsiveTable.tsx`](ui/ResponsiveTable.tsx)
 - **Vai trò:** Nhận vào danh sách `columns` (`ColumnDef<T>`) và mảng `data`. Tự động render dạng Bảng dữ liệu trên Desktop (>= 768px) và tự chuyển sang danh sách dạng Card bo góc trên Mobile (< 768px).
 
-#### 3. `VirtualDataTable`
+#### 3. `VirtualDataTable` *(Heavy Primitive)*
 - **File nguồn:** [`ui/VirtualDataTable.tsx`](ui/VirtualDataTable.tsx)
-- **Vai trò:** Tối ưu hiệu năng cho danh sách lớn (> 500 records) bằng kỹ thuật ảo hóa DOM (Windowing/Virtualization).
+- **Vai trò:** Tối ưu hiệu năng cho danh sách lớn (> 500 records) bằng kỹ thuật ảo hóa DOM (Windowing/Virtualization qua `@tanstack/react-virtual`).
+- **Chỉ dẫn:** Bắt buộc áp dụng `React.lazy` khi sử dụng ở các màn hình thông thường để tránh làm nặng initial bundle (Xem mục 3.3).
 
 ---
 
-### 4.7 Navigation & Page Layout Structure
+### 6.7 Navigation, Accordion & Layout Controls
 
-#### 1. `Page` & `PageHeader` (from `PageUI.tsx`)
-- **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx)
-- **Vai trò:** Khung bao bọc layout của toàn bộ màn hình chức năng. `PageHeader` chuẩn hóa tiêu đề trang, dòng thông tin phụ (eyebrow, description) và khối các nút hành động (actions).
-- **Code mẫu:**
+#### 1. `Accordion` & `AccordionGroup`
+- **File nguồn:** [`ui/Accordion.tsx`](ui/Accordion.tsx)
+- **Vai trò ngữ nghĩa APG:** Khối gập mở thu gọn nội dung tuân thủ APG Accordion pattern. Hỗ trợ phím mũi tên `ArrowUp`/`ArrowDown`/`Home`/`End`, tự động đồng bộ `aria-expanded` và `aria-controls`.
+- **Subcomponents & Props:**
+  - `Accordion`: Provider chính (`type`: `'single'` | `'multiple'`, `variant`: `'card'` | `'separated'` | `'flush'`)
+  - `AccordionItem`: Khối từng mục (`value`: string duy nhất)
+  - `AccordionTrigger`: Nút bấm gập mở có icon chevron xoay tự động
+  - `AccordionContent`: Vùng nội dung trượt mở mượt mà
+  - `AccordionGroup`: Component bọc tiện ích nhận mảng `items` (`AccordionGroupItem[]`)
+- **Code mẫu TSX:**
 ```tsx
-import { Page, PageHeader, ButtonLink } from '@/components/ui'
-import { Plus } from 'lucide-react'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui'
 
-export default function ExamplePage() {
-  return (
-    <Page>
-      <PageHeader
-        eyebrow="Quản Lý Học Viên"
-        title="Danh Sách Học Viên Đang Phụ Trách"
-        description="Theo dõi thể trạng, lịch tập và giáo án của từng học viên."
-        actions={
-          <ButtonLink variant="primary" to="/trainer/sessions/create">
-            <Plus size={16} /> Tạo Buổi Tập
-          </ButtonLink>
-        }
-      />
-      {/* Page Content */}
-    </Page>
-  )
-}
+<Accordion type="single" variant="card" defaultValue="faq-1">
+  <AccordionItem value="faq-1">
+    <AccordionTrigger>Quy định bảo lưu gói tập thế nào?</AccordionTrigger>
+    <AccordionContent>Hội viên được bảo lưu tối đa 30 ngày mỗi năm...</AccordionContent>
+  </AccordionItem>
+</Accordion>
 ```
 
-#### 2. `Tabs`, `TabsBar`, `SegmentedControl`, `Breadcrumb`, `Stepper`, `Pagination`
-- Điều hướng tab pills/underline, phân đoạn, vệt điều hướng breadcrumb và thanh chia trang.
+#### 2. `Page` & `PageHeader` (from `PageUI.tsx`)
+- **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx)
+- **Vai trò:** Khung bao bọc layout của toàn bộ màn hình chức năng. `PageHeader` chuẩn hóa tiêu đề trang, dòng thông tin phụ (eyebrow, description) và khối các nút hành động (actions).
+
+#### 3. `Tabs`, `TabsBar` & `SegmentedControl`
+- **File nguồn:** [`ui/Tabs.tsx`](ui/Tabs.tsx), [`ui/SegmentedControl.tsx`](ui/SegmentedControl.tsx)
+- **Vai trò:** Điều hướng tab pills/underline và thanh chọn phân đoạn.
+
+#### 4. `Breadcrumb` & `Stepper`
+- **File nguồn:** [`ui/Breadcrumb.tsx`](ui/Breadcrumb.tsx), [`ui/Stepper.tsx`](ui/Stepper.tsx)
+- **Vai trò:** Vệt điều hướng phân cấp trang và thanh điều khiển tiến trình nhiều bước (Wizard steps).
+
+#### 5. `ThemeToggle` & `ThemeSegmentedControl`
+- **File nguồn:** [`ui/ThemeToggle.tsx`](ui/ThemeToggle.tsx), [`ui/ThemeSegmentedControl.tsx`](ui/ThemeSegmentedControl.tsx)
+- **Vai trò:** Điều khiển giao diện Dark/Light/System theme theo Design Tokens 2 lớp:
+  - `ThemeToggle`: Nút tròn icon Sun/Moon xoay hiệu ứng mượt mà.
+  - `ThemeSegmentedControl`: Thanh chọn phân đoạn chuẩn APG RadioGroup hỗ trợ 3 chế độ (`light`, `dark`, `system`).
+- **Code mẫu:**
+```tsx
+import { ThemeToggle, ThemeSegmentedControl } from '@/components/ui'
+
+// Đặt trên Topbar
+<ThemeToggle size="md" />
+
+// Đặt trong trang Cài đặt (Settings)
+<ThemeSegmentedControl size="md" fullWidth />
+```
+
+#### 6. `LanguageSwitcher`
+- **File nguồn:** [`ui/LanguageSwitcher.tsx`](ui/LanguageSwitcher.tsx)
+- **Vai trò:** Nút chuyển đổi nhanh ngôn ngữ i18n giữa Tiếng Việt (`vi`) và Tiếng Nhật (`ja`).
 
 ---
 
-### 4.8 Feedback, Loaders & States
+### 6.8 Feedback, Loaders & Progress States
 
-#### 1. `PageSkeleton`, `Skeleton`, `TableSkeleton`
+#### 1. `ProgressBar`
+- **File nguồn:** [`ui/ProgressBar.tsx`](ui/ProgressBar.tsx)
+- **Vai trò ngữ nghĩa APG:** Thanh tiến trình định lượng tuân thủ chuẩn `role="progressbar"`, tự động cập nhật `aria-valuenow`, `aria-valuemin`, `aria-valuemax`.
+- **Props chính:** `value: number`, `max?: number`, `tone?: Tone`, `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `label?: ReactNode`, `showValue?: boolean`, `animated?: boolean`.
+- **Code mẫu:**
+```tsx
+import { ProgressBar } from '@/components/ui'
+
+<ProgressBar
+  value={8}
+  max={12}
+  tone="accent"
+  size="md"
+  label="Tiến độ buổi tập đã hoàn thành"
+  showValue
+  animated
+/>
+```
+
+#### 2. `PageSkeleton`, `Skeleton`, `TableSkeleton`
 - **File nguồn:** [`ui/Skeleton.tsx`](ui/Skeleton.tsx), [`ui/PageUI.tsx`](ui/PageUI.tsx)
-- **Vai trò:** Hiệu ứng khung xương tải dữ liệu (Shimmer animation) giảm CLS (Cumulative Layout Shift).
+- **Vai trò:** Hiệu ứng khung xương tải dữ liệu (Shimmer animation) cố định kích thước để triệt tiêu hiện tượng giật giao diện (CLS = 0).
 
-#### 2. `PageEmptyState` & `EmptyState`
+#### 3. `PageEmptyState` & `EmptyState`
 - **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx), [`ui/EmptyState.tsx`](ui/EmptyState.tsx)
 - **Vai trò:** Hiển thị khi danh sách trống dữ liệu kèm hình minh họa, thông điệp hướng dẫn và nút tạo mới (Action CTA).
 
-#### 3. `PageErrorState` & `Alert`
+#### 4. `PageErrorState` & `Alert`
 - **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx), [`ui/Alert.tsx`](ui/Alert.tsx)
-- **Vai trò:** Báo lỗi tải dữ liệu với nút "Thử lại" (`onRetry`) hoặc thông báo cảnh báo inline.
+- **Vai trò:** Báo lỗi tải dữ liệu với nút "Thử lại" (`onRetry`) hoặc thông báo cảnh báo inline (`tone`: `'danger'` | `'warning'`).
 
 ---
 
-### 4.9 Security & Performance Primitives
+### 6.9 Security & Data Optimization
 
-#### 1. `SanitizedHTML`
+#### 1. `SanitizedHTML` *(Heavy Primitive)*
 - **File nguồn:** [`ui/SanitizedHTML.tsx`](ui/SanitizedHTML.tsx)
 - **Vai trò:** Làm sạch chuỗi HTML bằng DOMPurify trước khi render, chống tấn công XSS. Tuyệt đối không dùng `dangerouslySetInnerHTML` trần trụi.
+- **Chỉ dẫn:** Bắt buộc áp dụng Dynamic Import khi trang không thuộc Critical Rendering Path (Xem mục 3.3).
 
 ---
 
-### 4.10 Icons & Graphics
+### 6.10 Icons & Graphics
 
 #### 1. `Icon` & `LineIcon`
 - **File nguồn:** [`ui/Icon.tsx`](ui/Icon.tsx), [`ui/LineIcon.tsx`](ui/LineIcon.tsx)
 - **Vai trò:** UI Primitives biểu tượng tuân thủ hệ thống Design Tokens (size `xs` - `xl`, tone, fg) và chuẩn WCAG 2.1 AA a11y (`aria-hidden="true"` khi trang trí, `role="img"` kèm `<title>` và `aria-label` khi có label). `LineIcon` cung cấp icon vector chuẩn của nền tảng LINE messenger/LIFF cho các tác vụ đăng nhập và liên kết tài khoản.
-- **Code mẫu:**
-```tsx
-import { LineIcon } from '@/components/ui'
-
-// Chế độ trang trí (kèm text)
-<LineIcon size="sm" className="fill-current text-primary" />
-
-// Chế độ độc lập có accessible name
-<LineIcon size="md" label="Liên kết tài khoản LINE" />
-```
 
 ---
 
-## CHƯƠNG 5: CATALOG SHARED COMPOSITES & DOMAIN SHELLS (`shared/`)
+## CHƯƠNG 7: CATALOG SHARED COMPOSITES & APPLICATION SHELLS (`shared/`)
 
-Tất cả các thành phần trong `client/src/components/shared/` phục vụ mục đích liên kết đa domain:
+Tất cả các thành phần trong `client/src/components/shared/` phục vụ mục đích xây dựng khung ứng dụng (Shells) và tái sử dụng đa vai trò (Multi-role composites):
 
 | Component | File nguồn | Vai trò chính | Cách áp dụng chuẩn |
 | :--- | :--- | :--- | :--- |
-| **`SessionStatusBadge`** | [`shared/SessionStatusBadge.tsx`](shared/SessionStatusBadge.tsx) | Nhãn trạng thái buổi tập PT (`scheduled`, `in_progress`, `completed`, `cancelled`) | `<SessionStatusBadge status={session.status} />` |
-| **`MemberStatusBadge`** | [`shared/MemberStatusBadge.tsx`](shared/MemberStatusBadge.tsx) | Nhãn trạng thái học viên (`active`, `inactive`, `pending`, `suspended`) | `<MemberStatusBadge status={member.status} />` |
-| **`SubscriptionStatusBadge`** | [`shared/SubscriptionStatusBadge.tsx`](shared/SubscriptionStatusBadge.tsx) | Nhãn trạng thái gói hội viên (`active`, `expired`, `cancelled`, `pending`) | `<SubscriptionStatusBadge status={sub.status} />` |
-| **`PaymentStatusBadge`** | [`shared/PaymentStatusBadge.tsx`](shared/PaymentStatusBadge.tsx) | Nhãn trạng thái hóa đơn / giao dịch (`paid`, `pending`, `failed`, `refunded`) | `<PaymentStatusBadge status={tx.status} />` |
-| **`PageLoader`** | [`shared/Spinner.tsx`](shared/Spinner.tsx) | Spinner tải dữ liệu toàn màn hình hoặc khối Suspense fallback | `<Suspense fallback={<PageLoader />}>` |
-| **`SubscriptionRequired`** | [`shared/SubscriptionRequired.tsx`](shared/SubscriptionRequired.tsx) | Khóa màn hình nếu học viên chưa có gói tập hợp lệ | Bọc quanh nội dung trang tập luyện |
+| **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | Shell thanh điều hướng cạnh bên màn hình lớn cho Owner, Staff, Trainer | Đặt trong Layout chính của Desktop |
+| **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | Shell thanh tiêu đề đỉnh ứng dụng chứa Avatar, ThemeToggle, Chuông thông báo | Đặt trên cùng của mọi trang Dashboard |
+| **`BottomNav`** | [`shared/BottomNav.tsx`](shared/BottomNav.tsx) | Shell thanh điều hướng đáy ứng dụng trên di động & LINE LIFF | Tự động hiển thị trên thiết bị `< 768px` |
+| **`ProtectedRoute`** | [`shared/ProtectedRoute.tsx`](shared/ProtectedRoute.tsx) | Bọc bảo vệ Route: Kiểm tra hydrate store, vai trò `allowedRoles` và redirect LINE an toàn | `<ProtectedRoute allowedRoles={['owner', 'staff']}><Page /></ProtectedRoute>` |
+| **`NotificationUI`** | [`shared/NotificationUI.tsx`](shared/NotificationUI.tsx) | Hệ thống thành phần hiển thị thông báo: `NotificationToast`, `NotificationAlert`, `NotificationPanel` | Sử dụng trong hệ thống Toast & Notification Dropdown |
 | **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | Chuông thông báo Realtime tích hợp Supabase WebSocket | Đặt trên Topbar ứng dụng |
+| **`PageLoader`** | [`shared/Spinner.tsx`](shared/Spinner.tsx) | Spinner tải dữ liệu toàn màn hình hoặc khối Suspense fallback | `<Suspense fallback={<PageLoader />}>` |
+| **`SubscriptionRequired`** | [`shared/SubscriptionRequired.tsx`](shared/SubscriptionRequired.tsx) | Khóa màn hình nếu học viên chưa có gói tập hợp lệ | Bọc quanh nội dung trang tập luyện của Member |
 | **`ErrorBoundary`** | [`shared/ErrorBoundary.tsx`](shared/ErrorBoundary.tsx) | Bắt lỗi Runtime React, chống sập ứng dụng trắng màn hình | Bọc ở cấp Router hoặc Layout |
+
+> [!CAUTION]
+> **Lưu ý về Tách biệt Phạm vi (Scope Boundary):**  
+> Thư mục `client/src/components/shared/` chỉ chứa các thành phần đa vai trò (Multi-role) đã được kiểm duyệt. Các file mang tính chất dead-code hoặc vi phạm đặt tên role trong shared (như `OwnerDateRangeFilter.tsx`) đã bị loại trừ khỏi catalog chính thức và được lên kế hoạch dọn dẹp ở Giai đoạn 3 (P2).
 
 ---
 
-## CHƯƠNG 6: KỶ LUẬT THÉP CHỐNG TRÙNG LẶP & NGHIÊM CẤM FACADES
+## CHƯƠNG 8: KỶ LUẬT THÉP CHỐNG TRÙNG LẶP & NGHIÊM CẤM FACADES
 
-### 6.1 Năm Quy Tắc Vàng (The 5 Golden Rules)
+### 8.1 Năm Quy Tắc Vàng (The 5 Golden Rules)
 
 > [!CAUTION]
 > **QUY TẮC BẤT KHẢ XÂM PHẠM:**
 > 1. **Tra cứu trước khi Code (Search First, Code Later):** Trước khi tạo bất kỳ thẻ tương tác hoặc khối giao diện nào, bạn BẮT BUỘC phải tra cứu xem thành phần đó đã có trong `@/components/ui` hoặc `@/components/shared` hay chưa.
 > 2. **Nghiêm Cấm Tạo Facade Proxy:** Tuyệt đối KHÔNG tạo các file trung gian re-export đổi tên (như `MemberUI.tsx`, `TrainerUI.tsx`, `OwnerUI.tsx`, `StaffUI.tsx`). Tất cả import phải trực tiếp từ `@/components/ui`.
-> 3. **Nghiêm Cấm Trùng Logic / Trùng Mục Đích:** Nếu một component đã có khả năng hiển thị bằng cách cấu hình Props/Variants (ví dụ: `Button` có 10+ variants, `Card` có 4 variants, `Table` có `ResponsiveTable`), NGHIÊM CẤM tạo một component mới có cùng mục đích (ví dụ: cấm tạo `CustomButton`, `CustomCard`, `MyTable`).
+> 3. **Nghiêm Cấm Trùng Logic / Trùng Mục Đích:** Nếu một component đã có khả năng hiển thị bằng cách cấu hình Props/Variants (ví dụ: `Button` có 10+ variants, `Card` có 8+ subcomponents, `Accordion` có 3 variants), NGHIÊM CẤM tạo một component mới có cùng mục đích (ví dụ: cấm tạo `CustomButton`, `CustomCard`, `MyAccordion`).
 > 4. **Tách Rời Rạch Ròi Business Logic Khỏi Primitives:** Nếu component có logic nghiệp vụ (như query API, dropdown chứa danh sách học viên PT), nó PHẢI nằm trong thư mục domain tương ứng (ví dụ: `@/components/trainer/StudentCombobox.tsx`), KHÔNG ĐƯỢC nhét vào `@/components/ui`.
-> 5. **Quy Trình 4 Bước Đóng Góp Component Mới:** Nếu thực sự phát sinh một UI Primitive mới chưa từng có trong hệ thống, phải thực hiện đúng quy trình kiểm định tại mục 6.2.
+> 5. **Quy Trình 4 Bước Đóng Góp Component Mới:** Nếu thực sự phát sinh một UI Primitive mới chưa từng có trong hệ thống, phải thực hiện đúng quy trình kiểm định tại mục 8.2.
 
-### 6.2 Quy Trình 4 Bước Đóng Góp Component Mới (Contribution Workflow)
+### 8.2 Quy Trình 4 Bước Đóng Góp Component Mới (Contribution Workflow)
 
 ```mermaid
 graph TD
@@ -661,14 +976,15 @@ graph TD
 
 ---
 
-## CHƯƠNG 7: BẢNG TRA CỨU NHANH 5 GIÂY (CHEAT SHEET MATRIX)
+## CHƯƠNG 9: BẢNG TRA CỨU NHANH 5 GIÂY (CHEAT SHEET MATRIX)
 
 Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bảng sau để biết chính xác component và đường dẫn import:
 
 | Tôi muốn làm gì? | Sử dụng Component | Import từ đâu? |
 | :--- | :--- | :--- |
 | Nút bấm tương tác thông thường | `Button` | `import { Button } from '@/components/ui'` |
-| Nút chuyển trang (navigate) | `ButtonLink` | `import { ButtonLink } from '@/components/ui'` |
+| Nút chuyển trang (navigate nội bộ) | `ButtonLink` | `import { ButtonLink } from '@/components/ui'` |
+| Nút liên kết ra ngoài / download | `ButtonAnchor` | `import { ButtonAnchor } from '@/components/ui'` |
 | Nút submit form có loading | `SubmitButton` | `import { SubmitButton } from '@/components/ui'` |
 | Nút quay lại trang trước | `BackButton` | `import { BackButton } from '@/components/ui'` |
 | Bao bọc toàn trang + Tiêu đề trang | `Page`, `PageHeader` | `import { Page, PageHeader } from '@/components/ui'` |
@@ -678,23 +994,31 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 | Form nhập liệu + Label + Báo lỗi | `Form`, `FormField` | `import { Form, FormField } from '@/components/ui'` |
 | Ô nhập chữ 1 dòng | `Input` | `import { Input } from '@/components/ui'` |
 | Ô nhập số lượng, tiền tệ | `NumberInput` | `import { NumberInput } from '@/components/ui'` |
+| Ô nhập mã OTP 6 số | `OtpInput` | `import { OtpInput } from '@/components/ui'` |
 | Ô nhập văn bản nhiều dòng | `Textarea` | `import { Textarea } from '@/components/ui'` |
-| Dropdown chọn 1 giá trị | `Select` | `import { Select } from '@/components/ui'` |
-| Hộp tìm kiếm có debounce | `SearchToolbar`, `SearchInput` | `import { SearchToolbar } from '@/components/ui'` |
+| Dropdown chọn 1 giá trị chuẩn Radix | `Select` | `import { Select } from '@/components/ui'` |
+| Hộp tìm kiếm có debounce 300ms | `SearchToolbar`, `SearchInput` | `import { SearchToolbar } from '@/components/ui'` |
 | Chọn ngày tháng (Popover lịch) | `DatePickerInput` | `import { DatePickerInput } from '@/components/ui'` |
 | Hộp thoại xác nhận hành động nguy hiểm | `ConfirmDialog` | `import { ConfirmDialog } from '@/components/ui'` |
-| Hộp thoại Modal chứa nội dung form | `Modal` | `import { Modal } from '@/components/ui'` |
-| Thẻ thông tin bài viết / khối | `Card`, `CardTitle` | `import { Card, CardTitle } from '@/components/ui'` |
+| Hộp thoại Modal chứa nội dung form | `Modal`, `ModalFooter` | `import { Modal, ModalFooter } from '@/components/ui'` |
+| Khung khối thông tin dạng Card | `Card`, `CardTitle`, `CardContent` | `import { Card, CardTitle, CardContent } from '@/components/ui'` |
 | Thẻ thống kê Dashboard (KPI) | `StatCard` | `import { StatCard } from '@/components/ui'` |
+| Khối gập mở nội dung (Accordion) | `Accordion`, `AccordionItem` | `import { Accordion, AccordionItem } from '@/components/ui'` |
+| Đường kẻ phân cách có nhãn chữ | `Separator` | `import { Separator } from '@/components/ui'` |
+| Thanh tiến trình định lượng % | `ProgressBar` | `import { ProgressBar } from '@/components/ui'` |
+| Nút chuyển đổi Dark/Light theme | `ThemeToggle` | `import { ThemeToggle } from '@/components/ui'` |
+| Bộ chọn theme Dark/Light/System | `ThemeSegmentedControl` | `import { ThemeSegmentedControl } from '@/components/ui'` |
+| Nút chuyển ngôn ngữ giao diện (VI/JA) | `LanguageSwitcher` | `import { LanguageSwitcher } from '@/components/ui'` |
 | Bảng dữ liệu tự co giãn trên mobile | `ResponsiveTable` | `import { ResponsiveTable } from '@/components/ui'` |
 | Bảng dữ liệu HTML semantic chuẩn | `TableContainer`, `Table` | `import { TableContainer, Table } from '@/components/ui'` |
-| Bảng dữ liệu cực lớn > 500 dòng | `VirtualDataTable` | `import { VirtualDataTable } from '@/components/ui'` |
-| Nhãn trạng thái học viên | `MemberStatusBadge` | `import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'` |
-| Nhãn trạng thái buổi tập PT | `SessionStatusBadge` | `import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'` |
-| Nhãn trạng thái gói hội viên | `SubscriptionStatusBadge` | `import { SubscriptionStatusBadge } from '@/components/shared/SubscriptionStatusBadge'` |
-| Dropdown chọn học viên của Trainer | `StudentCombobox` | `import { StudentCombobox } from '@/components/trainer/StudentCombobox'` |
+| Bảng dữ liệu cực lớn > 500 dòng | `VirtualDataTable` *(Lazy load)* | `const VirtualDataTable = lazy(...)` |
+| Khung ứng dụng: Sidebar cạnh bên | `Sidebar` | `import { Sidebar } from '@/components/shared/Sidebar'` |
+| Khung ứng dụng: Topbar đỉnh màn hình | `Topbar` | `import { Topbar } from '@/components/shared/Topbar'` |
+| Khung ứng dụng: BottomNav đáy mobile | `BottomNav` | `import { BottomNav } from '@/components/shared/BottomNav'` |
+| Bọc bảo vệ route theo role & hydrate | `ProtectedRoute` | `import ProtectedRoute from '@/components/shared/ProtectedRoute'` |
+| Nhãn trạng thái nghiệp vụ (Học viên, PT, Gói tập, Thanh toán) | `Badge` (status, domain) | `import { Badge } from '@/components/ui'` |
+| Nhãn trạng thái hệ thống chung | `StatusBadge` | `import { StatusBadge } from '@/components/ui'` |
 | Chuông thông báo Realtime | `NotificationBell` | `import { NotificationBell } from '@/components/shared/NotificationBell'` |
+| Thông báo toast / panel thông báo | `NotificationUI` | `import { NotificationToast } from '@/components/shared/NotificationUI'` |
 | Spinner tải trang toàn màn hình | `PageLoader` | `import { PageLoader } from '@/components/shared/Spinner'` |
-| Trình chọn gói tập kèm Lightbox Gallery | `PackagePicker` | `import { PackagePicker } from '@/components/subscription'` |
 | Biểu tượng LINE Messenger (LIFF / Login) | `LineIcon` | `import { LineIcon } from '@/components/ui'` |
-

@@ -83,4 +83,24 @@ describe('ConfirmDialog Primitive', () => {
     fireEvent.click(confirmBtn)
     expect(handleConfirm).not.toHaveBeenCalled()
   })
+
+  it('renders warning variant with warning confirm button', () => {
+    const handleClose = vi.fn()
+    const handleConfirm = vi.fn()
+
+    render(
+      <ConfirmDialog
+        open={true}
+        variant="warning"
+        onClose={handleClose}
+        onConfirm={handleConfirm}
+        title="Cảnh báo thao tác"
+        description="Hành động này có thể ảnh hưởng đến hệ thống."
+        confirmLabel="Tiếp tục"
+      />
+    )
+
+    const confirmBtn = screen.getByRole('button', { name: 'Tiếp tục' })
+    expect(confirmBtn).toHaveClass('bg-status-warning-solid')
+  })
 })

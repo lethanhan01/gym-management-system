@@ -515,9 +515,9 @@ export default function MemberChatPage() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-sm font-semibold text-fg-primary truncate">
+                      <h3 className="text-sm font-semibold text-fg-primary truncate">
                         {conv.participant?.fullName || t('trainer', 'Huấn luyện viên')}
-                      </h4>
+                      </h3>
                       {lastDate && (
                         <span className="text-[11px] text-fg-muted shrink-0">
                           {lastDate}

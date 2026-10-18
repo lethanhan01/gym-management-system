@@ -22,6 +22,7 @@ import { BookPtSessionModal } from './BookPtSessionModal'
 import { CancelPtBookingModal } from './CancelPtBookingModal'
 import {
   Alert,
+  Badge,
   Button,
   Card,
   Modal,
@@ -125,17 +126,6 @@ function daysUntil(iso: string, t: TFunction<'member'>) {
   return t('workout.schedule.daysLeft', { count: diff })
 }
 
-// ── Session tooltip bubble ─────────────────────────────────────────────────────
-
-function getSessionStatusStyle(status: string) {
-  if (status === 'completed') {
-    return 'border-border-subtle bg-bg-surface text-fg-muted'
-  }
-  if (status === 'cancelled') {
-    return 'border-status-warning-border bg-status-warning-subtle text-status-warning-fg'
-  }
-  return 'border-status-success-border bg-status-success-subtle text-status-success-fg'
-}
 
 function getCalendarSessionStyle(status: string) {
   if (status === 'completed') {
@@ -180,13 +170,13 @@ function SessionTooltip({
             <span>{session.roomName}</span>
           </div>
         )}
-        <div
-          className={`mt-1 inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap ${getSessionStatusStyle(
-            session.status,
-          )}`}
-        >
-          {t(`workout.schedule.statusLabel.${session.status}`, { defaultValue: session.status })}
-        </div>
+        <Badge
+          size="xs"
+          variant="rounded"
+          status={session.status}
+          domain="session"
+          className="mt-1"
+        />
       </div>
     </div>
   )
@@ -344,19 +334,6 @@ const CalendarCell = memo(function CalendarCell({
 
 // ── Selected Date Section ──────────────────────────────────────────────────────
 
-function StatusBadge({ status }: Readonly<{ status: string }>) {
-  const { t } = useTranslation('member')
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${getSessionStatusStyle(
-        status,
-      )}`}
-    >
-      {t(`workout.schedule.statusLabel.${status}`, { defaultValue: status })}
-    </span>
-  )
-}
-
 function SelectedDateSection({
   date,
   sessions,
@@ -402,7 +379,7 @@ function SelectedDateSection({
                   <span className="text-sm font-bold text-fg-primary">
                     {fmtTime(s.startTime, locale)}
                   </span>
-                  <StatusBadge status={s.status} />
+                  <Badge status={s.status} domain="session" size="sm" />
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-secondary">
                   {s.trainerName && (
@@ -661,7 +638,7 @@ function PastRow({
           </p>
         )}
       </div>
-      <StatusBadge status={session.status} />
+      <Badge status={session.status} domain="session" size="sm" />
     </Button>
   )
 }
@@ -810,7 +787,7 @@ function renderSessionDetailContent({
         <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
           <p className="text-xs font-semibold uppercase text-fg-muted">{t('workout.schedule.fieldStatus')}</p>
           <div className="mt-2">
-            <StatusBadge status={session.status} />
+            <Badge status={session.status} domain="session" />
           </div>
         </div>
         <div className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">

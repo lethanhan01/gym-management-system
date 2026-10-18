@@ -6,6 +6,7 @@ import {
   type TrainerSummary,
   type TrainerReviewDetail,
 } from '@/services/member.service'
+import { fileService } from '@/services/file.service'
 import {
   Alert,
   Avatar,
@@ -65,14 +66,11 @@ export default function TrainerReviewsModal({
       ...trainer,
       ...detail.trainer,
       avatarUrl:
-        trainer.avatarUrl ??
-        (detail.trainer.avatarFileId ? `/api/v1/files/${detail.trainer.avatarFileId}` : null),
+        trainer.avatarUrl ?? fileService.getFileUrl(detail.trainer.avatarFileId),
     }
   }, [detail?.trainer, trainer])
 
-  const trainerAvatarSrc = activeTrainer?.avatarFileId
-    ? `/api/v1/files/${activeTrainer.avatarFileId}`
-    : (activeTrainer?.avatarUrl ?? null)
+  const trainerAvatarSrc = fileService.getFileUrl(activeTrainer?.avatarFileId) ?? (activeTrainer?.avatarUrl ?? null)
 
   const fetchReviews = useCallback(
     async (staffId: string, page = 1, append = false) => {
@@ -386,10 +384,7 @@ export default function TrainerReviewsModal({
                       <Avatar
                         src={
                           !r.isAnonymous
-                            ? (r.reviewerAvatarUrl ??
-                                (r.reviewerAvatarFileId
-                                  ? `/api/v1/files/${r.reviewerAvatarFileId}`
-                                  : null))
+                            ? (r.reviewerAvatarUrl ?? fileService.getFileUrl(r.reviewerAvatarFileId))
                             : null
                         }
                         name={r.reviewerName || t('chooseTrainer.modal.anonymousUser')}

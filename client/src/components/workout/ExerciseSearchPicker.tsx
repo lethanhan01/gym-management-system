@@ -1,12 +1,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Dumbbell, Loader2 } from 'lucide-react'
-import workoutService, {
-  type Exercise,
-  type ExerciseBodyPart,
-  type ExerciseEquipment,
-  type ExerciseMuscle,
-} from '@/services/workout.service'
+import workoutService, { type Exercise } from '@/services/workout.service'
+import { useExerciseMetadataQuery } from '@/hooks/queries/useExerciseMetadataQuery'
 import { SearchToolbar } from '@/components/ui/SearchToolbar'
 import { ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { Button } from '@/components/ui/Button'
@@ -41,10 +37,11 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
   const [draftTargetMuscleId, setDraftTargetMuscleId] = useState<number | undefined>()
   const [draftEquipmentId, setDraftEquipmentId] = useState<number | undefined>()
 
-  // Lookup options
-  const [bodyParts, setBodyParts] = useState<ExerciseBodyPart[]>([])
-  const [muscles, setMuscles] = useState<ExerciseMuscle[]>([])
-  const [equipments, setEquipments] = useState<ExerciseEquipment[]>([])
+  // Lookup options via TanStack Query v5
+  const { data: metadata } = useExerciseMetadataQuery()
+  const bodyParts = metadata?.bodyParts ?? []
+  const muscles = metadata?.muscles ?? []
+  const equipments = metadata?.equipments ?? []
 
   // Exercises data
   const [exercises, setExercises] = useState<Exercise[]>([])
@@ -56,28 +53,6 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
 
   // Track latest request to avoid race conditions
   const requestSeq = useRef(0)
-
-  // Load lookups once
-  useEffect(() => {
-    let mounted = true
-    void Promise.all([
-      workoutService.getBodyParts(),
-      workoutService.getMuscles(),
-      workoutService.getEquipments(),
-    ])
-      .then(([bp, mu, eq]) => {
-        if (!mounted) return
-        setBodyParts(bp)
-        setMuscles(mu)
-        setEquipments(eq)
-      })
-      .catch((err) => {
-        console.error('Failed to load exercise lookups', err)
-      })
-    return () => {
-      mounted = false
-    }
-  }, [])
 
   // Fetch initial/filtered page of exercises (page 1)
   const fetchExercises = useCallback(

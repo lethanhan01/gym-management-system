@@ -19,6 +19,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Badge,
 } from '@/components/ui'
 import { useTrainerSessionsQuery } from '@/hooks/queries/useTrainerSessionsQuery'
 import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
@@ -33,7 +34,6 @@ import {
   todayInput,
 } from '@/lib/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
-import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import type { TrainingSession } from '@/services/training-session.service'
 
 function startOfWeekVN(value: Date) {
@@ -130,7 +130,7 @@ function CalendarGridView({
                     {session.roomName ?? t('sessions.calendar.noRoom')}
                   </div>
                   <div className="mt-2">
-                    <SessionStatusBadge status={session.status} />
+                    <Badge status={session.status} domain="session" />
                   </div>
                 </Button>
               ))}
@@ -177,7 +177,6 @@ export default function TrainerSessionsPage() {
     pageSize: 100,
     sort: 'start_time:asc',
   })
-  const calData = calQueryResult?.data ?? []
   const calError = calQueryError ? getApiError(calQueryError, 'Không thể tải lịch dạy.') : null
 
   const calDays = useMemo(
@@ -191,15 +190,16 @@ export default function TrainerSessionsPage() {
   )
 
   const sessionsByDay = useMemo(() => {
-    const map = new Map<string, typeof calData>()
-    for (const s of calData) {
+    const list = calQueryResult?.data ?? []
+    const map = new Map<string, typeof list>()
+    for (const s of list) {
       const key = toDateInput(s.startTime)
       const existing = map.get(key)
       if (existing) existing.push(s)
       else map.set(key, [s])
     }
     return map
-  }, [calData])
+  }, [calQueryResult?.data])
 
   function moveCalendar(direction: number) {
     const next = new Date(anchor)
@@ -421,7 +421,7 @@ export default function TrainerSessionsPage() {
                         {session.roomName ?? t('sessions.calendar.noRoom')}
                       </TableCell>
                       <TableCell className="px-5 py-4">
-                        <SessionStatusBadge status={session.status} />
+                        <Badge status={session.status} domain="session" />
                       </TableCell>
                       <TableCell className="px-5 py-4 text-right">
                         <Button
@@ -453,7 +453,7 @@ export default function TrainerSessionsPage() {
                         {formatDateTime(session.startTime)}
                       </div>
                     </div>
-                    <SessionStatusBadge status={session.status} />
+                    <Badge status={session.status} domain="session" />
                   </div>
                   <div className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
                     <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}

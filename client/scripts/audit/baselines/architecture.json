@@ -14,9 +14,6 @@
   "src/components/shared/NotificationBell.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/components/shared/Sidebar.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
@@ -28,9 +25,6 @@
   },
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
-  },
-  "src/components/ui/Breadcrumb.tsx": {
-    "NO_TS_ANY": 1
   },
   "src/components/ui/Button.tsx": {
     "FILE_SIZE_LIMIT": 1
@@ -49,12 +43,6 @@
   },
   "src/components/workout/ExerciseSearchPicker.tsx": {
     "FILE_SIZE_LIMIT": 1
-  },
-  "src/lib/lazyWithRetry.ts": {
-    "NO_TS_ANY": 1
-  },
-  "src/lib/toast.tsx": {
-    "NO_TS_ANY": 1
   },
   "src/pages/auth/_authui.tsx": {
     "FILE_SIZE_LIMIT": 1

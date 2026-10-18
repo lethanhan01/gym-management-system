@@ -19,6 +19,7 @@ import {
   ProgressBar,
   Select,
   StatusBadge,
+  Badge,
   SubmitButton,
   Table,
   TableBody,
@@ -41,7 +42,6 @@ import workoutService, {
   type WorkoutAssignmentSummary,
   type WorkoutPlan,
 } from '@/services/workout.service'
-import { SessionStatusBadge } from '@/components/shared/SessionStatusBadge'
 import { PageLoader } from '@/components/shared/Spinner'
 
 type Tab = 'overview' | 'sessions' | 'workout'
@@ -423,7 +423,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
                     {session.roomName ?? t('students.detail.sessions.noRoom')}
                   </div>
                 </div>
-                <SessionStatusBadge status={session.status} />
+                <Badge status={session.status} domain="session" />
               </Button>
             ))}
           </div>

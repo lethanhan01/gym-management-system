@@ -19,7 +19,6 @@ import {
   TabsBar,
   type ColumnDef,
 } from '@/components/ui'
-import { MemberStatusBadge } from '@/components/shared/MemberStatusBadge'
 
 type Tab = 'members' | 'staff'
 
@@ -142,7 +141,7 @@ export default function UsersOverviewPage() {
       key: 'status',
       header: t('usersOverview.memberTable.status'),
       render: (member) => (
-        <MemberStatusBadge status={member.activeSubscription?.status ?? member.status} />
+        <Badge status={member.activeSubscription?.status ?? member.status} domain="member" />
       ),
     },
     {
@@ -312,7 +311,7 @@ export default function UsersOverviewPage() {
                     <div className="text-xs text-content-muted">{member.memberCode}</div>
                   </div>
                 </div>
-                <MemberStatusBadge status={member.activeSubscription?.status ?? member.status} />
+                <Badge status={member.activeSubscription?.status ?? member.status} domain="member" />
               </div>
               <div className="mt-3 text-sm text-content-secondary">
                 {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}

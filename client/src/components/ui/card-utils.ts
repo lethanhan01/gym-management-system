@@ -64,3 +64,14 @@ export function resolveTabIndex(
   if (tabIndex !== undefined) return tabIndex
   return isClickable ? 0 : undefined
 }
+
+export type CardAspectRatio = '16/9' | '6/4' | '4/3' | '1/1' | '21/9' | 'auto'
+
+export const ASPECT_CLASSES: Record<CardAspectRatio, string> = {
+  '16/9': 'aspect-[16/9]',
+  '6/4': 'aspect-[6/4]',
+  '4/3': 'aspect-[4/3]',
+  '1/1': 'aspect-square',
+  '21/9': 'aspect-[21/9]',
+  auto: 'aspect-auto',
+}
