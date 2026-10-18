@@ -20,8 +20,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui'
-import { useTrainerSessions } from '@/hooks/useTrainerSessions'
-import { useTrainerStudents } from '@/hooks/useTrainerStudents'
+import { useTrainerSessionsQuery } from '@/hooks/queries/useTrainerSessionsQuery'
+import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
+import { getApiError } from '@/lib/api-error'
 import {
   endOfLocalDayIso,
   formatDate,
@@ -166,16 +167,18 @@ export default function TrainerSessionsPage() {
   }, [anchor, calView])
 
   const {
-    data: calData,
-    loading: calLoading,
-    error: calError,
-    reload: calReload,
-  } = useTrainerSessions({
+    data: calQueryResult,
+    isLoading: calLoading,
+    error: calQueryError,
+    refetch: calReload,
+  } = useTrainerSessionsQuery({
     from: calRange.from.toISOString(),
     to: calRange.to.toISOString(),
     pageSize: 100,
     sort: 'start_time:asc',
   })
+  const calData = calQueryResult?.data ?? []
+  const calError = calQueryError ? getApiError(calQueryError, 'Không thể tải lịch dạy.') : null
 
   const calDays = useMemo(
     () =>
@@ -213,7 +216,8 @@ export default function TrainerSessionsPage() {
   const [listFrom, setListFrom] = useState('')
   const [listTo, setListTo] = useState('')
   const [rooms, setRooms] = useState<GymRoom[]>([])
-  const { data: students } = useTrainerStudents({ pageSize: 100 })
+  const { data: studentsResponse } = useTrainerStudentsQuery({ pageSize: 100 })
+  const students = studentsResponse?.data ?? []
 
   useEffect(() => {
     facilityService
@@ -230,12 +234,11 @@ export default function TrainerSessionsPage() {
   }
 
   const {
-    data: listData,
-    total: listTotal,
-    loading: listLoading,
-    error: listError,
-    reload: listReload,
-  } = useTrainerSessions({
+    data: listQueryResult,
+    isLoading: listLoading,
+    error: listQueryError,
+    refetch: listReload,
+  } = useTrainerSessionsQuery({
     page: listPage,
     pageSize: LIST_PAGE_SIZE,
     memberId: listMemberId || undefined,
@@ -245,6 +248,9 @@ export default function TrainerSessionsPage() {
     to: listTo ? endOfLocalDayIso(listTo) : undefined,
     sort: 'start_time:desc',
   })
+  const listData = listQueryResult?.data ?? []
+  const listTotal = listQueryResult?.total ?? 0
+  const listError = listQueryError ? getApiError(listQueryError, 'Không thể tải lịch dạy.') : null
 
   const listTotalPages = Math.max(1, Math.ceil(listTotal / LIST_PAGE_SIZE))
 

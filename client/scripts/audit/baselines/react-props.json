@@ -11,17 +11,11 @@
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_RAW_SVG_IN_JSX": 1
   },
-  "src/pages/auth/LoginPage.tsx": {
-    "NO_RAW_SVG_IN_JSX": 1
-  },
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/member/DashboardPage.tsx": {
     "NO_UNSTABLE_KEY": 1
-  },
-  "src/pages/member/ProfilePage.tsx": {
-    "NO_RAW_SVG_IN_JSX": 1
   },
   "src/pages/member/workout/BookPtSessionModal.tsx": {
     "NO_UNSTABLE_KEY": 2

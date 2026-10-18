@@ -13,8 +13,8 @@ import {
   UserMinus,
   Zap,
 } from 'lucide-react'
-import { useTrainerPlans } from '@/hooks/useTrainerPlans'
-import { useTrainerStudents } from '@/hooks/useTrainerStudents'
+import { useTrainerPlansQuery } from '@/hooks/queries/useTrainerPlansQuery'
+import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
 import { getApiError } from '@/lib/api-error'
 import { formatDate, todayInput } from '@/lib/date'
 import workoutService, {
@@ -50,8 +50,11 @@ type PlanAction = { type: 'archive' | 'delete'; plan: WorkoutPlan } | null
 export default function WorkoutPlansPage() {
   const { t } = useTranslation('trainer')
   const navigate = useNavigate()
-  const { data, loading, error, reload } = useTrainerPlans()
-  const { data: students } = useTrainerStudents({ pageSize: 100 })
+  const { data: plansData, isLoading: loading, error: queryError, refetch: reload } = useTrainerPlansQuery()
+  const data = plansData ?? []
+  const error = queryError ? getApiError(queryError, 'Không thể tải kế hoạch tập.') : null
+  const { data: studentsResponse } = useTrainerStudentsQuery({ pageSize: 100 })
+  const students = studentsResponse?.data ?? []
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<string>('')
   const [filterOpen, setFilterOpen] = useState(false)

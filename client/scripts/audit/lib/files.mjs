@@ -36,8 +36,9 @@ export function getTagBlock(lines, idx, maxLines = 8) {
 
 export function isInsideUseEffect(lines, idx) {
   const before = lines.slice(Math.max(0, idx - 30), idx).join('\n')
-  const lastEffectIdx = before.lastIndexOf('useEffect')
-  if (lastEffectIdx === -1) return false
+  const match = [...before.matchAll(/\buseEffect\s*\(/g)].pop()
+  if (!match) return false
+  const lastEffectIdx = match.index
   const effectBody = before.slice(lastEffectIdx)
   const isClosed = effectBody.includes('},') || effectBody.includes('})') || /\}[ \t]*[[)]/.test(effectBody)
   return !isClosed

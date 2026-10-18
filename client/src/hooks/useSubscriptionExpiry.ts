@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import { hasActiveSubscription } from '@/lib/subscription'
+import { queryKeys } from '@/lib/query-keys'
 
 const POLL_INTERVAL_MS = 60_000
 
@@ -13,23 +15,22 @@ export function useSubscriptionExpiry(onExpired: () => void) {
   const callbackRef = useRef(onExpired)
   callbackRef.current = onExpired
 
+  const query = useQuery({
+    queryKey: queryKeys.subscription.member(memberId ?? undefined),
+    queryFn: () => subscriptionService.getByMember(memberId!),
+    enabled: Boolean(memberId && hasActiveSub === true),
+    refetchInterval: POLL_INTERVAL_MS,
+    staleTime: 30_000,
+  })
+
   useEffect(() => {
-    if (!memberId || hasActiveSub !== true) return
+    if (!query.data || !memberId) return
 
-    const check = async () => {
-      try {
-        const subs = await subscriptionService.getByMember(memberId)
-        const stillActive = hasActiveSubscription(subs)
-        if (!stillActive) {
-          setResolvedStatus(false, memberId)
-          callbackRef.current()
-        }
-      } catch {
-        // mạng lỗi → không tự động expire để tránh false positive
-      }
+    const stillActive = hasActiveSubscription(query.data)
+    if (!stillActive) {
+      setResolvedStatus(false, memberId)
+      callbackRef.current()
     }
-
-    const id = setInterval(check, POLL_INTERVAL_MS)
-    return () => clearInterval(id)
-  }, [memberId, hasActiveSub, setResolvedStatus])
+  }, [query.data, memberId, setResolvedStatus])
 }
+

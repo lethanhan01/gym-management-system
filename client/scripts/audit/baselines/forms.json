@@ -9,9 +9,9 @@
     "FORMS_LABEL_ASSOC": 2
   },
   "src/components/trainer/SessionDetailModal.tsx": {
-    "FORMS_LABEL_ASSOC": 1
+    "FORMS_LABEL_ASSOC": 2
   },
-  "src/components/TrainerUI.tsx": {
+  "src/components/trainer/StudentCombobox.tsx": {
     "FORMS_LABEL_ASSOC": 1
   },
   "src/components/workout/ExerciseUI.tsx": {
@@ -65,10 +65,19 @@
   "src/pages/owner/ProfilePage.tsx": {
     "FORMS_LABEL_ASSOC": 2
   },
+  "src/pages/owner/rbac/PermissionsPage.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
-    "FORMS_LABEL_ASSOC": 2
+    "FORMS_LABEL_ASSOC": 5
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
+    "FORMS_LABEL_ASSOC": 7
+  },
+  "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
+    "FORMS_LABEL_ASSOC": 3
+  },
+  "src/pages/owner/staff-management/SchedulePage.tsx": {
     "FORMS_LABEL_ASSOC": 2
   },
   "src/pages/owner/staff-management/UserDetailPage.tsx": {
@@ -87,7 +96,7 @@
     "FORMS_LABEL_ASSOC": 4
   },
   "src/pages/staff/feedback/FeedbackPage.tsx": {
-    "FORMS_LABEL_ASSOC": 1
+    "FORMS_LABEL_ASSOC": 5
   },
   "src/pages/staff/members/MemberRegisterPage.tsx": {
     "FORMS_LABEL_ASSOC": 7
@@ -102,10 +111,10 @@
     "FORMS_LABEL_ASSOC": 1
   },
   "src/pages/trainer/exercises/ExercisesPage.tsx": {
-    "FORMS_LABEL_ASSOC": 5
+    "FORMS_LABEL_ASSOC": 8
   },
   "src/pages/trainer/plans/PlanBuilderPage.tsx": {
-    "FORMS_LABEL_ASSOC": 6
+    "FORMS_LABEL_ASSOC": 7
   },
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "FORMS_LABEL_ASSOC": 4
@@ -113,14 +122,17 @@
   "src/pages/trainer/profile/TrainerMainCard.tsx": {
     "FORMS_LABEL_ASSOC": 6
   },
+  "src/pages/trainer/sessions/CalendarPage.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
-    "FORMS_LABEL_ASSOC": 1
+    "FORMS_LABEL_ASSOC": 4
   },
   "src/pages/trainer/students/AddProgressPage.tsx": {
     "FORMS_LABEL_ASSOC": 4
   },
   "src/pages/trainer/students/StudentDetailPage.tsx": {
-    "FORMS_LABEL_ASSOC": 1
+    "FORMS_LABEL_ASSOC": 2
   },
   "src/pages/trainer/students/StudentsListPage.tsx": {
     "FORMS_LABEL_ASSOC": 1

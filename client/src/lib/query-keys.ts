@@ -51,6 +51,20 @@ export const queryKeys = {
     all: ['equipment'] as const,
     list: (params?: Record<string, unknown>) => ['equipment', 'list', params] as const,
   },
+  workouts: {
+    all: ['workouts'] as const,
+    plans: () => ['workouts', 'plans'] as const,
+    planDetail: (id: string) => ['workouts', 'plans', id] as const,
+  },
+  sessions: {
+    all: ['sessions'] as const,
+    list: (params?: Record<string, unknown>) => ['sessions', 'list', params] as const,
+    detail: (id: string) => ['sessions', 'detail', id] as const,
+  },
+  attendance: {
+    all: ['attendance'] as const,
+    list: (params?: Record<string, unknown>) => ['attendance', 'list', params] as const,
+  },
 } as const
 
 export type QueryKeys = typeof queryKeys

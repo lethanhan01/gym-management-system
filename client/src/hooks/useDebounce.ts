@@ -24,11 +24,10 @@ export function useDebounceValue<T>(value: T, delayMs = 300): T {
  * useDebouncedCallback Hook (PERF-005)
  * Returns a debounced version of the callback function that delays execution until after delayMs.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function useDebouncedCallback<T extends (...args: any[]) => any>(
-  callback: T,
+export function useDebouncedCallback<Args extends unknown[], R = void>(
+  callback: (...args: Args) => R,
   delayMs = 300
-): (...args: Parameters<T>) => void {
+): (...args: Args) => void {
   const callbackRef = useRef(callback)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -45,7 +44,7 @@ export function useDebouncedCallback<T extends (...args: any[]) => any>(
   }, [])
 
   return useCallback(
-    (...args: Parameters<T>) => {
+    (...args: Args) => {
       if (timerRef.current) {
         clearTimeout(timerRef.current)
       }

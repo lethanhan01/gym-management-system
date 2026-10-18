@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { TrendingUp, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useTrainerStudents } from '@/hooks/useTrainerStudents'
+import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
+import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
 import type { TrainerStudentSummary } from '@/services/member.service'
 import {
@@ -27,12 +28,21 @@ export default function StudentsListPage() {
   const [filterOpen, setFilterOpen] = useState(false)
   const [draftStatus, setDraftStatus] = useState<string>('')
 
-  const { data, total, totalPages, loading, error, reload } = useTrainerStudents({
+  const {
+    data: studentsResponse,
+    isLoading: loading,
+    error: queryError,
+    refetch: reload,
+  } = useTrainerStudentsQuery({
     page,
     pageSize: 12,
     search: searchParams.get('search') ?? undefined,
     status: status || undefined,
   })
+  const data = studentsResponse?.data ?? []
+  const total = studentsResponse?.total ?? 0
+  const totalPages = studentsResponse?.totalPages ?? 1
+  const error = queryError ? getApiError(queryError, 'Không thể tải danh sách học viên.') : null
 
   function handleSearchChange(searchVal: string) {
     setSearch(searchVal)

@@ -28,6 +28,9 @@ const TARGET_FILES = [
   path.resolve(DOCS_DIR, '13-api-contracts-and-resilience.md'),
   path.resolve(DOCS_DIR, '14-internationalization-and-localization.md'),
   path.resolve(DOCS_DIR, '15-release-engineering-and-devops.md'),
+  path.resolve(CLIENT_DIR, 'src/components/README.md'),
+  path.resolve(CLIENT_DIR, 'src/hooks/README.md'),
+  path.resolve(CLIENT_DIR, 'src/lib/README.md'),
 ];
 
 function findMarkdownFiles(dir) {
@@ -141,6 +144,17 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   '15-release-engineering-and-devops.md': [
     'OPS-', 'Zod', 'Docker', 'Cache-Busting', 'Semantic Versioning'
   ],
+  'src/components/README.md': [
+    'Design System', 'Semantic Tokens', 'Radix', 'APG', 'SubmitButton', 'PageHeader'
+  ],
+  'src/hooks/README.md': [
+    'TanStack Query', 'queryKeys', 'NO_EFFECT_FETCH', 'state-actions-meta',
+    'createQueryWrapper', 'useDebounce', 'useNetworkStatus', 'AttendancePage'
+  ],
+  'src/lib/README.md': [
+    'RFC 7807', 'pii-masker', 'logger', 'Trace Context', 'formatDate',
+    'formatVnd', 'toneClasses', 'backoff-retry', 'bundle-barrel-imports'
+  ],
 };
 
 const VALID_MERMAID_TYPES = [
@@ -181,13 +195,13 @@ function collectFileMetrics(lines) {
   };
 }
 
-function checkDocKeywords(fileName, content) {
+function checkDocKeywords(key, content, baseName) {
   let warnings = 0;
-  const requiredKeywords = REQUIRED_KEYWORDS_BY_FILE[fileName] || [];
+  const requiredKeywords = REQUIRED_KEYWORDS_BY_FILE[key] || (baseName ? REQUIRED_KEYWORDS_BY_FILE[baseName] : []) || [];
   const lowerContent = content.toLowerCase();
   for (const kw of requiredKeywords) {
     if (!lowerContent.includes(kw.toLowerCase())) {
-      console.warn(`⚠️ [${fileName}] Thiếu từ khóa cốt lõi: "${kw}"`);
+      console.warn(`⚠️ [${key}] Thiếu từ khóa cốt lõi: "${kw}"`);
       warnings++;
     }
   }
@@ -439,9 +453,11 @@ function verifyFiles() {
       continue;
     }
     const fileName = path.basename(filePath);
-    fileStats[fileName] = collectFileMetrics(fileData.lines);
-    totalWarnings += checkDocKeywords(fileName, fileData.content);
-    totalWarnings += checkDocVersion(fileName, fileData.content);
+    const relKey = path.relative(CLIENT_DIR, filePath).replace(/\\/g, '/');
+    const displayKey = relKey.startsWith('src/') ? relKey : fileName;
+    fileStats[displayKey] = collectFileMetrics(fileData.lines);
+    totalWarnings += checkDocKeywords(relKey, fileData.content, fileName);
+    totalWarnings += checkDocVersion(displayKey, fileData.content);
   }
 
   console.log('\n🔍 Kiểm tra quy chuẩn đường dẫn và cú pháp Mermaid trên toàn bộ các tệp Markdown...');

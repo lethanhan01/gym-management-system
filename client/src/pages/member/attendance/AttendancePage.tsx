@@ -1,7 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react'
-import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
+import { type AttendanceLog } from '@/services/attendance.service'
+import { useAttendanceLogsQuery } from '@/hooks/queries/useAttendanceLogsQuery'
 import {
   Badge,
   Button,
@@ -362,9 +363,22 @@ export default function AttendancePage() {
     d.setHours(0, 0, 0, 0)
     return d
   })
-  const [calLogs, setCalLogs] = useState<AttendanceLog[]>([])
-  const [calLoading, setCalLoading] = useState(true)
-  const [calError, setCalError] = useState<string | null>(null)
+  const fromISO = toISODate(new Date(calMonth.getFullYear(), calMonth.getMonth(), 1))
+  const toISO = toISODate(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0))
+
+  const {
+    data: calLogsData,
+    isLoading: calLoading,
+    error: calErrorObj,
+    refetch: refetchCalLogs,
+  } = useAttendanceLogsQuery({
+    memberId,
+    from: fromISO,
+    to: toISO,
+    pageSize: 100,
+  })
+  const calLogs = calLogsData?.data ?? []
+  const calError = calErrorObj ? getApiError(calErrorObj, t('attendance.errorCalendar')) : null
 
   const [from, setFrom] = useState(() => {
     const d = new Date()
@@ -372,52 +386,24 @@ export default function AttendancePage() {
     return toISODate(d)
   })
   const [to, setTo] = useState(() => toISODate(new Date()))
-  const [listLogs, setListLogs] = useState<AttendanceLog[]>([])
-  const [listLoading, setListLoading] = useState(true)
-  const [listError, setListError] = useState<string | null>(null)
 
-  const loadCalLogs = useCallback(() => {
-    if (!memberId) {
-      setCalLoading(false)
-      return
-    }
-    setCalLoading(true)
-    setCalError(null)
-    const fromISO = toISODate(new Date(calMonth.getFullYear(), calMonth.getMonth(), 1))
-    const toISO = toISODate(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0))
-    attendanceService
-      .getAttendance({ memberId, from: fromISO, to: toISO, pageSize: 100 })
-      .then((res) => setCalLogs(res.data))
-      .catch((err) => setCalError(getApiError(err, t('attendance.errorCalendar'))))
-      .finally(() => setCalLoading(false))
-  }, [memberId, calMonth, t])
-
-  useEffect(() => {
-    loadCalLogs()
-  }, [loadCalLogs])
-
-  const loadListLogs = useCallback(() => {
-    if (!memberId) {
-      setListLoading(false)
-      return
-    }
-    setListLoading(true)
-    setListError(null)
-    attendanceService
-      .getAttendance({ memberId, from, to, pageSize: 100 })
-      .then((res) => {
-        const sorted = [...res.data].sort(
-          (a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime()
-        )
-        setListLogs(sorted)
-      })
-      .catch((err) => setListError(getApiError(err, t('attendance.errorList'))))
-      .finally(() => setListLoading(false))
-  }, [memberId, from, t, to])
-
-  useEffect(() => {
-    loadListLogs()
-  }, [loadListLogs])
+  const {
+    data: listLogsData,
+    isLoading: listLoading,
+    error: listErrorObj,
+  } = useAttendanceLogsQuery({
+    memberId,
+    from,
+    to,
+    pageSize: 100,
+  })
+  const listLogs = useMemo(() => {
+    const raw = listLogsData?.data ?? []
+    return [...raw].sort(
+      (a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime()
+    )
+  }, [listLogsData?.data])
+  const listError = listErrorObj ? getApiError(listErrorObj, t('attendance.errorList')) : null
 
   function prevMonth() {
     setCalMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))
@@ -446,7 +432,7 @@ export default function AttendancePage() {
           {calLoading ? (
             <PageSkeleton rows={5} />
           ) : calError ? (
-            <PageErrorState message={calError} onRetry={loadCalLogs} />
+            <PageErrorState message={calError} onRetry={() => refetchCalLogs()} />
           ) : (
             <AttendanceCalendarView
               logs={calLogs}
@@ -474,7 +460,7 @@ export default function AttendancePage() {
           {calLoading ? (
             <PageSkeleton rows={5} />
           ) : calError ? (
-            <PageErrorState message={calError} onRetry={loadCalLogs} />
+            <PageErrorState message={calError} onRetry={() => refetchCalLogs()} />
           ) : (
             <AttendanceCalendarView
               logs={calLogs}

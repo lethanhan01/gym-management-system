@@ -14,6 +14,8 @@ describe('query-keys.ts — Centralized TanStack Query Key Factory', () => {
       'feedback',
       'facilities',
       'equipment',
+      'workouts',
+      'sessions',
     ]
 
     for (const domain of domains) {
@@ -70,5 +72,23 @@ describe('query-keys.ts — Centralized TanStack Query Key Factory', () => {
     expect(queryKeys.facilities.list()).toEqual(['facilities', 'list'])
     expect(queryKeys.equipment.all).toEqual(['equipment'])
     expect(queryKeys.equipment.list({ type: 'cardio' })).toEqual(['equipment', 'list', { type: 'cardio' }])
+  })
+
+  it('produces correct query key tuples for workouts and sessions', () => {
+    expect(queryKeys.workouts.all).toEqual(['workouts'])
+    expect(queryKeys.workouts.plans()).toEqual(['workouts', 'plans'])
+    expect(queryKeys.workouts.planDetail('p-1')).toEqual(['workouts', 'plans', 'p-1'])
+    expect(queryKeys.sessions.all).toEqual(['sessions'])
+    expect(queryKeys.sessions.list({ status: 'scheduled' })).toEqual(['sessions', 'list', { status: 'scheduled' }])
+    expect(queryKeys.sessions.detail('s-1')).toEqual(['sessions', 'detail', 's-1'])
+  })
+
+  it('produces correct query key tuples for attendance', () => {
+    expect(queryKeys.attendance.all).toEqual(['attendance'])
+    expect(queryKeys.attendance.list({ memberId: 'm-1' })).toEqual([
+      'attendance',
+      'list',
+      { memberId: 'm-1' },
+    ])
   })
 })
