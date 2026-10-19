@@ -4,18 +4,28 @@ import { ArrowRight, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import gym from "@/assets/gym-bg-optimized.jpg";
 import roGymLogo from "@/assets/rogym_logo.svg";
+import {
+  Box,
+  Card,
+  Container,
+  Heading,
+  HStack,
+  Image,
+  Text,
+  VStack,
+} from "@/components/ui";
 import { BtnPrimary } from "@/pages/auth/_authui";
 
 /* ── Animated check ring ── */
 function CheckIcon() {
   return (
-    <div className="relative flex items-center justify-center size-22">
-      <div className="absolute inset-0 rounded-full animate-ping bg-action-primary-soft" />
-      <div className="absolute size-18 rounded-full bg-action-primary-soft-border/50" />
-      <div className="relative flex items-center justify-center size-14 rounded-full bg-action-primary">
+    <Box className="relative flex items-center justify-center size-22">
+      <Box className="absolute inset-0 rounded-full animate-ping bg-action-primary-soft" />
+      <Box className="absolute size-18 rounded-full bg-action-primary-soft-border/50" />
+      <Box className="relative flex items-center justify-center size-14 rounded-full bg-action-primary">
         <Check size={26} className="text-action-primary-fg" strokeWidth={2.2} aria-hidden="true" />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
 
@@ -31,68 +41,72 @@ export default function RegisterSuccessPage() {
   ];
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-surface-base">
+    <Box as="main" className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-surface-base">
       {/* Blurred background */}
-      <div className="absolute inset-0">
-        <img
+      <Box className="absolute inset-0 pointer-events-none">
+        <Image
           src={gym}
           alt=""
-          className="absolute w-full h-full object-cover object-center blur-[10px] brightness-[0.28] saturate-[0.55] scale-[1.06]"
+          fit="cover"
+          containerClassName="absolute inset-0 w-full h-full"
+          className="w-full h-full object-cover object-center blur-[10px] brightness-[0.28] saturate-[0.55] scale-[1.06]"
         />
-        <div className="absolute inset-0 bg-radial-[ellipse_70%_70%_at_50%_40%] from-action-primary-soft/10 to-transparent" />
-        <div className="absolute inset-0 bg-surface-overlay" />
-      </div>
+        <Box className="absolute inset-0 bg-radial-[ellipse_70%_70%_at_50%_40%] from-action-primary-soft/10 to-transparent" />
+        <Box className="absolute inset-0 bg-surface-overlay" />
+      </Box>
 
       {/* Card */}
-      <div className="relative z-10 w-full mx-4 max-w-[420px]">
+      <Container size="sm" className="relative z-10 w-full mx-4 max-w-[420px]">
         {/* Logo */}
-        <div className="flex items-center justify-center gap-2.5 mb-7">
-          <img src={roGymLogo} alt="ROGYM" className="w-11 h-11 object-contain" />
-          <span className="font-brand text-3xl tracking-widest text-fg-primary drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</span>
-        </div>
+        <HStack justify="center" gap={2} className="mb-7 gap-2.5">
+          <Image src={roGymLogo} alt="ROGYM" fit="contain" containerClassName="w-11 h-11" />
+          <Text as="span" size="xl" weight="bold" className="text-3xl font-brand tracking-widest text-fg-primary drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">
+            ROGYM
+          </Text>
+        </HStack>
 
         {/* Glass card */}
-        <div className="rounded-2xl p-8 flex flex-col gap-6 backdrop-blur-2xl bg-surface-card/80 border border-line-subtle shadow-2xl">
+        <Card as="article" className="rounded-2xl p-8 flex flex-col gap-6 backdrop-blur-2xl bg-surface-card/80 border border-line-subtle shadow-2xl">
           {/* Check icon */}
-          <div className="flex justify-center pt-2">
+          <Box className="flex justify-center pt-2">
             <CheckIcon />
-          </div>
+          </Box>
 
           {/* Heading */}
-          <div className="text-center">
-            <div className="mb-2 text-xs font-bold uppercase tracking-[0.28em] text-action-accent font-body">
+          <Box className="text-center">
+            <Text as="p" size="xs" weight="bold" tone="accent" className="mb-2 uppercase tracking-[0.28em] font-body">
               {t("registerSuccess.eyebrow")}
-            </div>
-            <h1 className="font-heading text-2xl font-bold text-fg-primary leading-tight mb-2">
+            </Text>
+            <Heading as="h1" size="lg" className="font-heading text-2xl font-bold text-fg-primary leading-tight mb-2">
               {t("registerSuccess.title")}
-            </h1>
-            <p className="font-body text-sm text-fg-secondary leading-relaxed">
+            </Heading>
+            <Text size="sm" tone="muted" className="font-body leading-relaxed">
               {t("registerSuccess.body")}
-            </p>
-          </div>
+            </Text>
+          </Box>
 
           {/* Info box */}
-          <div className="rounded-xl px-4 py-3.5 flex flex-col gap-2 bg-action-primary-soft border border-action-primary-soft-border">
+          <VStack gap={2} className="rounded-xl px-4 py-3.5 bg-action-primary-soft border border-action-primary-soft-border">
             {steps.map((text) => (
-              <div key={text} className="flex items-start gap-2.5">
-                <div className="flex items-center justify-center rounded-full shrink-0 mt-0.5 size-4 bg-action-accent-soft text-action-accent">
+              <HStack key={text} align="start" gap={2} className="gap-2.5">
+                <Box className="flex items-center justify-center rounded-full shrink-0 mt-0.5 size-4 bg-action-accent-soft text-action-accent">
                   <Check size={10} strokeWidth={2.4} aria-hidden="true" />
-                </div>
-                <span className="font-body text-xs text-fg-secondary leading-normal">
+                </Box>
+                <Text as="span" size="xs" tone="muted" className="font-body leading-normal">
                   {text}
-                </span>
-              </div>
+                </Text>
+              </HStack>
             ))}
-          </div>
+          </VStack>
 
           {/* Primary CTA */}
           <BtnPrimary onClick={() => navigate("/member/subscription/setup")}>
-            <span>{t("registerSuccess.cta")}</span>
+            <Text as="span" className="text-inherit">{t("registerSuccess.cta")}</Text>
             <ArrowRight size={15} strokeWidth={2} />
           </BtnPrimary>
-        </div>
-      </div>
-
-    </div>
+        </Card>
+      </Container>
+    </Box>
   );
 }
+

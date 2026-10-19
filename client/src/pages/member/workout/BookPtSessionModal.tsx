@@ -10,7 +10,20 @@ import {
   AlertCircle,
   CalendarDays,
 } from 'lucide-react'
-import { Alert, Button, Modal, Skeleton } from '@/components/ui'
+import {
+  Alert,
+  Badge,
+  Box,
+  Button,
+  Flex,
+  Grid,
+  HStack,
+  Label,
+  Modal,
+  Skeleton,
+  Text,
+  VStack,
+} from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import {
@@ -75,15 +88,15 @@ function renderSlotBadge(
 ) {
   if (slot.available) {
     return (
-      <span className={isSelected ? 'font-bold text-action-accent' : 'text-status-success-fg'}>
+      <Text as="span" size="xs" weight={isSelected ? 'bold' : 'medium'} tone={isSelected ? 'accent' : 'success'}>
         {labels.available}
-      </span>
+      </Text>
     )
   }
   if (slot.reason === 'PAST_TIME') {
-    return <span className="text-fg-muted">{labels.past}</span>
+    return <Text as="span" size="xs" tone="muted">{labels.past}</Text>
   }
-  return <span className="text-status-danger-fg">{labels.occupied}</span>
+  return <Text as="span" size="xs" tone="danger">{labels.occupied}</Text>
 }
 
 interface BookingSlotsSectionProps {
@@ -105,19 +118,19 @@ function BookingSlotsSection({
 
   if (loadingAvailability) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} height={48} rounded="xl" />
+      <Grid cols={2} smCols={3} gap={2} className="py-2">
+        {['slot-skel-a', 'slot-skel-b', 'slot-skel-c', 'slot-skel-d', 'slot-skel-e', 'slot-skel-f'].map((slotKey) => (
+          <Skeleton key={slotKey} height={48} rounded="xl" />
         ))}
-      </div>
+      </Grid>
     )
   }
 
   if (!slots || slots.length === 0) {
     return (
-      <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center text-sm text-fg-muted">
-        {t('workout.schedule.noUpcoming')}
-      </div>
+      <Box className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center">
+        <Text size="sm" tone="muted">{t('workout.schedule.noUpcoming')}</Text>
+      </Box>
     )
   }
 
@@ -128,7 +141,7 @@ function BookingSlotsSection({
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
+    <Grid cols={2} smCols={3} gap={2} className="sm:gap-2.5">
       {slots.map((slot) => {
         const isSelected =
           selectedSlot?.startTime === slot.startTime &&
@@ -150,19 +163,19 @@ function BookingSlotsSection({
               scheduledCount
             )}`}
           >
-            <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold whitespace-nowrap">
+            <HStack gap={1} className="text-xs sm:text-sm font-semibold whitespace-nowrap">
               <Clock size={12} className={isSelected ? 'text-action-accent' : 'text-fg-muted'} />
-              <span>
+              <Text as="span" size="xs" weight="semibold" tone="default">
                 {startTimeFmt} - {endTimeFmt}
-              </span>
-            </div>
-            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium whitespace-nowrap">
+              </Text>
+            </HStack>
+            <Text as="span" size="xs" className="mt-0.5 text-[10px] sm:text-[11px] whitespace-nowrap">
               {renderSlotBadge(slot, isSelected, badgeLabels)}
-            </span>
+            </Text>
           </Button>
         )
       })}
-    </div>
+    </Grid>
   )
 }
 
@@ -199,11 +212,11 @@ function BookingPlanDaysSection({
   const { t } = useTranslation('member')
   if (loadingPlan) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-1">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} height={68} rounded="xl" />
+      <Grid cols={1} smCols={2} gap={2} className="gap-2.5 py-1">
+        {['plan-skel-a', 'plan-skel-b', 'plan-skel-c', 'plan-skel-d'].map((planKey) => (
+          <Skeleton key={planKey} height={68} rounded="xl" />
         ))}
-      </div>
+      </Grid>
     )
   }
 
@@ -212,7 +225,7 @@ function BookingPlanDaysSection({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+    <Grid cols={1} smCols={2} gap={2} className="gap-2.5 pt-1">
       {planBookingData.days.map((day) => {
         const isSelected = selectedPlanDayId === day.planDayId
         const isCompleted = day.status === 'completed'
@@ -233,47 +246,41 @@ function BookingPlanDaysSection({
               isCompleted
             )}`}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className={`text-sm font-semibold truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
+            <HStack justify="between" gap={2} className="w-full">
+              <Text as="span" size="sm" weight="semibold" className={`truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
                 {day.name || t('workout.schedule.dayWeek', { day: day.dayNumber, week: day.weekNumber })}
-              </span>
-              {isCompleted && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-success-border/50 bg-status-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-success-fg">
-                  <CheckCircle2 size={11} />
+              </Text>
+              {isCompleted ? (
+                <Badge tone="success" size="xs" leftIcon={<CheckCircle2 size={11} />}>
                   {t('workout.schedule.booking.dayStatusCompleted')}
-                </span>
-              )}
-              {isScheduled && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-status-warning-border/50 bg-status-warning-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-warning-fg">
-                  <Clock size={11} />
+                </Badge>
+              ) : null}
+              {isScheduled ? (
+                <Badge tone="warning" size="xs" leftIcon={<Clock size={11} />}>
                   {t('workout.schedule.booking.dayStatusScheduled')}
-                </span>
-              )}
-              {isAvailable && (
-                <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
-                  isSelected
-                    ? 'border-action-accent/40 bg-action-accent/20 text-action-accent font-bold'
-                    : 'border-status-info-border bg-status-info-subtle text-status-info-fg'
-                }`}>
+                </Badge>
+              ) : null}
+              {isAvailable ? (
+                <Badge tone={isSelected ? 'accent' : 'info'} size="xs">
                   {t('workout.schedule.booking.dayStatusAvailable')}
-                </span>
-              )}
-            </div>
+                </Badge>
+              ) : null}
+            </HStack>
 
-            <div className="mt-2 flex items-center justify-between text-xs text-fg-muted">
-              <span>
+            <HStack justify="between" className="mt-2 text-xs text-fg-muted w-full">
+              <Text as="span" size="xs" tone="muted">
                 {t('workout.schedule.booking.dayExercisesCount', { count: day.exerciseCount })}
-              </span>
-              {day.notes && (
-                <span className="truncate max-w-[130px] italic text-fg-muted/70 text-[11px]">
+              </Text>
+              {day.notes ? (
+                <Text as="span" size="xs" tone="muted" className="truncate max-w-[130px] italic text-[11px]">
                   {day.notes}
-                </span>
-              )}
-            </div>
+                </Text>
+              ) : null}
+            </HStack>
           </Button>
         )
       })}
-    </div>
+    </Grid>
   )
 }
 
@@ -452,27 +459,29 @@ export function BookPtSessionModal({
         </>
       }
     >
-      <div className="space-y-4 sm:space-y-5">
+      <VStack gap={4} className="sm:gap-5">
         {/* Trainer & Quota Bar */}
         {availability?.trainer ? (
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-action-accent/15 text-action-accent">
+          <HStack justify="between" wrap="wrap" gap={2} className="gap-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
+            <HStack gap={2} className="gap-2.5">
+              <Flex align="center" justify="center" className="h-10 w-10 shrink-0 rounded-lg bg-action-accent/15 text-action-accent">
                 <User size={20} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
+              </Flex>
+              <Box className="min-w-0">
+                <Text size="xs" weight="semibold" tone="muted" className="text-[10px] uppercase tracking-wider">
                   {t('workout.schedule.fieldTrainer')}
-                </p>
-                <p className="truncate text-sm font-bold text-fg-primary">
+                </Text>
+                <Text size="sm" weight="bold" tone="default" className="truncate">
                   {availability.trainer.fullName}
-                </p>
-              </div>
-            </div>
-            <div className="rounded-lg border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs font-medium text-fg-secondary">
-              {t('workout.schedule.booking.activeQuota', { count: scheduledCount })}
-            </div>
-          </div>
+                </Text>
+              </Box>
+            </HStack>
+            <Box className="rounded-lg border border-border-subtle bg-bg-elevated px-2.5 py-1">
+              <Text size="xs" weight="medium" tone="muted">
+                {t('workout.schedule.booking.activeQuota', { count: scheduledCount })}
+              </Text>
+            </Box>
+          </HStack>
         ) : null}
 
         {/* No Trainer Warning */}
@@ -481,14 +490,14 @@ export function BookPtSessionModal({
         )}
 
         {/* Subscription Without PT Warning */}
-        {isNoPtBenefit && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-danger-border bg-status-danger-subtle p-3.5 sm:p-4">
-            <div className="flex items-start gap-2.5">
+        {isNoPtBenefit ? (
+          <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-danger-border bg-status-danger-subtle p-3.5 sm:p-4">
+            <HStack align="start" gap={2} className="gap-2.5">
               <AlertCircle className="h-5 w-5 shrink-0 text-status-danger-fg mt-0.5" />
-              <p className="text-xs sm:text-sm font-medium text-status-danger-fg leading-relaxed">
+              <Text size="sm" weight="medium" tone="danger" className="text-xs sm:text-sm leading-relaxed">
                 {t('workout.schedule.booking.noPtBenefitWarning')}
-              </p>
-            </div>
+              </Text>
+            </HStack>
             <Button
               variant="primary"
               size="sm"
@@ -500,15 +509,15 @@ export function BookPtSessionModal({
             >
               {t('workout.schedule.booking.upgradePackageBtn')} →
             </Button>
-          </div>
-        )}
+          </Flex>
+        ) : null}
 
         {/* Inactive Subscription Warning */}
-        {isNoActiveSubscription && !isNoPtBenefit && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
-            <p className="text-xs sm:text-sm font-medium text-status-warning-fg">
+        {isNoActiveSubscription && !isNoPtBenefit ? (
+          <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
+            <Text size="sm" weight="medium" tone="warning" className="text-xs sm:text-sm">
               {t('workout.schedule.booking.noSubscriptionWarning')}
-            </p>
+            </Text>
             <Button
               variant="primary"
               size="sm"
@@ -520,18 +529,18 @@ export function BookPtSessionModal({
             >
               {t('workout.schedule.booking.goToPackagesBtn')} →
             </Button>
-          </div>
-        )}
+          </Flex>
+        ) : null}
 
         {/* No Active Plan Warning */}
-        {isNoActivePlan && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
-            <div className="flex items-start gap-2.5">
+        {isNoActivePlan ? (
+          <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
+            <HStack align="start" gap={2} className="gap-2.5">
               <CalendarDays className="h-5 w-5 shrink-0 text-status-warning-fg mt-0.5" />
-              <p className="text-xs sm:text-sm font-medium text-status-warning-fg leading-relaxed">
+              <Text size="sm" weight="medium" tone="warning" className="text-xs sm:text-sm leading-relaxed">
                 {t('workout.schedule.booking.noActivePlanWarning')}
-              </p>
-            </div>
+              </Text>
+            </HStack>
             <Button
               variant="secondary"
               size="sm"
@@ -543,24 +552,24 @@ export function BookPtSessionModal({
             >
               {t('workout.schedule.booking.goToPlanBtn')} →
             </Button>
-          </div>
-        )}
+          </Flex>
+        ) : null}
 
         {/* All Days Completed / Scheduled Warning */}
-        {isAllDaysCompletedOrScheduled && (
+        {isAllDaysCompletedOrScheduled ? (
           <Alert
             tone="warning"
             description={t('workout.schedule.booking.allDaysCompletedWarning')}
           />
-        )}
+        ) : null}
 
         {/* Horizontal 7-day Date Picker */}
-        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && (
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-fg-secondary">
+        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription ? (
+          <VStack gap={1} className="gap-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-fg-secondary">
               {t('workout.schedule.booking.selectDate')}
-            </label>
-            <div className="flex gap-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar -mx-1 px-1">
+            </Label>
+            <HStack gap={2} className="overflow-x-auto pb-1 pt-0.5 no-scrollbar -mx-1 px-1">
               {availableDays.map(({ dateStr, dateObj }, idx) => {
                 const isSelected = selectedDate === dateStr
                 const dayName = getAvailableDayLabel(
@@ -584,33 +593,33 @@ export function BookPtSessionModal({
                         : 'border border-border-subtle bg-bg-surface text-fg-secondary hover:border-border-default hover:bg-bg-elevated'
                       }`}
                   >
-                    <span className="text-[11px] font-medium capitalize text-fg-muted whitespace-nowrap">
+                    <Text as="span" size="xs" weight="medium" tone="muted" className="text-[11px] capitalize whitespace-nowrap">
                       {dayName}
-                    </span>
-                    <span className={`mt-0.5 text-sm font-bold whitespace-nowrap ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
+                    </Text>
+                    <Text as="span" size="sm" weight="bold" className={`mt-0.5 whitespace-nowrap ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
                       {dayNum}
-                    </span>
+                    </Text>
                   </Button>
                 )
               })}
-            </div>
-          </div>
-        )}
+            </HStack>
+          </VStack>
+        ) : null}
 
         {/* Slot Grid */}
-        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && (
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-fg-muted">
+        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription ? (
+          <VStack gap={1} className="gap-1.5">
+            <HStack justify="between">
+              <Label className="text-xs font-bold uppercase tracking-wider text-fg-muted">
                 {t('workout.schedule.booking.selectSlot')}
-              </label>
-              {loadingAvailability && (
-                <span className="flex items-center gap-1.5 text-xs text-fg-muted">
+              </Label>
+              {loadingAvailability ? (
+                <HStack gap={1} className="text-xs text-fg-muted">
                   <Loader2 className="animate-spin" size={14} />
-                  {t('workout.myPlan.buttonProcessing')}
-                </span>
-              )}
-            </div>
+                  <Text as="span" size="xs" tone="muted">{t('workout.myPlan.buttonProcessing')}</Text>
+                </HStack>
+              ) : null}
+            </HStack>
 
             <BookingSlotsSection
               loadingAvailability={loadingAvailability}
@@ -619,27 +628,27 @@ export function BookPtSessionModal({
               scheduledCount={scheduledCount}
               onSelectSlot={setSelectedSlot}
             />
-          </div>
-        )}
+          </VStack>
+        ) : null}
 
         {/* Required Workout Plan Day Selection */}
-        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && planBookingData?.hasActivePlan && (
-          <div className="space-y-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-fg-secondary">
+        {!noTrainer && !isNoPtBenefit && !isNoActiveSubscription && planBookingData?.hasActivePlan ? (
+          <Box className="space-y-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
+            <HStack justify="between" wrap="wrap" gap={1} className="gap-1.5">
+              <HStack gap={1} className="gap-1.5 text-xs font-bold uppercase tracking-wider text-fg-secondary">
                 <Dumbbell size={14} className="text-action-accent" />
-                <span>{t('workout.schedule.booking.workoutPlanRequired')}</span>
-                <span className="text-status-danger-fg font-bold">*</span>
-              </div>
-              {planBookingData.planName && (
-                <span className="truncate max-w-[220px] rounded-md border border-action-accent/20 bg-action-accent/10 px-2 py-0.5 text-[11px] font-semibold text-action-accent">
+                <Text as="span" size="xs" weight="bold" tone="muted">{t('workout.schedule.booking.workoutPlanRequired')}</Text>
+                <Text as="span" tone="danger" weight="bold">*</Text>
+              </HStack>
+              {planBookingData.planName ? (
+                <Badge tone="accent" size="xs" className="truncate max-w-[220px]">
                   {planBookingData.planName}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-fg-muted">
+                </Badge>
+              ) : null}
+            </HStack>
+            <Text size="xs" tone="muted">
               {t('workout.schedule.booking.workoutPlanRequiredDesc')}
-            </p>
+            </Text>
 
             <BookingPlanDaysSection
               loadingPlan={loadingPlan}
@@ -647,9 +656,9 @@ export function BookPtSessionModal({
               selectedPlanDayId={selectedPlanDayId}
               onSelectPlanDay={setSelectedPlanDayId}
             />
-          </div>
-        )}
-      </div>
+          </Box>
+        ) : null}
+      </VStack>
     </Modal>
   )
 }

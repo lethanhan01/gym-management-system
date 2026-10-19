@@ -9,11 +9,10 @@ import {
   colSpanMap,
   type GridProps,
   type GridItemProps,
-  type GridCols,
-  type GridSemanticTag,
 } from './grid-utils'
 
-export type { GridProps, GridItemProps, GridCols, GridSemanticTag }
+export type { GridCols, GridSemanticTag } from './grid-utils'
+export type { GridProps, GridItemProps }
 
 export const Grid = forwardRef<HTMLElement, GridProps>(
   (

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock, Trash2 } from 'lucide-react'
-import { Alert, Button, FormField, Modal, Textarea } from '@/components/ui'
+import { Alert, Box, Button, FormField, HStack, Modal, Text, Textarea, VStack } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import { getApiError } from '@/lib/api-error'
 import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
@@ -88,19 +88,19 @@ export function CancelPtBookingModal({
         </>
       }
     >
-      <div className="space-y-4 sm:space-y-5">
+      <VStack gap={4} className="sm:gap-5">
         {/* Session Brief */}
-        <div className="rounded-xl border border-border-subtle bg-bg-surface p-3.5 text-sm">
-          <div className="flex items-center gap-2 font-semibold text-fg-primary">
+        <Box className="rounded-xl border border-border-subtle bg-bg-surface p-3.5 text-sm">
+          <HStack gap={2} className="font-semibold text-fg-primary">
             <Clock size={16} className="text-action-accent" />
-            <span>{formattedTime}</span>
-          </div>
-          {session.trainerName && (
-            <p className="mt-1 text-xs text-fg-muted">
-              {t('workout.schedule.fieldTrainer')}: <span className="text-fg-primary">{session.trainerName}</span>
-            </p>
-          )}
-        </div>
+            <Text as="span" weight="semibold" tone="default">{formattedTime}</Text>
+          </HStack>
+          {session.trainerName ? (
+            <Text size="xs" tone="muted" className="mt-1">
+              {t('workout.schedule.fieldTrainer')}: <Text as="span" tone="default">{session.trainerName}</Text>
+            </Text>
+          ) : null}
+        </Box>
 
         {/* < 2h Late Cancellation Warning */}
         {isLessThan2Hours ? (
@@ -118,12 +118,14 @@ export function CancelPtBookingModal({
               placeholder={t('workout.schedule.booking.cancelReasonPlaceholder')}
               maxLength={255}
             />
-            <div className="mt-1 flex justify-end text-[11px] text-fg-muted">
-              {reason.length}/255
-            </div>
+            <Box className="mt-1 flex justify-end">
+              <Text size="xs" tone="muted" className="text-[11px]">
+                {reason.length}/255
+              </Text>
+            </Box>
           </FormField>
         )}
-      </div>
+      </VStack>
     </Modal>
   )
 }

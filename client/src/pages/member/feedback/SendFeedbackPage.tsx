@@ -3,20 +3,30 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import {
   Alert,
+  Box,
   Button,
   ButtonLink,
   Card,
   Chip,
+  Container,
+  Flex,
   FormField,
   Form,
+  Grid,
+  Heading,
+  HStack,
+  Image,
   Input,
+  Label,
   Page,
   PageHeader,
   PageSkeleton,
   SegmentedControl,
   Select,
   Switch,
+  Text,
   Textarea,
+  VStack,
 } from '@/components/ui'
 import {
   CheckCircle2,
@@ -60,27 +70,35 @@ interface FeedbackSuccessCardProps {
 function FeedbackSuccessCard({ onReset }: Readonly<FeedbackSuccessCardProps>) {
   const { t } = useTranslation('member')
   return (
-    <Card as="article" variant="compact" padding="md" className="flex flex-col items-center text-center">
-      <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle ring-8 ring-status-success-subtle">
+    <Card
+      as="article"
+      variant="compact"
+      padding="md"
+      className="flex flex-col items-center text-center"
+    >
+      <Box className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle ring-8 ring-status-success-subtle">
         <CheckCircle2 size={40} className="text-status-success-fg" />
-      </div>
-      <h2 className="text-2xl font-bold text-fg-primary">{t('feedback.send.successTitle')}</h2>
-      <p className="mt-2 text-sm text-fg-secondary max-w-md">
+      </Box>
+      <Heading as="h2" size="xl">
+        {t('feedback.send.successTitle')}
+      </Heading>
+      <Text size="sm" tone="muted" className="mt-2 max-w-md">
         {t('feedback.send.successDesc')}
-      </p>
-      <footer className="mt-8 flex flex-col sm:flex-row gap-3 justify-center w-full max-w-xs sm:max-w-none">
+      </Text>
+      <Flex
+        as="footer"
+        direction="column"
+        justify="center"
+        gap={3}
+        className="mt-8 sm:flex-row w-full max-w-xs sm:max-w-none"
+      >
         <ButtonLink variant="primary" to="/member/feedback" size="sm" className="w-full sm:w-auto">
           {t('feedback.send.buttonViewMy')}
         </ButtonLink>
-        <Button
-          variant="outline-white"
-          size="sm"
-          className="w-full sm:w-auto"
-          onClick={onReset}
-        >
+        <Button variant="outline-white" size="sm" className="w-full sm:w-auto" onClick={onReset}>
           {t('feedback.send.buttonSendAnother')}
         </Button>
-      </footer>
+      </Flex>
     </Card>
   )
 }
@@ -112,12 +130,21 @@ function TrainerFeedbackFields({
   const hasAssigned = Boolean(trainers.assigned && trainers.assigned.length > 0)
 
   return (
-    <div className="space-y-4 rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5">
+    <VStack
+      gap={4}
+      className="rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5"
+    >
       {hasAssigned && (
-        <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-fg-secondary">
+        <VStack gap={2}>
+          <Text
+            as="span"
+            size="xs"
+            weight="semibold"
+            tone="muted"
+            className="uppercase tracking-wider"
+          >
             {t('feedback.send.selectTrainer')}
-          </span>
+          </Text>
           <SegmentedControl
             size="sm"
             fullWidth
@@ -127,44 +154,50 @@ function TrainerFeedbackFields({
               {
                 value: 'assigned',
                 label: (
-                  <span className="truncate">
-                    <span className="sm:hidden">{t('feedback.send.assignedTrainerShort', 'Gần đây')}</span>
-                    <span className="hidden sm:inline">{t('feedback.send.assignedTrainer')}</span>
-                  </span>
+                  <Text as="span" className="truncate">
+                    <Text as="span" className="sm:hidden">
+                      {t('feedback.send.assignedTrainerShort', 'Gần đây')}
+                    </Text>
+                    <Text as="span" className="hidden sm:inline">
+                      {t('feedback.send.assignedTrainer')}
+                    </Text>
+                  </Text>
                 ),
                 count: trainers.assigned.length,
               },
               {
                 value: 'all',
                 label: (
-                  <span className="truncate">
-                    <span className="sm:hidden">{t('feedback.send.allTrainerShort', 'Tất cả')}</span>
-                    <span className="hidden sm:inline">{t('feedback.send.allTrainer')}</span>
-                  </span>
+                  <Text as="span" className="truncate">
+                    <Text as="span" className="sm:hidden">
+                      {t('feedback.send.allTrainerShort', 'Tất cả')}
+                    </Text>
+                    <Text as="span" className="hidden sm:inline">
+                      {t('feedback.send.allTrainer')}
+                    </Text>
+                  </Text>
                 ),
                 count: trainers.all.length,
               },
             ]}
           />
-        </div>
+        </VStack>
       )}
 
-      <FormField
-        label={hasAssigned ? undefined : t('feedback.send.selectTrainer')}
-        required
-      >
+      <FormField label={hasAssigned ? undefined : t('feedback.send.selectTrainer')} required>
         <Select
           value={selectedStaffId}
           onValueChange={onStaffChange}
           required
-        >
-          <option value="">-- {t('feedback.send.selectTrainer')} --</option>
-          {currentTrainers.map((tr) => (
-            <option key={tr.staffId} value={tr.staffId}>
-              {tr.fullName} ({tr.staffCode})
-            </option>
-          ))}
-        </Select>
+          placeholder={`-- ${t('feedback.send.selectTrainer')} --`}
+          options={[
+            { value: '', label: `-- ${t('feedback.send.selectTrainer')} --` },
+            ...currentTrainers.map((tr) => ({
+              value: tr.staffId,
+              label: `${tr.fullName} (${tr.staffCode})`,
+            })),
+          ]}
+        />
       </FormField>
 
       {availableSessions.length > 0 && (
@@ -175,17 +208,18 @@ function TrainerFeedbackFields({
           <Select
             value={selectedSessionId}
             onValueChange={onSessionChange}
-          >
-            <option value="">-- {t('feedback.send.noSessionSelected')} --</option>
-            {availableSessions.map((s) => (
-              <option key={s.sessionId} value={s.sessionId}>
-                {formatDate(s.startTime)} ({s.roomName})
-              </option>
-            ))}
-          </Select>
+            placeholder={t('feedback.send.noSessionSelected')}
+            options={[
+              { value: '', label: `${t('feedback.send.noSessionSelected')}` },
+              ...availableSessions.map((s) => ({
+                value: s.sessionId,
+                label: `${formatDate(s.startTime)} (${s.roomName})`,
+              })),
+            ]}
+          />
         </FormField>
       )}
-    </div>
+    </VStack>
   )
 }
 
@@ -209,20 +243,24 @@ function FacilityFeedbackFields({
   const { t } = useTranslation('member')
 
   return (
-    <div className="space-y-4 rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5">
+    <VStack
+      gap={4}
+      className="rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5"
+    >
       <FormField label={t('feedback.send.selectRoom')} required>
         <Select
           value={selectedRoomId}
           onValueChange={onRoomChange}
           required
-        >
-          <option value="">-- {t('feedback.send.selectRoom')} --</option>
-          {rooms.map((rm) => (
-            <option key={rm.roomId} value={rm.roomId}>
-              {rm.name} {rm.roomType ? `(${rm.roomType})` : ''}
-            </option>
-          ))}
-        </Select>
+          placeholder={`-- ${t('feedback.send.selectRoom')} --`}
+          options={[
+            { value: '', label: `-- ${t('feedback.send.selectRoom')} --` },
+            ...rooms.map((rm) => ({
+              value: rm.roomId,
+              label: `${rm.name}${rm.roomType ? ` (${rm.roomType})` : ''}`,
+            })),
+          ]}
+        />
       </FormField>
 
       {availableEquipment.length > 0 && (
@@ -233,17 +271,18 @@ function FacilityFeedbackFields({
           <Select
             value={selectedEquipmentId}
             onValueChange={onEquipmentChange}
-          >
-            <option value="">-- {t('feedback.send.allRoomEquipment')} --</option>
-            {availableEquipment.map((eq) => (
-              <option key={eq.equipmentId} value={eq.equipmentId}>
-                {eq.name} ({eq.equipmentCode})
-              </option>
-            ))}
-          </Select>
+            placeholder={`-- ${t('feedback.send.allRoomEquipment')} --`}
+            options={[
+              { value: '', label: `-- ${t('feedback.send.allRoomEquipment')} --` },
+              ...availableEquipment.map((eq) => ({
+                value: eq.equipmentId,
+                label: `${eq.name} (${eq.equipmentCode})`,
+              })),
+            ]}
+          />
         </FormField>
       )}
-    </div>
+    </VStack>
   )
 }
 
@@ -259,8 +298,12 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
 
   return (
     <FormField label={t('feedback.send.ratingTitle')} required>
-      <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl border border-border-default bg-surface-card">
-        <div className="flex items-center gap-1.5 sm:gap-3">
+      <VStack
+        align="center"
+        justify="center"
+        className="p-4 sm:p-5 rounded-xl border border-border-default bg-surface-card"
+      >
+        <HStack align="center" gap={2} className="sm:gap-3">
           {[1, 2, 3, 4, 5].map((star) => {
             const active = star <= (hoverRating || rating)
             return (
@@ -286,19 +329,27 @@ function RatingSelector({ rating, onRatingSelect, descriptions }: Readonly<Ratin
               </Button>
             )
           })}
-        </div>
+        </HStack>
 
-        <div className="mt-3 flex items-center gap-1.5 font-semibold text-xs sm:text-sm">
+        <HStack align="center" gap={2} className="mt-3 font-semibold text-xs sm:text-sm">
           {rating >= 4 ? (
             <Sparkles size={16} className="text-status-success-fg shrink-0" />
           ) : (
             <AlertTriangle size={16} className="text-status-warning-fg shrink-0" />
           )}
-          <span className={rating >= 4 ? 'text-status-success-fg' : 'text-status-warning-fg'}>
+          <Text
+            as="span"
+            size="xs"
+            weight="semibold"
+            className={cn(
+              'sm:text-sm',
+              rating >= 4 ? 'text-status-success-fg' : 'text-status-warning-fg'
+            )}
+          >
             {descriptions[rating]}
-          </span>
-        </div>
-      </div>
+          </Text>
+        </HStack>
+      </VStack>
     </FormField>
   )
 }
@@ -359,9 +410,11 @@ export default function SendFeedbackPage() {
 
   // Current trainers list depending on scope
   const currentTrainers: FeedbackTrainerOption[] =
-    trainerScope === 'assigned' && options?.trainers.assigned && options.trainers.assigned.length > 0
+    trainerScope === 'assigned' &&
+    options?.trainers.assigned &&
+    options.trainers.assigned.length > 0
       ? options.trainers.assigned
-      : options?.trainers.all ?? []
+      : (options?.trainers.all ?? [])
 
   // Filter equipment for selected room
   const availableEquipment: FeedbackEquipmentOption[] =
@@ -374,9 +427,7 @@ export default function SendFeedbackPage() {
     ) ?? []
 
   function toggleTag(tag: string) {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
-    )
+    setSelectedTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]))
   }
 
   function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -475,9 +526,9 @@ export default function SendFeedbackPage() {
             </ButtonLink>
           }
         />
-        <div className="max-w-2xl mx-auto">
+        <Container size="md" className="max-w-2xl mx-auto">
           <PageSkeleton rows={5} />
-        </div>
+        </Container>
       </Page>
     )
   }
@@ -495,9 +546,9 @@ export default function SendFeedbackPage() {
             </ButtonLink>
           }
         />
-        <div className="max-w-2xl mx-auto">
+        <Container size="md" className="max-w-2xl mx-auto">
           <FeedbackSuccessCard onReset={handleReset} />
-        </div>
+        </Container>
       </Page>
     )
   }
@@ -515,16 +566,17 @@ export default function SendFeedbackPage() {
         }
       />
 
-      <div className="max-w-2xl mx-auto">
+      <Container size="md" className="max-w-2xl mx-auto">
         <Card as="article" variant="compact" padding="md">
-          <Form onSubmit={handleSubmit} noValidate aria-label={t('feedback.send.title', 'Gửi góp ý và phản hồi')} className="space-y-6">
+          <Form
+            onSubmit={handleSubmit}
+            noValidate
+            aria-label={t('feedback.send.title', 'Gửi góp ý và phản hồi')}
+            className="space-y-6"
+          >
             {/* 1. Target Selector - Responsive 2-Column Selectable Cards */}
             <FormField label={t('feedback.send.sectionType')} required>
-              <div
-                role="radiogroup"
-                aria-label={t('feedback.send.sectionType')}
-                className="grid grid-cols-2 gap-3"
-              >
+              <Grid cols={2} gap={3} role="radiogroup" aria-label={t('feedback.send.sectionType')}>
                 <Button
                   variant="plain"
                   size="compact"
@@ -543,7 +595,7 @@ export default function SendFeedbackPage() {
                       : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
                   )}
                 >
-                  <div
+                  <Box
                     className={cn(
                       'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
                       targetType === 'staff'
@@ -552,13 +604,23 @@ export default function SendFeedbackPage() {
                     )}
                   >
                     <Users size={20} />
-                  </div>
-                  <span className="font-semibold text-sm leading-tight text-fg-primary line-clamp-1">
+                  </Box>
+                  <Text
+                    as="span"
+                    size="sm"
+                    weight="semibold"
+                    className="leading-tight text-fg-primary line-clamp-1"
+                  >
                     {t('feedback.send.tabStaffShort', t('feedback.send.tabStaff'))}
-                  </span>
-                  <span className="mt-1 text-[11px] text-fg-muted line-clamp-1 hidden sm:block">
+                  </Text>
+                  <Text
+                    as="span"
+                    size="xs"
+                    tone="muted"
+                    className="mt-1 text-[11px] line-clamp-1 hidden sm:block"
+                  >
                     {t('feedback.send.tabStaffDesc', '')}
-                  </span>
+                  </Text>
                 </Button>
 
                 <Button
@@ -579,7 +641,7 @@ export default function SendFeedbackPage() {
                       : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
                   )}
                 >
-                  <div
+                  <Box
                     className={cn(
                       'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
                       targetType === 'facility'
@@ -588,15 +650,25 @@ export default function SendFeedbackPage() {
                     )}
                   >
                     <Building2 size={20} />
-                  </div>
-                  <span className="font-semibold text-sm leading-tight text-fg-primary line-clamp-1">
+                  </Box>
+                  <Text
+                    as="span"
+                    size="sm"
+                    weight="semibold"
+                    className="leading-tight text-fg-primary line-clamp-1"
+                  >
                     {t('feedback.send.tabFacilityShort', t('feedback.send.tabFacility'))}
-                  </span>
-                  <span className="mt-1 text-[11px] text-fg-muted line-clamp-1 hidden sm:block">
+                  </Text>
+                  <Text
+                    as="span"
+                    size="xs"
+                    tone="muted"
+                    className="mt-1 text-[11px] line-clamp-1 hidden sm:block"
+                  >
                     {t('feedback.send.tabFacilityDesc', '')}
-                  </span>
+                  </Text>
                 </Button>
-              </div>
+              </Grid>
             </FormField>
 
             {/* 2. Target Specific Controls */}
@@ -606,7 +678,8 @@ export default function SendFeedbackPage() {
                 trainerScope={trainerScope}
                 onScopeChange={(scope) => {
                   setTrainerScope(scope)
-                  const list = scope === 'assigned' ? options.trainers.assigned : options.trainers.all
+                  const list =
+                    scope === 'assigned' ? options.trainers.assigned : options.trainers.all
                   if (list.length > 0) {
                     setSelectedStaffId(list[0].staffId)
                     setSelectedSessionId('')
@@ -651,7 +724,7 @@ export default function SendFeedbackPage() {
             {/* 4. Dynamic Quick Tags with Chip */}
             {availableTags.length > 0 && (
               <FormField label={t('feedback.send.quickTagsTitle')}>
-                <div className="flex flex-wrap gap-2 pt-0.5">
+                <HStack wrap="wrap" gap={2} className="pt-0.5">
                   {availableTags.map((tag) => (
                     <Chip
                       key={tag}
@@ -662,7 +735,7 @@ export default function SendFeedbackPage() {
                       onClick={() => toggleTag(tag)}
                     />
                   ))}
-                </div>
+                </HStack>
               </FormField>
             )}
 
@@ -679,16 +752,17 @@ export default function SendFeedbackPage() {
 
             {/* 6. Photo Attachments */}
             <FormField label={t('feedback.send.uploadTitle')} hint={t('feedback.send.uploadHint')}>
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <Grid cols={3} gap={3} className="gap-2.5 sm:gap-3">
                 {images.map((imgUrl, idx) => (
-                  <div
+                  <Box
                     key={imgUrl}
                     className="relative group aspect-square sm:aspect-video rounded-xl overflow-hidden border border-border-default bg-surface-card"
                   >
-                    <img
+                    <Image
                       src={imgUrl}
                       alt="attachment preview"
-                      className="w-full h-full object-cover"
+                      fit="cover"
+                      containerClassName="w-full h-full"
                     />
                     <Button
                       variant="plain"
@@ -701,15 +775,20 @@ export default function SendFeedbackPage() {
                     >
                       <X size={14} />
                     </Button>
-                  </div>
+                  </Box>
                 ))}
 
                 {images.length < 3 && (
-                  <label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border-2 border-dashed border-border-default hover:border-action-accent bg-surface-card hover:bg-surface-elevated cursor-pointer transition-all text-fg-muted hover:text-action-accent p-2">
+                  <Label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border-2 border-dashed border-border-default hover:border-action-accent bg-surface-card hover:bg-surface-elevated cursor-pointer transition-all text-fg-muted hover:text-action-accent p-2">
                     <ImagePlus size={22} className="mb-1 shrink-0" />
-                    <span className="text-xs font-medium text-center px-1 truncate max-w-full">
+                    <Text
+                      as="span"
+                      size="xs"
+                      weight="medium"
+                      className="text-center px-1 truncate max-w-full"
+                    >
                       {t('feedback.send.uploadAdd', 'Thêm ảnh')}
-                    </span>
+                    </Text>
                     <Input
                       type="file"
                       accept="image/*"
@@ -718,27 +797,29 @@ export default function SendFeedbackPage() {
                       className="hidden"
                       aria-label={t('feedback.send.uploadAdd', 'Thêm ảnh')}
                     />
-                  </label>
+                  </Label>
                 )}
-              </div>
+              </Grid>
             </FormField>
 
             {/* 7. Anonymous Toggle with RoGym Switch */}
-            <div className="p-3.5 rounded-xl border border-border-default bg-surface-card">
+            <Box className="p-3.5 rounded-xl border border-border-default bg-surface-card">
               <Switch
                 id="anonymousSwitch"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
                 label={
-                  <span className="flex items-center gap-1.5 font-semibold text-fg-primary text-sm">
+                  <HStack align="center" gap={2} className="font-semibold text-fg-primary text-sm">
                     <EyeOff size={15} className="text-fg-muted shrink-0" />
-                    {t('feedback.send.anonymousLabel')}
-                  </span>
+                    <Text as="span" size="sm" weight="semibold">
+                      {t('feedback.send.anonymousLabel')}
+                    </Text>
+                  </HStack>
                 }
                 description={t('feedback.send.anonymousDesc')}
                 switchSize="md"
               />
-            </div>
+            </Box>
 
             {error && <Alert tone="danger" description={error} />}
 
@@ -756,7 +837,7 @@ export default function SendFeedbackPage() {
             </Button>
           </Form>
         </Card>
-      </div>
+      </Container>
     </Page>
   )
 }

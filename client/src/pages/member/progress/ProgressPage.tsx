@@ -6,10 +6,15 @@ import { Scale, Activity, Dumbbell, Play } from 'lucide-react'
 import {
   Alert,
   Badge,
+  Box,
   Button,
   Card,
+  Flex,
   Form,
   FormField,
+  Grid,
+  Heading,
+  HStack,
   Input,
   Page,
   PageErrorState,
@@ -17,6 +22,8 @@ import {
   PageSkeleton,
   ProgressBar,
   StatCard,
+  Text,
+  VStack,
 } from '@/components/ui'
 import { memberProgressService, type MemberProgress } from '@/services/member-progress.service'
 import { memberService } from '@/services/member.service'
@@ -104,10 +111,12 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
 
   return (
     <Card as="article" variant="compact" className="p-5">
-      <p className="text-sm font-semibold text-fg-primary mb-4">{t('progress.form.title')}</p>
+      <Heading as="h3" size="xs" className="text-sm font-semibold mb-4">
+        {t('progress.form.title')}
+      </Heading>
       <Form onSubmit={handleSubmit} noValidate aria-label={t('progress.form.title', 'Ghi nhận chỉ số cơ thể')} className="flex flex-col gap-4">
         {/* trên mobile hiển thị 1 cột, từ sm trở lên 2 cột */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Grid cols={1} gap={3} className="sm:grid-cols-2">
           <FormField label={t('progress.form.fieldWeight')} required>
             <Input
               type="number"
@@ -131,15 +140,15 @@ function SelfReportForm({ onSuccess, t }: Readonly<{ onSuccess: () => void; t: T
               onChange={(e) => setHeight(e.target.value)}
             />
           </FormField>
-        </div>
+        </Grid>
 
         {previewBmi != null && (
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-fg-dim">{t('progress.form.bmiPreview')}</span>
-            <span className={cn('font-semibold', BMI_TONE_CLASS[bmiTone(previewBmi)])}>
+          <HStack align="center" gap={2} className="text-sm">
+            <Text as="span" tone="dim">{t('progress.form.bmiPreview')}</Text>
+            <Text as="span" weight="semibold" className={BMI_TONE_CLASS[bmiTone(previewBmi)]}>
               {previewBmi.toFixed(1)} — {bmiLabel(previewBmi, t)}
-            </span>
-          </div>
+            </Text>
+          </HStack>
         )}
 
         {error && <Alert tone="danger" description={error} />}
@@ -173,29 +182,29 @@ function WorkoutPlanProgressCard({
 
   return (
     <Card as="article" variant="compact" className="p-5 border-action-primary/20">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3 min-w-0 flex-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary">
+      <Flex direction="column" gap={4} className="sm:flex-row sm:items-center sm:justify-between">
+        <HStack align="start" gap={3} className="min-w-0 flex-1">
+          <Box className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary">
             <Dumbbell size={20} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
+          </Box>
+          <Box className="min-w-0 flex-1">
+            <HStack align="center" gap={2} wrap="wrap">
               <Badge tone={activeAssignment.assignedByStaffId ? 'success' : 'accent'} size="xs">
                 {activeAssignment.assignedByStaffId
                   ? t('workout.myPlan.sourceTrainer')
                   : t('workout.myPlan.sourcePersonal')}
               </Badge>
-              <h3 className="text-base font-bold text-fg-primary truncate">
+              <Heading as="h3" size="xs" className="text-base truncate">
                 {plan?.name ?? t('progress.activePlanTitle')}
-              </h3>
-            </div>
-            <p className="mt-1 text-xs text-fg-dim">
+              </Heading>
+            </HStack>
+            <Text size="xs" tone="dim" className="mt-1">
               {t('progress.planProgressSection')}
-            </p>
-          </div>
-        </div>
+            </Text>
+          </Box>
+        </HStack>
 
-        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+        <HStack align="center" gap={2} wrap="wrap" className="shrink-0">
           <Button
             variant="outline-white"
             size="xs"
@@ -211,51 +220,51 @@ function WorkoutPlanProgressCard({
           >
             {t('progress.buttonStartWorkout')}
           </Button>
-        </div>
-      </div>
+        </HStack>
+      </Flex>
 
-      <div className="mt-4 pt-3 border-t border-line-subtle">
-        <div className="flex items-center justify-between text-xs mb-2">
-          <span className="text-fg-secondary font-medium">{t('workout.myPlan.progressLabel')}</span>
-          <span className="text-sm font-bold text-action-primary">
+      <Box className="mt-4 pt-3 border-t border-line-subtle">
+        <Flex align="center" justify="between" className="text-xs mb-2">
+          <Text as="span" size="xs" weight="medium" tone="muted">{t('workout.myPlan.progressLabel')}</Text>
+          <Text as="span" size="sm" weight="bold" className="text-action-primary">
             {progress.percentage}%
-          </span>
-        </div>
+          </Text>
+        </Flex>
         <ProgressBar
           value={progress.percentage}
           tone="accent"
           size="md"
         />
 
-        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="rounded-lg bg-surface-sunken p-2">
-            <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitExercises')}</p>
-            <p className="mt-0.5 font-bold text-fg-primary">
+        <Grid cols={3} gap={2} className="mt-3 text-center text-xs">
+          <Box className="rounded-lg bg-surface-sunken p-2">
+            <Text size="xs" tone="dim" className="text-[11px]">{t('workout.myPlan.unitExercises')}</Text>
+            <Text size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressSets', {
                 completed: progress.completedSets,
                 total: progress.totalTargetSets,
               })}
-            </p>
-          </div>
-          <div className="rounded-lg bg-surface-sunken p-2">
-            <p className="text-[11px] text-fg-dim">{t('workout.myPlan.unitDays')}</p>
-            <p className="mt-0.5 font-bold text-fg-primary">
+            </Text>
+          </Box>
+          <Box className="rounded-lg bg-surface-sunken p-2">
+            <Text size="xs" tone="dim" className="text-[11px]">{t('workout.myPlan.unitDays')}</Text>
+            <Text size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressDays', {
                 completed: progress.completedDays,
                 total: progress.totalDays,
               })}
-            </p>
-          </div>
-          <div className="rounded-lg bg-surface-sunken p-2">
-            <p className="text-[11px] text-fg-dim">Sessions</p>
-            <p className="mt-0.5 font-bold text-fg-primary">
+            </Text>
+          </Box>
+          <Box className="rounded-lg bg-surface-sunken p-2">
+            <Text size="xs" tone="dim" className="text-[11px]">Sessions</Text>
+            <Text size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressSessions', {
                 count: progress.totalSessionsLogged,
               })}
-            </p>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Box>
+        </Grid>
+      </Box>
     </Card>
   )
 }
@@ -268,7 +277,7 @@ function ProgressStatsSection({
   t: TFunction<'member'>
 }>) {
   return (
-    <section aria-label="Body stats" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <Grid as="section" aria-label="Body stats" cols={1} gap={4} className="sm:grid-cols-2">
       <StatCard
         icon={<Scale size={20} />}
         label={t('progress.statCurrentWeight')}
@@ -281,7 +290,7 @@ function ProgressStatsSection({
         value={latest?.bmi != null ? latest.bmi.toFixed(1) : '—'}
         hint={latest?.bmi != null ? bmiLabel(latest.bmi, t) : undefined}
       />
-    </section>
+    </Grid>
   )
 }
 
@@ -300,9 +309,11 @@ function ProgressChartCard({
 }>) {
   return (
     <Card as="article" variant="compact" className="p-5">
-      <header className="mb-4 flex items-center justify-between">
-        <p className="text-sm font-semibold text-fg-primary">{t('progress.chartTitle')}</p>
-        <div className="flex gap-1">
+      <Flex as="header" align="center" justify="between" className="mb-4">
+        <Heading as="h3" size="xs" className="text-sm font-semibold">
+          {t('progress.chartTitle')}
+        </Heading>
+        <HStack gap={1}>
           {ranges.map((r, i) => (
             <Button
               variant="plain"
@@ -320,12 +331,12 @@ function ProgressChartCard({
               {r.label}
             </Button>
           ))}
-        </div>
-      </header>
+        </HStack>
+      </Flex>
       {chartData.length < 2 ? (
-        <p className="py-8 text-center text-sm text-fg-secondary">
+        <Text size="sm" tone="muted" className="py-8 text-center">
           {t('progress.chartNeedMoreData')}
-        </p>
+        </Text>
       ) : (
         <Suspense fallback={<PageLoader minHeight="220px" />}>
           <MemberWeightChart data={chartData} />
@@ -344,40 +355,46 @@ function ProgressHistoryCard({
 }>) {
   return (
     <Card as="article" variant="compact" className="p-5">
-      <header className="mb-4">
-        <h3 className="text-sm font-semibold text-fg-primary">{t('progress.historyTitle')}</h3>
-      </header>
-      <div className="divide-y divide-line-subtle">
+      <Box as="header" className="mb-4">
+        <Heading as="h3" size="xs" className="text-sm font-semibold">
+          {t('progress.historyTitle')}
+        </Heading>
+      </Box>
+      <VStack gap={0} className="divide-y divide-line-subtle">
         {filtered.map((entry) => (
-          <div
+          <Flex
             key={entry.progressId}
-            className="flex items-start justify-between py-3"
+            align="start"
+            justify="between"
+            className="py-3"
           >
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-fg-secondary">
+            <Box className="flex-1 min-w-0">
+              <Text size="xs" weight="medium" tone="muted">
                 {fmtDate(entry.recordedAt)}
-              </p>
-              {entry.goal && <p className="mt-0.5 text-sm text-fg-primary">{entry.goal}</p>}
+              </Text>
+              {entry.goal && <Text size="sm" className="mt-0.5">{entry.goal}</Text>}
               {entry.notes && (
-                <p className="mt-0.5 text-xs text-fg-muted">{entry.notes}</p>
+                <Text size="xs" tone="muted" className="mt-0.5">
+                  {entry.notes}
+                </Text>
               )}
-            </div>
-            <div className="ml-4 text-right shrink-0">
+            </Box>
+            <Box className="ml-4 text-right shrink-0">
               {entry.weight != null && (
-                <p className="text-sm font-semibold text-fg-primary">{entry.weight} kg</p>
+                <Text size="sm" weight="semibold">{entry.weight} kg</Text>
               )}
               {entry.height != null && (
-                <p className="text-xs text-fg-secondary mt-0.5">{entry.height} cm</p>
+                <Text size="xs" tone="muted" className="mt-0.5">{entry.height} cm</Text>
               )}
               {entry.bmi != null && (
-                <p className={cn('text-xs mt-0.5 font-medium', BMI_TONE_CLASS[bmiTone(entry.bmi)])}>
+                <Text size="xs" weight="medium" className={cn('mt-0.5', BMI_TONE_CLASS[bmiTone(entry.bmi)])}>
                   BMI {entry.bmi.toFixed(1)}
-                </p>
+                </Text>
               )}
-            </div>
-          </div>
+            </Box>
+          </Flex>
         ))}
-      </div>
+      </VStack>
     </Card>
   )
 }
@@ -462,7 +479,7 @@ export default function ProgressPage() {
     mainContent = !showForm ? <SelfReportForm onSuccess={handleFormSuccess} t={t} /> : null
   } else {
     mainContent = (
-      <main className="space-y-5">
+      <VStack as="main" gap={5}>
         <WorkoutPlanProgressCard
           activeAssignment={activeAssignment!}
           navigate={navigate}
@@ -477,7 +494,7 @@ export default function ProgressPage() {
           t={t}
         />
         <ProgressHistoryCard filtered={filtered} t={t} />
-      </main>
+      </VStack>
     )
   }
 
@@ -505,4 +522,5 @@ export default function ProgressPage() {
     </Page>
   )
 }
+
 

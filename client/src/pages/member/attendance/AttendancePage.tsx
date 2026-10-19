@@ -5,15 +5,21 @@ import { type AttendanceLog } from '@/services/attendance.service'
 import { useAttendanceLogsQuery } from '@/hooks/queries/useAttendanceLogsQuery'
 import {
   Badge,
+  Box,
   Button,
   Card,
   DatePickerInput,
+  Grid,
+  Heading,
+  HStack,
   Page,
   PageEmptyState,
   PageErrorState,
   PageHeader,
   PageSkeleton,
   Skeleton,
+  Text,
+  VStack,
   type BadgeTone,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
@@ -78,22 +84,20 @@ function AttendanceTooltip({
   align?: 'left' | 'right'
 }>) {
   return (
-    <div
+    <Box
       className={cn(
         'pointer-events-none absolute top-full z-30 mt-1 min-w-[140px] rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
         align === 'right' ? 'right-0 left-auto' : 'left-0'
       )}
     >
-      <div className="text-xs text-fg-secondary">
-        <div className="flex items-center gap-1.5">
-          <Clock size={11} className="text-action-accent" />
-          <span className="text-fg-primary">
-            {fmtTime(log.startTime, locale)}
-            {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
-          </span>
-        </div>
-      </div>
-    </div>
+      <HStack gap={1} align="center">
+        <Clock size={11} className="text-action-accent shrink-0" />
+        <Text size="xs" tone="default">
+          {fmtTime(log.startTime, locale)}
+          {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
+        </Text>
+      </HStack>
+    </Box>
   )
 }
 
@@ -107,15 +111,15 @@ const AttendanceCalendarItem = memo(function AttendanceCalendarItem({
   align: 'left' | 'right'
 }) {
   return (
-    <div className="group relative">
-      <div
+    <Box className="group relative">
+      <Box
         className="cursor-default truncate rounded-md bg-surface-card text-fg-muted px-1.5 py-0.5 text-[10px] font-semibold leading-tight"
         data-status="completed"
       >
         {fmtTime(log.startTime, locale)}
-      </div>
+      </Box>
       <AttendanceTooltip log={log} locale={locale} align={align} />
-    </div>
+    </Box>
   )
 })
 
@@ -170,7 +174,7 @@ function AttendanceCalendarView({
   return (
     <Card as="article" variant="compact" className="p-5">
       {/* Month navigation */}
-      <header className="mb-4 flex items-center justify-between">
+      <HStack as="header" justify="between" className="mb-4">
         <Button
           variant="icon"
           size="sm"
@@ -179,7 +183,7 @@ function AttendanceCalendarView({
         >
           <ChevronLeft size={16} />
         </Button>
-        <p className="text-sm font-bold text-fg-primary capitalize">{fmtMonthYear(month, locale)}</p>
+        <Heading level={2} size="sm" className="capitalize">{fmtMonthYear(month, locale)}</Heading>
         <Button
           variant="icon"
           size="sm"
@@ -188,29 +192,32 @@ function AttendanceCalendarView({
         >
           <ChevronRight size={16} />
         </Button>
-      </header>
+      </HStack>
 
       {/* DOW header */}
-      <div className="mb-1 grid grid-cols-7">
+      <Grid cols={7} className="mb-1">
         {dowLabels.map((d) => (
-          <div
+          <Text
             key={d}
-            className="py-1 text-center text-[11px] font-bold uppercase tracking-wider text-fg-dim"
+            variant="caption"
+            weight="bold"
+            tone="muted"
+            className="py-1 text-center text-[11px] uppercase tracking-wider block"
           >
             {d}
-          </div>
+          </Text>
         ))}
-      </div>
+      </Grid>
 
       {/* Weeks */}
-      <div className="space-y-0.5">
+      <VStack gap={0} className="space-y-0.5">
         {grid.map((row, ri) => (
-          <div key={`cal-row-${fmtMonthYear(month, locale)}-${ri}`} className="grid grid-cols-7">
+          <Grid key={`cal-row-${fmtMonthYear(month, locale)}-${ri}`} cols={7}>
             {row.map((cell, ci) => {
               const isToday = cell.key === today
               const cellLogs = cell.key ? (byDate.get(cell.key) ?? []) : []
               return (
-                <div
+                <Box
                   key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
                   className={`relative min-h-[68px] rounded-[10px] border p-1 transition-all ${
                     isToday
@@ -220,16 +227,19 @@ function AttendanceCalendarView({
                 >
                   {cell.date && (
                     <>
-                      <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                      <Text
+                        as="span"
+                        weight="bold"
+                        size="xs"
+                        className={`flex h-6 w-6 items-center justify-center rounded-full ${
                           isToday
                             ? 'bg-action-accent text-status-success-on-solid'
                             : 'text-fg-secondary'
                         }`}
                       >
                         {cell.date.getDate()}
-                      </span>
-                      <div className="mt-0.5 space-y-0.5">
+                      </Text>
+                      <VStack gap={0} className="mt-0.5 space-y-0.5">
                         {cellLogs.map((log) => (
                           <AttendanceCalendarItem
                             key={log.attendanceId}
@@ -238,15 +248,15 @@ function AttendanceCalendarView({
                             align={ci >= 4 ? 'right' : 'left'}
                           />
                         ))}
-                      </div>
+                      </VStack>
                     </>
                   )}
-                </div>
+                </Box>
               )
             })}
-          </div>
+          </Grid>
         ))}
-      </div>
+      </VStack>
     </Card>
   )
 }
@@ -270,19 +280,19 @@ function AttendanceListContent({
 }: Readonly<AttendanceListContentProps>) {
   if (loading) {
     return (
-      <div className="space-y-2">
+      <VStack gap={2}>
         {['sk-1', 'sk-2', 'sk-3', 'sk-4'].map((id) => (
           <Skeleton key={id} height={56} rounded="xl" />
         ))}
-      </div>
+      </VStack>
     )
   }
 
   if (error) {
     return (
-      <div className="flex flex-col items-center gap-2 py-6">
-        <p className="text-center text-sm text-fg-muted">{error}</p>
-      </div>
+      <VStack align="center" gap={2} className="py-6">
+        <Text size="sm" tone="muted" className="text-center">{error}</Text>
+      </VStack>
     )
   }
 
@@ -291,33 +301,35 @@ function AttendanceListContent({
   }
 
   return (
-    <div className="space-y-2">
+    <VStack gap={2}>
       {logs.map((log) => {
         const method = methodLabels[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
         return (
-          <div
+          <HStack
             key={log.attendanceId}
-            className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
+            justify="between"
+            gap={3}
+            className="rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card w-full"
           >
-            <div className="flex items-center gap-3">
+            <HStack gap={3}>
               <Clock size={14} className="text-action-accent shrink-0" />
-              <div>
-                <p className="text-sm font-semibold text-fg-primary">
+              <VStack gap={0}>
+                <Text size="sm" weight="semibold" tone="default">
                   {fmtDateShort(log.startTime, locale)}
-                </p>
-                <p className="text-xs text-fg-muted mt-0.5">
+                </Text>
+                <Text size="xs" tone="muted" className="mt-0.5">
                   {fmtTime(log.startTime, locale)}
                   {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
-                </p>
-              </div>
-            </div>
+                </Text>
+              </VStack>
+            </HStack>
             <Badge tone={method.tone}>
               {method.label}
             </Badge>
-          </div>
+          </HStack>
         )
       })}
-    </div>
+    </VStack>
   )
 }
 
@@ -349,27 +361,27 @@ function AttendanceListSidebar({
     <aside className="space-y-5">
       <Card as="article" variant="compact" className="p-5">
         {/* Date range pickers */}
-        <div className="mb-4 flex items-center gap-2 px-1">
-          <div className="flex-1 min-w-0">
+        <HStack gap={2} align="center" className="mb-4 px-1">
+          <Box className="flex-1 min-w-0">
             <DatePickerInput
               value={from}
               onChange={onFromChange}
               placeholder={t('attendance.fromDate')}
               aria-label={t('attendance.fromDate')}
             />
-          </div>
-          <p className="shrink-0 text-xs text-fg-muted px-1">{t('attendance.dateSeparator')}</p>
-          <div className="flex-1 min-w-0">
+          </Box>
+          <Text size="xs" tone="muted" className="shrink-0 px-1">{t('attendance.dateSeparator')}</Text>
+          <Box className="flex-1 min-w-0">
             <DatePickerInput
               value={to}
               onChange={onToChange}
               placeholder={t('attendance.toDate')}
               aria-label={t('attendance.toDate')}
             />
-          </div>
-        </div>
+          </Box>
+        </HStack>
 
-        <h2 className="mb-3 text-sm font-bold text-fg-primary">{t('attendance.sidebarTitle')}</h2>
+        <Heading level={2} size="sm" className="mb-3">{t('attendance.sidebarTitle')}</Heading>
 
         <AttendanceListContent
           loading={loading}
@@ -541,41 +553,45 @@ export default function AttendancePage() {
 
         {/* Mobile: card list — cùng tháng với calendar, tự cập nhật khi navigate tháng */}
         {!calLoading && !calError && (
-          <section aria-label="Attendance List" className="space-y-2">
+          <section aria-label="Attendance List">
             {calLogs.length === 0 ? (
               <PageEmptyState
                 title={t('attendance.noData')}
               />
             ) : (
-              [...calLogs]
-                .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime())
-                .map((log) => {
-                  const method = METHOD_LABEL_MOBILE[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
-                  return (
-                    <Card
-                      as="article"
-                      key={log.attendanceId}
-                      variant="compact"
-                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Clock size={14} className="text-action-accent shrink-0" />
-                        <div>
-                          <p className="text-sm font-semibold text-fg-primary">
-                            {fmtDateShort(log.startTime, i18n.language)}
-                          </p>
-                          <p className="text-xs text-fg-muted mt-0.5">
-                            {fmtTime(log.startTime, i18n.language)}
-                            {log.endTime ? ` → ${fmtTime(log.endTime, i18n.language)}` : ''}
-                          </p>
-                        </div>
-                      </div>
-                      <Badge tone={method.tone}>
-                        {method.label}
-                      </Badge>
-                    </Card>
-                  )
-                })
+              <VStack gap={2}>
+                {[...calLogs]
+                  .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime())
+                  .map((log) => {
+                    const method = METHOD_LABEL_MOBILE[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
+                    return (
+                      <Card
+                        as="article"
+                        key={log.attendanceId}
+                        variant="compact"
+                        className="rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
+                      >
+                        <HStack justify="between" gap={3} className="w-full">
+                          <HStack gap={3}>
+                            <Clock size={14} className="text-action-accent shrink-0" />
+                            <VStack gap={0}>
+                              <Text size="sm" weight="semibold" tone="default">
+                                {fmtDateShort(log.startTime, i18n.language)}
+                              </Text>
+                              <Text size="xs" tone="muted" className="mt-0.5">
+                                {fmtTime(log.startTime, i18n.language)}
+                                {log.endTime ? ` → ${fmtTime(log.endTime, i18n.language)}` : ''}
+                              </Text>
+                            </VStack>
+                          </HStack>
+                          <Badge tone={method.tone}>
+                            {method.label}
+                          </Badge>
+                        </HStack>
+                      </Card>
+                    )
+                  })}
+              </VStack>
             )}
           </section>
         )}

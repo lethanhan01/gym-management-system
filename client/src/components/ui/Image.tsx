@@ -12,17 +12,16 @@ import {
   imageVariants,
   type ImageProps,
   type ImageFallbackProps,
-  type ImageAspectRatio,
-  type ImageFit,
-  type ImageRadius,
 } from './image-utils'
 
 export type {
-  ImageProps,
-  ImageFallbackProps,
   ImageAspectRatio,
   ImageFit,
   ImageRadius,
+} from './image-utils'
+export type {
+  ImageProps,
+  ImageFallbackProps,
 }
 
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
@@ -65,6 +64,13 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
 
     const isAvailable = Boolean(src) && !hasError
 
+    const defaultFallback = (
+      <div className="flex h-full w-full items-center justify-center text-fg-dim p-4">
+        {fallbackIcon ?? <ImageIcon className="h-8 w-8 stroke-[1.5]" />}
+      </div>
+    )
+    const renderFallback = fallback ?? defaultFallback
+
     return (
       <div
         className={cn(
@@ -92,12 +98,8 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
               {...props}
             />
           </>
-        ) : fallback ? (
-          fallback
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-fg-dim p-4">
-            {fallbackIcon ? fallbackIcon : <ImageIcon className="h-8 w-8 stroke-[1.5]" />}
-          </div>
+          renderFallback
         )}
       </div>
     )

@@ -117,6 +117,39 @@ export default function MemberExercisesPage() {
     setShowPopup(false)
   }
 
+  const renderExerciseContent = () => {
+    if (loading) {
+      return <PageSkeleton rows={6} />
+    }
+    if (filtered.length === 0) {
+      return (
+        <PageEmptyState
+          title={t('workout.exercises.emptyTitle')}
+          description={t('workout.exercises.emptyDescription')}
+        />
+      )
+    }
+    return (
+      <Grid
+        as="section"
+        aria-label={t('workout.exercises.pageTitle')}
+        cols={1}
+        smCols={2}
+        lgCols={3}
+        xlCols={4}
+        gap={4}
+      >
+        {filtered.map((exercise) => (
+          <ExerciseCard
+            key={exercise.exerciseId}
+            exercise={exercise}
+            onClick={() => setDetail(exercise)}
+          />
+        ))}
+      </Grid>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -167,32 +200,7 @@ export default function MemberExercisesPage() {
 
         {error ? <PageErrorState message={error} onRetry={load} /> : null}
 
-        {loading ? (
-          <PageSkeleton rows={6} />
-        ) : filtered.length === 0 ? (
-          <PageEmptyState
-            title={t('workout.exercises.emptyTitle')}
-            description={t('workout.exercises.emptyDescription')}
-          />
-        ) : (
-          <Grid
-            as="section"
-            aria-label={t('workout.exercises.pageTitle')}
-            cols={1}
-            smCols={2}
-            lgCols={3}
-            xlCols={4}
-            gap={4}
-          >
-            {filtered.map((exercise) => (
-              <ExerciseCard
-                key={exercise.exerciseId}
-                exercise={exercise}
-                onClick={() => setDetail(exercise)}
-              />
-            ))}
-          </Grid>
-        )}
+        {renderExerciseContent()}
       </main>
 
       {/* Detail modal */}

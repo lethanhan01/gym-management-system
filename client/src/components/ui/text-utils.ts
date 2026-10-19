@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes, ReactNode } from 'react'
-import type { Tone } from '@/lib/variants'
 
 export const textVariants = cva('', {
   variants: {
@@ -67,9 +66,7 @@ export type TextSemanticTag =
   | 'code'
   | 'label'
 
-export type TextVariantsProps = Omit<VariantProps<typeof textVariants>, 'tone'> & {
-  tone?: Tone
-}
+export type TextVariantsProps = VariantProps<typeof textVariants>
 
 export interface TextProps
   extends Omit<HTMLAttributes<HTMLElement>, 'color'>,

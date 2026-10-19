@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Form } from "@/components/ui";
+import { Box, Flex, Form, Heading, HStack, Text, VStack } from "@/components/ui";
 import { AuthShell, BtnPrimary, ErrorMsg } from "@/pages/auth/_authui";
 import { OtpInput, OTP_LENGTH, ResendOtpButton } from "@/pages/auth/OtpInput";
 import { authService } from "@/services/auth.service";
@@ -45,23 +45,31 @@ export default function VerifyEmailPage() {
   return (
     <AuthShell backTo="/member/register" backLabel={t("verifyEmail.backLabel")}>
       <Form onSubmit={handleSubmit} noValidate aria-label={t("verifyEmail.title", "Xác thực email")} className="flex flex-col gap-6">
-        <div className="flex flex-col items-center text-center gap-3">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-action-accent-soft border border-line-accent-subtle">
+        <VStack align="center" gap={3} className="text-center">
+          <Flex align="center" justify="center" className="w-14 h-14 rounded-2xl bg-action-accent-soft border border-line-accent-subtle">
             <Mail size={24} className="text-action-accent" strokeWidth={1.5} />
-          </div>
-          <div>
-            <h1 className="font-heading text-xl md:text-2xl font-bold text-fg-primary leading-tight mb-1.5">{t("verifyEmail.title")}</h1>
-            <p className="font-body text-sm text-fg-muted leading-relaxed">{t("verifyEmail.subtitle")}</p>
-            {email && <p className="mt-0.5 text-sm font-semibold text-action-accent font-body">{email}</p>}
-          </div>
-        </div>
+          </Flex>
+          <Box>
+            <Heading as="h1" size="lg" className="font-heading text-xl md:text-2xl leading-tight mb-1.5">
+              {t("verifyEmail.title")}
+            </Heading>
+            <Text size="sm" tone="muted" className="leading-relaxed">
+              {t("verifyEmail.subtitle")}
+            </Text>
+            {email ? (
+              <Text size="sm" weight="semibold" tone="accent" className="mt-0.5">
+                {email}
+              </Text>
+            ) : null}
+          </Box>
+        </VStack>
         <OtpInput value={digits} onChange={setDigits} />
-        {error && <ErrorMsg message={error} />}
+        {error ? <ErrorMsg message={error} /> : null}
         <BtnPrimary type="submit" disabled={!isFull || loading}>{loading ? t("verifyEmail.submitting") : t("verifyEmail.submit")}</BtnPrimary>
-        <div className="flex items-center justify-center gap-1.5">
-          <span className="font-body text-xs text-fg-disabled">{t("verifyEmail.noCode")} </span>
+        <HStack justify="center" gap={1} className="gap-1.5">
+          <Text as="span" size="xs" tone="dim">{t("verifyEmail.noCode")} </Text>
           <ResendOtpButton onResend={handleResend} />
-        </div>
+        </HStack>
       </Form>
     </AuthShell>
   );

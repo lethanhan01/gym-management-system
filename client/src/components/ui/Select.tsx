@@ -15,6 +15,7 @@ import {
   filterOptions,
   extractOptionsFromChildren,
   type SelectContextValue,
+  type SelectProps,
 } from './select-utils'
 import {
   SelectTrigger,
@@ -26,7 +27,6 @@ import {
   SelectSeparator,
   SelectEmpty,
 } from './select-subcomponents'
-import type { SelectProps } from './select-utils'
 
 export type { SelectOption, SelectOptionProps, SelectProps } from './select-utils'
 

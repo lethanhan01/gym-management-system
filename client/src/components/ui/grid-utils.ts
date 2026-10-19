@@ -10,6 +10,7 @@ export const gridVariants = cva('grid', {
       4: 'grid-cols-4',
       5: 'grid-cols-5',
       6: 'grid-cols-6',
+      7: 'grid-cols-7',
       12: 'grid-cols-12',
     },
     gap: {
@@ -38,6 +39,7 @@ export const smColsMap: Record<number, string> = {
   4: 'sm:grid-cols-4',
   5: 'sm:grid-cols-5',
   6: 'sm:grid-cols-6',
+  7: 'sm:grid-cols-7',
   12: 'sm:grid-cols-12',
 }
 
@@ -48,6 +50,7 @@ export const mdColsMap: Record<number, string> = {
   4: 'md:grid-cols-4',
   5: 'md:grid-cols-5',
   6: 'md:grid-cols-6',
+  7: 'md:grid-cols-7',
   12: 'md:grid-cols-12',
 }
 
@@ -58,6 +61,7 @@ export const lgColsMap: Record<number, string> = {
   4: 'lg:grid-cols-4',
   5: 'lg:grid-cols-5',
   6: 'lg:grid-cols-6',
+  7: 'lg:grid-cols-7',
   12: 'lg:grid-cols-12',
 }
 
@@ -68,6 +72,7 @@ export const xlColsMap: Record<number, string> = {
   4: 'xl:grid-cols-4',
   5: 'xl:grid-cols-5',
   6: 'xl:grid-cols-6',
+  7: 'xl:grid-cols-7',
   12: 'xl:grid-cols-12',
 }
 
@@ -78,12 +83,13 @@ export const colSpanMap: Record<number | 'full', string> = {
   4: 'col-span-4',
   5: 'col-span-5',
   6: 'col-span-6',
+  7: 'col-span-7',
   12: 'col-span-12',
   full: 'col-span-full',
 }
 
-export type GridCols = 1 | 2 | 3 | 4 | 5 | 6 | 12
-export type GridSemanticTag = 'div' | 'section' | 'article' | 'ul' | 'ol'
+export type GridCols = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 12
+export type GridSemanticTag = 'div' | 'section' | 'article' | 'main' | 'ul' | 'ol'
 
 export interface GridProps
   extends HTMLAttributes<HTMLElement>,

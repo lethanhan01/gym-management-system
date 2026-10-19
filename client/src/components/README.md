@@ -21,7 +21,17 @@
    - [4.1 Bảng Nhận Diện 6 Anti-Patterns & Code Smells](#41-bảng-nhận-diện-6-anti-patterns--code-smells)
    - [4.2 Bốn Công Thức Chuyển Đổi Refactoring Chuẩn Vercel](#42-bốn-công-thức-chuyển-đổi-refactoring-chuẩn-vercel)
    - [4.3 Ma Trận Lộ Trình Refactor 3 Giai Đoạn](#43-ma-trận-lộ-trình-refactor-3-giai-đoạn)
-5. [Chương 5: Cây Quyết Định Chọn Component (6 Decision Trees)](#chương-5-cây-quyết-định-chọn-component-6-decision-trees)
+5. [Chương 5: Cây Quyết Định Chọn Component (10 Decision Trees)](#chương-5-cây-quyết-định-chọn-component-10-decision-trees)
+   - [5.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)](#51-cây-1-chọn-nút-bấm--bộ-điều-hướng-actions--navigation)
+   - [5.2 Cây 2: Hiển Thị Dữ Liệu Bảng & Danh Sách (Tables & Grids)](#52-cây-2-hiển-thị-dữ-liệu-bảng--danh-sách-tables--grids)
+   - [5.3 Cây 3: Hiển Thị Trạng Thái Trang & Tiến Trình (States, Feedback & Progress)](#53-cây-3-hiển-thị-trạng-thái-trang--tiến-trình-states-feedback--progress)
+   - [5.4 Cây 4: Nhập Liệu Form (Form Input Controls)](#54-cây-4-nhập-liệu-form-form-input-controls)
+   - [5.5 Cây 5: Hộp Thoại, Popup & Menu Lớp Phủ (Overlays & Dialogs)](#55-cây-5-hộp-thoại-popup--menu-lớp-phủ-overlays--dialogs)
+   - [5.6 Cây 6: Bố Cục Khối, Thẻ & Phân Cách (Layout, Cards & Badges)](#56-cây-6-bố-cục-khối-thẻ--phân-cách-layout-cards--badges)
+   - [5.7 Cây 7: Bố Cục Khung & Hệ Thống Lưới Layout (Grid, Flex, Box & Container)](#57-cây-7-bố-cục-khung--hệ-thống-lưới-layout-grid-flex-box--container)
+   - [5.8 Cây 8: Kiểu Chữ & Phân Cấp Nội Dung Typography (Heading & Text)](#58-cây-8-kiểu-chữ--phân-cấp-nội-dung-typography-heading--text)
+   - [5.9 Cây 9: Hình Ảnh & Phương Tiện Media CLS = 0 (Image & Avatar)](#59-cây-9-hình-ảnh--phương-tiện-media-cls--0-image--avatar)
+   - [5.10 Cây 10: Trình Diễn Dữ Liệu Key-Value & Metadata (DescriptionList & Tables)](#510-cây-10-trình-diễn-dữ-liệu-key-value--metadata-descriptionlist--tables)
 6. [Chương 6: Catalog Toàn Diện 100% UI Primitives (`ui/`)](#chương-6-catalog-toàn-diện-100-ui-primitives-ui)
    - [6.1 Buttons & Actions](#61-buttons--actions)
    - [6.2 Form Controls & Inputs](#62-form-controls--inputs)
@@ -33,6 +43,8 @@
    - [6.8 Feedback, Loaders & Progress States](#68-feedback-loaders--progress-states)
    - [6.9 Security & Data Optimization](#69-security--data-optimization)
    - [6.10 Icons & Graphics](#610-icons--graphics)
+   - [6.11 Layout Primitives (Box, Flex, HStack, VStack, Grid, Container)](#611-layout-primitives-box-flex-hstack-vstack-grid-container)
+   - [6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)](#612-typography-media--presentation-primitives-text-heading-label-image-descriptionlist)
 7. [Chương 7: Catalog Shared Composites & Application Shells (`shared/`)](#chương-7-catalog-shared-composites--application-shells-shared)
 8. [Chương 8: Kỷ Luật Thép Chống Trùng Lặp & Nghiêm Cấm Facades](#chương-8-kỷ-luật-thép-chống-trùng-lặp--nghiêm-cấm-facades)
 9. [Chương 9: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-9-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
@@ -312,12 +324,17 @@ export function LargeAttendanceLogView({ records }: { records: AttendanceRecord[
 
 ### 3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals
 
-1. **Ngăn chặn Layout Shift (CLS = 0):**  
-   Khi dữ liệu đang tải, PHẢI sử dụng [`PageSkeleton`](ui/PageUI.tsx), `TableSkeleton`, hoặc [`ProgressBar`](ui/ProgressBar.tsx) với chiều cao cố định (`min-h-[...]`, `h-[...]`) tương đương nội dung thực tế thay vì để trống khiến layout bị nhảy khi dữ liệu về.
+1. **Triệt tiêu Layout Shift (CLS = 0):**  
+   - Khi tải hình ảnh hoặc tài nguyên ngoài, BẮT BUỘC sử dụng [`Image`](ui/Image.tsx) với prop `aspectRatio` ("16/9", "1/1", "4/3", "21/9") để trình duyệt cấp phát trước kích thước khung hình, chống rung lắc DOM (Zero Layout Shift).
+   - Khi dữ liệu đang tải, PHẢI sử dụng [`PageSkeleton`](ui/PageUI.tsx), `TableSkeleton`, hoặc [`ProgressBar`](ui/ProgressBar.tsx) với chiều cao cố định (`min-h-[...]`, `h-[...]`) tương đương nội dung thực tế.
 2. **Ngăn chặn trễ tương tác (INP):**  
-   Đối với các ô tìm kiếm nhập liệu văn bản liên tục, PHẢI sử dụng [`SearchToolbar`](ui/SearchToolbar.tsx) hoặc [`SearchInput`](ui/SearchInput.tsx) (đã tích hợp sẵn `useDebounce` 300ms) để không gây block Main Thread khi người dùng gõ phím.
+   - Đối với các ô tìm kiếm nhập liệu văn bản liên tục, PHẢI sử dụng [`SearchToolbar`](ui/SearchToolbar.tsx) hoặc [`SearchInput`](ui/SearchInput.tsx) (đã tích hợp sẵn `useDebounce` 300ms) để không gây block Main Thread khi người dùng gõ phím.
 3. **Tránh định nghĩa component con bên trong hàm render (`rerender-no-inline-components`):**  
-   Tuyệt đối không viết `const ActionButton = () => <Button ... />` bên trong thân của một React Component vì nó sẽ khiến React hủy bỏ và tạo mới DOM node ở mỗi lần re-render.
+   - Tuyệt đối không viết `const ActionButton = () => <Button ... />` hoặc `function SubItem() { ... }` bên trong thân của một React Page/Component vì nó sẽ khiến React hủy bỏ và tạo mới DOM node ở mỗi lần re-render, gây mất focus bàn phím và rò rỉ state nội bộ.
+4. **Rendering điều kiện tường minh (`rendering-conditional-render`):**  
+   - Luôn sử dụng toán tử ba ngôi `{condition ? <Component /> : null}` hoặc `{Boolean(count) ? <Badge>{count}</Badge> : null}`. Tuyệt đối không dùng `{count && <Component />}` vì khi `count === 0`, React sẽ render số `0` vô nghĩa trực tiếp ra DOM.
+5. **Cấm Boolean Props Proliferation (`architecture-avoid-boolean-props`):**  
+   - Thay thế việc nhồi nhét cờ boolean (`isRow`, `isCol`, `isCenter`, `isSmall`, `hasBorder`) bằng CVA Multi-Axis Variants (`direction`, `align`, `justify`, `size`, `border`, `tone`) hoặc các Presets tường minh ([`HStack`](ui/Flex.tsx), [`VStack`](ui/Flex.tsx)).
 
 ---
 
@@ -487,9 +504,9 @@ graph TD
 
 ---
 
-## CHƯƠNG 5: CÂY QUYẾT ĐỊNH CHỌN COMPONENT (6 DECISION TREES)
+## CHƯƠNG 5: CÂY QUYẾT ĐỊNH CHỌN COMPONENT (10 DECISION TREES)
 
-Khi phát triển tính năng, hãy đối chiếu nhu cầu với 6 cây quyết định sau trước khi viết bất kỳ thẻ JSX nào:
+Khi phát triển tính năng, hãy đối chiếu nhu cầu với 10 cây quyết định sau trước khi viết bất kỳ thẻ JSX nào:
 
 ### 5.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)
 
@@ -579,13 +596,64 @@ graph TD
 ```mermaid
 graph TD
     Start(["Cần cấu trúc bố cục hoặc gắn nhãn?"]) --> CompType{Loại thành phần?}
-    CompType -->|Khối thông tin chính, bài viết, form| C1["Card (Compound: Header, Title, Media, Ribbon, Footer)"]
+    CompType -->|"Khối thông tin chính, bài viết, form"| C1["Card (Compound: Header, Title, Media, Ribbon, Footer)"]
     CompType -->|"Thẻ số liệu thống kê Dashboard (KPI, doanh thu)"| C2["StatCard (value, label, icon, hint)"]
-    CompType -->|Khối gập mở thu gọn nội dung| C3["Accordion (AccordionItem, AccordionTrigger, AccordionContent)"]
-    CompType -->|Đường kẻ phân cách nội dung có chữ| C4["Separator (horizontal / vertical, label)"]
+    CompType -->|"Khối gập mở thu gọn nội dung"| C3["Accordion (AccordionItem, AccordionTrigger, AccordionContent)"]
+    CompType -->|"Đường kẻ phân cách nội dung có chữ"| C4["Separator (horizontal / vertical, label)"]
     CompType -->|"Nhãn trạng thái (Active, Pending, Expired...)"| C5["Badge (status, domain) hoặc StatusBadge"]
-    CompType -->|Nhãn gắn thẻ phân loại, từ khóa, tag| C11["Badge (tone: accent / neutral) hoặc Chip"]
-    CompType -->|Hình ảnh đại diện người dùng| C12["Avatar / AvatarGroup"]
+    CompType -->|"Nhãn gắn thẻ phân loại, từ khóa, tag"| C11["Badge (tone: accent / neutral) hoặc Chip"]
+    CompType -->|"Hình ảnh đại diện người dùng"| C12["Avatar / AvatarGroup"]
+```
+
+### 5.7 Cây 7: Bố Cục Khung & Hệ Thống Lưới Layout (Grid, Flex, Box & Container)
+
+```mermaid
+graph TD
+    Start(["Cần sắp xếp bố cục cấu trúc giao diện?"]) --> LayoutType{Mô hình bố cục chính?}
+    LayoutType -->|"Giới hạn độ rộng trang & căn giữa"| L1["Container (size: sm / md / lg / xl / 2xl)"]
+    LayoutType -->|"Lưới 2 chiều đa cột responsive"| L2["Grid (cols, smCols, mdCols, lgCols, gap) + GridItem"]
+    LayoutType -->|"Bố cục 1 chiều (Flexbox)"| L3{Hướng sắp xếp?}
+    L3 -->|"Hàng ngang toolbar, icon + text, nút bấm"| L4["HStack (direction: row, align: center)"]
+    L3 -->|"Cột dọc trường form, danh sách thẻ"| L5["VStack (direction: column, align: stretch)"]
+    L3 -->|"Tùy biến đa chiều tự do (wrap, reverse)"| L6["Flex (direction, align, justify, gap, wrap)"]
+    LayoutType -->|"Vỏ bọc có nền, bo góc, viền, đa hình thẻ HTML"| L7["Box (as: section / article / aside / div, surface, padding)"]
+```
+
+### 5.8 Cây 8: Kiểu Chữ & Phân Cấp Nội Dung Typography (Heading & Text)
+
+```mermaid
+graph TD
+    Start(["Cần hiển thị nội dung văn bản?"]) --> TypoType{Vai trò văn bản?}
+    TypoType -->|"Tiêu đề phân cấp ngữ nghĩa W3C APG"| T1["Heading (level: 1..6, size, tone)"]
+    TypoType -->|"Văn bản nội dung thông thường"| T2{Kiểu hiển thị?}
+    T2 -->|"Đoạn văn chính, hướng dẫn"| T3["Text (variant: body, tone, size)"]
+    T2 -->|"Dòng chú thích nhỏ, ngày giờ"| T4["Text (variant: caption, as: span / time)"]
+    T2 -->|"Nhãn in hoa nhỏ phía trên tiêu đề"| T5["Text (variant: overline, tone: muted)"]
+    T2 -->|"Mã code, số tài khoản, token"| T6["Text (variant: code, as: code)"]
+    T2 -->|"Đoạn mở đầu nổi bật"| T7["Text (variant: lead)"]
+    TypoType -->|"Tiêu đề và mô tả trong Card"| T8["CardTitle + CardDescription"]
+```
+
+### 5.9 Cây 9: Hình Ảnh & Phương Tiện Media CLS = 0 (Image & Avatar)
+
+```mermaid
+graph TD
+    Start(["Cần hiển thị hình ảnh hoặc phương tiện?"]) --> MediaType{Đối tượng hiển thị?}
+    MediaType -->|"Ảnh bài tập, thiết bị, phòng gym (CLS = 0)"| M1["Image (aspectRatio: 16/9 / 1/1 / 4/3, fit, radius, fallback)"]
+    MediaType -->|"Chân dung người dùng, HLV có Initials fallback"| M2["Avatar / AvatarGroup (src, name, size)"]
+    MediaType -->|"Biểu tượng vector tương tác / trạng thái"| M3["Icon / LineIcon (size, tone)"]
+```
+
+### 5.10 Cây 10: Trình Diễn Dữ Liệu Key-Value & Metadata (DescriptionList & Tables)
+
+```mermaid
+graph TD
+    Start(["Cần hiển thị thông tin chi tiết / thuộc tính?"]) --> DisplayType{Cấu trúc dữ liệu?}
+    DisplayType -->|"Cặp nhãn - giá trị (Key-Value: BMI, Hạn gói, Cơ bắp)"| D1["DescriptionList (layout: grid / horizontal / vertical, items)"]
+    DisplayType -->|"Danh sách dữ liệu nhiều dòng nhiều cột"| D2{Khối lượng dữ liệu?}
+    D2 -->|"Dữ liệu thường < 100 dòng"| D3["ResponsiveTable hoặc TableContainer + Table"]
+    D2 -->|"Cực lớn > 500 dòng (Windowing)"| D4["VirtualDataTable (React.lazy)"]
+    DisplayType -->|"Chỉ số tổng hợp Dashboard lớn (KPI)"| D5["StatCard (value, label, icon, hint)"]
 ```
 
 ---
@@ -929,6 +997,178 @@ import { ProgressBar } from '@/components/ui'
 
 ---
 
+### 6.11 Layout Primitives (Box, Flex, HStack, VStack, Grid, Container)
+
+#### 1. `Box`
+- **File nguồn:** [`ui/Box.tsx`](ui/Box.tsx), [`ui/box-utils.ts`](ui/box-utils.ts)
+- **Vai trò:** Vỏ bọc bố cục đa hình (Polymorphic Container) thay thế các thẻ `<div>`, `section`, `article`, `aside`, `header`, `footer`. Hỗ trợ gắn token surface, padding, border và bo góc chuẩn mực.
+- **Props chính:** `as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'main'`, `surface?: 'transparent' | 'default' | 'card' | 'elevated' | 'subtle'`, `padding?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `border?: 'none' | 'subtle' | 'default'`, `rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { Box } from '@/components/ui'
+
+<Box as="section" surface="card" padding="lg" rounded="xl" border="subtle">
+  <Text weight="semibold">Nội dung khối</Text>
+</Box>
+```
+
+#### 2. `Flex`, `HStack`, `VStack`
+- **File nguồn:** [`ui/Flex.tsx`](ui/Flex.tsx), [`ui/flex-utils.ts`](ui/flex-utils.ts)
+- **Vai trò:** Hệ thống bố cục Flexbox một chiều trực quan tuân thủ nguyên tắc `patterns-explicit-variants`.
+  - `HStack`: Preset cố định `direction="row"`, `align="center"`. Chuyên dùng cho toolbar, icon + text, hàng nút hành động.
+  - `VStack`: Preset cố định `direction="column"`, `align="stretch"`. Chuyên dùng cho cột dọc form fields, danh sách thẻ.
+  - `Flex`: Thành phần linh hoạt hỗ trợ cấu hình đa chiều (`direction`, `align`, `justify`, `gap`, `wrap`).
+- **Props chính:** `gap?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12`, `align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline'`, `justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { HStack, VStack, Button, Text } from '@/components/ui'
+
+// Thanh công cụ hàng ngang
+<HStack justify="between" className="border-b border-border-subtle pb-3">
+  <Text weight="semibold">Danh sách học viên</Text>
+  <Button size="sm">Thêm mới</Button>
+</HStack>
+
+// Cột trường nhập liệu dọc
+<VStack gap={4}>
+  <FormField label="Họ và tên" name="fullName" />
+  <FormField label="Số điện thoại" name="phone" />
+</VStack>
+```
+
+#### 3. `Grid`, `GridItem`
+- **File nguồn:** [`ui/Grid.tsx`](ui/Grid.tsx), [`ui/grid-utils.ts`](ui/grid-utils.ts)
+- **Vai trò:** Hệ thống CSS Grid responsive hai chiều thay thế các thẻ `<div className="grid...">`. Hỗ trợ khai báo số cột theo từng breakpoint Tailwind ngay trên props.
+- **Props chính:**
+  - `Grid`: `cols?: 1..12`, `smCols?`, `mdCols?`, `lgCols?`, `xlCols?`, `gap?: 1 | 2 | 3 | 4 | 6 | 8`, `as?: 'div' | 'section' | 'ul' | 'ol'`.
+  - `GridItem`: `colSpan?: 1..12`, `smColSpan?`, `mdColSpan?`, `lgColSpan?`, `rowSpan?`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { Grid, GridItem, Card } from '@/components/ui'
+
+<Grid cols={1} smCols={2} lgCols={4} gap={4}>
+  {items.map(item => (
+    <Card key={item.id}>...</Card>
+  ))}
+</Grid>
+```
+
+#### 4. `Container`
+- **File nguồn:** [`ui/Container.tsx`](ui/Container.tsx), [`ui/container-utils.ts`](ui/container-utils.ts)
+- **Vai trò:** Giới hạn chiều rộng trang chuẩn doanh nghiệp, tự động căn giữa `mx-auto` và đệm lề `px-4 sm:px-6 lg:px-8`.
+- **Props chính:** `size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'`, `centered?: boolean`.
+- **Code mẫu:**
+```tsx
+import { Container } from '@/components/ui'
+
+<Container size="xl">
+  <PageHeader title="Báo cáo tài chính" />
+</Container>
+```
+
+---
+
+### 6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)
+
+#### 1. `Text`
+- **File nguồn:** [`ui/Text.tsx`](ui/Text.tsx), [`ui/text-utils.ts`](ui/text-utils.ts)
+- **Vai trò:** UI Primitive kiểu chữ đa hình (Polymorphic Typography) thay thế 100% thẻ `<span>` trần và các thẻ `<p>` định kiểu thủ công.
+- **Props chính:**
+  - `variant?: 'body' | 'caption' | 'overline' | 'code' | 'lead'`.
+  - `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`.
+  - `weight?: 'normal' | 'medium' | 'semibold' | 'bold'`.
+  - `tone?: 'default' | 'muted' | 'dim' | 'accent' | 'success' | 'warning' | 'danger'`.
+  - `truncate?: boolean` (cắt 1 dòng kèm dấu `...`).
+  - `clamp?: 1 | 2 | 3 | 4 | 5 | 6` (cắt nhiều dòng qua `line-clamp-*`).
+  - `as?: 'span' | 'p' | 'strong' | 'em' | 'small' | 'time' | 'code' | 'label'`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { Text } from '@/components/ui'
+
+<Text variant="caption" tone="muted">Cập nhật lúc:</Text>
+<Text as="time" weight="semibold">10:30 19/10/2026</Text>
+<Text variant="overline" tone="accent">GÓI TẬP VIP</Text>
+```
+
+#### 2. `Heading`
+- **File nguồn:** [`ui/Heading.tsx`](ui/Heading.tsx), [`ui/heading-utils.ts`](ui/heading-utils.ts)
+- **Vai trò:** Đảm bảo thứ tự tiêu đề trợ năng W3C APG (`A11Y_HEADING_ORDER`), tự động kết xuất thẻ HTML5 `<h1>` đến `<h6>`.
+- **Props chính:** `level: 1 | 2 | 3 | 4 | 5 | 6` (Bắt buộc), `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'`, `tone?: 'default' | 'accent' | 'muted'`.
+- **Code mẫu:**
+```tsx
+import { Heading } from '@/components/ui'
+
+<Heading level={1} size="2xl">Quản lý Hội viên</Heading>
+<Heading level={2} size="lg" tone="accent">Thông tin cá nhân</Heading>
+```
+
+#### 3. `Label`
+- **File nguồn:** [`ui/Label.tsx`](ui/Label.tsx), [`ui/label-utils.ts`](ui/label-utils.ts)
+- **Vai trò:** Nhãn trường nhập liệu độc lập thay thế các thẻ `<label>` trần. Tự động hiển thị dấu `*` đỏ khi `required={true}` (có `aria-hidden="true"`) và liên kết trợ năng qua `htmlFor`.
+- **Props chính:** `htmlFor?: string`, `required?: boolean`, `size?: 'sm' | 'md'`, `disabled?: boolean`.
+- **Code mẫu:**
+```tsx
+import { Label, Input } from '@/components/ui'
+
+<Label htmlFor="member-code" required>Mã hội viên</Label>
+<Input id="member-code" placeholder="MEM-12345" />
+```
+
+#### 4. `Image`
+- **File nguồn:** [`ui/Image.tsx`](ui/Image.tsx), [`ui/image-utils.ts`](ui/image-utils.ts)
+- **Vai trò:** Triệt tiêu hoàn toàn hiện tượng rung giật giao diện (Web Vitals CLS = 0) khi tải ảnh, tự động xử lý lazy loading và fallback icon khi ảnh mạng bị lỗi.
+- **Props chính:**
+  - `src?: string | null`: Đường dẫn ảnh.
+  - `alt: string`: Mô tả trợ năng bắt buộc theo chuẩn WCAG 2.1 AA.
+  - `aspectRatio?: '1/1' | '16/9' | '4/3' | '21/9' | 'auto'`: Tỉ lệ khung hình cố định.
+  - `fit?: 'cover' | 'contain' | 'fill' | 'none'`.
+  - `radius?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
+  - `fallbackIcon?: ReactNode`: Biểu tượng thay thế khi lỗi ảnh.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { Image } from '@/components/ui'
+
+<Image
+  src={exercise.imageUrl}
+  alt={exercise.name}
+  aspectRatio="16/9"
+  fit="cover"
+  radius="xl"
+  loading="lazy"
+/>
+```
+
+#### 5. `DescriptionList`
+- **File nguồn:** [`ui/DescriptionList.tsx`](ui/DescriptionList.tsx), [`ui/description-list-utils.ts`](ui/description-list-utils.ts)
+- **Vai trò:** Trình diễn các cặp dữ liệu nhãn - giá trị (Key-Value metadata) bằng thẻ ngữ nghĩa HTML5 `<dl>`, `<dt>`, `<dd>`. Thay thế hoàn toàn các khối lồng ghép `div` + `span` lộn xộn.
+- **Compound Subcomponents:** `DescriptionList`, `DescriptionItem`, `DescriptionTerm`, `DescriptionDetails`.
+- **Props chính:** `layout?: 'horizontal' | 'vertical' | 'grid'`, `columns?: 1 | 2 | 3 | 4`, `size?: 'sm' | 'md' | 'lg'`, `items?: DescriptionItemData[]`.
+- **Code mẫu chuẩn TSX:**
+```tsx
+import { DescriptionList } from '@/components/ui'
+
+// 1. Shorthand Items Prop tiện dụng
+<DescriptionList
+  layout="grid"
+  columns={2}
+  size="sm"
+  items={[
+    { term: 'Nhóm cơ chính', details: exercise.targetMuscle?.name ?? '—' },
+    { term: 'Thiết bị yêu cầu', details: exercise.equipment?.name ?? '—' },
+  ]}
+/>
+
+// 2. Cú pháp Compound Subcomponents tùy biến cao
+<DescriptionList layout="horizontal">
+  <DescriptionList.Item>
+    <DescriptionList.Term>Hạn sử dụng gói:</DescriptionList.Term>
+    <DescriptionList.Details>31/12/2026</DescriptionList.Details>
+  </DescriptionList.Item>
+</DescriptionList>
+```
+
+---
+
 ## CHƯƠNG 7: CATALOG SHARED COMPOSITES & APPLICATION SHELLS (`shared/`)
 
 Tất cả các thành phần trong `client/src/components/shared/` phục vụ mục đích xây dựng khung ứng dụng (Shells) và tái sử dụng đa vai trò (Multi-role composites):
@@ -992,6 +1232,7 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 | Báo lỗi tải trang kèm nút thử lại | `PageErrorState` | `import { PageErrorState } from '@/components/ui'` |
 | Báo danh sách rỗng kèm nút thêm | `PageEmptyState` | `import { PageEmptyState } from '@/components/ui'` |
 | Form nhập liệu + Label + Báo lỗi | `Form`, `FormField` | `import { Form, FormField } from '@/components/ui'` |
+| Nhãn trường nhập liệu độc lập | `Label` | `import { Label } from '@/components/ui'` |
 | Ô nhập chữ 1 dòng | `Input` | `import { Input } from '@/components/ui'` |
 | Ô nhập số lượng, tiền tệ | `NumberInput` | `import { NumberInput } from '@/components/ui'` |
 | Ô nhập mã OTP 6 số | `OtpInput` | `import { OtpInput } from '@/components/ui'` |
@@ -1012,6 +1253,16 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 | Bảng dữ liệu tự co giãn trên mobile | `ResponsiveTable` | `import { ResponsiveTable } from '@/components/ui'` |
 | Bảng dữ liệu HTML semantic chuẩn | `TableContainer`, `Table` | `import { TableContainer, Table } from '@/components/ui'` |
 | Bảng dữ liệu cực lớn > 500 dòng | `VirtualDataTable` *(Lazy load)* | `const VirtualDataTable = lazy(...)` |
+| Bọc bố cục đa hình có nền & bo góc | `Box` | `import { Box } from '@/components/ui'` |
+| Hàng ngang căn giữa mặc định (Toolbar) | `HStack` | `import { HStack } from '@/components/ui'` |
+| Cột dọc co giãn mặc định (Form/List) | `VStack` | `import { VStack } from '@/components/ui'` |
+| Bố cục Flexbox đa chiều linh hoạt | `Flex` | `import { Flex } from '@/components/ui'` |
+| Lưới chia cột responsive đa breakpoint | `Grid`, `GridItem` | `import { Grid, GridItem } from '@/components/ui'` |
+| Giới hạn chiều rộng trang & căn giữa | `Container` | `import { Container } from '@/components/ui'` |
+| Kiểu chữ nội dung đa hình, chuẩn token | `Text` | `import { Text } from '@/components/ui'` |
+| Tiêu đề chuẩn W3C APG heading order | `Heading` | `import { Heading } from '@/components/ui'` |
+| Hình ảnh chuẩn Web Vitals CLS = 0 | `Image` | `import { Image } from '@/components/ui'` |
+| Cặp dữ liệu Key-Value metadata chuẩn dl | `DescriptionList` | `import { DescriptionList } from '@/components/ui'` |
 | Khung ứng dụng: Sidebar cạnh bên | `Sidebar` | `import { Sidebar } from '@/components/shared/Sidebar'` |
 | Khung ứng dụng: Topbar đỉnh màn hình | `Topbar` | `import { Topbar } from '@/components/shared/Topbar'` |
 | Khung ứng dụng: BottomNav đáy mobile | `BottomNav` | `import { BottomNav } from '@/components/shared/BottomNav'` |

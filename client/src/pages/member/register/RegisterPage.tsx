@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { User, Phone, Mail, Lock, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput, Form } from '@/components/ui'
+import { Box, DatePickerInput, Form, Heading, Label, Text, VStack } from '@/components/ui'
 import { authService } from '@/services/auth.service'
 import {
   AuthShell,
@@ -82,14 +82,14 @@ export default function RegisterPage() {
   return (
     <AuthShell maxWidth={480}>
       <Form onSubmit={handleSubmit} noValidate aria-label={t('register.title', 'Đăng ký tài khoản hội viên')} className="flex flex-col gap-4">
-        <div className="text-center mb-1">
-          <h1 className="font-heading text-xl md:text-2xl font-bold text-fg-primary leading-tight mb-1.5">
+        <Box className="text-center mb-1">
+          <Heading as="h1" size="lg" className="font-heading text-xl md:text-2xl leading-tight mb-1.5">
             {t('register.title')}
-          </h1>
-          <p className="font-body text-sm text-fg-muted leading-relaxed">
+          </Heading>
+          <Text size="sm" tone="muted" className="leading-relaxed">
             {t('register.subtitle')}
-          </p>
-        </div>
+          </Text>
+        </Box>
 
         <Field
           label={t('register.fullName')}
@@ -120,10 +120,10 @@ export default function RegisterPage() {
           onChange={setPhone}
           icon={Phone}
         />
-        <div className="flex flex-col gap-1.5">
-          <label className="font-body text-xs md:text-sm font-medium text-fg-secondary">
+        <VStack gap={1} className="gap-1.5">
+          <Label className="text-xs md:text-sm font-medium text-fg-secondary">
             {t('register.dob')}
-          </label>
+          </Label>
           <DatePickerInput
             value={dob}
             onChange={setDob}
@@ -133,7 +133,7 @@ export default function RegisterPage() {
             toYear={new Date().getFullYear()}
             defaultMonth={new Date(2000, 0, 1)}
           />
-        </div>
+        </VStack>
         <Field
           label={t('register.address')}
           name="street-address"
@@ -167,10 +167,10 @@ export default function RegisterPage() {
           {loading ? t('register.submitting') : t('register.submit')}
         </BtnPrimary>
 
-        <p className="text-center font-body text-xs text-fg-disabled leading-relaxed">
+        <Text size="xs" tone="dim" className="text-center leading-relaxed">
           {t('register.terms')} <TextLink>{t('register.termsLink')}</TextLink> {t('register.and')}{' '}
           <TextLink>{t('register.privacyLink')}</TextLink>.
-        </p>
+        </Text>
 
         <Divider label={t('register.hasAccount')} />
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
-import { Button, FormField, Input, Modal } from '@/components/ui'
+import { Box, Button, FormField, Grid, Heading, HStack, Input, Modal, Text, VStack } from '@/components/ui'
 import type { WorkoutPlanDay } from '@/services/workout.service'
 import { makeSessionDayConfig, makeSessionSetConfig } from './sessionTargets'
 import type { SessionDayConfig, SessionSetConfig } from './types'
@@ -87,25 +87,27 @@ export function SessionConfigModal({
         </>
       }
     >
-      <p className="mb-5 text-sm text-fg-secondary">{t('workout.createSession.editModalDescription')}</p>
-      <div className="space-y-5">
+      <Text size="sm" tone="muted" className="mb-5">
+        {t('workout.createSession.editModalDescription')}
+      </Text>
+      <VStack gap={5}>
         {exercises.map((exercise) => {
           const currentConfig = config[exercise.planExerciseId]
           const isCardio = exercise.exercise?.bodyPart?.name?.toLowerCase() === 'cardio'
           if (!currentConfig) return null
 
           return (
-            <section key={exercise.planExerciseId} className="rounded-xl border border-border-subtle bg-bg-surface p-4">
-              <h3 className="mb-4 text-sm font-semibold text-fg-primary">
+            <Box as="section" key={exercise.planExerciseId} className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+              <Heading as="h3" size="xs" className="mb-4 text-sm font-semibold text-fg-primary">
                 {exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}
-              </h3>
-              <div className="space-y-3">
+              </Heading>
+              <VStack gap={3}>
                 {currentConfig.sets.map((set, setIndex) => (
-                  <div key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-border-subtle/50 bg-bg-elevated/40 p-3">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-fg-primary">
+                  <Box key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-border-subtle/50 bg-bg-elevated/40 p-3">
+                    <HStack justify="between" gap={3} className="mb-3">
+                      <Text size="sm" weight="medium" tone="default">
                         {t('workout.createSession.setLabel', { number: setIndex + 1 })}
-                      </p>
+                      </Text>
                       <Button
                         variant="icon"
                         size="sm"
@@ -114,8 +116,8 @@ export function SessionConfigModal({
                         aria-label={t('workout.createSession.buttonRemoveSet', { number: setIndex + 1 })}
                         leftIcon={<Minus size={14} />}
                       />
-                    </div>
-                    <div className="grid gap-3 md:grid-cols-2">
+                    </HStack>
+                    <Grid cols={1} mdCols={2} gap={3}>
                       <FormField
                         label={isCardio ? t('workout.createSession.fieldDuration') : t('workout.createSession.fieldReps')}
                         htmlFor={`set-${exercise.planExerciseId}-${setIndex}-reps`}
@@ -150,8 +152,8 @@ export function SessionConfigModal({
                           onChange={(event) => updateSet(exercise.planExerciseId, setIndex, 'actualWeightKg', event.target.value)}
                         />
                       </FormField>
-                    </div>
-                  </div>
+                    </Grid>
+                  </Box>
                 ))}
                 <Button
                   variant="secondary"
@@ -175,11 +177,11 @@ export function SessionConfigModal({
                     onChange={(event) => updateRest(exercise.planExerciseId, event.target.value)}
                   />
                 </FormField>
-              </div>
-            </section>
+              </VStack>
+            </Box>
           )
         })}
-      </div>
+      </VStack>
     </Modal>
   )
 }

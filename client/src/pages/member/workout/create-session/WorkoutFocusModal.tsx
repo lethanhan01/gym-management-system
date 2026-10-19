@@ -10,7 +10,17 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
-import { Button, Modal } from '@/components/ui'
+import {
+  Badge,
+  Box,
+  Button,
+  Heading,
+  HStack,
+  Image,
+  Modal,
+  Text,
+  VStack,
+} from '@/components/ui'
 import type { WorkoutPlanDay } from '@/services/workout.service'
 import type { SessionTimerRuntime } from './sessionDraft'
 import { formatTimer } from './sessionTimer'
@@ -80,27 +90,27 @@ export function WorkoutFocusModal({
           </Button>
         }
       >
-        <div className="flex flex-col items-center py-6 text-center">
-          <div className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle text-status-success-fg ring-4 ring-status-success-border/40 animate-pulse">
+        <VStack align="center" gap={2} className="py-6 text-center">
+          <Box className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle text-status-success-fg ring-4 ring-status-success-border/40 animate-pulse">
             <CheckCircle2 size={44} className="animate-bounce" />
             <Sparkles size={20} className="absolute -top-1 -right-1 text-status-warning-fg animate-spin" />
-          </div>
+          </Box>
 
-          <h3 className="text-xl font-bold text-fg-primary sm:text-2xl">
+          <Heading as="h3" size="lg" className="text-xl sm:text-2xl font-bold text-fg-primary">
             {t('workout.createSession.celebrationTitle')}
-          </h3>
+          </Heading>
 
-          <p className="mt-2 text-sm text-fg-secondary max-w-md">
+          <Text size="sm" tone="muted" className="mt-2 max-w-md">
             {t('workout.createSession.celebrationSubtitle', { seconds: celebrationSeconds })}
-          </p>
+          </Text>
 
-          <div className="mt-6 w-full max-w-xs overflow-hidden rounded-full bg-bg-elevated h-2">
-            <div
+          <Box className="mt-6 w-full max-w-xs overflow-hidden rounded-full bg-bg-elevated h-2">
+            <Box
               className="h-full bg-gradient-to-r from-status-success-fg to-action-accent transition-all duration-1000 ease-linear"
               style={{ width: `${progressPercent}%` }}
             />
-          </div>
-        </div>
+          </Box>
+        </VStack>
       </Modal>
     )
   }
@@ -147,37 +157,33 @@ export function WorkoutFocusModal({
     <Modal
       open={open}
       title={
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span
-            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
-              isRest
-                ? 'bg-status-warning-subtle text-status-warning-fg ring-1 ring-status-warning-border/50'
-                : isRunning
-                ? 'bg-action-accent/15 text-action-accent ring-1 ring-action-accent/30'
-                : 'bg-bg-elevated text-fg-muted'
-            }`}
+        <HStack wrap="wrap" gap={2} className="min-w-0">
+          <Badge
+            tone={isRest ? 'warning' : isRunning ? 'accent' : 'neutral'}
+            size="sm"
+            className="shrink-0"
           >
             {isRest ? (
-              <>
+              <HStack gap={1}>
                 <Clock size={12} />
-                {t('workout.createSession.focusStatusRest')}
-              </>
+                <Text as="span" size="xs">{t('workout.createSession.focusStatusRest')}</Text>
+              </HStack>
             ) : isRunning ? (
-              <>
+              <HStack gap={1}>
                 <Zap size={12} className="fill-current" />
-                {t('workout.createSession.focusStatusRunning')}
-              </>
+                <Text as="span" size="xs">{t('workout.createSession.focusStatusRunning')}</Text>
+              </HStack>
             ) : (
-              <>
+              <HStack gap={1}>
                 <Pause size={12} />
-                {t('workout.createSession.focusStatusPaused')}
-              </>
+                <Text as="span" size="xs">{t('workout.createSession.focusStatusPaused')}</Text>
+              </HStack>
             )}
-          </span>
-          <span className="truncate text-sm sm:text-base font-bold text-fg-primary max-w-[200px] sm:max-w-xs">
+          </Badge>
+          <Text as="span" weight="bold" size="sm" tone="default" className="sm:text-base max-w-[200px] sm:max-w-xs truncate">
             {day.name}
-          </span>
-        </div>
+          </Text>
+        </HStack>
       }
       onClose={onClose}
       size="xl"
@@ -195,51 +201,51 @@ export function WorkoutFocusModal({
         </Button>
       }
     >
-      <div className="space-y-3.5 sm:space-y-4">
+      <VStack gap={4} className="space-y-3.5 sm:space-y-4">
         {/* Active Segment Display */}
         {isRest ? (
-          <div className="rounded-2xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4 text-center">
-            <div className="flex flex-col items-center gap-1 text-center mb-1.5">
-              <div className="flex items-center justify-center gap-1.5 text-status-warning-fg">
+          <Box className="rounded-2xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4 text-center">
+            <VStack align="center" gap={1} className="text-center mb-1.5">
+              <HStack justify="center" gap={1} className="gap-1.5 text-status-warning-fg">
                 <Clock size={18} className="shrink-0" />
-                <h4 className="text-sm sm:text-base font-semibold uppercase tracking-wider text-status-warning-fg">
+                <Heading as="h4" size="xs" className="text-sm sm:text-base font-semibold uppercase tracking-wider text-status-warning-fg">
                   {t('workout.createSession.focusRestTitle')}
-                </h4>
-              </div>
-              <div className="text-xs font-semibold text-fg-muted">
+                </Heading>
+              </HStack>
+              <Text size="xs" weight="semibold" tone="muted">
                 {t('workout.createSession.timeRemaining')}:{' '}
-                <span className="tabular-nums font-bold text-fg-primary">
+                <Text as="span" weight="bold" tone="default" className="tabular-nums">
                   {formatTimer(runtime.totalRemainingSec)}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Text>
+            </VStack>
 
-            {nextGifUrl && (
-              <div className="my-2 flex justify-center">
-                <div className="aspect-square h-56 sm:h-64 max-w-full overflow-hidden rounded-xl border border-status-warning-border/40 bg-bg-elevated/40 p-1">
-                  <img
-                    src={nextGifUrl}
-                    alt={nextExerciseName}
-                    className="h-full w-full object-contain rounded-lg mx-auto"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            )}
+            {nextGifUrl ? (
+              <Box className="my-2 flex justify-center">
+                <Image
+                  src={nextGifUrl}
+                  alt={nextExerciseName}
+                  aspectRatio="1/1"
+                  fit="contain"
+                  radius="lg"
+                  containerClassName="aspect-square h-56 sm:h-64 max-w-full rounded-xl border border-status-warning-border/40 bg-bg-elevated/40 p-1 mx-auto"
+                />
+              </Box>
+            ) : null}
 
             {/* Integrated Countdown Progress Bar */}
-            <div className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-status-warning-border/40 bg-bg-surface">
-              <div
+            <Box className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-status-warning-border/40 bg-bg-surface">
+              <Box
                 className="h-full bg-status-warning-solid transition-[width] duration-200 motion-reduce:transition-none"
                 style={{ width: `${segmentProgress}%` }}
               />
-              <div className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+              <Box className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                 {formatTimer(segmentRemaining)}
-              </div>
-            </div>
+              </Box>
+            </Box>
 
             {/* Controls right under countdown */}
-            <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+            <HStack justify="center" wrap="wrap" gap={2} className="mb-2">
               {isRunning && (
                 <Button
                   variant="outline-white"
@@ -270,37 +276,37 @@ export function WorkoutFocusModal({
               >
                 {t('workout.createSession.buttonSkipRest')}
               </Button>
-            </div>
+            </HStack>
 
-            {nextSegment && (
-              <p className="text-xs text-status-warning-fg/80 mt-1">
+            {nextSegment ? (
+              <Text size="xs" className="text-status-warning-fg/80 mt-1">
                 {t('workout.createSession.focusNextSet', {
                   exercise: nextExerciseName,
                   setNumber: nextSegment.setIndex + 1,
                 })}
-              </p>
-            )}
-          </div>
+              </Text>
+            ) : null}
+          </Box>
         ) : (
-          <div className="rounded-2xl border border-action-accent/30 bg-action-accent/10 p-3.5 sm:p-4 text-center">
-            <div className="flex flex-col items-center gap-1 text-center mb-1.5">
-              <div className="flex items-center justify-center gap-1.5 text-action-accent">
+          <Box className="rounded-2xl border border-action-accent/30 bg-action-accent/10 p-3.5 sm:p-4 text-center">
+            <VStack align="center" gap={1} className="text-center mb-1.5">
+              <HStack justify="center" gap={1} className="gap-1.5 text-action-accent">
                 <Dumbbell size={18} className="shrink-0" />
-                <h4 className="text-base sm:text-lg font-bold text-fg-primary break-words">
+                <Heading as="h4" size="sm" className="text-base sm:text-lg font-bold text-fg-primary break-words">
                   {exerciseName}
-                </h4>
-              </div>
-              <div className="text-xs font-semibold text-fg-muted">
+                </Heading>
+              </HStack>
+              <Text size="xs" weight="semibold" tone="muted">
                 {t('workout.createSession.timeRemaining')}:{' '}
-                <span className="tabular-nums font-bold text-fg-primary">
+                <Text as="span" weight="bold" tone="default" className="tabular-nums">
                   {formatTimer(runtime.totalRemainingSec)}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Text>
+            </VStack>
 
-            <p className="text-xs text-action-accent/90">
+            <Text size="xs" tone="accent" className="text-action-accent/90">
               Set {segment.setIndex + 1} / {currentSets.length}
-              {currentSetConfig && (
+              {currentSetConfig ? (
                 <>
                   {' · '}
                   {isCardio
@@ -308,35 +314,35 @@ export function WorkoutFocusModal({
                     : `${currentSetConfig.actualReps || '—'} reps`}
                   {currentSetConfig.actualWeightKg ? ` · ${currentSetConfig.actualWeightKg} kg` : ''}
                 </>
-              )}
-            </p>
+              ) : null}
+            </Text>
 
-            {currentGifUrl && (
-              <div className="my-2 flex justify-center">
-                <div className="aspect-square h-56 sm:h-64 max-w-full overflow-hidden rounded-xl border border-action-accent/30 bg-bg-elevated/40 p-1">
-                  <img
-                    src={currentGifUrl}
-                    alt={exerciseName}
-                    className="h-full w-full object-contain rounded-lg mx-auto"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            )}
+            {currentGifUrl ? (
+              <Box className="my-2 flex justify-center">
+                <Image
+                  src={currentGifUrl}
+                  alt={exerciseName}
+                  aspectRatio="1/1"
+                  fit="contain"
+                  radius="lg"
+                  containerClassName="aspect-square h-56 sm:h-64 max-w-full rounded-xl border border-action-accent/30 bg-bg-elevated/40 p-1 mx-auto"
+                />
+              </Box>
+            ) : null}
 
             {/* Integrated Countdown Progress Bar */}
-            <div className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-action-accent/30 bg-bg-surface">
-              <div
+            <Box className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-action-accent/30 bg-bg-surface">
+              <Box
                 className="h-full bg-action-accent transition-[width] duration-200 motion-reduce:transition-none"
                 style={{ width: `${segmentProgress}%` }}
               />
-              <div className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+              <Box className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                 {formatTimer(segmentRemaining)}
-              </div>
-            </div>
+              </Box>
+            </Box>
 
             {/* Controls right under countdown */}
-            <div className="mt-2 flex items-center justify-center gap-2">
+            <HStack justify="center" gap={2} className="mt-2">
               {isRunning && (
                 <Button
                   variant="primary"
@@ -357,16 +363,16 @@ export function WorkoutFocusModal({
                   {t('workout.createSession.buttonResumeWorkout')}
                 </Button>
               )}
-            </div>
-          </div>
+            </HStack>
+          </Box>
         )}
 
         {/* Exercise Steps / Instructions */}
-        <div className="rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-4">
-          <h5 className="mb-2 flex items-center gap-2 text-xs sm:text-sm font-semibold text-fg-primary">
+        <Box className="rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-4">
+          <Heading as="h5" size="xs" className="mb-2 flex items-center gap-2 text-xs sm:text-sm font-semibold text-fg-primary">
             <Dumbbell size={14} className="text-action-accent" />
             {t('workout.createSession.focusExerciseSteps')}: {exerciseName}
-          </h5>
+          </Heading>
 
           {instructions && instructions.length > 0 ? (
             <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-fg-secondary">
@@ -377,12 +383,12 @@ export function WorkoutFocusModal({
               ))}
             </ol>
           ) : (
-            <p className="text-xs italic text-fg-muted">
+            <Text size="xs" tone="muted" className="italic">
               {t('workout.createSession.focusNoSteps')}
-            </p>
+            </Text>
           )}
-        </div>
-      </div>
+        </Box>
+      </VStack>
     </Modal>
   )
 }

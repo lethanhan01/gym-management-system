@@ -53,6 +53,7 @@ export type HeadingVariantsProps = Omit<VariantProps<typeof headingVariants>, 't
 export interface HeadingProps
   extends Omit<HTMLAttributes<HTMLHeadingElement>, 'color'>,
     HeadingVariantsProps {
-  level: HeadingLevel
+  level?: HeadingLevel
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   children?: ReactNode
 }

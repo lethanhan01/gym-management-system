@@ -4,15 +4,21 @@ import { Trash2, Star } from 'lucide-react'
 import {
   Alert,
   Badge,
+  Box,
   Button,
   Card,
   Checkbox,
   FormField,
+  Grid,
+  Heading,
+  HStack,
   Input,
   Page,
   PageEmptyState,
   PageHeader,
   PageSkeleton,
+  Text,
+  VStack,
 } from '@/components/ui'
 import paymentAccountService, { type PaymentAccount, type CreatePaymentAccountPayload } from '@/services/paymentAccount.service'
 import { type PaymentMethod } from '@/services/payment.service'
@@ -110,7 +116,7 @@ export default function PaymentAccountsPage() {
       )
     }
     return (
-      <div className="flex flex-col gap-3">
+      <VStack gap={3}>
         {accounts.map(acc => (
           <Card
             as="article"
@@ -121,15 +127,15 @@ export default function PaymentAccountsPage() {
               acc.isDefault && 'border-status-success-border'
             )}
           >
-            <div className="text-action-accent shrink-0">
+            <Box className="text-action-accent shrink-0">
               <PaymentMethodIcon method={acc.type} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-medium text-fg-primary">
+            </Box>
+            <Box className="flex-1 min-w-0">
+              <HStack gap={2}>
+                <Text size="sm" weight="medium" tone="default">
                   {acc.label || acc.provider || getPaymentMethodLabel(acc.type)}
-                </p>
-                {acc.isDefault && (
+                </Text>
+                {acc.isDefault ? (
                   <Badge
                     tone="success"
                     size="xs"
@@ -137,16 +143,16 @@ export default function PaymentAccountsPage() {
                   >
                     {t('paymentAccounts.defaultBadge')}
                   </Badge>
-                )}
-              </div>
-              <p className="text-xs text-fg-secondary mt-0.5">
+                ) : null}
+              </HStack>
+              <Text size="xs" tone="muted" className="mt-0.5">
                 {getPaymentMethodLabel(acc.type)}
                 {acc.provider && acc.provider !== acc.label ? ` · ${acc.provider}` : ''}
                 {acc.accountRef ? ` · ${maskPaymentAccountRef(acc.accountRef)}` : ''}
-              </p>
-            </div>
+              </Text>
+            </Box>
 
-            {!acc.isDefault && (
+            {!acc.isDefault ? (
               <Button
                 variant="icon"
                 onClick={() => handleSetDefault(acc.accountId)}
@@ -155,7 +161,7 @@ export default function PaymentAccountsPage() {
               >
                 <Star size={15} />
               </Button>
-            )}
+            ) : null}
 
             <Button
               variant="icon"
@@ -167,7 +173,7 @@ export default function PaymentAccountsPage() {
             </Button>
           </Card>
         ))}
-      </div>
+      </VStack>
     )
   }
 
@@ -179,21 +185,21 @@ export default function PaymentAccountsPage() {
         description={t('paymentAccounts.description')}
       />
 
-      <main className="grid gap-5 xl:grid-cols-2">
+      <Grid as="main" cols={1} gap={5} className="xl:grid-cols-2">
         {/* ── LEFT: accounts list ── */}
-        <section aria-label={t('paymentAccounts.title')}>
+        <Box as="section" aria-label={t('paymentAccounts.title')}>
           {renderAccountsList()}
-        </section>
+        </Box>
 
         {/* ── RIGHT: quick add card ── */}
-        <aside aria-label={t('paymentAccounts.formTitle')} className="xl:self-start">
+        <Box as="aside" aria-label={t('paymentAccounts.formTitle')} className="xl:self-start">
           <Card as="article" variant="compact" className="p-6 flex flex-col gap-4">
-            <h3 className="text-base font-bold text-fg-primary">
+            <Heading as="h3" size="sm" className="text-base font-bold text-fg-primary">
               {t('paymentAccounts.formTitle')}
-            </h3>
+            </Heading>
 
             {/* Type selector */}
-            <div className="grid grid-cols-2 gap-3">
+            <Grid cols={2} gap={3}>
               {getSavablePaymentMethodOptions().map(opt => (
                 <Button
                   variant="plain"
@@ -209,10 +215,10 @@ export default function PaymentAccountsPage() {
                   )}
                 >
                   <opt.Icon size={20} className="shrink-0" />
-                  <span className="leading-tight">{opt.label}</span>
+                  <Text as="span" size="xs" className="leading-tight">{opt.label}</Text>
                 </Button>
               ))}
-            </div>
+            </Grid>
 
             {type === 'bank_card' && (
               <>
@@ -265,8 +271,8 @@ export default function PaymentAccountsPage() {
               label={t('paymentAccounts.checkboxDefault')}
             />
 
-            {formError && <Alert tone="danger" description={formError} />}
-            {formSuccess && <Alert tone="success" description={t('paymentAccounts.submitSuccess')} />}
+            {formError ? <Alert tone="danger" description={formError} /> : null}
+            {formSuccess ? <Alert tone="success" description={t('paymentAccounts.submitSuccess')} /> : null}
 
             <Button
               variant="primary"
@@ -278,8 +284,8 @@ export default function PaymentAccountsPage() {
               {t('paymentAccounts.buttonSave')}
             </Button>
           </Card>
-        </aside>
-      </main>
+        </Box>
+      </Grid>
     </Page>
   )
 }

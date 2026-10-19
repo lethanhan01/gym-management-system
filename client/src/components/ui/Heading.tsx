@@ -12,9 +12,11 @@ import {
 export type { HeadingProps, HeadingLevel, HeadingSize, HeadingVariantsProps }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ level, size, tone, truncate, className, children, ...props }, ref) => {
-    const Component = `h${level}` as ElementType
-    const effectiveSize = size ?? defaultLevelSizeMap[level]
+  ({ level, as, size, tone, truncate, className, children, ...props }, ref) => {
+    const resolvedLevel: HeadingLevel =
+      level ?? (as ? (Number(as.replace('h', '')) as HeadingLevel) : 2)
+    const Component = (as ?? `h${resolvedLevel}`) as ElementType
+    const effectiveSize = size ?? defaultLevelSizeMap[resolvedLevel]
 
     return (
       <Component
