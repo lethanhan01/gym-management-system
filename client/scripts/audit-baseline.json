@@ -4,19 +4,22 @@
   },
   "src/components/chat/ChatImageModal.tsx": {
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 3
+    "NO_NONSEMANTIC_TAGS": 3,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/components/chat/ChatInput.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
     "NO_MAGIC_DIMENSIONS": 3,
     "NO_MAGIC_Z_INDEX": 1,
-    "NO_NONSEMANTIC_TAGS": 8
+    "NO_NONSEMANTIC_TAGS": 8,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/components/chat/ChatWindow.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 38
+    "NO_NONSEMANTIC_TAGS": 38,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/components/chat/FloatingChatWidget.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -31,7 +34,8 @@
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/home/HomeNavbar.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
+    "NO_NONSEMANTIC_TAGS": 6,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/components/profile/ProfileAppearanceCard.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
@@ -67,30 +71,30 @@
   "src/components/subscription/PackagePicker.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 7,
-    "NO_NONSEMANTIC_TAGS": 38
+    "NO_NONSEMANTIC_TAGS": 38,
+    "NO_RAW_MEDIA_ELEMENTS": 3
   },
   "src/components/trainer/SessionDetailModal.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 18
+    "NO_NONSEMANTIC_TAGS": 18,
+    "NO_RAW_FORM_ELEMENTS": 2
   },
   "src/components/trainer/StudentCombobox.tsx": {
-    "FORMS_LABEL_ASSOC": 1
+    "FORMS_LABEL_ASSOC": 1,
+    "NO_RAW_FORM_ELEMENTS": 2
   },
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
+  "src/components/ui/Alert.tsx": {
+    "NO_INLINE_STYLE": 1
+  },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/components/ui/Button.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/ui/Checkbox.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
-  },
-  "src/components/ui/Combobox.tsx": {
-    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/components/ui/DatePickerInput.tsx": {
     "FILE_SIZE_LIMIT": 1
@@ -145,11 +149,13 @@
   "src/components/workout/ExerciseSearchPicker.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_NONSEMANTIC_TAGS": 18,
+    "NO_RAW_MEDIA_ELEMENTS": 2,
     "NO_RAW_TAILWIND_PALETTE": 2
   },
   "src/components/workout/ExerciseUI.tsx": {
     "FORMS_LABEL_ASSOC": 3,
     "NO_NONSEMANTIC_TAGS": 15,
+    "NO_RAW_FORM_ELEMENTS": 6,
     "NO_RAW_TAILWIND_PALETTE": 1
   },
   "src/components/workout/PlanBuilderUI.tsx": {
@@ -165,7 +171,8 @@
   "src/pages/auth/_authui.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 15
+    "NO_NONSEMANTIC_TAGS": 15,
+    "NO_RAW_MEDIA_ELEMENTS": 2
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 3,
@@ -191,7 +198,8 @@
   "src/pages/home/HomePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 3,
-    "NO_NONSEMANTIC_TAGS": 80
+    "NO_NONSEMANTIC_TAGS": 80,
+    "NO_RAW_MEDIA_ELEMENTS": 3
   },
   "src/pages/home/PackagesPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 14
@@ -208,8 +216,7 @@
   "src/pages/member/attendance/AttendancePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 24,
-    "NO_UNSTABLE_KEY": 1
+    "NO_NONSEMANTIC_TAGS": 24
   },
   "src/pages/member/chat/MemberChatPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -224,12 +231,14 @@
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 20
+    "NO_NONSEMANTIC_TAGS": 20,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/member/components/TrainerReviewsModal.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 30
+    "NO_NONSEMANTIC_TAGS": 30,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/member/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -239,12 +248,15 @@
   },
   "src/pages/member/feedback/MyFeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 23
+    "NO_NONSEMANTIC_TAGS": 23,
+    "NO_RAW_MEDIA_ELEMENTS": 2
   },
   "src/pages/member/feedback/SendFeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 27,
+    "NO_RAW_FORM_ELEMENTS": 8,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/pages/member/PaymentAccountsPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -268,7 +280,8 @@
   },
   "src/pages/member/register/RegisterSuccessPage.tsx": {
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 20
+    "NO_NONSEMANTIC_TAGS": 20,
+    "NO_RAW_MEDIA_ELEMENTS": 2
   },
   "src/pages/member/register/VerifyEmailPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 5
@@ -322,7 +335,8 @@
     "FILE_SIZE_LIMIT": 1,
     "NO_INLINE_STYLE": 3,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 31
+    "NO_NONSEMANTIC_TAGS": 31,
+    "NO_RAW_MEDIA_ELEMENTS": 2
   },
   "src/pages/member/workout/create-session/WorkoutPlanList.tsx": {
     "NO_NONSEMANTIC_TAGS": 15
@@ -334,7 +348,8 @@
   },
   "src/pages/member/workout/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 5
+    "NO_NONSEMANTIC_TAGS": 5,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/pages/member/workout/MyPlanPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -349,12 +364,13 @@
   "src/pages/member/workout/WorkoutHistoryPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 23
+    "NO_NONSEMANTIC_TAGS": 23,
+    "NO_RAW_FORM_ELEMENTS": 1
   },
   "src/pages/member/workout/WorkoutSchedulePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 71
+    "NO_NONSEMANTIC_TAGS": 69
   },
   "src/pages/member/workout/WorkoutSessionPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -364,17 +380,19 @@
   "src/pages/owner/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 30
+    "NO_NONSEMANTIC_TAGS": 29
   },
   "src/pages/owner/equipment/EquipmentPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 9
+    "NO_NONSEMANTIC_TAGS": 9,
+    "NO_RAW_FORM_ELEMENTS": 4
   },
   "src/pages/owner/packages/PackagesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_NONSEMANTIC_TAGS": 10
+    "NO_NONSEMANTIC_TAGS": 10,
+    "NO_RAW_FORM_ELEMENTS": 4
   },
   "src/pages/owner/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -388,13 +406,15 @@
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 8
+    "NO_NONSEMANTIC_TAGS": 8,
+    "NO_RAW_FORM_ELEMENTS": 1
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 5,
     "NO_INLINE_STYLE": 1,
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 27,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -402,33 +422,39 @@
     "NO_INLINE_STYLE": 5,
     "NO_MAGIC_DIMENSIONS": 4,
     "NO_NONSEMANTIC_TAGS": 50,
+    "NO_RAW_FORM_ELEMENTS": 5,
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
     "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 18
+    "NO_NONSEMANTIC_TAGS": 18,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/owner/staff-management/SchedulePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 7
+    "NO_NONSEMANTIC_TAGS": 7,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/owner/staff-management/UserDetailPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 13
+    "NO_NONSEMANTIC_TAGS": 13,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/owner/staff-management/UsersPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 6
+    "NO_NONSEMANTIC_TAGS": 6,
+    "NO_RAW_FORM_ELEMENTS": 9
   },
   "src/pages/owner/users/UsersOverviewPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
-    "NO_NONSEMANTIC_TAGS": 29
+    "NO_NONSEMANTIC_TAGS": 29,
+    "NO_RAW_FORM_ELEMENTS": 11
   },
   "src/pages/staff/attendance/AttendancePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -449,7 +475,8 @@
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
     "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 27,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/staff/facility/FacilityPage.tsx": {
     "FORMS_LABEL_ASSOC": 4,
@@ -458,7 +485,9 @@
   "src/pages/staff/feedback/FeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 5,
-    "NO_NONSEMANTIC_TAGS": 59
+    "NO_NONSEMANTIC_TAGS": 59,
+    "NO_RAW_FORM_ELEMENTS": 7,
+    "NO_RAW_MEDIA_ELEMENTS": 2
   },
   "src/pages/staff/members/MemberDetailPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 7
@@ -470,7 +499,8 @@
   },
   "src/pages/staff/members/MembersPage.tsx": {
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 16
+    "NO_NONSEMANTIC_TAGS": 16,
+    "NO_RAW_FORM_ELEMENTS": 7
   },
   "src/pages/staff/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -480,7 +510,7 @@
   "src/pages/staff/renewal/RenewalPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 97
+    "NO_NONSEMANTIC_TAGS": 95
   },
   "src/pages/staff/SchedulePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 3
@@ -498,17 +528,21 @@
   "src/pages/trainer/exercises/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 8,
-    "NO_NONSEMANTIC_TAGS": 9
+    "NO_NONSEMANTIC_TAGS": 9,
+    "NO_RAW_FORM_ELEMENTS": 6
   },
   "src/pages/trainer/plans/PlanBuilderPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 7,
-    "NO_NONSEMANTIC_TAGS": 29
+    "NO_NONSEMANTIC_TAGS": 29,
+    "NO_RAW_FORM_ELEMENTS": 1,
+    "NO_RAW_MEDIA_ELEMENTS": 1
   },
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
-    "NO_NONSEMANTIC_TAGS": 22
+    "NO_NONSEMANTIC_TAGS": 22,
+    "NO_RAW_FORM_ELEMENTS": 3
   },
   "src/pages/trainer/profile/TrainerMainCard.tsx": {
     "FILE_SIZE_LIMIT": 1,
@@ -527,13 +561,15 @@
   "src/pages/trainer/sessions/CalendarPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 24
+    "NO_NONSEMANTIC_TAGS": 24,
+    "NO_RAW_FORM_ELEMENTS": 7
   },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 4,
     "NO_EFFECT_FETCH": 1,
     "NO_NONSEMANTIC_TAGS": 20,
+    "NO_RAW_FORM_ELEMENTS": 6,
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/trainer/students/AddProgressPage.tsx": {
@@ -546,10 +582,12 @@
   "src/pages/trainer/students/StudentDetailPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 2,
-    "NO_NONSEMANTIC_TAGS": 41
+    "NO_NONSEMANTIC_TAGS": 41,
+    "NO_RAW_FORM_ELEMENTS": 2
   },
   "src/pages/trainer/students/StudentsListPage.tsx": {
     "FORMS_LABEL_ASSOC": 1,
-    "NO_NONSEMANTIC_TAGS": 15
+    "NO_NONSEMANTIC_TAGS": 15,
+    "NO_RAW_FORM_ELEMENTS": 4
   }
 }

@@ -19,9 +19,9 @@ const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../../..')
 
 describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () => {
-  it('registers all 36 rules without duplicate IDs and adheres to domain boundaries', () => {
+  it('registers all 37 rules without duplicate IDs and adheres to domain boundaries', () => {
     const ruleKeys = Object.keys(ALL_RULES)
-    expect(ruleKeys.length).toBe(36)
+    expect(ruleKeys.length).toBe(37)
 
     // Check uniqueness of rule IDs
     const uniqueIds = new Set(ruleKeys)

@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Dumbbell } from 'lucide-react'
 import {
+  Box,
   Button,
+  DescriptionList,
+  Grid,
+  Image,
   Modal,
   Page,
   PageEmptyState,
@@ -11,6 +15,7 @@ import {
   PageHeader,
   PageSkeleton,
   SearchToolbar,
+  Text,
 } from '@/components/ui'
 import workoutService, {
   type Exercise,
@@ -160,7 +165,7 @@ export default function MemberExercisesPage() {
           }
         />
 
-        {error && <PageErrorState message={error} onRetry={load} />}
+        {error ? <PageErrorState message={error} onRetry={load} /> : null}
 
         {loading ? (
           <PageSkeleton rows={6} />
@@ -170,7 +175,15 @@ export default function MemberExercisesPage() {
             description={t('workout.exercises.emptyDescription')}
           />
         ) : (
-          <section aria-label={t('workout.exercises.pageTitle')} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Grid
+            as="section"
+            aria-label={t('workout.exercises.pageTitle')}
+            cols={1}
+            smCols={2}
+            lgCols={3}
+            xlCols={4}
+            gap={4}
+          >
             {filtered.map((exercise) => (
               <ExerciseCard
                 key={exercise.exerciseId}
@@ -178,15 +191,14 @@ export default function MemberExercisesPage() {
                 onClick={() => setDetail(exercise)}
               />
             ))}
-          </section>
+          </Grid>
         )}
       </main>
 
-
       {/* Detail modal */}
-      {detail && (
+      {detail ? (
         <Modal
-          open={!!detail}
+          open={Boolean(detail)}
           onClose={() => setDetail(null)}
           title={detail.name}
           size="lg"
@@ -211,48 +223,64 @@ export default function MemberExercisesPage() {
             </>
           }
         >
-          {(detail.gifUrl || detail.imageUrl) && (
-            <div className="aspect-[16/9] max-h-64 sm:max-h-80 w-full overflow-hidden rounded-xl mb-4 bg-bg-surface border border-border-subtle p-2 sm:p-3 flex items-center justify-center">
-              <img
-                src={detail.gifUrl || detail.imageUrl || ''}
-                alt={t('workout.exercises.imageAlt', { name: detail.name })}
-                className="h-full w-full object-contain"
-                loading="lazy"
-              />
-            </div>
-          )}
-          <p className="text-xs uppercase tracking-wider text-action-accent mb-2">
+          {detail.gifUrl || detail.imageUrl ? (
+            <Image
+              src={detail.gifUrl || detail.imageUrl}
+              alt={t('workout.exercises.imageAlt', { name: detail.name })}
+              aspectRatio="16/9"
+              fit="contain"
+              radius="xl"
+              className="max-h-64 sm:max-h-80 p-2 sm:p-3"
+              containerClassName="mb-4 border border-border-subtle"
+            />
+          ) : null}
+
+          <Text as="p" variant="overline" tone="accent" className="mb-2">
             {detail.targetMuscle?.name ?? '—'}
-          </p>
-          {detail.description && (
-            <p className="text-sm leading-7 text-fg-secondary mb-4">{detail.description}</p>
-          )}
-          {detail.instructions && detail.instructions.length > 0 && (
-            <div className="max-h-48 overflow-y-auto pr-2 mb-4">
-              <p className="mb-2 text-sm font-semibold text-fg-primary">{t('workout.exercises.fieldInstructions', 'Instructions')}</p>
+          </Text>
+
+          {detail.description ? (
+            <Text as="p" variant="body" size="sm" tone="neutral" className="mb-4 leading-7">
+              {detail.description}
+            </Text>
+          ) : null}
+
+          {detail.instructions && detail.instructions.length > 0 ? (
+            <Box className="max-h-48 overflow-y-auto pr-2 mb-4">
+              <Text as="p" size="sm" weight="semibold" className="mb-2 text-fg-primary">
+                {t('workout.exercises.fieldInstructions', 'Instructions')}
+              </Text>
               <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-fg-secondary">
                 {detail.instructions.map((step) => (
-                  <li key={step} className="pl-1">{step}</li>
+                  <li key={step} className="pl-1">
+                    {step}
+                  </li>
                 ))}
               </ol>
-            </div>
-          )}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl p-3 bg-bg-elevated/40">
-              <p className="text-xs text-fg-muted">{t('workout.exercises.fieldBodyPart', 'Body Part')}</p>
-              <p className="mt-1 text-sm font-semibold text-fg-primary">
-                {detail.bodyPart?.name ?? '—'}
-              </p>
-            </div>
-            <div className="rounded-xl p-3 bg-bg-elevated/40">
-              <p className="text-xs text-fg-muted">{t('workout.exercises.fieldEquipment', 'Equipment')}</p>
-              <p className="mt-1 text-sm font-semibold text-fg-primary">
-                {detail.equipment?.name ?? t('workout.exercises.equipmentNone')}
-              </p>
-            </div>
-          </div>
+            </Box>
+          ) : null}
+
+          <DescriptionList
+            layout="grid"
+            columns={2}
+            gap="md"
+            className="mt-2"
+            items={[
+              {
+                id: 'detail-body-part',
+                term: t('workout.exercises.fieldBodyPart', 'Body Part'),
+                details: detail.bodyPart?.name ?? '—',
+              },
+              {
+                id: 'detail-equipment',
+                term: t('workout.exercises.fieldEquipment', 'Equipment'),
+                details: detail.equipment?.name ?? t('workout.exercises.equipmentNone', 'None'),
+              },
+            ]}
+          />
         </Modal>
-      )}
+      ) : null}
     </Page>
   )
 }
+

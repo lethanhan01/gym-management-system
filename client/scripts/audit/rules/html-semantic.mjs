@@ -104,7 +104,7 @@ export const rules = {
     canonicalId: 'SEM-HTML-005',
     docRef: 'SEM-HTML-005',
     severity: 'ERROR',
-    description: 'Cấm sử dụng trực tiếp <input>, <textarea>, <select> ngoài ui/ và shared/.',
+    description: 'Cấm sử dụng trực tiếp <input>, <textarea>, <select>, <option> ngoài ui/ và shared/.',
     filter: (rel) =>
       rel.endsWith('.tsx') &&
       !rel.startsWith('src/components/ui/') &&
@@ -112,11 +112,34 @@ export const rules = {
       !isTestFile(rel),
     checkLine: (line, idx, lines, isExempt) => {
       if (isExempt('NO_RAW_FORM_ELEMENTS')) return null
-      if (/<(?:input|textarea|select)(?:\s|>|\/|$)/.test(line)) {
-        return 'Dùng thẻ Form control HTML raw thay vì UI primitive <Input>, <Textarea>, <Select>, <NumberInput>'
+      if (/<(?:input|textarea|select|option)(?:\s|>|\/|$)/.test(line)) {
+        return 'Dùng thẻ Form control HTML raw thay vì UI primitive <Input>, <Textarea>, <Select>, <NumberInput>, <SelectItem>'
       }
       return null
     },
     message: 'Sử dụng thẻ Form control HTML raw thay vì UI primitives',
   },
+
+  NO_RAW_MEDIA_ELEMENTS: {
+    id: 'NO_RAW_MEDIA_ELEMENTS',
+    domain: 'html-semantic',
+    canonicalId: 'SEM-HTML-006',
+    docRef: 'SEM-HTML-006',
+    severity: 'ERROR',
+    description: 'Cấm sử dụng trực tiếp thẻ <img> ngoài ui/ và shared/. Dùng primitive <Image> hoặc <Avatar>.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      !rel.startsWith('src/components/ui/') &&
+      !rel.startsWith('src/components/shared/') &&
+      !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_RAW_MEDIA_ELEMENTS')) return null
+      if (/<img(?:\s|>|\/|$)/i.test(line)) {
+        return 'Dùng thẻ <img /> HTML raw thay vì UI primitive <Image> hoặc <Avatar>'
+      }
+      return null
+    },
+    message: 'Sử dụng thẻ Media HTML raw thay vì UI primitive <Image> hoặc <Avatar>',
+  },
 }
+

@@ -42,14 +42,14 @@
   "src/components/subscription/PackagePicker.tsx": {
     "NO_MAGIC_DIMENSIONS": 7
   },
+  "src/components/ui/Alert.tsx": {
+    "NO_INLINE_STYLE": 1
+  },
   "src/components/ui/Breadcrumb.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Checkbox.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
-  },
-  "src/components/ui/Combobox.tsx": {
-    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/components/ui/FilterDropdown.tsx": {
     "NO_MAGIC_DIMENSIONS": 6

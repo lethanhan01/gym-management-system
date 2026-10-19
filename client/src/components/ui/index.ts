@@ -449,4 +449,92 @@ export {
 export { SanitizedHTML, type SanitizedHTMLProps } from './SanitizedHTML'
 export { VirtualDataTable, type VirtualDataTableProps, type ColumnDef as VirtualColumnDef } from './VirtualDataTable'
 
+// Semantic Layout & Typography Primitives
+export {
+  Box,
+  type BoxProps,
+  type BoxSemanticTag,
+  type BoxVariantsProps,
+} from './Box'
+export { boxVariants } from './box-utils'
+
+export {
+  Flex,
+  HStack,
+  VStack,
+  type FlexProps,
+  type FlexSemanticTag,
+  type FlexVariantsProps,
+  type HStackProps,
+  type VStackProps,
+} from './Flex'
+export { flexVariants } from './flex-utils'
+
+export {
+  Grid,
+  GridItem,
+  type GridProps,
+  type GridItemProps,
+  type GridCols,
+  type GridSemanticTag,
+} from './Grid'
+export { gridVariants } from './grid-utils'
+
+export {
+  Container,
+  type ContainerProps,
+  type ContainerSemanticTag,
+  type ContainerVariantsProps,
+} from './Container'
+export { containerVariants } from './container-utils'
+
+export {
+  Text,
+  type TextProps,
+  type TextSemanticTag,
+  type TextVariantsProps,
+} from './Text'
+export { textVariants } from './text-utils'
+
+export {
+  Heading,
+  type HeadingProps,
+  type HeadingLevel,
+  type HeadingSize,
+  type HeadingVariantsProps,
+} from './Heading'
+export { headingVariants } from './heading-utils'
+
+export {
+  Label,
+  type LabelProps,
+  type LabelVariantsProps,
+} from './Label'
+export { labelVariants } from './label-utils'
+
+export {
+  Image,
+  ImageFallback,
+  type ImageProps,
+  type ImageFallbackProps,
+  type ImageAspectRatio,
+  type ImageFit,
+  type ImageRadius,
+} from './Image'
+export { imageContainerVariants, imageVariants } from './image-utils'
+
+export {
+  DescriptionList,
+  DescriptionItem,
+  DescriptionTerm,
+  DescriptionDetails,
+  type DescriptionListProps,
+  type DescriptionItemProps,
+  type DescriptionTermProps,
+  type DescriptionDetailsProps,
+  type DescriptionItemData,
+} from './DescriptionList'
+export { descriptionListVariants } from './description-list-utils'
+
+
 

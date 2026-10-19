@@ -26,9 +26,6 @@
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/components/ui/Button.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/ui/DatePickerInput.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
