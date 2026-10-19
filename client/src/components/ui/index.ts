@@ -19,6 +19,9 @@ export {
   ButtonLink,
   ButtonAnchor,
   ButtonContent,
+  ButtonIcon,
+  ButtonSpinner,
+  ButtonText,
   type ButtonVariant,
   type ButtonSize,
   type ModernButtonVariant,
@@ -27,12 +30,24 @@ export {
   type ButtonProps,
   type ButtonLinkProps,
   type ButtonAnchorProps,
+  type ButtonIconProps,
+  type ButtonSpinnerProps,
+  type ButtonTextProps,
+  type ButtonContentProps,
+  type ButtonWidth,
+  type ButtonContextValue,
 } from './Button'
 export {
+  ButtonContext,
+  useButtonContext,
+  useButtonRuntimeProps,
   buttonVariants,
   getButtonClasses,
   normalizeButtonSize,
   normalizeButtonVariant,
+  resolveButtonWidth,
+  type ButtonVariantsProps,
+  type ButtonRuntimePropsOptions,
 } from './button-utils'
 export { SubmitButton, type SubmitButtonProps } from './SubmitButton'
 export { BackButton, type BackButtonProps } from './BackButton'
@@ -342,17 +357,38 @@ export { LanguageSwitcher } from './LanguageSwitcher'
 export { ThemeToggle, type ThemeToggleProps } from './ThemeToggle'
 export { ThemeSegmentedControl, type ThemeSegmentedControlProps } from './ThemeSegmentedControl'
 
-// Feedback & Loading
 export {
   Alert,
   AlertTitle,
   AlertDescription,
+  AlertIcon,
+  AlertAction,
+  AlertCloseButton,
+  AlertProgressBar,
   type AlertProps,
+  type AlertTitleProps,
+  type AlertDescriptionProps,
+  type AlertIconProps,
+  type AlertActionProps,
+  type AlertCloseButtonProps,
+  type AlertProgressBarProps,
   type AlertTone,
   type AlertEmphasis,
   type AlertVariantProps,
+  type AlertContextValue,
 } from './Alert'
-export { alertVariants } from './alert-utils'
+export {
+  alertVariants,
+  AlertContext,
+  useAlertContext,
+  getDefaultAlertIcon,
+  getDefaultAlertIconComponent,
+  useAlertAutoDismiss,
+  useAlertRuntimeProps,
+  type UseAlertAutoDismissOptions,
+  type UseAlertRuntimePropsOptions,
+} from './alert-utils'
+
 export {
   ProgressBar,
   type ProgressBarProps,

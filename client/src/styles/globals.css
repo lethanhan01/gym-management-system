@@ -103,11 +103,17 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
     box-shadow: var(--shadow-primary);
     transform: translateX(-50%) scale(1);
   }
-  50% {
-    box-shadow: var(--shadow-tone-md);
-    transform: translateX(-50%) scale(1.05);
+}
+
+@keyframes alert-progress-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -131,7 +137,7 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
   html,
   body,
   [data-theme] {
-    transition: none !important;
+    transition: none;
   }
 
   .rogym-marquee__track {

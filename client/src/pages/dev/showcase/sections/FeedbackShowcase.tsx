@@ -139,6 +139,23 @@ export function FeedbackShowcase() {
               description="Đã 30 ngày kể từ lần đo chỉ số mỡ cơ thể gần nhất của bạn."
             />
           </div>
+
+          <div className="pt-2">
+            <Alert tone="accent" emphasis="subtle" autoDismiss={10000}>
+              <Alert.Icon />
+              <div className="flex-1">
+                <Alert.Title>Gói tập Pro Member sắp hết hạn (Compound Demo)</Alert.Title>
+                <Alert.Description>
+                  Thông báo này tự động đếm ngược 10 giây và tạm dừng khi di chuột hoặc bàn phím focus.
+                </Alert.Description>
+                <Alert.Action>
+                  <Button size="xs" variant="primary">Gia hạn ngay</Button>
+                </Alert.Action>
+              </div>
+              <Alert.CloseButton />
+              <Alert.ProgressBar />
+            </Alert>
+          </div>
         </div>
       </ComponentPlaygroundCard>
 

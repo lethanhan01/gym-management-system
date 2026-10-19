@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { AlertTriangle, Check, ChevronRight, RotateCcw, UserRound } from 'lucide-react'
+import { Check, ChevronRight, RotateCcw, UserRound } from 'lucide-react'
 import { useTranslation, Trans } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/lib/date'
@@ -10,6 +10,7 @@ import paymentService from '@/services/payment.service'
 import packageService, { type Package } from '@/services/package.service'
 import trainerService, { type Trainer } from '@/services/trainer.service'
 import {
+  Alert,
   Button,
   Card,
   Badge,
@@ -470,19 +471,16 @@ function ReviewSubscriptionStep({
       )}
 
       {packageInactive && subscription && (
-        <div className="flex items-start gap-3 rounded-2xl border border-status-warning-border bg-status-warning-bg px-4 py-3 text-sm text-status-warning-fg">
-          <AlertTriangle size={16} className="shrink-0 mt-0.5" />
-          <span>
-            <Trans
-              i18nKey="renewal.packageInactiveWarning"
-              ns="staff"
-              values={{ name: subscription.packageName }}
-              components={{
-                strong: <strong className="text-status-warning-fg font-bold" />,
-              }}
-            />
-          </span>
-        </div>
+        <Alert tone="warning">
+          <Trans
+            i18nKey="renewal.packageInactiveWarning"
+            ns="staff"
+            values={{ name: subscription.packageName }}
+            components={{
+              strong: <strong className="text-status-warning-fg font-bold" />,
+            }}
+          />
+        </Alert>
       )}
 
       <div className="flex justify-between">

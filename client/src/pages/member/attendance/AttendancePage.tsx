@@ -251,7 +251,75 @@ function AttendanceCalendarView({
   )
 }
 
-// ── Attendance list sidebar ────────────────────────────────────────────────────
+interface AttendanceListContentProps {
+  loading: boolean
+  error: string | null
+  logs: AttendanceLog[]
+  locale: string
+  noDataTitle: string
+  methodLabels: Record<string, { label: string; tone: BadgeTone }>
+}
+
+function AttendanceListContent({
+  loading,
+  error,
+  logs,
+  locale,
+  noDataTitle,
+  methodLabels,
+}: Readonly<AttendanceListContentProps>) {
+  if (loading) {
+    return (
+      <div className="space-y-2">
+        {['sk-1', 'sk-2', 'sk-3', 'sk-4'].map((id) => (
+          <Skeleton key={id} height={56} rounded="xl" />
+        ))}
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center gap-2 py-6">
+        <p className="text-center text-sm text-fg-muted">{error}</p>
+      </div>
+    )
+  }
+
+  if (logs.length === 0) {
+    return <PageEmptyState title={noDataTitle} />
+  }
+
+  return (
+    <div className="space-y-2">
+      {logs.map((log) => {
+        const method = methodLabels[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
+        return (
+          <div
+            key={log.attendanceId}
+            className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
+          >
+            <div className="flex items-center gap-3">
+              <Clock size={14} className="text-action-accent shrink-0" />
+              <div>
+                <p className="text-sm font-semibold text-fg-primary">
+                  {fmtDateShort(log.startTime, locale)}
+                </p>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  {fmtTime(log.startTime, locale)}
+                  {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
+                </p>
+              </div>
+            </div>
+            <Badge tone={method.tone}>
+              {method.label}
+            </Badge>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 function AttendanceListSidebar({
   logs,
@@ -303,55 +371,60 @@ function AttendanceListSidebar({
 
         <h2 className="mb-3 text-sm font-bold text-fg-primary">{t('attendance.sidebarTitle')}</h2>
 
-        {loading ? (
-          <div className="space-y-2">
-            {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} height={56} rounded="xl" />
-            ))}
-          </div>
-        ) : error ? (
-          <div className="flex flex-col items-center gap-2 py-6">
-            <p className="text-center text-sm text-fg-muted">{error}</p>
-          </div>
-        ) : logs.length === 0 ? (
-          <PageEmptyState
-            title={t('attendance.noData')}
-          />
-        ) : (
-          <div className="space-y-2">
-            {logs.map((log) => {
-              const method = METHOD_LABEL[log.method] ?? { label: log.method, tone: 'neutral' as BadgeTone }
-              return (
-                <div
-                  key={log.attendanceId}
-                  className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 border border-line-subtle/50 bg-surface-card"
-                >
-                  <div className="flex items-center gap-3">
-                    <Clock size={14} className="text-action-accent shrink-0" />
-                    <div>
-                      <p className="text-sm font-semibold text-fg-primary">
-                        {fmtDateShort(log.startTime, locale)}
-                      </p>
-                      <p className="text-xs text-fg-muted mt-0.5">
-                        {fmtTime(log.startTime, locale)}
-                        {log.endTime ? ` → ${fmtTime(log.endTime, locale)}` : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <Badge tone={method.tone}>
-                    {method.label}
-                  </Badge>
-                </div>
-              )
-            })}
-          </div>
-        )}
+        <AttendanceListContent
+          loading={loading}
+          error={error}
+          logs={logs}
+          locale={locale}
+          noDataTitle={t('attendance.noData')}
+          methodLabels={METHOD_LABEL}
+        />
       </Card>
     </aside>
   )
 }
 
 // ── Main page ──────────────────────────────────────────────────────────────────
+
+interface CalendarSectionContentProps {
+  loading: boolean
+  error: string | null
+  logs: AttendanceLog[]
+  month: Date
+  locale: string
+  onPrevMonth: () => void
+  onNextMonth: () => void
+  onRetry: () => void
+}
+
+function CalendarSectionContent({
+  loading,
+  error,
+  logs,
+  month,
+  locale,
+  onPrevMonth,
+  onNextMonth,
+  onRetry,
+}: Readonly<CalendarSectionContentProps>) {
+  if (loading) {
+    return <PageSkeleton rows={5} />
+  }
+
+  if (error) {
+    return <PageErrorState message={error} onRetry={onRetry} />
+  }
+
+  return (
+    <AttendanceCalendarView
+      logs={logs}
+      month={month}
+      locale={locale}
+      onPrevMonth={onPrevMonth}
+      onNextMonth={onNextMonth}
+    />
+  )
+}
 
 export default function AttendancePage() {
   const { t, i18n } = useTranslation('member')
@@ -429,19 +502,16 @@ export default function AttendancePage() {
       {/* Desktop: calendar + sidebar nằm ngang */}
       <main className="hidden lg:grid gap-5 lg:grid-cols-[65fr_35fr]">
         <section aria-label="Calendar View">
-          {calLoading ? (
-            <PageSkeleton rows={5} />
-          ) : calError ? (
-            <PageErrorState message={calError} onRetry={() => refetchCalLogs()} />
-          ) : (
-            <AttendanceCalendarView
-              logs={calLogs}
-              month={calMonth}
-              locale={i18n.language}
-              onPrevMonth={prevMonth}
-              onNextMonth={nextMonth}
-            />
-          )}
+          <CalendarSectionContent
+            loading={calLoading}
+            error={calError}
+            logs={calLogs}
+            month={calMonth}
+            locale={i18n.language}
+            onPrevMonth={prevMonth}
+            onNextMonth={nextMonth}
+            onRetry={() => refetchCalLogs()}
+          />
         </section>
         <AttendanceListSidebar
           logs={listLogs}
@@ -457,19 +527,16 @@ export default function AttendancePage() {
       {/* Mobile: calendar stack trên, card list stack dưới */}
       <main className="lg:hidden space-y-5">
         <section aria-label="Calendar View">
-          {calLoading ? (
-            <PageSkeleton rows={5} />
-          ) : calError ? (
-            <PageErrorState message={calError} onRetry={() => refetchCalLogs()} />
-          ) : (
-            <AttendanceCalendarView
-              logs={calLogs}
-              month={calMonth}
-              locale={i18n.language}
-              onPrevMonth={prevMonth}
-              onNextMonth={nextMonth}
-            />
-          )}
+          <CalendarSectionContent
+            loading={calLoading}
+            error={calError}
+            logs={calLogs}
+            month={calMonth}
+            locale={i18n.language}
+            onPrevMonth={prevMonth}
+            onNextMonth={nextMonth}
+            onRetry={() => refetchCalLogs()}
+          />
         </section>
 
         {/* Mobile: card list — cùng tháng với calendar, tự cập nhật khi navigate tháng */}

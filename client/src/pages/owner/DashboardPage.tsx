@@ -8,7 +8,6 @@ import {
   Wrench,
   TrendingUp,
   ArrowRight,
-  AlertTriangle,
   Shield,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
@@ -20,6 +19,7 @@ import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
 import {
+  Alert,
   Badge,
   ButtonLink,
   Page,
@@ -48,8 +48,7 @@ const EquipmentAlert = memo(function EquipmentAlert({
 }) {
   const { t } = useTranslation('owner')
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-      <AlertTriangle size={20} className="shrink-0 text-status-danger-fg" />
+    <Alert tone="danger">
       <div className="flex-1 text-sm">
         <span className="font-semibold">{t('dashboard.equipmentAlert')}: </span>
         {equipmentBroken > 0 && (
@@ -59,7 +58,7 @@ const EquipmentAlert = memo(function EquipmentAlert({
           <span>{t('dashboard.repairingCount', { count: equipmentRepairing })}</span>
         )}
       </div>
-    </div>
+    </Alert>
   )
 })
 
