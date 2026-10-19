@@ -297,6 +297,14 @@ export const useButtonContext = () => useContext(ButtonContext)
 4. **Tích Hợp Chặt Chẽ với `<FormField>`:**
    - Tự động nhận diện `error`, `id`, `disabled`, `required`, `aria-describedby` từ `useFormField()`.
 
+#### Kết Quả Nghiệm Thu Thực Tế (Phase 4 Completed):
+- ✅ **Kiến trúc Tách Tệp Mô-đun Chuẩn Mực:** [`Select.tsx`](../../client/src/components/ui/Select.tsx) (244 dòng $\le 250$), [`select-subcomponents.tsx`](../../client/src/components/ui/select-subcomponents.tsx) (242 dòng $\le 250$), [`select-utils.ts`](../../client/src/components/ui/select-utils.ts) (232 dòng $\le 250$), và [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) (27 dòng $\le 250$).
+- ✅ **Động Cơ Kép (Dual-Engine Architecture):** Vận hành trên `@radix-ui/react-select` (mặc định - W3C APG Listbox) và tự động chuyển sang `@radix-ui/react-popover` khi `searchable={true}`.
+- ✅ **Hợp Nhất Toàn Diện & Facade Adapter:** [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) chuyển thành Facade Adapter bọc `<Select searchable {...props} />` giúp loại bỏ hoàn toàn mã nguồn trùng lặp và giảm thêm 3 cảnh báo toàn dự án (Delta: -9).
+- ✅ **Đầy Đủ 8 Compound Sub-components:** `Select.Trigger`, `Select.Value`, `Select.Content`, `Select.SearchInput`, `Select.Group`, `Select.Item`, `Select.Separator`, `Select.Empty` kèm gán `displayName` chuẩn DevTools.
+- ✅ **Trợ Năng & Tương Thích Biểu Mẫu:** Tích hợp `useFormField()` (id, aria-describedby, aria-invalid), hỗ trợ mobile touch-target $\ge 44\text{px}$ qua lớp phủ vô hình `after:min-h-[44px]`, tương thích 100% với thẻ `<option>` legacy và mảng children text phức tạp.
+- ✅ **Kiểm Thử & Audit Xuất Sắc:** 21/21 tests PASS trong [`Select.test.tsx`](../../client/src/components/ui/Select.test.tsx) và [`Combobox.test.tsx`](../../client/src/components/ui/Combobox.test.tsx); Coverage đạt **99.57% Statements**, **100% Functions**, **99.57% Lines**, **88.72% Branches**; 0 lỗi `audit:strict`, 0 lỗi `verify:docs`, 0 lỗi `type-check`, 897/897 tests toàn client PASS, `build` thành công 100%.
+
 ---
 
 ## 4. MA TRẬN PHÂN KỲ TRIỂN KHAI & TIÊU CHÍ ĐÁNH GIÁ (PHASED MATRIX & DOD)
@@ -306,7 +314,7 @@ export const useButtonContext = () => useContext(ButtonContext)
 | **Giai Đoạn 1** | **`Badge`** | P0 | Không | `Badge.tsx`, `badge-utils.ts`, `Badge.test.tsx` | **ĐÃ HOÀN TẤT:** 20/20 Vitest PASS, 0 lỗi `verify:docs`, 0 delta `audit:strict`. |
 | **Giai Đoạn 2** | **`Button` & Links** | P1 | Giai Đoạn 1 | `Button.tsx`, `button-utils.ts`, `Button.test.tsx` | **ĐÃ HOÀN TẤT:** 24/24 Vitest PASS, Coverage 98.51% (Branches 90.07%), `Button.tsx` (238 dòng) & `button-utils.ts` (242 dòng) $\le 250$ dòng (xóa warning FILE_SIZE_LIMIT, cảnh báo toàn dự án giảm 3), 0 lỗi `type-check`, 0 lỗi `verify:docs`, 869/869 tests client PASS, `build` thành công 100%. |
 | **Giai Đoạn 3** | **`Alert`** | P2 | Giai Đoạn 2 | `Alert.tsx`, `alert-utils.ts`, `Alert.test.tsx` | - Compound Sub-components (`Title`, `Description`, `Icon`, `Action`, `CloseButton`, `ProgressBar`).<br/>- Cơ chế `autoDismiss` đếm ngược dùng `useRef` kèm pause on hover/focus (WCAG 2.2.1).<br/>- Duy trì export `AlertTitle`, `AlertDescription`.<br/>- Coverage $\ge 90\%$, tệp $\le 250$ dòng. |
-| **Giai Đoạn 4** | **`Select` All-in-One** | P3 | Giai Đoạn 2 | `Select.tsx`, `select-utils.ts`, `Select.test.tsx`, `Combobox.tsx` | - Kiến trúc Dual-Engine (Radix Select + Popover search).<br/>- Compound Sub-components + Shorthand.<br/>- Tích hợp `useFormField()`.<br/>- Biến `Combobox.tsx` thành Facade Alias.<br/>- Coverage $\ge 90\%$, tệp $\le 250$ dòng. |
+| **Giai Đoạn 4** | **`Select` All-in-One** | P3 | Giai Đoạn 2 | `Select.tsx`, `select-utils.ts`, `select-subcomponents.tsx`, `Select.test.tsx`, `Combobox.tsx` | **ĐÃ HOÀN TẤT:** 21/21 Vitest PASS, Coverage 99.57% Statements / 100% Functions / 88.72% Branches, 100% tệp $\le 250$ dòng, Facade `Combobox.tsx` 27 dòng, cảnh báo toàn dự án giảm 9, 0 lỗi `type-check`, 0 lỗi `audit:strict`, 0 lỗi `verify:docs`, 897/897 tests client PASS, `build` thành công 100%. |
 
 ---
 

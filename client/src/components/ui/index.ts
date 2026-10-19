@@ -94,7 +94,29 @@ export {
 } from './Switch'
 export { getSwitchClasses } from './switch-utils'
 
-export { Select, type SelectProps, type SelectOptionProps } from './Select'
+export {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectSearchInput,
+  SelectGroup,
+  SelectItem,
+  SelectSeparator,
+  SelectEmpty,
+  type SelectProps,
+  type SelectOptionProps,
+  type SelectOption,
+} from './Select'
+export {
+  SelectContext,
+  useSelectContext,
+  selectTriggerVariants,
+  selectContentVariants,
+  selectItemVariants,
+  type SelectSize,
+  type SelectContextValue,
+} from './select-utils'
 export {
   Combobox,
   type ComboboxProps,
