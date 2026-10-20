@@ -2,17 +2,45 @@ import {
   forwardRef,
   type InputHTMLAttributes,
   type ReactNode,
+  type Ref,
+  useCallback,
+  useMemo,
   useState,
 } from 'react'
-import { Eye, EyeOff, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useFormField } from './form-field-context'
 import {
   type InputSize,
-  getInputClasses,
+  type InputTone,
+  type InputWidth,
+  inputContainerVariants,
+  inputFieldVariants,
+  normalizeInputSize,
+  resolveInputWidth,
+  resolveAriaLabel,
+  resolveDescribedBy,
+  resolveInputType,
+  InputContext,
 } from './input-utils'
+import {
+  InputLeadingVisual,
+  InputTrailingAction,
+  InputPasswordToggle,
+  InputClearButton,
+  InputSpinner,
+  InputField,
+  ShorthandTrailing,
+} from './input-subcomponents'
 
-export type { InputSize } from './input-utils'
+export type { InputSize, InputTone, InputWidth } from './input-utils'
+export {
+  InputLeadingVisual,
+  InputTrailingAction,
+  InputPasswordToggle,
+  InputClearButton,
+  InputSpinner,
+  InputField,
+} from './input-subcomponents'
 
 export interface BaseInputProps {
   leftIcon?: ReactNode
@@ -20,117 +48,63 @@ export interface BaseInputProps {
   rightIcon?: ReactNode
   trailingIcon?: ReactNode
   error?: boolean | string
-  inputSize?: InputSize
+  tone?: InputTone
   size?: InputSize
+  inputSize?: InputSize
+  width?: InputWidth
+  fullWidth?: boolean
+  mobileFull?: boolean
   showPasswordToggle?: boolean
   clearable?: boolean
   onClear?: () => void
   loading?: boolean
-  fullWidth?: boolean
-  mobileFull?: boolean
+  inputClassName?: string
+  containerRef?: Ref<HTMLDivElement>
 }
 
 export interface InputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'width'>,
     BaseInputProps {}
 
-function resolveInputType(type: string, isPasswordType: boolean, showPassword: boolean): string {
-  if (!isPasswordType) {
-    return type
-  }
-  return showPassword ? 'text' : 'password'
-}
-
-interface InputTrailingAdornmentProps {
-  loading?: boolean
-  isPasswordType?: boolean
-  showPassword?: boolean
-  onTogglePassword?: () => void
-  showClearButton?: boolean
-  onClear?: () => void
-  effectiveRightIcon?: ReactNode
-}
-
-function InputTrailingAdornment({
-  loading,
-  isPasswordType,
-  showPassword,
-  onTogglePassword,
-  showClearButton,
-  onClear,
-  effectiveRightIcon,
-}: Readonly<InputTrailingAdornmentProps>) {
-  if (loading) {
-    return (
-      <div
-        className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0"
-        aria-hidden="true"
-      >
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-      </div>
-    )
-  }
-
-  if (isPasswordType) {
-    return (
-      <button
-        type="button"
-        tabIndex={-1}
-        onClick={onTogglePassword}
-        className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
-        aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-      >
-        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-      </button>
-    )
-  }
-
-  if (showClearButton) {
-    return (
-      <button
-        type="button"
-        tabIndex={-1}
-        onClick={onClear}
-        className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-dim transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation"
-        aria-label="Xóa nội dung"
-      >
-        <X size={15} />
-      </button>
-    )
-  }
-
-  if (effectiveRightIcon) {
-    return (
-      <div className="absolute right-3.5 flex items-center justify-center text-fg-dim shrink-0">
-        {effectiveRightIcon}
-      </div>
-    )
-  }
-
-  return null
+interface InputComponent
+  extends React.ForwardRefExoticComponent<InputProps & React.RefAttributes<HTMLInputElement>> {
+  Field: typeof InputField
+  LeadingVisual: typeof InputLeadingVisual
+  TrailingAction: typeof InputTrailingAction
+  PasswordToggle: typeof InputPasswordToggle
+  ClearButton: typeof InputClearButton
+  Spinner: typeof InputSpinner
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
       id,
+      name,
       className,
+      inputClassName,
+      containerRef,
       type = 'text',
       leftIcon,
       leadingIcon,
       rightIcon,
       trailingIcon,
       error,
-      inputSize,
+      tone: toneProp,
       size: sizeProp,
+      inputSize,
+      width: widthProp,
+      fullWidth = true,
+      mobileFull,
       showPasswordToggle,
       clearable,
       onClear,
       loading,
-      fullWidth = true,
-      mobileFull,
       disabled,
+      required,
       value,
+      placeholder,
+      children,
       'aria-describedby': ariaDescribedBy,
       'aria-invalid': ariaInvalidProp,
       ...props
@@ -141,80 +115,118 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const formField = useFormField()
 
     const resolvedId = id ?? formField?.id
+    const resolvedName = name
     const resolvedDisabled = disabled ?? formField?.disabled ?? false
-    const resolvedRequired = props.required ?? formField?.required
+    const resolvedRequired = required ?? formField?.required
     const resolvedError = error ?? formField?.error
     const hasError = Boolean(resolvedError)
-    const effectiveSize = sizeProp ?? inputSize ?? 'md'
-
-    const resolvedDescribedBy = [
-      ariaDescribedBy,
-      formField?.hasError ? formField.errorId : formField?.hintId,
-    ]
-      .filter(Boolean)
-      .join(' ') || undefined
+    const effectiveSize = normalizeInputSize(sizeProp ?? inputSize)
+    const effectiveTone: InputTone = toneProp ?? (hasError ? 'danger' : 'neutral')
+    const effectiveWidth = resolveInputWidth(widthProp, mobileFull, fullWidth)
+    const resolvedDescribedBy = resolveDescribedBy(ariaDescribedBy, formField)
+    const resolvedAriaLabel = resolveAriaLabel(props['aria-label'], resolvedId, placeholder)
 
     const effectiveLeftIcon = leftIcon ?? leadingIcon
     const effectiveRightIcon = rightIcon ?? trailingIcon
     const isPasswordType = Boolean(type === 'password' && showPasswordToggle)
     const actualType = resolveInputType(type, isPasswordType, showPassword)
     const hasValue = value !== undefined && value !== ''
-    const showClearButton = clearable && hasValue && !resolvedDisabled && !loading
-    const hasRightContent =
-      effectiveRightIcon || isPasswordType || showClearButton || loading
+    const showClearButton = Boolean(clearable && hasValue && !resolvedDisabled && !loading)
+
+    const togglePassword = useCallback(() => {
+      setShowPassword((prev) => !prev)
+    }, [])
+
+    const contextValue = useMemo(
+      () => ({
+        size: effectiveSize,
+        tone: effectiveTone,
+        disabled: resolvedDisabled,
+        id: resolvedId,
+        name: resolvedName,
+        hasError,
+        ariaDescribedBy: resolvedDescribedBy,
+        ariaInvalid: ariaInvalidProp ?? (hasError ? true : undefined),
+        required: resolvedRequired,
+        loading,
+        showPassword,
+        togglePassword,
+      }),
+      [
+        effectiveSize,
+        effectiveTone,
+        resolvedDisabled,
+        resolvedId,
+        resolvedName,
+        hasError,
+        resolvedDescribedBy,
+        ariaInvalidProp,
+        resolvedRequired,
+        loading,
+        showPassword,
+        togglePassword,
+      ]
+    )
+
+    const containerClasses = cn(
+      inputContainerVariants({
+        tone: effectiveTone,
+        size: effectiveSize,
+        width: effectiveWidth,
+        disabled: resolvedDisabled,
+      }),
+      className
+    )
+
+    if (children) {
+      return (
+        <InputContext.Provider value={contextValue}>
+          <div ref={containerRef} className={containerClasses}>
+            {children}
+          </div>
+        </InputContext.Provider>
+      )
+    }
 
     return (
-      <div
-        className={cn(
-          'relative flex items-center',
-          fullWidth && 'w-full',
-          mobileFull && 'w-full sm:w-auto',
-          !fullWidth && !mobileFull && 'w-full'
-        )}
-      >
-        {effectiveLeftIcon && (
-          <div
-            className="pointer-events-none absolute left-3.5 flex items-center justify-center text-fg-dim shrink-0"
-            aria-hidden="true"
-          >
-            {effectiveLeftIcon}
-          </div>
-        )}
+      <InputContext.Provider value={contextValue}>
+        <div ref={containerRef} className={containerClasses}>
+          {effectiveLeftIcon ? <InputLeadingVisual>{effectiveLeftIcon}</InputLeadingVisual> : null}
 
-        <input
-          ref={ref}
-          id={resolvedId}
-          type={actualType}
-          disabled={resolvedDisabled || loading}
-          required={resolvedRequired}
-          aria-invalid={ariaInvalidProp ?? hasError}
-          aria-describedby={resolvedDescribedBy}
-          aria-busy={loading ? 'true' : undefined}
-          value={value}
-          className={getInputClasses({
-            size: effectiveSize,
-            hasLeftIcon: !!effectiveLeftIcon,
-            hasRightIcon: !!hasRightContent,
-            hasError,
-            fullWidth,
-            mobileFull,
-            disabled: resolvedDisabled || loading,
-            className,
-          })}
-          {...props}
-        />
+          <input
+            ref={ref}
+            id={resolvedId}
+            name={resolvedName}
+            type={actualType}
+            value={value}
+            disabled={resolvedDisabled || loading}
+            required={resolvedRequired}
+            placeholder={placeholder}
+            aria-label={resolvedAriaLabel}
+            aria-invalid={ariaInvalidProp ?? (hasError ? true : undefined)}
+            aria-describedby={resolvedDescribedBy}
+            aria-busy={loading ? 'true' : undefined}
+            className={cn(inputFieldVariants(), inputClassName)}
+            {...props}
+          />
 
-        <InputTrailingAdornment
-          loading={loading}
-          isPasswordType={isPasswordType}
-          showPassword={showPassword}
-          onTogglePassword={() => setShowPassword((prev) => !prev)}
-          showClearButton={showClearButton}
-          onClear={onClear}
-          effectiveRightIcon={effectiveRightIcon}
-        />
-      </div>
+          <ShorthandTrailing
+            loading={loading}
+            isPasswordType={isPasswordType}
+            showClearButton={showClearButton}
+            onClear={onClear}
+            rightIcon={effectiveRightIcon}
+          />
+        </div>
+      </InputContext.Provider>
     )
   }
-)
+) as InputComponent
+
 Input.displayName = 'Input'
+Input.Field = InputField
+Input.LeadingVisual = InputLeadingVisual
+Input.TrailingAction = InputTrailingAction
+Input.PasswordToggle = InputPasswordToggle
+Input.ClearButton = InputClearButton
+Input.Spinner = InputSpinner

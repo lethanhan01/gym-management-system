@@ -56,20 +56,98 @@ export { BackButton, type BackButtonProps } from './BackButton'
 export { Form, type FormProps } from './Form'
 export {
   Input,
+  InputField,
+  InputLeadingVisual,
+  InputTrailingAction,
+  InputPasswordToggle,
+  InputClearButton,
+  InputSpinner,
   type InputSize,
+  type InputTone,
+  type InputWidth,
   type BaseInputProps,
   type InputProps,
 } from './Input'
-export { getInputClasses, normalizeInputSize, inputVariants, type InputVariantsProps } from './input-utils'
-export { NumberInput, type NumberInputProps } from './NumberInput'
-export { OtpInput, type OtpInputProps, type OtpInputRef } from './OtpInput'
+export {
+  getInputClasses,
+  normalizeInputSize,
+  inputVariants,
+  inputContainerVariants,
+  inputFieldVariants,
+  type InputVariantsProps,
+} from './input-utils'
+export {
+  NumberInput,
+  NumberDecrementButton,
+  NumberIncrementButton,
+  NumberField,
+  type NumberInputProps,
+  type NumberInputSize,
+} from './NumberInput'
+export {
+  NumberInputContext,
+  useNumberInputContext,
+  numberStepperButtonVariants,
+  normalizeNumberInputSize,
+  clampNumber,
+  canDecrement,
+  canIncrement,
+} from './number-input-utils'
+export {
+  OtpInput,
+  OtpSlot,
+  OtpSeparator,
+  type OtpInputProps,
+  type OtpInputRef,
+  type OtpSlotProps,
+  type OtpSeparatorProps,
+  type OtpInputSize,
+} from './OtpInput'
+export {
+  OtpInputContext,
+  useOtpInputContext,
+  otpSlotVariants,
+  otpSeparatorVariants,
+  normalizeOtpInputSize,
+  sanitizeOtpDigits,
+  resolveSlotAriaLabel,
+} from './otp-input-utils'
+
+export {
+  TagInput,
+  TagList,
+  TagItem,
+  TagField,
+  type TagInputProps,
+  type TagListProps,
+  type TagItemProps,
+  type TagFieldProps,
+  type TagInputSize,
+} from './TagInput'
+export {
+  TagInputContext,
+  useTagInputContext,
+  tagInputWrapperVariants,
+  normalizeTagInputSize,
+} from './tag-input-utils'
 
 export {
   Textarea,
+  TextareaField,
+  TextareaCounter,
+  TextareaHelperText,
   type BaseTextareaProps,
   type TextareaProps,
+  type TextareaSize,
+  type TextareaTone,
+  type TextareaResize,
+  type TextareaWidth,
 } from './Textarea'
-export { getTextareaClasses, textareaVariants, type TextareaVariantsProps } from './textarea-utils'
+export {
+  getTextareaClasses,
+  textareaVariants,
+  type TextareaVariantsProps,
+} from './textarea-utils'
 
 export { FormField, type FormFieldProps } from './FormField'
 export {
@@ -80,19 +158,36 @@ export {
 
 export {
   Checkbox,
+  CheckboxIndicator,
+  CheckboxLabel,
+  CheckboxDescription,
+  CheckboxError,
   type CheckboxSize,
   type BaseCheckboxProps,
   type CheckboxProps,
 } from './Checkbox'
-export { getCheckboxClasses } from './checkbox-utils'
+export {
+  getCheckboxClasses,
+  checkboxBoxVariants,
+  type CheckboxBoxVariantsProps,
+  type CheckboxTone,
+} from './checkbox-utils'
 
 export {
   Switch,
+  SwitchControl,
+  SwitchThumb,
+  SwitchLabel,
+  SwitchDescription,
   type SwitchSize,
   type BaseSwitchProps,
   type SwitchProps,
 } from './Switch'
-export { getSwitchClasses } from './switch-utils'
+export {
+  getSwitchClasses,
+  switchTrackVariants,
+  switchThumbVariants,
+} from './switch-utils'
 
 export {
   Select,
@@ -124,10 +219,24 @@ export {
 } from './Combobox'
 export {
   RadioGroup,
-  RadioGroupItem,
+  RadioItem,
   RadioCard,
+  RadioIndicator,
+  RadioLabel,
+  RadioDescription,
+  type RadioSize,
+  type RadioOrientation,
+  type RadioItemProps,
   type RadioCardProps,
+  type RadioGroupProps,
 } from './RadioGroup'
+export {
+  radioIndicatorVariants,
+  radioDotVariants,
+  RadioGroupContext,
+  useRadioGroupContext,
+  normalizeRadioSize,
+} from './radio-group-utils'
 
 export { DatePickerInput, type DatePickerInputProps } from './DatePickerInput'
 export { DateTimePickerInput, type DateTimePickerInputProps } from './DateTimePickerInput'
@@ -153,7 +262,6 @@ export {
   type ChipVariantProps,
 } from './Chip'
 export { chipVariants } from './chip-utils'
-export { TagInput, type TagInputProps } from './TagInput'
 
 // Overlays, Menus & Dialogs (Radix UI Primitives)
 export {

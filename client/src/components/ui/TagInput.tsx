@@ -1,7 +1,116 @@
-import { useState, useRef, type KeyboardEvent, forwardRef } from 'react'
+import {
+  useState, useRef, forwardRef, useMemo,
+  type KeyboardEvent, type ReactNode,
+} from 'react'
 import { Chip, type ChipTone } from './Chip'
 import { cn } from '@/lib/utils'
 import { useFormField } from './form-field-context'
+import {
+  type TagInputSize, tagInputWrapperVariants,
+  TagInputContext, useTagInputContext, normalizeTagInputSize,
+} from './tag-input-utils'
+
+export type { TagInputSize } from './tag-input-utils'
+
+const DEFAULT_TAGS: string[] = []
+
+// ─── TagInput.List (top-level sub-component) ─────────────────────────────────
+
+export interface TagListProps {
+  children?: ReactNode
+  className?: string
+}
+
+export const TagList = ({ children, className }: Readonly<TagListProps>) => {
+  return (
+    <ul className={cn('m-0 flex list-none flex-wrap items-center gap-1.5 p-0', className)}>
+      {children}
+    </ul>
+  )
+}
+TagList.displayName = 'TagInput.List'
+
+// ─── TagInput.Tag (top-level sub-component) ──────────────────────────────────
+
+export interface TagItemProps {
+  tag: string
+  index: number
+  tone?: ChipTone
+  className?: string
+}
+
+export const TagItem = ({ tag, index, tone, className }: Readonly<TagItemProps>) => {
+  const ctx = useTagInputContext()
+  const effectiveTone = tone ?? ctx?.tone ?? 'accent'
+  const isRemovable = !ctx?.disabled
+
+  return (
+    <li className="inline-flex list-none">
+      <Chip
+        label={tag}
+        tone={effectiveTone}
+        size="sm"
+        removable={isRemovable}
+        onRemove={() => ctx?.removeTag(index)}
+        disabled={ctx?.disabled}
+        className={className}
+      />
+    </li>
+  )
+}
+TagItem.displayName = 'TagInput.Tag'
+
+// ─── TagInput.Field (top-level sub-component) ────────────────────────────────
+
+export interface TagFieldProps {
+  placeholder?: string
+  className?: string
+  id?: string
+  'aria-label'?: string
+}
+
+export const TagField = forwardRef<HTMLInputElement, TagFieldProps>(
+  ({ placeholder = 'Nhập thẻ...', className, id, 'aria-label': ariaLabel }, ref) => {
+    const ctx = useTagInputContext()
+    const formField = useFormField()
+
+    if (ctx?.isFull || ctx?.disabled) return null
+
+    function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault()
+        ctx?.addTag(ctx.inputVal)
+      } else if (e.key === 'Backspace' && !ctx?.inputVal && (ctx?.tags.length ?? 0) > 0) {
+        ctx?.removeTag(ctx.tags.length - 1)
+      }
+    }
+
+    return (
+      <input
+        ref={(node) => {
+          if (typeof ref === 'function') ref(node)
+          else if (ref) ref.current = node
+          ctx?.registerInputRef(node)
+        }}
+        type="text"
+        id={id ?? formField?.id}
+        aria-label={ariaLabel ?? (placeholder || 'Nhập thẻ')}
+        value={ctx?.inputVal ?? ''}
+        onChange={(e) => ctx?.setInputVal(e.target.value)}
+        onKeyDown={handleKeyDown}
+        onBlur={() => ctx?.addTag(ctx.inputVal)}
+        placeholder={(ctx?.tags.length ?? 0) === 0 ? placeholder : ''}
+        className={cn(
+          'flex-1 min-w-[120px] bg-transparent py-1 px-1 text-xs text-fg-primary placeholder:text-fg-muted focus:outline-hidden',
+          className
+        )}
+      />
+    )
+  }
+)
+TagField.displayName = 'TagInput.Field'
+
+// ─── TagInput Root Component ─────────────────────────────────────────────────
 
 export interface TagInputProps {
   value?: string[]
@@ -11,24 +120,37 @@ export interface TagInputProps {
   maxTags?: number
   disabled?: boolean
   tone?: ChipTone
+  size?: TagInputSize
   className?: string
   error?: boolean | string
   allowDuplicates?: boolean
+  children?: ReactNode
+  'aria-label'?: string
 }
 
-export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
+interface TagInputComponent
+  extends React.ForwardRefExoticComponent<TagInputProps & React.RefAttributes<HTMLFieldSetElement>> {
+  List: typeof TagList
+  Tag: typeof TagItem
+  Field: typeof TagField
+}
+
+export const TagInput = forwardRef<HTMLFieldSetElement, TagInputProps>(
   (
     {
       value,
-      defaultValue = [],
+      defaultValue = DEFAULT_TAGS,
       onChange,
       placeholder = 'Nhập thẻ và nhấn Enter...',
       maxTags,
       disabled = false,
       tone = 'accent',
+      size = 'md',
       className,
       error,
       allowDuplicates = false,
+      children,
+      'aria-label': ariaLabel = 'Danh sách thẻ',
     },
     ref
   ) => {
@@ -36,17 +158,16 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
     const isControlled = value !== undefined
     const [internalTags, setInternalTags] = useState<string[]>(defaultValue)
     const [inputVal, setInputVal] = useState('')
-    const inputRef = useRef<HTMLInputElement>(null)
+    const inputRef = useRef<HTMLInputElement | null>(null)
 
     const effectiveTags = isControlled ? (value ?? []) : internalTags
-    const effectiveDisabled = disabled || formField?.disabled
-    const hasError = !!error || formField?.hasError
+    const effectiveDisabled = disabled || Boolean(formField?.disabled)
+    const hasError = Boolean(error || formField?.error)
+    const effectiveSize = normalizeTagInputSize(size)
     const isFull = maxTags !== undefined && effectiveTags.length >= maxTags
 
     function updateTags(nextTags: string[]) {
-      if (!isControlled) {
-        setInternalTags(nextTags)
-      }
+      if (!isControlled) setInternalTags(nextTags)
       onChange?.(nextTags)
     }
 
@@ -58,74 +179,69 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
         return
       }
       if (isFull) return
-
       updateTags([...effectiveTags, tag])
       setInputVal('')
     }
 
     function removeTag(index: number) {
       if (effectiveDisabled) return
-      const nextTags = effectiveTags.filter((_, i) => i !== index)
-      updateTags(nextTags)
+      updateTags(effectiveTags.filter((_, i) => i !== index))
     }
 
-    function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-      if (e.key === 'Enter' || e.key === ',') {
-        e.preventDefault()
-        addTag(inputVal)
-      } else if (e.key === 'Backspace' && !inputVal && effectiveTags.length > 0) {
-        removeTag(effectiveTags.length - 1)
-      }
-    }
+    const contextValue = useMemo(
+      () => ({
+        tags: effectiveTags,
+        disabled: effectiveDisabled,
+        hasError,
+        size: effectiveSize,
+        tone,
+        maxTags,
+        isFull,
+        inputVal,
+        setInputVal,
+        addTag,
+        removeTag,
+        registerInputRef: (node: HTMLInputElement | null) => {
+          inputRef.current = node
+        },
+        focusInput: () => inputRef.current?.focus(),
+      }),
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [effectiveTags, effectiveDisabled, hasError, effectiveSize, tone, maxTags, isFull, inputVal]
+    )
+
+    const content = children ?? (
+      <>
+        <TagList>
+          {effectiveTags.map((tag, idx) => (
+            <TagItem key={`${tag}-${idx}`} tag={tag} index={idx} tone={tone} />
+          ))}
+        </TagList>
+
+        <TagField placeholder={placeholder} />
+      </>
+    )
 
     return (
-      <div
-        ref={ref}
-        role="group"
-        aria-label="Danh sách thẻ"
-        onClick={() => inputRef.current?.focus()}
-        onKeyDown={(e) => {
-          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-            inputRef.current?.focus()
-          }
-        }}
-        className={cn(
-          'flex min-h-[44px] w-full flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] p-2 text-sm text-white transition-colors duration-150',
-          'hover:border-[var(--rogym-teal)]/50 hover:bg-white/[0.06]',
-          'focus-within:border-[var(--rogym-teal)] focus-within:ring-1 focus-within:ring-[var(--rogym-teal)]/30',
-          effectiveDisabled && 'pointer-events-none opacity-40 bg-white/[0.02]',
-          hasError &&
-            'border-status-error-border focus-within:border-status-error-fg focus-within:ring-1 focus-within:ring-status-error-border',
-          className
-        )}
-      >
-        {effectiveTags.map((tag, idx) => (
-          <Chip
-            key={`${tag}-${idx}`}
-            label={tag}
-            tone={tone}
-            size="sm"
-            removable={!effectiveDisabled}
-            onRemove={() => removeTag(idx)}
-            disabled={effectiveDisabled}
-          />
-        ))}
-
-        {!isFull && !effectiveDisabled && (
-          <input
-            ref={inputRef}
-            type="text"
-            id={formField?.id}
-            value={inputVal}
-            onChange={(e) => setInputVal(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={() => addTag(inputVal)}
-            placeholder={effectiveTags.length === 0 ? placeholder : ''}
-            className="flex-1 min-w-[120px] bg-transparent py-1 px-1 text-xs text-white placeholder:text-white/30 focus:outline-hidden"
-          />
-        )}
-      </div>
+      <TagInputContext.Provider value={contextValue}>
+        <fieldset
+          ref={ref}
+          aria-label={ariaLabel}
+          className={cn(
+            'm-0 min-w-0',
+            tagInputWrapperVariants({ hasError, disabled: effectiveDisabled, size: effectiveSize }),
+            className
+          )}
+        >
+          <legend className="sr-only">{ariaLabel}</legend>
+          {content}
+        </fieldset>
+      </TagInputContext.Provider>
     )
   }
-)
+) as TagInputComponent
+
 TagInput.displayName = 'TagInput'
+TagInput.List = TagList
+TagInput.Tag = TagItem
+TagInput.Field = TagField
