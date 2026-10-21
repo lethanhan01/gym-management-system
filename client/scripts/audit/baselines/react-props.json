@@ -11,9 +11,6 @@
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_RAW_SVG_IN_JSX": 1
   },
-  "src/pages/member/DashboardPage.tsx": {
-    "NO_UNSTABLE_KEY": 1
-  },
   "src/pages/owner/reports/RevenuePage.tsx": {
     "NO_UNSTABLE_KEY": 1
   },

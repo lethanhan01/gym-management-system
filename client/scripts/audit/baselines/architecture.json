@@ -50,18 +50,6 @@
   "src/pages/home/HomePage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/member/chat/MemberChatPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/ChooseTrainerPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/components/TrainerReviewsModal.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/DashboardPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/member/feedback/MyFeedbackPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },

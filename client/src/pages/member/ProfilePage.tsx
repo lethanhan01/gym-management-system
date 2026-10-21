@@ -2,205 +2,28 @@ import { FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import {
-  Alert,
-  Avatar,
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+  Box,
   ConfirmDialog,
-  DatePickerInput,
-  FormField,
-  Input,
-  Form,
+  Grid,
   Page,
-  PageHeader,
   PageErrorState,
+  PageHeader,
   PageSkeleton,
-  LineIcon,
 } from '@/components/ui'
-import { ChevronRight, Edit3, KeyRound, LogOut, Save, UserCheck, UserRound, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { initLiff } from '@/lib/liff'
-import { formatDate } from '@/lib/date'
 import { authService } from '@/services/auth.service'
 import { memberService, type MemberProfile } from '@/services/member.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { toast } from '@/lib/toast'
-import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
-import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 import { getCleanLiffRedirectUri } from '../liff/liff-redirect'
-
-function isSyntheticLineEmail(email?: string | null): boolean {
-  if (!email) return false
-  return (
-    email.startsWith('line_') ||
-    email.includes('@line.user') ||
-    email.includes('@mockline') ||
-    email.includes('@line.local')
-  )
-}
-
-
-interface PasswordChangeCardProps {
-  currentPassword: string
-  setCurrentPassword: (val: string) => void
-  newPassword: string
-  setNewPassword: (val: string) => void
-  confirmPassword: string
-  setConfirmPassword: (val: string) => void
-  saving: boolean
-  onSubmit: (e: FormEvent<HTMLFormElement>) => void
-}
-
-function PasswordChangeCard({
-  currentPassword,
-  setCurrentPassword,
-  newPassword,
-  setNewPassword,
-  confirmPassword,
-  setConfirmPassword,
-  saving,
-  onSubmit,
-}: Readonly<PasswordChangeCardProps>) {
-  const { t } = useTranslation('member')
-  return (
-    <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-      <div>
-        <header className="mb-5 border-b border-border-default pb-4">
-          <CardHeader icon={<KeyRound size={20} />}>
-            <CardTitle size="md">{t('profile.sectionPassword')}</CardTitle>
-            <CardDescription>{t('profile.fieldNewPassword')}</CardDescription>
-          </CardHeader>
-        </header>
-
-        <CardContent className="p-0">
-          <Form id="password-form" noValidate aria-label={t('profile.changePasswordTitle', 'Đổi mật khẩu')} className="space-y-4" onSubmit={onSubmit}>
-            <ProfilePasswordField
-              label={t('profile.fieldCurrentPassword')}
-              value={currentPassword}
-              onChange={setCurrentPassword}
-            />
-            <ProfilePasswordField
-              label={t('profile.fieldNewPassword')}
-              value={newPassword}
-              onChange={setNewPassword}
-            />
-            <ProfilePasswordField
-              label={t('profile.fieldConfirmPassword')}
-              value={confirmPassword}
-              onChange={setConfirmPassword}
-            />
-          </Form>
-        </CardContent>
-      </div>
-
-      <CardFooter className="mt-6 border-t border-border-default p-0 pt-4">
-        <Button
-          form="password-form"
-          type="submit"
-          variant="primary"
-          loading={saving}
-          leftIcon={<KeyRound size={16} />}
-          className="w-full"
-        >
-          {t('profile.buttonUpdatePassword')}
-        </Button>
-      </CardFooter>
-    </Card>
-  )
-}
-
-interface LineAccountCardProps {
-  lineLinked: boolean
-  lineLinking: boolean
-  lineError: string | null
-  onLink: () => void
-  onUnlink: () => void
-}
-
-function LineAccountCard({
-  lineLinked,
-  lineLinking,
-  lineError,
-  onLink,
-  onUnlink,
-}: Readonly<LineAccountCardProps>) {
-  const { t } = useTranslation('member')
-  return (
-    <Card as="article" variant="compact" className="p-6">
-      <header className="mb-4 border-b border-border-default pb-4">
-        <CardHeader
-          icon={
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <LineIcon className="h-5 w-5 fill-current" />
-            </div>
-          }
-          actions={
-            lineLinked ? (
-              <Badge tone="success" size="sm" className="hidden sm:inline-flex">
-                {t('profile.lineLinkedBadge')}
-              </Badge>
-            ) : undefined
-          }
-        >
-          <CardTitle size="md">{t('profile.sectionLine')}</CardTitle>
-          <CardDescription>
-            {lineLinked ? t('profile.lineLinkedDesc') : t('profile.lineNotLinked')}
-          </CardDescription>
-        </CardHeader>
-      </header>
-
-      <CardContent className="p-0">
-        {lineError && <Alert tone="danger" description={lineError} className="mb-4" />}
-
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm text-fg-secondary">
-            {lineLinked ? (
-              <span className="flex items-center gap-1.5 font-medium text-primary">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                {t('profile.lineLinkedBadge')}
-              </span>
-            ) : (
-              <span className="text-fg-muted">{t('profile.lineNotLinked')}</span>
-            )}
-          </div>
-
-          {lineLinked ? (
-            <Button
-              variant="outline-white"
-              size="compact"
-              type="button"
-              loading={lineLinking}
-              loadingText={t('profile.processing')}
-              onClick={onUnlink}
-            >
-              {t('profile.buttonUnlinkLine')}
-            </Button>
-          ) : (
-            <Button
-              variant="primary"
-              size="compact"
-              type="button"
-              loading={lineLinking}
-              loadingText={t('profile.processing')}
-              onClick={onLink}
-              leftIcon={<LineIcon className="h-4 w-4 fill-current" />}
-            >
-              {t('profile.buttonLinkLine')}
-            </Button>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
+import { isSyntheticLineEmail } from './profile/profile-utils'
+import { PersonalInfoCard } from './profile/PersonalInfoCard'
+import { PasswordChangeCard } from './profile/PasswordChangeCard'
+import { LineAccountCard } from './profile/LineAccountCard'
+import { AccountManagementCard } from './profile/AccountManagementCard'
 
 export default function MemberProfilePage() {
   const { t } = useTranslation('member')
@@ -256,9 +79,9 @@ export default function MemberProfilePage() {
     authService
       .me()
       .then((me) => {
-        setLineLinked(!!me.lineLinked)
+        setLineLinked(Boolean(me.lineLinked))
       })
-      .catch(() => { })
+      .catch(() => {})
   }, [])
 
   function startEdit() {
@@ -428,253 +251,59 @@ export default function MemberProfilePage() {
         description={t('profile.description')}
       />
 
-      <main className="grid gap-6 xl:grid-cols-2">
+      <Box as="main">
+        <Grid cols={1} gap={6} className="xl:grid-cols-2">
           {/* Card 1: Thông tin cá nhân */}
-          <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-            <header className="mb-6 border-b border-border-default pb-5">
-              <CardHeader
-                responsive={false}
-                icon={
-                  <Avatar
-                    src={memberAvatarSrc}
-                    name={displayName}
-                    size="lg"
-                    shape="rounded"
-                    tone="accent"
-                    border
-                  />
-                }
-                actions={
-                  !isEditing && (
-                    <Button
-                      variant="outline-white"
-                      size="compact"
-                      type="button"
-                      responsiveIconOnly
-                      className="shrink-0 max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:p-0"
-                      onClick={startEdit}
-                      leftIcon={<Edit3 size={15} />}
-                      aria-label={t('profile.buttonEdit')}
-                      title={t('profile.buttonEdit')}
-                    >
-                      {t('profile.buttonEdit')}
-                    </Button>
-                  )
-                }
-              >
-                <CardTitle size="md" truncate title={displayName}>
-                  {displayName}
-                </CardTitle>
-                <div className="pt-0.5">
-                  <Badge tone="neutral" size="sm" className="font-mono">
-                    {memberCodeText}
-                  </Badge>
-                </div>
-              </CardHeader>
-            </header>
+          <PersonalInfoCard
+            profile={profile}
+            displayName={displayName}
+            memberCodeText={memberCodeText}
+            memberAvatarSrc={memberAvatarSrc}
+            rawEmail={rawEmail}
+            isLineAccount={isLineAccount}
+            isEditing={isEditing}
+            editFullName={editFullName}
+            setEditFullName={setEditFullName}
+            editDateOfBirth={editDateOfBirth}
+            setEditDateOfBirth={setEditDateOfBirth}
+            editPhone={editPhone}
+            setEditPhone={setEditPhone}
+            editAddress={editAddress}
+            setEditAddress={setEditAddress}
+            profileSaving={profileSaving}
+            onStartEdit={startEdit}
+            onCancelEdit={cancelEdit}
+            onSaveProfile={handleSaveProfile}
+          />
 
-            <CardContent className="space-y-1 p-0">
-              {isEditing ? (
-                <div className="border-b border-border-default py-3">
-                  <FormField label={t('profile.fieldName')} required>
-                    <Input
-                      type="text"
-                      value={editFullName}
-                      onChange={(e) => setEditFullName(e.target.value)}
-                      placeholder="Nhập họ và tên"
-                      className="mt-1"
-                    />
-                  </FormField>
-                </div>
-              ) : (
-                <ProfileInfoRow label={t('profile.fieldName')} value={displayName} />
-              )}
+          {/* Card 2: Đổi mật khẩu */}
+          <PasswordChangeCard
+            currentPassword={currentPassword}
+            setCurrentPassword={setCurrentPassword}
+            newPassword={newPassword}
+            setNewPassword={setNewPassword}
+            confirmPassword={confirmPassword}
+            setConfirmPassword={setConfirmPassword}
+            saving={saving}
+            onSubmit={changePassword}
+          />
 
-              <ProfileInfoRow
-                label={t('profile.fieldMemberId')}
-                value={<span className="font-mono text-fg-primary">{memberCodeText}</span>}
-              />
-              <ProfileInfoRow
-                label={t('profile.fieldEmail')}
-                value={
-                  isLineAccount ? (
-                    <Badge tone="success" size="sm">
-                      <LineIcon className="mr-1 inline h-3.5 w-3.5 fill-current" />
-                      <span>{t('profile.lineLinkedBadge')}</span>
-                    </Badge>
-                  ) : (
-                    rawEmail || '--'
-                  )
-                }
-              />
+          {/* Card 3: LINE Account Link */}
+          <LineAccountCard
+            lineLinked={lineLinked}
+            lineLinking={lineLinking}
+            lineError={lineError}
+            onLink={handleLinkLine}
+            onUnlink={handleUnlinkLine}
+          />
 
-              {isEditing ? (
-                <div className="border-b border-border-default py-3">
-                  <FormField label={t('profile.fieldPhone')}>
-                    <Input
-                      type="tel"
-                      value={editPhone}
-                      onChange={(e) => setEditPhone(e.target.value)}
-                      placeholder="0901234567"
-                      className="mt-1"
-                    />
-                  </FormField>
-                </div>
-              ) : (
-                <ProfileInfoRow
-                  label={t('profile.fieldPhone')}
-                  value={profile?.phone ?? t('profile.notUpdated')}
-                />
-              )}
+          {/* Card 4: Giao diện & Hiển thị */}
+          <ProfileAppearanceCard className="flex flex-col justify-between p-6" />
 
-              {isEditing ? (
-                <div className="border-b border-border-default py-3">
-                  <FormField label={t('profile.fieldBirthday')}>
-                    <DatePickerInput
-                      value={editDateOfBirth}
-                      max={new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })}
-                      onChange={(value) => setEditDateOfBirth(value)}
-                      className="mt-1"
-                    />
-                  </FormField>
-                </div>
-              ) : (
-                <ProfileInfoRow
-                  label={t('profile.fieldBirthday')}
-                  value={
-                    profile?.dateOfBirth ? formatDate(profile.dateOfBirth) : t('profile.notUpdated')
-                  }
-                />
-              )}
-
-              {isEditing ? (
-                <div className="border-b border-border-default py-3">
-                  <FormField label={t('profile.fieldAddress')}>
-                    <Input
-                      type="text"
-                      value={editAddress}
-                      onChange={(e) => setEditAddress(e.target.value)}
-                      placeholder="Số nhà, đường, quận, thành phố"
-                      className="mt-1"
-                    />
-                  </FormField>
-                </div>
-              ) : (
-                <ProfileInfoRow
-                  label={t('profile.fieldAddress')}
-                  value={profile?.address ?? t('profile.notUpdated')}
-                />
-              )}
-
-              <ProfileInfoRow
-                label={t('profile.fieldTrainer')}
-                value={
-                  profile?.trainerName ? (
-                    <Button
-                      variant="outline-white"
-                      size="xs"
-                      type="button"
-                      className="group inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1 text-xs font-semibold text-fg-primary hover:border-action-accent/50 hover:bg-action-primary/10 hover:text-action-accent transition-all"
-                      onClick={() => navigate('/member/choose-trainer')}
-                      title={t('profile.buttonChangePt')}
-                    >
-                      <UserCheck size={13} className="text-action-accent shrink-0" />
-                      <span className="truncate max-w-[160px] sm:max-w-[200px] font-medium">{profile.trainerName}</span>
-                      <ChevronRight size={13} className="text-fg-muted group-hover:text-action-accent group-hover:translate-x-0.5 transition-all shrink-0" />
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="outline-white"
-                      size="xs"
-                      type="button"
-                      className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-border-default text-xs text-fg-muted hover:border-action-accent/50 hover:text-action-accent transition-all"
-                      onClick={() => navigate('/member/choose-trainer')}
-                    >
-                      <span>+ {t('profile.buttonChoosePt')}</span>
-                    </Button>
-                  )
-                }
-              />
-            </CardContent>
-
-            {isEditing && (
-              <CardFooter className="mt-6 flex gap-3 border-t border-border-default p-0 pt-4">
-                <Button
-                  variant="outline-white"
-                  type="button"
-                  className="flex-1"
-                  onClick={cancelEdit}
-                  disabled={profileSaving}
-                  leftIcon={<X size={15} />}
-                >
-                  {t('profile.buttonCancel')}
-                </Button>
-                <Button
-                  variant="primary"
-                  type="button"
-                  className="flex-1"
-                  onClick={handleSaveProfile}
-                  loading={profileSaving}
-                  leftIcon={<Save size={15} />}
-                >
-                  {t('profile.buttonSave')}
-                </Button>
-              </CardFooter>
-            )}
-          </Card>
-
-        {/* Card 2: Đổi mật khẩu */}
-        <PasswordChangeCard
-          currentPassword={currentPassword}
-          setCurrentPassword={setCurrentPassword}
-          newPassword={newPassword}
-          setNewPassword={setNewPassword}
-          confirmPassword={confirmPassword}
-          setConfirmPassword={setConfirmPassword}
-          saving={saving}
-          onSubmit={changePassword}
-        />
-
-        {/* Card 3: LINE Account Link */}
-        <LineAccountCard
-          lineLinked={lineLinked}
-          lineLinking={lineLinking}
-          lineError={lineError}
-          onLink={handleLinkLine}
-          onUnlink={handleUnlinkLine}
-        />
-
-        {/* Card 4: Giao diện & Hiển thị */}
-        <ProfileAppearanceCard className="flex flex-col justify-between p-6" />
-
-        {/* Card 5: Quản lý tài khoản & Đăng xuất */}
-          <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-            <header className="mb-4 border-b border-border-default pb-4">
-              <CardHeader
-                icon={
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-status-danger-subtle text-status-danger-fg">
-                    <UserRound size={20} />
-                  </div>
-                }
-              >
-                <CardTitle size="md">{t('profile.sectionAccount')}</CardTitle>
-                <CardDescription>{t('profile.logoutDescription')}</CardDescription>
-              </CardHeader>
-            </header>
-
-            <CardContent className="p-0 pt-2">
-              <Button
-                variant="danger"
-                type="button"
-                className="w-full sm:w-auto"
-                onClick={() => setLogoutConfirmOpen(true)}
-                leftIcon={<LogOut size={16} />}
-              >
-                {t('profile.buttonLogout')}
-              </Button>
-            </CardContent>
-          </Card>
-        </main>
+          {/* Card 5: Quản lý tài khoản & Đăng xuất */}
+          <AccountManagementCard onLogoutClick={() => setLogoutConfirmOpen(true)} />
+        </Grid>
+      </Box>
 
       {/* Modal xác nhận đăng xuất */}
       <ConfirmDialog

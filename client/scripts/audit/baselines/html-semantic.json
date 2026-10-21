@@ -82,21 +82,6 @@
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/member/chat/MemberChatPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 36
-  },
-  "src/pages/member/ChooseTrainerPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 20
-  },
-  "src/pages/member/components/TrainerReviewsModal.tsx": {
-    "NO_NONSEMANTIC_TAGS": 30
-  },
-  "src/pages/member/DashboardPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 44
-  },
-  "src/pages/member/ProfilePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 17
-  },
   "src/pages/member/subscription/ActiveSubscriptionDetails.tsx": {
     "NO_NONSEMANTIC_TAGS": 24
   },

@@ -1,30 +1,27 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Star, Clock, Award, Eye } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { memberService, type TrainerSummary } from '@/services/member.service'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query-keys'
 import { useAvailableTrainersQuery } from '@/hooks/queries/useAvailableTrainersQuery'
 import {
   Alert,
-  Avatar,
-  Badge,
+  Box,
   Button,
-  Card,
   EmptyState,
+  Grid,
   Page,
   PageEmptyState,
   PageErrorState,
   PageHeader,
   PageSkeleton,
-  SearchInput,
-  Select,
+  VStack,
 } from '@/components/ui'
-import { localizeSpecialty, localizeTag } from '@/pages/member/feedback/feedback-i18n'
 import TrainerReviewsModal from './components/TrainerReviewsModal'
-
-type SortOption = 'ratingDesc' | 'reviewsDesc' | 'nameAsc'
+import { ChooseTrainerCard } from './choose-trainer/choose-trainer-card'
+import { ChooseTrainerToolbar, type SortOption } from './choose-trainer/choose-trainer-toolbar'
 
 export default function ChooseTrainerPage() {
   const { t, i18n } = useTranslation('member')
@@ -111,187 +108,57 @@ export default function ChooseTrainerPage() {
       )
     }
     return (
-      <section className="flex flex-col gap-5">
-          {/* Toolbar: Search and Sort */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-surface-card border border-border-default">
-            <div className="flex-1 min-w-[240px]">
-              <SearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder={t('chooseTrainer.searchPlaceholder')}
-                aria-label={t('chooseTrainer.searchPlaceholder')}
-                size="md"
-              />
-            </div>
-            <div className="w-full sm:w-56">
-              <Select
-                value={sortBy}
-                onValueChange={(v) => setSortBy(v as SortOption)}
-                ariaLabel={t('chooseTrainer.sortLabel')}
-                options={[
-                  { value: 'ratingDesc', label: t('chooseTrainer.sortOptions.ratingDesc') },
-                  { value: 'reviewsDesc', label: t('chooseTrainer.sortOptions.reviewsDesc') },
-                  { value: 'nameAsc', label: t('chooseTrainer.sortOptions.nameAsc') },
-                ]}
-              />
-            </div>
-          </div>
+      <VStack as="section" gap={5}>
+        <ChooseTrainerToolbar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+        />
 
-          {filteredTrainers.length === 0 ? (
-            <div className="py-12">
-              <EmptyState
-                title={t('chooseTrainer.noSearchResults')}
-                description={t('chooseTrainer.noSearchResultsDesc')}
-              />
-            </div>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredTrainers.map((trainer) => {
-                const isSelected = selected === trainer.staffId
-                const hasRating =
-                  trainer.ratingAverage != null && trainer.ratingAverage > 0
-
-                return (
-                  <Card
-                    as="article"
-                    key={trainer.staffId}
-                    onClick={() => setSelected(trainer.staffId)}
-                    variant="interactive"
-                    className={`p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all duration-200 ${
-                      isSelected
-                        ? 'ring-2 ring-action-accent shadow-glow border-action-accent/50'
-                        : 'hover:bg-surface-elevated'
-                    }`}
-                  >
-                    <div className="flex flex-col items-center text-center gap-3">
-                      <Avatar
-                        name={trainer.fullName}
-                        size="lg"
-                        shape="circle"
-                        tone="accent"
-                      />
-
-                      <div className="space-y-1">
-                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <h3 className="text-sm font-bold text-fg-primary tracking-wide">
-                            {trainer.fullName}
-                          </h3>
-                          {isSelected && (
-                            <Badge tone="success" size="xs">
-                              {t('chooseTrainer.selectedBadge')}
-                            </Badge>
-                          )}
-                        </div>
-
-                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <Badge tone="neutral" size="xs">
-                            {t(
-                              'chooseTrainer.positionLabel.' + trainer.position,
-                              trainer.position
-                            )}
-                          </Badge>
-                          {trainer.experienceYears && trainer.experienceYears > 0 ? (
-                            <span className="text-[11px] text-fg-secondary flex items-center gap-0.5">
-                              <Clock size={11} />
-                              {t('chooseTrainer.experienceYears', {
-                                count: trainer.experienceYears,
-                              })}
-                            </span>
-                          ) : null}
-                        </div>
-
-                        {trainer.specialty && (
-                          <p className="text-xs text-action-accent font-medium flex items-center justify-center gap-1 pt-0.5">
-                            <Award size={12} />
-                            <span>{localizeSpecialty(trainer.specialty)}</span>
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Ratings summary block */}
-                      <div className="w-full pt-1 flex flex-col items-center gap-1.5">
-                        {hasRating ? (
-                          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-warning-subtle border border-status-warning-subtle text-status-warning-fg text-xs font-semibold">
-                            <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
-                            <span>{trainer.ratingAverage!.toFixed(1)}</span>
-                            <span className="text-fg-muted text-[11px] font-normal">
-                              (
-                              {t('chooseTrainer.reviewsCount', {
-                                count: trainer.totalReviews ?? 0,
-                              })}
-                              )
-                            </span>
-                          </div>
-                        ) : (
-                          <Badge tone="neutral" size="xs">
-                            {t('chooseTrainer.badgeNew')}
-                          </Badge>
-                        )}
-
-                        {/* Top tags */}
-                        {trainer.topTags && trainer.topTags.length > 0 && (
-                          <div className="flex flex-wrap justify-center gap-1 mt-1">
-                            {trainer.topTags.slice(0, 2).map((tg) => (
-                              <span
-                                key={tg}
-                                className="text-[10px] px-1.5 py-0.5 rounded-sm bg-surface-elevated text-fg-secondary border border-border-default"
-                              >
-                                #{localizeTag(tg)}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Card Actions */}
-                    <div className="pt-2 border-t border-border-default flex items-center justify-between gap-2">
-                      <Button
-                        variant="outline-white"
-                        size="xs"
-                        leftIcon={<Eye size={12} />}
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setReviewTrainer(trainer)
-                        }}
-                      >
-                        {t('chooseTrainer.buttonViewReviews')}
-                      </Button>
-
-                      <span className="text-[11px] font-medium text-fg-muted">
-                        {isSelected
-                          ? t('chooseTrainer.selectedBadge')
-                          : t('chooseTrainer.cardSelectHint')}
-                      </span>
-                    </div>
-                  </Card>
-                )
-              })}
-            </div>
-          )}
-
-          {submitError && (
-            <Alert
-              tone="danger"
-              description={submitError}
-              className="justify-center text-center"
+        {filteredTrainers.length === 0 ? (
+          <Box className="py-12">
+            <EmptyState
+              title={t('chooseTrainer.noSearchResults')}
+              description={t('chooseTrainer.noSearchResultsDesc')}
             />
-          )}
+          </Box>
+        ) : (
+          <Grid cols={1} gap={4} className="sm:grid-cols-2 lg:grid-cols-3">
+            {filteredTrainers.map((trainer) => (
+              <ChooseTrainerCard
+                key={trainer.staffId}
+                trainer={trainer}
+                isSelected={selected === trainer.staffId}
+                onSelect={setSelected}
+                onViewReviews={setReviewTrainer}
+              />
+            ))}
+          </Grid>
+        )}
 
-          <div className="flex justify-end pt-2">
-            <Button
-              variant="primary"
-              className="px-8"
-              disabled={!selected || submitting}
-              loading={submitting}
-              onClick={() => handleConfirm()}
-            >
-              {t('chooseTrainer.buttonChoose')}
-            </Button>
-          </div>
-        </section>
-      )
-    }
+        {submitError && (
+          <Alert
+            tone="danger"
+            description={submitError}
+            className="justify-center text-center"
+          />
+        )}
+
+        <Box className="flex justify-end pt-2">
+          <Button
+            variant="primary"
+            className="px-8"
+            disabled={!selected || submitting}
+            loading={submitting}
+            onClick={() => handleConfirm()}
+          >
+            {t('chooseTrainer.buttonChoose')}
+          </Button>
+        </Box>
+      </VStack>
+    )
+  }
 
   return (
     <Page>

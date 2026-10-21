@@ -111,13 +111,7 @@
   "src/pages/member/check-in/check-in-subcomponents.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
-  "src/pages/member/ChooseTrainerPage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1
-  },
-  "src/pages/member/DashboardPage.tsx": {
-    "NO_RAW_TAILWIND_PALETTE": 1
-  },
-  "src/pages/member/ProfilePage.tsx": {
+  "src/pages/member/choose-trainer/choose-trainer-toolbar.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/register/RegisterSuccessPage.tsx": {
