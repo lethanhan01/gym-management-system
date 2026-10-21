@@ -1,45 +1,23 @@
-import { useEffect, useState, type ChangeEvent } from 'react'
-import { DayPicker, type DropdownProps } from 'react-day-picker'
+import { useEffect, useState } from 'react'
+import { DayPicker } from 'react-day-picker'
 import { Popover } from 'radix-ui'
 import { Calendar } from 'lucide-react'
 import { format, parse, isValid, isAfter, isBefore } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
-import { Select } from '@/components/ui/Select'
 import { cn } from '@/lib/utils'
+import { Input } from './Input'
+import { Button } from './Button'
+import {
+  CalendarDropdown,
+  dayPickerClassNames,
+  isDayPickerDropdownTarget,
+  resolveCalendarFromDate,
+  resolveCalendarToDate,
+  resolveInitialMonth,
+  tryParseUserInput,
+} from './date-picker-utils'
 import 'react-day-picker/dist/style.css'
-
-const DEFAULT_FROM_YEAR = 1900
-const DEFAULT_FUTURE_YEARS = 20
-
-function CalendarDropdown({
-  children,
-  className,
-  name,
-  onChange,
-  style,
-  value,
-  'aria-label': ariaLabel,
-}: Readonly<DropdownProps>) {
-  function handleValueChange(nextValue: string) {
-    onChange?.({ target: { value: nextValue } } as ChangeEvent<HTMLSelectElement>)
-  }
-
-  return (
-    <div className={className} style={style}>
-      <Select
-        name={name}
-        ariaLabel={ariaLabel}
-        className="rogym-date-picker__select"
-        contentClassName="rogym-date-picker__select-content"
-        value={String(value ?? '')}
-        onValueChange={handleValueChange}
-      >
-        {children}
-      </Select>
-    </div>
-  )
-}
 
 export interface DatePickerInputProps {
   value: string
@@ -55,61 +33,6 @@ export interface DatePickerInputProps {
   className?: string
   error?: boolean | string
   defaultMonth?: Date
-}
-
-const PARSE_FORMATS = [
-  'yyyy-MM-dd',
-  'yyyy/MM/dd',
-  'dd/MM/yyyy',
-  'd/M/yyyy',
-  'dd-MM-yyyy',
-  'd-M-yyyy',
-  'dd.MM.yyyy',
-  'ddMMyyyy',
-  'yyyyMMdd',
-  'dd/MM/yy',
-]
-
-function tryParseUserInput(text: string): Date | null {
-  const trimmed = text.trim()
-  if (!trimmed) return null
-  for (const fmt of PARSE_FORMATS) {
-    const d = parse(trimmed, fmt, new Date())
-    if (isValid(d) && d.getFullYear() >= 1900 && d.getFullYear() <= 2100) {
-      return d
-    }
-  }
-  return null
-}
-
-function resolveCalendarFromDate(fromDate?: Date, fromYear?: number): Date {
-  if (fromDate) return fromDate
-  return new Date(fromYear ?? DEFAULT_FROM_YEAR, 0, 1)
-}
-
-function resolveCalendarToDate(
-  toDate?: Date,
-  toYear?: number,
-  fromDate?: Date,
-  currentYear = new Date().getFullYear()
-): Date {
-  if (toDate) return toDate
-  if (toYear) return new Date(toYear, 11, 31)
-  const baseYear = fromDate
-    ? Math.max(currentYear + DEFAULT_FUTURE_YEARS, fromDate.getFullYear() + DEFAULT_FUTURE_YEARS)
-    : currentYear + DEFAULT_FUTURE_YEARS
-  return new Date(baseYear, 11, 31)
-}
-
-function resolveInitialMonth(
-  validSelected?: Date,
-  defaultMonth?: Date,
-  toDate?: Date
-): Date | undefined {
-  if (validSelected) return validSelected
-  if (defaultMonth) return defaultMonth
-  if (toDate && isBefore(toDate, new Date())) return toDate
-  return undefined
 }
 
 export function DatePickerInput({
@@ -170,8 +93,7 @@ export function DatePickerInput({
 
     const parsed = tryParseUserInput(text)
     if (parsed) {
-      if (isBefore(parsed, calendarFromDate)) return
-      if (isAfter(parsed, calendarToDate)) return
+      if (isBefore(parsed, calendarFromDate) || isAfter(parsed, calendarToDate)) return
       onChange(format(parsed, 'yyyy-MM-dd'))
     }
   }
@@ -205,34 +127,32 @@ export function DatePickerInput({
     <Popover.Root open={open} onOpenChange={disabled ? undefined : setOpen}>
       <Popover.Anchor asChild>
         <div className={cn('relative', className)}>
-          <input
+          <Input
             type="text"
             disabled={disabled}
             required={required}
             aria-label={ariaLabel}
-            aria-invalid={!!error}
+            error={error}
             value={displayText}
             onChange={handleTextChange}
             onFocus={handleFocus}
             onClick={() => setOpen(true)}
             onBlur={handleBlur}
             placeholder={placeholder}
-            className={cn(
-              'rogym-input pr-10',
-              !displayText && 'placeholder:text-fg-disabled',
-              error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border'
-            )}
+            className={cn('pr-10', !displayText && 'placeholder:text-fg-disabled')}
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             tabIndex={-1}
             disabled={disabled}
             onClick={() => setOpen(!open)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg-primary transition-colors"
-            aria-label={t('datePicker.open')}
+            className="absolute right-0 top-0 bottom-0 px-3 flex items-center justify-center min-w-[44px] min-h-[44px] h-full text-fg-muted hover:text-fg-primary transition-colors disabled:cursor-not-allowed disabled:opacity-50 bg-transparent hover:bg-transparent"
+            aria-label={t('datePicker.open', 'Mở lịch')}
           >
             <Calendar size={16} className="shrink-0" />
-          </button>
+          </Button>
         </div>
       </Popover.Anchor>
       <Popover.Portal>
@@ -241,22 +161,12 @@ export function DatePickerInput({
           sideOffset={6}
           className="rogym-date-picker__popover rogym-date-picker__popover--compact"
           onPointerDownOutside={(e) => {
-            const target = e.target as HTMLElement | null
-            if (
-              target?.closest?.('.rogym-date-picker__select-content') ||
-              target?.closest?.('[data-radix-select-content]') ||
-              target?.closest?.('[data-radix-popper-content-wrapper]')
-            ) {
+            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
               e.preventDefault()
             }
           }}
           onInteractOutside={(e) => {
-            const target = e.target as HTMLElement | null
-            if (
-              target?.closest?.('.rogym-date-picker__select-content') ||
-              target?.closest?.('[data-radix-select-content]') ||
-              target?.closest?.('[data-radix-popper-content-wrapper]')
-            ) {
+            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
               e.preventDefault()
             }
           }}
@@ -272,36 +182,7 @@ export function DatePickerInput({
             captionLayout="dropdown"
             components={{ Dropdown: CalendarDropdown }}
             showOutsideDays
-            classNames={{
-              root: 'rdp rogym-date-picker',
-              months: 'flex flex-col',
-              month: 'space-y-1',
-              caption: 'rogym-date-picker__caption',
-              caption_dropdowns: 'rogym-date-picker__caption-dropdowns',
-              caption_label: 'rogym-date-picker__caption-label',
-              dropdown_month: 'rogym-date-picker__dropdown is-month',
-              dropdown_year: 'rogym-date-picker__dropdown is-year',
-              table: 'w-full border-collapse',
-              head_row: 'flex',
-              head_cell: 'text-fg-muted w-8 text-center text-xs font-normal pb-0.5',
-              row: 'flex w-full mt-0.5',
-              cell: 'h-8 w-8 text-center text-sm relative',
-              day: cn(
-                'h-8 w-8 p-0 font-normal rounded-lg',
-                'text-fg-secondary',
-                'hover:bg-action-primary hover:text-action-primary-fg',
-                'transition-colors'
-              ),
-              day_selected: cn(
-                'bg-action-primary text-action-primary-fg',
-                'font-semibold',
-                'hover:bg-action-primary-hover'
-              ),
-              day_today: 'border border-action-accent text-accent font-semibold',
-              day_outside: 'text-white/20',
-              day_disabled: 'text-white/15 cursor-not-allowed',
-              day_hidden: 'invisible',
-            }}
+            classNames={dayPickerClassNames}
           />
         </Popover.Content>
       </Popover.Portal>

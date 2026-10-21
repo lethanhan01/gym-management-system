@@ -23,7 +23,7 @@ import pt1 from '@/assets/trainer1.jpg'
 import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import { Button, ButtonLink, ButtonAnchor, Badge } from '@/components/ui'
+import { Button, ButtonLink, ButtonAnchor, Badge, Image } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
 type TrainingCardProps = {
@@ -75,15 +75,15 @@ const HeroSection = memo(function HeroSection() {
   return (
     <section className="relative w-full min-h-screen flex items-center overflow-hidden">
       <div className="absolute inset-0">
-        <img
+        <Image
           src={heroImage}
           alt=""
           width={1920}
           height={1080}
-          fetchPriority="high"
           loading="eager"
-          decoding="async"
-          className="absolute w-full h-full object-cover object-center brightness-[0.4] saturate-[0.75]"
+          fit="cover"
+          className="w-full h-full object-center brightness-[0.4] saturate-[0.75]"
+          containerClassName="absolute inset-0"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-surface-base/70 to-transparent" />
       </div>
@@ -162,15 +162,15 @@ const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, width, 
   const { t } = useTranslation('home')
   return (
     <div className="group relative rounded-[40px] overflow-hidden cursor-pointer h-[500px] border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
-      <img
+      <Image
         src={img}
         alt={title}
         width={width}
         height={height}
         loading="lazy"
-        decoding="async"
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="absolute inset-0 w-full h-full object-cover brightness-50 saturate-[0.7] transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
+        fit="cover"
+        className="w-full h-full brightness-50 saturate-[0.7] transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
+        containerClassName="absolute inset-0"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-surface-base/95 via-surface-base/35 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -269,15 +269,15 @@ const CoachCard = memo(function CoachCard({ img, name, role, bio, width, height 
     <div className="group relative cursor-pointer pb-20 sm:pb-24">
       <div className="rounded-[40px] aspect-4/5 border border-line-subtle overflow-hidden relative shadow-glass transition-all duration-300 group-hover:border-action-accent group-hover:shadow-card group-focus-within:border-action-accent group-focus-within:shadow-card">
         <div className="absolute inset-0 rounded-[40px] bg-action-primary-soft mix-blend-saturation" />
-        <img
+        <Image
           src={img}
           alt={name}
           width={width}
           height={height}
           loading="lazy"
-          decoding="async"
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="w-full h-full object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
+          fit="cover"
+          className="w-full h-full transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 group-focus-within:scale-105"
+          containerClassName="w-full h-full"
         />
         <div className="absolute inset-0 rounded-[40px] bg-gradient-to-t from-action-primary-soft to-transparent opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100" />
       </div>

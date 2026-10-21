@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { Image } from '@/components/ui/Image'
 import { ChatImageModal } from './ChatImageModal'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
@@ -333,11 +334,13 @@ export function ChatWindow({
                           className="relative overflow-hidden rounded-xl cursor-pointer group/img max-h-[300px] border border-white/10 w-full text-left block"
                           onClick={() => setSelectedImage(msg.attachmentUrl)}
                         >
-                          <img
+                          <Image
                             src={msg.attachmentUrl}
                             alt="Đính kèm"
-                            className="w-full h-auto object-cover rounded-xl transition-transform duration-200 group-hover/img:scale-105"
-                            loading="lazy"
+                            fit="cover"
+                            radius="xl"
+                            className="w-full h-auto transition-transform duration-200 group-hover/img:scale-105"
+                            containerClassName="w-full"
                           />
                           <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium">
                             {t('viewImage', 'Xem ảnh')}

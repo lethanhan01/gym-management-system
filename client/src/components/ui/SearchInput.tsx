@@ -1,19 +1,142 @@
 import {
   forwardRef,
+  type InputHTMLAttributes,
   type ReactNode,
   startTransition,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
-  useState,
 } from 'react'
 import { Search, X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
+import { useFormField } from './form-field-context'
+import { Button } from './Button'
 import type { InputSize } from './Input'
-import { normalizeInputSize } from './input-utils'
+import {
+  type SearchInputSize,
+  searchContainerVariants,
+  searchFieldVariants,
+  SEARCH_ICON_SIZES,
+  CLEAR_ICON_SIZES,
+  SearchInputContext,
+  useSearchInputContext,
+  normalizeSearchInputSize,
+  resolveSearchAriaLabel,
+} from './search-input-utils'
 
-export interface SearchInputProps {
+export type { SearchInputSize } from './search-input-utils'
+
+// ─── SearchInput.Icon (top-level sub-component) ──────────────────────────────
+
+export const SearchIcon = ({ className }: Readonly<{ className?: string }>) => {
+  const ctx = useSearchInputContext()
+  const size = ctx?.effectiveSize ?? 'md'
+
+  return (
+    <Search
+      size={SEARCH_ICON_SIZES[size]}
+      className={cn('pointer-events-none absolute left-3.5 text-fg-muted shrink-0', className)}
+      aria-hidden="true"
+    />
+  )
+}
+SearchIcon.displayName = 'SearchInput.Icon'
+
+// ─── SearchInput.ClearButton (top-level sub-component) ───────────────────────
+
+export const SearchClearButton = ({
+  className,
+  'aria-label': ariaLabel = 'Xóa tìm kiếm',
+}: Readonly<{ className?: string; 'aria-label'?: string }>) => {
+  const ctx = useSearchInputContext()
+  const size = ctx?.effectiveSize ?? 'md'
+
+  if (!ctx?.value || ctx.loading) return null
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      tabIndex={-1}
+      onClick={ctx.onClear}
+      disabled={ctx.disabled}
+      aria-label={ariaLabel}
+      className={cn(
+        'relative flex items-center justify-center p-1.5 text-fg-muted hover:text-fg-primary cursor-pointer shrink-0 rounded-lg transition-colors bg-transparent hover:bg-transparent h-auto min-h-0 min-w-0',
+        "after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2",
+        'after:min-h-[44px] after:min-w-[44px] after:w-full after:h-full sm:after:hidden',
+        'absolute right-2.5 z-10 touch-manipulation active:scale-95',
+        className
+      )}
+    >
+      <X size={CLEAR_ICON_SIZES[size]} />
+    </Button>
+  )
+}
+SearchClearButton.displayName = 'SearchInput.ClearButton'
+
+// ─── SearchInput.Spinner (top-level sub-component) ───────────────────────────
+
+export const SearchSpinner = ({ className }: Readonly<{ className?: string }>) => {
+  const ctx = useSearchInputContext()
+  if (!ctx?.loading) return null
+
+  return (
+    <div
+      className={cn(
+        'pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-muted shrink-0',
+        className
+      )}
+      aria-hidden="true"
+    >
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+    </div>
+  )
+}
+SearchSpinner.displayName = 'SearchInput.Spinner'
+
+// ─── SearchInput.Field (top-level sub-component) ─────────────────────────────
+
+export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  className?: string
+}
+
+export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
+  ({ className, placeholder = 'Tìm kiếm...', 'aria-label': ariaLabel, onChange: propOnChange, ...props }, ref) => {
+    const ctx = useSearchInputContext()
+    const formField = useFormField()
+    const size = ctx?.effectiveSize ?? 'md'
+    const resolvedAriaLabel = resolveSearchAriaLabel(ariaLabel, placeholder)
+
+    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+      propOnChange?.(e)
+      ctx?.onChange(e.target.value)
+    }
+
+    return (
+      <input
+        ref={ref ?? (ctx?.inputRef as React.RefObject<HTMLInputElement>)}
+        type="search"
+        disabled={ctx?.disabled}
+        value={ctx?.value ?? ''}
+        id={formField?.id}
+        onChange={handleChange}
+        aria-label={resolvedAriaLabel}
+        placeholder={placeholder}
+        className={cn(searchFieldVariants({ size, hasError: ctx?.hasError }), className)}
+        {...props}
+      />
+    )
+  }
+)
+SearchField.displayName = 'SearchInput.Field'
+
+// ─── SearchInput Root Component ──────────────────────────────────────────────
+
+export interface SearchInputProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'size'> {
   value: string
   onChange: (value: string) => void
   onSearch?: (value: string) => void
@@ -21,33 +144,23 @@ export interface SearchInputProps {
   debounceMs?: number
   loading?: boolean
   inputSize?: InputSize
-  size?: InputSize
+  size?: SearchInputSize | InputSize
   fullWidth?: boolean
   mobileFull?: boolean
   disabled?: boolean
   autoFocus?: boolean
   className?: string
+  error?: boolean | string
   'aria-label'?: string
+  children?: ReactNode
 }
 
-type NormalizedSize = 'sm' | 'md' | 'lg'
-
-const SEARCH_ICON_SIZE: Record<NormalizedSize, number> = {
-  sm: 14,
-  md: 16,
-  lg: 18,
-}
-
-const CLEAR_ICON_SIZE: Record<NormalizedSize, number> = {
-  sm: 13,
-  md: 15,
-  lg: 15,
-}
-
-const SIZE_CLASSES: Record<NormalizedSize, string> = {
-  sm: 'min-h-[38px] py-1.5 pl-8.5 pr-8 text-xs',
-  md: 'min-h-[44px] py-2.5 pl-10 pr-9 text-sm',
-  lg: 'min-h-[50px] py-3.5 pl-11 pr-10 text-base',
+interface SearchInputComponent
+  extends React.ForwardRefExoticComponent<SearchInputProps & React.RefAttributes<HTMLInputElement>> {
+  Icon: typeof SearchIcon
+  ClearButton: typeof SearchClearButton
+  Spinner: typeof SearchSpinner
+  Field: typeof SearchField
 }
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
@@ -56,143 +169,141 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       value,
       onChange,
       onSearch,
-      placeholder,
+      placeholder = 'Tìm kiếm...',
       debounceMs = 300,
       loading = false,
-      inputSize = 'md',
+      inputSize,
       size,
       fullWidth = true,
       mobileFull,
       disabled,
       autoFocus,
       className,
-      'aria-label': ariaLabel,
+      error,
+      'aria-label': ariaLabelProp,
+      children,
+      ...props
     },
     ref
   ) => {
-    const { t } = useTranslation('common')
-    const effectivePlaceholder = placeholder ?? t('search.placeholder')
-    const effectiveAriaLabel = ariaLabel ?? t('button.search')
-    const [localValue, setLocalValue] = useState(value)
-    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const formField = useFormField()
     const inputRef = useRef<HTMLInputElement | null>(null)
-    const effectiveSize = normalizeInputSize(size ?? inputSize)
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+    const effectiveDisabled = Boolean(disabled || formField?.disabled)
+    const hasError = Boolean(error || formField?.error)
+    const effectiveSize = normalizeSearchInputSize(size ?? inputSize)
+    const resolvedAriaLabel = resolveSearchAriaLabel(ariaLabelProp, placeholder)
 
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement)
 
     useEffect(() => {
-      setLocalValue(value)
-    }, [value])
-
-    useEffect(() => {
-      if (autoFocus) {
+      if (autoFocus && !effectiveDisabled) {
         inputRef.current?.focus()
       }
-    }, [autoFocus])
+    }, [autoFocus, effectiveDisabled])
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const next = e.target.value
-      setLocalValue(next)
-      if (timerRef.current) clearTimeout(timerRef.current)
-      if (debounceMs <= 0) {
-        onChange(next)
-        startTransition(() => {
-          onSearch?.(next)
-        })
-        return
+    useEffect(() => {
+      return () => {
+        if (timerRef.current) clearTimeout(timerRef.current)
       }
-      timerRef.current = setTimeout(() => {
-        onChange(next)
-        startTransition(() => {
-          onSearch?.(next)
-        })
-      }, debounceMs)
-    }
+    }, [])
 
-    const handleClear = () => {
-      setLocalValue('')
-      if (timerRef.current) clearTimeout(timerRef.current)
-      onChange('')
+    function triggerSearch(term: string) {
       startTransition(() => {
-        onSearch?.('')
+        onSearch?.(term)
       })
     }
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+      const next = e.target.value
+      onChange(next)
+
+      if (timerRef.current) clearTimeout(timerRef.current)
+      if (debounceMs <= 0) {
+        triggerSearch(next)
+        return
+      }
+
+      timerRef.current = setTimeout(() => {
+        triggerSearch(next)
+      }, debounceMs)
+    }
+
+    function handleClear() {
+      if (timerRef.current) clearTimeout(timerRef.current)
+      onChange('')
+      triggerSearch('')
+      inputRef.current?.focus()
+    }
+
+    function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
       if (e.key === 'Enter') {
         if (timerRef.current) clearTimeout(timerRef.current)
-        onChange(localValue)
-        startTransition(() => {
-          onSearch?.(localValue)
-        })
-      } else if (e.key === 'Escape' && localValue) {
+        triggerSearch(value)
+      } else if (e.key === 'Escape' && value) {
         handleClear()
       }
     }
 
-    let trailingAdornment: ReactNode = null
-    if (loading) {
-      trailingAdornment = (
-        <div
-          className="pointer-events-none absolute right-3.5 flex items-center justify-center text-fg-muted shrink-0"
-          aria-hidden="true"
-        >
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-        </div>
-      )
-    } else if (localValue) {
-      trailingAdornment = (
-        <button
-          type="button"
-          tabIndex={-1}
-          onClick={handleClear}
-          disabled={disabled}
-          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted transition-colors hover:text-fg-primary focus:outline-hidden focus:ring-2 focus:ring-action-accent/50 touch-manipulation active:scale-95"
-          aria-label={t('search.clear')}
-        >
-          <X size={CLEAR_ICON_SIZE[effectiveSize]} />
-        </button>
+    const widthVariant = mobileFull ? 'mobile-full' : fullWidth ? 'full' : 'auto'
+
+    const contextValue = useMemo(
+      () => ({
+        value,
+        effectiveSize,
+        disabled: effectiveDisabled,
+        loading,
+        hasError,
+        onChange,
+        onClear: handleClear,
+        inputRef,
+      }),
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [value, effectiveSize, effectiveDisabled, loading, hasError]
+    )
+
+    // ── Compound API Mode ─────────────────────────────────────────────────────
+    if (children) {
+      return (
+        <SearchInputContext.Provider value={contextValue}>
+          <div className={cn(searchContainerVariants({ width: widthVariant }), className)}>
+            {children}
+          </div>
+        </SearchInputContext.Provider>
       )
     }
 
+    // ── Shorthand API Mode ────────────────────────────────────────────────────
     return (
-      <div
-        className={cn(
-          'relative flex items-center',
-          fullWidth && 'w-full',
-          mobileFull && 'w-full sm:w-auto',
-          !fullWidth && !mobileFull && 'w-full',
-          className
-        )}
-      >
-        <Search
-          size={SEARCH_ICON_SIZE[effectiveSize]}
-          className="pointer-events-none absolute left-3.5 text-fg-dim shrink-0"
-          aria-hidden="true"
-        />
+      <SearchInputContext.Provider value={contextValue}>
+        <div className={cn(searchContainerVariants({ width: widthVariant }), className)}>
+          <SearchIcon />
 
-        <input
-          ref={inputRef}
-          type="search"
-          disabled={disabled}
-          value={localValue}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
-          aria-label={effectiveAriaLabel}
-          placeholder={effectivePlaceholder}
-          className={cn(
-            'rogym-input block font-body transition-colors duration-200',
-            fullWidth && 'w-full',
-            mobileFull && 'w-full sm:w-auto',
-            !fullWidth && !mobileFull && 'w-full',
-            SIZE_CLASSES[effectiveSize],
-            disabled && 'cursor-not-allowed opacity-50'
-          )}
-        />
+          <input
+            {...props}
+            ref={inputRef}
+            type="search"
+            disabled={effectiveDisabled}
+            value={value}
+            id={formField?.id}
+            onChange={handleChange}
+            onKeyDown={handleKeyDown}
+            aria-label={resolvedAriaLabel}
+            placeholder={placeholder}
+            className={cn(searchFieldVariants({ size: effectiveSize, hasError }))}
+          />
 
-        {trailingAdornment}
-      </div>
+          <SearchSpinner />
+          <SearchClearButton />
+        </div>
+      </SearchInputContext.Provider>
     )
   }
-)
+) as SearchInputComponent
+
 SearchInput.displayName = 'SearchInput'
+SearchInput.Icon = SearchIcon
+SearchInput.ClearButton = SearchClearButton
+SearchInput.Spinner = SearchSpinner
+SearchInput.Field = SearchField

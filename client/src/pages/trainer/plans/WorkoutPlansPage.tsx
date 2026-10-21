@@ -250,11 +250,15 @@ export default function WorkoutPlansPage() {
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-secondary">
                 {t('plans.workout.fieldStatus', 'Trạng thái')}
               </p>
-              <Select value={draftStatus} onValueChange={setDraftStatus}>
-                <option value="">{t('plans.workout.allStatuses')}</option>
-                <option value="active">{t('plans.workout.statusActive')}</option>
-                <option value="archived">{t('plans.workout.statusArchived')}</option>
-              </Select>
+              <Select
+                value={draftStatus}
+                onValueChange={setDraftStatus}
+                options={[
+                  { value: '', label: t('plans.workout.allStatuses') },
+                  { value: 'active', label: t('plans.workout.statusActive') },
+                  { value: 'archived', label: t('plans.workout.statusArchived') },
+                ]}
+              />
             </div>
           </FilterDropdown>
         }

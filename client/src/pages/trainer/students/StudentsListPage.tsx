@@ -159,12 +159,13 @@ export default function StudentsListPage() {
               <Select
                 value={draftStatus}
                 onValueChange={setDraftStatus}
-              >
-                <option value="">{t('students.list.allStatuses')}</option>
-                <option value="active">{t('students.list.statusActive')}</option>
-                <option value="pending_verification">{t('students.list.statusPending')}</option>
-                <option value="locked">{t('students.list.statusLocked')}</option>
-              </Select>
+                options={[
+                  { value: '', label: t('students.list.allStatuses') },
+                  { value: 'active', label: t('students.list.statusActive') },
+                  { value: 'pending_verification', label: t('students.list.statusPending') },
+                  { value: 'locked', label: t('students.list.statusLocked') },
+                ]}
+              />
             </div>
           </FilterDropdown>
         }

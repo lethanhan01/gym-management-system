@@ -1,45 +1,23 @@
-import { useState, type ChangeEvent } from 'react'
-import { DayPicker, type DropdownProps } from 'react-day-picker'
+import { useState } from 'react'
+import { DayPicker } from 'react-day-picker'
 import { Popover } from 'radix-ui'
 import { Calendar, Clock3 } from 'lucide-react'
 import { format, parse, isValid } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
-import { Select } from '@/components/ui/Select'
 import { cn } from '@/lib/utils'
+import { Button } from './Button'
+import { Input } from './Input'
+import {
+  CalendarDropdown,
+  dayPickerClassNames,
+  inRange,
+  isDayPickerDropdownTarget,
+  pad,
+  resolveCalendarFromDate,
+  resolveCalendarToDate,
+} from './date-picker-utils'
 import 'react-day-picker/dist/style.css'
-
-const DEFAULT_FROM_YEAR = 1900
-const DEFAULT_FUTURE_YEARS = 20
-
-function CalendarDropdown({
-  children,
-  className,
-  name,
-  onChange,
-  style,
-  value,
-  'aria-label': ariaLabel,
-}: DropdownProps) {
-  function handleValueChange(nextValue: string) {
-    onChange?.({ target: { value: nextValue } } as ChangeEvent<HTMLSelectElement>)
-  }
-
-  return (
-    <div className={className} style={style}>
-      <Select
-        name={name}
-        ariaLabel={ariaLabel}
-        className="rogym-date-picker__select"
-        contentClassName="rogym-date-picker__select-content"
-        value={String(value ?? '')}
-        onValueChange={handleValueChange}
-      >
-        {children}
-      </Select>
-    </div>
-  )
-}
 
 export interface DateTimePickerInputProps {
   value: string // format: 'yyyy-MM-ddTHH:mm'
@@ -56,12 +34,36 @@ export interface DateTimePickerInputProps {
   error?: boolean | string
 }
 
-function pad(n: number): string {
-  return String(n).padStart(2, '0')
+function parseIsoDate(datePart?: string): Date | undefined {
+  if (!datePart) return undefined
+  const parsed = parse(datePart, 'yyyy-MM-dd', new Date())
+  return isValid(parsed) ? parsed : undefined
 }
 
-function inRange(value: number, min: number, max: number, fallback: number) {
-  return Number.isInteger(value) && value >= min && value <= max ? value : fallback
+function parseBoundDate(val?: string): Date | undefined {
+  if (!val) return undefined
+  const parsed = parse(val.slice(0, 10), 'yyyy-MM-dd', new Date())
+  return isValid(parsed) ? parsed : undefined
+}
+
+function parseTimePart(timePart?: string): { hour: number | undefined; minute: number | undefined } {
+  if (!timePart) return { hour: undefined, minute: undefined }
+  const [hStr, mStr] = timePart.split(':')
+  return {
+    hour: hStr ? Number.parseInt(hStr, 10) : undefined,
+    minute: mStr ? Number.parseInt(mStr, 10) : undefined,
+  }
+}
+
+function formatDisplayValue(
+  validDate?: Date,
+  hour?: number,
+  minute?: number
+): string {
+  if (!validDate) return ''
+  const dateStr = format(validDate, 'dd/MM/yyyy')
+  if (hour === undefined) return dateStr
+  return `${dateStr} ${pad(hour)}:${pad(minute ?? 0)}`
 }
 
 export function DateTimePickerInput({
@@ -79,40 +81,18 @@ export function DateTimePickerInput({
   error,
 }: Readonly<DateTimePickerInputProps>) {
   const { t, i18n } = useTranslation('common')
-  const effectivePlaceholder = placeholder ?? t('datePicker.placeholder')
+  const effectivePlaceholder = placeholder ?? t('datePicker.placeholder', 'DD/MM/YYYY HH:mm')
   const calendarLocale = i18n.language === 'ja' ? ja : vi
   const [open, setOpen] = useState(false)
 
-  const [datePart, timePart] = value ? value.split('T') : ['', '']
-  const parsedDate = datePart ? parse(datePart, 'yyyy-MM-dd', new Date()) : undefined
-  const validDate = parsedDate && isValid(parsedDate) ? parsedDate : undefined
+  const [datePart, timePart] = (value || '').split('T')
+  const validDate = parseIsoDate(datePart)
+  const { hour: selectedHour, minute: selectedMinute } = parseTimePart(timePart)
 
-  const [hStr, mStr] = timePart ? timePart.split(':') : ['', '']
-  const selectedHour = hStr ? Number.parseInt(hStr, 10) : undefined
-  const selectedMinute = mStr ? Number.parseInt(mStr, 10) : undefined
-
-  const parsedMin = min ? parse(min.slice(0, 10), 'yyyy-MM-dd', new Date()) : undefined
-  const parsedMax = max ? parse(max.slice(0, 10), 'yyyy-MM-dd', new Date()) : undefined
-  const fromDate = parsedMin && isValid(parsedMin) ? parsedMin : undefined
-  const toDate = parsedMax && isValid(parsedMax) ? parsedMax : undefined
-  const currentYear = new Date().getFullYear()
-  const calendarFromDate =
-    fromDate ??
-    (fromYear ? new Date(fromYear, 0, 1) : new Date(DEFAULT_FROM_YEAR, 0, 1))
-  const calendarToDate =
-    toDate ??
-    (toYear
-      ? new Date(toYear, 11, 31)
-      : new Date(
-          fromDate
-            ? Math.max(
-                currentYear + DEFAULT_FUTURE_YEARS,
-                fromDate.getFullYear() + DEFAULT_FUTURE_YEARS
-              )
-            : currentYear + DEFAULT_FUTURE_YEARS,
-          11,
-          31
-        ))
+  const fromDate = parseBoundDate(min)
+  const toDate = parseBoundDate(max)
+  const calendarFromDate = resolveCalendarFromDate(fromDate, fromYear)
+  const calendarToDate = resolveCalendarToDate(toDate, toYear, fromDate)
 
   function handleDateSelect(date: Date | undefined) {
     if (!date) return
@@ -134,21 +114,18 @@ export function DateTimePickerInput({
     onChange(`${d}T${pad(h)}:${pad(inRange(m, 0, 59, selectedMinute ?? 0))}`)
   }
 
-  const displayValue = validDate
-    ? selectedHour !== undefined
-      ? `${format(validDate, 'dd/MM/yyyy')} ${pad(selectedHour)}:${pad(selectedMinute ?? 0)}`
-      : format(validDate, 'dd/MM/yyyy')
-    : ''
+  const displayValue = formatDisplayValue(validDate, selectedHour, selectedMinute)
 
   return (
     <Popover.Root open={open} onOpenChange={disabled ? undefined : setOpen}>
       <Popover.Trigger asChild>
-        <button
+        <Button
           type="button"
+          variant="outline"
           disabled={disabled}
           aria-label={ariaLabel}
           className={cn(
-            'rogym-input flex items-center justify-between gap-2 text-left',
+            'flex items-center justify-between gap-2 text-left min-h-[44px] w-full font-normal',
             !displayValue && 'text-fg-disabled',
             error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border',
             className
@@ -156,7 +133,7 @@ export function DateTimePickerInput({
         >
           <span>{displayValue || effectivePlaceholder}</span>
           <Calendar size={16} className="shrink-0 text-fg-muted" />
-        </button>
+        </Button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -164,22 +141,12 @@ export function DateTimePickerInput({
           sideOffset={6}
           className="rogym-date-picker__popover"
           onPointerDownOutside={(e) => {
-            const target = e.target as HTMLElement | null
-            if (
-              target?.closest?.('.rogym-date-picker__select-content') ||
-              target?.closest?.('[data-radix-select-content]') ||
-              target?.closest?.('[data-radix-popper-content-wrapper]')
-            ) {
+            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
               e.preventDefault()
             }
           }}
           onInteractOutside={(e) => {
-            const target = e.target as HTMLElement | null
-            if (
-              target?.closest?.('.rogym-date-picker__select-content') ||
-              target?.closest?.('[data-radix-select-content]') ||
-              target?.closest?.('[data-radix-popper-content-wrapper]')
-            ) {
+            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
               e.preventDefault()
             }
           }}
@@ -194,44 +161,15 @@ export function DateTimePickerInput({
             captionLayout="dropdown"
             components={{ Dropdown: CalendarDropdown }}
             showOutsideDays
-            classNames={{
-              root: 'rdp rogym-date-picker',
-              months: 'flex flex-col',
-              month: 'space-y-1',
-              caption: 'rogym-date-picker__caption',
-              caption_dropdowns: 'rogym-date-picker__caption-dropdowns',
-              caption_label: 'rogym-date-picker__caption-label',
-              dropdown_month: 'rogym-date-picker__dropdown is-month',
-              dropdown_year: 'rogym-date-picker__dropdown is-year',
-              table: 'w-full border-collapse',
-              head_row: 'flex',
-              head_cell: 'text-fg-muted w-8 text-center text-xs font-normal pb-0.5',
-              row: 'flex w-full mt-0.5',
-              cell: 'h-8 w-8 text-center text-sm relative',
-              day: cn(
-                'h-8 w-8 p-0 font-normal rounded-lg',
-                'text-fg-secondary',
-                'hover:bg-action-primary hover:text-action-primary-fg',
-                'transition-colors'
-              ),
-              day_selected: cn(
-                'bg-action-primary text-action-primary-fg',
-                'font-semibold',
-                'hover:bg-action-primary-hover'
-              ),
-              day_today: 'border border-action-accent text-action-accent font-semibold',
-              day_outside: 'text-fg-disabled',
-              day_disabled: 'text-fg-disabled/60 cursor-not-allowed',
-              day_hidden: 'invisible',
-            }}
+            classNames={dayPickerClassNames}
           />
 
-          {/* Time picker */}
+          {/* Time picker section with explicit accessible labels */}
           <div className="mt-2 border-t border-line-subtle pt-3">
             <div className="mb-2 flex items-center gap-1.5">
               <Clock3 size={13} className="text-fg-muted" />
               <span className="text-xs font-medium text-fg-secondary">
-                {t('datePicker.time')}
+                {t('datePicker.time', 'Thời gian')}
               </span>
               {selectedHour !== undefined && (
                 <span className="ml-auto font-mono text-sm font-semibold text-action-accent">
@@ -241,25 +179,27 @@ export function DateTimePickerInput({
             </div>
 
             <div className="flex items-center gap-2">
-              <input
+              <Input
                 type="number"
                 min={0}
                 max={23}
                 step={1}
+                aria-label={t('common:time.hour', 'Giờ (HH)')}
                 value={selectedHour ?? ''}
                 onChange={(e) => handleHourSelect(Number(e.target.value))}
-                className="rogym-input w-16 text-center font-mono"
+                className="w-16 text-center font-mono min-h-[44px]"
                 placeholder="HH"
               />
-              <span className="text-base font-bold text-fg-muted">:</span>
-              <input
+              <span className="text-base font-bold text-fg-muted select-none">:</span>
+              <Input
                 type="number"
                 min={0}
                 max={59}
                 step={minuteStep}
+                aria-label={t('common:time.minute', 'Phút (MM)')}
                 value={selectedMinute ?? ''}
                 onChange={(e) => handleMinuteSelect(Number(e.target.value))}
-                className="rogym-input w-16 text-center font-mono"
+                className="w-16 text-center font-mono min-h-[44px]"
                 placeholder="MM"
               />
             </div>

@@ -49,7 +49,13 @@
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/Checkbox.tsx": {
+    "NO_MAGIC_DIMENSIONS": 2
+  },
+  "src/components/ui/DatePickerInput.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/components/ui/DateTimePickerInput.tsx": {
+    "NO_MAGIC_DIMENSIONS": 3
   },
   "src/components/ui/FilterDropdown.tsx": {
     "NO_MAGIC_DIMENSIONS": 6
@@ -63,6 +69,9 @@
   "src/components/ui/ProgressBar.tsx": {
     "NO_INLINE_STYLE": 1
   },
+  "src/components/ui/RadioGroup.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
   "src/components/ui/Separator.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
@@ -70,13 +79,13 @@
     "NO_MAGIC_DIMENSIONS": 3
   },
   "src/components/ui/Switch.tsx": {
-    "NO_MAGIC_DIMENSIONS": 1
+    "NO_MAGIC_DIMENSIONS": 2
   },
   "src/components/ui/Tabs.tsx": {
     "NO_MAGIC_DIMENSIONS": 9
   },
   "src/components/ui/TagInput.tsx": {
-    "NO_MAGIC_DIMENSIONS": 2
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/components/ui/ThemeToggle.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
@@ -96,10 +105,10 @@
   "src/pages/home/HomePage.tsx": {
     "NO_MAGIC_DIMENSIONS": 3
   },
-  "src/pages/member/attendance/AttendancePage.tsx": {
+  "src/pages/member/attendance/attendance-calendar.tsx": {
     "NO_MAGIC_DIMENSIONS": 2
   },
-  "src/pages/member/check-in/CheckInPage.tsx": {
+  "src/pages/member/check-in/check-in-subcomponents.tsx": {
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/ChooseTrainerPage.tsx": {

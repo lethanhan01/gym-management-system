@@ -132,6 +132,47 @@ export {
 } from './tag-input-utils'
 
 export {
+  SearchInput,
+  SearchIcon,
+  SearchClearButton,
+  SearchSpinner,
+  SearchField,
+  type SearchInputProps,
+  type SearchFieldProps,
+  type SearchInputSize,
+} from './SearchInput'
+export {
+  SearchInputContext,
+  useSearchInputContext,
+  searchContainerVariants,
+  searchFieldVariants,
+  SEARCH_ICON_SIZES,
+  CLEAR_ICON_SIZES,
+  normalizeSearchInputSize,
+  resolveSearchAriaLabel,
+} from './search-input-utils'
+
+export {
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadAvatar,
+  FileUploadPreview,
+  FileUploadProgressBar,
+  FileUploadRemoveButton,
+  type FileUploadProps,
+  type FileUploadDropzoneProps,
+  type FileUploadVariant,
+} from './FileUpload'
+export {
+  FileUploadContext,
+  useFileUploadContext,
+  fileUploadDropzoneVariants,
+  fileUploadAvatarVariants,
+  formatFileSize,
+  validateFile,
+} from './file-upload-utils'
+
+export {
   Textarea,
   TextareaField,
   TextareaCounter,
@@ -240,12 +281,24 @@ export {
 
 export { DatePickerInput, type DatePickerInputProps } from './DatePickerInput'
 export { DateTimePickerInput, type DateTimePickerInputProps } from './DateTimePickerInput'
+export {
+  CalendarDropdown,
+  dayPickerClassNames,
+  isDayPickerDropdownTarget,
+  DEFAULT_FROM_YEAR,
+  DEFAULT_FUTURE_YEARS,
+  PARSE_FORMATS,
+  tryParseUserInput,
+  resolveCalendarFromDate,
+  resolveCalendarToDate,
+  resolveInitialMonth,
+  pad,
+  inRange,
+} from './date-picker-utils'
 export { TimeSlotPicker, type TimeSlotPickerProps, type TimeSlot } from './TimeSlotPicker'
-export { FileUpload, type FileUploadProps } from './FileUpload'
 
 // Filter & Search Controls
 export { FilterDropdown, type FilterDropdownProps, type FilterDropdownSize } from './FilterDropdown'
-export { SearchInput, type SearchInputProps } from './SearchInput'
 export {
   SearchToolbar,
   type SearchToolbarProps,

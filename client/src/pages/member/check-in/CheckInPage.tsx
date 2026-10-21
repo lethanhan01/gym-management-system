@@ -1,24 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { IScannerControls } from '@zxing/browser'
-import { CheckCircle2, History, RefreshCcw, Loader2 } from 'lucide-react'
-import {
-  Box,
-  Button,
-  ButtonLink,
-  Card,
-  DescriptionList,
-  HStack,
-  Modal,
-  Page,
-  PageErrorState,
-  PageHeader,
-  Text,
-  VStack,
-} from '@/components/ui'
-import { formatTime } from '@/lib/date'
+import { Page, PageErrorState, PageHeader } from '@/components/ui'
 import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
 import { getScanStatusLabel, resolveQrErrorMessage, type ScanState } from './checkInHelpers'
+import {
+  CheckInSuccessCard,
+  CheckInSuccessModal,
+  CheckInViewfinder,
+} from './check-in-subcomponents'
 
 export default function CheckInPage() {
   const { t } = useTranslation('member')
@@ -160,6 +150,11 @@ export default function CheckInPage() {
     void startScanner()
   }
 
+  const handleVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    videoRef.current = el
+    if (el) activeVideoRef.current = el
+  }, [])
+
   const scanStatusLabel = getScanStatusLabel(scanState, {
     starting: t('qrCheckIn.statusStarting'),
     scanning: t('qrCheckIn.statusScanning'),
@@ -176,120 +171,42 @@ export default function CheckInPage() {
       />
 
       <main className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <Card as="article" variant="compact" padding="none" className="overflow-hidden">
-          <Box className="relative aspect-[4/3] min-h-[280px] overflow-hidden bg-surface-base">
-            <video
-              ref={(el) => {
-                videoRef.current = el
-                if (el) activeVideoRef.current = el
-              }}
-              className="absolute inset-0 h-full w-full object-cover"
-              muted
-              playsInline
-              aria-label={t('qrCheckIn.cameraLabel')}
-            />
-            <Box className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <Box className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-accent shadow-[0_0_0_9999px_var(--primitive-black-overlay)]" />
-            </Box>
-            <Text
-              size="xs"
-              weight="semibold"
-              className="absolute left-4 top-4 z-20 rounded-full border border-line-subtle bg-surface-overlay backdrop-blur-xs px-3 py-1 text-fg-primary block"
-            >
-              {scanStatusLabel}
-            </Text>
-
-            {scanState === 'starting' && (
-              <VStack
-                data-testid="camera-starting-loader"
-                align="center"
-                justify="center"
-                gap={3}
-                className="absolute inset-0 z-15 bg-surface-overlay backdrop-blur-xs text-fg-primary"
-              >
-                <Loader2 className="h-8 w-8 animate-spin text-action-accent" />
-                <Text size="xs" weight="medium" tone="muted">
-                  {t('qrCheckIn.statusStarting')}
-                </Text>
-              </VStack>
-            )}
-          </Box>
-
-          <HStack as="footer" wrap="wrap" gap={3} className="p-5">
-            <Button
-              type="button"
-              variant="primary"
-              onClick={handleScanAgain}
-              disabled={checking}
-              leftIcon={<RefreshCcw size={16} />}
-            >
-              {t('qrCheckIn.scanAgain')}
-            </Button>
-            <ButtonLink
-              variant="text-accent"
-              className="text-sm"
-              to="/member/attendance"
-              leftIcon={<History size={15} />}
-            >
-              {t('qrCheckIn.viewHistory')}
-            </ButtonLink>
-          </HStack>
-        </Card>
+        <CheckInViewfinder
+          setVideoRef={handleVideoRef}
+          scanState={scanState}
+          scanStatusLabel={scanStatusLabel}
+          checking={checking}
+          cameraLabel={t('qrCheckIn.cameraLabel')}
+          startingLabel={t('qrCheckIn.statusStarting')}
+          scanAgainLabel={t('qrCheckIn.scanAgain')}
+          viewHistoryLabel={t('qrCheckIn.viewHistory')}
+          onScanAgain={handleScanAgain}
+        />
 
         <aside className="space-y-5">
           {lastLog && (
-            <Card as="article" variant="compact" className="hidden border-primary/30 p-6 md:block">
-              <HStack align="center" gap={3} className="mb-4 text-action-accent">
-                <CheckCircle2 size={24} />
-                <Text weight="bold" tone="accent">
-                  {t('qrCheckIn.successTitle')}
-                </Text>
-              </HStack>
-              <DescriptionList
-                layout="horizontal"
-                size="sm"
-                items={[
-                  { term: t('qrCheckIn.member'), details: lastLog.memberName },
-                  { term: t('qrCheckIn.checkedInAt'), details: formatTime(lastLog.startTime) },
-                ]}
-              />
-            </Card>
+            <CheckInSuccessCard
+              lastLog={lastLog}
+              title={t('qrCheckIn.successTitle')}
+              memberLabel={t('qrCheckIn.member')}
+              checkedInAtLabel={t('qrCheckIn.checkedInAt')}
+            />
           )}
 
           {error && <PageErrorState message={error} onRetry={handleScanAgain} />}
         </aside>
       </main>
 
-      {lastLog && (
-        <Modal
-          open={successOverlayOpen}
-          onClose={closeSuccessOverlay}
-          title={t('qrCheckIn.successTitle')}
-          size="sm"
-          footer={
-            <Button
-              type="button"
-              variant="primary"
-              onClick={handleScanAgain}
-              fullWidth
-              leftIcon={<RefreshCcw size={16} />}
-            >
-              {t('qrCheckIn.scanAgain')}
-            </Button>
-          }
-        >
-          <Box className="py-2">
-            <DescriptionList
-              layout="horizontal"
-              size="sm"
-              items={[
-                { term: t('qrCheckIn.member'), details: lastLog.memberName },
-                { term: t('qrCheckIn.checkedInAt'), details: formatTime(lastLog.startTime) },
-              ]}
-            />
-          </Box>
-        </Modal>
-      )}
+      <CheckInSuccessModal
+        open={successOverlayOpen}
+        onClose={closeSuccessOverlay}
+        lastLog={lastLog}
+        title={t('qrCheckIn.successTitle')}
+        memberLabel={t('qrCheckIn.member')}
+        checkedInAtLabel={t('qrCheckIn.checkedInAt')}
+        scanAgainLabel={t('qrCheckIn.scanAgain')}
+        onScanAgain={handleScanAgain}
+      />
     </Page>
   )
 }

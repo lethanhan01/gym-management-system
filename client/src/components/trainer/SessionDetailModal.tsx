@@ -119,14 +119,19 @@ function SessionEditBody({
       )}
       <label className="block space-y-2">
         <span className="rogym-field-label">{t('sessionModal.fieldRoom')}</span>
-        <Select value={editRoomId} onValueChange={setEditRoomId} required>
-          <option value="">{t('sessionModal.selectRoom')}</option>
-          {rooms.map((room) => (
-            <option key={room.roomId} value={room.roomId}>
-              {room.roomCode} - {room.name} ({room.capacity} {t('sessionModal.capacityUnit')})
-            </option>
-          ))}
-        </Select>
+        <Select
+          value={editRoomId}
+          onValueChange={setEditRoomId}
+          required
+          placeholder={t('sessionModal.selectRoom')}
+          options={[
+            { value: '', label: t('sessionModal.selectRoom') },
+            ...rooms.map((room) => ({
+              value: room.roomId,
+              label: `${room.roomCode} - ${room.name} (${room.capacity} ${t('sessionModal.capacityUnit')})`,
+            })),
+          ]}
+        />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">

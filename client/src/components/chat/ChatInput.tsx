@@ -9,11 +9,11 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
-import { Image, Smile, Send, X, Loader2 } from 'lucide-react'
+import { ImageIcon, Smile, Send, X, Loader2 } from 'lucide-react'
 import type { EmojiClickData } from 'emoji-picker-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/Popover'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { Button, Input, Textarea } from '@/components/ui'
+import { Button, Image, Input, Textarea } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
@@ -240,7 +240,14 @@ export function ChatInput({
       {previewUrl && (
         <div className="mb-2 flex items-center gap-2 rounded-xl bg-black/40 p-2 border border-white/10 w-fit">
           <div className="relative h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-lg border border-white/20">
-            <img src={previewUrl} alt="Preview" className="h-full w-full object-cover" />
+            <Image
+              src={previewUrl}
+              alt="Preview"
+              aspectRatio="1/1"
+              fit="cover"
+              className="h-full w-full"
+              containerClassName="h-full w-full"
+            />
             <Button
               variant="icon"
               size="xs"
@@ -283,7 +290,7 @@ export function ChatInput({
             aria-label={t('uploadImage', 'Đính kèm hình ảnh')}
             className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
           >
-            <Image size={20} />
+            <ImageIcon size={20} />
           </Button>
         </Tooltip>
 

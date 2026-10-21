@@ -5,7 +5,7 @@ import workoutService, { type Exercise } from '@/services/workout.service'
 import { useExerciseMetadataQuery } from '@/hooks/queries/useExerciseMetadataQuery'
 import { SearchToolbar } from '@/components/ui/SearchToolbar'
 import { ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
-import { Button } from '@/components/ui/Button'
+import { Button, Image } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
 export interface ExerciseSearchPickerProps {
@@ -173,11 +173,14 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
               {/* Thumbnail */}
               <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
                 {mediaSrc ? (
-                  <img
+                  <Image
                     src={mediaSrc}
                     alt={item.name}
-                    className="h-full w-full object-contain bg-white p-0.5"
-                    loading="lazy"
+                    aspectRatio="1/1"
+                    fit="contain"
+                    className="h-full w-full bg-white p-0.5"
+                    containerClassName="h-full w-full"
+                    fallbackIcon={<Dumbbell size={18} className="text-fg-subtle" />}
                   />
                 ) : (
                   <Dumbbell size={18} className="text-fg-subtle" />
@@ -332,11 +335,14 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
         <div className="flex items-center gap-3.5 rounded-xl border border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.04] p-3 text-xs">
           {selectedExercise.gifUrl || selectedExercise.imageUrl ? (
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white p-1 flex items-center justify-center border border-white/10">
-              <img
-                src={selectedExercise.gifUrl || selectedExercise.imageUrl || ''}
+              <Image
+                src={selectedExercise.gifUrl || selectedExercise.imageUrl}
                 alt={selectedExercise.name}
-                className="h-full w-full object-contain"
-                loading="lazy"
+                aspectRatio="1/1"
+                fit="contain"
+                className="h-full w-full"
+                containerClassName="h-full w-full"
+                fallbackIcon={<Dumbbell size={24} className="text-fg-subtle" />}
               />
             </div>
           ) : (

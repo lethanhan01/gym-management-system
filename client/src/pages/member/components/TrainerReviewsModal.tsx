@@ -328,11 +328,12 @@ export default function TrainerReviewsModal({
                 setSort(val as 'newest' | 'highest' | 'lowest')
               }
               ariaLabel={t('chooseTrainer.sortLabel')}
-            >
-              <option value="newest">{t('chooseTrainer.modal.sortNewest')}</option>
-              <option value="highest">{t('chooseTrainer.modal.sortHighest')}</option>
-              <option value="lowest">{t('chooseTrainer.modal.sortLowest')}</option>
-            </Select>
+              options={[
+                { value: 'newest', label: t('chooseTrainer.modal.sortNewest') },
+                { value: 'highest', label: t('chooseTrainer.modal.sortHighest') },
+                { value: 'lowest', label: t('chooseTrainer.modal.sortLowest') },
+              ]}
+            />
           </div>
         </section>
 

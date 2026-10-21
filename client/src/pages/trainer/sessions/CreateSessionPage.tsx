@@ -148,14 +148,14 @@ function CreateSessionPlanSection({
               value={selectedPlanId}
               onValueChange={setSelectedPlanId}
               required
-            >
-              <option value="">{t('sessions.create.selectPlan')}</option>
-              {plans.map((plan) => (
-                <option key={plan.planId} value={plan.planId}>
-                  {plan.name}
-                </option>
-              ))}
-            </Select>
+              options={[
+                { value: '', label: t('sessions.create.selectPlan') },
+                ...plans.map((plan) => ({
+                  value: plan.planId,
+                  label: plan.name,
+                })),
+              ]}
+            />
             {plans.length === 0 && (
               <p className="text-xs text-fg-secondary mt-1">
                 {t('sessions.create.noActivePlan')}
@@ -177,18 +177,20 @@ function CreateSessionPlanSection({
             onValueChange={setSelectedPlanDayId}
             disabled={planDayOptions.length === 0}
             required
-          >
-            <option value="">
-              {planDayOptions.length > 0
-                ? t('sessions.create.selectPlanDay')
-                : t('sessions.create.selectPlanFirst')}
-            </option>
-            {planDayOptions.map((day) => (
-              <option key={day.planDayId} value={day.planDayId}>
-                {formatPlanDayOption(day)}
-              </option>
-            ))}
-          </Select>
+            options={[
+              {
+                value: '',
+                label:
+                  planDayOptions.length > 0
+                    ? t('sessions.create.selectPlanDay')
+                    : t('sessions.create.selectPlanFirst'),
+              },
+              ...planDayOptions.map((day) => ({
+                value: day.planDayId,
+                label: formatPlanDayOption(day),
+              })),
+            ]}
+          />
         )}
       </FormField>
     </div>
@@ -718,14 +720,18 @@ export default function CreateSessionPage() {
               label={t('sessions.create.fieldRoom')}
               required
             >
-              <Select value={roomId} onValueChange={setRoomId} required>
-                <option value="">{t('sessions.create.selectRoom')}</option>
-                {rooms.map((room) => (
-                  <option key={room.roomId} value={room.roomId}>
-                    {room.roomCode} - {room.name} ({room.capacity} {t('sessions.create.capacityUnit')})
-                  </option>
-                ))}
-              </Select>
+              <Select
+                value={roomId}
+                onValueChange={setRoomId}
+                required
+                options={[
+                  { value: '', label: t('sessions.create.selectRoom') },
+                  ...rooms.map((room) => ({
+                    value: room.roomId,
+                    label: `${room.roomCode} - ${room.name} (${room.capacity} ${t('sessions.create.capacityUnit')})`,
+                  })),
+                ]}
+              />
             </FormField>
 
             {/* 4. Date & Slots (Create Mode) / Start Time & Duration (Edit Mode) */}

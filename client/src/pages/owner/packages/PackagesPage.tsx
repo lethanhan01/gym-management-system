@@ -202,10 +202,11 @@ function PackageModal({
               value={form.status ?? 'active'}
               onValueChange={(v) => setForm((f) => ({ ...f, status: v as 'active' | 'inactive' }))}
               required
-            >
-              <option value="active">{t('packages.status.active')}</option>
-              <option value="inactive">{t('packages.status.inactive')}</option>
-            </Select>
+              options={[
+                { value: 'active', label: t('packages.status.active') },
+                { value: 'inactive', label: t('packages.status.inactive') },
+              ]}
+            />
           </FormField>
         )}
       </Form>
@@ -402,10 +403,11 @@ export default function PackagesPage() {
             }}
             className="w-full sm:w-[160px]"
             required
-          >
-            <option value="active">{t('packages.status.active')}</option>
-            <option value="inactive">{t('packages.status.inactive')}</option>
-          </Select>
+            options={[
+              { value: 'active', label: t('packages.status.active') },
+              { value: 'inactive', label: t('packages.status.inactive') },
+            ]}
+          />
         }
       />
 

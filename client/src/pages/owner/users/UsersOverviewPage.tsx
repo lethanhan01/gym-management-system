@@ -255,24 +255,24 @@ export default function UsersOverviewPage() {
                 value={memberStatus}
                 onValueChange={(v) => updateParam('status', v)}
                 ariaLabel={t('usersOverview.memberStatus.all')}
-              >
-                <option value="">{t('usersOverview.memberStatus.all')}</option>
-                <option value="active">{t('usersOverview.memberStatus.active')}</option>
-                <option value="pending_verification">
-                  {t('usersOverview.memberStatus.pendingVerification')}
-                </option>
-                <option value="locked">{t('usersOverview.memberStatus.locked')}</option>
-              </Select>
+                options={[
+                  { value: '', label: t('usersOverview.memberStatus.all') },
+                  { value: 'active', label: t('usersOverview.memberStatus.active') },
+                  { value: 'pending_verification', label: t('usersOverview.memberStatus.pendingVerification') },
+                  { value: 'locked', label: t('usersOverview.memberStatus.locked') },
+                ]}
+              />
               <Select
                 className="w-full sm:w-[180px]"
                 value={memberSubStatus}
                 onValueChange={(v) => updateParam('subStatus', v)}
                 ariaLabel={t('usersOverview.packageStatus.all')}
-              >
-                <option value="">{t('usersOverview.packageStatus.all')}</option>
-                <option value="active">{t('usersOverview.packageStatus.active')}</option>
-                <option value="expired">{t('usersOverview.packageStatus.expired')}</option>
-              </Select>
+                options={[
+                  { value: '', label: t('usersOverview.packageStatus.all') },
+                  { value: 'active', label: t('usersOverview.packageStatus.active') },
+                  { value: 'expired', label: t('usersOverview.packageStatus.expired') },
+                ]}
+              />
             </div>
           ) : (
             <Select
@@ -280,12 +280,13 @@ export default function UsersOverviewPage() {
               value={staffPosition}
               onValueChange={(v) => updateParam('position', v)}
               ariaLabel={t('usersOverview.filter.position')}
-            >
-              <option value="">{t('usersOverview.filter.position')}</option>
-              <option value="trainer">{t('usersOverview.positions.trainer')}</option>
-              <option value="staff">{t('usersOverview.positions.staff')}</option>
-              <option value="owner">{t('usersOverview.positions.owner')}</option>
-            </Select>
+              options={[
+                { value: '', label: t('usersOverview.filter.position') },
+                { value: 'trainer', label: t('usersOverview.positions.trainer') },
+                { value: 'staff', label: t('usersOverview.positions.staff') },
+                { value: 'owner', label: t('usersOverview.positions.owner') },
+              ]}
+            />
           )
         }
       />

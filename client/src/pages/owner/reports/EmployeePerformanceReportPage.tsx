@@ -362,13 +362,8 @@ export default function EmployeePerformanceReportPage() {
                   value={String(selectedYear)}
                   onValueChange={handleYearChange}
                   ariaLabel={t('reports.performance.filter.year')}
-                >
-                  {YEARS.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </Select>
+                  options={YEARS.map((y) => ({ value: String(y), label: String(y) }))}
+                />
               </FormField>
 
               {mode === 'month' && (
@@ -377,13 +372,11 @@ export default function EmployeePerformanceReportPage() {
                     value={String(month)}
                     onValueChange={(v) => setMonth(Number(v))}
                     ariaLabel={t('reports.performance.filter.month')}
-                  >
-                    {MONTH_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </Select>
+                    options={MONTH_OPTIONS.map((opt) => ({
+                      value: String(opt.value),
+                      label: opt.label,
+                    }))}
+                  />
                 </FormField>
               )}
 
@@ -393,13 +386,11 @@ export default function EmployeePerformanceReportPage() {
                     value={String(quarter)}
                     onValueChange={(v) => setQuarter(Number(v))}
                     ariaLabel={t('reports.performance.filter.quarter')}
-                  >
-                    {QUARTER_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </Select>
+                    options={QUARTER_OPTIONS.map((opt) => ({
+                      value: String(opt.value),
+                      label: opt.label,
+                    }))}
+                  />
                 </FormField>
               )}
             </>

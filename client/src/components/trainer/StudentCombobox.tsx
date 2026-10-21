@@ -1,5 +1,6 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Select } from '@/components/ui'
+import { Select, type SelectOption } from '@/components/ui'
 import type { TrainerStudentSummary } from '@/services/member.service'
 
 export interface StudentComboboxProps {
@@ -16,14 +17,23 @@ export function StudentCombobox({
   disabled,
 }: Readonly<StudentComboboxProps>) {
   const { t } = useTranslation('trainer')
+  const options: SelectOption[] = useMemo(
+    () => [
+      { value: '', label: t('students.selectStudent') },
+      ...students.map((student) => ({
+        value: student.memberId,
+        label: `${student.memberCode} - ${student.fullName}`,
+      })),
+    ],
+    [students, t]
+  )
   return (
-    <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <option value="">{t('students.selectStudent')}</option>
-      {students.map((student) => (
-        <option key={student.memberId} value={student.memberId}>
-          {student.memberCode} - {student.fullName}
-        </option>
-      ))}
-    </Select>
+    <Select
+      value={value}
+      onValueChange={onChange}
+      disabled={disabled}
+      options={options}
+      placeholder={t('students.selectStudent')}
+    />
   )
 }

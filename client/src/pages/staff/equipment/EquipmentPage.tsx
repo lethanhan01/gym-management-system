@@ -286,24 +286,18 @@ export default function EquipmentPage() {
               value={statusFilter}
               onValueChange={(value) => updateParam('status', value)}
               ariaLabel={t('equipment.filterByStatus')}
-            >
-              {STATUS_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </Select>
+              options={STATUS_OPTIONS}
+            />
             <Select
               className="w-full sm:w-[180px]"
               value={roomId}
               onValueChange={(value) => updateParam('roomId', value)}
               ariaLabel={t('equipment.filterByRoom')}
-            >
-              <option value="">{t('equipment.allRooms')}</option>
-              {rooms.map((r) => (
-                <option key={r.roomId} value={r.roomId}>{r.name}</option>
-              ))}
-            </Select>
+              options={[
+                { value: '', label: t('equipment.allRooms') },
+                ...rooms.map((r) => ({ value: r.roomId, label: r.name })),
+              ]}
+            />
           </div>
         }
       />

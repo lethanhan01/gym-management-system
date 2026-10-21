@@ -16,6 +16,7 @@ import {
   StatusBadge,
   SubmitButton,
   Textarea,
+  Image,
 } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Lock, Pencil, Plus, Trash2, Zap } from 'lucide-react'
@@ -522,13 +523,11 @@ export default function TrainerPlanBuilderPage() {
               <Select
                 value={String(dayOfWeek)}
                 onValueChange={(value) => setDayOfWeek(Number(value))}
-              >
-                {DAY_LABELS.slice(1).map((label, index) => (
-                  <option key={label} value={index + 1}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
+                options={DAY_LABELS.slice(1).map((label, index) => ({
+                  value: String(index + 1),
+                  label,
+                }))}
+              />
             </label>
             <NumberField label={t('plans.builder.dayModal.fieldDayNumber')} min={1} value={dayNumber} onChange={setDayNumber} />
           </div>
@@ -833,11 +832,12 @@ const PlanDayCard = memo(function PlanDayCard({
             </div>
             {(item.exercise?.gifUrl || item.exercise?.imageUrl) && (
               <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-line-subtle bg-surface-elevated p-1 flex items-center justify-center">
-                <img
-                  src={item.exercise.gifUrl || item.exercise.imageUrl || ''}
+                <Image
+                  src={item.exercise.gifUrl || item.exercise.imageUrl}
                   alt={t('plans.builder.exerciseModal.illustrationAlt', { name: item.exercise.name })}
-                  className="h-full w-full object-contain"
-                  loading="lazy"
+                  fit="contain"
+                  className="h-full w-full"
+                  containerClassName="h-full w-full"
                 />
               </div>
             )}

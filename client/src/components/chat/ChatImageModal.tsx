@@ -1,6 +1,5 @@
 import { Download, ExternalLink } from 'lucide-react'
-import { Modal } from '@/components/ui/Modal'
-import { Button } from '@/components/ui/Button'
+import { Button, Image, Modal } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 
 export interface ChatImageModalProps {
@@ -66,10 +65,12 @@ export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ả
       }
     >
       <div className="flex items-center justify-center min-h-[300px] max-h-[70vh] overflow-hidden rounded-xl bg-black/60 p-2">
-        <img
+        <Image
           src={imageUrl}
           alt={altText}
-          className="max-h-[68vh] w-auto max-w-full object-contain rounded-lg shadow-2xl transition-all"
+          fit="contain"
+          radius="lg"
+          className="max-h-[68vh] w-auto max-w-full shadow-2xl transition-all"
         />
       </div>
     </Modal>

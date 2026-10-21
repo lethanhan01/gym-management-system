@@ -26,13 +26,16 @@
   "src/components/ui/Accordion.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/components/ui/DatePickerInput.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/components/ui/DateTimePickerInput.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/components/ui/FileUpload.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/NumberInput.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/RadioGroup.tsx": {
+    "FILE_SIZE_LIMIT": 1
+  },
+  "src/components/ui/SearchInput.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/components/ui/Tabs.tsx": {
@@ -47,13 +50,7 @@
   "src/pages/home/HomePage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/member/attendance/AttendancePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/member/chat/MemberChatPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/check-in/CheckInPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/member/ChooseTrainerPage.tsx": {
@@ -75,9 +72,6 @@
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/member/ProfilePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/progress/ProgressPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/member/subscription/ActiveSubscriptionDetails.tsx": {
@@ -113,13 +107,7 @@
   "src/pages/member/workout/PlanBuilderPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/member/workout/WorkoutHistoryPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/workout/WorkoutSessionPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/owner/DashboardPage.tsx": {

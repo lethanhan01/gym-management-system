@@ -145,22 +145,24 @@ export default function MembersPage() {
               value={memberStatus}
               onValueChange={(v) => updateParam('status', v)}
               ariaLabel={t('members.list.filterByStatus')}
-            >
-              <option value="">{t('members.list.filterByStatus')}</option>
-              <option value="active">{t('members.list.statusActive')}</option>
-              <option value="pending_verification">{t('members.list.statusPendingVerification')}</option>
-              <option value="locked">{t('members.list.statusLocked')}</option>
-            </Select>
+              options={[
+                { value: '', label: t('members.list.filterByStatus') },
+                { value: 'active', label: t('members.list.statusActive') },
+                { value: 'pending_verification', label: t('members.list.statusPendingVerification') },
+                { value: 'locked', label: t('members.list.statusLocked') },
+              ]}
+            />
             <Select
               className="w-full sm:w-[180px]"
               value={memberSubStatus}
               onValueChange={(v) => updateParam('subStatus', v)}
               ariaLabel={t('members.list.filterBySubStatus')}
-            >
-              <option value="">{t('members.list.filterBySubStatus')}</option>
-              <option value="active">{t('members.list.subStatusActive')}</option>
-              <option value="expired">{t('members.list.subStatusExpired')}</option>
-            </Select>
+              options={[
+                { value: '', label: t('members.list.filterBySubStatus') },
+                { value: 'active', label: t('members.list.subStatusActive') },
+                { value: 'expired', label: t('members.list.subStatusExpired') },
+              ]}
+            />
           </div>
         }
       />

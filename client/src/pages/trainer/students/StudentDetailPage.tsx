@@ -611,14 +611,18 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
       >
         <Form id="assign-plan-form" className="space-y-4" noValidate onSubmit={handleAssign}>
           <FormField label={t('students.detail.assignModal.fieldPlan')} required>
-            <Select value={assignPlanId} onValueChange={setAssignPlanId} required>
-              <option value="">{t('students.detail.assignModal.selectPlan')}</option>
-              {plans.map((plan) => (
-                <option key={plan.planId} value={plan.planId}>
-                  {plan.name}
-                </option>
-              ))}
-            </Select>
+            <Select
+              value={assignPlanId}
+              onValueChange={setAssignPlanId}
+              required
+              options={[
+                { value: '', label: t('students.detail.assignModal.selectPlan') },
+                ...plans.map((plan) => ({
+                  value: plan.planId,
+                  label: plan.name,
+                })),
+              ]}
+            />
           </FormField>
           <FormField label={t('students.detail.assignModal.fieldStartDate')}>
             <DatePickerInput value={assignDate} onChange={(value) => setAssignDate(value)} />

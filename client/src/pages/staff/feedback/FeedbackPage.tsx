@@ -21,6 +21,7 @@ import {
   PageEmptyState,
   Select,
   SubmitButton,
+  Image,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
 import type { Tone } from '@/lib/variants'
@@ -297,36 +298,27 @@ export default function StaffFeedbackPage() {
           value={status}
           onValueChange={(value) => updateParam('status', value)}
           ariaLabel={t('feedback.filterByStatus')}
-        >
-          {FEEDBACK_STATUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </Select>
+          options={FEEDBACK_STATUS_OPTIONS}
+        />
 
         <Select
           value={feedbackType}
           onValueChange={(value) => updateParam('type', value)}
           ariaLabel={t('feedback.filterByType')}
-        >
-          <option value="">{t('feedback.typeAll')}</option>
-          <option value="staff">{t('feedback.staff')}</option>
-          <option value="facility">{t('feedback.facility', { defaultValue: 'Cơ sở vật chất' })}</option>
-          <option value="equipment">{t('feedback.equipment')}</option>
-        </Select>
+          options={[
+            { value: '', label: t('feedback.typeAll') },
+            { value: 'staff', label: t('feedback.staff') },
+            { value: 'facility', label: t('feedback.facility', { defaultValue: 'Cơ sở vật chất' }) },
+            { value: 'equipment', label: t('feedback.equipment') },
+          ]}
+        />
 
         <Select
           value={rating}
           onValueChange={(value) => updateParam('rating', value)}
           ariaLabel="Lọc theo mức sao"
-        >
-          {RATING_FILTER_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </Select>
+          options={RATING_FILTER_OPTIONS}
+        />
       </div>
 
       {feedbackContent}
@@ -477,7 +469,7 @@ export default function StaffFeedbackPage() {
                         onClick={() => setPreviewImage(img)}
                         className="relative h-20 w-32 rounded-lg overflow-hidden border border-line-subtle hover:border-action-accent transition-all group p-0"
                       >
-                        <img src={img} alt="attachment" className="w-full h-full object-cover" />
+                        <Image src={img} alt="attachment" fit="cover" className="w-full h-full" containerClassName="w-full h-full" />
                         <div className="absolute inset-0 bg-surface-overlay/30 group-hover:bg-transparent transition-colors" />
                       </Button>
                     ))}
@@ -506,13 +498,12 @@ export default function StaffFeedbackPage() {
               <Form id="feedback-handle-form" className="space-y-4" onSubmit={handleUpdate}>
                 <label className="block space-y-2">
                   <span className="rogym-field-label">{t('feedback.action')}</span>
-                  <Select value={nextStatus} onValueChange={setNextStatus} required>
-                    {NEXT_STATUS_OPTIONS[selected.status].map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </Select>
+                  <Select
+                    value={nextStatus}
+                    onValueChange={setNextStatus}
+                    required
+                    options={NEXT_STATUS_OPTIONS[selected.status]}
+                  />
                 </label>
                 <FormField label={t('feedback.responseContent')} fullWidth>
                   <Textarea
@@ -539,10 +530,13 @@ export default function StaffFeedbackPage() {
       >
         {previewImage && (
           <div className="flex items-center justify-center p-2">
-            <img
+            <Image
               src={previewImage}
               alt="full preview"
-              className="max-h-[75vh] w-auto rounded-xl object-contain"
+              fit="contain"
+              radius="xl"
+              className="max-h-[75vh] w-auto"
+              containerClassName="max-h-[75vh] w-auto"
             />
           </div>
         )}

@@ -248,26 +248,28 @@ export default function OwnerSchedulePage() {
                   value={addShift}
                   onValueChange={(value) => setAddShift(value as StaffScheduleShift)}
                   required
-                >
-                  {STAFF_SCHEDULE_SHIFTS.map((shift) => (
-                    <option key={shift} value={shift}>
-                      {tCommon(`shift.${shift}` as const)}
-                    </option>
-                  ))}
-                </Select>
+                  options={STAFF_SCHEDULE_SHIFTS.map((shift) => ({
+                    value: shift,
+                    label: tCommon(`shift.${shift}` as const),
+                  }))}
+                />
               </label>
               <label className="block space-y-2">
                 <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.staffLabel')}
                 </span>
-                <Select value={addStaffId} onValueChange={setAddStaffId} required>
-                  <option value="">{t('staffManagement.schedule.selectStaff')}</option>
-                  {availableStaff.map((staff) => (
-                    <option key={staff.staffId} value={staff.staffId}>
-                      {staff.fullName} ({staff.staffCode})
-                    </option>
-                  ))}
-                </Select>
+                <Select
+                  value={addStaffId}
+                  onValueChange={setAddStaffId}
+                  required
+                  options={[
+                    { value: '', label: t('staffManagement.schedule.selectStaff') },
+                    ...availableStaff.map((staff) => ({
+                      value: staff.staffId,
+                      label: `${staff.fullName} (${staff.staffCode})`,
+                    })),
+                  ]}
+                />
               </label>
             </>
           )}

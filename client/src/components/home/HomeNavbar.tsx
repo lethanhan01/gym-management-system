@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button, ButtonLink, LanguageSwitcher, ThemeToggle } from '@/components/ui'
+import { Button, ButtonLink, Image, LanguageSwitcher, ThemeToggle } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
@@ -37,7 +37,7 @@ export default function HomeNavbar() {
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <img src={roGymLogo} alt="ROGYM" className="w-11 h-11 object-contain" />
+          <Image src={roGymLogo} alt="ROGYM" fit="contain" className="w-11 h-11" containerClassName="w-11 h-11 shrink-0" />
           <span className="font-['Anton'] text-2xl tracking-wider text-fg-primary">ROGYM</span>
         </Link>
 

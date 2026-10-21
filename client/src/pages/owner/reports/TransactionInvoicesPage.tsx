@@ -295,13 +295,8 @@ export default function TransactionInvoicesPage() {
               resetToFirstPage()
             }}
             ariaLabel={t('reports.invoices.filter.method')}
-          >
-            {PAYMENT_METHOD_OPTIONS.map((option) => (
-              <option key={option.value || 'all'} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </Select>
+            options={PAYMENT_METHOD_OPTIONS}
+          />
         </FormField>
         <FormField label={t('reports.invoices.filter.status')}>
           <Select
@@ -311,13 +306,8 @@ export default function TransactionInvoicesPage() {
               resetToFirstPage()
             }}
             ariaLabel={t('reports.invoices.filter.status')}
-          >
-            {PAYMENT_STATUS_OPTIONS.map((option) => (
-              <option key={option.value || 'all'} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </Select>
+            options={PAYMENT_STATUS_OPTIONS}
+          />
         </FormField>
         <FormField label={t('reports.invoices.filter.sort')}>
           <Select
@@ -327,13 +317,8 @@ export default function TransactionInvoicesPage() {
               resetToFirstPage()
             }}
             ariaLabel={t('reports.invoices.filter.sort')}
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </Select>
+            options={SORT_OPTIONS}
+          />
         </FormField>
         <Button
           variant="primary"

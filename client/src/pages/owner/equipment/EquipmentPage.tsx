@@ -295,13 +295,8 @@ export default function EquipmentPage() {
             value={statusFilter}
             onValueChange={(value) => updateParam('status', value)}
             ariaLabel={t('equipment.filterByStatus')}
-          >
-            {STATUS_FILTER_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </Select>
+            options={STATUS_FILTER_OPTIONS}
+          />
         }
       />
 
@@ -375,14 +370,15 @@ export default function EquipmentPage() {
           </FormField>
 
           <FormField label={t('equipment.form.room')} required>
-            <Select value={form.roomId} onValueChange={(v) => setField('roomId', v)} required>
-              <option value="">{t('equipment.form.selectRoom')}</option>
-              {rooms.map((r) => (
-                <option key={r.roomId} value={r.roomId}>
-                  {r.name}
-                </option>
-              ))}
-            </Select>
+            <Select
+              value={form.roomId}
+              onValueChange={(v) => setField('roomId', v)}
+              required
+              options={[
+                { value: '', label: t('equipment.form.selectRoom') },
+                ...rooms.map((r) => ({ value: r.roomId, label: r.name })),
+              ]}
+            />
           </FormField>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -408,13 +404,8 @@ export default function EquipmentPage() {
                 value={form.status}
                 onValueChange={(v) => setField('status', v)}
                 required
-              >
-                {STATUS_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Select>
+                options={STATUS_OPTIONS}
+              />
             </FormField>
           )}
         </Form>

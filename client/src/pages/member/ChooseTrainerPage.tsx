@@ -128,17 +128,12 @@ export default function ChooseTrainerPage() {
                 value={sortBy}
                 onValueChange={(v) => setSortBy(v as SortOption)}
                 ariaLabel={t('chooseTrainer.sortLabel')}
-              >
-                <option value="ratingDesc">
-                  {t('chooseTrainer.sortOptions.ratingDesc')}
-                </option>
-                <option value="reviewsDesc">
-                  {t('chooseTrainer.sortOptions.reviewsDesc')}
-                </option>
-                <option value="nameAsc">
-                  {t('chooseTrainer.sortOptions.nameAsc')}
-                </option>
-              </Select>
+                options={[
+                  { value: 'ratingDesc', label: t('chooseTrainer.sortOptions.ratingDesc') },
+                  { value: 'reviewsDesc', label: t('chooseTrainer.sortOptions.reviewsDesc') },
+                  { value: 'nameAsc', label: t('chooseTrainer.sortOptions.nameAsc') },
+                ]}
+              />
             </div>
           </div>
 

@@ -251,11 +251,12 @@ export default function UserDetailPage() {
                       setForm((f) => ({ ...f, position: value as StaffPosition }))
                     }
                     required
-                  >
-                    <option value="staff">{t('staffManagement.detail.positions.staff')}</option>
-                    <option value="trainer">{t('staffManagement.detail.positions.trainer')}</option>
-                    <option value="owner">{t('staffManagement.detail.positions.owner')}</option>
-                  </Select>
+                    options={[
+                      { value: 'staff', label: t('staffManagement.detail.positions.staff') },
+                      { value: 'trainer', label: t('staffManagement.detail.positions.trainer') },
+                      { value: 'owner', label: t('staffManagement.detail.positions.owner') },
+                    ]}
+                  />
                 </FormField>
               </div>
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Calendar, Check, CheckCircle2, Expand, UserCheck, UserX, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui'
+import { Button, Image } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import type { Package } from '@/services/package.service'
 import { formatVnd } from '@/lib/currency'
@@ -115,7 +115,7 @@ function PackageImageLightbox({
           >
             <ArrowLeft size={22} />
           </Button>
-          <img key={activeIndex} src={image.src} alt={image.alt} className="rogym-package-lightbox__image block max-w-full max-h-[86dvh] rounded-2xl shadow-glass" />
+          <Image key={activeIndex} src={image.src} alt={image.alt} fit="contain" radius="xl" className="rogym-package-lightbox__image block max-w-full max-h-[86dvh] shadow-glass" containerClassName="flex items-center justify-center max-w-full max-h-[86dvh]" />
           <Button
             type="button"
             variant="icon"
@@ -334,7 +334,7 @@ export function PackagePicker({
               {isClone ? (
                 <>
                   <div className="group relative block w-full aspect-[3/2] overflow-hidden border-0 bg-surface-card-inset cursor-zoom-in">
-                    <img src={image.src} alt="" className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105" />
+                    <Image src={image.src} alt="" fit="cover" className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105" containerClassName="w-full h-full" />
                     <span className="absolute right-2 bottom-2 grid h-[30px] w-[30px] place-items-center rounded-full bg-surface-overlay text-fg-primary"><Expand size={16} /></span>
                   </div>
                   <div className="flex w-full min-h-[116px] flex-col justify-between gap-2.5 p-3 sm:p-3.5 border-0 bg-transparent text-inherit text-left">
@@ -361,7 +361,7 @@ export function PackagePicker({
                     aria-label={t('packagePicker.viewImage', { name: item.name })}
                     onClick={() => setActiveImageIndex(index)}
                   >
-                    <img src={image.src} alt={image.alt} className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105 group-focus-visible:scale-105" />
+                    <Image src={image.src} alt={image.alt} fit="cover" className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105 group-focus-visible:scale-105" containerClassName="w-full h-full" />
                     <span className="absolute right-2 bottom-2 grid h-[30px] w-[30px] place-items-center rounded-full bg-surface-overlay text-fg-primary" aria-hidden="true"><Expand size={16} /></span>
                   </Button>
                   <Button

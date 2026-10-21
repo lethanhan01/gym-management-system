@@ -133,7 +133,7 @@ export function ShorthandTrailing({
   if (showClearButton) return <InputClearButton onClick={onClear} />
   if (rightIcon) {
     return (
-      <div className="flex items-center text-fg-muted shrink-0 pointer-events-none" aria-hidden="true">
+      <div className="flex items-center text-fg-muted shrink-0">
         {rightIcon}
       </div>
     )

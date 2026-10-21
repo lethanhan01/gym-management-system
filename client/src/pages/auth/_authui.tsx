@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { FormField, Input } from '@/components/ui'
+import { FormField, Image, Input } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import gym from '@/assets/gym-bg-optimized.jpg'
 import roGymLogo from '@/assets/rogym_logo.svg'
@@ -236,10 +236,12 @@ export function AuthShell({
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-start sm:justify-center relative overflow-hidden bg-surface-base">
       <div className="absolute inset-0">
-        <img
+        <Image
           src={gym}
           alt=""
-          className="absolute w-full h-full object-cover object-center blur-[10px] brightness-[0.28] saturate-[0.55] scale-[1.06]"
+          fit="cover"
+          className="w-full h-full object-center blur-[10px] brightness-[0.28] saturate-[0.55] scale-[1.06]"
+          containerClassName="absolute inset-0"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]" />
         <div className="absolute inset-0 bg-surface-base/50" />
@@ -261,7 +263,7 @@ export function AuthShell({
         )}
       >
         <div className="flex items-center justify-center gap-3.5 mb-8">
-          <img src={roGymLogo} alt="ROGYM" className="w-16 h-16 object-contain drop-shadow-lg" />
+          <Image src={roGymLogo} alt="ROGYM" fit="contain" className="w-16 h-16 drop-shadow-lg" containerClassName="w-16 h-16 shrink-0" />
           <span className="font-heading text-3xl font-black text-fg-primary tracking-[0.15em] drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</span>
         </div>
 

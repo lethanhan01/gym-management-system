@@ -122,13 +122,8 @@ export default function PermissionsPage() {
             value={resource}
             onValueChange={setResource}
             className="w-full sm:w-[160px]"
-          >
-            {RESOURCES.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
-              </option>
-            ))}
-          </Select>
+            options={RESOURCES}
+          />
         }
       />
 

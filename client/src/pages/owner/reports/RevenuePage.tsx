@@ -764,13 +764,8 @@ export default function RevenuePage() {
             value={paymentMethod}
             onValueChange={setPaymentMethod}
             ariaLabel={t('reports.revenue.filter.method')}
-          >
-            {PAYMENT_METHOD_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </Select>
+            options={PAYMENT_METHOD_OPTIONS}
+          />
         </div>
 
         <div className="flex flex-wrap items-end gap-4">
@@ -783,13 +778,8 @@ export default function RevenuePage() {
                 value={String(year)}
                 onValueChange={(v) => setYear(Number(v))}
                 ariaLabel={t('reports.revenue.filter.year')}
-              >
-                {YEARS.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </Select>
+                options={YEARS.map((y) => ({ value: String(y), label: String(y) }))}
+              />
             </div>
           )}
 
@@ -802,13 +792,11 @@ export default function RevenuePage() {
                 value={String(week)}
                 onValueChange={(v) => setWeek(Number(v))}
                 ariaLabel={t('reports.revenue.filter.week')}
-              >
-                {WEEKS.map((w) => (
-                  <option key={w} value={w}>
-                    {t('reports.revenue.filter.week')} {w}
-                  </option>
-                ))}
-              </Select>
+                options={WEEKS.map((w) => ({
+                  value: String(w),
+                  label: `${t('reports.revenue.filter.week')} ${w}`,
+                }))}
+              />
             </div>
           )}
 
@@ -821,13 +809,11 @@ export default function RevenuePage() {
                 value={String(month)}
                 onValueChange={(v) => setMonth(Number(v))}
                 ariaLabel={t('reports.revenue.filter.month')}
-              >
-                {MONTH_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Select>
+                options={MONTH_OPTIONS.map((opt) => ({
+                  value: String(opt.value),
+                  label: opt.label,
+                }))}
+              />
             </div>
           )}
 
@@ -840,13 +826,11 @@ export default function RevenuePage() {
                 value={String(quarter)}
                 onValueChange={(v) => setQuarter(Number(v))}
                 ariaLabel={t('reports.revenue.filter.quarter')}
-              >
-                {QUARTER_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Select>
+                options={QUARTER_OPTIONS.map((opt) => ({
+                  value: String(opt.value),
+                  label: opt.label,
+                }))}
+              />
             </div>
           )}
 

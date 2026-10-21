@@ -353,24 +353,25 @@ export default function TrainerSessionsPage() {
           <Select
             value={listRoomId}
             onValueChange={setListFilter(setListRoomId)}
-          >
-            <option value="">{t('sessions.calendar.list.allRooms')}</option>
-            {rooms.map((room) => (
-              <option key={room.roomId} value={room.roomId}>
-                {room.roomCode} - {room.name}
-              </option>
-            ))}
-          </Select>
+            options={[
+              { value: '', label: t('sessions.calendar.list.allRooms') },
+              ...rooms.map((room) => ({
+                value: room.roomId,
+                label: `${room.roomCode} - ${room.name}`,
+              })),
+            ]}
+          />
           <Select
             value={listStatus}
             onValueChange={setListFilter(setListStatus)}
-          >
-            <option value="">{t('sessions.calendar.list.allStatuses')}</option>
-            <option value="scheduled">{t('sessions.calendar.list.scheduled')}</option>
-            <option value="in_progress">{t('sessions.calendar.list.inProgress')}</option>
-            <option value="completed">{t('sessions.calendar.list.completed')}</option>
-            <option value="cancelled">{t('sessions.calendar.list.cancelled')}</option>
-          </Select>
+            options={[
+              { value: '', label: t('sessions.calendar.list.allStatuses') },
+              { value: 'scheduled', label: t('sessions.calendar.list.scheduled') },
+              { value: 'in_progress', label: t('sessions.calendar.list.inProgress') },
+              { value: 'completed', label: t('sessions.calendar.list.completed') },
+              { value: 'cancelled', label: t('sessions.calendar.list.cancelled') },
+            ]}
+          />
           <DatePickerInput
             aria-label={t('sessions.calendar.list.fromDate')}
             value={listFrom}

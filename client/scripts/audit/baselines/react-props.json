@@ -14,9 +14,6 @@
   "src/pages/member/DashboardPage.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
-  "src/pages/member/workout/BookPtSessionModal.tsx": {
-    "NO_UNSTABLE_KEY": 2
-  },
   "src/pages/owner/reports/RevenuePage.tsx": {
     "NO_UNSTABLE_KEY": 1
   },

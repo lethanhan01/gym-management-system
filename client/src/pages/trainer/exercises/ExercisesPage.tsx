@@ -287,14 +287,11 @@ export default function ExercisesPage() {
             <Select
               value={String(formBodyPartId)}
               onValueChange={(val) => setFormBodyPartId(val ? Number(val) : '')}
-            >
-              <option value="">—</option>
-              {bodyParts.map((item) => (
-                <option key={item.bodyPartId} value={item.bodyPartId}>
-                  {item.name}
-                </option>
-              ))}
-            </Select>
+              options={[
+                { value: '', label: '—' },
+                ...bodyParts.map((item) => ({ value: String(item.bodyPartId), label: item.name })),
+              ]}
+            />
           </label>
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block space-y-2">
@@ -302,28 +299,22 @@ export default function ExercisesPage() {
               <Select
                 value={String(formTargetMuscleId)}
                 onValueChange={(val) => setFormTargetMuscleId(val ? Number(val) : '')}
-              >
-                <option value="">—</option>
-                {muscles.map((item) => (
-                  <option key={item.muscleId} value={item.muscleId}>
-                    {item.name}
-                  </option>
-                ))}
-              </Select>
+                options={[
+                  { value: '', label: '—' },
+                  ...muscles.map((item) => ({ value: String(item.muscleId), label: item.name })),
+                ]}
+              />
             </label>
             <label className="block space-y-2">
               <span className="rogym-field-label">{tm('workout.exercises.fieldEquipment', 'Equipment')}</span>
               <Select
                 value={String(formEquipmentId)}
                 onValueChange={(val) => setFormEquipmentId(val ? Number(val) : '')}
-              >
-                <option value="">—</option>
-                {equipments.map((item) => (
-                  <option key={item.equipmentId} value={item.equipmentId}>
-                    {item.name}
-                  </option>
-                ))}
-              </Select>
+                options={[
+                  { value: '', label: '—' },
+                  ...equipments.map((item) => ({ value: String(item.equipmentId), label: item.name })),
+                ]}
+              />
             </label>
           </div>
           <FormField label={t('exercises.modal.fieldDescription')} fullWidth>

@@ -217,26 +217,26 @@ export default function UsersPage() {
               className="w-full sm:w-[180px]"
               value={position}
               onValueChange={handleFilterChange(setPosition)}
-            >
-              <option value="">{t('staffManagement.users.positions.all')}</option>
-              <option value="staff">{t('staffManagement.users.positions.staff')}</option>
-              <option value="trainer">{t('staffManagement.users.positions.trainer')}</option>
-              <option value="owner">{t('staffManagement.users.positions.owner')}</option>
-            </Select>
+              options={[
+                { value: '', label: t('staffManagement.users.positions.all') },
+                { value: 'staff', label: t('staffManagement.users.positions.staff') },
+                { value: 'trainer', label: t('staffManagement.users.positions.trainer') },
+                { value: 'owner', label: t('staffManagement.users.positions.owner') },
+              ]}
+            />
             <Select
               className="w-full sm:w-[180px]"
               value={status}
               onValueChange={handleFilterChange(setStatus)}
               required
-            >
-              <option value="">{t('staffManagement.users.statusFilter.all')}</option>
-              <option value="active">{t('usersOverview.userStatus.active')}</option>
-              <option value="pending_verification">
-                {t('usersOverview.userStatus.pendingVerification')}
-              </option>
-              <option value="locked">{t('usersOverview.userStatus.locked')}</option>
-              <option value="deleted">{t('usersOverview.userStatus.deleted')}</option>
-            </Select>
+              options={[
+                { value: '', label: t('staffManagement.users.statusFilter.all') },
+                { value: 'active', label: t('usersOverview.userStatus.active') },
+                { value: 'pending_verification', label: t('usersOverview.userStatus.pendingVerification') },
+                { value: 'locked', label: t('usersOverview.userStatus.locked') },
+                { value: 'deleted', label: t('usersOverview.userStatus.deleted') },
+              ]}
+            />
           </div>
         }
       />
