@@ -121,15 +121,6 @@
   "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
   },
-  "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 13
-  },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 54
-  },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 69
-  },
   "src/pages/owner/DashboardPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 29
   },

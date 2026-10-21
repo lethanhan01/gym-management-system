@@ -136,8 +136,11 @@
   "src/pages/member/workout/MyPlanPage.tsx": {
     "NO_INLINE_STYLE": 1
   },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "NO_MAGIC_DIMENSIONS": 2
+  "src/pages/member/workout/workout-schedule-cells.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/pages/member/workout/workout-schedule-sidebar.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/owner/rbac/GroupsPage.tsx": {
     "NO_MAGIC_DIMENSIONS": 1

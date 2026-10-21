@@ -309,9 +309,7 @@
     "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_MAGIC_DIMENSIONS": 1,
-    "NO_NONSEMANTIC_TAGS": 13
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/workout/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1
@@ -320,18 +318,20 @@
     "FILE_SIZE_LIMIT": 1,
     "NO_INLINE_STYLE": 1
   },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "FORMS_LABEL_ASSOC": 3,
-    "NO_NONSEMANTIC_TAGS": 54
+  "src/pages/member/workout/plan-builder-forms.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/workout/plan-builder-name-view.tsx": {
+    "FORMS_LABEL_ASSOC": 2
+  },
+  "src/pages/member/workout/workout-schedule-cells.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
+  },
+  "src/pages/member/workout/workout-schedule-sidebar.tsx": {
+    "NO_MAGIC_DIMENSIONS": 1
   },
   "src/pages/member/workout/workout-session-subcomponents.tsx": {
     "FORMS_LABEL_ASSOC": 2
-  },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_MAGIC_DIMENSIONS": 2,
-    "NO_NONSEMANTIC_TAGS": 69
   },
   "src/pages/owner/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,

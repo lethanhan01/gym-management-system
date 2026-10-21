@@ -95,19 +95,10 @@
   "src/pages/member/workout/create-session/WorkoutFocusModal.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/member/workout/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/member/workout/MyPlanPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/owner/DashboardPage.tsx": {

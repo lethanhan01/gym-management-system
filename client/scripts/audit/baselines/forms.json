@@ -41,8 +41,11 @@
   "src/pages/member/workout/CancelPtBookingModal.tsx": {
     "FORMS_LABEL_ASSOC": 1
   },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "FORMS_LABEL_ASSOC": 3
+  "src/pages/member/workout/plan-builder-forms.tsx": {
+    "FORMS_LABEL_ASSOC": 1
+  },
+  "src/pages/member/workout/plan-builder-name-view.tsx": {
+    "FORMS_LABEL_ASSOC": 2
   },
   "src/pages/member/workout/workout-session-subcomponents.tsx": {
     "FORMS_LABEL_ASSOC": 2
