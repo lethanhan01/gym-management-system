@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { AlertCircle, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Button } from './Button'
+import { Card } from './Card'
 import { cn } from '@/lib/utils'
 
 export function Page({ children, className }: Readonly<{ children: ReactNode; className?: string }>) {

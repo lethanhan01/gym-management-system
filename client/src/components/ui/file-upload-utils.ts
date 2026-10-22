@@ -122,3 +122,25 @@ export function validateFile(file: File, maxSizeMB: number, accept?: string): st
   }
   return null
 }
+
+export function createSafeObjectUrl(file: File): string | null {
+  if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+    try {
+      return URL.createObjectURL(file)
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+export function revokeSafeObjectUrl(url: string): void {
+  if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      // ignore
+    }
+  }
+}
+

@@ -508,6 +508,8 @@ export {
   type TabsBarProps,
   type TabsVariant,
   type TabsSize,
+  type TabsContextValue,
+  useTabsContext,
 } from './Tabs'
 export {
   SegmentedControl,
@@ -528,6 +530,10 @@ export {
   type AccordionGroupProps,
   type AccordionType,
   type AccordionVariant,
+  type AccordionContextValue,
+  type AccordionItemContextValue,
+  useAccordionContext,
+  useAccordionItemContext,
 } from './Accordion'
 export {
   Stepper,

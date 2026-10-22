@@ -81,9 +81,10 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
               nodeStyle =
                 'bg-surface-card border border-line-subtle text-fg-dim'
             }
+            const stepKey = step.id || (typeof step.title === 'string' ? step.title : `step-v-${steps.indexOf(step)}`)
 
             return (
-              <div key={step.id ?? idx} className="relative flex items-start gap-4 group">
+              <div key={stepKey} className="relative flex items-start gap-4 group">
                 {/* Connector line */}
                 {!isLast && (
                   <div
@@ -168,8 +169,10 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                 'bg-surface-card border border-line-subtle text-fg-dim'
             }
 
+            const stepKey = step.id || (typeof step.title === 'string' ? step.title : `step-h-${steps.indexOf(step)}`)
+
             return (
-              <Fragment key={step.id ?? idx}>
+              <Fragment key={stepKey}>
                 <div className="flex flex-col items-center text-center group min-w-0">
                   {/* Step node */}
                   <button

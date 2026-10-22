@@ -90,7 +90,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
               e.stopPropagation()
               onRemove()
             }}
-            className="ml-0.5 -mr-1 p-0.5 rounded-full hover:bg-surface-card-hover text-fg-muted hover:text-fg-primary transition-colors opacity-70 hover:opacity-100"
+            className="relative ml-0.5 -mr-1 p-0.5 rounded-full hover:bg-surface-card-hover text-fg-muted hover:text-fg-primary transition-colors opacity-70 hover:opacity-100 cursor-pointer after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:min-h-[44px] after:min-w-[44px] after:w-full after:h-full sm:after:hidden"
             aria-label="Xóa"
           >
             <X size={closeIconSize} />

@@ -15,7 +15,7 @@ export const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <RadixDialog.Overlay
     className={cn(
-      'fixed inset-0 z-[85] bg-surface-overlay/80 backdrop-blur-[2px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+      'fixed inset-0 z-modal bg-surface-overlay/80 backdrop-blur-[2px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
       className
     )}
     {...props}
@@ -62,7 +62,7 @@ export const SheetContent = React.forwardRef<
       <RadixDialog.Content
         ref={ref}
         className={cn(
-          'fixed z-[86] flex flex-col gap-4 bg-surface-card p-6 text-fg-primary shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-hidden overflow-y-auto',
+          'fixed z-modal flex flex-col gap-4 bg-surface-card p-6 text-fg-primary shadow-2xl transition ease-in-out duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300 outline-hidden overflow-y-auto',
           sideVariants[side],
           className
         )}

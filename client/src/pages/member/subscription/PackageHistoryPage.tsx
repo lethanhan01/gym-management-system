@@ -1,86 +1,27 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpDown } from 'lucide-react'
 import subscriptionService, { type Subscription } from '@/services/subscription.service'
 import paymentService, { type Payment } from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
 import {
-  Badge,
+  Box,
   Button,
-  Card,
-  CardTitle,
   Page,
-  PageEmptyState,
   PageHeader,
-  PageSkeleton,
-  Pagination,
-  ResponsiveTable,
   Tabs,
   TabsList,
   TabsTrigger,
 } from '@/components/ui'
-
-import { getPaymentMethodLabel } from '@/components/payment/payment-method-data'
-import { formatVnd } from '@/lib/currency'
-import { formatDate } from '@/lib/date'
-
-const SUB_STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' }> = {
-  active:    { label: 'Đang hoạt động', tone: 'success' },
-  pending:   { label: 'Chờ kích hoạt',  tone: 'warning' },
-  expired:   { label: 'Đã hết hạn',     tone: 'neutral' },
-  cancelled: { label: 'Đã huỷ',         tone: 'danger' },
-}
-
-const PAY_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'neutral' }> = {
-  success: { label: 'Thành công', tone: 'success' },
-  failed:  { label: 'Thất bại',   tone: 'danger' },
-}
+import { PackageHistorySubList } from './package-history/PackageHistorySubList'
+import { PackageHistoryPaymentList } from './package-history/PackageHistoryPaymentList'
 
 const PAGE_SIZE = 5
-
-function IslandGroup<T extends string>({
-  options,
-  value,
-  onChange,
-}: Readonly<{
-  options: { value: T; label: string }[]
-  value: T
-  onChange: (val: T) => void
-}>) {
-  return (
-    <div className="inline-flex rounded-xl p-1 bg-surface-card border border-border-default gap-1">
-      {options.map(opt => (
-        <Button
-          key={opt.value}
-          variant={value === opt.value ? 'primary' : 'outline-white'}
-          size="sm"
-          onClick={() => onChange(opt.value)}
-        >
-          {opt.label}
-        </Button>
-      ))}
-    </div>
-  )
-}
-
-const METHOD_OPTIONS = [
-  { value: 'all', label: 'Tất cả PT' },
-  { value: 'vietqr', label: 'VietQR' },
-  { value: 'cash', label: 'Tiền mặt' },
-  { value: 'card', label: 'Thẻ' },
-]
-
-const STATUS_OPTIONS = [
-  { value: 'all', label: 'Tất cả trạng thái' },
-  { value: 'success', label: 'Thành công' },
-  { value: 'failed', label: 'Thất bại' },
-]
 
 export default function PackageHistoryPage() {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
-  const user = useAuthStore(state => state.user)
+  const user = useAuthStore((state) => state.user)
   const memberId = user?.memberId ? String(user.memberId) : ''
 
   const [activeTab, setActiveTab] = useState<'subscriptions' | 'payments'>('subscriptions')
@@ -102,8 +43,9 @@ export default function PackageHistoryPage() {
     if (!memberId) return
 
     setLoadingSubs(true)
-    subscriptionService.getByMember(memberId)
-      .then(res => {
+    subscriptionService
+      .getByMember(memberId)
+      .then((res) => {
         const sorted = (res ?? []).slice().sort(
           (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
         )
@@ -113,16 +55,17 @@ export default function PackageHistoryPage() {
       .finally(() => setLoadingSubs(false))
 
     setLoadingPays(true)
-    paymentService.listByMember(memberId)
-      .then(res => setPayments(res ?? []))
+    paymentService
+      .listByMember(memberId)
+      .then((res) => setPayments(res ?? []))
       .catch(() => setPayments([]))
       .finally(() => setLoadingPays(false))
   }, [memberId])
 
   // Filtered & sorted payments
   const filteredPayments = payments
-    .filter(p => methodFilter === 'all' || p.method === methodFilter)
-    .filter(p => statusFilter === 'all' || p.status === statusFilter)
+    .filter((p) => methodFilter === 'all' || p.method === methodFilter)
+    .filter((p) => statusFilter === 'all' || p.status === statusFilter)
     .sort((a, b) => {
       const ta = new Date(a.paidAt).getTime()
       const tb = new Date(b.paidAt).getTime()
@@ -154,119 +97,60 @@ export default function PackageHistoryPage() {
         }
       />
 
-      <nav className="mb-6">
-        <Tabs value={activeTab} onValueChange={(tab) => setActiveTab(tab as 'subscriptions' | 'payments')}>
+      <Box as="nav" className="mb-6">
+        <Tabs
+          value={activeTab}
+          onValueChange={(tab) => setActiveTab(tab as 'subscriptions' | 'payments')}
+        >
           <TabsList>
-            <TabsTrigger value="subscriptions">{t('subscription.history.tabSubscriptions')}</TabsTrigger>
-            <TabsTrigger value="payments">{t('subscription.history.tabPayments')}</TabsTrigger>
+            <TabsTrigger value="subscriptions">
+              {t('subscription.history.tabSubscriptions')}
+            </TabsTrigger>
+            <TabsTrigger value="payments">
+              {t('subscription.history.tabPayments')}
+            </TabsTrigger>
           </TabsList>
         </Tabs>
-      </nav>
-
+      </Box>
 
       {/* Subscriptions tab */}
       {activeTab === 'subscriptions' && (
-        loadingSubs ? (
-          <PageSkeleton rows={4} />
-        ) : subs.length === 0 ? (
-          <PageEmptyState
-            title={t('subscription.history.emptySubscriptions')}
-          />
-        ) : (
-          <main className="space-y-4">
-            <div className="flex flex-col gap-3">
-              {pagedSubs.map(sub => {
-                const st = SUB_STATUS[sub.status] ?? { label: sub.status, tone: 'neutral' as const }
-                const statusLabel = t(`subscription.history.statusLabel.${sub.status}`, { defaultValue: st.label })
-                return (
-                  <Card
-                    as="article"
-                    key={sub.subscriptionId}
-                    variant="compact"
-                    padding="sm"
-                  >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle size="sm" as="p" className="mb-1.5 font-heading">
-                          {sub.packageName ?? t('subscription.history.packageFallback')}
-                        </CardTitle>
-                        <p className="text-sm text-fg-secondary">
-                          {formatDate(sub.startDate)} → {formatDate(sub.endDate)}
-                        </p>
-                        {sub.status === 'cancelled' && sub.cancelledAt && (
-                          <p className="text-xs text-status-danger-fg mt-1">{t('subscription.history.cancelledAt', { date: formatDate(sub.cancelledAt) })}</p>
-                        )}
-                      </div>
-                      <Badge tone={st.tone}>{statusLabel}</Badge>
-                    </div>
-                  </Card>
-                )
-              })}
-            </div>
-            <Pagination
-              page={subPage}
-              totalPages={totalSubPages}
-              onPageChange={p => { setSubPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-            />
-          </main>
-        )
+        <PackageHistorySubList
+          loading={loadingSubs}
+          subs={subs}
+          pagedSubs={pagedSubs}
+          page={subPage}
+          totalPages={totalSubPages}
+          onPageChange={setSubPage}
+        />
       )}
 
       {/* Payments tab */}
       {activeTab === 'payments' && (
-        <main className="space-y-4">
-          {/* Filters row */}
-          <section className="flex gap-3 mb-5 flex-wrap items-center">
-            <IslandGroup options={METHOD_OPTIONS} value={methodFilter} onChange={v => { setMethodFilter(v); setPage(1) }} />
-            <IslandGroup options={STATUS_OPTIONS} value={statusFilter} onChange={v => { setStatusFilter(v); setPage(1) }} />
-
-            <Button
-              variant="outline-white"
-              size="sm"
-              onClick={() => { setSortDir(d => d === 'desc' ? 'asc' : 'desc'); setPage(1) }}
-              leftIcon={<ArrowUpDown size={13} />}
-            >
-              {sortDir === 'desc' ? t('subscription.history.sortNewest') : t('subscription.history.sortOldest')}
-            </Button>
-          </section>
-
-          {loadingPays ? (
-            <PageSkeleton rows={4} />
-          ) : filteredPayments.length === 0 ? (
-            <PageEmptyState
-              title={t('subscription.history.emptyPayments')}
-            />
-          ) : (
-            <>
-              <ResponsiveTable<Payment>
-                columns={[
-                  { key: 'date', header: t('subscription.history.tableDate'), render: (p) => <span className="text-fg-primary">{formatDate(p.paidAt)}</span> },
-                  { key: 'pkg', header: t('subscription.history.tablePackage'), render: (p) => <span className="text-fg-secondary">{p.packageName ?? '—'}</span> },
-                  { key: 'method', header: t('subscription.history.tableMethod'), render: (p) => <span className="text-fg-muted">{getPaymentMethodLabel(p.method, true)}</span> },
-                  { key: 'amount', header: t('subscription.history.tableAmount'), render: (p) => <span className="font-semibold text-action-accent">{formatVnd(p.amount)}</span> },
-                  {
-                    key: 'status',
-                    header: t('subscription.history.tableStatus'),
-                    render: (p) => {
-                      const ps = PAY_STATUS[p.status] ?? { label: p.status, tone: 'neutral' as const }
-                      const payStatusLabel = t(`subscription.history.payStatusLabel.${p.status}`, { defaultValue: ps.label })
-                      return <Badge tone={ps.tone}>{payStatusLabel}</Badge>
-                    },
-                  },
-                ]}
-                data={pagedPayments}
-                keyExtractor={(p) => String(p.paymentId)}
-              />
-              <Pagination
-                page={page}
-                totalPages={totalPayPages}
-                onPageChange={p => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-              />
-            </>
-          )}
-        </main>
+        <PackageHistoryPaymentList
+          loading={loadingPays}
+          filteredPayments={filteredPayments}
+          pagedPayments={pagedPayments}
+          methodFilter={methodFilter}
+          statusFilter={statusFilter}
+          sortDir={sortDir}
+          page={page}
+          totalPages={totalPayPages}
+          onMethodFilterChange={(v) => {
+            setMethodFilter(v)
+            setPage(1)
+          }}
+          onStatusFilterChange={(v) => {
+            setStatusFilter(v)
+            setPage(1)
+          }}
+          onToggleSort={() => {
+            setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'))
+            setPage(1)
+          }}
+          onPageChange={setPage}
+        />
       )}
     </Page>
   )
 }
-

@@ -117,5 +117,19 @@ describe('Accordion Component', () => {
     fireEvent.keyDown(trigger2, { key: 'ArrowUp' })
     expect(document.activeElement).toBe(trigger1)
   })
+
+  it('supports compound dot notation (Accordion.Item, Accordion.Trigger, Accordion.Content)', () => {
+    render(
+      <Accordion defaultValue="c-1">
+        <Accordion.Item value="c-1">
+          <Accordion.Trigger>Compound 1</Accordion.Trigger>
+          <Accordion.Content>Nội dung compound 1</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
+    )
+
+    expect(screen.getByText('Compound 1')).toBeInTheDocument()
+    expect(screen.getByText('Nội dung compound 1')).toBeInTheDocument()
+  })
 })
 

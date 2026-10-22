@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SlidersHorizontal } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button } from './Button'
 import { cn } from '@/lib/utils'
 
 export type FilterDropdownSize = 'sm' | 'md' | 'lg'

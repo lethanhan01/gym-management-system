@@ -14,6 +14,8 @@ import {
   Card,
   Button,
   ConfirmDialog,
+  Text,
+  VStack,
 } from '@/components/ui'
 import { parsePackageBenefits } from '@/lib/package'
 import { isSubscriptionActive } from '@/lib/subscription'
@@ -38,7 +40,7 @@ function SubscriptionEmptyState({
     return (
       <Card variant="compact" className="flex flex-col items-center justify-center py-16 gap-4 text-center">
         <AlertCircle size={40} className="text-status-danger-fg" />
-        <p className="text-fg-secondary">{error}</p>
+        <Text size="sm" tone="muted">{error}</Text>
         <Button onClick={onNavigateSetup} variant="primary">
           {actionText}
         </Button>
@@ -48,7 +50,7 @@ function SubscriptionEmptyState({
   return (
     <Card variant="compact" className="flex flex-col items-center justify-center text-center py-16 gap-4">
       <ShoppingBag size={48} className="text-fg-secondary" />
-      <p className="text-fg-secondary">{emptyStateText}</p>
+      <Text size="sm" tone="muted">{emptyStateText}</Text>
       <Button onClick={onNavigateSetup} variant="primary">
         {actionText}
       </Button>
@@ -200,18 +202,18 @@ export default function CurrentPackagePage() {
           onClose={() => setCancelTarget(null)}
           onConfirm={handleCancel}
           description={
-            <div className="space-y-1">
-              <p className="font-semibold text-fg-primary">
+            <VStack gap={1}>
+              <Text weight="semibold" className="text-fg-primary">
                 {t('subscription.current.cancelDialog.titleWithName', {
                   name: cancelTarget.packageName ?? t('subscription.current.packageFallback'),
                 })}
-              </p>
-              <p>
+              </Text>
+              <Text size="sm" tone="muted">
                 {cancelTarget.status === 'pending'
                   ? t('subscription.current.cancelDialog.bodyPending')
                   : t('subscription.current.cancelDialog.bodyActive')}
-              </p>
-            </div>
+              </Text>
+            </VStack>
           }
           cancelLabel={t('subscription.current.cancelDialog.buttonKeep')}
           confirmLabel={t('subscription.current.cancelDialog.buttonConfirmCancel')}

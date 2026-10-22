@@ -136,6 +136,13 @@
   --font-anton: Anton, sans-serif;
   --font-body: var(--font-body);
   --font-display: var(--font-display);
+
+  /* 14. Thang đo Z-Index 5 tầng chuẩn RoGym (SEM-TOKEN-010) */
+  --z-index-base: var(--z-base);
+  --z-index-sticky: var(--z-sticky);
+  --z-index-dropdown: var(--z-dropdown);
+  --z-index-modal: var(--z-modal);
+  --z-index-toast: var(--z-toast);
 }
 
 /* Định nghĩa variant dark theo class & data-theme để tránh phụ thuộc prefers-color-scheme */

@@ -81,7 +81,7 @@ export function Modal({
       aria-modal="true"
       aria-labelledby="modal-title"
       tabIndex={-1}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-surface-overlay/80 backdrop-blur-[2px] p-3 sm:p-4 animate-in fade-in duration-200 border-none m-0 max-w-none max-h-none w-full h-full"
+      className="fixed inset-0 z-modal flex items-center justify-center bg-surface-overlay/80 backdrop-blur-[2px] p-3 sm:p-4 animate-in fade-in duration-200 border-none m-0 max-w-none max-h-none w-full h-full"
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose()
       }}

@@ -117,5 +117,26 @@ describe('Tabs Component', () => {
     expect(document.activeElement).toBe(tab1)
     expect(tab1).toHaveAttribute('aria-selected', 'true')
   })
+
+  it('supports compound dot notation (Tabs.List, Tabs.Trigger, Tabs.Content)', () => {
+    render(
+      <Tabs defaultValue="overview">
+        <Tabs.List>
+          <Tabs.Trigger value="overview">Tổng quan</Tabs.Trigger>
+          <Tabs.Trigger value="details">Chi tiết</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="overview">Nội dung tổng quan</Tabs.Content>
+        <Tabs.Content value="details">Nội dung chi tiết</Tabs.Content>
+      </Tabs>
+    )
+
+    expect(screen.getByText('Tổng quan')).toBeInTheDocument()
+    expect(screen.getByText('Nội dung tổng quan')).toBeInTheDocument()
+    expect(screen.queryByText('Nội dung chi tiết')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Chi tiết' }))
+    expect(screen.getByText('Nội dung chi tiết')).toBeInTheDocument()
+    expect(screen.queryByText('Nội dung tổng quan')).not.toBeInTheDocument()
+  })
 })
 

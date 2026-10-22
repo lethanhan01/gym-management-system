@@ -1,56 +1,29 @@
 import {
-  createContext,
   forwardRef,
   useCallback,
-  useContext,
   useId,
   useMemo,
   useState,
-  type ButtonHTMLAttributes,
   type HTMLAttributes,
-  type KeyboardEvent,
   type ReactNode,
 } from 'react'
-import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
-
-export type AccordionType = 'single' | 'multiple'
-export type AccordionVariant = 'card' | 'separated' | 'flush'
-
-interface AccordionContextValue {
-  type: AccordionType
-  variant: AccordionVariant
-  isExpanded: (value: string) => boolean
-  toggleItem: (value: string) => void
-  baseId: string
-}
-
-const AccordionContext = createContext<AccordionContextValue | null>(null)
-
-function useAccordionContext() {
-  const ctx = useContext(AccordionContext)
-  if (!ctx) {
-    throw new Error('Accordion compound components must be used within an <Accordion> provider')
-  }
-  return ctx
-}
-
-interface AccordionItemContextValue {
-  value: string
-  disabled?: boolean
-  isOpen: boolean
-  itemId: string
-}
-
-const AccordionItemContext = createContext<AccordionItemContextValue | null>(null)
-
-function useAccordionItemContext() {
-  const ctx = useContext(AccordionItemContext)
-  if (!ctx) {
-    throw new Error('AccordionTrigger and AccordionContent must be used within an <AccordionItem>')
-  }
-  return ctx
-}
+import {
+  AccordionContext,
+  getNextMultipleValue,
+  getNextSingleValue,
+  type AccordionContextValue,
+  type AccordionType,
+  type AccordionVariant,
+} from './accordion-utils'
+import {
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionTriggerProps,
+} from './accordion-subcomponents'
 
 export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
   type?: AccordionType
@@ -63,24 +36,13 @@ export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode
 }
 
-function getNextMultipleValue(currentValue: string | string[], itemValue: string): string[] {
-  const arr = Array.isArray(currentValue) ? [...currentValue] : []
-  const index = arr.indexOf(itemValue)
-  if (index > -1) {
-    return arr.filter((v) => v !== itemValue)
-  }
-  return [...arr, itemValue]
-}
-
-function getNextSingleValue(
-  currentValue: string | string[],
-  itemValue: string,
-  collapsible?: boolean
-): string | null {
-  if (currentValue === itemValue) {
-    return collapsible ? '' : null
-  }
-  return itemValue
+export type AccordionComponent = React.ForwardRefExoticComponent<
+  AccordionProps & React.RefAttributes<HTMLDivElement>
+> & {
+  Item: typeof AccordionItem
+  Trigger: typeof AccordionTrigger
+  Content: typeof AccordionContent
+  Group: typeof AccordionGroup
 }
 
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
@@ -147,184 +109,20 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 
     return (
       <AccordionContext.Provider value={accordionContextValue}>
-        <div ref={ref} className={cn('w-full space-y-2.5', className)} {...props}>
+        <div
+          ref={ref}
+          data-accordion-root
+          className={cn('w-full space-y-2.5', className)}
+          {...props}
+        >
           {children}
         </div>
       </AccordionContext.Provider>
     )
   }
-)
+) as AccordionComponent
+
 Accordion.displayName = 'Accordion'
-
-export interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
-  value: string
-  disabled?: boolean
-  className?: string
-  children?: ReactNode
-}
-
-const ITEM_VARIANT_CLASSES: Record<AccordionVariant, string> = {
-  card: 'rounded-2xl border border-line-accent-subtle bg-surface-card overflow-hidden transition-all duration-200 shadow-xs',
-  separated: 'rounded-xl border border-line-subtle bg-surface-sunken overflow-hidden transition-all duration-200',
-  flush: 'border-b border-line-subtle transition-all duration-200 first:border-t',
-}
-
-export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ value, disabled = false, className, children, ...props }, ref) => {
-    const { isExpanded, variant, baseId } = useAccordionContext()
-    const isOpen = isExpanded(value)
-    const itemId = `${baseId}-item-${value}`
-
-    const itemContextValue = useMemo<AccordionItemContextValue>(
-      () => ({ value, disabled, isOpen, itemId }),
-      [value, disabled, isOpen, itemId]
-    )
-
-    return (
-      <AccordionItemContext.Provider value={itemContextValue}>
-        <div
-          ref={ref}
-          className={cn(
-            ITEM_VARIANT_CLASSES[variant],
-            disabled && 'opacity-50 pointer-events-none',
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </div>
-      </AccordionItemContext.Provider>
-    )
-  }
-)
-AccordionItem.displayName = 'AccordionItem'
-
-export interface AccordionTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  className?: string
-  leftIcon?: ReactNode
-  badge?: ReactNode
-  hideChevron?: boolean
-  children?: ReactNode
-}
-
-export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  (
-    {
-      className,
-      leftIcon,
-      badge,
-      hideChevron = false,
-      children,
-      onClick,
-      onKeyDown,
-      ...props
-    },
-    ref
-  ) => {
-    const { toggleItem } = useAccordionContext()
-    const { value, disabled, isOpen, itemId } = useAccordionItemContext()
-
-    const headerId = `${itemId}-header`
-    const panelId = `${itemId}-panel`
-
-    const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-      onKeyDown?.(e)
-      if (e.defaultPrevented) return
-
-      const currentTrigger = e.currentTarget
-      const container = currentTrigger.closest('[data-accordion-root]') || currentTrigger.parentElement?.parentElement?.parentElement
-      const triggers = container ? Array.from(container.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')) : []
-      const currentIndex = triggers.indexOf(currentTrigger)
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault()
-        const nextTrigger = triggers[(currentIndex + 1) % triggers.length]
-        nextTrigger?.focus()
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault()
-        const prevTrigger = triggers[(currentIndex - 1 + triggers.length) % triggers.length]
-        prevTrigger?.focus()
-      } else if (e.key === 'Home') {
-        e.preventDefault()
-        triggers[0]?.focus()
-      } else if (e.key === 'End') {
-        e.preventDefault()
-        triggers.at(-1)?.focus()
-      }
-    }
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        id={headerId}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        disabled={disabled}
-        onClick={(e) => {
-          onClick?.(e)
-          if (!e.defaultPrevented) {
-            toggleItem(value)
-          }
-        }}
-        onKeyDown={handleKeyDown}
-        className={cn(
-          'flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left font-semibold text-fg-primary transition-all hover:bg-surface-card-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-action-primary select-none',
-          className
-        )}
-        {...props}
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          {leftIcon && <span className="shrink-0 text-action-primary">{leftIcon}</span>}
-          <span className="truncate">{children}</span>
-          {badge && <span className="shrink-0">{badge}</span>}
-        </div>
-
-        {!hideChevron && (
-          <ChevronDown
-            size={18}
-            className={cn(
-              'shrink-0 text-fg-dim transition-transform duration-200',
-              isOpen && 'rotate-180 text-action-primary'
-            )}
-          />
-        )}
-      </button>
-    )
-  }
-)
-AccordionTrigger.displayName = 'AccordionTrigger'
-
-export interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
-  className?: string
-  children?: ReactNode
-}
-
-export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
-  ({ className, children, ...props }, ref) => {
-    const { isOpen, itemId } = useAccordionItemContext()
-    const headerId = `${itemId}-header`
-    const panelId = `${itemId}-panel`
-
-    if (!isOpen) return null
-
-    return (
-      <section
-        ref={ref as React.Ref<HTMLElement>}
-        id={panelId}
-        aria-labelledby={headerId}
-        className={cn(
-          'px-4 sm:px-5 pb-4 pt-1 text-sm text-fg-secondary border-t border-line-subtle animate-in fade-in-50 duration-200 leading-relaxed',
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </section>
-    )
-  }
-)
-AccordionContent.displayName = 'AccordionContent'
 
 // ── Data-driven helper: AccordionGroup ──
 export interface AccordionGroupItem {
@@ -380,3 +178,27 @@ export const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
   }
 )
 AccordionGroup.displayName = 'AccordionGroup'
+
+// ── Compound attachments ──
+Accordion.Item = AccordionItem
+Accordion.Trigger = AccordionTrigger
+Accordion.Content = AccordionContent
+Accordion.Group = AccordionGroup
+
+// ── Re-exports for 100% backward compatibility ──
+export {
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+  type AccordionItemProps,
+  type AccordionTriggerProps,
+  type AccordionContentProps,
+}
+export {
+  useAccordionContext,
+  useAccordionItemContext,
+  type AccordionType,
+  type AccordionVariant,
+  type AccordionContextValue,
+  type AccordionItemContextValue,
+} from './accordion-utils'

@@ -70,7 +70,7 @@ export function SegmentedControl({
       }}
       disabled={disabled}
       className={cn(
-        'inline-flex items-center border border-white/10 bg-white/[0.03] backdrop-blur-md',
+        'inline-flex items-center rounded-xl border border-line-subtle bg-surface-card-inset backdrop-blur-md gap-1',
         styles.container,
         fullWidth && 'w-full flex',
         className
@@ -83,11 +83,14 @@ export function SegmentedControl({
           value={option.value}
           disabled={option.disabled || disabled}
           className={cn(
-            'inline-flex items-center justify-center font-medium text-white/70 transition-all duration-150 select-none',
-            'hover:text-white hover:bg-white/[0.05]',
-            'focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[var(--rogym-teal)]',
-            'data-[state=on]:bg-[var(--rogym-teal)] data-[state=on]:text-[var(--rogym-green-dark)] data-[state=on]:font-semibold data-[state=on]:shadow-[0_2px_8px_rgba(0,0,0,0.3)]',
+            'relative inline-flex items-center justify-center font-medium text-fg-muted transition-all duration-150 select-none cursor-pointer',
+            'hover:text-fg-primary hover:bg-surface-card-hover',
+            'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring',
+            'data-[state=on]:bg-surface-elevated data-[state=on]:text-action-primary data-[state=on]:font-semibold data-[state=on]:border data-[state=on]:border-line-subtle data-[state=on]:shadow-xs',
             'disabled:pointer-events-none disabled:opacity-40',
+            // Touch Target Expander >= 44x44px trên mobile
+            'after:content-[""] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2',
+            'after:min-h-[44px] after:min-w-[44px] after:w-full after:h-full sm:after:hidden',
             styles.item,
             fullWidth && 'flex-1 min-w-0',
             itemClassName
@@ -96,7 +99,7 @@ export function SegmentedControl({
           {option.icon && <span className="shrink-0">{option.icon}</span>}
           <span className="truncate">{option.label}</span>
           {option.count !== undefined && (
-            <span className="ml-1 rounded-full px-1.5 py-0.2 text-[10px] font-bold bg-white/20 data-[state=on]:bg-[var(--rogym-green-dark)]/20">
+            <span className="ml-1 rounded-full px-1.5 py-0.2 text-[10px] font-bold bg-surface-card text-fg-secondary border border-line-subtle data-[state=on]:bg-action-primary/10 data-[state=on]:text-action-primary data-[state=on]:border-action-primary/20">
               {option.count}
             </span>
           )}

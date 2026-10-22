@@ -87,8 +87,8 @@ export function TimeSlotPicker({
   if (loading) {
     return (
       <div className={cn('grid gap-2.5 py-1', columnClasses[columns], className)}>
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-14 rounded-xl" />
+        {['slot-sk1', 'slot-sk2', 'slot-sk3', 'slot-sk4', 'slot-sk5', 'slot-sk6'].map((slotKey) => (
+          <Skeleton key={slotKey} className="h-14 rounded-xl" />
         ))}
       </div>
     )

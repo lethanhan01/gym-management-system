@@ -14,6 +14,8 @@ import {
   type FileUploadVariant,
   FileUploadContext,
   validateFile,
+  createSafeObjectUrl,
+  revokeSafeObjectUrl,
 } from './file-upload-utils'
 import {
   FileUploadDropzone,
@@ -58,27 +60,6 @@ interface FileUploadComponent
   Preview: typeof FileUploadPreview
   ProgressBar: typeof FileUploadProgressBar
   RemoveButton: typeof FileUploadRemoveButton
-}
-
-function createSafeObjectUrl(file: File): string | null {
-  if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
-    try {
-      return URL.createObjectURL(file)
-    } catch {
-      return null
-    }
-  }
-  return null
-}
-
-function revokeSafeObjectUrl(url: string) {
-  if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
-    try {
-      URL.revokeObjectURL(url)
-    } catch {
-      // ignore
-    }
-  }
 }
 
 export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
