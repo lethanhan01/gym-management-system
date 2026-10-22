@@ -1,14 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Box,
-  Flex,
-  Label,
-  Page,
-  PageErrorState,
-  PageHeader,
-  Select,
-} from '@/components/ui'
+import { Label, Select } from '@/components/ui/forms'
+import { Box, Flex, Page, PageErrorState, PageHeader } from '@/components/ui/layout'
 import workoutService, { type WorkoutLog } from '@/services/workout.service'
 import { useAuthStore } from '@/stores/authStore'
 import {

@@ -7,7 +7,9 @@ import { hasActiveSubscription } from '@/utils/subscription'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import trainerService, { type Trainer } from '@/services/trainer.service'
 import { useAuthStore } from '@/stores/authStore'
-import { Button, Card, Page, PageHeader } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Page, PageHeader } from '@/components/ui/layout'
 import { PackagePicker, PackagePickerSkeleton } from '@/components/subscription/PackagePicker'
 
 export default function SubscriptionSetupPage() {

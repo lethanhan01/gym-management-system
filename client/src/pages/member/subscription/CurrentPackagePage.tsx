@@ -7,16 +7,11 @@ import packageService, { type Package } from '@/services/package.service'
 import paymentService, { type Payment } from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
-import {
-  Page,
-  PageHeader,
-  PageSkeleton,
-  Card,
-  Button,
-  ConfirmDialog,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { ConfirmDialog } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { parsePackageBenefits } from '@/utils/package'
 import { isSubscriptionActive } from '@/utils/subscription'
 import { toast } from '@/lib/toast'

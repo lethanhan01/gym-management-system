@@ -11,9 +11,12 @@ import {
 } from 'react'
 import { ImageIcon, Smile, Send, X, Loader2 } from 'lucide-react'
 import type { EmojiClickData } from 'emoji-picker-react'
-import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui'
-import { Tooltip } from '@/components/ui'
-import { Button, Image, Input, Textarea } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Image } from '@/components/ui/data-display'
+import { Input, Textarea } from '@/components/ui/forms'
+import { Popover, PopoverContent, PopoverTrigger, Tooltip } from '@/components/ui/overlay'
+
+
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { cn } from '@/utils/cn'

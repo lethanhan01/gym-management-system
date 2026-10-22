@@ -2,18 +2,10 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { TrainingSession } from '@/services/training-session.service'
-import {
-  Button,
-  Card,
-  HStack,
-  Table,
-  TableBody,
-  TableCaption,
-  TableHead,
-  TableHeader,
-  TableRow,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, Table, TableBody, TableCaption, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { HStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import {
   dateKey,
   fmtMonthYear,

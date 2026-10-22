@@ -7,16 +7,10 @@ import {
   Layers,
   Zap,
 } from 'lucide-react'
-import {
-  Badge,
-  Button,
-  LanguageSwitcher,
-  StatCard,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, StatCard } from '@/components/ui/data-display'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/navigation'
+import { LanguageSwitcher } from '@/components/ui/typography'
 import { QuickComponentFinder } from './showcase/components/QuickComponentFinder'
 import { ButtonsShowcase } from './showcase/sections/ButtonsShowcase'
 import { FormsShowcase } from './showcase/sections/FormsShowcase'

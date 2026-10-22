@@ -1,6 +1,6 @@
 // rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Enterprise data-dense layout slots]
 import type { HTMLAttributes, ReactNode } from 'react'
-import { Card } from '@/components/ui'
+import { Card } from '@/components/ui/data-display'
 import { cn } from '@/utils/cn'
 
 export interface AnalyticsPanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {

@@ -1,14 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { LogOut, UserRound } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Box } from '@/components/ui/layout'
 
 export interface AccountManagementCardProps {
   onLogoutClick: () => void

@@ -1,15 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Award, Clock, Eye, Star } from 'lucide-react'
-import {
-  Avatar,
-  Badge,
-  Button,
-  Card,
-  Heading,
-  HStack,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Badge, Card } from '@/components/ui/data-display'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { localizeSpecialty, localizeTag } from '@/pages/member/feedback/feedback-i18n'
 import type { TrainerSummary } from '@/services/member.service'
 

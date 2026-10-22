@@ -1,33 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
-import {
-  Alert,
-  Box,
-  Button,
-  ButtonLink,
-  Card,
-  Chip,
-  Container,
-  Flex,
-  FormField,
-  Form,
-  Grid,
-  Heading,
-  HStack,
-  Image,
-  Input,
-  Label,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  SegmentedControl,
-  Select,
-  Switch,
-  Text,
-  Textarea,
-  VStack,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card, Chip, Image } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Form, FormField, Input, Label, Select, Switch, Textarea } from '@/components/ui/forms'
+import { Box, Container, Flex, Grid, HStack, Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { SegmentedControl } from '@/components/ui/navigation'
+import { Heading, Text } from '@/components/ui/typography'
 import {
   CheckCircle2,
   Users,

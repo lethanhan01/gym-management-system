@@ -1,6 +1,6 @@
 import type { Package } from '@/services/package.service'
 import type { Exercise } from '@/services/workout.service'
-import type { TimeSlot } from '@/components/ui'
+import type { TimeSlot } from '@/components/ui/forms'
 import strengthImg from '@/assets/package-gallery/package-strength.jpg'
 import cardioImg from '@/assets/package-gallery/package-cardio.jpg'
 import trainingImg from '@/assets/package-gallery/package-training.jpg'

@@ -9,27 +9,11 @@ import subscriptionService, { type Subscription } from '@/services/subscription.
 import paymentService from '@/services/payment.service'
 import packageService, { type Package } from '@/services/package.service'
 import trainerService, { type Trainer } from '@/services/trainer.service'
-import {
-  Alert,
-  Button,
-  Card,
-  Badge,
-  FormField,
-  Input,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  SearchToolbar,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-  TableContainer,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { FormField, Input, SearchToolbar } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 
 type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
 type WizardStep =

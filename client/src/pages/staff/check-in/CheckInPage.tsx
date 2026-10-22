@@ -5,18 +5,10 @@ import { CheckCircle2, LogIn, QrCode, RefreshCcw } from 'lucide-react'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import { formatDate, formatTime, todayInput, startOfLocalDayIso, endOfLocalDayIso } from '@/utils/date'
 import { attendanceService, type AttendanceLog, type QrTokenResponse } from '@/services/attendance.service'
-import {
-  Button,
-  Form,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  SearchInput,
-  StatusBadge,
-  SubmitButton,
-} from '@/components/ui'
+import { Button, SubmitButton } from '@/components/ui/actions'
+import { StatusBadge } from '@/components/ui/data-display'
+import { Form, SearchInput } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
 
 export default function CheckInPage() {

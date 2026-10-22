@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Box, Grid, Page, PageHeader, VStack } from '@/components/ui'
+import { Box, Grid, Page, PageHeader, VStack } from '@/components/ui/layout'
 import { todayFull } from './dashboard/dashboard-utils'
 import { PtInfoCard } from './dashboard/dashboard-pt-card'
 import { SubscriptionCard } from './dashboard/dashboard-subscription-card'

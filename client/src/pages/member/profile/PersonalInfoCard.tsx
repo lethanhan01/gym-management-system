@@ -7,19 +7,10 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
-import {
-  Avatar,
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  LineIcon,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Badge, Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Box } from '@/components/ui/layout'
+import { LineIcon, Text } from '@/components/ui/typography'
 import { formatDate } from '@/utils/date'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import type { MemberProfile } from '@/services/member.service'

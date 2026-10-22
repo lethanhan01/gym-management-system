@@ -3,19 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import subscriptionService, { type Subscription } from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  Box,
-  Button,
-  Card,
-  Grid,
-  Heading,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Box, Grid, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { formatDate } from '@/utils/date'
 
 function addDays(date: Date, days: number): Date {

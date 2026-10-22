@@ -1,18 +1,10 @@
 import { memo, useMemo } from 'react'
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import type { AttendanceLog } from '@/services/attendance.service'
-import {
-  Box,
-  Button,
-  Card,
-  Grid,
-  Heading,
-  HStack,
-  PageErrorState,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Box, Grid, HStack, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import {
   buildCalendarGrid,

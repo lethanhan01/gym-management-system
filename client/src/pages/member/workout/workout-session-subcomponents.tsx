@@ -2,16 +2,12 @@ import { memo } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Circle, Info } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Card,
-  Flex,
-  Heading,
-  Input,
-  Modal,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Input } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 import type { Exercise, WorkoutPlanExercise } from '@/services/workout.service'
 
 export interface SetState {

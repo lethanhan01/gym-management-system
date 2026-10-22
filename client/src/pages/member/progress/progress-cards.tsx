@@ -1,18 +1,10 @@
 import { lazy, Suspense } from 'react'
 import type { TFunction } from 'i18next'
 import { Activity, Scale } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Card,
-  Flex,
-  Grid,
-  Heading,
-  HStack,
-  StatCard,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, StatCard } from '@/components/ui/data-display'
+import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
 import type { MemberProgress } from '@/services/member-progress.service'
 import { cn } from '@/utils/cn'

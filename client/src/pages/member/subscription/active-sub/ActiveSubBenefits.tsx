@@ -1,12 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
-import {
-  Card,
-  Grid,
-  Heading,
-  HStack,
-  Text,
-} from '@/components/ui'
+import { Card } from '@/components/ui/data-display'
+import { Grid, HStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 
 export interface ActiveSubBenefitsProps {
   benefits: string[]

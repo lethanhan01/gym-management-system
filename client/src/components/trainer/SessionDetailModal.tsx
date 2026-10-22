@@ -15,7 +15,10 @@ import { getApiError } from '@/lib/api-error'
 import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/utils/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
-import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Select, Textarea, Badge } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge } from '@/components/ui/data-display'
+import { DateTimePickerInput, Form, FormField, NumberInput, Select, Textarea } from '@/components/ui/forms'
+import { Modal } from '@/components/ui/overlay'
 
 type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
 type SessionStatusTarget = 'in_progress' | 'completed' | null

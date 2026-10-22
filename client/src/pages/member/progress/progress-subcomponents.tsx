@@ -1,22 +1,12 @@
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { Dumbbell, Play } from 'lucide-react'
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Card,
-  Flex,
-  Form,
-  FormField,
-  Grid,
-  Heading,
-  HStack,
-  Input,
-  ProgressBar,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Alert, ProgressBar } from '@/components/ui/feedback'
+import { Form, FormField, Input } from '@/components/ui/forms'
+import { Box, Flex, Grid, HStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { memberService } from '@/services/member.service'
 import type { WorkoutAssignmentSummary } from '@/services/workout.service'
 import { getApiError } from '@/lib/api-error'

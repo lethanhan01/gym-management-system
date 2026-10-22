@@ -1,23 +1,10 @@
 import { FormEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import {
-  Button,
-  ButtonLink,
-  Form,
-  FormField,
-  Input,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Select,
-  StatusBadge,
-  SubmitButton,
-  Textarea,
-  Image,
-} from '@/components/ui'
+import { Button, ButtonLink, SubmitButton } from '@/components/ui/actions'
+import { Image, StatusBadge } from '@/components/ui/data-display'
+import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Lock, Pencil, Plus, Trash2, Zap } from 'lucide-react'
 import { toast } from '@/lib/toast'

@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Box,
-  Flex,
-  SearchInput,
-  Select,
-} from '@/components/ui'
+import { SearchInput, Select } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 
 export type SortOption = 'ratingDesc' | 'reviewsDesc' | 'nameAsc'
 

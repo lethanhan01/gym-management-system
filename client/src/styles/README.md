@@ -403,7 +403,7 @@ Khi bạn muốn áp dụng kiểu dáng cho một phần tử giao diện, hãy
 Bạn muốn style một phần tử giao diện?
   │
   ├── 1. Phần tử là một UI Component cốt lõi (Nút, Input, Modal, Dropdown, Badge)?
-  │     └── Dùng Primitive Component từ `@/components/ui` (<Button>, <Input>, <Dialog>, <Badge>...)
+  │     └── Dùng Primitive Component từ `@/components/ui/<category>` (<Button>, <Input>, <Dialog>, <Badge>...)
   │
   ├── 2. Bạn muốn chỉnh màu nền (Surface)?
   │     ├── Nền chính toàn trang ───────────────────────> `bg-surface-base`

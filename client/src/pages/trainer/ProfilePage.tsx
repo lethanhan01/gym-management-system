@@ -1,9 +1,5 @@
-import {
-  ConfirmDialog,
-  Page,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { ConfirmDialog } from '@/components/ui/overlay'
 import { useTrainerProfileForm } from './profile/useTrainerProfileForm'
 import { TrainerMainCard } from './profile/TrainerMainCard'
 import { TrainerPreviewCard } from './profile/TrainerPreviewCard'

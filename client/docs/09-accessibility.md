@@ -372,7 +372,7 @@ Phân hệ hội viên của RoGym vận hành chủ yếu trong môi trường 
 
 ```tsx
 // ✅ DO: Đảm bảo Touch Target tối thiểu 44x44px cho nút bấm di động
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
 import { ArrowLeft } from 'lucide-react'
 
 export function MobileBackButton({ onBack }: { onBack: () => void }) {

@@ -4,16 +4,9 @@ import { ArrowRight, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import gym from "@/assets/gym-bg-optimized.jpg";
 import roGymLogo from "@/assets/rogym_logo.svg";
-import {
-  Box,
-  Card,
-  Container,
-  Heading,
-  HStack,
-  Image,
-  Text,
-  VStack,
-} from "@/components/ui";
+import { Card, Image } from '@/components/ui/data-display'
+import { Box, Container, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { BtnPrimary } from "@/pages/auth/_authui";
 
 /* ── Animated check ring ── */

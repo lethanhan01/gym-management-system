@@ -427,7 +427,7 @@ Bố cục chuyên dụng cho màn hình tổng quan chỉ số kinh doanh và v
 ```tsx
 // Archetype 1: Executive Dashboard Layout Shell Component
 import React from 'react'
-import { Card } from '@/components/ui'
+import { Card } from '@/components/ui/data-display'
 
 export function ExecutiveDashboardShell({
   header,
@@ -519,7 +519,6 @@ Bố cục phục vụ việc tra cứu dữ liệu kế toán, lịch sử qué
 ```tsx
 // Archetype 3: Data-Dense Analytics Panel Shell Component
 import React from 'react'
-import { Card } from '@/components/ui'
 
 export function DataDenseAnalyticsShell({
   title,

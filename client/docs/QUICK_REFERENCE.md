@@ -141,7 +141,8 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Form, FormField, SubmitButton } from '@/components/ui';
+import { SubmitButton } from '@/components/ui/actions'
+import { Form, FormField } from '@/components/ui/forms'
 
 const userProfileSchema = z.object({
   fullName: z.string().min(2, 'Họ và tên phải có ít nhất 2 ký tự'),

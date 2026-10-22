@@ -8,24 +8,10 @@ import type {
   ExerciseMuscle,
   ExerciseEquipment,
 } from '@/services/workout.service'
-import {
-  Box,
-  Card,
-  CardContent,
-  CardDescription,
-  CardMedia,
-  CardTitle,
-  DescriptionList,
-  FilterDropdown,
-  HStack,
-  Label,
-  Select,
-  Text,
-  VStack,
-  type CardAspectRatio,
-  type FilterDropdownSize,
-  type SelectOption,
-} from '@/components/ui'
+import { Card, type CardAspectRatio, CardContent, CardDescription, CardMedia, CardTitle, DescriptionList } from '@/components/ui/data-display'
+import { FilterDropdown, type FilterDropdownSize, Label, Select, type SelectOption } from '@/components/ui/forms'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export const ExerciseCard = memo(function ExerciseCard({
   exercise,

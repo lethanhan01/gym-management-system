@@ -10,39 +10,9 @@ import {
   User,
   Zap,
 } from 'lucide-react'
-import {
-  Button,
-  ConfirmDialog,
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-  FormField,
-  Input,
-  Modal,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Select,
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  Tooltip,
-  type ModalSize,
-  type SheetSide,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { FormField, Input, Select } from '@/components/ui/forms'
+import { ConfirmDialog, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, Modal, type ModalSize, Popover, PopoverContent, PopoverTrigger, Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, type SheetSide, SheetTitle, Tooltip } from '@/components/ui/overlay'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
 

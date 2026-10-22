@@ -1,14 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { CalendarX, ChevronRight, MapPin, User } from 'lucide-react'
 import type { TrainingSession } from '@/services/training-session.service'
-import {
-  Badge,
-  Box,
-  Button,
-  HStack,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge } from '@/components/ui/data-display'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { fmtSelectedDate, fmtTime } from './workout-schedule-utils'
 
 export function SelectedDateSection({

@@ -16,20 +16,11 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react'
-import {
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  RadioCard,
-  RadioGroup,
-  Select,
-  Separator,
-  StatusBadge,
-  TimeSlotPicker,
-  type TimeSlot,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, StatusBadge } from '@/components/ui/data-display'
+import { FormField, Input, RadioCard, RadioGroup, Select, type TimeSlot, TimeSlotPicker } from '@/components/ui/forms'
+import { Separator } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { PackagePicker } from '@/components/subscription/PackagePicker'
 import { ExerciseCard } from '@/components/workout/ExerciseUI'
 import MemberWeightChart from '@/components/charts/MemberWeightChart'

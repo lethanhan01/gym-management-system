@@ -1,5 +1,5 @@
 import { Star } from 'lucide-react'
-import { HStack } from '@/components/ui'
+import { HStack } from '@/components/ui/layout'
 
 export function renderStars(rating: number, size = 16) {
   return (

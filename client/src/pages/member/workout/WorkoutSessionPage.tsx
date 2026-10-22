@@ -2,15 +2,9 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
-import {
-  Alert,
-  Box,
-  Button,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Alert } from '@/components/ui/feedback'
+import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import workoutService, {
   type WorkoutAssignmentSummary,
   type WorkoutPlan,

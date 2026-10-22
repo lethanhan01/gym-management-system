@@ -334,18 +334,9 @@ export function useAsyncFieldCheck(
 ```tsx
 // ✅ DO: Form đăng ký hội viên tuân thủ 100% Primitive Form và Semantic Hierarchy
 import { useState, type FormEvent } from 'react'
-import {
-  Form,
-  FormField,
-  Input,
-  Select,
-  SubmitButton,
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-} from '@/components/ui'
+import { Button, SubmitButton } from '@/components/ui/actions'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { DatePickerInput, Form, FormField, Input, Select, Textarea, TimeSlotPicker } from '@/components/ui/forms'
 import { toast } from '@/lib/toast'
 import { memberService } from '@/services/member.service'
 
@@ -544,19 +535,7 @@ export function MemberRegisterForm({ onSuccess, onCancel }: {
 ```tsx
 // ✅ DO: Form đặt lịch PT tích hợp DatePickerInput và TimeSlotPicker
 import { useState, type FormEvent } from 'react'
-import {
-  Form,
-  FormField,
-  DatePickerInput,
-  TimeSlotPicker,
-  Textarea,
-  SubmitButton,
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-} from '@/components/ui'
+
 import { toast } from '@/lib/toast'
 import { trainingSessionService } from '@/services/training-session.service'
 
@@ -741,7 +720,7 @@ Không xây dựng các wrapper component rườm rà. RoGym áp dụng mô hìn
 // ✅ DO: Minh họa tích hợp Hybrid trong Form Tầng 2
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Form, FormField, Input, DatePickerInput, SubmitButton } from '@/components/ui'
+
 import { memberRegisterSchema, type MemberRegisterSchemaValues } from './member-register.schema'
 
 export function MemberRegisterFormRHF() {
@@ -837,7 +816,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Form, FormField, Input, Select, Button, SubmitButton, Card, CardHeader, CardTitle, CardContent } from '@/components/ui'
+
 import { toast } from '@/lib/toast'
 
 const STORAGE_KEY = 'rogym_draft_member_wizard_v1'
@@ -1034,7 +1013,7 @@ import React from 'react'
 import { useForm, useFieldArray, type SubmitHandler } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Form, FormField, Input, Button, SubmitButton, Card, CardHeader, CardTitle, CardContent } from '@/components/ui'
+
 import { Trash2, Plus } from 'lucide-react'
 import { toast } from '@/lib/toast'
 

@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  Button,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { memberProgressService, type MemberProgress } from '@/services/member-progress.service'
 import workoutService, { type WorkoutAssignmentSummary } from '@/services/workout.service'
 import { useAuthStore } from '@/stores/authStore'

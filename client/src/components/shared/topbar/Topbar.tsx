@@ -3,11 +3,9 @@ import { ShoppingBag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
-import {
-  LanguageSwitcher,
-  ThemeToggle,
-  Button,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { ThemeToggle } from '@/components/ui/navigation'
+import { LanguageSwitcher } from '@/components/ui/typography'
 import { NotificationBell } from '@/components/shared/notification/NotificationBell'
 import { TopbarAvatarDropdown } from './TopbarAvatarDropdown'
 import type { TopbarProps } from './topbar.types'

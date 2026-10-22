@@ -1,16 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Star, Sparkles } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Flex,
-  Grid,
-  Heading,
-  HStack,
-  ProgressBar,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Badge } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
+import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { localizeTag } from '@/pages/member/feedback/feedback-i18n'
 import type { TrainerReviewStats } from '@/services/member.service'
 import { renderStars } from './trainer-review-stars'

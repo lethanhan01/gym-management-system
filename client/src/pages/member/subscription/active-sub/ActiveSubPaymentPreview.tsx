@@ -1,14 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Clock, ChevronRight } from 'lucide-react'
-import {
-  Badge,
-  Button,
-  Card,
-  Heading,
-  HStack,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import type { Payment } from '@/services/payment.service'
 import { getPaymentMethodLabel } from '@/components/payment/payment-method-data'
 import { formatVnd } from '@/utils/currency'

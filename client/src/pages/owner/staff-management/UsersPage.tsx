@@ -10,18 +10,11 @@ import {
   type ListStaffParams,
 } from '@/services/staff.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  Page,
-  PageHeader,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  Button,
-  ButtonLink,
-  Badge,
-  ConfirmDialog,
-  type ColumnDef,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
+import { ConfirmDialog } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 
 const PAGE_SIZE = 20

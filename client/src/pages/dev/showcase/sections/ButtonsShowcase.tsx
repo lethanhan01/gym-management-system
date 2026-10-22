@@ -1,17 +1,9 @@
 // rogym-convention-exempt: ALL [until: 2026-12-31] [Dev buttons showcase section - Phase 5 OQ5 isolation]
 import { useState } from 'react'
 import { Sparkles, ArrowRight } from 'lucide-react'
-import {
-  Button,
-  SubmitButton,
-  BackButton,
-  Separator,
-  Switch,
-  Select,
-  Input,
-  type ButtonVariant,
-  type ButtonSize,
-} from '@/components/ui'
+import { BackButton, Button, type ButtonSize, type ButtonVariant, SubmitButton } from '@/components/ui/actions'
+import { Input, Select, Switch } from '@/components/ui/forms'
+import { Separator } from '@/components/ui/layout'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
 

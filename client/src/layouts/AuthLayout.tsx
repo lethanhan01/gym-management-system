@@ -1,7 +1,8 @@
 import { Suspense } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import { LanguageSwitcher, ThemeToggle } from '@/components/ui'
+import { ThemeToggle } from '@/components/ui/navigation'
+import { LanguageSwitcher } from '@/components/ui/typography'
 import { FullScreenLoader } from '@/components/shared/spinner/Spinner'
 import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
 

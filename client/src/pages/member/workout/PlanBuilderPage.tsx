@@ -1,15 +1,7 @@
 import { ArrowLeft, Lock, Plus } from 'lucide-react'
-import {
-  Box,
-  Button,
-  HStack,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Box, HStack, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { AddDayForm } from './plan-builder-forms'
 import { DayCard } from './plan-builder-days'
 import { DayFloatingBar } from './plan-builder-floating-bar'

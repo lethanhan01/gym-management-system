@@ -23,7 +23,8 @@ import pt1 from '@/assets/trainer1.jpg'
 import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import { Button, ButtonLink, ButtonAnchor, Badge, Image } from '@/components/ui'
+import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/actions'
+import { Badge, Image } from '@/components/ui/data-display'
 import { cn } from '@/utils/cn'
 
 type TrainingCardProps = {

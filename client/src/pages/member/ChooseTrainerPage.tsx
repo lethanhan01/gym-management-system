@@ -6,19 +6,9 @@ import { memberService, type TrainerSummary } from '@/services/member.service'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query-keys'
 import { useAvailableTrainersQuery } from '@/hooks/queries/useAvailableTrainersQuery'
-import {
-  Alert,
-  Box,
-  Button,
-  EmptyState,
-  Grid,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Alert, EmptyState } from '@/components/ui/feedback'
+import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import TrainerReviewsModal from './components/TrainerReviewsModal'
 import { ChooseTrainerCard } from './choose-trainer/choose-trainer-card'
 import { ChooseTrainerToolbar, type SortOption } from './choose-trainer/choose-trainer-toolbar'

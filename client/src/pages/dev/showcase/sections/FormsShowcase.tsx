@@ -10,29 +10,9 @@ import {
   Sparkles,
   User,
 } from 'lucide-react'
-import {
-  Button,
-  Checkbox,
-  Combobox,
-  DatePickerInput,
-  DateTimePickerInput,
-  FileUpload,
-  FilterBar,
-  FilterDropdown,
-  FormField,
-  Input,
-  RadioCard,
-  RadioGroup,
-  SearchToolbar,
-  Select,
-  Separator,
-  Switch,
-  TagInput,
-  TimeSlotPicker,
-  type TimeSlot,
-  type SearchToolbarVariant,
-  type SearchToolbarLayout,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Checkbox, Combobox, DatePickerInput, DateTimePickerInput, FileUpload, FilterBar, FilterDropdown, FormField, Input, RadioCard, RadioGroup, SearchToolbar, type SearchToolbarLayout, type SearchToolbarVariant, Select, Switch, TagInput, type TimeSlot, TimeSlotPicker } from '@/components/ui/forms'
+import { Separator } from '@/components/ui/layout'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { SHOWCASE_MEMBERS, SHOWCASE_TIME_SLOTS } from '../mock-data/showcaseData'
 import { toast } from '@/lib/toast'

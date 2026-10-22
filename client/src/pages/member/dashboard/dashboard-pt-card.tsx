@@ -1,16 +1,11 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { User, Phone, Mail, MessageSquare } from 'lucide-react'
-import {
-  Avatar,
-  Button,
-  Card,
-  HStack,
-  Heading,
-  Skeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Card } from '@/components/ui/data-display'
+import { Skeleton } from '@/components/ui/feedback'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 
 export interface PtInfoCardProps {
   trainerName: string | null

@@ -1,7 +1,9 @@
 // rogym-convention-exempt: ALL [until: 2026-12-31] [Dev showcase search utility - Phase 5 OQ5 isolation]
 import { useState, useEffect, useRef } from 'react'
 import { Search, ArrowRight } from 'lucide-react'
-import { Badge, Button, Input } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge } from '@/components/ui/data-display'
+import { Input } from '@/components/ui/forms'
 import { COMPONENT_INDEX_CATALOG, type ComponentIndexItem } from '../mock-data/showcaseData'
 import { toast } from '@/lib/toast'
 

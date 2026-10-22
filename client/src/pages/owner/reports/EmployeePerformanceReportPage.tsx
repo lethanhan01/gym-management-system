@@ -2,25 +2,11 @@ import { useEffect, useState, useCallback } from 'react'
 import { PieChart, Pie, Cell, Tooltip, Label } from 'recharts'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import {
-  Button,
-  Modal,
-  Badge,
-  FormField,
-  Input,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Select,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { FormField, Input, Select } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 import { getApiError } from '@/lib/api-error'
 import { formatTime, todayInput } from '@/utils/date'

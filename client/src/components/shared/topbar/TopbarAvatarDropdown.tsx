@@ -4,15 +4,9 @@ import { User, CreditCard, LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
-import {
-  ThemeSegmentedControl,
-  Avatar,
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from '@/components/ui'
+import { Avatar } from '@/components/ui/data-display'
+import { ThemeSegmentedControl } from '@/components/ui/navigation'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 
 export function TopbarAvatarDropdown() {

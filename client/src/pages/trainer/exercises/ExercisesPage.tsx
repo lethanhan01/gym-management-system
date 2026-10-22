@@ -1,20 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState, useMemo } from 'react'
-import {
-  Button,
-  Form,
-  FormField,
-  Input,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  SearchToolbar,
-  Select,
-  SubmitButton,
-  Textarea,
-} from '@/components/ui'
+import { Button, SubmitButton } from '@/components/ui/actions'
+import { Form, FormField, Input, SearchToolbar, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { useTranslation } from 'react-i18next'
 import { Pencil, Plus, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'

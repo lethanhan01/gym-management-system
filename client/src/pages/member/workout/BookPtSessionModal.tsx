@@ -10,20 +10,13 @@ import {
   AlertCircle,
   CalendarDays,
 } from 'lucide-react'
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Flex,
-  Grid,
-  HStack,
-  Label,
-  Modal,
-  Skeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge } from '@/components/ui/data-display'
+import { Alert, Skeleton } from '@/components/ui/feedback'
+import { Label } from '@/components/ui/forms'
+import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { toast } from '@/lib/toast'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import {

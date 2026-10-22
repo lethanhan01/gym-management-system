@@ -8,7 +8,8 @@ import {
   type TrainingSessionDetail,
 } from '@/services/training-session.service'
 import { getApiError } from '@/lib/api-error'
-import { Button, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { BookPtSessionModal } from './BookPtSessionModal'
 import { CancelPtBookingModal } from './CancelPtBookingModal'
 import { CalendarView } from './workout-schedule-calendar'

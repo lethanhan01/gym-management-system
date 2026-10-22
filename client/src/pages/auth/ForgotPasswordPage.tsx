@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
-import { Form } from '@/components/ui';
-import { ButtonLink } from '@/components/ui';
+import { ButtonLink } from '@/components/ui/actions'
+import { Form } from '@/components/ui/forms'
+
 import { AuthShell, BtnPrimary, TextLink, Field, ErrorMsg } from "./_authui";
 
 function ForgotView({ onSent }: Readonly<{ onSent: (email: string) => void }>) {

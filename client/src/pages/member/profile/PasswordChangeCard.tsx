@@ -1,17 +1,10 @@
 import { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KeyRound } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Form,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Form } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
 export interface PasswordChangeCardProps {

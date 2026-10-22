@@ -2,18 +2,11 @@ import { memo, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Clock } from 'lucide-react'
 import type { WorkoutPlan } from '@/services/workout.service'
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  HStack,
-  Modal,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Box, HStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { formatSec } from './plan-builder-utils'
 
 export const SuggestedPlanCard = memo(function SuggestedPlanCard({

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TextLink } from "./_authui";
 
-export { OtpInput } from "@/components/ui";
+export { OtpInput } from '@/components/ui/forms';
 
 export const OTP_LENGTH = 6;
 const RESEND_SECONDS = 60;

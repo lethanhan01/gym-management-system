@@ -13,7 +13,9 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { Avatar, Button, Card, FormField, Input, Textarea } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Card } from '@/components/ui/data-display'
+import { FormField, Input, Textarea } from '@/components/ui/forms'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 import type { StaffProfile } from '@/services/staff.service'

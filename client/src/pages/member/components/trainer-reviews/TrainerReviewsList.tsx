@@ -1,19 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { MessageSquare } from 'lucide-react'
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  EmptyState,
-  Heading,
-  HStack,
-  Select,
-  Skeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Chip } from '@/components/ui/data-display'
+import { Alert, EmptyState, Skeleton } from '@/components/ui/feedback'
+import { Select } from '@/components/ui/forms'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { fileService } from '@/services/file.service'
 import { localizeTag } from '@/pages/member/feedback/feedback-i18n'
 import type { TrainerReviewItem, TrainerReviewDetail } from '@/services/member.service'

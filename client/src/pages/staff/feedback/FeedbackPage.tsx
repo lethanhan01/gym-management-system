@@ -5,24 +5,11 @@ import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
-import {
-  Button,
-  Card,
-  Form,
-  Badge,
-  StatusBadge,
-  FormField,
-  Textarea,
-  Modal,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Select,
-  SubmitButton,
-  Image,
-} from '@/components/ui'
+import { Button, SubmitButton } from '@/components/ui/actions'
+import { Badge, Card, Image, StatusBadge } from '@/components/ui/data-display'
+import { Form, FormField, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 import type { Tone } from '@/lib/variants'
 

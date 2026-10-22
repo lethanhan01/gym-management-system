@@ -719,7 +719,11 @@ export function MemberFilterControl() {
 
 ```tsx
 import { useState } from 'react'
-import { Button, Modal } from '@/components/ui'
+import { Button, SubmitButton } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Form, FormField, Input } from '@/components/ui/forms'
+import { Page } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 
 export function QuickCheckInButton() {
   // Local state cô lập chỉ phục vụ trạng thái đóng/mở của hộp thoại
@@ -751,7 +755,6 @@ import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query-keys'
 import packageService from '@/services/package.service'
 import { useAuthStore } from '@/stores/authStore'
-import { Page, Card, Button, Form, FormField, Input, SubmitButton, Badge } from '@/components/ui'
 
 export function PackageCheckoutPage() {
   // ---------------------------------------------------------------------------

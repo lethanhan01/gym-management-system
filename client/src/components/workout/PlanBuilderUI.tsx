@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
-import { FormField, Input, NumberInput } from '@/components/ui'
+import { FormField, Input, NumberInput } from '@/components/ui/forms'
 
 export type ExerciseTargetValues = {
   sets: number

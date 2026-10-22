@@ -1,19 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Clock, Dumbbell, Pencil, Play } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardTitle,
-  HStack,
-  PageEmptyState,
-  PageErrorState,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardTitle } from '@/components/ui/data-display'
+import { Box, HStack, PageEmptyState, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type {
   WorkoutAssignmentSummary,
   WorkoutPlan,

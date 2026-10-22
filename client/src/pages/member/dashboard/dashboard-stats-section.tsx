@@ -6,12 +6,9 @@ import {
   Activity,
 } from 'lucide-react'
 import { type MemberProgress } from '@/services/member.service'
-import {
-  Box,
-  Grid,
-  Skeleton,
-  StatCard,
-} from '@/components/ui'
+import { StatCard } from '@/components/ui/data-display'
+import { Skeleton } from '@/components/ui/feedback'
+import { Box, Grid } from '@/components/ui/layout'
 import { STAT_SKELETON_KEYS } from './dashboard-utils'
 
 export function StatsSection({

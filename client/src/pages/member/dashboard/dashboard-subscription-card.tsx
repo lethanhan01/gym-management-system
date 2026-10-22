@@ -2,18 +2,11 @@ import { memo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { type Subscription } from '@/services/subscription.service'
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  HStack,
-  ProgressBar,
-  Skeleton,
-  StatusBadge,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
+import { Alert, ProgressBar, Skeleton } from '@/components/ui/feedback'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { fmtDate, SUB_STATUS_TONE } from './dashboard-utils'
 
 export interface SubscriptionCardProps {

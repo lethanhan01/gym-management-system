@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Box, Flex, Form, Heading, HStack, Text, VStack } from "@/components/ui";
+import { Form } from '@/components/ui/forms'
+import { Box, Flex, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { AuthShell, BtnPrimary, ErrorMsg } from "@/pages/auth/_authui";
 import { OtpInput, OTP_LENGTH, ResendOtpButton } from "@/pages/auth/OtpInput";
 import { authService } from "@/services/auth.service";

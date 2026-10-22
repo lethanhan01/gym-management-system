@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import {
-  Badge,
-  type BadgeTone,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Select,
-  SearchToolbar,
-} from '@/components/ui'
+import { Badge, type BadgeTone } from '@/components/ui/data-display'
+import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { rbacService, type Permission } from '@/services/rbac.service'
 
 const ACTION_TONE: Record<string, BadgeTone> = {

@@ -3,13 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { CalendarX, ChevronLeft, ChevronRight, Clock, LogIn, LogOut, Timer } from 'lucide-react'
 import staffAttendanceService, { type StaffAttendanceLog } from '@/services/staffAttendance.service'
 import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
-import {
-  Button,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { getApiError } from '@/lib/api-error'
 import { cn } from '@/utils/cn'
 

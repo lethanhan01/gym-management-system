@@ -9,18 +9,10 @@ import {
 } from 'lucide-react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import {
-  Button,
-  FormField,
-  Input,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Select,
-  StatCard,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { StatCard } from '@/components/ui/data-display'
+import { FormField, Input, Select } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/utils/currency'

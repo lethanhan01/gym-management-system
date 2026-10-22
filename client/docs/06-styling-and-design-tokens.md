@@ -660,7 +660,9 @@ Dự án tích hợp plugin chính thức `@tailwindcss/container-queries`. Lậ
 
 ```tsx
 // ✅ DO: Xây dựng UI Widget tự co giãn linh hoạt bằng Container Queries
-import { Card, Badge, Icon } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Icon } from '@/components/ui/typography'
 import { Dumbbell, Calendar, Trophy } from 'lucide-react'
 
 export function MemberWorkoutWidget() {
@@ -751,7 +753,6 @@ Hệ thống chính thức vận hành trên **Tailwind CSS v4** với engine Li
   - `rounded-sm`: Thay thế cho `rounded` trần v3 để bảo lưu chính xác bán kính 4px (0.25rem).
   - `ring-3`: Thay thế cho `ring` trần v3 để bảo lưu độ dày 3px.
 
-
 ### 7.2. Đóng Gói Biến Thể Bằng CVA (Class Variance Authority)
 Thay vì dùng modifier class BEM (`.rogym-card--glass`, `.rogym-button--danger`), mọi biến thể giao diện được định nghĩa tập trung qua CVA:
 
@@ -797,7 +798,6 @@ Trong mã nguồn JSX/TSX của các trang và component, lập trình viên b�
 
 ```tsx
 // ✅ DO: Sử dụng Semantic Utilities đã được ánh xạ tự động với tokens.css
-import { Card, Button, Badge } from '@/components/ui'
 
 export function PricingHeader() {
   return (
@@ -904,7 +904,7 @@ export interface IconProps extends Omit<LucideProps, 'size'> {
 - **Cho phép 2 cách dùng chuẩn:**
   1. Dùng UI primitive `<Icon>`:
      ```tsx
-     import { Icon } from '@/components/ui'
+     
      import { CheckCircle2 } from 'lucide-react'
 
      <Icon icon={CheckCircle2} size="md" tone="teal" label="Đã hoàn thành" />
@@ -958,7 +958,7 @@ Theo tiêu chuẩn Khả năng tiếp cận của W3C WCAG 2.1 AA và Apple Huma
 
 ```tsx
 // ✅ DO: Đảm bảo Touch Target tối thiểu 44x44px cho nút bấm di động
-import { Button } from '@/components/ui'
+
 import { ArrowLeft } from 'lucide-react'
 
 export function MobileBackButton({ onBack }: { onBack: () => void }) {

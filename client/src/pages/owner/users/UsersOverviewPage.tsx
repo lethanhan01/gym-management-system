@@ -7,18 +7,11 @@ import { formatDate } from '@/utils/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { type StaffPosition, staffService, type StaffProfile } from '@/services/staff.service'
 import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
-import {
-  Page,
-  PageHeader,
-  Card,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  ButtonLink,
-  Badge,
-  TabsBar,
-  type ColumnDef,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Badge, Card, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
+import { TabsBar } from '@/components/ui/navigation'
 
 type Tab = 'members' | 'staff'
 

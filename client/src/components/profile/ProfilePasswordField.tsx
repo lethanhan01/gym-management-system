@@ -1,4 +1,4 @@
-import { FormField, Input } from '@/components/ui'
+import { FormField, Input } from '@/components/ui/forms'
 
 export function ProfilePasswordField({
   label,

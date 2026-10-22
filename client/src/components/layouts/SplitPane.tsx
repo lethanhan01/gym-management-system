@@ -2,7 +2,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { cn } from '@/utils/cn'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
 
 export interface SplitPaneProps extends HTMLAttributes<HTMLDivElement> {
   masterList: ReactNode

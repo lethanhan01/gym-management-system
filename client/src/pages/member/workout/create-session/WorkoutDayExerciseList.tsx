@@ -1,14 +1,9 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock } from 'lucide-react'
-import {
-  Box,
-  Card,
-  Grid,
-  HStack,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Card } from '@/components/ui/data-display'
+import { Box, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { WorkoutPlanDay } from '@/services/workout.service'
 import type { SessionTimerRuntime } from './sessionDraft'
 import type { TimerSegment } from './sessionTimer'

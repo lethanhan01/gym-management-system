@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Box,
-  DatePickerInput,
-  FormField,
-  Input,
-} from '@/components/ui'
+import { DatePickerInput, FormField, Input } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 
 export interface PersonalInfoEditFieldsProps {
   editFullName: string

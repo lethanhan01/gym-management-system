@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Button, PageErrorState } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { PageErrorState } from '@/components/ui/layout'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { RETRYABLE_ERRORS } from './subscription-required.types'

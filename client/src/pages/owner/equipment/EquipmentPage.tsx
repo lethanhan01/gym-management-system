@@ -5,22 +5,11 @@ import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import { facilityService, type Equipment, type GymRoom } from '@/services/facility.service'
-import {
-  Page,
-  PageHeader,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  Button,
-  Modal,
-  ConfirmDialog,
-  FormField,
-  Form,
-  Input,
-  DatePickerInput,
-  StatusBadge,
-  type ColumnDef,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { DatePickerInput, Form, FormField, Input, SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
+import { ConfirmDialog, Modal } from '@/components/ui/overlay'
 
 type FormState = {
   name: string

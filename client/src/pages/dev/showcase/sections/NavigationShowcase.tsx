@@ -7,29 +7,11 @@ import {
   LayoutGrid,
   List,
 } from 'lucide-react'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Breadcrumb,
-  BreadcrumbEllipsis,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  Button,
-  LanguageSwitcher,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  SegmentedControl,
-  Separator,
-  Stepper,
-  type StepItem,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/data-display'
+import { PageEmptyState, PageErrorState, PageHeader, PageSkeleton, Separator } from '@/components/ui/layout'
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, SegmentedControl, type StepItem, Stepper } from '@/components/ui/navigation'
+import { LanguageSwitcher } from '@/components/ui/typography'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
 

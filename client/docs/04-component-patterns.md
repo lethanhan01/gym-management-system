@@ -175,7 +175,9 @@ CardFooter.displayName = 'CardFooter'
 ### 2.3. Cách sử dụng trên Trang Nghiệp Vụ
 ```tsx
 // ✅ DO: Ghép nối Compound Components trên Page chuẩn ngữ nghĩa W3C
-import { Card, CardHeader, CardTitle, CardContent, CardFooter, Button, Badge } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Skeleton } from '@/components/ui/feedback'
 
 export function MembershipPackageCard({ title, price, features, onSelect }: {
   title: string
@@ -257,7 +259,7 @@ sequenceDiagram
 ```tsx
 // ✅ DO: Dumb View chỉ nhận props, không phụ thuộc vào Query hooks hay Stores
 import { forwardRef } from 'react'
-import { Card, Button, Badge, Skeleton } from '@/components/ui'
+
 import type { TrainerStudentSummary } from '@/services/member.service'
 
 export interface StudentsViewProps {
@@ -403,7 +405,6 @@ Một widget hỏng (ví dụ biểu đồ đo chỉ số InBody) không đượ
 // ✅ DO: WidgetErrorBoundary cô lập lỗi cục bộ và kết hợp TanStack Query Reset
 import { Component, type ReactNode } from 'react'
 import { QueryErrorResetBoundary } from '@tanstack/react-query'
-import { Card, Button } from '@/components/ui'
 
 interface WidgetErrorBoundaryProps {
   widgetName: string

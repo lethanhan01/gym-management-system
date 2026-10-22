@@ -1,6 +1,6 @@
 import { Award, Clock, Eye, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Avatar, Badge, Card } from '@/components/ui'
+import { Avatar, Badge, Card } from '@/components/ui/data-display'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 
 export interface TrainerPreviewCardProps {

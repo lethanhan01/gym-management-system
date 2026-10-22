@@ -1,20 +1,11 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ButtonLink } from '@/components/ui'
+import { ButtonLink, SubmitButton } from '@/components/ui/actions'
+import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import {
-  DatePickerInput,
-  Form,
-  FormField,
-  Input,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  SubmitButton,
-  Textarea,
-} from '@/components/ui'
+
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/utils/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'

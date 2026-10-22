@@ -1,26 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, ButtonLink } from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { DatePickerInput, Select } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { useTranslation } from 'react-i18next'
 import { CalendarPlus, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
 import { StudentCombobox } from '@/components/trainer/StudentCombobox'
-import {
-  DatePickerInput,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Select,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableHeader,
-  TableRow,
-  Badge,
-} from '@/components/ui'
+
 import { useTrainerSessionsQuery } from '@/hooks/queries/useTrainerSessionsQuery'
 import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
 import { getApiError } from '@/lib/api-error'

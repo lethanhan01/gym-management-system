@@ -1,4 +1,4 @@
-import { type BadgeTone } from '@/components/ui'
+import type { BadgeTone } from '@/components/ui/data-display'
 
 export function todayYYYYMM() {
   const d = new Date()

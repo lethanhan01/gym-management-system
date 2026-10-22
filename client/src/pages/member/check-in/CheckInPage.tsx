@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { IScannerControls } from '@zxing/browser'
-import { Page, PageErrorState, PageHeader } from '@/components/ui'
+import { Page, PageErrorState, PageHeader } from '@/components/ui/layout'
 import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
 import { getScanStatusLabel, resolveQrErrorMessage, type ScanState } from './checkInHelpers'
 import {

@@ -337,7 +337,6 @@ client/src/
 └── utils/           ← Hàm tiện ích thuần túy dùng chung (cn, date, currency, formatters...)
 ```
 
-
 ---
 
 ## 7. Ranh Giới Quyền Hạn Tuyệt Đối Giữa `layouts/`, `components/shared/` và `pages/`
@@ -496,7 +495,7 @@ flowchart TD
 2. **Bước 2 - Trừu tượng hóa Props:** Loại bỏ toàn bộ các trường dữ liệu mang tính nghiệp vụ riêng biệt (ví dụ: thay `trainerId` bằng `id`, thay `trainerName` bằng `title`).
 3. **Bước 3 - Di chuyển file:** Đưa component vào `src/components/ui/` (nếu là primitive nguyên tử) hoặc `src/components/shared/` (nếu là khối phức hợp).
 4. **Bước 4 - Kiểm thử toàn diện:** Bắt buộc viết bộ Unit Test Vitest `ComponentName.test.tsx` với độ bao phủ các trạng thái (loading, empty, error, disabled).
-5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại `src/components/ui/index.ts` và cập nhật tài liệu trong [`04-component-patterns.md`](./04-component-patterns.md).
+5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại category barrel tương ứng `src/components/ui/<category>/index.ts` và cập nhật tài liệu trong [`04-component-patterns.md`](./04-component-patterns.md).
 
 ---
 
@@ -521,7 +520,8 @@ import { useQuery } from '@tanstack/react-query'
 import { LucideDumbbell, LucideCheck } from 'lucide-react'
 
 // Nhóm 3: Module nội bộ dùng chung (UI Primitives, Libs, Stores)
-import { Card, Button, Badge } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
 import { queryKeys } from '@/lib/query-keys'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -596,7 +596,7 @@ Dưới đây là một component mẫu mực phản ánh đúng domain của Ro
 
 ```tsx
 import { forwardRef, useState } from 'react'
-import { Card, Button, Badge } from '@/components/ui'
+
 import type { TrainerSummary } from '@/services/member.service'
 
 export interface TrainerItemProps {

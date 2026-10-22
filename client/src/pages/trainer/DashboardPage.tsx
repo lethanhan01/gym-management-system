@@ -1,16 +1,9 @@
 import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, ButtonLink } from '@/components/ui'
-import {
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Separator,
-  StatCard,
-  Badge,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, StatCard } from '@/components/ui/data-display'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, Separator } from '@/components/ui/layout'
+
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, CheckCircle, CheckCircle2, Clock3, Play, Plus, Users } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'

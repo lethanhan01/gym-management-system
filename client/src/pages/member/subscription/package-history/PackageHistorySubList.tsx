@@ -1,15 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Badge,
-  Card,
-  CardTitle,
-  HStack,
-  PageEmptyState,
-  PageSkeleton,
-  Pagination,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Badge, Card, CardTitle } from '@/components/ui/data-display'
+import { HStack, PageEmptyState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Pagination } from '@/components/ui/navigation'
+import { Text } from '@/components/ui/typography'
 import type { Subscription } from '@/services/subscription.service'
 import { formatDate } from '@/utils/date'
 

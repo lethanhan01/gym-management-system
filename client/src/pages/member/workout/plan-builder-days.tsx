@@ -1,13 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Trash2 } from 'lucide-react'
 import type { Exercise, WorkoutPlanDay } from '@/services/workout.service'
-import {
-  Box,
-  Button,
-  HStack,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { AddExerciseForm } from './plan-builder-forms'
 import type { ExerciseTargets } from './plan-builder-utils'
 

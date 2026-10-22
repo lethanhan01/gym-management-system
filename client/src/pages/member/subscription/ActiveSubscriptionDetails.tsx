@@ -9,20 +9,11 @@ import {
 import type { Subscription } from '@/services/subscription.service'
 import type { Package } from '@/services/package.service'
 import type { Payment } from '@/services/payment.service'
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Flex,
-  Grid,
-  Heading,
-  HStack,
-  ProgressBar,
-  Text,
-  VStack,
-  type BadgeTone,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, type BadgeTone, Card } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
+import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { formatDate } from '@/utils/date'
 import { gymDateKey, subscriptionEndDateKey } from '@/utils/subscription'
 import { ActiveSubBenefits } from './active-sub/ActiveSubBenefits'

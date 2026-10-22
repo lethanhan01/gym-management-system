@@ -1,17 +1,10 @@
 import { ArrowLeft, CheckCircle2, Maximize2, Pause, Play, RotateCcw } from 'lucide-react'
-import {
-  Alert,
-  Button,
-  Card,
-  HStack,
-  Modal,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { HStack, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { WorkoutFocusModal } from './create-session/WorkoutFocusModal'
 import { WorkoutDayExerciseList } from './create-session/WorkoutDayExerciseList'
 import { useCreateWorkoutDaySession } from './create-session/useCreateWorkoutDaySession'

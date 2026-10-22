@@ -1,17 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowUpDown } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Button,
-  HStack,
-  PageEmptyState,
-  PageSkeleton,
-  Pagination,
-  ResponsiveTable,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, ResponsiveTable } from '@/components/ui/data-display'
+import { Box, HStack, PageEmptyState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Pagination } from '@/components/ui/navigation'
+import { Text } from '@/components/ui/typography'
 import type { Payment } from '@/services/payment.service'
 import { getPaymentMethodLabel } from '@/components/payment/payment-method-data'
 import { formatVnd } from '@/utils/currency'

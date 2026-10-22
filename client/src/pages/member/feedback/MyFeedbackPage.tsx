@@ -11,28 +11,12 @@ import {
   Sparkles,
   Clock,
 } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Button,
-  ButtonLink,
-  Card,
-  ConfirmDialog,
-  Flex,
-  Heading,
-  HStack,
-  Image,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Pagination,
-  Text,
-  VStack,
-  type BadgeTone,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, type BadgeTone, Card, Image } from '@/components/ui/data-display'
+import { Box, Flex, HStack, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Pagination } from '@/components/ui/navigation'
+import { ConfirmDialog, Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 import { formatDateTime } from '@/utils/date'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { useAuthStore } from '@/stores/authStore'

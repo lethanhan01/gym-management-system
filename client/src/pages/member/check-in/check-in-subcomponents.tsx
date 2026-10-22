@@ -1,16 +1,10 @@
 import { CheckCircle2, History, Loader2, RefreshCcw } from 'lucide-react'
 import type { AttendanceLog } from '@/services/attendance.service'
-import {
-  Box,
-  Button,
-  ButtonLink,
-  Card,
-  DescriptionList,
-  HStack,
-  Modal,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card, DescriptionList } from '@/components/ui/data-display'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { formatTime } from '@/utils/date'
 import type { ScanState } from './checkInHelpers'
 

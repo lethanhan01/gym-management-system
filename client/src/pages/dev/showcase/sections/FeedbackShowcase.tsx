@@ -1,14 +1,10 @@
 // rogym-convention-exempt: ALL [until: 2026-12-31] [Dev feedback showcase section - Phase 5 OQ5 isolation]
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import {
-  Alert,
-  Button,
-  Select,
-  Separator,
-  type AlertTone,
-  type AlertEmphasis,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Alert, type AlertEmphasis, type AlertTone } from '@/components/ui/feedback'
+import { Select } from '@/components/ui/forms'
+import { Separator } from '@/components/ui/layout'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { toast } from '@/lib/toast'
 

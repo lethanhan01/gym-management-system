@@ -6,18 +6,10 @@ import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import type { TrainerStudentSummary } from '@/services/member.service'
-import {
-  Page,
-  PageHeader,
-  Card,
-  SearchToolbar,
-  Select,
-  FilterDropdown,
-  ResponsiveTable,
-  ButtonLink,
-  StatusBadge,
-  type ColumnDef,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { FilterDropdown, SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
 
 export default function StudentsListPage() {
   const { t } = useTranslation('trainer')

@@ -12,17 +12,10 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query-keys'
 import { useActivePackagesQuery } from '@/hooks/queries/useActivePackagesQuery'
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { getPaymentMethodOptions } from '@/components/payment/payment-method-data'
 import { formatVnd } from '@/utils/currency'
 import { parsePackageBenefits } from '@/utils/package'

@@ -6,11 +6,9 @@ import {
   type TrainerReviewDetail,
 } from '@/services/member.service'
 import { fileService } from '@/services/file.service'
-import {
-  Button,
-  Modal,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { TrainerReviewsHeader } from './trainer-reviews/TrainerReviewsHeader'
 import { TrainerReviewsStats } from './trainer-reviews/TrainerReviewsStats'
 import { TrainerReviewsList } from './trainer-reviews/TrainerReviewsList'

@@ -1,5 +1,7 @@
 import { Download, ExternalLink } from 'lucide-react'
-import { Button, Image, Modal } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Image } from '@/components/ui/data-display'
+import { Modal } from '@/components/ui/overlay'
 import { useTranslation } from 'react-i18next'
 
 export interface ChatImageModalProps {

@@ -6,17 +6,10 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  Page,
-  PageHeader,
-  Card,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  ButtonLink,
-  type ColumnDef,
-  Badge,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Badge, Card, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
 
 export default function MembersPage() {
   const { t } = useTranslation('staff')

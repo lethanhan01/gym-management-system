@@ -2,21 +2,10 @@ import { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, BookOpen, Dumbbell } from 'lucide-react'
 import type { WorkoutPlan } from '@/services/workout.service'
-import {
-  Box,
-  Button,
-  DatePickerInput,
-  Form,
-  FormField,
-  HStack,
-  Input,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  Textarea,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Box, HStack, Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { SuggestedPlanCard, SuggestedPlanReplaceModal } from './plan-builder-suggested'
 import { todayInput } from './plan-builder-utils'
 

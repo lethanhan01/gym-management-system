@@ -1,7 +1,8 @@
 // rogym-convention-exempt: ALL [until: 2026-12-31] [Dev showcase UI card wrapper - Phase 5 OQ5 isolation]
 import { useState, type ReactNode } from 'react'
 import { Check, Code2, Copy, Sliders } from 'lucide-react'
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
 import { toast } from '@/lib/toast'
 
 interface ComponentPlaygroundCardProps {

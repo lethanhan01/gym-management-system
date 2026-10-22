@@ -17,16 +17,9 @@ import { staffService, type StaffProfile } from '@/services/staff.service'
 import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
 import { type StaffAttendanceLog } from '@/services/staffAttendance.service'
 import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
-import {
-  Button,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  StatCard,
-  StatusBadge,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { StatCard, StatusBadge } from '@/components/ui/data-display'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 
 // ── Staff attendance widget ────────────────────────────────────────────────────
 

@@ -12,7 +12,8 @@ import {
   useSubscriptionStore,
 } from '@/stores/subscriptionStore'
 import { getApiError, isNetworkError } from '@/lib/api-error'
-import { Form, LineIcon } from '@/components/ui'
+import { Form } from '@/components/ui/forms'
+import { LineIcon } from '@/components/ui/typography'
 import { AuthShell, BtnPrimary, TextLink, MutedLink, Field, PasswordField, ErrorMsg } from './_authui'
 
 const roleRouteMap: Record<string, string> = {

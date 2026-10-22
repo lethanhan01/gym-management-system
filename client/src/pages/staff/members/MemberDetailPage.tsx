@@ -5,23 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
-import {
-  ButtonLink,
-  Card,
-  CardTitle,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-  Badge,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Badge, Card, CardTitle, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 
 export default function MemberDetailPage() {
   const { t } = useTranslation('staff')

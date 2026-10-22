@@ -21,27 +21,11 @@ import workoutService, {
   type PlanAssignment,
   type WorkoutPlan,
 } from '@/services/workout.service'
-import {
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageEmptyState,
-  PageErrorState,
-  Card,
-  SearchToolbar,
-  Select,
-  FilterDropdown,
-  Button,
-  ButtonLink,
-  Modal,
-  ConfirmDialog,
-  Form,
-  FormField,
-  Input,
-  Textarea,
-  DatePickerInput,
-  StatusBadge,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card, StatusBadge } from '@/components/ui/data-display'
+import { DatePickerInput, FilterDropdown, Form, FormField, Input, SearchToolbar, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { ConfirmDialog, Modal } from '@/components/ui/overlay'
 import { StudentCombobox } from '@/components/trainer/StudentCombobox'
 import { toast } from '@/lib/toast'
 

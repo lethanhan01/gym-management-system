@@ -13,25 +13,11 @@ import {
   Play,
   Trash2,
 } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  ConfirmDialog,
-  Flex,
-  Grid,
-  Heading,
-  HStack,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Box, Flex, Grid, HStack, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { ConfirmDialog, Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 
 import workoutService, {
   type WorkoutAssignmentSummary,

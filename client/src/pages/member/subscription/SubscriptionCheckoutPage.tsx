@@ -23,18 +23,10 @@ import {
   type PaymentMethodOption,
 } from '@/components/payment/payment-method-data'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
-import {
-  Badge,
-  Button,
-  Card,
-  Checkbox,
-  FormField,
-  Input,
-  Page,
-  PageEmptyState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Checkbox, FormField, Input } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
 
 interface PayState {

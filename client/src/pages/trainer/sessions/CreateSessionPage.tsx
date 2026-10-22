@@ -13,26 +13,11 @@ import workoutService, {
   type WorkoutPlanDay,
 } from '@/services/workout.service'
 import { StudentCombobox } from '@/components/trainer/StudentCombobox'
-import {
-  Alert,
-  Badge,
-  Button,
-  ButtonLink,
-  Card,
-  CardContent,
-  CardFooter,
-  DatePickerInput,
-  DateTimePickerInput,
-  Form,
-  FormField,
-  Input,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  Select,
-  Skeleton,
-  SubmitButton,
-} from '@/components/ui'
+import { Button, ButtonLink, SubmitButton } from '@/components/ui/actions'
+import { Badge, Card, CardContent, CardFooter } from '@/components/ui/data-display'
+import { Alert, Skeleton } from '@/components/ui/feedback'
+import { DatePickerInput, DateTimePickerInput, Form, FormField, Input, Select } from '@/components/ui/forms'
+import { Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
 import { cn } from '@/utils/cn'
 

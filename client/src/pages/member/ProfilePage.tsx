@@ -1,15 +1,8 @@
 import { FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import {
-  Box,
-  ConfirmDialog,
-  Grid,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
+import { Box, Grid, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { ConfirmDialog } from '@/components/ui/overlay'
 import { getApiError } from '@/lib/api-error'
 import { initLiff } from '@/lib/liff'
 import { authService } from '@/services/auth.service'

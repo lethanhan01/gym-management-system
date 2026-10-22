@@ -1,12 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-  Badge,
-  ButtonLink,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Badge, Card, CardDescription, CardTitle } from '@/components/ui/data-display'
 
 export default function ProgramsPage() {
   const { t } = useTranslation('home')

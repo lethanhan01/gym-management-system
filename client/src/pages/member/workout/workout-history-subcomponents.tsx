@@ -1,16 +1,10 @@
 import type { TFunction } from 'i18next'
 import { ChevronDown, ChevronUp, Dumbbell } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Card,
-  Flex,
-  PageEmptyState,
-  PageSkeleton,
-  ProgressBar,
-  StatCard,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, StatCard } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
+import { Box, Flex, PageEmptyState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { WorkoutLog, WorkoutLogSet } from '@/services/workout.service'
 import {
   completedSets,

@@ -10,39 +10,13 @@ import {
   Users,
   Sparkles,
 } from 'lucide-react'
-import {
-  Avatar,
-  AvatarGroup,
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardMedia,
-  CardRibbon,
-  CardSkeleton,
-  CardTitle,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  EmptyState,
-  Pagination,
-  ProgressBar,
-  ResponsiveTable,
-  Select,
-  Separator,
-  Skeleton,
-  SkeletonCircle,
-  StatCard,
-  StatusBadge,
-  Switch,
-  type ColumnDef,
-  type ProgressBarTone,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, AvatarGroup, Badge, Card, CardContent, CardDescription, CardFooter, CardHeader, CardMedia, CardRibbon, CardSkeleton, CardTitle, type ColumnDef, ResponsiveTable, StatCard, StatusBadge } from '@/components/ui/data-display'
+import { EmptyState, ProgressBar, type ProgressBarTone, Skeleton, SkeletonCircle } from '@/components/ui/feedback'
+import { Select, Switch } from '@/components/ui/forms'
+import { Separator } from '@/components/ui/layout'
+import { Pagination } from '@/components/ui/navigation'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay'
 import { ComponentPlaygroundCard } from '../components/ComponentPlaygroundCard'
 import { SHOWCASE_MEMBERS, type ShowcaseMember } from '../mock-data/showcaseData'
 import { toast } from '@/lib/toast'

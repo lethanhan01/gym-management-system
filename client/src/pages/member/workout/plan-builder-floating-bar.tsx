@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Zap } from 'lucide-react'
-import {
-  Box,
-  Button,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export function DayFloatingBar({
   dayCount,

@@ -6,20 +6,12 @@ import type {
   TrainingSessionDetail,
   TrainingSessionPlanExercise,
 } from '@/services/training-session.service'
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Grid,
-  Heading,
-  HStack,
-  Modal,
-  PageErrorState,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Box, Grid, HStack, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 import { fmtDatetime } from './workout-schedule-utils'
 
 function renderSessionDetailContent({

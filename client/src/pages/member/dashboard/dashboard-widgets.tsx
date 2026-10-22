@@ -9,17 +9,11 @@ import {
 } from 'lucide-react'
 import { type TrainingSession } from '@/services/training-session.service'
 import { type Feedback } from '@/services/feedback.service'
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  HStack,
-  Skeleton,
-  StatusBadge,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
+import { Alert, Skeleton } from '@/components/ui/feedback'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import {
   fmtDatetime,
   SESSION_STATUS_TONE,

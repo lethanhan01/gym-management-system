@@ -18,17 +18,10 @@ import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
-import {
-  Alert,
-  Badge,
-  ButtonLink,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  StatCard,
-} from '@/components/ui'
+import { ButtonLink } from '@/components/ui/actions'
+import { Badge, StatCard } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 
 const OwnerReportAction = memo(function OwnerReportAction() {
   const { t } = useTranslation('owner')

@@ -10,17 +10,11 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
-import {
-  Badge,
-  Box,
-  Button,
-  Heading,
-  HStack,
-  Image,
-  Modal,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Image } from '@/components/ui/data-display'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 import type { WorkoutPlanDay } from '@/services/workout.service'
 import type { SessionTimerRuntime } from './sessionDraft'
 import { formatTimer } from './sessionTimer'

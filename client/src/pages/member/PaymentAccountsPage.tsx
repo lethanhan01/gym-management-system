@@ -1,25 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Trash2, Star } from 'lucide-react'
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Card,
-  Checkbox,
-  FormField,
-  Grid,
-  Heading,
-  HStack,
-  Input,
-  Page,
-  PageEmptyState,
-  PageHeader,
-  PageSkeleton,
-  Text,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Checkbox, FormField, Input } from '@/components/ui/forms'
+import { Box, Grid, HStack, Page, PageEmptyState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import paymentAccountService, { type PaymentAccount, type CreatePaymentAccountPayload } from '@/services/paymentAccount.service'
 import { type PaymentMethod } from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'

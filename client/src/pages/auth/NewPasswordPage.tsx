@@ -4,7 +4,7 @@ import { Check, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
-import { Form } from '@/components/ui';
+import { Form } from '@/components/ui/forms'
 import { AuthShell, BtnPrimary, ErrorMsg, PasswordField, TextLink } from "./_authui";
 
 export default function NewPasswordPage() {

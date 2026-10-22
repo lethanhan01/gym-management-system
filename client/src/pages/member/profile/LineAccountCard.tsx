@@ -1,18 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Flex,
-  LineIcon,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
+import { Box, Flex } from '@/components/ui/layout'
+import { LineIcon, Text } from '@/components/ui/typography'
 
 export interface LineAccountCardProps {
   lineLinked: boolean

@@ -1,19 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Clock } from 'lucide-react'
 import type { AttendanceLog } from '@/services/attendance.service'
-import {
-  Badge,
-  Box,
-  Card,
-  DatePickerInput,
-  Heading,
-  HStack,
-  PageEmptyState,
-  Skeleton,
-  Text,
-  VStack,
-  type BadgeTone,
-} from '@/components/ui'
+import { Badge, type BadgeTone, Card } from '@/components/ui/data-display'
+import { Skeleton } from '@/components/ui/feedback'
+import { DatePickerInput } from '@/components/ui/forms'
+import { Box, HStack, PageEmptyState, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { fmtDateShort, fmtTime, getMethodBadgeConfig } from './attendance-utils'
 
 interface AttendanceLogRowProps {

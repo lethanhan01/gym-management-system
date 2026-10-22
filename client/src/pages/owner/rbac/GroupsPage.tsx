@@ -4,22 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { cn } from '@/utils/cn'
 import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
-import {
-  Button,
-  Card,
-  Form,
-  Modal,
-  FormField,
-  Input,
-  Textarea,
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageErrorState,
-  PageEmptyState,
-  Pagination,
-  SearchToolbar,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, SearchToolbar, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Pagination } from '@/components/ui/navigation'
+import { Modal } from '@/components/ui/overlay'
 
 const PAGE_SIZE = 20
 

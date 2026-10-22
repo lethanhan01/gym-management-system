@@ -2,21 +2,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Dumbbell } from 'lucide-react'
-import {
-  Box,
-  Button,
-  DescriptionList,
-  Grid,
-  Image,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  SearchToolbar,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { DescriptionList, Image } from '@/components/ui/data-display'
+import { SearchToolbar } from '@/components/ui/forms'
+import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import workoutService, {
   type Exercise,
   type ExerciseBodyPart,

@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { AttendanceLog } from '@/services/attendance.service'
-import type { BadgeTone } from '@/components/ui'
+import type { BadgeTone } from '@/components/ui/data-display'
 
 export function toISODate(d: Date): string {
   const y = d.getFullYear()

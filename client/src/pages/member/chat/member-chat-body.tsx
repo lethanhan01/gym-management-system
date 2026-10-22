@@ -1,14 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Award, CreditCard, Sparkles, Users } from 'lucide-react'
-import {
-  Box,
-  EmptyState,
-  Flex,
-  HStack,
-  Skeleton,
-  VStack,
-} from '@/components/ui'
+import { EmptyState, Skeleton } from '@/components/ui/feedback'
+import { Box, Flex, HStack, VStack } from '@/components/ui/layout'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
 import { type ChatMessage, type ConversationSummary } from '@/@types/chat'

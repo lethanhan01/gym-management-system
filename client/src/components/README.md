@@ -3,7 +3,7 @@
 > **Tiêu chuẩn Kỹ thuật Frontend Doanh nghiệp RoGym (client/src/components/)**  
 > *Phiên bản:* 2.2.0 (Strict Enterprise, Maximum Internal Reusability & Refactoring Blueprint)  
 > *Cập nhật lần cuối:* 2026-10-18  
-> *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi tạo mới, chỉnh sửa, hoặc tái cấu trúc giao diện trong RoGym Management System. Phục vụ chuyên biệt cho hai phân hệ cốt lõi: UI Primitives ([`ui/`](ui/index.ts)) và Application Composites ([`shared/`](shared/)).
+> *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi tạo mới, chỉnh sửa, hoặc tái cấu trúc giao diện trong RoGym Management System. Phục vụ chuyên biệt cho hai phân hệ cốt lõi: UI Primitives ([`ui/`](ui/)) và Application Composites ([`shared/`](shared/)).
 
 ---
 
@@ -187,15 +187,14 @@ client/src/components/
 
 > [!IMPORTANT]
 > **QUY TẮC BẮT BUỘC:**
-> 1. **Ngoại cảnh (Pages, Features, Shared -> UI):** Toàn bộ component bên ngoài (bao gồm `shared/`, `pages/`, `{domain}/`) PHẢI import UI Primitives thông qua điểm nhập duy nhất: `@/components/ui`.
+> 1. **Ngoại cảnh (Pages, Features, Shared -> UI):** Toàn bộ component bên ngoài (bao gồm `shared/`, `pages/`, `{domain}/`) PHẢI import UI Primitives thông qua 8 Category Barrels chuyên biệt: `@/components/ui/<category>` (ví dụ: `@/components/ui/actions`, `@/components/ui/forms`,...). Tuyệt đối không dùng monolithic root barrel.
 > 2. **Nội bộ `ui/` tái sử dụng `ui/`:** Khi một component bên trong thư mục `client/src/components/ui/` cần tái sử dụng một primitive anh em (ví dụ: `SearchToolbar` cần `SearchInput` và `Button`), **BẮT BUỘC PHẢI import tương đối trực tiếp từ file sibling** (ví dụ: `import { Button } from './Button'`, `import { SearchInput } from './SearchInput'`). **TUYỆT ĐỐI CẤM** import từ barrel `./index` hoặc `@/components/ui` bên trong thư mục `ui/`.
 > 3. **Nội bộ `shared/` tái sử dụng `shared/`:** Import tương đối trực tiếp từ file sibling (ví dụ: `import { NotificationPanel } from './NotificationUI'`).
 
 #### ❌ CÁC MẪU CODE SAI PHẠM:
 ```tsx
-// ❌ SAI: Import từ chính barrel @/components/ui ngay bên trong một file thuộc ui/ (gây circular loop)
-// Trong file client/src/components/ui/SearchToolbar.tsx:
-import { Button, SearchInput } from '@/components/ui' 
+// ❌ SAI: Import từ monolithic root barrel @/components/ui (đã bị loại bỏ hoàn toàn để chống bundle bloat)
+import { Button, Input, Modal } from '@/components/ui' 
 
 // ❌ SAI: Import từ các file Facade trung gian đã bị xóa bỏ:
 import { OwnerPage, OwnerPageHeader } from '@/components/OwnerUI'
@@ -203,16 +202,22 @@ import { OwnerPage, OwnerPageHeader } from '@/components/OwnerUI'
 
 #### ✅ MẪU CODE CHUẨN MỰC:
 ```tsx
-// ✅ ĐÚNG: Trong nội bộ client/src/components/ui/SearchToolbar.tsx (Relative direct import)
-import { Button } from './Button'
+// ✅ ĐÚNG: Trong nội bộ client/src/components/ui/forms/SearchToolbar.tsx (Relative direct import)
+import { Button } from '../actions/Button'
 import { SearchInput } from './SearchInput'
 
-// ✅ ĐÚNG: Trong client/src/components/shared/topbar/Topbar.tsx (Import UI qua barrel, Shared qua subfolder)
-import { Avatar, Button, DropdownMenu, LanguageSwitcher, ThemeToggle } from '@/components/ui'
+// ✅ ĐÚNG: Trong client/src/components/shared/topbar/Topbar.tsx (Import UI qua Category Barrels, Shared qua subfolder)
+import { Button } from '@/components/ui/actions'
+import { Avatar } from '@/components/ui/data-display'
+import { DropdownMenu } from '@/components/ui/overlay'
+import { LanguageSwitcher } from '@/components/ui/typography'
+import { ThemeToggle } from '@/components/ui/navigation'
 import { NotificationBell } from '@/components/shared/notification/NotificationBell'
 
-// ✅ ĐÚNG: Trên các trang Pages (import trực tiếp từ @/components/ui và @/components/shared)
-import { Button, Card, Page, PageHeader } from '@/components/ui'
+// ✅ ĐÚNG: Trên các trang Pages (import trực tiếp từ Category Barrels và Shared subfolder)
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Page, PageHeader } from '@/components/ui/layout'
 import { Sidebar } from '@/components/shared/sidebar/Sidebar'
 ```
 
@@ -245,17 +250,6 @@ import { Sidebar } from '@/components/shared/sidebar/Sidebar'
 #### ✅ MẪU CODE CHUẨN MỰC (Compound Components Composition):
 ```tsx
 // ✅ ĐÚNG: Linh hoạt, tường minh, tự do sắp xếp qua các Compound Subcomponents
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardMedia,
-  CardContent,
-  CardFooter,
-  CardRibbon,
-  Button,
-} from '@/components/ui'
 
 <Card as="article" variant="compact">
   <CardRibbon tone="accent">VIP</CardRibbon>
@@ -375,7 +369,6 @@ export function Sidebar() {
 }
 
 // ✅ SAU REFACTOR: Phân rã Compound Subcomponents, tái sử dụng Badge
-import { Badge } from '@/components/ui'
 
 export function Sidebar({ children }: { children: ReactNode }) {
   return <aside className="rogym-sidebar">{children}</aside>
@@ -411,14 +404,6 @@ return (
 )
 
 // ✅ SAU REFACTOR: Tái sử dụng DropdownMenu và Avatar từ @/components/ui
-import {
-  Avatar,
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from '@/components/ui'
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -443,7 +428,7 @@ import {
 // -> Vi phạm SEM-STATE-001 (NO_EFFECT_FETCH) và FILE_SIZE_LIMIT
 
 // ✅ SAU REFACTOR: Tách custom hook useNotifications() + Popover từ @/components/ui
-import { Popover, PopoverTrigger, PopoverContent, Button, Badge } from '@/components/ui'
+
 import { NotificationPanel } from './NotificationUI'
 import { useNotifications } from '@/hooks/useNotifications'
 
@@ -660,7 +645,7 @@ graph TD
 
 ## CHƯƠNG 6: CATALOG TOÀN DIỆN 100% UI PRIMITIVES (`ui/`)
 
-Tất cả các thành phần dưới đây được xuất (export) chính thức tại [`ui/index.ts`](ui/index.ts).
+Tất cả các thành phần dưới đây được xuất (export) chính thức qua 8 Category Barrels tại [`ui/`](ui/).
 
 ### 6.1 Buttons & Actions
 
@@ -675,7 +660,7 @@ Tất cả các thành phần dưới đây được xuất (export) chính th�
   - `mobileFull?: boolean`: Tự động kéo giãn 100% chiều rộng trên màn hình nhỏ.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Button } from '@/components/ui'
+
 import { Plus } from 'lucide-react'
 
 <Button
@@ -713,7 +698,6 @@ import { Plus } from 'lucide-react'
   - `<FormField>` tự sinh cặp `id` duy nhất và liên kết tự động `htmlFor` của `<label>` với `id` của input con, đồng thời tự động đẩy `aria-invalid="true"` và `aria-describedby` trỏ tới dòng thông báo lỗi `error`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Form, FormField, Input } from '@/components/ui'
 
 <Form onSubmit={handleSubmit} className="space-y-4">
   <FormField label="Họ và tên" error={errors.fullName} required fullWidth>
@@ -763,7 +747,6 @@ import { Form, FormField, Input } from '@/components/ui'
 - **Vai trò ngữ nghĩa APG:** Hộp thoại Radix Dialog (`role="dialog"`, `aria-modal="true"`). Tự động khóa scroll body khi mở, bẫy tiêu điểm (focus trap), đóng bằng phím ESC.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
 
 <Modal
   open={isOpen}
@@ -827,7 +810,6 @@ import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
   - **Compound Sub-components:** `<Badge.Dot />`, `<Badge.Icon />`, `<Badge.Text />`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Badge, StatusBadge } from '@/components/ui'
 
 // 1. Shorthand Status Badge tự động suy luận tone & text tiếng Việt theo domain
 <Badge status={member.status} domain="member" />
@@ -852,7 +834,6 @@ import { Badge, StatusBadge } from '@/components/ui'
 - **Vai trò:** Đường phân cách ngữ nghĩa dựa trên Radix Separator. Hỗ trợ hiển thị nhãn chữ giữa dòng (`label`) và xoay chiều `orientation="horizontal" | "vertical"`.
 - **Code mẫu:**
 ```tsx
-import { Separator } from '@/components/ui'
 
 // Đường kẻ ngang có nhãn chữ giữa
 <Separator label="HOẶC TIẾP TỤC VỚI" />
@@ -901,7 +882,6 @@ import { Separator } from '@/components/ui'
   - `AccordionGroup`: Component bọc tiện ích nhận mảng `items` (`AccordionGroupItem[]`)
 - **Code mẫu TSX:**
 ```tsx
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui'
 
 <Accordion type="single" variant="card" defaultValue="faq-1">
   <AccordionItem value="faq-1">
@@ -930,7 +910,6 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
   - `ThemeSegmentedControl`: Thanh chọn phân đoạn chuẩn APG RadioGroup hỗ trợ 3 chế độ (`light`, `dark`, `system`).
 - **Code mẫu:**
 ```tsx
-import { ThemeToggle, ThemeSegmentedControl } from '@/components/ui'
 
 // Đặt trên Topbar
 <ThemeToggle size="md" />
@@ -953,7 +932,6 @@ import { ThemeToggle, ThemeSegmentedControl } from '@/components/ui'
 - **Props chính:** `value: number`, `max?: number`, `tone?: Tone`, `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `label?: ReactNode`, `showValue?: boolean`, `animated?: boolean`.
 - **Code mẫu:**
 ```tsx
-import { ProgressBar } from '@/components/ui'
 
 <ProgressBar
   value={8}
@@ -1005,7 +983,6 @@ import { ProgressBar } from '@/components/ui'
 - **Props chính:** `as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'main'`, `surface?: 'transparent' | 'default' | 'card' | 'elevated' | 'subtle'`, `padding?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `border?: 'none' | 'subtle' | 'default'`, `rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Box } from '@/components/ui'
 
 <Box as="section" surface="card" padding="lg" rounded="xl" border="subtle">
   <Text weight="semibold">Nội dung khối</Text>
@@ -1021,7 +998,6 @@ import { Box } from '@/components/ui'
 - **Props chính:** `gap?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12`, `align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline'`, `justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { HStack, VStack, Button, Text } from '@/components/ui'
 
 // Thanh công cụ hàng ngang
 <HStack justify="between" className="border-b border-border-subtle pb-3">
@@ -1044,7 +1020,6 @@ import { HStack, VStack, Button, Text } from '@/components/ui'
   - `GridItem`: `colSpan?: 1..12`, `smColSpan?`, `mdColSpan?`, `lgColSpan?`, `rowSpan?`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Grid, GridItem, Card } from '@/components/ui'
 
 <Grid cols={1} smCols={2} lgCols={4} gap={4}>
   {items.map(item => (
@@ -1059,7 +1034,6 @@ import { Grid, GridItem, Card } from '@/components/ui'
 - **Props chính:** `size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'`, `centered?: boolean`.
 - **Code mẫu:**
 ```tsx
-import { Container } from '@/components/ui'
 
 <Container size="xl">
   <PageHeader title="Báo cáo tài chính" />
@@ -1083,7 +1057,6 @@ import { Container } from '@/components/ui'
   - `as?: 'span' | 'p' | 'strong' | 'em' | 'small' | 'time' | 'code' | 'label'`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Text } from '@/components/ui'
 
 <Text variant="caption" tone="muted">Cập nhật lúc:</Text>
 <Text as="time" weight="semibold">10:30 19/10/2026</Text>
@@ -1096,7 +1069,6 @@ import { Text } from '@/components/ui'
 - **Props chính:** `level: 1 | 2 | 3 | 4 | 5 | 6` (Bắt buộc), `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'`, `tone?: 'default' | 'accent' | 'muted'`.
 - **Code mẫu:**
 ```tsx
-import { Heading } from '@/components/ui'
 
 <Heading level={1} size="2xl">Quản lý Hội viên</Heading>
 <Heading level={2} size="lg" tone="accent">Thông tin cá nhân</Heading>
@@ -1108,7 +1080,6 @@ import { Heading } from '@/components/ui'
 - **Props chính:** `htmlFor?: string`, `required?: boolean`, `size?: 'sm' | 'md'`, `disabled?: boolean`.
 - **Code mẫu:**
 ```tsx
-import { Label, Input } from '@/components/ui'
 
 <Label htmlFor="member-code" required>Mã hội viên</Label>
 <Input id="member-code" placeholder="MEM-12345" />
@@ -1126,7 +1097,6 @@ import { Label, Input } from '@/components/ui'
   - `fallbackIcon?: ReactNode`: Biểu tượng thay thế khi lỗi ảnh.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { Image } from '@/components/ui'
 
 <Image
   src={exercise.imageUrl}
@@ -1145,7 +1115,6 @@ import { Image } from '@/components/ui'
 - **Props chính:** `layout?: 'horizontal' | 'vertical' | 'grid'`, `columns?: 1 | 2 | 3 | 4`, `size?: 'sm' | 'md' | 'lg'`, `items?: DescriptionItemData[]`.
 - **Code mẫu chuẩn TSX:**
 ```tsx
-import { DescriptionList } from '@/components/ui'
 
 // 1. Shorthand Items Prop tiện dụng
 <DescriptionList
@@ -1198,7 +1167,7 @@ Tất cả các thành phần trong `client/src/components/shared/` phục vụ 
 > [!CAUTION]
 > **QUY TẮC BẤT KHẢ XÂM PHẠM:**
 > 1. **Tra cứu trước khi Code (Search First, Code Later):** Trước khi tạo bất kỳ thẻ tương tác hoặc khối giao diện nào, bạn BẮT BUỘC phải tra cứu xem thành phần đó đã có trong `@/components/ui` hoặc `@/components/shared` hay chưa.
-> 2. **Nghiêm Cấm Tạo Facade Proxy:** Tuyệt đối KHÔNG tạo các file trung gian re-export đổi tên (như `MemberUI.tsx`, `TrainerUI.tsx`, `OwnerUI.tsx`, `StaffUI.tsx`). Tất cả import phải trực tiếp từ `@/components/ui`.
+> 2. **Nghiêm Cấm Tạo Facade Proxy:** Tuyệt đối KHÔNG tạo các file trung gian re-export đổi tên (như `MemberUI.tsx`, `TrainerUI.tsx`, `OwnerUI.tsx`, `StaffUI.tsx`). Tất cả import phải trực tiếp từ Category Barrels `@/components/ui/<category>`.
 > 3. **Nghiêm Cấm Trùng Logic / Trùng Mục Đích:** Nếu một component đã có khả năng hiển thị bằng cách cấu hình Props/Variants (ví dụ: `Button` có 10+ variants, `Card` có 8+ subcomponents, `Accordion` có 3 variants), NGHIÊM CẤM tạo một component mới có cùng mục đích (ví dụ: cấm tạo `CustomButton`, `CustomCard`, `MyAccordion`).
 > 4. **Tách Rời Rạch Ròi Business Logic Khỏi Primitives:** Nếu component có logic nghiệp vụ (như query API, dropdown chứa danh sách học viên PT), nó PHẢI nằm trong thư mục domain tương ứng (ví dụ: `@/components/trainer/StudentCombobox.tsx`), KHÔNG ĐƯỢC nhét vào `@/components/ui`.
 > 5. **Quy Trình 4 Bước Đóng Góp Component Mới:** Nếu thực sự phát sinh một UI Primitive mới chưa từng có trong hệ thống, phải thực hiện đúng quy trình kiểm định tại mục 8.2.
@@ -1207,10 +1176,10 @@ Tất cả các thành phần trong `client/src/components/shared/` phục vụ 
 
 ```mermaid
 graph TD
-    Step1["Bước 1: Kiểm Kê Đối Chiếu<br/>Quét toàn bộ components/ui/index.ts.<br/>Chứng minh tính năng không thể đạt được qua props/variants hiện có."]
-    Step2["Bước 2: Xây Dựng Tại components/ui/<br/>Sử dụng 100% Semantic Tokens (Tailwind / CSS vars).<br/>Tuân thủ WAI-ARIA APG compliance."]
+    Step1["Bước 1: Kiểm Kê Đối Chiếu<br/>Quét toàn bộ 8 category barrels trong components/ui/.<br/>Chứng minh tính năng không thể đạt được qua props/variants hiện có."]
+    Step2["Bước 2: Xây Dựng Tại components/ui/<category>/<br/>Sử dụng 100% Semantic Tokens (Tailwind / CSS vars).<br/>Tuân thủ WAI-ARIA APG compliance."]
     Step3["Bước 3: Viết Unit Tests Toàn Diện<br/>Tạo file ComponentName.test.tsx.<br/>Kiểm thử accessibility role, keyboard navigation, và variants."]
-    Step4["Bước 4: Xuất Ra Barrel & Cập Nhật Catalog<br/>Export tại components/ui/index.ts.<br/>Bổ sung tài liệu vào README.md này."]
+    Step4["Bước 4: Xuất Ra Category Barrel & Cập Nhật Catalog<br/>Export tại components/ui/<category>/index.ts.<br/>Bổ sung tài liệu vào README.md này."]
     Step1 --> Step2 --> Step3 --> Step4
 ```
 
@@ -1222,54 +1191,54 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 
 | Tôi muốn làm gì? | Sử dụng Component | Import từ đâu? |
 | :--- | :--- | :--- |
-| Nút bấm tương tác thông thường | `Button` | `import { Button } from '@/components/ui'` |
-| Nút chuyển trang (navigate nội bộ) | `ButtonLink` | `import { ButtonLink } from '@/components/ui'` |
-| Nút liên kết ra ngoài / download | `ButtonAnchor` | `import { ButtonAnchor } from '@/components/ui'` |
-| Nút submit form có loading | `SubmitButton` | `import { SubmitButton } from '@/components/ui'` |
-| Nút quay lại trang trước | `BackButton` | `import { BackButton } from '@/components/ui'` |
-| Bao bọc toàn trang + Tiêu đề trang | `Page`, `PageHeader` | `import { Page, PageHeader } from '@/components/ui'` |
-| Khung xương tải trang (Skeleton) | `PageSkeleton` | `import { PageSkeleton } from '@/components/ui'` |
-| Báo lỗi tải trang kèm nút thử lại | `PageErrorState` | `import { PageErrorState } from '@/components/ui'` |
-| Báo danh sách rỗng kèm nút thêm | `PageEmptyState` | `import { PageEmptyState } from '@/components/ui'` |
-| Form nhập liệu + Label + Báo lỗi | `Form`, `FormField` | `import { Form, FormField } from '@/components/ui'` |
-| Nhãn trường nhập liệu độc lập | `Label` | `import { Label } from '@/components/ui'` |
-| Ô nhập chữ 1 dòng | `Input` | `import { Input } from '@/components/ui'` |
-| Ô nhập số lượng, tiền tệ | `NumberInput` | `import { NumberInput } from '@/components/ui'` |
-| Ô nhập mã OTP 6 số | `OtpInput` | `import { OtpInput } from '@/components/ui'` |
-| Ô nhập văn bản nhiều dòng | `Textarea` | `import { Textarea } from '@/components/ui'` |
-| Dropdown chọn 1 giá trị chuẩn Radix | `Select` | `import { Select } from '@/components/ui'` |
-| Hộp tìm kiếm có debounce 300ms | `SearchToolbar`, `SearchInput` | `import { SearchToolbar } from '@/components/ui'` |
-| Chọn ngày tháng (Popover lịch) | `DatePickerInput` | `import { DatePickerInput } from '@/components/ui'` |
-| Hộp thoại xác nhận hành động nguy hiểm | `ConfirmDialog` | `import { ConfirmDialog } from '@/components/ui'` |
-| Hộp thoại Modal chứa nội dung form | `Modal`, `ModalFooter` | `import { Modal, ModalFooter } from '@/components/ui'` |
-| Khung khối thông tin dạng Card | `Card`, `CardTitle`, `CardContent` | `import { Card, CardTitle, CardContent } from '@/components/ui'` |
-| Thẻ thống kê Dashboard (KPI) | `StatCard` | `import { StatCard } from '@/components/ui'` |
-| Khối gập mở nội dung (Accordion) | `Accordion`, `AccordionItem` | `import { Accordion, AccordionItem } from '@/components/ui'` |
-| Đường kẻ phân cách có nhãn chữ | `Separator` | `import { Separator } from '@/components/ui'` |
-| Thanh tiến trình định lượng % | `ProgressBar` | `import { ProgressBar } from '@/components/ui'` |
-| Nút chuyển đổi Dark/Light theme | `ThemeToggle` | `import { ThemeToggle } from '@/components/ui'` |
-| Bộ chọn theme Dark/Light/System | `ThemeSegmentedControl` | `import { ThemeSegmentedControl } from '@/components/ui'` |
-| Nút chuyển ngôn ngữ giao diện (VI/JA) | `LanguageSwitcher` | `import { LanguageSwitcher } from '@/components/ui'` |
-| Bảng dữ liệu tự co giãn trên mobile | `ResponsiveTable` | `import { ResponsiveTable } from '@/components/ui'` |
-| Bảng dữ liệu HTML semantic chuẩn | `TableContainer`, `Table` | `import { TableContainer, Table } from '@/components/ui'` |
+| Nút bấm tương tác thông thường | `Button` | `import { Button } from '@/components/ui/actions'` |
+| Nút chuyển trang (navigate nội bộ) | `ButtonLink` | `import { ButtonLink } from '@/components/ui/actions'` |
+| Nút liên kết ra ngoài / download | `ButtonAnchor` | `import { ButtonAnchor } from '@/components/ui/actions'` |
+| Nút submit form có loading | `SubmitButton` | `import { SubmitButton } from '@/components/ui/actions'` |
+| Nút quay lại trang trước | `BackButton` | `import { BackButton } from '@/components/ui/actions'` |
+| Bao bọc toàn trang + Tiêu đề trang | `Page`, `PageHeader` | `import { Page, PageHeader } from '@/components/ui/layout'` |
+| Khung xương tải trang (Skeleton) | `PageSkeleton` | `import { PageSkeleton } from '@/components/ui/layout'` |
+| Báo lỗi tải trang kèm nút thử lại | `PageErrorState` | `import { PageErrorState } from '@/components/ui/layout'` |
+| Báo danh sách rỗng kèm nút thêm | `PageEmptyState` | `import { PageEmptyState } from '@/components/ui/layout'` |
+| Form nhập liệu + Label + Báo lỗi | `Form`, `FormField` | `import { Form, FormField } from '@/components/ui/forms'` |
+| Nhãn trường nhập liệu độc lập | `Label` | `import { Label } from '@/components/ui/forms'` |
+| Ô nhập chữ 1 dòng | `Input` | `import { Input } from '@/components/ui/forms'` |
+| Ô nhập số lượng, tiền tệ | `NumberInput` | `import { NumberInput } from '@/components/ui/forms'` |
+| Ô nhập mã OTP 6 số | `OtpInput` | `import { OtpInput } from '@/components/ui/forms'` |
+| Ô nhập văn bản nhiều dòng | `Textarea` | `import { Textarea } from '@/components/ui/forms'` |
+| Dropdown chọn 1 giá trị chuẩn Radix | `Select` | `import { Select } from '@/components/ui/forms'` |
+| Hộp tìm kiếm có debounce 300ms | `SearchToolbar`, `SearchInput` | `import { SearchToolbar, SearchInput } from '@/components/ui/forms'` |
+| Chọn ngày tháng (Popover lịch) | `DatePickerInput` | `import { DatePickerInput } from '@/components/ui/forms'` |
+| Hộp thoại xác nhận hành động nguy hiểm | `ConfirmDialog` | `import { ConfirmDialog } from '@/components/ui/overlay'` |
+| Hộp thoại Modal chứa nội dung form | `Modal`, `ModalFooter` | `import { Modal, ModalFooter } from '@/components/ui/overlay'` |
+| Khung khối thông tin dạng Card | `Card`, `CardTitle`, `CardContent` | `import { Card, CardTitle, CardContent } from '@/components/ui/data-display'` |
+| Thẻ thống kê Dashboard (KPI) | `StatCard` | `import { StatCard } from '@/components/ui/data-display'` |
+| Khối gập mở nội dung (Accordion) | `Accordion`, `AccordionItem` | `import { Accordion, AccordionItem } from '@/components/ui/data-display'` |
+| Đường kẻ phân cách có nhãn chữ | `Separator` | `import { Separator } from '@/components/ui/layout'` |
+| Thanh tiến trình định lượng % | `ProgressBar` | `import { ProgressBar } from '@/components/ui/feedback'` |
+| Nút chuyển đổi Dark/Light theme | `ThemeToggle` | `import { ThemeToggle } from '@/components/ui/navigation'` |
+| Bộ chọn theme Dark/Light/System | `ThemeSegmentedControl` | `import { ThemeSegmentedControl } from '@/components/ui/navigation'` |
+| Nút chuyển ngôn ngữ giao diện (VI/JA) | `LanguageSwitcher` | `import { LanguageSwitcher } from '@/components/ui/typography'` |
+| Bảng dữ liệu tự co giãn trên mobile | `ResponsiveTable` | `import { ResponsiveTable } from '@/components/ui/data-display'` |
+| Bảng dữ liệu HTML semantic chuẩn | `TableContainer`, `Table` | `import { TableContainer, Table } from '@/components/ui/data-display'` |
 | Bảng dữ liệu cực lớn > 500 dòng | `VirtualDataTable` *(Lazy load)* | `const VirtualDataTable = lazy(...)` |
-| Bọc bố cục đa hình có nền & bo góc | `Box` | `import { Box } from '@/components/ui'` |
-| Hàng ngang căn giữa mặc định (Toolbar) | `HStack` | `import { HStack } from '@/components/ui'` |
-| Cột dọc co giãn mặc định (Form/List) | `VStack` | `import { VStack } from '@/components/ui'` |
-| Bố cục Flexbox đa chiều linh hoạt | `Flex` | `import { Flex } from '@/components/ui'` |
-| Lưới chia cột responsive đa breakpoint | `Grid`, `GridItem` | `import { Grid, GridItem } from '@/components/ui'` |
-| Giới hạn chiều rộng trang & căn giữa | `Container` | `import { Container } from '@/components/ui'` |
-| Kiểu chữ nội dung đa hình, chuẩn token | `Text` | `import { Text } from '@/components/ui'` |
-| Tiêu đề chuẩn W3C APG heading order | `Heading` | `import { Heading } from '@/components/ui'` |
-| Hình ảnh chuẩn Web Vitals CLS = 0 | `Image` | `import { Image } from '@/components/ui'` |
-| Cặp dữ liệu Key-Value metadata chuẩn dl | `DescriptionList` | `import { DescriptionList } from '@/components/ui'` |
+| Bọc bố cục đa hình có nền & bo góc | `Box` | `import { Box } from '@/components/ui/layout'` |
+| Hàng ngang căn giữa mặc định (Toolbar) | `HStack` | `import { HStack } from '@/components/ui/layout'` |
+| Cột dọc co giãn mặc định (Form/List) | `VStack` | `import { VStack } from '@/components/ui/layout'` |
+| Bố cục Flexbox đa chiều linh hoạt | `Flex` | `import { Flex } from '@/components/ui/layout'` |
+| Lưới chia cột responsive đa breakpoint | `Grid`, `GridItem` | `import { Grid, GridItem } from '@/components/ui/layout'` |
+| Giới hạn chiều rộng trang & căn giữa | `Container` | `import { Container } from '@/components/ui/layout'` |
+| Kiểu chữ nội dung đa hình, chuẩn token | `Text` | `import { Text } from '@/components/ui/typography'` |
+| Tiêu đề chuẩn W3C APG heading order | `Heading` | `import { Heading } from '@/components/ui/typography'` |
+| Hình ảnh chuẩn Web Vitals CLS = 0 | `Image` | `import { Image } from '@/components/ui/data-display'` |
+| Cặp dữ liệu Key-Value metadata chuẩn dl | `DescriptionList` | `import { DescriptionList } from '@/components/ui/data-display'` |
 | Khung ứng dụng: Sidebar cạnh bên | `Sidebar` | `import { Sidebar } from '@/components/shared/sidebar/Sidebar'` |
 | Khung ứng dụng: Topbar đỉnh màn hình | `Topbar` | `import { Topbar } from '@/components/shared/topbar/Topbar'` |
 | Khung ứng dụng: BottomNav đáy mobile | `BottomNav` | `import { BottomNav } from '@/components/shared/bottom-nav/BottomNav'` |
 | Bọc bảo vệ route theo role & hydrate | `ProtectedRoute` | `import { ProtectedRoute } from '@/components/shared/protected-route/ProtectedRoute'` |
-| Nhãn trạng thái nghiệp vụ (Học viên, PT, Gói tập, Thanh toán) | `Badge` (status, domain) | `import { Badge } from '@/components/ui'` |
-| Nhãn trạng thái hệ thống chung | `StatusBadge` | `import { StatusBadge } from '@/components/ui'` |
+| Nhãn trạng thái nghiệp vụ (Học viên, PT, Gói tập, Thanh toán) | `Badge` (status, domain) | `import { Badge } from '@/components/ui/data-display'` |
+| Nhãn trạng thái hệ thống chung | `StatusBadge` | `import { StatusBadge } from '@/components/ui/data-display'` |
 | Chuông thông báo Realtime | `NotificationBell` | `import { NotificationBell } from '@/components/shared/notification/NotificationBell'` |
 | Thông báo toast / panel thông báo | `NotificationUI` | `import { NotificationToast } from '@/components/shared/notification/NotificationUI'` |
 | Spinner tải trang toàn màn hình | `PageLoader` | `import { PageLoader } from '@/components/shared/spinner/Spinner'` |
-| Biểu tượng LINE Messenger (LIFF / Login) | `LineIcon` | `import { LineIcon } from '@/components/ui'` |
+| Biểu tượng LINE Messenger (LIFF / Login) | `LineIcon` | `import { LineIcon } from '@/components/ui/typography'` |

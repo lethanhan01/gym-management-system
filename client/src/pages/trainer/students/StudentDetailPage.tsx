@@ -1,35 +1,16 @@
 import { FormEvent, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { Button, ButtonLink } from '@/components/ui'
+import { Button, ButtonLink, SubmitButton } from '@/components/ui/actions'
+import { Badge, Card, CardTitle, StatusBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
+import { DatePickerInput, Form, FormField, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { TabsBar } from '@/components/ui/navigation'
+import { Modal } from '@/components/ui/overlay'
 import { ArrowLeft, CalendarPlus, ClipboardList, MessageSquare, Plus, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import {
-  Card,
-  CardTitle,
-  DatePickerInput,
-  Form,
-  FormField,
-  Modal,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-  ProgressBar,
-  Select,
-  StatusBadge,
-  Badge,
-  SubmitButton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-  TabsBar,
-  Textarea,
-} from '@/components/ui'
+
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, todayInput } from '@/utils/date'
 import {

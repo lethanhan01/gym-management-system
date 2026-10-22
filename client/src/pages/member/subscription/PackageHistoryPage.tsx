@@ -4,15 +4,9 @@ import { useNavigate } from 'react-router-dom'
 import subscriptionService, { type Subscription } from '@/services/subscription.service'
 import paymentService, { type Payment } from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  Box,
-  Button,
-  Page,
-  PageHeader,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Box, Page, PageHeader } from '@/components/ui/layout'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/navigation'
 import { PackageHistorySubList } from './package-history/PackageHistorySubList'
 import { PackageHistoryPaymentList } from './package-history/PackageHistoryPaymentList'
 

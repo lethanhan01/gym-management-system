@@ -2,16 +2,9 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Send, MapPin, Phone, Mail, Clock } from 'lucide-react'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import {
-  Card,
-  FormField,
-  Input,
-  Textarea,
-  Button,
-  ButtonLink,
-  Badge,
-  Form,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, Textarea } from '@/components/ui/forms'
 
 export default function ContactPage() {
   const { t } = useTranslation('home')

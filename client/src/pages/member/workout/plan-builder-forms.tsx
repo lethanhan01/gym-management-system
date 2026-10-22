@@ -1,14 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Exercise, WorkoutPlanDay } from '@/services/workout.service'
-import {
-  Button,
-  Form,
-  FormField,
-  HStack,
-  Input,
-  Text,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Form, FormField, Input } from '@/components/ui/forms'
+import { HStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
 import { ExerciseTargetFields } from '@/components/workout/PlanBuilderUI'
 import type { ExerciseTargets } from './plan-builder-utils'

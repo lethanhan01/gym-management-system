@@ -10,21 +10,11 @@ import {
   type GymRoom,
   type MaintenanceLog,
 } from '@/services/facility.service'
-import {
-  Page,
-  PageHeader,
-  Card,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  Button,
-  Modal,
-  FormField,
-  Textarea,
-  StatusBadge,
-  Form,
-  type ColumnDef,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { Form, FormField, SearchToolbar, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 import { cn } from '@/utils/cn'
 

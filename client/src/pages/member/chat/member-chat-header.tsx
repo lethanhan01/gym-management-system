@@ -1,16 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Dumbbell, History, RotateCcw, Eye } from 'lucide-react'
-import {
-  Avatar,
-  Badge,
-  Button,
-  Heading,
-  HStack,
-  Skeleton,
-  Text,
-  Tooltip,
-  VStack,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Badge } from '@/components/ui/data-display'
+import { Skeleton } from '@/components/ui/feedback'
+import { HStack, VStack } from '@/components/ui/layout'
+import { Tooltip } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
 import { type ConversationSummary } from '@/@types/chat'
 
 export interface MemberChatHeaderProps {

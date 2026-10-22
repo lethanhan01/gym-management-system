@@ -7,7 +7,7 @@ import { BottomNav } from '@/components/shared/bottom-nav/BottomNav'
 import { toast } from '@/lib/toast'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
 import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
 import { useAuthStore } from '@/stores/authStore'
 import {
   classifySubscriptionCheckError,

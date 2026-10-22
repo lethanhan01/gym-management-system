@@ -13,11 +13,13 @@ import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import { Avatar } from '@/components/ui'
-import { Button } from '@/components/ui'
-import { Badge } from '@/components/ui'
-import { EmptyState } from '@/components/ui'
-import { Skeleton } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Avatar, Badge } from '@/components/ui/data-display'
+import { EmptyState, Skeleton } from '@/components/ui/feedback'
+
+
+
+
 import { ChatWindow } from './ChatWindow'
 import { ChatInput } from './ChatInput'
 import { cn } from '@/utils/cn'

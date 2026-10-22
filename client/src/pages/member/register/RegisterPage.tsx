@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { User, Phone, Mail, Lock, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Box, DatePickerInput, Form, Heading, Label, Text, VStack } from '@/components/ui'
+import { DatePickerInput, Form, Label } from '@/components/ui/forms'
+import { Box, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { authService } from '@/services/auth.service'
 import {
   AuthShell,

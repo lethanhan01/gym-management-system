@@ -13,22 +13,11 @@ import {
   type StaffSchedule,
   type CreateStaffDto,
 } from '@/services/staff.service'
-import {
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageEmptyState,
-  PageErrorState,
-  Card,
-  FormField,
-  Input,
-  Select,
-  Button,
-  ButtonLink,
-  Badge,
-  ConfirmDialog,
-  Form,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, Select } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { ConfirmDialog } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 
 export default function UserDetailPage() {

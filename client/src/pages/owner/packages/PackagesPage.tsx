@@ -10,22 +10,11 @@ import packageService, {
   type ListPackagesParams,
   type UpdatePackageDto,
 } from '@/services/package.service'
-import {
-  Page,
-  PageHeader,
-  SearchToolbar,
-  Select,
-  ResponsiveTable,
-  Button,
-  Modal,
-  ConfirmDialog,
-  FormField,
-  Form,
-  Input,
-  Textarea,
-  StatusBadge,
-  type ColumnDef,
-} from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { Form, FormField, Input, SearchToolbar, Select, Textarea } from '@/components/ui/forms'
+import { Page, PageHeader } from '@/components/ui/layout'
+import { ConfirmDialog, Modal } from '@/components/ui/overlay'
 
 const PAGE_SIZE = 20
 

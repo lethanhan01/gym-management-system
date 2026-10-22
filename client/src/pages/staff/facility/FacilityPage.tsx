@@ -3,21 +3,11 @@ import { Building2, Plus, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { facilityService, type GymRoom } from '@/services/facility.service'
-import {
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageEmptyState,
-  PageErrorState,
-  Card,
-  Button,
-  ButtonLink,
-  Form,
-  Modal,
-  FormField,
-  Input,
-  Textarea,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 
 export default function FacilityPage() {
