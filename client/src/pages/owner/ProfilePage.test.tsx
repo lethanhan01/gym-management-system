@@ -78,7 +78,7 @@ describe('OwnerProfilePage', () => {
     })
 
     const editButtons = screen.getAllByRole('button')
-    const editBtn = editButtons.find((btn) => btn.textContent?.includes('Chỉnh sửa') || btn.textContent?.includes('Edit'))
+    const editBtn = editButtons.find((btn: HTMLElement) => btn.textContent?.includes('Chỉnh sửa') || btn.textContent?.includes('Edit'))
     expect(editBtn).toBeDefined()
     fireEvent.click(editBtn!)
 
@@ -88,7 +88,7 @@ describe('OwnerProfilePage', () => {
     expect(nameInput).toHaveValue('New Owner Name')
 
     // Click cancel button
-    const cancelBtn = screen.getAllByRole('button').find((btn) => btn.textContent?.includes('Hủy') || btn.textContent?.includes('Cancel'))
+    const cancelBtn = screen.getAllByRole('button').find((btn: HTMLElement) => btn.textContent?.includes('Hủy') || btn.textContent?.includes('Cancel'))
     expect(cancelBtn).toBeDefined()
     fireEvent.click(cancelBtn!)
 
@@ -119,7 +119,7 @@ describe('OwnerProfilePage', () => {
     fireEvent.change(passwordInputs[1], { target: { value: 'newPass1234' } })
     fireEvent.change(passwordInputs[2], { target: { value: 'newPass1234' } })
 
-    const changePwBtn = screen.getAllByRole('button').find((btn) => btn.textContent?.includes('Đổi mật khẩu') || btn.textContent?.includes('Change Password'))
+    const changePwBtn = screen.getAllByRole('button').find((btn: HTMLElement) => btn.textContent?.includes('Đổi mật khẩu') || btn.textContent?.includes('Change Password'))
     expect(changePwBtn).toBeDefined()
     fireEvent.click(changePwBtn!)
 
@@ -139,7 +139,7 @@ describe('OwnerProfilePage', () => {
       expect(screen.getByText('Gym Owner Alex')).toBeInTheDocument()
     })
 
-    const logoutBtn = screen.getAllByRole('button').find((btn) => btn.textContent?.includes('Đăng xuất') || btn.textContent?.includes('Logout'))
+    const logoutBtn = screen.getAllByRole('button').find((btn: HTMLElement) => btn.textContent?.includes('Đăng xuất') || btn.textContent?.includes('Logout'))
     expect(logoutBtn).toBeDefined()
     fireEvent.click(logoutBtn!)
 

@@ -222,6 +222,49 @@ export function MembershipPackageCard({ title, price, features, onSelect }: {
 | **Prop Drilling**: Truyền `variant="compact"` qua 4 cấp component con từ cha xuống tận text. | **Context Injection**: Chia sẻ `variant` ngầm qua `CardContext`. |
 | **Silent Failures**: Sub-component render rỗng hoặc crash âm thầm khi dùng ngoài Parent. | **Strict Context Guard**: Hook `useCardContext()` ném lỗi `throw new Error(...)` ngay lập tức để lập trình viên nhận biết. |
 
+### 2.5. Chuẩn Hóa Context Interface 3 Phần `{ state, actions, meta }` (`COMP-VCL-004` [state-context-interface])
+Nhằm đảo bảo tính module hóa và dễ dàng kiểm thử độc lập (Dependency Injection), mọi React Context chia sẻ trạng thái trong Compound Components bắt buộc phân tách thành 3 nhóm thuộc tính rõ ràng:
+1. `state`: Toàn bộ giá trị dữ liệu hiện thời (`value`, `isOpen`, `activeTabId`, `selectionMode`).
+2. `actions`: Các hàm phát sinh hành vi thay đổi dữ liệu (`setValue`, `toggle`, `selectTab`, `reset`).
+3. `meta`: Thông tin bổ trợ phục vụ giao diện hoặc khả năng tiếp cận (`isLoading`, `isDisabled`, `totalCount`, `error`).
+
+```typescript
+// ✅ CHUẨN MỰC CONTEXT INTERFACE
+export interface AccordionContextValue {
+  state: {
+    activeIds: string[]
+    allowMultiple: boolean
+  }
+  actions: {
+    toggleItem: (id: string) => void
+    expandAll: () => void
+    collapseAll: () => void
+  }
+  meta: {
+    totalItems: number
+    disabled: boolean
+  }
+}
+```
+
+### 2.6. Chống Lạm Dụng Cờ Boolean Props (`COMP-VCL-001` [architecture-avoid-boolean-props])
+* **Nguyên tắc:** Tuyệt đối không thêm các cờ boolean props (`isCompact`, `isDanger`, `isGhost`, `withBorder`, `hasHeader`) để tùy biến giao diện hoặc hành vi component. Việc thêm boolean props làm số lượng tổ hợp trạng thái tăng theo cấp số nhân ($2^N$), khiến component nhanh chóng trở thành "God Component" không thể bảo trì.
+* **Giải pháp:** Sử dụng **Explicit Variants** (`COMP-VCL-006` [patterns-explicit-variants]) qua CVA hoặc tách thành các Sub-components ghép nối:
+```tsx
+// ❌ CẤM: Lạm dụng boolean props
+<Card isCompact isDanger withHeader withFooter isElevated />
+
+// ✅ CHUẨN MỰC: Ghép nối Compound Components hoặc dùng variant tường minh
+<Card variant="danger" size="compact">
+  <CardHeader />
+  <CardContent />
+  <CardFooter />
+</Card>
+```
+
+### 2.7. Ưu Tiên `children` Thay Vì Render Props (`COMP-VCL-007` [patterns-children-over-render-props])
+* **Nguyên tắc:** Sử dụng prop `children` để ghép nối giao diện linh hoạt thay vì ép buộc consumers phải truyền các props dạng hàm vẽ `renderHeader={() => <div />}`, `renderFooter={() => <div />}`. Prop `children` giúp mã nguồn JSX giữ được tính tự nhiên, dễ đọc, dễ viết test và tương thích tối đa với cả React Server Components.
+
 ---
 
 ## 3. Pattern 2: Container / Presentational Pattern (Phân Tách Điều Phối & Hiển Thị)
@@ -527,11 +570,11 @@ export const PolymorphicSection = forwardRef(
         className={cn('rounded-2xl border border-[var(--rogym-border-subtle)] bg-[var(--rogym-bg-card)] p-6', className)}
         {...props}
       >
-        {title && (
+        {title ? (
           <header className="mb-4">
             <h2 className="text-lg font-bold text-white">{title}</h2>
           </header>
-        )}
+        ) : null}
         {children}
       </Component>
     )

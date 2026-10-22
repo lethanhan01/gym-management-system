@@ -95,6 +95,7 @@ flowchart TD
 | `OBS-006` | Đo Lường Người Dùng Thực (RUM Metrics) | `WARN` | **Pass:** Thu thập các chỉ số Web Vitals thực tế và gửi về telemetry endpoint qua `navigator.sendBeacon`.<br/>**Fail:** Hoàn toàn mù mờ về thời gian tải trang và độ trễ thao tác của người dùng ngoài thực địa. | Không đo lường thời gian tương tác. | Thu thập $LCP, INP, CLS$ và gửi định kỳ về máy chủ viễn đo. | [`client/src/main.tsx`](../src/main.tsx) |
 | `OBS-007` | Cấm Log Đối Tượng Non-serializable | `WARN` | **Pass:** Dữ liệu metadata truyền vào logger phải là Plain Objects (POJO) có thể chuyển đổi thành JSON an toàn.<br/>**Fail:** Log đối tượng chứa tham chiếu vòng (`window`, DOM element, React Fiber node) gây rò rỉ bộ nhớ. | `logger.error("Lỗi", { dom: event.target })` | `logger.error("Lỗi", { targetTag: (event.target as HTMLElement).tagName })` | [`client/src/`](../src/) |
 | `OBS-008` | Khử Bỏ Console Debug Trong Production Build | `ERROR` | **Pass:** Bản đóng gói Production phải tự động loại bỏ toàn bộ `console.debug`, `console.log` thông qua cấu hình build Vite/esbuild.<br/>**Fail:** Để lộ toàn bộ console log debug nội bộ trên trình duyệt của người dùng cuối. | Giữ nguyên các dòng `console.log` trên production. | Cấu hình Vite `esbuild: { drop: ['console', 'debugger'] }` khi `mode === 'production'`. | [`client/vite.config.ts`](../vite.config.ts) |
+| `OBS-009` / `OBS-VCL-001` | Viễn Đo RUM Qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | `WARN` | **Pass:** Tích hợp bộ thu thập viễn đo RUM không xâm lấn (`@vercel/analytics`, `@vercel/speed-insights/react`) để theo dõi Core Web Vitals ($LCP, INP, CLS$) và lượt tương tác theo thời gian thực mà không làm tăng bundle khởi động.<br/>**Fail:** Không có công cụ đo lường trải nghiệm thực địa ngoài môi trường giả lập DevTools. | Chỉ đo tốc độ trên máy dev cấu hình cao. | Nhúng `<SpeedInsights />` và `<Analytics />` cấp root với cờ kiểm tra cookie consent. | [`client/src/App.tsx`](../src/App.tsx) |
 
 ---
 
@@ -186,6 +187,32 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
     }
     ```
   - Kiểm tra kết quả đóng gói trong CI để đảm bảo thư mục `dist/` không còn sót lại bất kỳ chuỗi `console.log` nào.
+
+<a id="obs-009"></a>
+#### `OBS-009` / `OBS-VCL-001`: Viễn Đo RUM Qua Vercel Analytics & Speed Insights (`[client-rum-telemetry]`)
+- **Mục tiêu:** Giám sát trải nghiệm người dùng thực địa theo thời gian thực (RUM) với độ trễ cực thấp, tự động thu thập Core Web Vitals ($LCP, INP, CLS$) và phễu người dùng mà không cần duy trì hạ tầng APM phức tạp.
+- **Quy tắc thực thi:**
+  - Nhúng các components viễn đo cấp cao của Vercel tại root component (`App.tsx` hoặc Root Layout):
+    ```tsx
+    import { Analytics } from '@vercel/analytics/react'
+    import { SpeedInsights } from '@vercel/speed-insights/react'
+
+    export function AppRoot() {
+      return (
+        <>
+          <Router />
+          {/* Tự động kích hoạt khi chạy trên production environment */}
+          {import.meta.env.PROD ? (
+            <>
+              <Analytics />
+              <SpeedInsights />
+            </>
+          ) : null}
+        </>
+      )
+    }
+    ```
+  - Đảm bảo tuân thủ quyền riêng tư người dùng (Privacy Consent): Không thu thập IP thô hoặc PII; chỉ ghi nhận các thông số hiệu năng phân vị 75th ($p75$).
 
 ---
 

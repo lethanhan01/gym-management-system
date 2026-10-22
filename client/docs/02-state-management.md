@@ -737,9 +737,76 @@ export function QuickCheckInButton() {
       <Modal open={isOpen} onClose={() => setIsOpen(false)} title="Quét Mã Check-in">
         <p>Giao diện quét camera QR</p>
       </Modal>
-    </>
+```
+
+### 9.5. Tối Ưu Hóa Re-render & Triệt Tiêu Thác Nước Bất Đồng Bộ (Vercel State & Waterfalls Optimization)
+
+Nhằm đảm bảo trải nghiệm giao diện phản hồi tức thì và không bị nghẽn luồng xử lý, hệ thống quản trị trạng thái tích hợp các quy tắc tối ưu hóa từ **Vercel React Best Practices**:
+
+#### 1. Trì hoãn cập nhật thứ cấp qua `startTransition` (`STATE-VCL-001` [rerender-transitions])
+Khi người dùng chuyển tab, lọc danh sách hoặc đổi chế độ xem, việc cập nhật state danh sách nặng có thể làm đơ con trỏ chuột. Sử dụng `startTransition` để đánh dấu đây là cập nhật có độ ưu tiên thấp (non-urgent), cho phép trình duyệt ưu tiên xử lý các tương tác gõ phím/click của người dùng trước:
+
+```tsx
+import { useState, useTransition } from 'react'
+
+export function MemberSearchTabs() {
+  const [tab, setTab] = useState('active')
+  const [isPending, startTransition] = useTransition()
+
+  const handleTabChange = (nextTab: string) => {
+    // startTransition giữ UI luôn mượt mà khi đổi tab nặng
+    startTransition(() => {
+      setTab(nextTab)
+    })
+  }
+
+  return (
+    <div>
+      <TabList active={tab} onChange={handleTabChange} />
+      {isPending ? <LoadingOverlay /> : <MemberList tab={tab} />}
+    </div>
   )
 }
+```
+
+#### 2. Giữ phản hồi Input nhạy bén với `useDeferredValue` (`STATE-VCL-002` [rerender-use-deferred-value])
+Khi người dùng gõ từ khóa tìm kiếm hội viên, việc lọc danh sách hàng nghìn dòng trong cùng một frame làm input bị giật (khựng phím). Sử dụng `useDeferredValue` để trì hoãn việc lọc danh sách, giữ cho ô input phản hồi với độ trễ $0\text{ms}$:
+
+```tsx
+import { useState, useDeferredValue, useMemo } from 'react'
+
+export function MemberInstantSearch({ members }: { members: Member[] }) {
+  const [keyword, setKeyword] = useState('')
+  // deferredKeyword cập nhật sau khi input đã render xong
+  const deferredKeyword = useDeferredValue(keyword)
+
+  const filteredMembers = useMemo(() => {
+    if (!deferredKeyword.trim()) return members
+    return members.filter((m) => m.fullName.toLowerCase().includes(deferredKeyword.toLowerCase()))
+  }, [members, deferredKeyword])
+
+  return (
+    <div>
+      <Input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="Tìm kiếm hội viên..." />
+      <MemberList items={filteredMembers} isStale={keyword !== deferredKeyword} />
+    </div>
+  )
+}
+```
+
+#### 3. Triệt tiêu Thác Nước Nạp Dữ Liệu (`API-VCL-001` [async-parallel])
+Khi một màn hình cần nạp nhiều nguồn dữ liệu độc lập (ví dụ: Thông tin hội viên + Danh sách gói tập + Lịch sử điểm danh), **tuyệt đối không `await` tuần tự từng request** gây ra thác nước thời gian (Network Waterfall $T_1 + T_2 + T_3$). Bắt buộc khởi tạo các queries độc lập song song qua `useQueries` hoặc `Promise.all()`:
+
+```tsx
+// ❌ CẤM (Network Waterfall: Tổng thời gian = 300ms + 400ms = 700ms)
+const member = await api.getMember(id)
+const packages = await api.getPackages(member.branchId)
+
+// ✅ CHUẨN MỰC (Parallel Fetching: Tổng thời gian = max(300ms, 400ms) = 400ms)
+const [member, packages] = await Promise.all([
+  api.getMember(id),
+  api.getPackages(branchId),
+])
 ```
 
 ---
@@ -860,7 +927,7 @@ export function PackageCheckoutPage() {
                   >
                     <header className="flex items-center justify-between">
                       <h3 className="text-base font-semibold text-white">{pkg.name}</h3>
-                      {pkg.price >= 5000000 && <Badge tone="accent">VIP Package</Badge>}
+                      {pkg.price >= 5000000 ? <Badge tone="accent">VIP Package</Badge> : null}
                     </header>
                     <p className="mt-2 text-sm text-[var(--rogym-text-secondary)]">
                       {pkg.durationMonths} tháng tập luyện không giới hạn
@@ -908,11 +975,11 @@ export function PackageCheckoutPage() {
                   <dd>{totalAmount.toLocaleString('vi-VN')} VNĐ</dd>
                 </div>
               </dl>
-              {isVipEligible && (
+              {isVipEligible ? (
                 <p className="mt-2 text-xs text-emerald-400">
                   ★ Bạn được tặng 2 buổi huấn luyện cá nhân miễn phí!
                 </p>
-              )}
+              ) : null}
             </section>
 
             <FormField label="Mã ưu đãi (nếu có)">

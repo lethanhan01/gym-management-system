@@ -1015,9 +1015,32 @@ Hiệu ứng Dark Glassmorphism là điểm nhấn thị giác quan trọng nh�
   /* 4. Bóng đổ chiều sâu đa tầng kết hợp inset viền sáng trên đỉnh */
   box-shadow:
     0 24px 64px #0000008c,
-    inset 0 1px 0 #ffffff0d;
-}
 ```
+
+### 9.5. Kỹ Thuật Chuyển Cảnh View Transitions & Hoạt Ảnh GPU-Accelerated (`MOTION-008`, `MOB-003`)
+
+1. **Quy Chuẩn Hoạt Ảnh GPU-Accelerated (`MOB-003` [animation-gpu-properties]):**
+   - 100% hiệu ứng chuyển động và hoạt ảnh trong stylesheet bắt buộc chỉ tác động lên hai thuộc tính phần cứng: `transform` và `opacity`.
+   - Tuyệt đối cấm animate các thuộc tính hình học (`width`, `height`, `top`, `left`, `margin`, `padding`) vì làm kích hoạt Layout/Reflow tốn kém tài nguyên trên thiết bị di động.
+
+2. **Kỷ Luật An Toàn Chuyển Động (`MOTION-008` [vt-reduced-motion]):**
+   - Bắt buộc khai báo media query `@media (prefers-reduced-motion: reduce)` trong tệp CSS toàn cục để vô hiệu hóa toàn bộ animations đối với người dùng bật chế độ hỗ trợ tiếp cận:
+   ```css
+   @media (prefers-reduced-motion: reduce) {
+     *, ::before, ::after {
+       animation-duration: 0.01ms !important;
+       animation-iteration-count: 1 !important;
+       transition-duration: 0.01ms !important;
+       scroll-behavior: auto !important;
+     }
+     ::view-transition-group(*),
+     ::view-transition-old(*),
+     ::view-transition-new(*) {
+       animation: none !important;
+     }
+   }
+   ```
+   Đọc chi tiết tại [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md).
 
 ---
 

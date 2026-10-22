@@ -102,6 +102,7 @@ flowchart TD
 | **`I18N-006`** | **Nạp Động Namespace Ngôn Ngữ (Lazy Namespaces)** | `WARN` | **Pass:** Tách file từ điển theo nghiệp vụ; nạp động on-demand khi routing hoặc lazy chunking.<br/>**Fail:** Đóng gói toàn bộ từ điển hệ thống vào một file `translation.json` nguyên khối nặng nề. | Bundle 1MB từ điển tải ngay lúc mở Splash Screen. | Tách `auth.json`, `members.json` nạp khi kích hoạt route. |
 | **`I18N-007`** | **Xử Lý Số Nhiều & Nội Suy Biến An Toàn** | `WARN` | **Pass:** Sử dụng quy tắc Pluralization chuẩn (`_zero`, `_one`, `_other`) và nội suy biến chống XSS.<br/>**Fail:** Dùng toán tử ba ngôi `count > 1 ? 'items' : 'item'` cứng trong mã component. | `{count} {count > 1 ? 'gói tập' : 'gói tập'}` | `t('packages.packageCount', { count })` |
 | **`I18N-008`** | **Dự Phòng Khóa Dịch & TypeScript Strict Typing** | `WARN` | **Pass:** Thiết lập chuỗi fallback an toàn và định kiểu chặt chẽ (Module Augmentation) cho `i18next`.<br/>**Fail:** Gọi sai khóa dịch bị crash trắng màn hình hoặc gõ sai chính tả không được compiler bắt. | Gọi `t('wrong.key')` trả về key lỗi ngoài production. | TypeScript bắt lỗi gõ phím tại IDE ngay thời điểm viết code. |
+| **`I18N-009`** / **`I18N-VCL-001`** | **Hoisting Instance `Intl.*` Khỏi Vòng Lặp Render `[js-hoist-intl]`** | `ERROR` | **Pass:** Bắt buộc nhấc (hoist) hoặc memoize toàn bộ `Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` bằng singleton cache; cấm gọi `new Intl.*()` bên trong hàm component render hoặc vòng lặp render mảng.<br/>**Fail:** Gọi `new Intl.NumberFormat()` bên trong mỗi dòng `table.map()` gây nghẽn garbage collection và tụt frame rate. | `items.map(i => new Intl.NumberFormat().format(i.val))` | Hoist formatter ra ngoài module scope hoặc dùng `getNumberFormatter(locale, options)` có cache Map. |
 
 ---
 
@@ -206,6 +207,46 @@ flowchart TD
 <a id="i18n-008"></a>
 #### `I18N-008`: Dự Phòng Khóa Dịch & TypeScript Strict Typing (Type-Safe i18n)
 * **Yêu cầu kỹ thuật:** Bắt buộc tích hợp TypeScript Module Augmentation cho `react-i18next` nhằm biến hàm `t()` trở thành Type-Safe. Trình biên dịch (TypeScript Compiler) phải tự động kiểm tra cú pháp và gợi ý (Intellisense Autocomplete) cho toàn bộ khóa dịch, đồng thời chặn đứng hành động build nếu một developer gõ sai tên khóa hoặc quên truyền tham số nội suy bắt buộc.
+
+<a id="i18n-009"></a>
+#### `I18N-009` / `I18N-VCL-001`: Hoisting Instance `Intl.*` Khỏi Vòng Lặp Render (`[js-hoist-intl]`)
+* **Mục tiêu:** Ngăn chặn lãng phí tài nguyên CPU và phân bổ bộ nhớ (Garbage Collection pressure) khi khởi tạo lại các đối tượng định dạng `Intl` đắt đỏ trong chu kỳ render.
+* **Yêu cầu kỹ thuật:**
+  - Bắt buộc nhấc (hoist) các instance `Intl.NumberFormat`, `Intl.DateTimeFormat`, hoặc `Intl.RelativeTimeFormat` ra ngoài phạm vi hàm của component làm biến hằng module tĩnh, hoặc sử dụng cơ chế memoized singleton cache (xem Khối mã 1 trong Mục 4.2).
+  - Tuyệt đối cấm khởi tạo `new Intl.*()` bên trong hàm callback `.map()` khi render bảng biểu, danh sách hoặc vòng lặp.
+  ```typescript
+  // ❌ ANTI-PATTERN: Khởi tạo 500 formatters mới mỗi khi render danh sách
+  function MemberTable({ members }: { members: Member[] }) {
+    return (
+      <tbody>
+        {members.map(m => (
+          <tr key={m.id}>
+            <td>{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(m.fee)}</td>
+          </tr>
+        ))}
+      </tbody>
+    )
+  }
+
+  // ✅ CHUẨN MỰC: Hoist instance hoặc dùng Singleton Formatter Cache
+  const VND_CURRENCY_FORMATTER = new Intl.NumberFormat('vi-VN', {
+    style: 'currency',
+    currency: 'VND',
+    maximumFractionDigits: 0,
+  })
+
+  function MemberTable({ members }: { members: Member[] }) {
+    return (
+      <tbody>
+        {members.map(m => (
+          <tr key={m.id}>
+            <td>{VND_CURRENCY_FORMATTER.format(m.fee)}</td>
+          </tr>
+        ))}
+      </tbody>
+    )
+  }
+  ```
 
 ---
 

@@ -35,7 +35,7 @@
    - [6.1. Pure Render & Bất Biến Dữ Liệu (Immutability) (`STD-PURE-001`)](#61-pure-render-bất-biến-dữ-liệu-immutability-std-pure-001)
    - [6.2. Quy Ước Đặt Tên Đối Xứng (`STD-NAME-001`)](#62-quy-ước-đặt-tên-đối-xứng-std-name-001)
    - [6.3. Giới Hạn Kích Thước File (.tsx <= 250 dòng) (`STD-SIZE-001`)](#63-giới-hạn-kích-thước-file-tsx-250-dòng-std-size-001)
-   - [6.4. Bắt Buộc `displayName` Khi Dùng `forwardRef` (`STD-REF-001`)](#64-bắt-buộc-displayname-khi-dùng-forwardref-std-ref-001)
+   - [6.4. Chuẩn Hóa Tham Chiếu `ref`: React 18 vs React 19 (`STD-REF-001`)](#std-ref-001)
    - [6.5. Khử Rác Debugging: Cấm `console.log`, `debugger` (`STD-CLEAN-001`)](#65-khử-rác-debugging-cấm-consolelog-debugger-std-clean-001)
    - [6.6. Chú Thích Ngoại Lệ Có Cấu Trúc (`rogym-convention-exempt`) (`STD-EXEMPT-001`)](#66-chú-thích-ngoại-lệ-có-cấu-trúc-rogym-convention-exempt-std-exempt-001)
    - [6.7. Tối Ưu Memoization Tỉnh Táo (`STD-MEMO-001`)](#67-tối-ưu-memoization-tỉnh-táo-std-memo-001)
@@ -70,7 +70,7 @@ Mục tiêu của tiêu chuẩn viết mã trong doanh nghiệp là đảm bảo
 | **12** | Khả Năng Tiếp Cận Tự Nhiên (a11y) | `A11Y-001..012` | [`09-accessibility.md §2`](./09-accessibility.md) | Tương phản $\ge 4.5:1$, touch target $\ge 44\text{px}$, ARIA APG. |
 | **13** | Xử Lý Lỗi Tập Trung & Error Boundaries | `Chuyên đề 04` | [`04-component-patterns.md §4`](./04-component-patterns.md#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp) | Phân tầng Error Boundaries 3 cấp: App -> Page -> Widget. |
 | **14** | Clean Code & Khử Rác Debugging | `STD-CLEAN-001` | [Mục 6.5 Trong Tài Liệu Này](#65-khử-rác-debugging-cấm-consolelog-debugger-std-clean-001) | Cấm `console.log`, `debugger`, comment rác. |
-| **15** | ForwardRef & DisplayName Bắt Buộc | `STD-REF-001` | [Mục 6.4 Trong Tài Liệu Này](#64-bắt-buộc-displayname-khi-dùng-forwardref-std-ref-001) | 100% Primitive dùng `forwardRef` phải có `displayName`. |
+| **15** | ForwardRef & DisplayName Bắt Buộc | `STD-REF-001` | [Mục 6.4 Trong Tài Liệu Này](#std-ref-001) | 100% Primitive dùng `forwardRef` phải có `displayName`. |
 | **16** | Kiểm Thử Vitest 2.1 & Testing Library | `Chuyên đề 07` | [`07-testing-and-quality-assurance.md §2`](./07-testing-and-quality-assurance.md#testing-pyramid) | Accessible Queries (`getByRole`), vitest-axe, MSW mocking. |
 | **17** | Giới Hạn Kích Thước File (.tsx <= 250 dòng)| `STD-SIZE-001` | [Mục 6.3 Trong Tài Liệu Này](#63-giới-hạn-kích-thước-file-tsx--250-dòng-std-size-001) | Tách nhỏ component khi vượt quá 250 dòng code. |
 | **18** | Anti-Magic Values & Đo Đạc Kích Thước | `STD-MAGIC-001` | [Mục 6.3 Trong Tài Liệu Này](#63-giới-hạn-kích-thước-file-tsx--250-dòng-std-size-001) | Bội số 4px cho spacing; dùng biến Z-index từ Chuyên đề 06. |
@@ -346,14 +346,22 @@ function addItem(newItem: Item) {
 * **Giải pháp:** Phân tách thành các sub-components cùng thư mục (Co-location) hoặc tách logic tính toán ra Custom Hooks.
 
 <a id="std-ref-001"></a>
-### 6.4. Bắt Buộc `displayName` Khi Dùng `forwardRef` (`STD-REF-001`)
-* **Quy định:** 100% các UI Primitive Components sử dụng `React.forwardRef` bắt buộc phải gán thuộc tính `displayName`:
-```tsx
-export const Input = React.forwardRef<HTMLInputElement, InputProps>((props, ref) => {
-  return <input ref={ref} {...props} />
-})
-Input.displayName = 'Input' // Bắt buộc để React DevTools hiển thị tên linh kiện rõ ràng
-```
+### 6.4. Chuẩn Hóa Tham Chiếu `ref`: React 18 (`forwardRef`) vs React 19 (`ref as prop`) (`STD-REF-001`)
+* **Bối cảnh tiến hóa công nghệ:**
+  - **Trên React 18:** 100% các UI Primitive Components sử dụng `React.forwardRef` bắt buộc phải gán thuộc tính `displayName`:
+    ```tsx
+    export const Input = React.forwardRef<HTMLInputElement, InputProps>((props, ref) => {
+      return <input ref={ref} {...props} />
+    })
+    Input.displayName = 'Input' // Bắt buộc trên React 18 để DevTools hiển thị tên component
+    ```
+  - **Trên React 19 (`react19-no-forwardref`):** `forwardRef` chính thức bị deprecated. `ref` giờ đây là một prop thông thường được truyền thẳng vào function component mà không cần bọc qua HOC:
+    ```tsx
+    // Chuẩn mực React 19 hiện đại:
+    export function Input({ ref, ...props }: InputProps & { ref?: React.Ref<HTMLInputElement> }) {
+      return <input ref={ref} {...props} />
+    }
+    ```
 
 <a id="std-clean-001"></a>
 ### 6.5. Khử Rác Debugging: Cấm `console.log`, `debugger` (`STD-CLEAN-001`)
@@ -368,6 +376,43 @@ Input.displayName = 'Input' // Bắt buộc để React DevTools hiển thị t�
 * **Quy định:** Không lạm dụng `useMemo`, `useCallback` bừa bãi cho các phép tính đơn giản (như cộng trừ chuỗi, lọc mảng nhỏ < 50 items). Chỉ sử dụng khi:
   1. Phép tính toán chuyển đổi dữ liệu nặng ($>1000$ phần tử).
   2. Truyền callback xuống component con được bọc bởi `React.memo` để tránh re-render thừa.
+
+<a id="std-vcl-001"></a>
+### 6.8. Hiển Thị Điều Kiện Tường Minh Chống Rò Rỉ Falsy (`STD-VCL-001` [rendering-conditional-render])
+* **Quy định:** Tuyệt đối cấm sử dụng toán tử `&&` để render có điều kiện khi biến điều kiện là số (number), độ dài mảng (`length`) hoặc chuỗi có thể rỗng. Bắt buộc sử dụng toán tử ba ngôi `? : null`.
+* **Vì sao cần làm:** Biểu thức `{items.length && <List />}` khi `items.length = 0` sẽ in ký tự `"0"` lên giao diện web và gây crash ứng dụng trên React Native.
+```tsx
+// ❌ CẤM
+{unreadCount && <Badge>{unreadCount}</Badge>}
+
+// ✅ CHUẨN MỰC
+{unreadCount > 0 ? <Badge>{unreadCount}</Badge> : null}
+```
+
+<a id="std-js-001"></a>
+### 6.9. Bộ 14 Kỷ Luật Hiệu Năng JavaScript Doanh Nghiệp (Vercel JS Performance Standards)
+Hệ thống tích hợp đầy đủ 14 quy tắc tối ưu hóa vi mô JavaScript từ **Vercel Engineering**:
+1. `STD-JS-001 [js-early-exit]`: Thoát hàm sớm (Early Exit) với guard clauses thay vì lồng nhiều khối `if/else`.
+2. `STD-JS-002 [js-combine-iterations]`: Kết hợp các thao tác `filter` và `map` vào một vòng lặp đơn hoặc dùng `flatMap`.
+3. `STD-JS-003 [js-set-map-lookups]`: Sử dụng `Set` hoặc `Map` cho các tra cứu tồn tại để đạt độ phức tạp $O(1)$ thay vì `array.includes()` độ phức tạp $O(N)$.
+4. `STD-JS-004 [js-tosorted-immutable]`: Sử dụng `array.toSorted()` hoặc spread `[...array].sort()` để bảo toàn tính bất biến (Immutability), cấm gọi trực tiếp `array.sort()` mutate mảng gốc.
+5. `STD-JS-005 [js-batch-dom-css]`: Gom cụm các thao tác đọc và ghi DOM tách biệt, thay đổi style qua CSS classes thay vì gán từng thuộc tính style inline.
+6. `STD-JS-006 [js-index-maps]`: Xây dựng Map lập chỉ mục khi cần tra cứu các phần tử theo ID nhiều lần trong vòng đời component.
+7. `STD-JS-007 [js-cache-function-results]`: Cache kết quả của các hàm tính toán nặng thuần túy (pure functions) qua module-level Map.
+8. `STD-JS-008 [js-cache-storage]`: Cache giá trị đọc từ `localStorage`/`sessionStorage` vào bộ nhớ RAM, tránh đọc ổ đĩa liên tục trong vòng lặp render.
+9. `STD-JS-009 [js-cache-property-access]`: Lưu tham chiếu thuộc tính đối tượng lồng sâu vào biến cục bộ khi truy cập nhiều lần trong vòng lặp lớn.
+10. `STD-JS-010 [js-length-check-first]`: Kiểm tra độ dài mảng `arr1.length === arr2.length` trước khi thực hiện so sánh sâu tốn kém.
+11. `STD-JS-011 [js-hoist-regexp]`: Hoist các biểu thức chính quy `RegExp` ra ngoài phạm vi hàm render để tránh khởi tạo lại nhiều lần.
+12. `STD-JS-012 [js-min-max-loop]`: Sử dụng vòng lặp đơn tìm min/max thay vì `array.sort()` để đạt độ phức tạp $O(N)$ thay vì $O(N \log N)$.
+13. `STD-JS-013 [js-flatmap-filter]`: Dùng `array.flatMap()` để vừa map vừa lọc phần tử trong một lần duyệt duy nhất.
+14. `STD-JS-014 [js-request-idle-callback]`: Trì hoãn các tác vụ phân tích viễn đo, logging hoặc tính toán thứ cấp sang thời gian rảnh của trình duyệt qua `requestIdleCallback`.
+
+<a id="std-adv-001"></a>
+### 6.10. Kỷ Luật Advanced Patterns Doanh Nghiệp (Vercel Advanced Patterns)
+1. `STD-ADV-001 [advanced-effect-event-deps]`: Không đưa hàm sinh từ `useEffectEvent` vào mảng dependencies của effect.
+2. `STD-ADV-002 [advanced-event-handler-refs]`: Lưu các event handlers trong `useRef` khi cần giữ tham chiếu ổn định mà không kích hoạt re-render.
+3. `STD-ADV-003 [advanced-init-once]`: Khởi tạo cấu hình ứng dụng một lần duy nhất ở module scope hoặc root entry.
+4. `STD-ADV-004 [advanced-use-latest]`: Sử dụng hook `useLatest` để đọc giá trị mới nhất trong asynchronous callbacks mà không cần thêm vào deps.
 
 ---
 

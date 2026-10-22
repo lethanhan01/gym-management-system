@@ -372,9 +372,9 @@ export const badgeVariants = cva(
 | <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm prop color thô | Planned | Cấm nhận các prop `color`, `bgColor`, `textColor` tự do. |
 | <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum tone | Planned | `tone` bắt buộc thuộc `{success, warning, danger, info, neutral, accent}`. |
 | <a id="sem-props-004"></a>`SEM-PROPS-004` | Component theo vai trò | Planned | Đóng gói ánh xạ trạng thái sang `tone`, cấm phụ thuộc class màu từ cha. |
-| <a id="sem-props-010"></a>`SEM-PROPS-010` | DisplayName cho forwardRef | **Enforced** | Bắt buộc gán `Component.displayName` khi dùng `React.forwardRef`. |
+| <a id="sem-props-010"></a>`SEM-PROPS-010` | DisplayName cho forwardRef | **Enforced** | Bắt buộc gán `Component.displayName` khi dùng `React.forwardRef` (hoặc dùng `ref as prop` trên React 19). |
 | <a id="sem-props-011"></a>`SEM-PROPS-011` | Cấm key={index} | Audited | Cấm dùng index mảng làm `key` khi render danh sách trong JSX. |
-| <a id="sem-props-012"></a>`SEM-PROPS-012` | Cấm rò rỉ ký tự số 0 | **Enforced** | Cấm `items.length && <List />`; dùng `items.length > 0 ? <List /> : null`. |
+| <a id="sem-props-012"></a>`SEM-PROPS-012` | Cấm rò rỉ ký tự số 0 | **Enforced** | Cấm `items.length && <List />`; dùng `items.length > 0 ? <List /> : null` (`STD-VCL-001` [rendering-conditional-render]). |
 | <a id="sem-props-013"></a>`SEM-PROPS-013` | Cấm raw `<svg>` trong trang | Audited | Cấm nhúng `<svg>` trần trên pages; dùng primitive `<Icon>` hoặc Lucide. |
 
 ---

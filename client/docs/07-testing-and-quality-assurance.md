@@ -434,6 +434,30 @@ render(
   ```
 - **Socket.IO Realtime**: Mock `socket.io-client` để tránh kết nối WebSocket thật khi chạy unit test.
 
+### 5.7. Giả Lập View Transitions & Kiểm Thử Cảm Ứng Di Động
+- **Mock View Transition API trong Vitest (`src/test/setup.ts`):** Môi trường `jsdom` mặc định chưa có `document.startViewTransition`. Thiết lập mock an toàn để các bài test component không bị crash:
+  ```typescript
+  if (typeof document !== 'undefined') {
+    document.startViewTransition = vi.fn().mockImplementation((cb: () => void | Promise<void>) => {
+      const promise = Promise.resolve(cb())
+      return {
+        finished: promise,
+        ready: promise,
+        updateCallbackDone: promise,
+        skipTransition: vi.fn(),
+      }
+    })
+  }
+  ```
+- **Kiểm thử tự động Touch Target ($\ge 44\text{px}$) & a11y với `vitest-axe`:**
+  ```tsx
+  it('nút tương tác di động đạt chuẩn công thái học ngón cái >= 44px', () => {
+    render(<Button size="compact">Xác Nhận</Button>)
+    const button = screen.getByRole('button', { name: /xác nhận/i })
+    expect(button).toHaveClass('min-h-[44px]')
+  })
+  ```
+
 ---
 
 ## 6. Tiêu Chuẩn Xử Lý Bất Đồng Bộ (Async Assertions) & Chống Anti-Patterns

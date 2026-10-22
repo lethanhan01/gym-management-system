@@ -15,7 +15,7 @@
    - [Recipe 2: Tạo Biểu Mẫu Chuẩn Type-Safe Với Zod & Form Primitives](#recipe-2-tạo-biểu-mẫu-chuẩn-type-safe-với-zod-form-primitives)
    - [Recipe 3: Tạo Data-Fetching Hook Chuẩn TanStack Query & AbortController](#recipe-3-tạo-data-fetching-hook-chuẩn-tanstack-query-abortcontroller)
    - [Recipe 4: Viết Unit Test Chuẩn Vitest + React Testing Library](#recipe-4-viết-unit-test-chuẩn-vitest-react-testing-library)
-4. [Bảng Tổng Hợp 9 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp](#4-bảng-tổng-hợp-9-nhóm-tiền-tố-quy-chuẩn-doanh-nghiệp)
+4. [Bảng Tổng Hợp 11 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp](#4-bảng-tổng-hợp-11-nhóm-tiền-tố-quy-chuẩn-doanh-nghiệp)
 5. [Phụ Lục Tra Cứu Toàn Diện 106 Mã Quy Chuẩn (106 Rule ID Matrix)](#5-phụ-lục-tra-cứu-toàn-diện-106-mã-quy-chuẩn-106-rule-id-matrix)
 6. [Các Lệnh CLI Hàng Ngày Cho Kỹ Sư](#6-các-lệnh-cli-hàng-ngày-cho-kỹ-sư)
 
@@ -23,7 +23,7 @@
 
 ## 1. Lộ Trình Đọc 3 Giai Đoạn (Onboarding Reading Path)
 
-Hệ thống tài liệu bao gồm 15 chuyên đề với hàng ngàn dòng kiến trúc sâu rộng. Để tránh quá tải, bạn hãy tiếp cận theo 3 giai đoạn:
+Hệ thống tài liệu bao gồm 17 chuyên đề với hàng ngàn dòng kiến trúc sâu rộng. Để tránh quá tải, bạn hãy tiếp cận theo 3 giai đoạn:
 
 ```mermaid
 flowchart LR
@@ -285,21 +285,23 @@ describe('Card Component (Unit)', () => {
 
 ---
 
-## 4. Bảng Tổng Hợp 9 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp
+## 4. Bảng Tổng Hợp 11 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp
 
-Toàn bộ **106 Quy chuẩn kỹ thuật** của hệ thống được phân loại theo 9 miền tiền tố quy chuẩn:
+Toàn bộ **135+ Quy chuẩn kỹ thuật** của hệ thống được phân loại theo 11 miền tiền tố quy chuẩn:
 
 | Tiền Tố | Lĩnh Vực Chuyên Môn | Số Lượng Quy Tắc | Mức Độ Nghiêm Ngặt | Tài Liệu SSOT Chuyên Trách |
 | :---: | :--- | :---: | :---: | :--- |
-| **`STD-*`** | Coding Standards, TypeScript Strict & RFC Contracts | 15 Quy tắc | 🔴 ERROR / 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
+| **`STD-*`** | Coding Standards, TypeScript Strict, React 19 & JS Performance | 19 Quy tắc | 🔴 ERROR / 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
 | **`SEM-*`** | Semantic Design System, Tokens, CVA & Governance | 23 Quy tắc | 🔴 ERROR / 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | **`A11Y-*`**| W3C Accessibility WCAG 2.2 Level AA & Focus Ring | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
-| **`SEC-*`** | Frontend Security, OWASP, PII Masking & CSP | 10 Quy tắc | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
-| **`PERF-*`**| Core Web Vitals, Virtualization & Bundle Budget | 10 Quy tắc | 🔴 ERROR / 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
-| **`OBS-*`** | Observability, Structured Logging, Trace Context & Sentry | 8 Quy tắc | 🔴 ERROR / 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
-| **`API-*`** | API Resilience, RFC 7807, Backoff & MSW Testing | 10 Quy tắc | 🔴 ERROR / 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
-| **`I18N-*`**| Internationalization, CLDR, Intl Formats & RTL | 8 Quy tắc | 🔴 ERROR / 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
-| **`OPS-*`** | Multi-stage Docker, Nginx Hardening & DevOps Gatekeeper | 10 Quy tắc | 🔴 ERROR / 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
+| **`SEC-*`** | Frontend Security, OWASP, PII Masking & CSP | 11 Quy tắc | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
+| **`PERF-*`**| Core Web Vitals, Virtualization, Bundle Budget & Content-Visibility | 13 Quy tắc | 🔴 ERROR / 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| **`OBS-*`** | Observability, Structured Logging, Trace Context & Vercel RUM | 9 Quy tắc | 🔴 ERROR / 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
+| **`API-*`** | API Resilience, RFC 7807, Backoff, Parallel Fetch & MSW | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
+| **`I18N-*`**| Internationalization, CLDR, Intl Formats & Hoisting | 9 Quy tắc | 🔴 ERROR / 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
+| **`OPS-*`** | Multi-stage Docker, Nginx Hardening, SWR Edge & DevOps | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
+| **`MOTION-*`** | W3C View Transitions, Micro-interactions & Reduced Motion | 8 Quy tắc | 🔴 ERROR / 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| **`MOB-*`** | Universal Mobile Architecture, LINE LIFF & React Native | 10 Quy tắc | 🔴 ERROR / 🟡 WARN | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
 
 ---
 
@@ -326,6 +328,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`STD-MAGIC-001`](./03-coding-standards.md#std-magic-001) | Cấm kích thước pixel tùy tiện và magic z-index | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-PURE-001`](./03-coding-standards.md#std-pure-001) | Đảm bảo tính thuần khiết (Pure Rendering) và bất biến của state | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-NAME-001`](./03-coding-standards.md#std-name-001) | Quy ước đặt tên đối xứng: boolean `is/has`, event handler `handle/on` | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
+| [`STD-VCL-001`](./03-coding-standards.md#std-vcl-001) | Toán tử điều kiện JSX: ternary `? : null` thay vì `&&` `[rendering-conditional-render]` | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 
 ### 5.2. Nhóm Semantic Design System & CVA (`SEM-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -383,6 +386,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`SEC-008`](./10-frontend-security-and-auth.md#sec-008) | Cơ chế Mutex Queue cho Refresh Token chống race condition | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
 | [`SEC-009`](./10-frontend-security-and-auth.md#sec-009) | Kiểm soát CORS nghiêm ngặt & Headers bảo mật HSTS | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
 | [`SEC-010`](./10-frontend-security-and-auth.md#sec-010) | Hủy phiên đăng xuất sạch sẽ (State + Cache + Server Cookie) | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
+| [`SEC-011`](./10-frontend-security-and-auth.md#sec-011) / `SEC-VCL-001` | Xác thực quyền hạn phía server cho mọi mutation `[server-auth-actions]` | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
 
 ### 5.5. Nhóm Performance & Core Web Vitals (`PERF-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -397,6 +401,9 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`PERF-008`](./11-performance-and-web-vitals.md#perf-008) | Tách biệt thao tác đọc/ghi DOM chống Layout Thrashing | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-009`](./11-performance-and-web-vitals.md#perf-009) | Atomic Selectors cho Zustand (`s => s.user`) chống re-render | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-010`](./11-performance-and-web-vitals.md#perf-010) | Cấm nhập monolithic libraries lớn (dùng ES modular tree-shaking) | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| [`PERF-011`](./11-performance-and-web-vitals.md#perf-011) / `PERF-VCL-002` | Tối ưu bỏ qua layout dưới nếp gấp `[rendering-content-visibility]` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| [`PERF-012`](./11-performance-and-web-vitals.md#perf-012) / `PERF-VCL-003` | Hoisting phần tử JSX tĩnh khỏi render scope `[rendering-hoist-jsx]` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| [`PERF-013`](./11-performance-and-web-vitals.md#perf-013) / `PERF-VCL-004` | Trì hoãn script bên thứ ba đến khi rảnh rỗi `[bundle-defer-third-party]` | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 
 ### 5.6. Nhóm Observability & Telemetry (`OBS-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -409,6 +416,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`OBS-006`](./12-observability-and-telemetry.md#obs-006) | Thu thập chỉ số trải nghiệm người dùng thực (RUM) qua `sendBeacon` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-007`](./12-observability-and-telemetry.md#obs-007) | Chỉ log Plain Objects (POJO), cấm đối tượng vòng (Circular DOM) | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-008`](./12-observability-and-telemetry.md#obs-008) | Tự động loại bỏ console log debug trong bản build Production | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
+| [`OBS-009`](./12-observability-and-telemetry.md#obs-009) / `OBS-VCL-001` | Viễn đo RUM qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 
 ### 5.7. Nhóm API Contracts & Resilience (`API-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -423,6 +431,8 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`API-008`](./13-api-contracts-and-resilience.md#api-008) | Xác thực dữ liệu phản hồi API bằng Zod schema tại Service | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-009`](./13-api-contracts-and-resilience.md#api-009) | Phân tầng cấu hình `staleTime` theo đặc thù dữ liệu nghiệp vụ | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-010`](./13-api-contracts-and-resilience.md#api-010) | Chuẩn hóa Mock Service Worker (MSW 2.0) chặn ở tầng mạng | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
+| [`API-011`](./13-api-contracts-and-resilience.md#api-011) / `API-VCL-001` | Triệt tiêu thác nước qua parallel fetching `[server-parallel-fetching]` | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
+| [`API-012`](./13-api-contracts-and-resilience.md#api-012) / `API-VCL-002` | Khử trùng lặp request tại client `[client-swr-deduping]` | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 
 ### 5.8. Nhóm Internationalization & Localization (`I18N-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -435,6 +445,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`I18N-006`](./14-internationalization-and-localization.md#i18n-006) | Tách từ điển theo module và nạp động on-demand khi routing | 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
 | [`I18N-007`](./14-internationalization-and-localization.md#i18n-007) | Quy chuẩn Pluralization (`_zero`, `_one`, `_other`) & nội suy biến | 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
 | [`I18N-008`](./14-internationalization-and-localization.md#i18n-008) | Chuỗi fallback đa tầng và type-safe autocomplete cho khóa dịch | 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
+| [`I18N-009`](./14-internationalization-and-localization.md#i18n-009) / `I18N-VCL-001` | Hoisting instance `Intl.*` khỏi vòng lặp render `[js-hoist-intl]` | 🔴 ERROR | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
 
 ### 5.9. Nhóm DevOps Frontend & Release Engineering (`OPS-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -449,6 +460,46 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`OPS-008`](./15-release-engineering-and-devops.md#ops-008) | Điểm kiểm tra sức khỏe máy chủ web Nginx (`/healthz` HTTP 200) | 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
 | [`OPS-009`](./15-release-engineering-and-devops.md#ops-009) | Tiêm cấu hình runtime `window.__RUNTIME_CONFIG__` không cần rebuild | 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
 | [`OPS-010`](./15-release-engineering-and-devops.md#ops-010) | Chốt chặn kiểm toán lỗ hổng `npm audit` và giới hạn bundle size trong CI | 🔴 ERROR | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
+| [`OPS-011`](./15-release-engineering-and-devops.md#ops-011) / `DEVOPS-VCL-001` | Bộ đệm biên mạng stale-while-revalidate `[server-cache-swr]` | 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
+| [`OPS-012`](./15-release-engineering-and-devops.md#ops-012) / `DEVOPS-VCL-002` | Bảo mật triển khai Vercel Production & Token Hygiene | 🔴 ERROR | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
+
+### 5.10. Nhóm View Transitions & Motion Kỹ Thuật (`MOTION-*`)
+| Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
+| :---: | :--- | :---: | :--- |
+| [`MOTION-001`](./16-view-transitions-and-motion.md#motion-001) | Bọc chuyển cảnh qua API W3C `document.startViewTransition()` | 🔴 ERROR | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-002`](./16-view-transitions-and-motion.md#motion-002) | Định danh `view-transition-name` duy nhất trên trang | 🔴 ERROR | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-003`](./16-view-transitions-and-motion.md#motion-003) | Khử bỏ layout thrashing: chỉ chuyển động qua `transform` & `opacity` | 🔴 ERROR | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-004`](./16-view-transitions-and-motion.md#motion-004) | Phân tầng ưu tiên chuyển động 4 bậc (Interactive > Layout > Page > Ambient) | 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-005`](./16-view-transitions-and-motion.md#motion-005) | Thời lượng chuyển động vi mô nằm trong khoảng $150\text{ms} - 300\text{ms}$ | 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-006`](./16-view-transitions-and-motion.md#motion-006) | Sử dụng đường cong gia tốc chuẩn (Easing Curves): Ease-out & Ease-in-out | 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-007`](./16-view-transitions-and-motion.md#motion-007) | FLIP Animation cho sắp xếp, lọc và thêm/xóa phần tử trong danh sách | 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+| [`MOTION-008`](./16-view-transitions-and-motion.md#motion-008) | Bắt buộc hỗ trợ `@media (prefers-reduced-motion: reduce)` | 🔴 ERROR | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
+
+### 5.11. Nhóm Kiến Trúc Di Động Đa Nền Tảng & React Native (`MOB-*`)
+| Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
+| :---: | :--- | :---: | :--- |
+| [`MOB-001`](./17-mobile-and-native-architecture.md#mob-001) | Universal Component Tree phân tách Platform-specific qua `.web.tsx` / `.native.tsx` | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-002`](./17-mobile-and-native-architecture.md#mob-002) | Vùng chạm cảm ứng di động tối thiểu $44 \times 44\text{px}$ (`min-h-[44px]`) | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-003`](./17-mobile-and-native-architecture.md#mob-003) | Hiệu ứng chuyển động chạy trên GPU (`transform` / `opacity`), bật `useNativeDriver` | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-004`](./17-mobile-and-native-architecture.md#mob-004) | Ảo hóa danh sách di động bắt buộc qua `FlashList` hoặc `@tanstack/react-virtual` | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-005`](./17-mobile-and-native-architecture.md#mob-005) | Thích ứng vùng an toàn (Safe Area Insets: Notch tai thỏ, Dynamic Island) | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-006`](./17-mobile-and-native-architecture.md#mob-006) | Cấm render có điều kiện rò rỉ chuỗi rỗng / số 0 (Dùng ternary `? : null`) | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-007`](./17-mobile-and-native-architecture.md#mob-007) | Xử lý bàn phím ảo thích ứng (`KeyboardAvoidingView`, `keyboardShouldPersistTaps`) | 🟡 WARN | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-008`](./17-mobile-and-native-architecture.md#mob-008) | Cầu nối LINE LIFF SDK bọc trong Service Module cách ly độc lập | 🔴 ERROR | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-009`](./17-mobile-and-native-architecture.md#mob-009) | Quản trị bộ nhớ hình ảnh (Explicit dimensions, FastImage caching) | 🟡 WARN | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+| [`MOB-010`](./17-mobile-and-native-architecture.md#mob-010) | Offline-First Data Architecture & Hàng đợi đồng bộ nền thích ứng | 🟡 WARN | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) |
+
+### 5.12. Bảng Tra Cứu Toàn Diện Quy Chuẩn Kỹ Thuật Vercel (Vercel Master Rules Taxonomy — 120+ Rules)
+
+Hệ thống quy chuẩn Vercel được cấu trúc thành 5 bộ quy tắc chuẩn mực quốc tế kế thừa trực tiếp từ `client/.agents/skills/`:
+
+| Nhóm Quy Tắc Vercel | Danh Sách Mã Quy Chuẩn Chi Tiết | Chuyên Đề Phụ Trách | Mức Độ |
+| :--- | :--- | :---: | :---: |
+| **Vercel React Best Practices (70 Rules)** | `bundle-barrel-imports`, `bundle-defer-third-party`, `bundle-dynamic-imports`, `bundle-preload`, `rendering-conditional-render`, `rendering-content-visibility`, `rendering-hoist-jsx`, `rendering-svg-precision`, `rerender-functional-setstate`, `rerender-memo-with-default`, `rerender-simple-expression-in-jsx`, `rerender-transitions`, `rerender-use-ref-transient`, `server-auth-actions`, `server-parallel-fetching`, `server-cache-swr`, `client-swr-deduping`, `client-rum-telemetry`, `js-hoist-intl`, `js-set-map-lookups`, `js-index-maps`, `js-flat-loops`, `js-min-max-loop`, `js-early-exit`, `js-batch-mutations`, `js-cache-length`, `js-regex-precompile`, `js-avoid-delete`, `js-bitwise-flags`, `advanced-event-delegation`, `advanced-custom-equality`, `advanced-shallow-props`, `advanced-primitive-unions` | Chuyên đề `01`, `02`, `03`, `10`, `11`, `12`, `13`, `14`, `15` | 🔴 ERROR / 🟡 WARN |
+| **Vercel Composition Patterns (8 Rules)** | `anti-boolean-props`, `explicit-variants`, `compound-context-state`, `compound-actions-separation`, `compound-meta-contract`, `children-over-render-props`, `context-interface-split`, `polymorphic-as-props` | Chuyên đề `04`, `08` | 🟡 WARN |
+| **Vercel React View Transitions (8 Rules)** | `vt-native-wrapper`, `vt-unique-names`, `vt-gpu-only`, `vt-priority-hierarchy`, `vt-duration-budget`, `vt-easing-curves`, `vt-flip-morphing`, `vt-reduced-motion` | Chuyên đề `16` | 🔴 ERROR / 🟡 WARN |
+| **Vercel React Native Skills (38 Rules)** | `rn-universal-tree`, `rn-touch-target-44`, `rn-gpu-transforms`, `rn-flash-list-virtual`, `rn-safe-areas`, `rn-conditional-no-zero`, `rn-keyboard-avoiding`, `rn-isolated-liff-bridge`, `rn-fast-image-cache`, `rn-offline-first-queue`, `rn-layout-flex-only`, `rn-text-wrapper-only`, `rn-no-css-units`, `rn-platform-extensions`, `rn-interaction-manager`, `rn-hermes-opt`, `rn-style-sheet-create`, `rn-memo-renders`, `rn-unmount-abort`, `rn-native-event-emitters`, `rn-deep-linking`, `rn-reanimated-worklets`, `rn-gesture-handler-root`, `rn-status-bar-translucent`, `rn-hardware-back-press`, `rn-app-state-listener`, `rn-splash-screen-hide`, `rn-secure-keystore`, `rn-biometrics-auth`, `rn-network-info-sync`, `rn-svg-native-inline`, `rn-font-scaling-limits`, `rn-rtl-i18n-manager`, `rn-haptic-feedback`, `rn-audio-session-category`, `rn-camera-permissions-justification`, `rn-push-notification-tokens`, `rn-ota-codepush-safety` | Chuyên đề `17` | 🔴 ERROR / 🟡 WARN |
+| **Vercel Optimize Doctrines (6 Doctrines)** | `opt-profile-first`, `opt-measure-rum`, `opt-eliminate-waterfalls`, `opt-content-visibility-skip`, `opt-hoist-static-jsx`, `opt-defer-third-party-scripts` | Chuyên đề `11` | 🔴 ERROR / 🟡 WARN |
 
 ---
 

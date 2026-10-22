@@ -178,7 +178,7 @@ export function parseCssTokens(): TokenMap {
   if (fs.existsSync(componentsDir)) {
     const compFiles = fs
       .readdirSync(componentsDir)
-      .filter((file) => file.endsWith('.css'))
+      .filter((file: string) => file.endsWith('.css'))
       .sort()
 
     for (const compFile of compFiles) {

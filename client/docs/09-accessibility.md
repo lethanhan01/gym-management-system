@@ -2,7 +2,7 @@
 
 > **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
-> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | [`client/docs/07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md)  
+> **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | [`client/docs/07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | [`client/docs/17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [W3C Web Content Accessibility Guidelines (WCAG) 2.2 (Recommendation 2023)](https://www.w3.org/TR/WCAG22/)  
 > - [W3C WAI-ARIA Authoring Practices Guide (APG 1.2)](https://www.w3.org/WAI/ARIA/apg/)  

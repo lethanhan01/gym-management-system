@@ -99,6 +99,8 @@ flowchart TD
 | **`OPS-008`** | **Điểm Kiểm Tra Sức Khỏe Vận Hành (Healthcheck)** | `WARN` | **Pass:** Web server cung cấp endpoint `/healthz` trả về HTTP 200 phục vụ Docker / Kubernetes liveness probe.<br/>**Fail:** Không có cơ chế giám sát tình trạng sống/chết của máy chủ web Nginx. | Bỏ qua chỉ thị HEALTHCHECK trong container. | Cấu hình endpoint `location /healthz { return 200 'healthy\n'; }` trong Nginx. |
 | **`OPS-009`** | **Tách Biệt Cấu Hình Thời Gian Chạy (Runtime Config)** | `WARN` | **Pass:** Hỗ trợ tiêm biến môi trường container tại runtime qua `window.__RUNTIME_CONFIG__` (1 image cho mọi môi trường).<br/>**Fail:** Bắt buộc phải rebuild lại toàn bộ Docker image từ đầu mỗi khi đổi địa chỉ URL API. | Đóng băng cứng địa chỉ API của Staging vào bundle JS. | Shell script `entrypoint.sh` sinh file `runtime-config.js` trước khi khởi động Nginx. |
 | **`OPS-010`** | **Chốt Chặn Kiểm Toán Phụ Thuộc & Bundle Size CI** | `ERROR` | **Pass:** Pipeline CI tự động chạy `npm audit` (chặn lỗi High/Critical) và so khớp kích thước gói build với hạn mức.<br/>**Fail:** Triển khai mã nguồn chứa lỗ hổng bảo mật nghiêm trọng đã được cộng đồng cảnh báo. | Bỏ qua bước kiểm toán mã nguồn và kích thước bundle. | Tích hợp các bước kiểm tra tự động trong GitHub Actions workflow. |
+| **`OPS-011`** / **`DEVOPS-VCL-001`** | **Bộ Đệm Biên Mạng Stale-While-Revalidate `[server-cache-swr]`** | `WARN` | **Pass:** Thiết lập header `Cache-Control: s-maxage=60, stale-while-revalidate=300` trên Edge Network / CDN cho các API dữ liệu bán tĩnh để phục vụ response tức thì trong khi revalidate ngầm.<br/>**Fail:** Dùng `no-cache` cho các tài nguyên công khai ít thay đổi khiến mọi request đều phải chạm database gốc. | Không cấu hình caching header cho public APIs. | Cấu hình SWR headers trong server middleware hoặc `vercel.json` routes. |
+| **`OPS-012`** / **`DEVOPS-VCL-002`** | **Bảo Mật Triển Khai Vercel Production & Token Hyigiene** | `ERROR` | **Pass:** Sử dụng Vercel Preview Deployments cho mọi PR; bảo vệ 100% Environment Variables theo môi trường; cấm commit `VERCEL_TOKEN` hoặc `.vercel/` folder vào Git.<br/>**Fail:** Đưa token deploy vào script package.json hoặc để biến môi trường production dùng chung với local dev. | Commit token hoặc `.env.production` lên Git repo. | Quản lý biến qua Vercel Dashboard / CLI Secrets và cấu hình Branch Environments riêng biệt. |
 
 ---
 
@@ -180,6 +182,36 @@ flowchart TD
 * **Yêu cầu kỹ thuật:** Đường ống CI (GitHub Actions) phải kích hoạt 2 chốt chặn tự động:
   1. **Chốt chặn Bảo mật Phụ thuộc:** Chạy lệnh `npm audit --audit-level=high`. Nếu phát hiện bất kỳ phụ thuộc nào chứa lỗ hổng mức độ `High` hoặc `Critical`, tiến trình CI sẽ báo đỏ và chặn không cho phép merge PR.
   2. **Chốt chặn Kích thước Gói:** Thiết lập ngân sách dung lượng cho các tệp JavaScript sau khi build; cảnh báo hoặc chặn nếu bất kỳ tệp vendor chunk nào vượt quá $250\text{KB}$ (gzip).
+
+<a id="ops-011"></a>
+#### `OPS-011` / `DEVOPS-VCL-001`: Bộ Đệm Biên Mạng Stale-While-Revalidate (`[server-cache-swr]`)
+* **Mục tiêu:** Cung cấp trải nghiệm phản hồi tức thì (Instantaneous Response) từ Edge CDN của Vercel/Cloudflare đối với các tài nguyên bán tĩnh (danh mục gói tập, cấu hình tiện ích phòng gym, câu hỏi thường gặp).
+* **Yêu cầu kỹ thuật:**
+  - Thiết lập header `Cache-Control` hỗ trợ stale-while-revalidate tại gateway hoặc trong `vercel.json`:
+    ```json
+    {
+      "headers": [
+        {
+          "source": "/api/v1/public/(.*)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, s-maxage=60, stale-while-revalidate=300"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+  - Khi trình duyệt hoặc Edge CDN nhận được request, nó sẽ phục vụ ngay bản ghi trong cache (ngay cả khi vừa hết hạn `s-maxage=60s`), đồng thời kích hoạt việc revalidate ngầm trong vòng 300 giây tiếp theo, loại bỏ hoàn toàn hiện tượng lag khi tải dữ liệu công khai.
+
+<a id="ops-012"></a>
+#### `OPS-012` / `DEVOPS-VCL-002`: Bảo Mật Triển Khai Vercel Production & Token Hygiene
+* **Mục tiêu:** Đảm bảo toàn vẹn quy trình phân phối sản phẩm lên hạ tầng Vercel Edge Platform mà không để lộ khóa bí mật hay cấu hình nhầm môi trường.
+* **Yêu cầu kỹ thuật:**
+  - Tuyệt đối cấm commit thư mục `.vercel` hoặc file `.env.production` chứa token truy cập cơ sở dữ liệu/API keys vào kho lưu trữ Git (`.gitignore` phải khai báo chặt chẽ).
+  - Tận dụng cơ chế Vercel Preview Deployments tự động cho mỗi Pull Request mở ra để phục vụ việc kiểm thử E2E và review giao diện trước khi merge vào nhánh chính.
+  - Phân tách rạch ròi 3 tầng biến môi trường trên Vercel Project Settings: Development, Preview, Production.
 
 ---
 

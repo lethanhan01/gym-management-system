@@ -495,7 +495,7 @@ flowchart TD
 2. **Bước 2 - Trừu tượng hóa Props:** Loại bỏ toàn bộ các trường dữ liệu mang tính nghiệp vụ riêng biệt (ví dụ: thay `trainerId` bằng `id`, thay `trainerName` bằng `title`).
 3. **Bước 3 - Di chuyển file:** Đưa component vào `src/components/ui/` (nếu là primitive nguyên tử) hoặc `src/components/shared/` (nếu là khối phức hợp).
 4. **Bước 4 - Kiểm thử toàn diện:** Bắt buộc viết bộ Unit Test Vitest `ComponentName.test.tsx` với độ bao phủ các trạng thái (loading, empty, error, disabled).
-5. **Bước 5 - Cập nhật Barrel Export:** Re-export component tại category barrel tương ứng `src/components/ui/<category>/index.ts` và cập nhật tài liệu trong [`04-component-patterns.md`](./04-component-patterns.md).
+5. **Bước 5 - Xuất khẩu Trực tiếp (Direct Imports over Barrel Files - `PERF-VCL-001`):** Tránh tạo các barrel files trung gian re-export hàng loạt (`export * from './...'`). Khuyến nghị import trực tiếp từ đường dẫn tệp cụ thể (ví dụ: `import { Button } from '@/components/ui/button'`) hoặc cấu hình `optimizePackageImports` (trên Next.js) / Vite path resolution để loại bỏ chi phí nạp 200–800ms và bảo toàn hiệu năng tree-shaking của bundler. Cập nhật tài liệu tham chiếu trong [`04-component-patterns.md`](./04-component-patterns.md).
 
 ---
 
@@ -640,7 +640,7 @@ export const TrainerItemCard = forwardRef<HTMLElement, TrainerItemProps>(
           <h3 id={`trainer-name-${trainer.staffId}`} className="text-base font-semibold text-white">
             {trainer.fullName}
           </h3>
-          {isTopRated && <Badge tone="accent">Top Rated</Badge>}
+          {isTopRated ? <Badge tone="accent">Top Rated</Badge> : null}
         </header>
 
         <p className="mt-1 text-sm text-[var(--rogym-text-secondary)]">
@@ -710,9 +710,11 @@ Vòng lặp phụ thuộc (A imports B, B imports A) là nguyên nhân hàng đ�
    layouts/ ➔ pages/ ➔ components/shared/ ➔ components/ui/ ➔ lib/ & styles/
    ```
    Các tầng phía dưới tuyệt đối không bao giờ được import ngược lên tầng phía trên.
-2. **Không Dùng Barrel Export Ở Cấp Con:**
-   Không tạo các file `index.ts` trung gian gom nhóm bừa bãi trong các thư mục con của `pages/`. Hãy import trực tiếp từ đường dẫn file cụ thể.
-3. **Tách Biệt Types:**
+2. **Không Dùng Barrel Export & Ưu Tiên Direct Imports (`PERF-VCL-001` [bundle-barrel-imports]):**
+   Không tạo các file `index.ts` trung gian gom nhóm bừa bãi trong các thư mục con của `pages/` hoặc `components/`. Hãy import trực tiếp từ đường dẫn file cụ thể để tránh chi phí nạp module không cần thiết và tối ưu hóa thời gian khởi động (Fast HMR).
+3. **Đường Dẫn Có Thể Phân Tích Tĩnh (`ARCH-VCL-001` [bundle-analyzable-paths]):**
+   Sử dụng đường dẫn import tĩnh tường minh, không dùng dynamic import dạng chuỗi ghép nối biến số khó phân tích (ví dụ: `import(\`./themes/${theme}\`)`) làm phình to gói bundle.
+4. **Tách Biệt Types:**
    Khi hai component cần chia sẻ kiểu dữ liệu, hãy trích xuất kiểu dữ liệu đó ra file `types.ts` riêng biệt để cả hai cùng import, thay vì component này import interface từ component kia.
 
 ---
@@ -775,12 +777,18 @@ export function AppRoutes() {
 }
 ```
 
-### 16.2. Chiến Lược Phân Đoạn Chunk Trong Vite
-Nhằm tối ưu hóa bộ nhớ đệm (caching) của trình duyệt, file cấu hình `vite.config.ts` phân tách các vendor chunks độc lập:
-- `vendor-react`: `react`, `react-dom`, `react-router-dom`.
-- `vendor-query`: `@tanstack/react-query`.
-- `vendor-ui`: `@radix-ui/*`, `lucide-react`.
-- `vendor-charts`: `recharts`.
+### 16.3. Lộ Trình Di Chuyển Sang Next.js App Router Monorepo (`ARCH-VCL-002`)
+Theo định hướng chuẩn hóa Vercel, ứng dụng RoGym thiết lập lộ trình chuyển đổi từ Vite SPA sang Next.js App Router với các quy tắc phân định rõ rệt:
+1. **Ranh giới Server vs Client Components:** Mặc định các tệp trang là Server Components để fetch dữ liệu trực tiếp và render HTML ban đầu. Chỉ thêm chỉ thị `'use client'` trên các component thực sự cần React Hooks (`useState`, `useEffect`) hoặc tương tác người dùng.
+2. **Cấu trúc Thư mục `app/` Chuẩn:**
+   ```
+   client/src/app/
+   ├── (auth)/login/page.tsx          ← Server Component
+   ├── (dashboard)/layout.tsx         ← Server Component Layout
+   ├── (dashboard)/members/page.tsx   ← Server Component (Streaming Suspense)
+   └── (dashboard)/members/ClientList.tsx ← Client Component ('use client')
+   ```
+3. **Loại bỏ Thác Nước Nạp Dữ Liệu:** Sử dụng `<Suspense>` lồng nhau để stream nội dung từng khối thay vì chờ toàn bộ trang sẵn sàng.
 
 ---
 
@@ -790,7 +798,7 @@ Trước khi tạo commit hoặc mở PR, kỹ sư và reviewer bắt buộc ph�
 
 | STT | Tiêu Chí Kiểm Tra Cấu Trúc | Mã Rule Liên Quan | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **1** | **Vị trí file & Co-location** | Tiêu chuẩn 17 | Component chỉ phục vụ 1 trang nằm trong thư mục con của trang đó; có `index.ts` public API. | Code Review cấu trúc thư mục | Bắt buộc |
+| **1** | **Vị trí file & Direct Imports** | `PERF-VCL-001` | Component chỉ phục vụ 1 trang nằm trong thư mục con của trang đó; ưu tiên Direct Imports thay vì lạm dụng barrel files `index.ts`. | Code Review cấu trúc thư mục & imports | Bắt buộc |
 | **2** | **Ranh giới Layout/Shared/Page** | Tiêu chuẩn 03 | Layout không import Page; Shared không import Page; tuân thủ nghiêm ngặt bảng 5 tiêu chí. | Phân tích luồng import | Bắt buộc |
 | **3** | **Rule of Three** | Tiêu chuẩn 03 | Component nằm tại `src/components/ui/` bắt buộc phải có từ 3 consumers thực tế sử dụng. | `grep -rn "import.*from '@/components/ui" src/` | Bắt buộc |
 | **4** | **Component Anatomy** | Tiêu chuẩn 19 | Tuân thủ nghiêm ngặt 4 khối: 1. Hooks ➔ 2. Derived State ➔ 3. Handlers ➔ 4. JSX Return. | Code Review mã nguồn component | Bắt buộc |

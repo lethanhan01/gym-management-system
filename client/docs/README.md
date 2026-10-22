@@ -1,15 +1,15 @@
 # Bản Đồ Tài Liệu & Lộ Trình Đọc Bộ Quy Chuẩn Frontend Doanh Nghiệp (Enterprise Blueprint Roadmap)
 
 > **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System Profile  
-> **Phạm vi kỹ thuật:** Hệ sinh thái tài liệu quy chuẩn kỹ thuật `client/docs/` (15 Chuyên đề Doanh nghiệp)  
+> **Phạm vi kỹ thuật:** Hệ sinh thái tài liệu quy chuẩn kỹ thuật `client/docs/` (17 Chuyên đề Doanh nghiệp)  
 > **Cổng thông tin quy chuẩn trung tâm:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)  
-> **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev](https://web.dev), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807).  
-> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
+> **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev](https://web.dev), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807), [Vercel React Best Practices](https://vercel.com).  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 17 Spokes & Universal Decoupling)  
 > **Áp dụng cho:** Kỹ sư Frontend, Kỹ sư Fullstack, QA / Test Engineers, Tech Leads, SecOps / DevOps và AI Assistants pair-programming.  
 
 > [!TIP]
 > 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  
-> Truy cập ngay **[`QUICK_REFERENCE.md`](./QUICK_REFERENCE.md)** để nắm bắt Lộ trình đọc 3 giai đoạn, Checklist 12 tiêu chí DoD trước khi mở PR, Top 4 công thức code chuẩn mực và Ma trận 102 Rule IDs!
+> Truy cập ngay **[`QUICK_REFERENCE.md`](./QUICK_REFERENCE.md)** để nắm bắt Lộ trình đọc 3 giai đoạn, Checklist 12 tiêu chí DoD trước khi mở PR, Top 4 công thức code chuẩn mực và Ma trận 120+ Rule IDs!
 
 ---
 
@@ -17,7 +17,7 @@
 0. [🚀 Quick Reference Sheet (Tra cứu nhanh 15 phút)](./QUICK_REFERENCE.md)
 1. [Giới Thiệu & Triết Lý Kiến Trúc Hub & Spokes](#1-giới-thiệu-triết-lý-kiến-trúc-hub-spokes)
 2. [Bối Cảnh Kỹ Thuật Dự Án RoGym Frontend](#2-bối-cảnh-kỹ-thuật-dự-án-rogym-frontend)
-3. [Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (15 Chuyên Đề)](#3-sitemaps-toàn-bộ-hệ-thống-tài-liệu-quy-chuẩn-15-chuyên-đề)
+3. [Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (17 Chuyên Đề)](#3-sitemaps-toàn-bộ-hệ-thống-tài-liệu-quy-chuẩn-17-chuyên-đề)
 4. [Khung Cấu Trúc 6 Phần Doanh Nghiệp Của Bộ Chuyên Đề (Unified 6-Part Anatomy)](#4-khung-cấu-trúc-6-phần-doanh-nghiệp-của-bộ-chuyên-đề-unified-6-part-anatomy)
 5. [4 Lộ Trình Đọc Tài Liệu Theo Vai Trò](#5-4-lộ-trình-đọc-tài-liệu-theo-vai-trò)
 6. [Ma Trận Phân Phối Trách Nhiệm Theo Tài Liệu (RACI Matrix)](#6-ma-trận-phân-phối-trách-nhiệm-theo-tài-liệu-raci-matrix)
@@ -32,21 +32,23 @@ Hệ thống tài liệu quy chuẩn Frontend Doanh nghiệp được cấu trú
 1. **Tránh quá tải thông tin:** Kỹ sư mới vào dự án không bị choáng ngợp bởi hàng chục trang quy chuẩn dài dòng, mà có thể tiếp cận theo từng lát cắt công việc cụ thể.
 2. **Loại bỏ sự phân mảnh & ảo giác:** Tất cả quy chuẩn đều quy tụ về một nguồn chân lý duy nhất (Single Source of Truth), có dẫn chiếu học thuật chuẩn quốc tế và liên kết chặt chẽ với codebase thực tế.
 
-### 1.1. Sơ Đồ Tư Duy Hệ Thống 15 Chuyên Đề
+### 1.1. Sơ Đồ Tư Duy Hệ Thống 17 Chuyên Đề
 
 ```mermaid
 mindmap
-  root((HỆ THỐNG QUY CHUẨN<br/>FRONTEND DOANH NGHIỆP<br/>15 CHUYÊN ĐỀ))
+  root((HỆ THỐNG QUY CHUẨN<br/>FRONTEND DOANH NGHIỆP<br/>17 CHUYÊN ĐỀ))
     Kiến Trúc & Nền Tảng
       01. Cấu Trúc Thư Mục & Modular Architecture
       02. Quản Trị Trạng Thái Đa Tầng & Cache
       03. Coding Standards & TypeScript Strict
       04. Enterprise Component Patterns & Headless
+      17. Kiến Trúc Di Động Đa Nền Tảng & React Native
     Giao Diện & Tương Tác
       05. Form Architecture, Multi-step & Zod
       06. Styling, Tokens 100% HEX & Theming
       08. Semantic Design System & CVA
       09. W3C WAI-ARIA & Accessibility WCAG 2.2
+      16. View Transitions & Motion Kỹ Thuật
     Vận Hành Doanh Nghiệp Thực Chiến
       10. Frontend Security & Session Governance
       11. Web Performance & Core Web Vitals
@@ -58,7 +60,7 @@ mindmap
       07. Kim Tự Tháp Kiểm Thử 4 Tầng & QA
 ```
 
-### 1.2. Sơ Đồ Luồng Điều Hướng Hub & 15 Spokes
+### 1.2. Sơ Đồ Luồng Điều Hướng Hub & 17 Spokes
 
 ```mermaid
 flowchart TD
@@ -71,6 +73,7 @@ flowchart TD
         S02["<b>docs/02-STATE MANAGEMENT</b><br/>4 Lớp State, TanStack Query,<br/>BroadcastChannel & Persistent Cache"]
         S03["<b>docs/03-CODING STANDARDS</b><br/>TypeScript Strict, AbortController,<br/>UTC Discipline & Primitive Boundary"]
         S04["<b>docs/04-COMPONENT PATTERNS</b><br/>Compound, Headless UI,<br/>Portal Stacking & Error Boundary"]
+        S17["<b>docs/17-MOBILE & NATIVE</b><br/>Universal Architecture, LINE LIFF,<br/>Expo React Native & 44px Targets"]
     end
 
     subgraph DesignAndInterface ["NHÓM 2: GIAO DIỆN, DESIGN SYSTEM & TƯƠNG TÁC"]
@@ -79,6 +82,7 @@ flowchart TD
         S06["<b>docs/06-STYLING & TOKENS</b><br/>Tokens trung tính 100% HEX,<br/>Dark Mode chống FOUC, @container"]
         S08["<b>docs/08-SEMANTIC DESIGN</b><br/>Trụ cột S1-S4, CVA Multi-axis,<br/>Storybook Catalog & SEM-* Rules"]
         S09["<b>docs/09-ACCESSIBILITY</b><br/>W3C WAI-ARIA APG, WCAG 2.2 AA,<br/>Widget Navigation & Reduced Motion"]
+        S16["<b>docs/16-VIEW TRANSITIONS</b><br/>W3C View Transitions, Motion,<br/>FLIP Animation & Reduced Motion"]
     end
 
     subgraph EnterpriseOps ["NHÓM 3: VẬN HÀNH DOANH NGHIỆP THỰC CHIẾN"]
@@ -114,9 +118,9 @@ RoGym là nền tảng quản lý phòng tập thể hình quy mô doanh nghiệ
 
 ---
 
-## 3. Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (15 Chuyên Đề)
+## 3. Sitemaps Toàn Bộ Hệ Thống Tài Liệu Quy Chuẩn (17 Chuyên Đề)
 
-Dưới đây là danh mục chi tiết 15 chuyên đề kỹ thuật thuộc bộ quy chuẩn Frontend Doanh nghiệp:
+Dưới đây là danh mục chi tiết 17 chuyên đề kỹ thuật thuộc bộ quy chuẩn Frontend Doanh nghiệp:
 
 | Chuyên đề | Tên tài liệu & Liên kết | Phạm vi kỹ thuật & Nội dung cốt lõi | Tài liệu tham chiếu chuẩn quốc tế |
 | :---: | :--- | :--- | :--- |
@@ -135,12 +139,14 @@ Dưới đây là danh mục chi tiết 15 chuyên đề kỹ thuật thuộc b�
 | **13** | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) | Hợp đồng API OpenAPI codegen, Định dạng lỗi RFC 7807 Problem Details, Hủy request `AbortController`, Thử lại Exponential Backoff, MSW. | [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) & [MSW](https://mswjs.io) |
 | **14** | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) | Nguyên tắc Zero Hardcoded Strings, Khóa dịch phân cấp, Bản địa hóa tiền tệ/ngày giờ qua `Intl` API, CSS Logical Properties hỗ trợ RTL. | [i18next](https://www.i18next.com) & [MDN Intl API](https://developer.mozilla.org) |
 | **15** | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) | Xác thực biến môi trường qua Zod schema, Dockerfile multi-stage Nginx Alpine, Chiến lược Cache-Busting, Feature Flags, SemVer 2.0.0. | [12-Factor App](https://12factor.net) & [Docker](https://docker.com) |
+| **16** | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | Chuyển cảnh trang W3C Native View Transitions, FLIP Morphing, Kỷ luật ưu tiên chuyển động 4 tầng, CSS Recipes & `@media (prefers-reduced-motion)`. | [W3C View Transitions](https://www.w3.org/TR/css-view-transitions-1/) & [Vercel View Transitions](https://github.com/vercel-labs/react-view-transitions) |
+| **17** | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) | Kiến trúc di động đa nền tảng Universal Component Tree, WebView Bridge LINE LIFF, Expo / React Native, Kỷ luật Touch target $\ge 44\text{px}$, Virtualization di động. | [React Native Architecture](https://reactnative.dev) & [LINE Developers LIFF](https://developers.line.biz/en/docs/liff/) |
 
 ---
 
 ## 4. Khung Cấu Trúc 6 Phần Doanh Nghiệp Của Bộ Chuyên Đề (Unified 6-Part Anatomy)
 
-Nhằm đảm bảo tính đồng bộ, dễ đọc, dễ hiểu, dễ áp dụng và dễ rà soát lỗi, toàn bộ 15 chuyên đề kỹ thuật (`01` đến `15`) đều được thiết kế nhất quán theo **Khung Cấu Trúc 6 Phần**:
+Nhằm đảm bảo tính đồng bộ, dễ đọc, dễ hiểu, dễ áp dụng và dễ rà soát lỗi, toàn bộ 17 chuyên đề kỹ thuật (`01` đến `17`) đều được thiết kế nhất quán theo **Khung Cấu Trúc 6 Phần**:
 
 ```mermaid
 flowchart TD
@@ -258,6 +264,8 @@ flowchart TD
 | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
 | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) | Bắt buộc | Tham khảo | Bắt buộc | Bắt buộc | Tham khảo |
 | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo | Bắt buộc |
+| [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
+| [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) | Bắt buộc | Bắt buộc | Bắt buộc | Bắt buộc | Tham khảo |
 
 ---
 

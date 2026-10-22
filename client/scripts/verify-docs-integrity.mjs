@@ -28,6 +28,8 @@ const TARGET_FILES = [
   path.resolve(DOCS_DIR, '13-api-contracts-and-resilience.md'),
   path.resolve(DOCS_DIR, '14-internationalization-and-localization.md'),
   path.resolve(DOCS_DIR, '15-release-engineering-and-devops.md'),
+  path.resolve(DOCS_DIR, '16-view-transitions-and-motion.md'),
+  path.resolve(DOCS_DIR, '17-mobile-and-native-architecture.md'),
   path.resolve(CLIENT_DIR, 'src/components/README.md'),
   path.resolve(CLIENT_DIR, 'src/hooks/README.md'),
   path.resolve(CLIENT_DIR, 'src/lib/README.md'),
@@ -143,6 +145,12 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   ],
   '15-release-engineering-and-devops.md': [
     'OPS-', 'Zod', 'Docker', 'Cache-Busting', 'Semantic Versioning'
+  ],
+  '16-view-transitions-and-motion.md': [
+    'View Transition', 'MOTION-', 'Spatial Continuity', 'prefers-reduced-motion', 'Shared Element'
+  ],
+  '17-mobile-and-native-architecture.md': [
+    'Universal Mobile', 'MOB-', 'LINE LIFF', 'FlashList', 'Safe Area'
   ],
   'src/components/README.md': [
     'Design System', 'Semantic Tokens', 'Radix', 'APG', 'SubmitButton', 'PageHeader'

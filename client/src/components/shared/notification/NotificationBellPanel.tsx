@@ -7,7 +7,7 @@ import { relativeTime, type Translate } from './notification-routing'
 import { cn } from '@/utils/cn'
 
 export interface NotificationBellPanelProps {
-  panelRef: RefObject<HTMLDivElement>
+  panelRef: RefObject<HTMLDivElement | null>
   panelTitleId: string
   unreadCount: number
   notifications: NotificationItem[]

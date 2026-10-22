@@ -95,7 +95,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(
     }, [])
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-      onSubmit?.(e)
+      onSubmit?.(e as Parameters<NonNullable<FormProps['onSubmit']>>[0])
     }
 
     return (

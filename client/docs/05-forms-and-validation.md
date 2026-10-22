@@ -917,7 +917,7 @@ export function MemberRegistrationWizard() {
 
       <CardContent>
         <Form onSubmit={handleSubmit(onSubmit)} preventEnterSubmit={true} noValidate={true}>
-          {currentStep === 1 && (
+          {currentStep === 1 ? (
             <fieldset className="space-y-4">
               <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
                 1. Thông Tin Cá Nhân
@@ -932,9 +932,9 @@ export function MemberRegistrationWizard() {
                 <Input {...register('email')} type="email" placeholder="example@rogym.vn" />
               </FormField>
             </fieldset>
-          )}
+          ) : null}
 
-          {currentStep === 2 && (
+          {currentStep === 2 ? (
             <fieldset className="space-y-4">
               <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
                 2. Gói Tập & Thời Hạn
@@ -950,9 +950,9 @@ export function MemberRegistrationWizard() {
                 <Input {...register('durationMonths')} type="number" min={1} max={36} />
               </FormField>
             </fieldset>
-          )}
+          ) : null}
 
-          {currentStep === 3 && (
+          {currentStep === 3 ? (
             <fieldset className="space-y-4">
               <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
                 3. Thanh Toán & Xác Nhận
@@ -1079,9 +1079,9 @@ export function WorkoutRoutineBuilderForm() {
               Danh Sách Hiệp Tập (Sets Configuration)
             </legend>
 
-            {errors.sets?.message && (
+            {errors.sets?.message ? (
               <p className="text-xs text-[var(--rogym-error)] font-medium">{errors.sets.message}</p>
-            )}
+            ) : null}
 
             <div className="space-y-3">
               {fields.map((field, index) => (

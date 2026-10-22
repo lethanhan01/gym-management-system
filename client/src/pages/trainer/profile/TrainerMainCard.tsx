@@ -34,7 +34,7 @@ interface TrainerAvatarSectionProps {
   avatarSrc: string | null
   liveFullName: string
   avatarUploading: boolean
-  fileInputRef: RefObject<HTMLInputElement>
+  fileInputRef: RefObject<HTMLInputElement | null>
   handleAvatarFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   setAvatarRemoveOpen: (open: boolean) => void
 }
@@ -351,7 +351,7 @@ export interface TrainerMainCardProps {
   avatarSrc: string | null
   liveFullName: string
   avatarUploading: boolean
-  fileInputRef: RefObject<HTMLInputElement>
+  fileInputRef: RefObject<HTMLInputElement | null>
   handleAvatarFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   setAvatarRemoveOpen: (open: boolean) => void
   editFullName: string

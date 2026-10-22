@@ -103,6 +103,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
 | `SEC-008` | Hàng Đợi Token Refresh Chống Race Condition | `ERROR` | **Pass:** Sử dụng Mutex Queue trong Axios Interceptor; phát duy nhất 1 request refresh khi có nhiều 401.<br/>**Fail:** Nhiều request 401 cùng kích hoạt nhiều request refresh đồng thời. | Mỗi request 401 tự gọi refresh riêng làm rách phiên. | Sử dụng hàng đợi `refreshPromise` và resolve đồng loạt cho các request đang chờ. | [`client/src/services/api.ts`](../src/services/api.ts) |
 | `SEC-009` | Kiểm Soát CORS & Headers Bảo Mật | `ERROR` | **Pass:** Khai báo cấu hình `withCredentials: true`, kiểm tra nghiêm ngặt Origin, trả đủ HSTS và nosniff.<br/>**Fail:** Phối hợp `Access-Control-Allow-Origin: *` với `withCredentials: true`. | Thiết lập wildcard CORS cho API có xác thực phiên. | Khai báo whitelist origin cụ thể và cấu hình HSTS đầy đủ. | [`client/src/services/api.ts`](../src/services/api.ts) |
 | `SEC-010` | Quy Trình Hủy Phiên Sạch Sẽ Khi Logout | `ERROR` | **Pass:** Khi đăng xuất: xóa sạch memory state, xóa toàn bộ query cache, gọi API hủy cookie Refresh Token.<br/>**Fail:** Chỉ xóa state frontend nhưng cookie vẫn còn hiệu lực hoặc cache dữ liệu cũ còn tồn đọng. | Chỉ set `user = null` trên store cục bộ. | Kích hoạt `clearAuth()`, gọi `onLogout` listeners, `queryClient.clear()` và gọi API logout. | [`client/src/stores/authStore.ts`](../src/stores/authStore.ts) |
+| `SEC-011` / `SEC-VCL-001` | Xác Thực Quyền Phía Server Cho Mọi Mutation `[server-auth-actions]` | `ERROR` | **Pass:** 100% mutation / action phải giải mã và kiểm tra quyền hạn (Role/Tenant) từ session/token phía server; không bao giờ tin cậy `userId` hay `role` do client tự gửi trong request body.<br/>**Fail:** Tin cậy `userId` hoặc `gymId` gửi từ client payload dẫn đến lỗ hổng IDOR hoặc leo thang đặc quyền. | `api.post('/members/delete', { memberId, requesterRole: 'admin' })` | Server tự trích xuất `requesterId` & `role` từ JWT/Session Cookie đã xác thực. | [`client/src/services/api.ts`](../src/services/api.ts) |
 
 ---
 
@@ -266,6 +267,27 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
     }
   }
   ```
+
+<a id="sec-011"></a>
+#### `SEC-011` / `SEC-VCL-001`: Xác Thực Quyền Hạn Phía Server Cho Mọi Mutation (`[server-auth-actions]`)
+- **Mục tiêu:** Ngăn chặn tuyệt đối các lỗ hổng Insecure Direct Object References (IDOR), leo thang đặc quyền (Privilege Escalation), và CSRF khi thực hiện các hành động ghi/sửa/xóa dữ liệu.
+- **Quy tắc thực thi:**
+  - Không bao giờ truyền `role`, `isAdmin`, hoặc `tenantId` / `gymId` từ form input client để máy chủ quyết định quyền. Server hoặc Server Actions bắt buộc phải đọc session/cookie đã xác thực và tự trích xuất danh tính người dùng (`req.user.id`, `session.user.role`).
+  - Trong kiến trúc Server Actions (Next.js / Full-Stack): Luôn kiểm tra session bên trong thân hàm server action trước khi thao tác DB:
+    ```typescript
+    'use server'
+    import { auth } from '@/auth'
+    import { db } from '@/server/db'
+
+    export async function deleteGymMember(memberId: string) {
+      const session = await auth()
+      if (!session?.user?.id || session.user.role !== 'OWNER') {
+        throw new Error('403 Forbidden: Yêu cầu quyền chủ phòng tập')
+      }
+      return db.member.delete({ where: { id: memberId, gymId: session.user.gymId } })
+    }
+    ```
+  - Trong client SPA (RoGym Vite): Client UI chỉ dùng role để ẩn/hiện nút (UX Guard); 100% bảo vệ dữ liệu thực thụ phải do Backend NestJS Guards (`@UseGuards(JwtAuthGuard, RolesGuard)`) đảm nhiệm.
 
 ---
 

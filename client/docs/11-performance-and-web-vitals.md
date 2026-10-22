@@ -43,6 +43,10 @@ Hệ thống tiêu chuẩn hiệu năng này dựa trên các cơ sở tham chi�
 
 Triết lý cốt lõi: **"Render on Demand & Budget First — Chỉ tải những gì cần thiết cho màn hình hiện tại và chỉ render những gì thực sự nằm trong tầm nhìn của người dùng (Viewport)"**.
 
+Đồng thời tuân thủ **Tôn Chỉ Đo Lường Của Vercel Optimize (Metrics-First Optimization Doctrine)**:
+> *"Premature optimization is the root of all evil. Always profile first before optimizing, measure real user performance (RUM), and eliminate the largest waterfalls and layout costs based on empirical data rather than gut feeling."*  
+> Tuyệt đối không phỏng đoán điểm nghẽn (bottlenecks). Trước khi áp dụng kỹ thuật tối ưu, bắt buộc ghi lại baseline với DevTools Performance Panel / React DevTools Profiler, tập trung xử lý các tác vụ có thời lượng lớn nhất (Long Tasks $> 50\text{ms}$, Layout Shifts).
+
 Quy trình tối ưu hóa hiệu năng được cấu trúc thành **Đường Ống 4 Chặng (4-Phase Optimization Pipeline)**:
 
 ```mermaid
@@ -94,6 +98,9 @@ flowchart TD
 | `PERF-008` | Chống Layout Thrashing & Forced Reflows | `WARN` | **Pass:** Gom cụm thao tác đọc DOM tách biệt khỏi thao tác ghi DOM; sử dụng `requestAnimationFrame` khi đồng bộ hình học.<br/>**Fail:** Đọc và ghi thuộc tính hình học DOM xen kẽ trong vòng lặp. | `elements.forEach(el => el.style.top = el.offsetTop + 5 + 'px')` | Đọc toàn bộ giá trị trước, sau đó cập nhật style đồng loạt trong frame kế tiếp. | [`client/src/components/`](../src/components/) |
 | `PERF-009` | Phân Tách Context & Zustand Atomic Selectors | `WARN` | **Pass:** Tách nhỏ context theo tần suất biến thiên; dùng atomic selector của Zustand (`s => s.user`) để tránh re-render thừa.<br/>**Fail:** Lấy toàn bộ store object khiến component re-render khi bất kỳ trường nào đổi. | `const state = useAuthStore()` | `const user = useAuthStore(s => s.user)` | [`client/src/stores/authStore.ts`](../src/stores/authStore.ts) |
 | `PERF-010` | Kỷ Luật Kích Thước Third-party Dependencies | `ERROR` | **Pass:** Cấm nhập monolithic packages (như toàn bộ `lodash` hoặc `moment.js`); chỉ dùng ES module tree-shakable hoặc micro-packages.<br/>**Fail:** `import _ from 'lodash'` làm tăng gói tải thêm $70\text{KB}$. | `import _ from 'lodash';` | `import debounce from 'lodash-es/debounce';` hoặc dùng native TypeScript helper. | [`client/package.json`](../package.json) |
+| `PERF-011` / `PERF-VCL-002` | Tối Ưu Bỏ Qua Layout Dưới Nếp Gấp `[rendering-content-visibility]` | `WARN` | **Pass:** Sử dụng CSS `content-visibility: auto` và `contain-intrinsic-size` cho các section dài bên dưới nếp gấp để trình duyệt bỏ qua việc render/tính toán layout cho đến khi cuộn tới gần.<br/>**Fail:** Trình duyệt buộc phải tính layout cho 50+ thẻ card phức tạp ngoài viewport ngay lúc mount. | Render toàn bộ trang báo cáo 10 bảng không có containment. | Thêm class `[content-visibility:auto] [contain-intrinsic-size:1px_500px]` vào các khối container dưới nếp gấp. | [`client/src/pages/`](../src/pages/) |
+| `PERF-012` / `PERF-VCL-003` | Hoisting Phần Tử JSX Tĩnh Khỏi Chu Kỳ Render `[rendering-hoist-jsx]` | `WARN` | **Pass:** Nhấc các phần tử JSX tĩnh hoặc hằng số UI (icons, static empty states, fixed headers) ra ngoài scope hàm component để tránh tạo lại Virtual DOM node trên mỗi render.<br/>**Fail:** Khai báo lại các object JSX tĩnh bất biến bên trong thân component cha. | `function Card() { const icon = <svg>...</svg>; return <div>{icon}</div>; }` | Khai báo `const STATIC_ICON = <svg>...</svg>;` bên ngoài component hoặc inline element ổn định. | [`client/src/components/ui/`](../src/components/ui/) |
+| `PERF-013` / `PERF-VCL-004` | Trì Hoãn Script Bên Thứ Ba `[bundle-defer-third-party]` | `ERROR` | **Pass:** Trì hoãn toàn bộ script bên thứ ba (Google Tag Manager, Sentry, Facebook Pixel, Chat Widget) sau khi nội dung cốt lõi đã tương tác xong (`strategy="afterInteractive"` hoặc `requestIdleCallback`).<br/>**Fail:** Nhúng trực tiếp thẻ `<script>` đồng bộ chặn quá trình phân tích HTML và đẩy lùi LCP. | `<script src="https://analytics.com/tag.js"></script>` trong `<head>` | Tải script bất đồng bộ qua `requestIdleCallback` hoặc dynamic import sau lần render đầu tiên. | [`client/index.html`](../index.html) |
 
 ---
 
@@ -189,6 +196,78 @@ flowchart TD
 - **Quy tắc thực thi:**
   - Cấm sử dụng các thư viện quản lý ngày giờ monolithic cũ như `moment.js` (dung lượng $> 70\text{KB}$ không tree-shaking). Khuyến khích dùng native `Intl` API kết hợp `date-fns` theo từng hàm nhỏ.
   - Cấm import toàn bộ `lodash`. Bắt buộc chỉ import từng module riêng biệt (`lodash-es/debounce`).
+
+<a id="perf-011"></a>
+#### `PERF-011` / `PERF-VCL-002`: Tối Ưu Bỏ Qua Layout Dưới Nếp Gấp (`[rendering-content-visibility]`)
+- **Mục tiêu:** Giảm thiểu đáng kể thời gian Main Thread và First Contentful Paint bằng cách cho phép trình duyệt bỏ qua việc tính toán layout và paint cho các khối giao diện ngoài tầm mắt cho đến khi người dùng cuộn tới.
+- **Quy tắc thực thi:**
+  - Áp dụng class Tailwind `[content-visibility:auto] [contain-intrinsic-size:1px_400px]` (hoặc CSS inline) cho các section bên dưới màn hình đầu tiên (ví dụ các bảng thống kê cuối trang, danh sách bình luận, biểu đồ lịch sử).
+  - Thuộc tính `contain-intrinsic-size` là bắt buộc nhằm giữ chỗ chiều cao giả lập, ngăn ngừa hiện tượng thanh cuộn bị giật hoặc nhảy vọt (Layout Shift - CLS) khi phần tử được render.
+  ```tsx
+  export function BelowFoldSection({ children }: { children: React.ReactNode }) {
+    return (
+      <section className="[content-visibility:auto] [contain-intrinsic-size:auto_500px]">
+        {children}
+      </section>
+    )
+  }
+  ```
+
+<a id="perf-012"></a>
+#### `PERF-012` / `PERF-VCL-003`: Hoisting Phần Tử JSX Tĩnh Khỏi Scope Component (`[rendering-hoist-jsx]`)
+- **Mục tiêu:** Giảm chi phí phân bổ bộ nhớ (Garbage Collection pressure) và ngăn chặn việc React khởi tạo lại cây Virtual DOM node tĩnh trên mỗi chu kỳ render.
+- **Quy tắc thực thi:**
+  - Khi một cây JSX hoàn toàn tĩnh (không phụ thuộc vào props, state, hay context), hãy di chuyển cây JSX đó ra ngoài phạm vi hàm của component làm biến hằng số module.
+  ```tsx
+  // ❌ ANTI-PATTERN: Tái cấp phát node tĩnh mỗi lần Parent re-render
+  export function MemberCard({ name }: { name: string }) {
+    const badge = <span className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-emerald-500/10 text-emerald-400">ACTIVE</span>
+    return <div><h3>{name}</h3>{badge}</div>
+  }
+
+  // ✅ CHUẨN MỰC: Hoist node JSX tĩnh ra module scope
+  const ACTIVE_BADGE = (
+    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-emerald-500/10 text-emerald-400">
+      ACTIVE
+    </span>
+  )
+
+  export function MemberCard({ name }: { name: string }) {
+    return <div><h3>{name}</h3>{ACTIVE_BADGE}</div>
+  }
+  ```
+
+<a id="perf-013"></a>
+#### `PERF-013` / `PERF-VCL-004`: Trì Hoãn Script Bên Thứ Ba (`[bundle-defer-third-party]`)
+- **Mục tiêu:** Bảo vệ chỉ số $LCP$ và $INP$ bằng cách đảm bảo 100% tài nguyên CPU được ưu tiên cho tương tác cốt lõi của người dùng thay vì mã theo dõi của bên thứ ba.
+- **Quy tắc thực thi:**
+  - Không bao giờ đặt các script phân tích hoặc hỗ trợ khách hàng (Google Tag Manager, Meta Pixel, Hotjar, Crisp Chat) vào thẻ `<head>` với cờ đồng bộ.
+  - Tận dụng `requestIdleCallback()` hoặc tải động sau khi trang đã hoàn tất quá trình render đầu tiên và mạng rảnh rỗi.
+
+---
+
+### 3.4. Bảng Phân Loại Tổng Quát Các Quy Chuẩn Hiệu Năng Vercel (Vercel Performance Rules Taxonomy)
+
+Hệ thống phân loại toàn diện 27 quy chuẩn hiệu năng chuyên sâu kế thừa từ bộ tiêu chuẩn `vercel-react-best-practices` và `vercel-optimize`:
+
+| Nhóm Quy Chuẩn | Mã & Tên Quy Chuẩn Vercel | Nguyên Lý Cốt Lõi | Mức Độ |
+| :--- | :--- | :--- | :---: |
+| **Gói Tải & Phụ Thuộc (Bundle)** | `bundle-barrel-imports` | Tránh import từ barrel files đồ sộ; ưu tiên direct imports | `ERROR` |
+| | `bundle-defer-third-party` | Trì hoãn script bên thứ ba đến khi rảnh rỗi | `ERROR` |
+| | `bundle-dynamic-imports` | Tách nhỏ các component nặng qua dynamic imports | `WARN` |
+| | `bundle-preload` | Nạp trước tài nguyên quan trọng cho bước tương tác kế tiếp | `WARN` |
+| **Hiển Thị & Giao Diện (Rendering)** | `rendering-conditional-render` | Dùng ternary `? : null` thay vì `&&` để tránh rò rỉ `0` hoặc NaN | `ERROR` |
+| | `rendering-content-visibility` | Dùng `content-visibility: auto` cho nội dung dưới nếp gấp | `WARN` |
+| | `rendering-hoist-jsx` | Hoist các JSX nodes tĩnh ra ngoài hàm component | `WARN` |
+| | `rendering-svg-precision` | Giảm số chữ số thập phân trong vector paths để giảm dung lượng SVG | `WARN` |
+| **Kiểm Soát Re-render (Rerender)** | `rerender-functional-setstate` | Dùng functional updater `setState(prev => ...)` khi phụ thuộc state cũ | `ERROR` |
+| | `rerender-memo-with-default` | Đặt giá trị mặc định ngoài render body khi dùng `React.memo` | `WARN` |
+| | `rerender-simple-expression-in-jsx` | Tránh tạo hàm closure inline đắt đỏ trong prop của component lặp | `WARN` |
+| | `rerender-transitions` | Dùng `startTransition` cho các cập nhật state thứ cấp | `WARN` |
+| | `rerender-use-ref-transient` | Dùng `useRef` cho các giá trị tạm thời không cần render lại UI | `WARN` |
+| **Giao Tiếp Máy Chủ (Server/Client)**| `server-parallel-fetching` | Gom cụm các fetch độc lập qua `Promise.all` triệt tiêu waterfall | `ERROR` |
+| | `server-cache-swr` | Cấu hình HTTP caching `stale-while-revalidate` cho read-heavy APIs | `WARN` |
+| | `client-swr-deduping` | Tận dụng cơ chế deduplication của TanStack Query / SWR | `WARN` |
 
 ---
 

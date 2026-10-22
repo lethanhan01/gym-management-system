@@ -89,6 +89,8 @@ flowchart TD
 | `API-008` | Xác Thực Schema Dữ Liệu Phản Hồi Tại Tầng Service | `WARN` | **Pass:** Dữ liệu nhận từ API phải được parse và validate qua Zod schema trước khi chuyển xuống UI.<br/>**Fail:** Ép kiểu thô `res.data as MemberProfile` không qua kiểm tra runtime. | `return res.data as MemberProfile` | `return memberProfileSchema.parse(res.data)` | [`client/src/services/`](../src/services/) |
 | `API-009` | Chiến Lược Đồng Bộ Cache-Control & StaleTime | `WARN` | **Pass:** Phân loại `staleTime` theo đặc thù dữ liệu (Dữ liệu tĩnh: 10 phút, Dữ liệu biến động: 30 giây, Realtime: 0 giây).<br/>**Fail:** Dùng mặc định `staleTime: 0` cho mọi query làm spam request backend liên tục. | Fetch lại toàn bộ dữ liệu tĩnh sau mỗi cú click chuột. | Sử dụng Query Key Factory và cấu hình `staleTime` khoa học theo từng domain. | [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) |
 | `API-010` | Chuẩn Hóa Mock Service Worker (MSW 2.0) | `ERROR` | **Pass:** 100% Mock APIs phục vụ Unit Test và Local Dev phải đi qua MSW handlers ở tầng Service Worker.<br/>**Fail:** Can thiệp giả mạo hàm `vi.spyOn(axios, 'get')` làm mất hành vi thật của request HTTP. | Mock thô `vi.mock('axios')`. | Bắt chặn ở tầng mạng bằng MSW `http.get('/api/v1/members', () => HttpResponse.json(...))`. | [`client/src/test/`](../src/test/) |
+| `API-011` / `API-VCL-001` | Triệt Tiêu Thác Nước Gọi API Qua Parallel Fetching `[server-parallel-fetching]` | `ERROR` | **Pass:** 100% các request độc lập không phụ thuộc dữ liệu của nhau phải được kích hoạt song song qua `Promise.all()` hoặc song song TanStack Query hooks; cấm chuỗi `await` tuần tự.<br/>**Fail:** Gọi `const user = await getUser(); const gyms = await getGyms();` khiến thời gian phản hồi bị cộng dồn thành thác nước. | Gọi tuần tự từng API độc lập làm tăng độ trễ mạng gấp $N$ lần. | Dùng `Promise.all([getUser(), getGyms()])` hoặc khai báo nhiều `useQuery` độc lập cùng cấp. | [`client/src/pages/`](../src/pages/) |
+| `API-012` / `API-VCL-002` | Khử Trùng Lặp Request Tại Client `[client-swr-deduping]` | `WARN` | **Pass:** Tận dụng cơ chế In-Flight Request Deduplication của TanStack Query / Axios Interceptor để gom các request trùng lặp trong cùng cửa sổ thời gian thành duy nhất một network call.<br/>**Fail:** 3 components con cùng fetch chung một resource `/api/v1/gym-config` phát ra 3 network round-trips đồng thời. | Mỗi component con tự phát request riêng lẻ không qua cache/deduping. | Khai báo chung Query Key `['gym-config']` để TanStack Query tự động chia sẻ kết quả và khử trùng. | [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) |
 
 ---
 
@@ -211,6 +213,46 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
 - **Quy tắc thực thi:**
   - 100% Mock APIs được định nghĩa tại `src/test/mocks/handlers.ts` bằng cú pháp MSW 2.0 (`http.get`, `http.post`).
   - Dùng chung bộ handlers này cho cả bài kiểm tra Vitest runner lẫn trình duyệt cục bộ khi bật chế độ `npm run dev:mock`.
+
+<a id="api-011"></a>
+#### `API-011` / `API-VCL-001`: Triệt Tiêu Thác Nước Gọi API Qua Parallel Fetching (`[server-parallel-fetching]`)
+- **Mục tiêu:** Giảm thiểu độ trễ mạng (Network Latency) bằng cách chuyển đổi các chuỗi gọi API nối đuôi (Waterfalls) thành các lệnh gọi đồng thời (Concurrent/Parallel Requests).
+- **Quy tắc thực thi:**
+  - Nếu Component A cần cả `MemberProfile` và `GymPackages` mà 2 resource này hoàn toàn độc lập, tuyệt đối cấm dùng 2 lệnh `await` tuần tự.
+  - Sử dụng `Promise.all()` hoặc khai báo 2 query độc lập bằng TanStack Query:
+  ```typescript
+  // ❌ ANTI-PATTERN: Nối đuôi thác nước làm tốn thời gian = T1 + T2
+  async function loadDashboardData(memberId: string) {
+    const member = await api.get(`/members/${memberId}`)
+    const packages = await api.get('/packages')
+    return { member, packages }
+  }
+
+  // ✅ CHUẨN MỰC: Thực thi song song = max(T1, T2)
+  async function loadDashboardData(memberId: string) {
+    const [member, packages] = await Promise.all([
+      api.get(`/members/${memberId}`),
+      api.get('/packages'),
+    ])
+    return { member, packages }
+  }
+  ```
+
+<a id="api-012"></a>
+#### `API-012` / `API-VCL-002`: Khử Trùng Lặp Request Tại Client (`[client-swr-deduping]`)
+- **Mục tiêu:** Ngăn chặn tình trạng nhiều UI components nằm ở các nhánh cây khác nhau cùng gửi các request giống hệt nhau lên máy chủ trong cùng một khoảng thời gian ngắn.
+- **Quy tắc thực thi:**
+  - Sử dụng cơ chế In-Flight Request Deduplication của TanStack Query: Các components cùng dùng hook với cùng một Query Key sẽ chia sẻ chung một Promise đang bay trên mạng, chỉ phát ra đúng 1 HTTP network call duy nhất.
+  ```typescript
+  // Cả Header và Sidebar cùng gọi hook này, chỉ có 1 request thực sự được phát đi
+  export function useGymProfile() {
+    return useQuery({
+      queryKey: queryKeys.gyms.detail('current'),
+      queryFn: () => gymService.getCurrentProfile(),
+      staleTime: 5 * 60 * 1000, // Dữ liệu cấu hình coi là fresh trong 5 phút
+    })
+  }
+  ```
 
 ---
 

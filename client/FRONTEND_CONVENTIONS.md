@@ -1,15 +1,15 @@
 # Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (Enterprise Frontend Conventions Blueprint)
 
 > **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System Profile  
-> **Phạm vi kỹ thuật:** Frontend SPA (`client/`) — React 18.3, TypeScript 5.4, Vite 5.2, Tailwind CSS 3.4, TanStack Query 5.35, Zustand 4.5, Radix UI, Vitest 2.1  
+> **Phạm vi kỹ thuật:** Frontend SPA (`client/`) — React 18.3 & React 19 Ready, TypeScript 5.4, Vite 5.2, Tailwind CSS 3.4, TanStack Query 5.35, Zustand 4.5, Radix UI, Vitest 2.1  
 > **Cổng vào tài liệu chuyên sâu:** [Bản Đồ Tài Liệu & 4 Lộ Trình Đọc](./docs/README.md)  
-> **Cơ sở tham chiếu quốc tế:** [React.dev](https://react.dev), [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev Core Web Vitals](https://web.dev/vitals/), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807)  
-> **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
+> **Cơ sở tham chiếu quốc tế:** [React.dev](https://react.dev), [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev Core Web Vitals](https://web.dev/vitals/), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807), [Vercel React Best Practices](https://vercel.com)  
+> **Phiên bản:** 8.0 (Enterprise Quality Standard — 17 Spokes & Universal Decoupling)  
 > **Trạng thái:** Bắt buộc tuân thủ 100% đối với toàn bộ kỹ sư, AI Assistant và quy trình Code Review / CI Scan  
 
 > [!TIP]
 > 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  
-> Không cần đọc toàn bộ hàng ngàn dòng tài liệu ngay ngày đầu! Hãy tra cứu nhanh tại **[`client/docs/QUICK_REFERENCE.md`](./docs/QUICK_REFERENCE.md)** để nắm ngay 12 tiêu chí nghiệm thu PR, 4 công thức viết code chuẩn và ma trận 102 quy chuẩn cốt lõi.
+> Không cần đọc toàn bộ hàng ngàn dòng tài liệu ngay ngày đầu! Hãy tra cứu nhanh tại **[`client/docs/QUICK_REFERENCE.md`](./docs/QUICK_REFERENCE.md)** để nắm ngay 12 tiêu chí nghiệm thu PR, 4 công thức viết code chuẩn và ma trận 135+ quy chuẩn cốt lõi.
 
 ---
 
@@ -24,7 +24,7 @@
 7. [Cơ Chế Ngoại Lệ Có Cấu Trúc (Structured rogym-convention-exempt)](#7-cơ-chế-ngoại-lệ-có-cấu-trúc-structured-rogym-convention-exempt)
 8. [Hệ Thống Kiểm Toán Tự Động & Baseline Snapshot (Tooling Integration)](#8-hệ-thống-kiểm-toán-tự-động-baseline-snapshot-tooling-integration)
 9. [Checklist 12 Tiêu Chí PR Definition of Done (DoD)](#9-checklist-12-tiêu-chí-pr-definition-of-done-dod)
-10. [Bản Đồ 15 Chuyên Đề Chuyên Sâu Doanh Nghiệp](#10-bản-đồ-15-chuyên-đề-chuyên-sâu-doanh-nghiệp)
+10. [Bản Đồ 17 Chuyên Đề Chuyên Sâu Doanh Nghiệp](#10-bản-đồ-17-chuyên-đề-chuyên-sâu-doanh-nghiệp)
 11. [Chỉ Dẫn Dành Cho AI Assistant (LLM Pair-Programming Rules)](#11-chỉ-dẫn-dành-cho-ai-assistant-llm-pair-programming-rules)
 
 ---
@@ -312,32 +312,34 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 ---
 
-## 10. Bản Đồ 15 Chuyên Đề Chuyên Sâu Doanh Nghiệp
+## 10. Bản Đồ 17 Chuyên Đề Chuyên Sâu Doanh Nghiệp
 
-Để nghiên cứu sâu từng lĩnh vực, vui lòng truy cập trực tiếp vào 15 chuyên đề kỹ thuật phân bổ theo 4 nhóm chức năng:
+Để nghiên cứu sâu từng lĩnh vực, vui lòng truy cập trực tiếp vào 17 chuyên đề kỹ thuật phân bổ theo 4 nhóm chức năng:
 
 ### Nhóm 1: Kiến Trúc & Nền Tảng Cốt Lõi
 1. **Kiến Trúc & Co-location:** [`docs/01-architecture-and-structure.md`](./docs/01-architecture-and-structure.md) — Modular Monolith, Co-location, Rule of Three & Asset Pipeline.  
 2. **Quản Lý State 4 Lớp:** [`docs/02-state-management.md`](./docs/02-state-management.md) — 4 Lớp State, TanStack Query, Zustand, BroadcastChannel & Persistent Cache.  
 3. **19 Tiêu Chuẩn Coding Standards:** [`docs/03-coding-standards.md`](./docs/03-coding-standards.md) — TypeScript Strict, AbortController, UTC Discipline & Primitive Boundary.  
 4. **React Component Design Patterns:** [`docs/04-component-patterns.md`](./docs/04-component-patterns.md) — Compound Components, Headless UI, Portal Stacking & Error Boundary.  
+5. **Kiến Trúc Di Động Đa Nền Tảng & React Native:** [`docs/17-mobile-and-native-architecture.md`](./docs/17-mobile-and-native-architecture.md) — Universal Component Tree, LINE LIFF Bridge, Expo / React Native, Touch Target $\ge 44\text{px}$.  
 
 ### Nhóm 2: Giao Diện, Design System & Tương Tác
-5. **Biểu Mẫu Nghiệp Vụ & Form Architecture:** [`docs/05-forms-and-validation.md`](./docs/05-forms-and-validation.md) — Bộ ba Primitive, Wizard Form, Dynamic useFieldArray & Async Zod.  
-6. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) | [**Hướng Dẫn Styles & Tokens** (`src/styles/README.md`)](./src/styles/README.md) — Tokens trung tính 100% HEX, Dark Mode chống FOUC, Container Queries `@container`, Bảng tra cứu Semantic Tokens 1-1.  
-7. **Semantic Design System & Token Architecture:** [`docs/08-semantic-design-system.md`](./docs/08-semantic-design-system.md) — Trụ cột S1-S4, CVA Multi-axis, Storybook Catalog & SEM-* Rules.  
-8. **Tiêu Chuẩn Trợ Năng & WCAG 2.2 AA:** [`docs/09-accessibility.md`](./docs/09-accessibility.md) — W3C WAI-ARIA APG, WCAG 2.2 AA, Widget Navigation & Reduced Motion.  
+6. **Biểu Mẫu Nghiệp Vụ & Form Architecture:** [`docs/05-forms-and-validation.md`](./docs/05-forms-and-validation.md) — Bộ ba Primitive, Wizard Form, Dynamic useFieldArray & Async Zod.  
+7. **Hệ Thống Styling & 100% CSS HEX Tokens:** [`docs/06-styling-and-design-tokens.md`](./docs/06-styling-and-design-tokens.md) | [**Hướng Dẫn Styles & Tokens** (`src/styles/README.md`)](./src/styles/README.md) — Tokens trung tính 100% HEX, Dark Mode chống FOUC, Container Queries `@container`, Bảng tra cứu Semantic Tokens 1-1.  
+8. **Semantic Design System & Token Architecture:** [`docs/08-semantic-design-system.md`](./docs/08-semantic-design-system.md) — Trụ cột S1-S4, CVA Multi-axis, Storybook Catalog & SEM-* Rules.  
+9. **Tiêu Chuẩn Trợ Năng & WCAG 2.2 AA:** [`docs/09-accessibility.md`](./docs/09-accessibility.md) — W3C WAI-ARIA APG, WCAG 2.2 AA, Widget Navigation & Reduced Motion.  
+10. **Chuyển Cảnh View Transitions & Vi Chuyển Động:** [`docs/16-view-transitions-and-motion.md`](./docs/16-view-transitions-and-motion.md) — W3C Native View Transitions, FLIP Morphing, Kỷ luật ưu tiên chuyển động 4 tầng & Reduced Motion.  
 
 ### Nhóm 3: Vận Hành Doanh Nghiệp Thực Chiến
-9. **Bảo Mật Giao Diện & Quản Trị Phiên:** [`docs/10-frontend-security-and-auth.md`](./docs/10-frontend-security-and-auth.md) — OWASP Top 10, CSP, HttpOnly Cookie, Token Rotation & PII Masking.  
-10. **Kỹ Thuật Hiệu Năng & Web Vitals:** [`docs/11-performance-and-web-vitals.md`](./docs/11-performance-and-web-vitals.md) — Core Web Vitals, Bundle Budget, Code-splitting & Virtualization.  
-11. **Giám Sát, Viễn Đo & Ghi Nhật Ký:** [`docs/12-observability-and-telemetry.md`](./docs/12-observability-and-telemetry.md) — Sentry/Datadog, RUM Metrics, Trace Context & Privacy Scrubbing.  
-12. **Hợp Đồng API & Độ Bền Mạng:** [`docs/13-api-contracts-and-resilience.md`](./docs/13-api-contracts-and-resilience.md) — Contract Code-gen, RFC 7807 Errors, Exponential Backoff & MSW.  
-13. **Quốc Tế Hóa & Bản Địa Hóa:** [`docs/14-internationalization-and-localization.md`](./docs/14-internationalization-and-localization.md) — Zero Hardcoded String, i18next, Intl API & Logical RTL Layout.  
-14. **Kỹ Thuật Phát Hành & DevOps Frontend:** [`docs/15-release-engineering-and-devops.md`](./docs/15-release-engineering-and-devops.md) — Zod Env Schema, Docker Nginx SPA, Cache-Busting & Feature Flags.  
+11. **Bảo Mật Giao Diện & Quản Trị Phiên:** [`docs/10-frontend-security-and-auth.md`](./docs/10-frontend-security-and-auth.md) — OWASP Top 10, CSP, HttpOnly Cookie, Token Rotation & PII Masking.  
+12. **Kỹ Thuật Hiệu Năng & Web Vitals:** [`docs/11-performance-and-web-vitals.md`](./docs/11-performance-and-web-vitals.md) — Core Web Vitals, Bundle Budget, Code-splitting & Virtualization.  
+13. **Giám Sát, Viễn Đo & Ghi Nhật Ký:** [`docs/12-observability-and-telemetry.md`](./docs/12-observability-and-telemetry.md) — Sentry/Datadog, RUM Metrics, Trace Context & Privacy Scrubbing.  
+14. **Hợp Đồng API & Độ Bền Mạng:** [`docs/13-api-contracts-and-resilience.md`](./docs/13-api-contracts-and-resilience.md) — Contract Code-gen, RFC 7807 Errors, Exponential Backoff & MSW.  
+15. **Quốc Tế Hóa & Bản Địa Hóa:** [`docs/14-internationalization-and-localization.md`](./docs/14-internationalization-and-localization.md) — Zero Hardcoded String, i18next, Intl API & Logical RTL Layout.  
+16. **Kỹ Thuật Phát Hành & DevOps Frontend:** [`docs/15-release-engineering-and-devops.md`](./docs/15-release-engineering-and-devops.md) — Zod Env Schema, Docker Nginx SPA, Cache-Busting & Feature Flags.  
 
 ### Nhóm 4: Đảm Bảo Chất Lượng & Kiểm Thử
-15. **Kiểm Thử & Definition of Done:** [`docs/07-testing-and-quality-assurance.md`](./docs/07-testing-and-quality-assurance.md) — Kim tự tháp 4 tầng: Vitest, RTL, MSW, Playwright & Visual Regression.  
+17. **Kiểm Thử & Definition of Done:** [`docs/07-testing-and-quality-assurance.md`](./docs/07-testing-and-quality-assurance.md) — Kim tự tháp 4 tầng: Vitest, RTL, MSW, Playwright & Visual Regression.  
 
 *(Xem tổng quan sơ đồ và hướng dẫn đọc tại [`docs/README.md`](./docs/README.md)).*
 
@@ -356,3 +358,6 @@ Toàn bộ các mô hình AI (Claude, Gemini, Copilot) khi hỗ trợ lập trì
 8. **Tôn trọng cấu trúc co-location & giới hạn file <= 250 dòng**: Phân tách sub-components khi file phình to.
 9. **Cấm sinh code `dangerouslySetInnerHTML` thô**: Bắt buộc bọc qua `DOMPurify.sanitize(...)`.
 10. **Bắt buộc truyền `signal` vào các API call**: Luôn hỗ trợ cơ chế hủy request `AbortController`.
+11. **Dùng ternary `? : null` thay vì `&&`**: Tránh tuyệt đối rò rỉ `0` hoặc `NaN` ra giao diện (`STD-VCL-001`).
+12. **React 19 Ref as Prop & ForwardRef**: Trong React 19, `ref` là prop trực tiếp; các component mới không cần bọc `forwardRef` trừ khi duy trì tính tương thích ngược với React 18 (`STD-REF-001`).
+13. **Tuân thủ Vercel Best Practices & View Transitions**: Sử dụng `document.startViewTransition()` cho điều hướng màn hình và bọc toàn bộ animation trong `@media (prefers-reduced-motion: reduce)` (`MOTION-001..008`).
