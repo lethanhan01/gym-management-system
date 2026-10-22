@@ -1,6 +1,6 @@
-# Chuyên Đề 12: Giám Sát, Viễn Đo Trình Thấu Suốt & Ghi Nhật Ký (Observability, Telemetry & Logging)
+# Chuyên Đề 12: Giám Sát, Đo Lường Từ Xa (Telemetry) & Ghi Log (Observability, Telemetry & Logging)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Theo dõi sự cố tập trung (Sentry), Đo lường người dùng thực (RUM), Liên kết W3C Trace Context, Nhật ký có cấu trúc (Structured Logging), Làm sạch dữ liệu nhạy cảm (PII Scrubbing)  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [W3C Trace Context Specification](https://www.w3.org/TR/trace-context/), [Sentry Best Practices for React](https://docs.sentry.io/platforms/javascript/guides/react/), [OpenTelemetry JavaScript Client](https://opentelemetry.io/docs/languages/js/), [W3C Navigation Timing & Resource Timing](https://www.w3.org/TR/navigation-timing-2/), [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)  
@@ -13,13 +13,13 @@
 1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn OBS-001 đến OBS-008)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-obs-001-đến-obs-008)
-   - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Viễn Đo & Nhật Ký Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-viễn-đo--nhật-ký-doanh-nghiệp)
+   - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Giám Sát, Đo Lường Từ Xa & Ghi Log Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-giám-sát-đo-lường-từ-xa-ghi-log-doanh-nghiệp)
    - 3.2. [Bảng Phân Định Mức Độ Log (Log Severity Matrix)](#32-bảng-phân-định-mức-độ-log-log-severity-matrix)
    - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (Observability PR Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-observability-pr-review-gate)
 
@@ -29,13 +29,13 @@
 
 Trong môi trường vận hành phần mềm doanh nghiệp phân tán (Single Page Application kết nối Microservices API), sự cố người dùng gặp phải tại trình duyệt thường là "điểm mù" lớn nhất của đội ngũ kỹ thuật:
 - **Hiện tượng lỗi thầm lặng (Silent Failures):** Các ngoại lệ runtime, lỗi render component hoặc promise bị từ chối không có bộ lọc bắt lỗi sẽ làm trắng màn hình mà hoàn toàn không để lại dấu vết trên máy chủ, khiến kỹ sư không thể tái hiện hoặc sửa chữa.
-- **Mất liên kết vết lỗi (Trace Fragmentation):** Khi một request API bị thất bại hoặc chạy chậm, nếu Frontend không đính kèm mã định danh vết lỗi thống nhất (Correlation ID / Traceparent), đội ngũ Backend và DevOps sẽ mất hàng giờ tra cứu giữa hàng triệu bản ghi log để tìm ra nguyên nhân gốc rễ.
-- **Rủi ro rò rỉ thông tin nhạy cảm vào nhật ký viễn đo (PII Breach):** Vô tình ghi log chứa mật khẩu, mã PIN, mã JWT, số căn cước công dân hoặc số tài khoản ngân hàng lên các dịch vụ đám mây (Sentry, Datadog) vi phạm nghiêm trọng các tiêu chuẩn bảo mật dữ liệu (GDPR, ISO 27001).
+- **Mất liên kết vết thực thi (Trace Fragmentation):** Khi một request API bị thất bại hoặc chạy chậm, nếu Frontend không đính kèm mã định danh vết thực thi thống nhất (Correlation ID / Traceparent), đội ngũ Backend và DevOps sẽ mất hàng giờ tra cứu giữa hàng triệu bản ghi log để tìm ra nguyên nhân gốc rễ.
+- **Rủi ro rò rỉ thông tin nhạy cảm vào hệ thống ghi log và telemetry (PII Breach):** Vô tình ghi log chứa mật khẩu, mã PIN, mã JWT, số căn cước công dân hoặc số tài khoản ngân hàng lên các dịch vụ đám mây (Sentry, Datadog) vi phạm nghiêm trọng các tiêu chuẩn bảo mật dữ liệu (GDPR, ISO 27001).
 
 Hệ sinh thái tiêu chuẩn này được xây dựng trên các cơ sở tham chiếu chuẩn mực quốc tế:
 1. **W3C Trace Context Specification (REC):** Chuẩn hóa cấu trúc header `traceparent` (`version-trace_id-parent_id-trace_flags`) giúp theo dõi luồng giao dịch xuyên suốt từ trình duyệt tới máy chủ.
 2. **Sentry Best Practices for Modern React:** Các nguyên tắc thu thập ngoại lệ, lưu vết thao tác người dùng (Breadcrumbs) và cấu hình phân tầng môi trường.
-3. **OpenTelemetry (OTel) JavaScript Client Standard:** Chuẩn mở của Linux Foundation về thu thập viễn đo (Traces, Metrics, Logs) độc lập với nhà cung cấp đám mây.
+3. **OpenTelemetry (OTel) JavaScript Client Standard:** Chuẩn mở của Linux Foundation về thu thập dữ liệu quan sát (Traces, Metrics, Logs) độc lập với nhà cung cấp đám mây.
 4. **OWASP Logging & Privacy Cheat Sheet:** Nguyên tắc bắt buộc làm sạch dữ liệu định danh cá nhân (PII Redaction) ngay tại nguồn phát sinh log.
 
 ---
@@ -44,7 +44,7 @@ Hệ sinh thái tiêu chuẩn này được xây dựng trên các cơ sở tham
 
 Triết lý cốt lõi: **"Observable Yet Privacy-Safe — Giám sát thấu suốt toàn diện mọi ngóc ngách vận hành nhưng tuyệt đối không xâm phạm dữ liệu riêng tư của người dùng"**.
 
-Kiến trúc viễn đo và nhật ký được tổ chức theo **Mô Hình Xử Lý 3 Tầng**:
+Kiến trúc giám sát (observability), telemetry và ghi log được tổ chức theo **Mô Hình Xử Lý 3 Tầng**:
 1. **Tầng Thu Thập & Làm Giàu Ngữ Cảnh (Context Enrichment Layer):** Tự động đính kèm thông tin phiên làm việc an toàn (`userId`, `role`, `appVersion`, `route`), môi trường (`mode`), và mã vết W3C (`traceparent`).
 2. **Tầng Phòng Vệ & Lọc Dữ Liệu Riêng Tư (PII Scrubbing Gate):** 100% dữ liệu trước khi xuất ra console hoặc gửi qua mạng đều phải đi qua bộ lọc bóc tách thông tin nhạy cảm (Passwords, Tokens, CCCD, Thẻ tín dụng).
 3. **Tầng Điều Phối Đa Nguồn (Hybrid Multi-Tier Dispatcher):**
@@ -83,7 +83,7 @@ flowchart TD
 
 ## 3. Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn OBS-001 đến OBS-008)
 
-### 3.1. Bảng Tổng Hợp 8 Quy Chuẩn Viễn Đo & Nhật Ký Doanh Nghiệp
+### 3.1. Bảng Tổng Hợp 8 Quy Chuẩn Giám Sát, Đo Lường Từ Xa & Ghi Log Doanh Nghiệp
 
 | Mã Rule | Tên Quy Chuẩn & Phạm Vi | Mức Độ | Tiêu Chí Pass / Fail Kỹ Thuật | Anti-Pattern (Don't) | Best Practice (Do) | Tệp RoGym Đối Chiếu |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -92,16 +92,16 @@ flowchart TD
 | `OBS-003` | Cấu Hình Sentry Phân Cấp Môi Trường | `WARN` | **Pass:** Bật Sentry trên Staging/Production với sample rate hợp lý (Error: 100%, Performance: 10%); tắt hoặc giả lập trên localhost.<br/>**Fail:** Gửi rác log debug từ môi trường phát triển máy cá nhân lên dashboard production. | Dùng chung DSN và config không kiểm tra môi trường. | Khởi tạo Sentry có điều kiện: `enabled: import.meta.env.PROD`. | [`client/src/main.tsx`](../src/main.tsx) |
 | `OBS-004` | Lọc Bỏ Triệt Để PII Khỏi Telemetry Payload | `ERROR` | **Pass:** Mọi breadcrumbs, error message và network payload trước khi gửi tới Sentry phải qua bộ lọc `beforeSend` làm sạch PII.<br/>**Fail:** Gửi mật khẩu, số thẻ tín dụng, số CCCD hoặc token trong URL/body về Sentry. | Đính kèm `formValues` chứa password vào event log. | Cấu hình hàm sanitize loại bỏ các trường cấm: `password`, `token`, `idCard`, `cardNumber`. | [`client/src/lib/`](../src/lib/) |
 | `OBS-005` | Tiêu Chuẩn Custom Enterprise Logger | `WARN` | **Pass:** Toàn bộ việc ghi log nghiệp vụ phải gọi qua `EnterpriseLogger` (`debug`, `info`, `warn`, `error`) có timestamp và context.<br/>**Fail:** Sử dụng tùy tiện các lệnh `console.log()` rải rác trong mã nguồn sản phẩm. | `console.log("Member checked in:", id);` | `logger.info("Hội viên điểm danh", { memberId: id });` | [`client/src/lib/`](../src/lib/) |
-| `OBS-006` | Đo Lường Người Dùng Thực (RUM Metrics) | `WARN` | **Pass:** Thu thập các chỉ số Web Vitals thực tế và gửi về telemetry endpoint qua `navigator.sendBeacon`.<br/>**Fail:** Hoàn toàn mù mờ về thời gian tải trang và độ trễ thao tác của người dùng ngoài thực địa. | Không đo lường thời gian tương tác. | Thu thập $LCP, INP, CLS$ và gửi định kỳ về máy chủ viễn đo. | [`client/src/main.tsx`](../src/main.tsx) |
+| `OBS-006` | Đo Lường Người Dùng Thực (RUM Metrics) | `WARN` | **Pass:** Thu thập các chỉ số Web Vitals thực tế và gửi về telemetry endpoint qua `navigator.sendBeacon`.<br/>**Fail:** Hoàn toàn mù mờ về thời gian tải trang và độ trễ thao tác của người dùng ngoài thực địa. | Không đo lường thời gian tương tác. | Thu thập $LCP, INP, CLS$ và gửi định kỳ về máy chủ telemetry / phân tích. | [`client/src/main.tsx`](../src/main.tsx) |
 | `OBS-007` | Cấm Log Đối Tượng Non-serializable | `WARN` | **Pass:** Dữ liệu metadata truyền vào logger phải là Plain Objects (POJO) có thể chuyển đổi thành JSON an toàn.<br/>**Fail:** Log đối tượng chứa tham chiếu vòng (`window`, DOM element, React Fiber node) gây rò rỉ bộ nhớ. | `logger.error("Lỗi", { dom: event.target })` | `logger.error("Lỗi", { targetTag: (event.target as HTMLElement).tagName })` | [`client/src/`](../src/) |
 | `OBS-008` | Khử Bỏ Console Debug Trong Production Build | `ERROR` | **Pass:** Bản đóng gói Production phải tự động loại bỏ toàn bộ `console.debug`, `console.log` thông qua cấu hình build Vite/esbuild.<br/>**Fail:** Để lộ toàn bộ console log debug nội bộ trên trình duyệt của người dùng cuối. | Giữ nguyên các dòng `console.log` trên production. | Cấu hình Vite `esbuild: { drop: ['console', 'debugger'] }` khi `mode === 'production'`. | [`client/vite.config.ts`](../vite.config.ts) |
-| `OBS-009` / `OBS-VCL-001` | Viễn Đo RUM Qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | `WARN` | **Pass:** Tích hợp bộ thu thập viễn đo RUM không xâm lấn (`@vercel/analytics`, `@vercel/speed-insights/react`) để theo dõi Core Web Vitals ($LCP, INP, CLS$) và lượt tương tác theo thời gian thực mà không làm tăng bundle khởi động.<br/>**Fail:** Không có công cụ đo lường trải nghiệm thực địa ngoài môi trường giả lập DevTools. | Chỉ đo tốc độ trên máy dev cấu hình cao. | Nhúng `<SpeedInsights />` và `<Analytics />` cấp root với cờ kiểm tra cookie consent. | [`client/src/App.tsx`](../src/App.tsx) |
+| `OBS-009` / `OBS-VCL-001` | Thu Thập Telemetry RUM Qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | `WARN` | **Pass:** Tích hợp bộ thu thập telemetry RUM không xâm lấn (`@vercel/analytics`, `@vercel/speed-insights/react`) để theo dõi Core Web Vitals ($LCP, INP, CLS$) và lượt tương tác theo thời gian thực mà không làm tăng bundle khởi động.<br/>**Fail:** Không có công cụ đo lường trải nghiệm thực địa ngoài môi trường giả lập DevTools. | Chỉ đo tốc độ trên máy dev cấu hình cao. | Nhúng `<SpeedInsights />` và `<Analytics />` cấp root với cờ kiểm tra cookie consent. | [`client/src/App.tsx`](../src/App.tsx) |
 
 ---
 
 ### 3.2. Bảng Phân Định Mức Độ Log (Log Severity Matrix)
 
-Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho hệ thống giám sát, mọi sự kiện nhật ký phải tuân thủ nghiêm ngặt bảng phân loại cấp độ:
+Nhằm đảm bảo tính chuẩn mực và tránh gây quá tải (noise) cho hệ thống giám sát, mọi sự kiện nhật ký phải tuân thủ nghiêm ngặt bảng phân loại cấp độ:
 
 | Cấp Độ Log | Ý Nghĩa Kỹ Thuật | Hành Vi Môi Trường Dev | Hành Vi Môi Trường Production | Ví Dụ Điển Hình |
 | :---: | :--- | :--- | :--- | :--- |
@@ -131,7 +131,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
 
 <a id="obs-002"></a>
 #### `OBS-002`: Liên Kết W3C Trace Context Header (`traceparent`)
-- **Mục tiêu:** Thiết lập cầu nối viễn đo phân tán (Distributed Tracing) giữa giao diện người dùng và máy chủ backend.
+- **Mục tiêu:** Thiết lập liên kết phân tán (Distributed Tracing) giữa giao diện người dùng và máy chủ backend.
 - **Quy tắc thực thi:**
   - Định dạng header chuẩn W3C: `traceparent: 00-{trace_id}-{span_id}-{trace_flags}`.
   - Axios Request Interceptor tự động sinh mã `trace_id` (32 ký tự hex) cho mỗi phiên tác vụ của người dùng và `span_id` (16 ký tự hex) cho mỗi request gọi API cụ thể.
@@ -189,10 +189,10 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
   - Kiểm tra kết quả đóng gói trong CI để đảm bảo thư mục `dist/` không còn sót lại bất kỳ chuỗi `console.log` nào.
 
 <a id="obs-009"></a>
-#### `OBS-009` / `OBS-VCL-001`: Viễn Đo RUM Qua Vercel Analytics & Speed Insights (`[client-rum-telemetry]`)
+#### `OBS-009` / `OBS-VCL-001`: Thu Thập Telemetry RUM Qua Vercel Analytics & Speed Insights (`[client-rum-telemetry]`)
 - **Mục tiêu:** Giám sát trải nghiệm người dùng thực địa theo thời gian thực (RUM) với độ trễ cực thấp, tự động thu thập Core Web Vitals ($LCP, INP, CLS$) và phễu người dùng mà không cần duy trì hạ tầng APM phức tạp.
 - **Quy tắc thực thi:**
-  - Nhúng các components viễn đo cấp cao của Vercel tại root component (`App.tsx` hoặc Root Layout):
+  - Nhúng các component telemetry cấp cao của Vercel tại root component (`App.tsx` hoặc Root Layout):
     ```tsx
     import { Analytics } from '@vercel/analytics/react'
     import { SpeedInsights } from '@vercel/speed-insights/react'
@@ -216,7 +216,7 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 
@@ -224,8 +224,8 @@ Nhằm đảm bảo tính kỷ luật và tránh gây quá tải (noise) cho h�
 | :--- | :--- | :--- | :--- |
 | **Ghi Nhật Ký Nghiệp Vụ** | `console.log("User data:", user);` | `logger.info("Đăng nhập thành công", { userId: user.id });` | `console.log` không có timestamp, không phân cấp độ nghiêm trọng và không thể chuyển tiếp lên Sentry. |
 | **Bắt Lỗi Ngoại Lệ** | `catch (e) { /* nuốt lỗi im lặng */ }` | `catch (err) { logger.error("Lưu dữ liệu thất bại", err, { memberId }); }` | Nuốt lỗi làm mất khả năng phát hiện sự cố, hệ thống chết âm thầm không thể gỡ lỗi. |
-| **Liên Kết Vết Lỗi API** | Gửi request HTTP không mang header định danh. | Tự động sinh và đính kèm `traceparent: 00-4bf9...-01` trong Axios Interceptor. | Khi Backend gặp lỗi 500, không có cách nào đối chiếu vết lỗi từ client tới microservices backend. |
-| **Bảo Vệ Dữ Liệu Trong Log** | `logger.error("Auth error", { token: jwt, pass: rawPassword });` | Dữ liệu tự động đi qua bộ lọc `PIIScrubber` trước khi ghi log hoặc gửi viễn đo. | Để lộ mật khẩu và token trong log vi phạm nghiêm trọng luật an toàn thông tin và các chứng chỉ bảo mật. |
+| **Liên Kết Vết Thực Thi API** | Gửi request HTTP không mang header định danh. | Tự động sinh và đính kèm `traceparent: 00-4bf9...-01` trong Axios Interceptor. | Khi Backend gặp lỗi 500, không có cách nào đối chiếu vết thực thi từ client tới microservices backend. |
+| **Bảo Vệ Dữ Liệu Trong Log** | `logger.error("Auth error", { token: jwt, pass: rawPassword });` | Dữ liệu tự động đi qua bộ lọc `PIIScrubber` trước khi ghi log hoặc gửi telemetry. | Để lộ mật khẩu và token trong log vi phạm nghiêm trọng luật an toàn thông tin và các chứng chỉ bảo mật. |
 | **Log Đối Tượng Phức Tạp** | `logger.error("Render error", { component: this });` | `logger.error("Render error", { componentName: "MemberCard", id: this.props.id });` | Truyền đối tượng component chứa Fiber tree gây rò rỉ bộ nhớ nghiêm trọng và lỗi Circular JSON exception. |
 
 ---
@@ -489,9 +489,9 @@ describe('Unit Test: Observability & Telemetry Utilities', () => {
 
 ## 5. Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)
 
-Hệ thống viễn đo và nhật ký được kiểm soát qua các cổng kiểm toán tự động:
+Hệ thống giám sát và ghi log được kiểm soát qua các cổng kiểm toán tự động:
 
-### 5.1. Bảng Ánh Xạ Quy Chuẩn Viễn Đo Sang Công Cụ Phân Tích Tự Động
+### 5.1. Bảng Ánh Xạ Quy Chuẩn Giám Sát & Log Sang Công Cụ Phân Tích Tự Động
 
 | Mã Quy Chuẩn | Công Cụ Kiểm Soát Tự Động | Cấu Hình / Lệnh Thực Thi | Mức Độ Chặn Trong CI |
 | :---: | :--- | :--- | :---: |
@@ -525,7 +525,7 @@ Nhằm đảm bảo tính thực tiễn và không làm ách tắc luồng phát
 - **Tầng DoD 9.2A (Target Enterprise DoD):** Áp dụng bắt buộc 100% đối với các dự án mới khởi tạo từ Starter Template hoặc khi hoàn tất tích hợp Sentry SDK tập trung.
 - **Tầng DoD 9.2B (RoGym Transition DoD):** Áp dụng cho các Pull Request hiện hành trên RoGym theo nguyên tắc **Boy Scout Rule** (không viết thêm `console.log` bừa bãi, không nuốt lỗi ngoại lệ trong khối `catch`, không log mật khẩu/token).
 
-### Checklist 8 Tiêu Chí Nghiệm Thu Viễn Đo & Nhật Ký:
+### Checklist 8 Tiêu Chí Nghiệm Thu Giám Sát & Ghi Log:
 
 
 - [ ] **1. `OBS-001` (Centralized Error Capture):** Các thao tác bất đồng bộ nguy hiểm đều được bọc xử lý lỗi và chuyển tiếp tới `logger.error()`.

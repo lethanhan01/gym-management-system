@@ -1,6 +1,6 @@
 # Chuyên Đề 02: Quản Trị Trạng Thái Đa Tầng & Persistent Cache (State Management)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & Hồ Sơ Dự Án RoGym  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -23,7 +23,7 @@
 ## MỤC LỤC
 1. [Triết Lý Quản Lý Trạng Thái & Bối Cảnh Doanh Nghiệp](#1-triết-lý-quản-lý-trạng-thái-bối-cảnh-doanh-nghiệp)
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế)
-3. [TẦNG 1: Core Universal Spec — Mô Hình Phân Tầng State 4 Lớp](#3-tầng-1-core-universal-spec--mô-hình-phân-tầng-state-4-lớp)
+3. [TẦNG 1: Core Universal Spec — Mô Hình Phân Tầng State 4 Lớp](#3-tầng-1-core-universal-spec-mô-hình-phân-tầng-state-4-lớp)
    - [Bảng Ma Trận Phân Định Trách Nhiệm 4 Lớp](#bảng-ma-trận-phân-định-trách-nhiệm-4-lớp)
    - 3.1. [Đặc Tả Kỹ Thuật Từng Tầng](#31-đặc-tả-kỹ-thuật-từng-tầng)
      - [A. Lớp 1: Server State — TanStack Query v5 Cơ Chế Vận Hành](#a-lớp-1-server-state-tanstack-query-v5-cơ-chế-vận-hành)
@@ -36,10 +36,10 @@
    - 5.1. [Khắc phục giới hạn 5MB và rào cản Main Thread của LocalStorage](#51-khắc-phục-giới-hạn-5mb-và-rào-cản-main-thread-của-localstorage)
    - 5.2. [Bộ Chuyển Đổi idbStorage với idb-keyval](#52-bộ-chuyển-đổi-idbstorage-với-idb-keyval)
    - 5.3. [Cấu Hình Persister, Thời Gian Sống (gcTime) & Cache Buster](#53-cấu-hình-persister-thời-gian-sống-gctime-cache-buster)
-6. [TẦNG 1: Ma Trận Xử Lý Race Conditions & Cập Nhật Lạc Quan (Optimistic Updates)](#6-tầng-1-ma-trận-xử-lý-race-conditions--cập-nhật-lạc-quan-optimistic-updates)
+6. [TẦNG 1: Ma Trận Xử Lý Race Conditions & Cập Nhật Giao Diện Trước (Optimistic Updates)](#6-tầng-1-ma-trận-xử-lý-race-conditions-cập-nhật-giao-diện-trước-optimistic-updates)
    - 6.1. [Phân Tích Nguy Cơ Race Condition Khi Mạng Chậm hoặc Bấm Nhanh](#61-phân-tích-nguy-cơ-race-condition-khi-mạng-chậm-hoặc-bấm-nhanh)
    - 6.2. [Quy Trình 4 Bước Chuẩn TkDodo Với Snapshot Rollback](#62-quy-trình-4-bước-chuẩn-tkdodo-với-snapshot-rollback)
-   - 6.3. [Code Mẫu Chuẩn: Cập Nhật Lạc Quan Trạng Thái Khóa Buổi Tập](#63-code-mẫu-chuẩn-cập-nhật-lạc-quan-trạng-thái-khóa-buổi-tập)
+   - 6.3. [Code Mẫu Chuẩn: Cập Nhật Giao Diện Trước Trạng Thái Khóa Buổi Tập](#63-code-mẫu-chuẩn-cập-nhật-giao-diện-trước-trạng-thái-khóa-buổi-tập)
 7. [State Decision Tree (Cây Quyết Định Định Vị State Trong 30 Giây)](#7-state-decision-tree-cây-quyết-định-định-vị-state-trong-30-giây)
    - 7.1. [Sơ đồ ra quyết định trong 30 giây](#71-sơ-đồ-ra-quyết-định-trong-30-giây)
    - 7.2. [Bộ 6 câu hỏi vàng định vị State](#72-bộ-6-câu-hỏi-vàng-định-vị-state)
@@ -47,12 +47,12 @@
    - 8.1. [3 Anti-Patterns phổ biến của useEffect](#81-3-anti-patterns-phổ-biến-của-useeffect)
    - 8.2. [Quy tắc định lượng: Render trực tiếp vs useMemo](#82-quy-tắc-định-lượng-render-trực-tiếp-vs-usememo)
    - 8.3. [Kỹ thuật reset state tự nhiên bằng React Key](#83-kỹ-thuật-reset-state-tự-nhiên-bằng-react-key)
-9. [TẦNG 2: RoGym Implementation Profile — Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State](#9-tầng-2-rogym-implementation-profile--đặc-tả-triển-khai-chuyên-sâu-từng-lớp-state)
-   - 9.1. [Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains](#91-lớp-1-server-state-với-tanstack-query-v5--query-key-factory-10-domains)
-   - 9.2. [Lớp 2: Global Client State với Zustand & Atomic Selectors](#92-lớp-2-global-client-state-với-zustand--atomic-selectors)
+9. [TẦNG 2: RoGym Implementation Profile — Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State](#9-tầng-2-rogym-implementation-profile-đặc-tả-triển-khai-chuyên-sâu-từng-lớp-state)
+   - 9.1. [Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains](#91-lớp-1-server-state-với-tanstack-query-v5-query-key-factory-10-domains)
+   - 9.2. [Lớp 2: Global Client State với Zustand & Atomic Selectors](#92-lớp-2-global-client-state-với-zustand-atomic-selectors)
    - 9.3. [Lớp 3: URL State với useSearchParams](#93-lớp-3-url-state-với-usesearchparams)
    - 9.4. [Lớp 4: Local UI State với Primitive Boundaries](#94-lớp-4-local-ui-state-với-primitive-boundaries)
-10. [Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)](#10-case-study-thực-chiến-đa-tầng-chọn-thanh-toán-gói-tập-payment-flow)
+10. [Case Study Triển Khai Thực Tế: Chọn & Thanh Toán Gói Tập (Payment Flow)](#10-case-study-triển-khai-thực-tế-chọn-thanh-toán-gói-tập-payment-flow)
 11. [Phân Tích Đối Sánh: Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#11-phân-tích-đối-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 12. [Bảng Checklist Định Lượng 10 Tiêu Chuẩn State Management Trước Khi Mở PR](#12-bảng-checklist-định-lượng-10-tiêu-chuẩn-state-management-trước-khi-mở-pr)
 13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
@@ -66,7 +66,7 @@ Trong các ứng dụng React truyền thống, sai lầm phổ biến nhất c�
 - **Hiện tượng State Ma (Ghost State / Desynchronization):** Khi cùng một mẩu thông tin (ví dụ: số dư thẻ tập, danh sách gói hội viên) tồn tại ở 2-3 nơi khác nhau trong ứng dụng, một hành động cập nhật chỉ làm mới 1 nơi, các màn hình còn lại hiển thị dữ liệu sai lệch.
 - **Bùng nổ re-render không kiểm soát (Over-rendering Cascade):** Đăng ký component vào toàn bộ store thay vì dùng atomic selectors khiến mỗi thay đổi nhỏ ở header hay thông báo làm render lại toàn bộ trang bảng điều khiển.
 
-Để khắc phục triệt để các vấn đề trên, hệ thống xác định nguyên lý bất biến: **Tách biệt tuyệt đối quyền sở hữu dữ liệu (Data Ownership Separation)**. State phải thuộc về đúng tầng có thẩm quyền quản lý nó, với một nguồn chân lý duy nhất (Single Source of Truth).
+Để khắc phục triệt để các vấn đề trên, hệ thống xác định nguyên lý bất biến: **Tách biệt tuyệt đối quyền sở hữu dữ liệu (Data Ownership Separation)**. State phải thuộc về đúng tầng phụ trách quản lý nó, với một nguồn dữ liệu chuẩn duy nhất (Single Source of Truth - SSOT).
 
 ---
 
@@ -82,7 +82,7 @@ Bộ quy chuẩn quản lý trạng thái được xây dựng vững chắc tr�
    - Chiến lược lưu trữ bộ đệm ngoại tuyến an toàn bằng `createAsyncStoragePersister` với IndexedDB.
    - Quản lý đồng bộ vòng đời dữ liệu giữa Network, RAM Cache và Disk Storage.
 3. **[TkDodo - Mastering Mutations & Optimistic Updates](https://tkdodo.eu/blog/mastering-mutations-in-react-query#optimistic-updates):**
-   - Quy trình 4 bước chuẩn xử lý cập nhật lạc quan, snapshot state và rollback khi có lỗi mạng.
+   - Quy trình 4 bước chuẩn xử lý cập nhật giao diện trước (optimistic updates), snapshot state và rollback khi có lỗi mạng.
 4. **[MDN Web Docs - BroadcastChannel API](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel):**
    - Tiêu chuẩn giao tiếp một-nhiều (One-to-many communication) thời gian thực giữa các browsing contexts (Tabs, Windows, Iframes) cùng nguồn gốc.
 5. **[React.dev - You Might Not Need An Effect](https://react.dev/learn/you-might-not-need-an-effect):**
@@ -105,7 +105,7 @@ flowchart TD
         direction TB
         L1["<b>LỚP 1: SERVER STATE</b><br/>• Công nghệ: TanStack Query v5 | Query Key Factory<br/>• Bản chất: Bất đồng bộ, thuộc sở hữu Backend, lưu tạm dạng Cache"]
         L2["<b>LỚP 2: GLOBAL CLIENT STATE</b><br/>• Công nghệ: Zustand (authStore, subscriptionStore)<br/>• Bản chất: Đồng bộ, chia sẻ xuyên suốt toàn bộ Session ứng dụng"]
-        L3["<b>LỚP 3: URL STATE</b><br/>• Công nghệ: React Router useSearchParams / useParams<br/>• Bản chất: Nguồn chân lý cho View/Filters, hỗ trợ Deep-linking"]
+        L3["<b>LỚP 3: URL STATE</b><br/>• Công nghệ: React Router useSearchParams / useParams<br/>• Bản chất: Nguồn dữ liệu chuẩn (SSOT) cho View/Filters, hỗ trợ Deep-linking"]
         L4["<b>LỚP 4: LOCAL UI STATE</b><br/>• Công nghệ: React useState / useReducer<br/>• Bản chất: Cục bộ trong component, tự giải phóng khi unmount"]
 
         L1 --- L2 --- L3 --- L4
@@ -118,7 +118,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **Bản chất dữ liệu** | Dữ liệu nghiệp vụ từ Backend (Packages, Trainers, Classes, Bookings) | Trạng thái phiên làm việc của Client (Token, AuthUser, Preferences) | Tham số điều hướng, bộ lọc màn hình (Page, Search, Tab, Sort) | Trạng thái tương tác vi mô của giao diện (Modal open, Hover, Field focus) |
 | **Công nghệ chuẩn** | `TanStack Query v5` (`@tanstack/react-query`) | `Zustand` (`zustand`, `zustand/middleware`) | `react-router-dom` (`useSearchParams`, `useLocation`) | `useState`, `useReducer` của React |
-| **Nguồn chân lý** | Máy chủ (Database qua API REST) | Client Memory (kết hợp `localStorage` qua middleware `persist`) | Thanh địa chỉ URL trình duyệt (Browser Address Bar) | Vòng đời Component Fiber (React Tree) |
+| **Nguồn dữ liệu chuẩn (SSOT)** | Máy chủ (Database qua API REST) | Client Memory (kết hợp `localStorage` qua middleware `persist`) | Thanh địa chỉ URL trình duyệt (Browser Address Bar) | Vòng đời Component Fiber (React Tree) |
 | **Vòng đời (Lifecycle)** | Có thời gian hết hạn (`staleTime`), tự động làm mới khi stale/reconnect | Tồn tại suốt phiên làm việc, xóa sạch khi logout hoặc dọn dẹp session | Thay đổi theo lịch sử trình duyệt (History API, Back/Forward) | Tự động hủy khi component bị unmount khỏi DOM |
 | **Cách truy xuất** | Custom hooks: `useActivePackagesQuery()`, `useQuery()` | Hook có selector: `useAuthStore(s => s.user)` | Hook: `useSearchParams()`, `useParams()` | Hook cục bộ: `const [open, setOpen] = useState(false)` |
 | **Chiến lược xử lý lỗi** | Tự động retry (3 lần); Ném lỗi qua `throwOnError` lên Error Boundary hoặc render inline `<Alert>` | Khôi phục giá trị mặc định (`initialState`); Kích hoạt `clearAuth()` khi token hết hạn | Validate kiểu dữ liệu param; Tự động fallback về giá trị mặc định an toàn nếu URL bị sửa bậy | Inline form error message; Tự dọn sạch state khi đóng hộp thoại |
@@ -419,7 +419,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
 ---
 
-## 6. TẦNG 1: Ma Trận Xử Lý Race Conditions & Cập Nhật Lạc Quan (Optimistic Updates)
+## 6. TẦNG 1: Ma Trận Xử Lý Race Conditions & Cập Nhật Giao Diện Trước (Optimistic Updates)
 
 ### 6.1. Phân Tích Nguy Cơ Race Condition Khi Mạng Chậm hoặc Bấm Nhanh
 Khi người dùng thực hiện thao tác nhanh (ví dụ: bấm nút "Đặt lịch" liên tiếp, hoặc vừa bấm "Thích" vừa bấm "Bỏ thích"):
@@ -435,20 +435,20 @@ flowchart TD
     
     S2["<b>BƯỚC 2: CHỤP ẢNH SNAPSHOT DỮ LIỆU CŨ</b><br/>const previousData = queryClient.getQueryData(queryKey)<br/>Lưu vào mutation context để làm bảo hiểm"]
     
-    S3["<b>BƯỚC 3: CẬP NHẬT LẠC QUAN VÀO CACHE</b><br/>queryClient.setQueryData(queryKey, old => (...))<br/>UI phản hồi tức thì trong 16ms"]
+    S3["<b>BƯỚC 3: CẬP NHẬT GIAO DIỆN TRƯỚC VÀO CACHE</b><br/>queryClient.setQueryData(queryKey, old => (...))<br/>UI phản hồi tức thì trong 16ms"]
     
     S4{"API Thực Thi Phản Hồi?"}
     
     E1["<b>BƯỚC 4A: onError -> ROLLBACK HOÀN TÁC</b><br/>queryClient.setQueryData(queryKey, context.previousData)<br/>Hiện thông báo Toast báo lỗi cho người dùng"]
     
-    E2["<b>BƯỚC 4B: onSettled -> ĐỒNG BỘ CHÂN LÝ</b><br/>queryClient.invalidateQueries({ queryKey })<br/>Lấy dữ liệu chính xác 100% từ Database"]
+    E2["<b>BƯỚC 4B: onSettled -> ĐỒNG BỘ DỮ LIỆU CHUẨN (SSOT)</b><br/>queryClient.invalidateQueries({ queryKey })<br/>Lấy dữ liệu chính xác 100% từ Database"]
 
     S1 --> S2 --> S3 --> S4
     S4 -- "Thất bại (HTTP 500 / Timeout)" --> E1 --> E2
     S4 -- "Thành công (HTTP 200)" --> E2
 ```
 
-### 6.3. Code Mẫu Chuẩn: Cập Nhật Lạc Quan Trạng Thái Khóa Buổi Tập
+### 6.3. Code Mẫu Chuẩn: Cập Nhật Giao Diện Trước Trạng Thái Khóa Buổi Tập
 
 ```typescript
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -478,7 +478,7 @@ export function useOptimisticToggleSessionLock() {
       // Lưu trữ snapshot dữ liệu trước khi thay đổi
       const previousSession = queryClient.getQueryData(queryKey)
 
-      // Cập nhật lạc quan vào cache ngay lập tức
+      // Cập nhật giao diện trước (optimistic) vào cache ngay lập tức
       queryClient.setQueryData(queryKey, (old: any) => {
         if (!old) return old
         return {
@@ -811,7 +811,7 @@ const [member, packages] = await Promise.all([
 
 ---
 
-## 10. Case Study Thực Chiến Đa Tầng: Chọn & Thanh Toán Gói Tập (Payment Flow)
+## 10. Case Study Triển Khai Thực Tế: Chọn & Thanh Toán Gói Tập (Payment Flow)
 
 Dưới đây là một màn hình nghiệp vụ hoàn chỉnh minh họa sự phối hợp nhịp nhàng giữa cả 4 tầng trạng thái, tuân thủ 100% nguyên tắc Derived State và Tháp Ngữ Nghĩa:
 

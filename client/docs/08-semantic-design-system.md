@@ -1,6 +1,6 @@
 # Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa (Semantic Design System & Storybook Living Catalog)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | [`client/docs/07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -11,30 +11,30 @@
 > - [Open Props & W3C Design Tokens Community Group (DTCG)](https://design-tokens.github.io/community-group/format/)  
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
 > **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)  
-> **Vị trí tài liệu:** Nguồn Chân Lý Cao Nhất (Single Source of Truth - SSOT) cho toàn bộ kiến trúc Semantic Design của Frontend, bao quát trọn vẹn 4 trụ cột: **Trụ cột S1** (Semantic HTML), **Trụ cột S2** (Semantic Design Tokens), **Trụ cột S3** (Semantic Component Props), và **Trụ cột S4** (Semantic Accessibility), cùng hệ thống **Archetypes Bố Cục Doanh Nghiệp Mẫu** và **Living Catalog Storybook 8**.  
+> **Vị trí tài liệu:** Nguồn Dữ Liệu Chuẩn Cao Nhất (Single Source of Truth - SSOT) cho toàn bộ kiến trúc Semantic Design của Frontend, bao quát trọn vẹn 4 trụ cột: **Trụ cột S1** (Semantic HTML), **Trụ cột S2** (Semantic Design Tokens), **Trụ cột S3** (Semantic Component Props), và **Trụ cột S4** (Semantic Accessibility), cùng hệ thống **Archetypes Bố Cục Doanh Nghiệp Mẫu** và **Living Catalog Storybook 8**.  
 > **Mô hình phối hợp:** Đóng vai trò là **Hub trung tâm** trong mô hình Hub-and-Spoke. Các chuyên đề kỹ thuật khác (`03-coding-standards.md`, `04-component-patterns.md`, `05-forms-and-validation.md`, `06-styling-and-design-tokens.md`, `07-testing-and-quality-assurance.md`, `09-accessibility.md`) đều dẫn chiếu về tài liệu này.
 
 ---
 
 ## MỤC LỤC
-1. [Triết Lý Cốt Lõi & Mô Hình 2 Tầng Semantic Design System](#1-triết-lý-cốt-lõi--mô-hình-2-tầng-semantic-design-system)
+1. [Triết Lý Cốt Lõi & Mô Hình 2 Tầng Semantic Design System](#1-triết-lý-cốt-lõi-mô-hình-2-tầng-semantic-design-system)
    - [1.1. Presentational Design vs. Semantic-Driven Design](#11-presentational-design-vs-semantic-driven-design)
    - [1.2. Bốn Trụ Cột Semantic Cốt Lõi (S1 - S4)](#12-bốn-trụ-cột-semantic-cốt-lõi-s1---s4)
-2. [S1 – Semantic HTML & Primitives Boundary](#2-s1--semantic-html--primitives-boundary)
+2. [S1 – Semantic HTML & Primitives Boundary](#2-s1-semantic-html-primitives-boundary)
    - [2.1. Nguyên Tắc Ranh Giới Thẻ Thô (Primitive Boundary)](#21-nguyên-tắc-ranh-giới-thẻ-thô-primitive-boundary)
    - [2.2. Danh Mục Quy Chuẩn S1 (`SEM-HTML-001..003`)](#22-danh-mục-quy-chuẩn-s1-sem-html-001003)
    - [2.3. Bảng Ma Trận Ánh Xạ Toàn Diện 1-1: Native sang Primitives & Semantic Tags](#23-bảng-ma-trận-ánh-xạ-toàn-diện-1-1-native-sang-primitives-semantic-tags)
    - [2.4. Cú Pháp Chú Thích Ngoại Lệ Chuẩn Doanh Nghiệp (rogym-convention-exempt)](#24-cú-pháp-chú-thích-ngoại-lệ-chuẩn-doanh-nghiệp-rogym-convention-exempt)
-3. [S2 – Semantic Design Tokens & Theme Management](#3-s2--semantic-design-tokens--theme-management)
+3. [S2 – Semantic Design Tokens & Theme Management](#3-s2-semantic-design-tokens-theme-management)
    - [3.1. Kiến Trúc Token 2 Tầng Cốt Lõi (+ Lớp Tương Thích)](#31-kiến-trúc-token-2-tầng-cốt-lõi-lớp-tương-thích)
    - [3.2. Quy Ước Đặt Tên Token Semantic](#32-quy-ước-đặt-tên-token-semantic)
    - [3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)](#33-danh-mục-quy-chuẩn-s2-sem-token-001011)
-4. [S3 – Semantic Component Props & CVA Patterns](#4-s3--semantic-component-props--cva-patterns)
+4. [S3 – Semantic Component Props & CVA Patterns](#4-s3-semantic-component-props-cva-patterns)
    - [4.1. Hợp Đồng Enum Chung (`lib/variants.ts`)](#41-hợp-đồng-enum-chung-libvariantsts)
    - [4.2. Khuôn Mẫu CVA (`class-variance-authority`) Cho UI Primitives](#42-khuôn-mẫu-cva-class-variance-authority-cho-ui-primitives)
    - [4.3. Danh Mục Quy Chuẩn S3 (`SEM-PROPS-001..013`)](#43-danh-mục-quy-chuẩn-s3-sem-props-001013)
-5. [S4 – Semantic Accessibility (WCAG 2.1 AA)](#5-s4--semantic-accessibility-wcag-21-aa)
-   - [5.1. Tóm Tắt 13 Tiêu Chuẩn Trợ Năng S4 (`SEM-A11Y-001..013`)](#51-tóm-tắt-13-tiêu-chuẩn-trợ-năng-s4-sem-a11y-001013)
+5. [S4 – Semantic Accessibility (WCAG 2.1 AA)](#5-s4-semantic-accessibility-wcag-21-aa)
+   - [5.1. Tóm Tắt 13 Tiêu Chuẩn Tiếp Cận (A11y) S4 (`SEM-A11Y-001..013`)](#51-tóm-tắt-13-tiêu-chuẩn-tiếp-cận-a11y-s4-sem-a11y-001013)
 6. [Trừu Tượng Hóa Các Archetype Giao Diện Doanh Nghiệp Mẫu (Enterprise Layout Archetypes)](#6-trừu-tượng-hóa-các-archetype-giao-diện-doanh-nghiệp-mẫu-enterprise-layout-archetypes)
    - [6.1. Archetype 1: Executive Dashboard Grid (Bố Cục Bảng Điều Khiển Tổng Quan)](#61-archetype-1-executive-dashboard-grid-bố-cục-bảng-điều-khiển-tổng-quan)
    - [6.2. Archetype 2: Master-Detail Split Flow (Bố Cục Tách 2 Vùng Danh Sách & Chi Tiết)](#62-archetype-2-master-detail-split-flow-bố-cục-tách-2-vùng-danh-sách-chi-tiết)
@@ -42,9 +42,9 @@
 7. [Quy Chuẩn Xuất Bản Storybook 8 Làm Living Design System Catalog](#7-quy-chuẩn-xuất-bản-storybook-8-làm-living-design-system-catalog)
    - [7.1. Cấu Trúc Thư Mục `.storybook/` & Cấu Hình Type-Safe](#71-cấu-trúc-thư-mục-storybook-cấu-hình-type-safe)
    - [7.2. Chuẩn Viết Story CSF 3.0 (`*.stories.tsx`)](#72-chuẩn-viết-story-csf-30-storiestsx)
-   - [7.3. Tích Hợp Addon Kiểm Tra Trợ Năng Tự Động (`@storybook/addon-a11y`)](#73-tích-hợp-addon-kiểm-tra-trợ-năng-tự-động-storybookaddon-a11y)
+   - [7.3. Tích Hợp Addon Kiểm Tra Khả Năng Tiếp Cận Tự Động (`@storybook/addon-a11y`)](#73-tích-hợp-addon-kiểm-tra-khả-năng-tiếp-cận-tự-động-storybookaddon-a11y)
    - [7.4. Theme Switcher Decorator Đồng Bộ Hai Tầng Tokens](#74-theme-switcher-decorator-đồng-bộ-hai-tầng-tokens)
-8. [S5 – Quản Trị & Vòng Đời Quy Tắc (Governance)](#8-s5--quản-trị--vòng-đời-quy-tắc-governance)
+8. [S5 – Quản Trị & Vòng Đời Quy Tắc (Governance)](#8-s5-quản-trị-vòng-đời-quy-tắc-governance)
    - [8.1. Vòng Đời Quy Tắc (State Machine)](#81-vòng-đời-quy-tắc-state-machine)
    - [8.2. Danh Mục Quy Chuẩn S5 (`SEM-GOV-001..003`)](#82-danh-mục-quy-chuẩn-s5-sem-gov-001003)
 9. [Bảng Tổng Hợp Ma Trận Tra Cứu Toàn Diện Quy Chuẩn (`SEM-*`)](#9-bảng-tổng-hợp-ma-trận-tra-cứu-toàn-diện-quy-chuẩn-sem-)
@@ -66,7 +66,7 @@ Ngược lại, **Semantic-Driven Design** ưu tiên *ý nghĩa, vai trò, và m
 - Phần tử DOM thể hiện đúng vai trò ngữ nghĩa (`button`, `nav`, `main`, `h1..h6`).
 - Màu sắc được trừu tượng hóa theo vai trò (`surface-card`, `status-danger-fg`, `action-primary`).
 - Props component mô tả ý định nghiệp vụ (`tone="danger"`, `emphasis="solid"`, `size="md"`).
-- Trợ năng được tích hợp tự nhiên thông qua vai trò và độ tương phản định lượng (WCAG 2.1 AA).
+- Khả năng tiếp cận (Accessibility / A11y) được tích hợp tự nhiên thông qua vai trò và độ tương phản định lượng (WCAG 2.1 AA).
 
 ### 1.2. Bốn Trụ Cột Semantic Cốt Lõi (S1 - S4)
 
@@ -75,7 +75,7 @@ flowchart TD
 
     subgraph Pillars ["4 TRỤ CỘT SEMANTIC CỐT LÕI"]
         S1["<b>S1: Semantic HTML</b><br/>Thẻ đúng vai trò DOM • Cấm raw interactive ngoài UI/"]
-        S2["<b>S2: Semantic Tokens</b><br/>--color-action-primary • Kỷ luật 100% HEX • Dual-theme"]
+        S2["<b>S2: Semantic Tokens</b><br/>--color-action-primary • Tiêu chuẩn 100% HEX • Dual-theme"]
         S3["<b>S3: Semantic Props</b><br/>CVA tone, emphasis, size • Cấm color prop"]
         S4["<b>S4: Semantic Accessibility</b><br/>WCAG 2.1 AA • Touch &ge; 44px • vitest-axe"]
     end
@@ -93,7 +93,7 @@ flowchart TD
 ```
 
 - **Mô hình 2 Tầng (2-Tier Decoupling):**
-  - **Tầng 1 (Core Universal Specification):** Chuẩn hóa kiến trúc 4 trụ cột S1-S4 trung tính, 3 Archetypes layout phổ quát cho ứng dụng SaaS/ERP, và quy chuẩn Storybook 8 Living Catalog áp dụng được cho mọi doanh nghiệp.
+  - **Tầng 1 (Core Universal Specification):** Chuẩn hóa kiến trúc 4 trụ cột S1-S4 trung tính, 3 Archetypes layout chuẩn hóa cho ứng dụng SaaS/ERP, và quy chuẩn Storybook 8 Living Catalog áp dụng được cho mọi doanh nghiệp.
   - **Tầng 2 (Project Implementation Profile - RoGym Case Study):** Hiện thực hóa bằng thư viện UI Primitives (`Button`, `Card`, `Badge`, `Modal`), CSS stylesheets (`tokens/primitive.css`, `tokens/semantic.css`) và 43 mã quy chuẩn `SEM-*` đang vận hành trong dự án RoGym.
 
 ---
@@ -132,7 +132,7 @@ Toàn bộ các thẻ HTML tương tác (`<button>`, `<a>`, `<form>`, `<input>`,
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`SEMANTIC_CLICK`)
 - **Mô tả:** Khi một thẻ non-interactive (`<div>`, `<span>`, `<li>`) có thuộc tính `onClick`, bắt buộc phải có thuộc tính `role="button"` (hoặc role phù hợp) và hỗ trợ phím `onKeyDown`.
-- **Lý do:** Người dùng bàn phím hoặc công nghệ trợ năng không thể kích hoạt click trên thẻ thường nếu không có role tương ứng.
+- **Lý do:** Người dùng bàn phím hoặc công nghệ hỗ trợ (Assistive Technologies) không thể kích hoạt click trên thẻ thường nếu không có role tương ứng.
 - **Ví dụ:**
   - ❌ *Vi phạm:* `<div onClick={toggleOpen}>Mở rộng</div>`
   - ✅ *Chuẩn:* `<div role="button" tabIndex={0} onClick={toggleOpen} onKeyDown={handleKeyDown}>Mở rộng</div>` (Khuyến nghị tốt nhất: dùng primitive `<Button variant="ghost">`).
@@ -246,7 +246,7 @@ Mọi token ngữ nghĩa tuân theo định dạng:
 ### 3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)
 
 <a id="sem-token-001"></a>
-#### `SEM-TOKEN-001` Kỷ Luật 100% HEX Cho Lớp Primitive
+#### `SEM-TOKEN-001` Quy Chuẩn 100% HEX Cho Lớp Primitive
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `ERROR` (`HEX_COLOR_ONLY_IN_CSS`)
 - **Mô tả:** Mọi khai báo giá trị màu trong `tokens/primitive.css` bắt buộc phải sử dụng mã HEX 6 hoặc 8 ký tự. Lớp `semantic.css` được phép sử dụng `color-mix()` hoặc `var()`. Cấm `rgb()`, `hsl()`, hoặc mã HEX viết tắt 3 ký tự.
@@ -301,13 +301,13 @@ Mọi token ngữ nghĩa tuân theo định dạng:
 - **Mô tả:** Cấm sử dụng các class gắn tiền tố `dark:` để đảo màu thủ công trong TSX (vd: `text-black dark:text-white`).
 
 <a id="sem-token-010"></a>
-#### `SEM-TOKEN-010` Kỷ Luật Thang Z-Index 5 Tầng Chuẩn
+#### `SEM-TOKEN-010` Quy Chuẩn Thang Z-Index 5 Tầng Chuẩn
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_Z_INDEX`)
 - **Mô tả:** Bắt buộc sử dụng đúng thang 5 tầng chuẩn: `z-0` (Base), `z-10` (Sticky), `z-20` (Dropdown/Popover), `z-50` (Modal/Dialog), `z-100` (Toast Notification).
 
 <a id="sem-token-011"></a>
-#### `SEM-TOKEN-011` Kỷ Luật Spacing & Kích Thước Bội Số 4px
+#### `SEM-TOKEN-011` Quy Chuẩn Spacing & Kích Thước Bội Số 4px
 - **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
 - **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_DIMENSIONS`)
 - **Mô tả:** Cấm các class arbitrary pixel dimensions (`w-[320px]`, `h-[45px]`, `p-[15px]`). Bắt buộc sử dụng thang đo chuẩn của Tailwind (`p-1`, `p-2`, `p-3`, `p-4`, `p-6`, `gap-4`...).
@@ -381,20 +381,20 @@ export const badgeVariants = cva(
 
 ## 5. S4 – Semantic Accessibility (WCAG 2.1 AA)
 
-### 5.1. Tóm Tắt 13 Tiêu Chuẩn Trợ Năng S4 (`SEM-A11Y-001..013`)
+### 5.1. Tóm Tắt 13 Tiêu Chuẩn Tiếp Cận (A11y) S4 (`SEM-A11Y-001..013`)
 
 | Mã Quy Chuẩn | Tên Tiêu Chuẩn | Yêu Cầu Kỹ Thuật Định Lượng |
 | :--- | :--- | :--- |
 | `SEM-A11Y-001` | Cấu Trúc Landmark & Skip-link | Duy nhất 1 thẻ `<main id="main-content">` và liên kết ẩn `skip-link` đầu trang. |
 | `SEM-A11Y-002` | Thứ Tự Cấp Bậc Heading | Duy nhất 1 thẻ `<h1>` trên trang, các heading tăng tuần tự không nhảy cóc (`h1` $\rightarrow$ `h2` $\rightarrow$ `h3`). |
-| `SEM-A11Y-003` | Liên Kết Trợ Năng Biểu Mẫu | Mọi input phải nối với label, hint và error qua `FormField` (`aria-describedby`, `aria-invalid`). |
-| `SEM-A11Y-004` | Nhãn Nút Bấm Icon-Only | Nút chỉ chứa icon bắt buộc có `aria-label` hoặc thẻ ẩn trợ năng `sr-only`. |
+| `SEM-A11Y-003` | Liên Kết Tiếp Cận (A11y) Biểu Mẫu | Mọi input phải nối với label, hint và error qua `FormField` (`aria-describedby`, `aria-invalid`). |
+| `SEM-A11Y-004` | Nhãn Nút Bấm Icon-Only | Nút chỉ chứa icon bắt buộc có `aria-label` hoặc thẻ ẩn tiếp cận `sr-only`. |
 | `SEM-A11Y-005` | Thuộc Tính Alt Cho Thẻ Ảnh | Mọi thẻ `<img>` bắt buộc có `alt` mô tả (hoặc `alt=""` nếu trang trí). |
 | `SEM-A11Y-006` | Bảo Toàn Tiêu Điểm Visible | Cấm xóa viền focus bằng `outline-none` mà không có trạng thái `focus-visible:` thay thế. |
 | `SEM-A11Y-007` | Nhãn Bắt Buộc Cho Control Độc Lập | Input/Select độc lập ngoài FormField bắt buộc có `aria-label` hoặc `aria-labelledby`. |
 | `SEM-A11Y-008` | Hỗ Trợ Prefers Reduced Motion | Toàn bộ animation phải tôn trọng thiết lập giảm chuyển động của hệ điều hành. |
 | `SEM-A11Y-009` | Kích Thước Vùng Chạm $\ge 44\text{px}$ | Nút bấm, tab, icon tương tác trên Mobile và LINE LIFF có kích thước tối thiểu $44 \times 44\text{px}$. |
-| `SEM-A11Y-010` | Kỷ Luật Tương Phản WCAG AA | Tương phản màu chữ/nền $\ge 4.5:1$ (chữ thường) và $\ge 3.0:1$ (chữ lớn/UI) trên cả Dark & Light. |
+| `SEM-A11Y-010` | Quy Chuẩn Tương Phản WCAG AA | Tương phản màu chữ/nền $\ge 4.5:1$ (chữ thường) và $\ge 3.0:1$ (chữ lớn/UI) trên cả Dark & Light. |
 | `SEM-A11Y-011` | Chỉ Báo Không Dựa Duy Nhất Vào Màu | Trạng thái luôn đi kèm icon hoặc chữ diễn giải rõ ràng, hỗ trợ người mù màu. |
 | `SEM-A11Y-012` | Bẫy Tiêu Điểm Hộp Thoại (Modal/Sheet) | Focus bị bẫy trong modal, bấm `Escape` đóng ngay, trả lại focus sau khi đóng. |
 | `SEM-A11Y-013` | Thuộc Tính Ngôn Ngữ `<html lang>` | Thẻ `<html>` đồng bộ chính xác theo ngôn ngữ lựa chọn của i18n (`vi` hoặc `en`). |
@@ -663,7 +663,7 @@ export const LoadingState: Story = {
 }
 ```
 
-### 7.3. Tích Hợp Addon Kiểm Tra Trợ Năng Tự Động (`@storybook/addon-a11y`)
+### 7.3. Tích Hợp Addon Kiểm Tra Khả Năng Tiếp Cận Tự Động (`@storybook/addon-a11y`)
 
 Khi hiển thị component trong Storybook, tab **Accessibility** sẽ tự động kích hoạt engine axe-core để kiểm tra:
 - Tỷ lệ tương phản màu sắc chữ và nền theo WCAG AA.
@@ -736,7 +736,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 - **Mô tả:** 100% ID `SEM-*` trong tài liệu phải là duy nhất. Mọi liên kết nội bộ phải hợp lệ và sơ đồ Mermaid phải có cú pháp chuẩn.
 
 <a id="sem-gov-003"></a>
-#### `SEM-GOV-003` Kỷ Luật Không Hồi Quy Baseline (No Regression)
+#### `SEM-GOV-003` Quy Tắc Không Hồi Quy Baseline (No Regression)
 - **Trạng thái:** `Enforced`
 - **Mức độ kiểm toán:** `npm run audit:strict`
 - **Mô tả:** Mọi lần chạy kiểm toán không được phép vượt quá số lượng vi phạm đã ghi nhận trong baseline snapshot của phase đó.
@@ -782,7 +782,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-A11Y-010` | Tương phản WCAG AA (Alias [`A11Y-001`](./09-accessibility.md#a11y-001)) | S4 | `npm run audit:contrast` | Planned | Phase 2 |
 | `SEM-A11Y-011` | Non-color indicator (Alias [`A11Y-011`](./09-accessibility.md#a11y-011)) | S4 | Component tests | Planned | Phase 7 |
 | `SEM-A11Y-012` | Dialog focus trap & Escape (Alias [`A11Y-008`](./09-accessibility.md#a11y-008)) | S4 | `vitest-axe` | Planned | Phase 7 |
-| `SEM-A11Y-013` | Đồng bộ `<html lang>` (Trợ năng quốc tế hóa) | S4 | i18n tests | Planned | Phase 7 |
+| `SEM-A11Y-013` | Đồng bộ `<html lang>` (Khả năng tiếp cận quốc tế hóa) | S4 | i18n tests | Planned | Phase 7 |
 | <a id="sem-gov-001"></a>`SEM-GOV-001` | Ngoại lệ có hạn `until` | S5 | `EXEMPTION_EXPIRED` | Planned | Phase 2 |
 | <a id="sem-gov-002"></a>`SEM-GOV-002` | Toàn vẹn hệ tài liệu | S5 | `verify-docs-integrity.mjs` | **Enforced** | Phase 1 |
 | <a id="sem-gov-003"></a>`SEM-GOV-003` | Ratchet baseline không tăng | S5 | `audit:strict` | **Enforced** | Phase 0 |
@@ -791,7 +791,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-ARCH-003` | Cấm TypeScript any (SSOT: [`STD-TS-001`](./03-coding-standards.md#std-ts-001)) | S5 | `NO_TS_ANY` | Audited | Phase 2 |
 | `SEM-SEC-001` | Cấm dangerouslySetInnerHTML (SSOT: [`SEC-001`](./10-frontend-security-and-auth.md#sec-001)) | S5 | `NO_DANGEROUS_HTML` | **Enforced** | Phase 0 |
 | `SEM-SEC-002` | rel="noopener noreferrer" cho _blank (SSOT: [`SEC-007`](./10-frontend-security-and-auth.md#sec-007)) | S5 | `NO_UNSAFE_TARGET_BLANK` | **Enforced** | Phase 0 |
-| `SEM-SEC-003` | Cấm hardcode API URL trong JSX (SSOT: [`02-state-management.md §13`](./02-state-management.md#13-ánh-xạ-tooling-kiểm-toán-ci--static-rules)) | S5 | `NO_HARDCODED_API_URL` | Audited | Phase 2 |
+| `SEM-SEC-003` | Cấm hardcode API URL trong JSX (SSOT: [`02-state-management.md §13`](./02-state-management.md#13-ánh-xạ-tooling-kiểm-toán-ci-static-rules)) | S5 | `NO_HARDCODED_API_URL` | Audited | Phase 2 |
 | `SEM-STATE-001` | Cấm gọi API trong useEffect (SSOT: [`02-state-management.md §8.1`](./02-state-management.md#81-3-anti-patterns-phổ-biến-của-useeffect)) | S5 | `NO_EFFECT_FETCH` | Audited | Phase 2 |
 
 ---
@@ -803,11 +803,11 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | **Nút Bấm Chính (CTA)** | `<button className="bg-[#06c384] text-[#00492f] p-[12px] rounded-[10px]">Đăng Ký</button>` | `<Button tone="accent" emphasis="solid" size="md">Đăng Ký</Button>` | Bảo đảm đầy đủ trạng thái focus-visible, keyboard access và token hóa. |
 | **Badge Trạng Thái** | `<span className="bg-red-500 text-white rounded px-2">Hết hạn</span>` | `<Badge tone="danger" emphasis="subtle">Hết hạn</Badge>` | Tách biệt hoàn toàn mã màu thô, hỗ trợ tự động đổi theme Dark/Light. |
 | **Thẻ Card Bề Mặt** | `<div className="bg-[#0f1c16] border border-white/10 p-[20px] rounded-xl">...</div>` | `<Card variant="default" padding="md">...</Card>` | Loại bỏ class hardcode, sử dụng UI primitive với padding bội số 4px. |
-| **Nút Icon Trợ Năng** | `<button onClick={handleClose}><XIcon /></button>` | `<Button variant="ghost" size="compact" aria-label="Đóng hộp thoại" onClick={handleClose}><Icon icon={X} /></Button>` | Bảo vệ người khiếm thị dùng Screen Reader không bị đọc nút rác không tên. |
+| **Nút Icon Tiếp Cận (A11y)** | `<button onClick={handleClose}><XIcon /></button>` | `<Button variant="ghost" size="compact" aria-label="Đóng hộp thoại" onClick={handleClose}><Icon icon={X} /></Button>` | Bảo vệ người khiếm thị dùng Screen Reader không bị đọc nút rác không tên. |
 | **Đổi Màu Sáng/Tối** | `<div className="bg-black text-white dark:bg-white dark:text-black">...</div>` | `<div className="bg-surface-base text-surface-card-fg">...</div>` | Màu sắc tự động chuyển đổi qua CSS variables, cấm lạm dụng `dark:`. |
 | **Biểu Mẫu Nhập Liệu** | `<input placeholder="Họ tên" className="border-none outline-none" />` | `<FormField label="Họ tên" error={errors.name}><Input id="name" aria-invalid={!!errors.name} /></FormField>` | Đảm bảo liên kết nhãn tiếp cận `htmlFor` và thông báo lỗi qua ARIA. |
 | **Render Danh Sách** | `{items.length && items.map((item, idx) => <div key={idx}>{item.name}</div>)}` | `{items.length > 0 ? items.map((item) => <div key={item.id}>{item.name}</div>) : null}` | Ngăn chặn rò rỉ ký tự số "0" lên UI và đảm bảo reconciliation hiệu năng cao. |
-| **Bố Cục Bảng Điều Khiển** | Tự viết các thẻ `<div>` lồng nhau không có landmark | Sử dụng `ExecutiveDashboardShell` chuẩn ngữ nghĩa HTML5 (`<main>`, `<header>`, `<section>`, `<aside>`) | Giúp trình duyệt và thiết bị trợ năng định hướng cấu trúc trang trực quan. |
+| **Bố Cục Bảng Điều Khiển** | Tự viết các thẻ `<div>` lồng nhau không có landmark | Sử dụng `ExecutiveDashboardShell` chuẩn ngữ nghĩa HTML5 (`<main>`, `<header>`, `<section>`, `<aside>`) | Giúp trình duyệt và thiết bị hỗ trợ (Assistive Technologies) định hướng cấu trúc trang trực quan. |
 | **Tài Liệu UI Component** | Chụp ảnh tĩnh gửi qua Slack/Figma hoặc viết README rời rạc | Xuất bản Storybook 8 Living Catalog CSF 3.0 với Autodocs và Addon a11y | PM và Designer có thể kiểm tra trực tiếp tương tác thực tế và độ tương phản. |
 
 ---

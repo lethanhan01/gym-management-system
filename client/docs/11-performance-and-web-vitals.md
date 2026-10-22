@@ -1,6 +1,6 @@
 # Chuyên Đề 11: Kỹ Thuật Hiệu Năng & Web Vitals (Web Performance & Core Web Vitals)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Tối ưu hóa hiệu năng Runtime & Build-time, Đo lường Core Web Vitals ($LCP, INP, CLS$), Ngân sách Bundle Budget, Ảo hóa Danh sách Lớn (Virtualization), Tối ưu hóa Vòng đời Render  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [Google Web Vitals](https://web.dev/vitals/), [Web.dev Fast Load Times](https://web.dev/fast/), [TanStack Virtual](https://tanstack.com/virtual), [W3C Navigation Timing & Resource Timing](https://www.w3.org/TR/navigation-timing-2/), [Vite Production Build Optimization](https://vitejs.dev/guide/build.html)  
@@ -14,11 +14,12 @@
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn PERF-001 đến PERF-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-perf-001-đến-perf-010)
    - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Hiệu Năng Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-hiệu-năng-doanh-nghiệp)
-   - 3.2. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+   - 3.2. [Bảng Định Lượng Ngưỡng Chi Tiết Bộ Ba Chỉ Số Core Web Vitals (Google Standard)](#32-bảng-định-lượng-ngưỡng-chi-tiết-bộ-ba-chỉ-số-core-web-vitals-google-standard)
+   - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (Performance PR Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-performance-pr-review-gate)
 
@@ -31,7 +32,7 @@ Trong môi trường doanh nghiệp hiện đại (B2B SaaS, ERP, Quản lý V�
 - **Rủi ro cạn kiệt tài nguyên (Browser Freezing):** Khi render danh sách hàng nghìn dòng dữ liệu (nhật ký ra vào, lịch sử giao dịch) mà không ảo hóa DOM, trình duyệt sẽ bị nghẽn luồng xử lý chính (Main Thread), dẫn đến hiện tượng treo cứng giao diện hoặc crash tab.
 - **Rào cản mạng di động (Field Reality):** Nhân viên hoặc hội viên thường sử dụng mạng di động (4G/3G chập chờn) tại quầy lễ tân hoặc phòng tập; gói tải (Bundle Size) quá nặng sẽ khiến trang tải chậm trên 5 giây.
 
-Hệ thống tiêu chuẩn hiệu năng này dựa trên các cơ sở tham chiếu quốc tế có thẩm quyền cao nhất:
+Hệ thống tiêu chuẩn hiệu năng này dựa trên các cơ sở tham chiếu quốc tế uy tín và phổ biến hàng đầu thế giới:
 1. **Google Web Vitals Specification:** Khung đo lường chuẩn mực toàn cầu với bộ ba chỉ số $LCP$ (Largest Contentful Paint), $INP$ (Interaction to Next Paint — thay thế cho FID từ 2024), và $CLS$ (Cumulative Layout Shift).
 2. **Web.dev Fast Load Times & Critical Rendering Path:** Hướng dẫn tối ưu hóa quy trình từ lúc nhận byte HTML đầu tiên đến khi hoàn thành Render Tree.
 3. **TanStack Virtual Architecture:** Chuẩn mực quốc tế về kỹ thuật ảo hóa DOM không phụ thuộc framework (Headless Virtualization), bảo toàn số lượng phần tử DOM luôn ở mức tối thiểu bất kể kích thước mảng dữ liệu.
@@ -43,7 +44,7 @@ Hệ thống tiêu chuẩn hiệu năng này dựa trên các cơ sở tham chi�
 
 Triết lý cốt lõi: **"Render on Demand & Budget First — Chỉ tải những gì cần thiết cho màn hình hiện tại và chỉ render những gì thực sự nằm trong tầm nhìn của người dùng (Viewport)"**.
 
-Đồng thời tuân thủ **Tôn Chỉ Đo Lường Của Vercel Optimize (Metrics-First Optimization Doctrine)**:
+Đồng thời tuân thủ **Nguyên Tắc Đo Lường Của Vercel Optimize (Metrics-First Optimization Doctrine)**:
 > *"Premature optimization is the root of all evil. Always profile first before optimizing, measure real user performance (RUM), and eliminate the largest waterfalls and layout costs based on empirical data rather than gut feeling."*  
 > Tuyệt đối không phỏng đoán điểm nghẽn (bottlenecks). Trước khi áp dụng kỹ thuật tối ưu, bắt buộc ghi lại baseline với DevTools Performance Panel / React DevTools Profiler, tập trung xử lý các tác vụ có thời lượng lớn nhất (Long Tasks $> 50\text{ms}$, Layout Shifts).
 
@@ -92,13 +93,13 @@ flowchart TD
 | `PERF-002` | Ngân Sách Bundle Budget Ban Đầu | `ERROR` | **Pass:** Kích thước Initial JS Bundle sau nén gzip $\le 180\text{KB}$; per-route chunk $\le 50\text{KB}$.<br/>**Fail:** Initial bundle vượt quá $250\text{KB}$ nén gzip. | Nạp toàn bộ các trang admin, biểu đồ nặng vào bundle khởi động ban đầu. | Phân chia manualChunks trong Vite; theo dõi kích thước qua Rollup Visualizer. | [`client/vite.config.ts`](../vite.config.ts) |
 | `PERF-003` | Phân Tách Mã Tuyến Đường (Code-Splitting) | `ERROR` | **Pass:** 100% trang View cấp cao (`src/pages/*`) phải nạp qua `lazyWithRetry()` và bọc trong `<Suspense>`.<br/>**Fail:** Import tĩnh toàn bộ page components trực tiếp vào file router chính. | `import AdminPage from './pages/AdminPage'` | `const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'))` | [`client/src/App.tsx`](../src/App.tsx) |
 | `PERF-004` | Ảo Hóa Danh Sách Lớn (List Virtualization) | `ERROR` | **Pass:** Bắt buộc sử dụng `@tanstack/react-virtual` khi render danh sách/bảng vượt quá 100 phần tử.<br/>**Fail:** Dùng `.map()` render toàn bộ 1,000 dòng dữ liệu vào DOM gây tràn bộ nhớ. | `{items.map(item => <Row key={item.id} />)}` | Sử dụng `useVirtualizer` để chỉ render các phần tử nằm trong viewport nhìn thấy. | [`client/src/pages/`](../src/pages/) (Hội viên, Điểm danh) |
-| `PERF-005` | Tối Ưu Hóa Hình Ảnh & Đa Phương Tiện | `WARN` | **Pass:** Dùng định dạng WebP/AVIF, bật `loading="lazy"`, `decoding="async"` cho ảnh dưới nếp gấp, khai báo rõ `width`/`height`.<br/>**Fail:** Nhúng ảnh PNG/JPEG thô $> 500\text{KB}$ không cố định kích thước gây vỡ layout. | `<img src="heavy.png" />` | `<img src="hero.webp" loading="lazy" decoding="async" width={400} height={300} />` | [`client/src/assets/`](../src/assets/) |
-| `PERF-006` | Kỷ Luật Sử Dụng `useMemo` & `useCallback` | `WARN` | **Pass:** Chỉ dùng `useMemo` khi phép toán phức tạp ($O(N \log N)$ hoặc $>1000$ vòng lặp) hoặc giữ referential identity cho memoized child.<br/>**Fail:** Bọc `useMemo` bừa bãi cho các phép toán nguyên thủy đơn giản. | `const total = useMemo(() => a + b, [a, b])` | Tính toán trực tiếp trong render body: `const total = a + b`. | [`client/src/hooks/`](../src/hooks/) |
+| `PERF-005` | Tối Ưu Hóa Hình Ảnh & Đa Phương Tiện | `WARN` | **Pass:** Dùng định dạng WebP/AVIF, bật `loading="lazy"`, `decoding="async"` cho ảnh ngoài màn hình đầu (below the fold), khai báo rõ `width`/`height`.<br/>**Fail:** Nhúng ảnh PNG/JPEG thô $> 500\text{KB}$ không cố định kích thước gây vỡ layout. | `<img src="heavy.png" />` | `<img src="hero.webp" loading="lazy" decoding="async" width={400} height={300} />` | [`client/src/assets/`](../src/assets/) |
+| `PERF-006` | Quy Chuẩn Sử Dụng `useMemo` & `useCallback` | `WARN` | **Pass:** Chỉ dùng `useMemo` khi phép toán phức tạp ($O(N \log N)$ hoặc $>1000$ vòng lặp) hoặc giữ referential identity cho memoized child.<br/>**Fail:** Bọc `useMemo` bừa bãi cho các phép toán nguyên thủy đơn giản. | `const total = useMemo(() => a + b, [a, b])` | Tính toán trực tiếp trong render body: `const total = a + b`. | [`client/src/hooks/`](../src/hooks/) |
 | `PERF-007` | Nạp Trước Font Chữ Hệ Thống (Font Preloading) | `WARN` | **Pass:** Preload font WOFF2 chính qua `<link rel="preload">`, áp dụng `font-display: swap` chống chớp văn bản vô hình (FOIT).<br/>**Fail:** Nhúng Google Font qua `@import` trong CSS gây chặn Render Tree. | `@import url('https://fonts.googleapis.com/...');` | Dùng `<link rel="preload" as="font" type="font/woff2" crossorigin>` trong `index.html`. | [`client/index.html`](../index.html) |
 | `PERF-008` | Chống Layout Thrashing & Forced Reflows | `WARN` | **Pass:** Gom cụm thao tác đọc DOM tách biệt khỏi thao tác ghi DOM; sử dụng `requestAnimationFrame` khi đồng bộ hình học.<br/>**Fail:** Đọc và ghi thuộc tính hình học DOM xen kẽ trong vòng lặp. | `elements.forEach(el => el.style.top = el.offsetTop + 5 + 'px')` | Đọc toàn bộ giá trị trước, sau đó cập nhật style đồng loạt trong frame kế tiếp. | [`client/src/components/`](../src/components/) |
 | `PERF-009` | Phân Tách Context & Zustand Atomic Selectors | `WARN` | **Pass:** Tách nhỏ context theo tần suất biến thiên; dùng atomic selector của Zustand (`s => s.user`) để tránh re-render thừa.<br/>**Fail:** Lấy toàn bộ store object khiến component re-render khi bất kỳ trường nào đổi. | `const state = useAuthStore()` | `const user = useAuthStore(s => s.user)` | [`client/src/stores/authStore.ts`](../src/stores/authStore.ts) |
-| `PERF-010` | Kỷ Luật Kích Thước Third-party Dependencies | `ERROR` | **Pass:** Cấm nhập monolithic packages (như toàn bộ `lodash` hoặc `moment.js`); chỉ dùng ES module tree-shakable hoặc micro-packages.<br/>**Fail:** `import _ from 'lodash'` làm tăng gói tải thêm $70\text{KB}$. | `import _ from 'lodash';` | `import debounce from 'lodash-es/debounce';` hoặc dùng native TypeScript helper. | [`client/package.json`](../package.json) |
-| `PERF-011` / `PERF-VCL-002` | Tối Ưu Bỏ Qua Layout Dưới Nếp Gấp `[rendering-content-visibility]` | `WARN` | **Pass:** Sử dụng CSS `content-visibility: auto` và `contain-intrinsic-size` cho các section dài bên dưới nếp gấp để trình duyệt bỏ qua việc render/tính toán layout cho đến khi cuộn tới gần.<br/>**Fail:** Trình duyệt buộc phải tính layout cho 50+ thẻ card phức tạp ngoài viewport ngay lúc mount. | Render toàn bộ trang báo cáo 10 bảng không có containment. | Thêm class `[content-visibility:auto] [contain-intrinsic-size:1px_500px]` vào các khối container dưới nếp gấp. | [`client/src/pages/`](../src/pages/) |
+| `PERF-010` | Kiểm Soát Kích Thước Phụ Thuộc Bên Thứ Ba (Dependencies) | `ERROR` | **Pass:** Cấm nhập monolithic packages (như toàn bộ `lodash` hoặc `moment.js`); chỉ dùng ES module tree-shakable hoặc micro-packages.<br/>**Fail:** `import _ from 'lodash'` làm tăng gói tải thêm $70\text{KB}$. | `import _ from 'lodash';` | `import debounce from 'lodash-es/debounce';` hoặc dùng native TypeScript helper. | [`client/package.json`](../package.json) |
+| `PERF-011` / `PERF-VCL-002` | Tối Ưu Bỏ Qua Layout Ngoài Màn Hình Đầu `[rendering-content-visibility]` | `WARN` | **Pass:** Sử dụng CSS `content-visibility: auto` và `contain-intrinsic-size` cho các section dài ngoài màn hình đầu để trình duyệt bỏ qua việc render/tính toán layout cho đến khi cuộn tới gần.<br/>**Fail:** Trình duyệt buộc phải tính layout cho 50+ thẻ card phức tạp ngoài viewport ngay lúc mount. | Render toàn bộ trang báo cáo 10 bảng không có containment. | Thêm class `[content-visibility:auto] [contain-intrinsic-size:1px_500px]` vào các khối container ngoài màn hình đầu. | [`client/src/pages/`](../src/pages/) |
 | `PERF-012` / `PERF-VCL-003` | Hoisting Phần Tử JSX Tĩnh Khỏi Chu Kỳ Render `[rendering-hoist-jsx]` | `WARN` | **Pass:** Nhấc các phần tử JSX tĩnh hoặc hằng số UI (icons, static empty states, fixed headers) ra ngoài scope hàm component để tránh tạo lại Virtual DOM node trên mỗi render.<br/>**Fail:** Khai báo lại các object JSX tĩnh bất biến bên trong thân component cha. | `function Card() { const icon = <svg>...</svg>; return <div>{icon}</div>; }` | Khai báo `const STATIC_ICON = <svg>...</svg>;` bên ngoài component hoặc inline element ổn định. | [`client/src/components/ui/`](../src/components/ui/) |
 | `PERF-013` / `PERF-VCL-004` | Trì Hoãn Script Bên Thứ Ba `[bundle-defer-third-party]` | `ERROR` | **Pass:** Trì hoãn toàn bộ script bên thứ ba (Google Tag Manager, Sentry, Facebook Pixel, Chat Widget) sau khi nội dung cốt lõi đã tương tác xong (`strategy="afterInteractive"` hoặc `requestIdleCallback`).<br/>**Fail:** Nhúng trực tiếp thẻ `<script>` đồng bộ chặn quá trình phân tích HTML và đẩy lùi LCP. | `<script src="https://analytics.com/tag.js"></script>` trong `<head>` | Tải script bất đồng bộ qua `requestIdleCallback` hoặc dynamic import sau lần render đầu tiên. | [`client/index.html`](../index.html) |
 
@@ -153,11 +154,11 @@ flowchart TD
 - **Mục tiêu:** Giảm dung lượng tải ảnh tới 70% và triệt tiêu giật layout.
 - **Quy tắc thực thi:**
   - Toàn bộ hình ảnh tĩnh phải được chuyển đổi sang định dạng hiện đại **WebP** hoặc **AVIF**.
-  - Ảnh nằm dưới nếp gấp màn hình (Below the fold) bắt buộc khai báo `loading="lazy"` và `decoding="async"`.
+  - Ảnh nằm ngoài màn hình đầu (below the fold) bắt buộc khai báo `loading="lazy"` và `decoding="async"`.
   - 100% thẻ `<img>` phải có thuộc tính `width` và `height` hoặc style CSS `aspect-ratio` để trình duyệt giữ chỗ trước khi ảnh nạp xong, triệt tiêu chỉ số CLS.
 
 <a id="perf-006"></a>
-#### `PERF-006`: Kỷ Luật Sử Dụng `useMemo` & `useCallback`
+#### `PERF-006`: Quy Chuẩn Sử Dụng `useMemo` & `useCallback`
 - **Mục tiêu:** Tránh việc lạm dụng memoization gây phản tác dụng (tăng chi phí bộ nhớ và CPU cho việc so sánh dependency mảng).
 - **Quy tắc thực thi:**
   - **CHỈ DÙNG `useMemo` KHI:**
@@ -191,14 +192,14 @@ flowchart TD
   - Khi sử dụng Zustand, luôn dùng **Atomic Selector** (`useAuthStore(s => s.user)`) thay vì destruct trực tiếp (`const { user, token } = useAuthStore()`).
 
 <a id="perf-010"></a>
-#### `PERF-010`: Kỷ Luật Quản Lý Kích Thước Third-party Dependencies
+#### `PERF-010`: Quy Chuẩn Quản Lý Kích Thước Thư Viện Bên Thứ Ba (Dependencies)
 - **Mục tiêu:** Giữ cho mã nguồn ứng dụng luôn tinh gọn và không phụ thuộc vào các thư viện monolithic lỗi thời.
 - **Quy tắc thực thi:**
   - Cấm sử dụng các thư viện quản lý ngày giờ monolithic cũ như `moment.js` (dung lượng $> 70\text{KB}$ không tree-shaking). Khuyến khích dùng native `Intl` API kết hợp `date-fns` theo từng hàm nhỏ.
   - Cấm import toàn bộ `lodash`. Bắt buộc chỉ import từng module riêng biệt (`lodash-es/debounce`).
 
 <a id="perf-011"></a>
-#### `PERF-011` / `PERF-VCL-002`: Tối Ưu Bỏ Qua Layout Dưới Nếp Gấp (`[rendering-content-visibility]`)
+#### `PERF-011` / `PERF-VCL-002`: Tối Ưu Bỏ Qua Layout Ngoài Màn Hình Đầu (`[rendering-content-visibility]`)
 - **Mục tiêu:** Giảm thiểu đáng kể thời gian Main Thread và First Contentful Paint bằng cách cho phép trình duyệt bỏ qua việc tính toán layout và paint cho các khối giao diện ngoài tầm mắt cho đến khi người dùng cuộn tới.
 - **Quy tắc thực thi:**
   - Áp dụng class Tailwind `[content-visibility:auto] [contain-intrinsic-size:1px_400px]` (hoặc CSS inline) cho các section bên dưới màn hình đầu tiên (ví dụ các bảng thống kê cuối trang, danh sách bình luận, biểu đồ lịch sử).
@@ -257,7 +258,7 @@ Hệ thống phân loại toàn diện 27 quy chuẩn hiệu năng chuyên sâu 
 | | `bundle-dynamic-imports` | Tách nhỏ các component nặng qua dynamic imports | `WARN` |
 | | `bundle-preload` | Nạp trước tài nguyên quan trọng cho bước tương tác kế tiếp | `WARN` |
 | **Hiển Thị & Giao Diện (Rendering)** | `rendering-conditional-render` | Dùng ternary `? : null` thay vì `&&` để tránh rò rỉ `0` hoặc NaN | `ERROR` |
-| | `rendering-content-visibility` | Dùng `content-visibility: auto` cho nội dung dưới nếp gấp | `WARN` |
+| | `rendering-content-visibility` | Dùng `content-visibility: auto` cho nội dung ngoài màn hình đầu (below the fold) | `WARN` |
 | | `rendering-hoist-jsx` | Hoist các JSX nodes tĩnh ra ngoài hàm component | `WARN` |
 | | `rendering-svg-precision` | Giảm số chữ số thập phân trong vector paths để giảm dung lượng SVG | `WARN` |
 | **Kiểm Soát Re-render (Rerender)** | `rerender-functional-setstate` | Dùng functional updater `setState(prev => ...)` khi phụ thuộc state cũ | `ERROR` |
@@ -271,7 +272,7 @@ Hệ thống phân loại toàn diện 27 quy chuẩn hiệu năng chuyên sâu 
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 

@@ -1,7 +1,7 @@
-# Chuyên Đề 13: Hợp Đồng API, Khả Năng Chống Chịu & Xử Lý Ngoại Tuyến (API Contracts & Network Resilience)
+# Chuyên Đề 13: Hợp Đồng API, Khả Năng Chịu Lỗi & Xử Lý Ngoại Tuyến (API Contracts & Network Resilience)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
-> **Phạm vi kỹ thuật:** Phát triển dựa trên hợp đồng (OpenAPI / Contract-First), Chuẩn hóa lỗi RFC 7807 Problem Details, Kỷ luật hủy request với AbortController, Thử lại thích ứng (Exponential Backoff with Full Jitter), Xử lý ngoại tuyến (Offline Mutations Queue), Giả lập mạng qua Mock Service Worker (MSW 2.0)  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
+> **Phạm vi kỹ thuật:** Phát triển dựa trên hợp đồng (OpenAPI / Contract-First), Chuẩn hóa lỗi RFC 7807 Problem Details, Quy chuẩn hủy request với AbortController, Thử lại thích ứng (Exponential Backoff with Full Jitter), Xử lý ngoại tuyến (Offline Mutations Queue), Giả lập mạng qua Mock Service Worker (MSW 2.0)  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [RFC 7807 Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807), [OpenAPI Specification v3.1](https://spec.openapis.org/oas/latest.html), [Mock Service Worker (MSW 2.0)](https://mswjs.io/), [WHATWG DOM AbortController & AbortSignal](https://dom.spec.whatwg.org/#interface-abortcontroller), [TanStack Query Resilience Architecture](https://tanstack.com/query/latest)  
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
@@ -13,13 +13,13 @@
 1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn API-001 đến API-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-api-001-đến-api-010)
-   - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Hợp Đồng API & Khả Năng Chống Chịu](#31-bảng-tổng-hợp-10-quy-chuẩn-hợp-đồng-api--khả-năng-chống-chịu)
+   - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Hợp Đồng API & Khả Năng Chịu Lỗi](#31-bảng-tổng-hợp-10-quy-chuẩn-hợp-đồng-api-khả-năng-chịu-lỗi)
    - 3.2. [Cấu Trúc Lỗi Chuẩn Hóa Theo RFC 7807 Problem Details](#32-cấu-trúc-lỗi-chuẩn-hóa-theo-rfc-7807-problem-details)
    - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (API Resilience PR Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-api-resilience-pr-review-gate)
 
@@ -28,14 +28,14 @@
 ## 1. Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế
 
 Trong kiến trúc ứng dụng web doanh nghiệp (SPA kết nối Backend REST/GraphQL Microservices), mạng truyền dẫn là thành phần **kém tin cậy nhất**:
-- **Xung đột kiểu dữ liệu và phá vỡ giao ước (Contract Drift):** Khi Backend thay đổi cấu trúc trường dữ liệu nhưng Frontend không nhận diện được tại thời điểm biên dịch, ứng dụng sẽ phát sinh ngoại lệ `Cannot read property of undefined` tại môi trường production.
+- **Xung đột kiểu dữ liệu và phá vỡ hợp đồng dữ liệu (Contract Drift):** Khi Backend thay đổi cấu trúc trường dữ liệu nhưng Frontend không nhận diện được tại thời điểm biên dịch, ứng dụng sẽ phát sinh ngoại lệ `Cannot read property of undefined` tại môi trường production.
 - **Lãng phí tài nguyên và rò rỉ bộ nhớ (Dangling Requests):** Khi người dùng chuyển trang liên tục hoặc gõ nhanh vào ô tìm kiếm, các request cũ không được hủy bỏ (`AbortController`) sẽ tiếp tục chạy ngầm, gây lãng phí băng thông và phát sinh Race Condition ghi đè dữ liệu sai lên giao diện.
 - **Phản hồi lỗi thiếu cấu trúc (Inconsistent Error Handling):** Backend trả về lúc là chuỗi text thô, lúc là mảng lỗi, lúc là mã lỗi riêng biệt khiến tầng UI phải viết hàng trăm nhánh `if-else` chắp vá để parse thông báo lỗi.
 - **Mạng chập chờn tại hiện trường (Unstable Field Connectivity):** Tại phòng tập hoặc quầy lễ tân, mạng Wi-Fi/4G có thể bị rớt trong 2–3 giây; nếu Frontend không có cơ chế tự động thử lại thích ứng (Retry with Backoff), giao dịch của người dùng sẽ bị gián đoạn oan uổng.
 
 Các trụ cột tham chiếu chuẩn quốc tế của chuyên đề này gồm:
 1. **RFC 7807 (Problem Details for HTTP APIs):** Tiêu chuẩn toàn cầu của IETF quy định định dạng JSON thống nhất cho mọi phản hồi lỗi HTTP 4xx và 5xx.
-2. **OpenAPI Specification v3.1:** Chuẩn mô tả API độc lập với ngôn ngữ, đóng vai trò là "Bản hợp đồng pháp lý kỹ thuật" duy nhất giữa Frontend và Backend.
+2. **OpenAPI Specification v3.1:** Chuẩn mô tả API độc lập với ngôn ngữ, đóng vai trò là "Hợp đồng dữ liệu kỹ thuật chuẩn mực" duy nhất giữa Frontend và Backend.
 3. **Mock Service Worker (MSW 2.0):** Công nghệ mô phỏng mạng ở tầng Service Worker chuẩn W3C, cho phép kiểm thử và chạy local dev hoàn toàn độc lập mà không cần can thiệp giả mạo hàm `fetch` hay `axios`.
 4. **WHATWG DOM AbortController Standard:** Cơ chế chuẩn hóa của trình duyệt cho phép ngắt kết nối HTTP ngay tức khắc từ phía client.
 
@@ -75,13 +75,13 @@ flowchart TD
 
 ## 3. Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn API-001 đến API-010)
 
-### 3.1. Bảng Tổng Hợp 10 Quy Chuẩn Hợp Đồng API & Khả Năng Chống Chịu
+### 3.1. Bảng Tổng Hợp 10 Quy Chuẩn Hợp Đồng API & Khả Năng Chịu Lỗi
 
 | Mã Rule | Tên Quy Chuẩn & Phạm Vi | Mức Độ | Tiêu Chí Pass / Fail Kỹ Thuật | Anti-Pattern (Don't) | Best Practice (Do) | Tệp RoGym Đối Chiếu |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
 | `API-001` | Phát Triển Contract-First Từ OpenAPI | `ERROR` | **Pass:** 100% TypeScript DTOs và Query Hooks được tự động sinh (codegen) từ `openapi.yaml`.<br/>**Fail:** Định nghĩa thủ công các interface API bằng tay gây lệch chuẩn. | Tự gõ `interface MemberDto { ... }` thủ công. | Sử dụng công cụ Orval/Zodios sinh tự động types từ schema backend. | [`client/src/services/member.service.ts`](../src/services/member.service.ts) |
 | `API-002` | Chuẩn Hóa Schema Lỗi Theo RFC 7807 | `ERROR` | **Pass:** 100% lỗi API 4xx/5xx được parse theo chuẩn RFC 7807 (`type`, `title`, `status`, `detail`, `invalidParams`).<br/>**Fail:** Trả về chuỗi text thô hoặc cấu trúc lỗi bất quy tắc. | `{ message: "Dữ liệu sai" }` | `{ type: "https://api.rogym.com/errors/validation", title: "Lỗi dữ liệu", status: 422, detail: "Email đã tồn tại", invalidParams: [...] }` | [`client/src/lib/api-error.ts`](../src/lib/api-error.ts) |
-| `API-003` | Kỷ Luật Hủy Request Bắt Buộc (`AbortController`) | `ERROR` | **Pass:** 100% API functions và Query hooks phải tiếp nhận và liên kết `signal: AbortSignal`.<br/>**Fail:** Gọi `api.get()` không truyền signal khiến request mồ côi chạy ngầm khi unmount. | `api.get('/members', { params })` | `api.get('/members', { params, signal })` | [`client/src/services/`](../src/services/) |
+| `API-003` | Quy Chuẩn Hủy Request Bắt Buộc (`AbortController`) | `ERROR` | **Pass:** 100% API functions và Query hooks phải tiếp nhận và liên kết `signal: AbortSignal`.<br/>**Fail:** Gọi `api.get()` không truyền signal khiến request mồ côi chạy ngầm khi unmount. | `api.get('/members', { params })` | `api.get('/members', { params, signal })` | [`client/src/services/`](../src/services/) |
 | `API-004` | Thử Lại Thích Ứng (Exponential Backoff with Jitter) | `WARN` | **Pass:** Áp dụng thuật toán thử lại theo cấp số nhân có Full Jitter cho các lỗi mạng tạm thời (502, 503, 504, Timeout).<br/>**Fail:** Thử lại lập tức (Immediate retry) hoặc retry với khoảng thời gian cố định gây nghẽn bão mạng. | `for(let i=0; i<3; i++) retry()` | `delay = Math.random() * Math.min(30000, 1000 * 2 ** attempt)` | [`client/src/services/api.ts`](../src/services/api.ts) |
 | `API-005` | Giám Sát Kết Nối Mạng (`useNetworkStatus`) | `WARN` | **Pass:** Lắng nghe sự kiện `online`/`offline` của trình duyệt, hiển thị Banner cảnh báo mạng và chặn submit form khi mất mạng.<br/>**Fail:** Không thông báo trạng thái mạng, để người dùng submit rồi mới báo lỗi thất bại. | Không có thông báo trạng thái kết nối trên UI. | Hook `useNetworkStatus()` hiển thị Banner cảnh báo mất mạng và tự động thông báo khi online trở lại. | [`client/src/hooks/`](../src/hooks/) |
 | `API-006` | Xếp Hàng Ngoại Tuyến (Offline Mutations Queue) | `WARN` | **Pass:** Thao tác ghi dữ liệu (Mutations) khi offline được đưa vào hàng đợi `offlineFirst` của TanStack Query và tự chạy lại khi online.<br/>**Fail:** Báo lỗi vứt bỏ toàn bộ dữ liệu người dùng vừa nhập khi mất kết nối đột ngột. | Báo lỗi thất bại và xóa sạch dữ liệu form. | Tích hợp TanStack Query mutation offline resume để tự đồng bộ ngầm khi có mạng. | [`client/src/services/`](../src/services/) |
@@ -149,7 +149,7 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
   - Tiện ích phân tích lỗi `getApiError()` phải bóc tách cấu trúc RFC 7807. Nếu mảng `invalidParams` có giá trị, tự động truyền lỗi vào hàm `setError(name, { message })` của React Hook Form.
 
 <a id="api-003"></a>
-#### `API-003`: Kỷ Luật Hủy Request Bắt Buộc (`AbortController`)
+#### `API-003`: Quy Chuẩn Hủy Request Bắt Buộc (`AbortController`)
 - **Mục tiêu:** Tiết kiệm tài nguyên mạng và ngăn chặn Race Condition khi người dùng chuyển trang hoặc gõ tìm kiếm liên tục.
 - **Quy tắc thực thi:**
   - 100% hàm trong các API service phải nhận tham số tùy chọn `{ signal?: AbortSignal }`.
@@ -256,7 +256,7 @@ Mọi API lỗi trả về từ Backend bắt buộc phải tuân thủ schema J
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 

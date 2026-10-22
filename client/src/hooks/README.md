@@ -9,14 +9,14 @@
 
 ## MỤC LỤC TỔNG QUAN
 
-1. [Chương 1: Kiến Trúc State & Tháp Phân Tầng Hook (State & Hook Hierarchy)](#chương-1-kiến-trúc-state--tháp-phân-tầng-hook-state--hook-hierarchy)
-2. [Chương 2: Chuẩn Thiết Kế Hook Theo Vercel Composition & Performance Patterns](#chương-2-chuẩn-thiết-kế-hook-theo-vercel-composition--performance-patterns)
-3. [Chương 3: Chiến Lược Caching & TanStack Query v5 Best Practices](#chương-3-chiến-lược-caching--tanstack-query-v5-best-practices)
-4. [Chương 4: Cẩm Nang Tái Cấu Trúc & 5 Anti-patterns Điển Hình (Refactoring Playbook)](#chương-4-cẩm-nang-tái-cấu-trúc--5-anti-patterns-điển-hình-refactoring-playbook)
-5. [Chương 5: Cây Quyết Định Thiết Kế & Lựa Chọn Hook (3 Decision Trees)](#chương-5-cây-quyết-định-thiết-kế--lựa-chọn-hook-3-decision-trees)
-6. [Chương 6: Catalog Toàn Diện 100% Hooks (`hooks/` & `hooks/queries/`)](#chương-6-catalog-toàn-diện-100-hooks-hooks--hooksqueries)
-7. [Chương 7: Chuẩn Mực Kiểm Thử Hook (Testing Standards With Vitest & RTL)](#chương-7-chuẩn-mực-kiểm-thử-hook-testing-standards-with-vitest--rtl)
-8. [Chương 8: Kỷ Luật Thép, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-kỷ-luật-thép-quy-trình-đóng-góp--ma-trận-tra-cứu-nhanh-5-giây)
+1. [Chương 1: Kiến Trúc State & Tháp Phân Tầng Hook (State & Hook Hierarchy)](#chương-1-kiến-trúc-state-tháp-phân-tầng-hook-state-hook-hierarchy)
+2. [Chương 2: Chuẩn Thiết Kế Hook Theo Vercel Composition & Performance Patterns](#chương-2-chuẩn-thiết-kế-hook-theo-vercel-composition-performance-patterns)
+3. [Chương 3: Chiến Lược Caching & TanStack Query v5 Best Practices](#chương-3-chiến-lược-caching-tanstack-query-v5-best-practices)
+4. [Chương 4: Cẩm Nang Tái Cấu Trúc & 5 Anti-patterns Điển Hình (Refactoring Playbook)](#chương-4-cẩm-nang-tái-cấu-trúc-5-anti-patterns-điển-hình-refactoring-playbook)
+5. [Chương 5: Cây Quyết Định Thiết Kế & Lựa Chọn Hook (3 Decision Trees)](#chương-5-cây-quyết-định-thiết-kế-lựa-chọn-hook-3-decision-trees)
+6. [Chương 6: Catalog Toàn Diện 100% Hooks (`hooks/` & `hooks/queries/`)](#chương-6-catalog-toàn-diện-100-hooks-hooks-hooksqueries)
+7. [Chương 7: Chuẩn Mực Kiểm Thử Hook (Testing Standards With Vitest & RTL)](#chương-7-chuẩn-mực-kiểm-thử-hook-testing-standards-with-vitest-rtl)
+8. [Chương 8: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
 
 ---
 
@@ -45,7 +45,7 @@ graph TD
      - Thất thoát bộ nhớ (Memory leaks) khi component unmount.
      - Race conditions khi tham số tìm kiếm/lọc thay đổi nhanh.
      - Triệt tiêu hoàn toàn khả năng chia sẻ cache giữa các màn hình, gây ra Network Waterfalls.
-2. **Kỷ Luật Co-location Cho Custom Hooks Nghiệp Vụ Đặc Thù**:
+2. **Nguyên Tắc Co-location Cho Custom Hooks Nghiệp Vụ Đặc Thù**:
    - Nếu một hook chỉ phục vụ riêng cho một trang cụ thể (ví dụ: `useTrainerProfileForm` chỉ dùng cho trang hồ sơ huấn luyện viên), hook đó **PHẢI** được đặt ngay cạnh trang đó (Co-location), không đưa vào thư mục chung `client/src/hooks/`.
    - Thư mục `client/src/hooks/` chỉ chứa các hooks có tính tái sử dụng cao trên phạm vi toàn hệ thống hoặc dùng chung cho ít nhất 2 roles khác nhau.
 
@@ -151,7 +151,7 @@ useEffect(() => {
 
 ## CHƯƠNG 3: CHIẾN LƯỢC CACHING & TANSTACK QUERY V5 BEST PRACTICES
 
-### 3.1 Nguồn Chân Lý Duy Nhất Cho Query Keys (`queryKeys`)
+### 3.1 Nguồn Dữ Liệu Chuẩn Duy Nhất (Single Source of Truth) Cho Query Keys (`queryKeys`)
 
 Mọi query key trong toàn bộ ứng dụng RoGym **BẮT BUỘC** phải được sinh ra từ factory tập trung tại [`client/src/lib/query-keys.ts`](../lib/query-keys.ts). Tuyệt đối không hardcode mảng chuỗi tùy tiện như `queryKey: ['my-packages']`.
 
@@ -549,13 +549,13 @@ describe('useTrainerPlansQuery', () => {
 
 ---
 
-## CHƯƠNG 8: KỶ LUẬT THÉP, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+## CHƯƠNG 8: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
 
 ### 8.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
 
 > [!CAUTION]
 > 1. **Cấm Fetch API Trong useEffect Trên UI:** 100% Server State phải được trừu tượng hóa thành Query Hooks kết hợp `queryKeys`.
-> 2. **Kỷ Luật Đặt Tên Đồng Bộ:** Toàn bộ query hooks nằm tại `queries/` và có hậu tố `Query` (ví dụ: `useTrainerSessionsQuery`).
+> 2. **Quy Chuẩn Đặt Tên Đồng Bộ:** Toàn bộ query hooks nằm tại `queries/` và có hậu tố `Query` (ví dụ: `useTrainerSessionsQuery`).
 > 3. **Triệt Tiêu Rò Rỉ Tài Nguyên:** Bắt buộc có hàm cleanup cho mọi side-effects (Socket, Timers, DOM Listeners).
 > 4. **Bảo Vệ Tính Toàn Vẹn Của Cache:** Sau khi thực hiện Mutation (Thêm, Sửa, Xóa), bắt buộc gọi `queryClient.invalidateQueries({ queryKey: queryKeys.<domain>.all })`.
 > 5. **Bắt Buộc Viết Unit Test Đạt 100% Pass:** Không hợp nhất bất kỳ hook nào vào codebase nếu thiếu test suite đi kèm.

@@ -1,6 +1,6 @@
 # Bản Đồ Tài Liệu & Lộ Trình Đọc Bộ Quy Chuẩn Frontend Doanh Nghiệp (Enterprise Blueprint Roadmap)
 
-> **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & Hồ Sơ Dự Án RoGym  
 > **Phạm vi kỹ thuật:** Hệ sinh thái tài liệu quy chuẩn kỹ thuật `client/docs/` (17 Chuyên đề Doanh nghiệp)  
 > **Cổng thông tin quy chuẩn trung tâm:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md)  
 > **Cơ sở tham chiếu quốc tế:** [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev](https://web.dev), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807), [Vercel React Best Practices](https://vercel.com).  
@@ -30,7 +30,7 @@
 
 Hệ thống tài liệu quy chuẩn Frontend Doanh nghiệp được cấu trúc theo mô hình **Foundation Code + Hub & Spokes** nhằm giải quyết hai bài toán kinh điển trong phát triển phần mềm quy mô lớn:
 1. **Tránh quá tải thông tin:** Kỹ sư mới vào dự án không bị choáng ngợp bởi hàng chục trang quy chuẩn dài dòng, mà có thể tiếp cận theo từng lát cắt công việc cụ thể.
-2. **Loại bỏ sự phân mảnh & ảo giác:** Tất cả quy chuẩn đều quy tụ về một nguồn chân lý duy nhất (Single Source of Truth), có dẫn chiếu học thuật chuẩn quốc tế và liên kết chặt chẽ với codebase thực tế.
+2. **Loại bỏ sự phân mảnh & ảo giác:** Tất cả quy chuẩn đều quy tụ về một nguồn dữ liệu chuẩn duy nhất (Single Source of Truth - SSOT), có dẫn chiếu học thuật chuẩn quốc tế và liên kết chặt chẽ với codebase thực tế.
 
 ### 1.1. Sơ Đồ Tư Duy Hệ Thống 17 Chuyên Đề
 
@@ -49,7 +49,7 @@ mindmap
       08. Semantic Design System & CVA
       09. W3C WAI-ARIA & Accessibility WCAG 2.2
       16. View Transitions & Motion Kỹ Thuật
-    Vận Hành Doanh Nghiệp Thực Chiến
+    Vận Hành Hệ Thống Doanh Nghiệp
       10. Frontend Security & Session Governance
       11. Web Performance & Core Web Vitals
       12. Observability, Telemetry & Logging
@@ -85,7 +85,7 @@ flowchart TD
         S16["<b>docs/16-VIEW TRANSITIONS</b><br/>W3C View Transitions, Motion,<br/>FLIP Animation & Reduced Motion"]
     end
 
-    subgraph EnterpriseOps ["NHÓM 3: VẬN HÀNH DOANH NGHIỆP THỰC CHIẾN"]
+    subgraph EnterpriseOps ["NHÓM 3: VẬN HÀNH HỆ THỐNG DOANH NGHIỆP"]
         direction TB
         S10["<b>docs/10-SECURITY & AUTH</b><br/>OWASP Top 10, CSP, HttpOnly Cookie,<br/>Token Rotation & PII Masking"]
         S11["<b>docs/11-PERFORMANCE & VITALS</b><br/>Core Web Vitals, Bundle Budget,<br/>Code-splitting & Virtualization"]
@@ -129,18 +129,18 @@ Dưới đây là danh mục chi tiết 17 chuyên đề kỹ thuật thuộc b�
 | **03** | [`03-coding-standards.md`](./03-coding-standards.md) | Chi tiết 19 Tiêu chuẩn Coding Standards Doanh nghiệp, Bảng ánh xạ 1-1 Native sang Primitive và quy chuẩn chú thích ngoại lệ. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & [TypeScript Handbook](https://www.typescriptlang.org/docs/) |
 | **04** | [`04-component-patterns.md`](./04-component-patterns.md) | React Design Patterns: Compound Components, Container/Presentational, Error Boundaries phân cấp, Polymorphic UI Primitives (`as`). | [Patterns.dev](https://www.patterns.dev/react) |
 | **05** | [`05-forms-and-validation.md`](./05-forms-and-validation.md) | Form Architecture Tầng 1 (Primitive `<Form>`, `<FormField>`, `<SubmitButton>`), Wizard Form nhiều bước, dynamic `useFieldArray`. | [W3C Form Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/form.html) |
-| **06** | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Kỷ luật 100% mã màu HEX trong CSS (6-digit & 8-digit alpha), hệ thống tokens trung tính, Container Queries `@container`. | RoGym Design Token Specification V1.0 |
+| **06** | [`06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | Quy chuẩn 100% mã màu HEX trong CSS (6-digit & 8-digit alpha), hệ thống tokens trung tính, Container Queries `@container`. | RoGym Design Token Specification V1.0 |
 | **07** | [`07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | Kim tự tháp kiểm thử 4 tầng: Vitest 2.1, RTL, MSW Mocking, Playwright E2E và PR Definition of Done 12 tiêu chí. | [Testing Library](https://testing-library.com/) & [Vitest Docs](https://vitest.dev) |
-| **08** | [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Single Source of Truth cho Semantic Design System: 4 trụ cột S1–S4, Token naming `--color-<category>-<role>`, CVA variants, Quản trị vòng đời quy chuẩn `SEM-*`. | RoGym Semantic Design System V1.0 |
-| **09** | [`09-accessibility.md`](./09-accessibility.md) | Tiêu chuẩn Trợ năng W3C WAI-ARIA APG, Form a11y, Contrast Matrix AA, Touch target $\ge 44\text{px}$, Focus visibility, và tự động hóa với `vitest-axe`. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & WCAG 2.2 AA |
+| **08** | [`08-semantic-design-system.md`](./08-semantic-design-system.md) | Nguồn dữ liệu chuẩn cho Semantic Design System: 4 trụ cột S1–S4, Token naming `--color-<category>-<role>`, CVA variants, Quản trị vòng đời quy chuẩn `SEM-*`. | RoGym Semantic Design System V1.0 |
+| **09** | [`09-accessibility.md`](./09-accessibility.md) | Tiêu chuẩn Tiếp cận W3C WAI-ARIA APG, Form a11y, Contrast Matrix AA, Touch target $\ge 44\text{px}$, Focus visibility, và tự động hóa với `vitest-axe`. | [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) & WCAG 2.2 AA |
 | **10** | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) | OWASP Client-Side Top 10, Cấu hình CSP headers, In-memory Access Token + HttpOnly Refresh Token Cookie, PII Masking. | [OWASP Foundation](https://owasp.org) & [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749) |
 | **11** | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) | Bộ ba chỉ số Core Web Vitals (LCP, INP, CLS), Bundle Budget $\le 180\text{KB}$, Route-based Lazy loading, Virtualization `@tanstack/react-virtual`. | [Google Web Vitals](https://web.dev/vitals/) & [Web.dev](https://web.dev) |
 | **12** | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) | Bắt lỗi tập trung Sentry/Datadog, Real User Monitoring (RUM), W3C Trace Context (`traceparent`), Structured Logger loại trừ PII. | [W3C Trace Context](https://www.w3.org/TR/trace-context/) & [Sentry](https://sentry.io) |
 | **13** | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) | Hợp đồng API OpenAPI codegen, Định dạng lỗi RFC 7807 Problem Details, Hủy request `AbortController`, Thử lại Exponential Backoff, MSW. | [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) & [MSW](https://mswjs.io) |
 | **14** | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) | Nguyên tắc Zero Hardcoded Strings, Khóa dịch phân cấp, Bản địa hóa tiền tệ/ngày giờ qua `Intl` API, CSS Logical Properties hỗ trợ RTL. | [i18next](https://www.i18next.com) & [MDN Intl API](https://developer.mozilla.org) |
 | **15** | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) | Xác thực biến môi trường qua Zod schema, Dockerfile multi-stage Nginx Alpine, Chiến lược Cache-Busting, Feature Flags, SemVer 2.0.0. | [12-Factor App](https://12factor.net) & [Docker](https://docker.com) |
-| **16** | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | Chuyển cảnh trang W3C Native View Transitions, FLIP Morphing, Kỷ luật ưu tiên chuyển động 4 tầng, CSS Recipes & `@media (prefers-reduced-motion)`. | [W3C View Transitions](https://www.w3.org/TR/css-view-transitions-1/) & [Vercel View Transitions](https://github.com/vercel-labs/react-view-transitions) |
-| **17** | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) | Kiến trúc di động đa nền tảng Universal Component Tree, WebView Bridge LINE LIFF, Expo / React Native, Kỷ luật Touch target $\ge 44\text{px}$, Virtualization di động. | [React Native Architecture](https://reactnative.dev) & [LINE Developers LIFF](https://developers.line.biz/en/docs/liff/) |
+| **16** | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | Chuyển cảnh trang W3C Native View Transitions, FLIP Morphing, Quy tắc ưu tiên chuyển động 4 tầng, CSS Recipes & `@media (prefers-reduced-motion)`. | [W3C View Transitions](https://www.w3.org/TR/css-view-transitions-1/) & [Vercel View Transitions](https://github.com/vercel-labs/react-view-transitions) |
+| **17** | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) | Kiến trúc di động đa nền tảng Universal Component Tree, WebView Bridge LINE LIFF, Expo / React Native, Quy chuẩn Touch target $\ge 44\text{px}$, Virtualization di động. | [React Native Architecture](https://reactnative.dev) & [LINE Developers LIFF](https://developers.line.biz/en/docs/liff/) |
 
 ---
 
@@ -154,7 +154,7 @@ flowchart TD
     P1["<b>1. HEADER METADATA & REFERENCES</b><br/>Phiên bản 8.0, Cổng chính & Tham chiếu quốc tế"]
     P2["<b>2. TRIẾT LÝ & SƠ ĐỒ TƯ DUY</b><br/>Lý do tồn tại, Rủi ro vi phạm & Sơ đồ Mermaid"]
     P3["<b>3. ĐẶC TẢ KỸ THUẬT CHI TIẾT</b><br/>Toàn bộ nguyên lý, bảng mã quy chuẩn định lượng"]
-    P4["<b>4. THỰC CHIẾN DO'S & DON'TS</b><br/>Code Before/After, Bảng Anti-Patterns & Case Studies"]
+    P4["<b>4. THỰC HÀNH THỰC TẾ: DO'S & DON'TS</b><br/>Code Before/After, Bảng Anti-Patterns & Case Studies"]
     P5["<b>5. ÁNH XẠ TOOLING KIỂM TOÁN CI</b><br/>Liên kết công cụ kiểm toán tĩnh, ESLint & CI Gate"]
     P6["<b>6. BẢNG CHECKLIST ĐỊNH LƯỢNG PR</b><br/>Review Gate: Mã tiêu chí, Lệnh CLI & Trọng tài duyệt PR"]
 
@@ -164,7 +164,7 @@ flowchart TD
 1. **Phần 1: Header Metadata & Tài Liệu Tham Chiếu Quốc Tế:** Định danh phiên bản 8.0 chuẩn doanh nghiệp, ranh giới áp dụng và tài liệu quốc tế đối chiếu.
 2. **Phần 2: Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model):** Trình bày trực quan lý do quy chuẩn tồn tại và sơ đồ Mermaid định hướng luồng xử lý.
 3. **Phần 3: Đặc Tả Kỹ Thuật Chi Tiết:** Chi tiết hóa các quy tắc bất biến, phân tầng kiến trúc và bảng mã quy chuẩn định lượng (`STD-*`, `SEM-*`, `SEC-*`, `PERF-*`, `OBS-*`, `API-*`, `I18N-*`, `OPS-*`).
-4. **Phần 4: Thực Chiến Do's & Don'ts & Case Studies:** Phân tách rạch ròi ❌ Anti-Pattern (Don't) và ✅ Chuẩn Mực Doanh Nghiệp (Do) với ví dụ mã nguồn thực tế.
+4. **Phần 4: Thực Hành Thực Tế (Do's & Don'ts & Case Studies):** Phân tách rạch ròi ❌ Anti-Pattern (Don't) và ✅ Chuẩn Mực Doanh Nghiệp (Do) với ví dụ mã nguồn thực tế.
 5. **Phần 5: Ánh Xạ Tooling Kiểm Toán CI (Automation Integration):** Liên kết trực tiếp tới các công cụ kiểm soát tự động và scripts kiểm toán.
 6. **Phần 6: Bảng Checklist Định Lượng Trước Khi Mở PR (Review Gate):** Bảng kiểm tra nhanh gồm Mã tiêu chí, Mô tả và Lệnh CLI giúp Tech Lead / QA / Dev duyệt code nhanh chóng.
 

@@ -1,6 +1,6 @@
 # Chuyên Đề 01: Kiến Trúc Ứng Dụng & Cấu Trúc Thư Mục (Architecture & Project Structure)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & Hồ Sơ Dự Án RoGym  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth)  
@@ -19,7 +19,7 @@
 ## MỤC LỤC
 1. [Triết Lý Kiến Trúc & Bối Cảnh Doanh Nghiệp](#1-triết-lý-kiến-trúc-bối-cảnh-doanh-nghiệp)
 2. [Cơ Sở Tham Chiếu Chuẩn Quốc Tế](#2-cơ-sở-tham-chiếu-chuẩn-quốc-tế)
-3. [TẦNG 1: Core Universal Spec — Kiến Trúc Monorepo vs Modular Monolith](#3-tầng-1-core-universal-spec--kiến-trúc-monorepo-vs-modular-monolith)
+3. [TẦNG 1: Core Universal Spec — Kiến Trúc Monorepo vs Modular Monolith](#3-tầng-1-core-universal-spec-kiến-trúc-monorepo-vs-modular-monolith)
    - 3.1. [Cấu hình Không gian làm việc pnpm Workspaces](#31-cấu-hình-không-gian-làm-việc-pnpm-workspaces)
    - 3.2. [Cấu hình Điều phối Tác vụ Turborepo v2 (`turbo.json`)](#32-cấu-hình-điều-phối-tác-vụ-turborepo-v2-turbojson)
    - 3.3. [Phân định ranh giới gói chia sẻ (@repo/ui, @repo/utils, @repo/tsconfig)](#33-phân-định-ranh-giới-gói-chia-sẻ-repoui-repoutils-repotsconfig)
@@ -27,18 +27,18 @@
    - 4.1. [Chiến lược SVG Sprites vs React SVG Component](#41-chiến-lược-svg-sprites-vs-react-svg-component)
    - 4.2. [Định dạng ảnh thế hệ mới (WebP / AVIF) & Accessible Picture Tag](#42-định-dạng-ảnh-thế-hệ-mới-webp-avif-accessible-picture-tag)
    - 4.3. [Chính sách Phân bổ thư mục & Caching vĩnh cửu](#43-chính-sách-phân-bổ-thư-mục-caching-vĩnh-cửu)
-5. [TẦNG 1: Kỷ Luật Đặt Tên File Đa Nền Tảng (Cross-Platform Case-Sensitive Guard)](#5-tầng-1-kỷ-luật-đặt-tên-file-đa-nền-tảng-cross-platform-case-sensitive-guard)
-6. [TẦNG 2: RoGym Implementation Profile — Bản Đồ Thư Mục `client/src/`](#6-tầng-2-rogym-implementation-profile--bản-đồ-thư-mục-clientsrc)
+5. [TẦNG 1: Quy Ước Đặt Tên File Đa Nền Tảng (Cross-Platform Case-Sensitive Guard)](#5-tầng-1-quy-ước-đặt-tên-file-đa-nền-tảng-cross-platform-case-sensitive-guard)
+6. [TẦNG 2: RoGym Implementation Profile — Bản Đồ Thư Mục `client/src/`](#6-tầng-2-rogym-implementation-profile-bản-đồ-thư-mục-clientsrc)
 7. [Ranh Giới Quyền Hạn Tuyệt Đối Giữa `layouts/`, `components/shared/` và `pages/`](#7-ranh-giới-quyền-hạn-tuyệt-đối-giữa-layouts-componentsshared-và-pages)
 8. [Quy Tắc Co-location Theo Chuẩn Bulletproof React](#8-quy-tắc-co-location-theo-chuẩn-bulletproof-react)
 9. [Case Study Co-location Chuyên Sâu: Màn Hình Lịch Tập Phức Tạp](#9-case-study-co-location-chuyên-sâu-màn-hình-lịch-tập-phức-tạp)
 10. [Quy Tắc Thăng Cấp Thành Phần (Rule of Three)](#10-quy-tắc-thăng-cấp-thành-phần-rule-of-three)
-11. [Quy Ước Đặt Tên & Kỷ Luật Nhập Khẩu (Naming & Import Disciplines)](#11-quy-ước-đặt-tên-kỷ-luật-nhập-khẩu-naming-import-disciplines)
-12. [Kỷ Luật Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)](#12-kỷ-luật-quản-lý-css-trong-cấu-trúc-co-location-tailwind-vs-bem)
+11. [Quy Ước Đặt Tên & Quy Tắc Import (Naming & Import Disciplines)](#11-quy-ước-đặt-tên-quy-tắc-import-naming-import-disciplines)
+12. [Quy Chuẩn Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)](#12-quy-chuẩn-quản-lý-css-trong-cấu-trúc-co-location-tailwind-vs-bem)
 13. [Component Anatomy Chuẩn Mực 4 Khối](#13-component-anatomy-chuẩn-mực-4-khối)
-14. [Phân Tích So Sánh Thực Chiến: Anti-Pattern vs Chuẩn Mực Doanh Nghiệp](#14-phân-tích-so-sánh-thực-chiến-anti-pattern-vs-chuẩn-mực-doanh-nghiệp)
+14. [Phân Tích Đối Chiếu Thực Tế: Anti-Pattern vs Chuẩn Mực Doanh Nghiệp](#14-phân-tích-đối-chiếu-thực-tế-anti-pattern-vs-chuẩn-mực-doanh-nghiệp)
 15. [Kiểm Soát Vòng Lặp Phụ Thuộc (Circular Dependencies Guard)](#15-kiểm-soát-vòng-lặp-phụ-thuộc-circular-dependencies-guard)
-16. [Tích Hợp Router & Cơ Chế Code-Splitting Với React.lazy](#16-tích-hợp-router--cơ-chế-code-splitting-với-reactlazy)
+16. [Tích Hợp Router & Cơ Chế Code-Splitting Với React.lazy](#16-tích-hợp-router-cơ-chế-code-splitting-với-reactlazy)
 17. [Bảng Checklist Định Lượng Tự Kiểm Tra Cấu Trúc Trước Khi Mở PR](#17-bảng-checklist-định-lượng-tự-kiểm-tra-cấu-trúc-trước-khi-mở-pr)
 18. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#18-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
@@ -62,7 +62,7 @@ Hệ thống tiêu chuẩn kiến trúc này được xây dựng vững chắc 
 1. **[Bulletproof React](https://github.com/alan2207/bulletproof-react) (Alan Eicker / Sandro Roth):** Kiến trúc React theo module tính năng khép kín (features-based), đóng gói Public API nghiêm ngặt qua `index.ts`, hạn chế phụ thuộc chéo và tối đa hóa tính co-location.
 2. **[Turborepo v2 Tasks Spec](https://turbo.build/repo/docs/core-concepts/monorepos/tasks) (Vercel):** Chuẩn mực điều phối luồng build, lint, test và cache vi mô cho các monorepo doanh nghiệp quy mô lớn.
 3. **[pnpm Workspaces](https://pnpm.io/workspaces):** Trình quản lý gói hiệu năng cao, tiết kiệm dung lượng đĩa bằng hard-links, giải quyết triệt để rò rỉ phụ thuộc ngầm (Phantom Dependencies) nhờ cấu trúc `node_modules` biệt lập.
-4. **[MDN Web Docs - Image Types & Formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types):** Tiêu chuẩn nén ảnh hiện đại WebP/AVIF và phần tử `<picture>` chuẩn trợ năng.
+4. **[MDN Web Docs - Image Types & Formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types):** Tiêu chuẩn nén ảnh hiện đại WebP/AVIF và phần tử `<picture>` chuẩn khả năng tiếp cận (Accessibility / A11y).
 5. **[Sara Soueidan - SVG Sprites Architecture](https://sarasoueidan.com/blog/structuring-grouping-referencing-in-svg/):** Kỹ thuật quản trị biểu tượng vector tối ưu hiệu năng render và bộ nhớ đệm HTTP.
 6. **[React.dev - Code-Splitting with lazy & Suspense](https://react.dev/reference/react/lazy):** Chiến lược phân tách gói mã nguồn theo tuyến đường (Route-based splitting) giảm dung lượng bundle tải ban đầu.
 
@@ -70,7 +70,7 @@ Hệ thống tiêu chuẩn kiến trúc này được xây dựng vững chắc 
 
 ## 3. TẦNG 1: Core Universal Spec — Kiến Trúc Monorepo vs Modular Monolith
 
-Mô hình kiến trúc được cấu trúc 2 tầng độc lập: Tầng 1 đặc tả nguyên lý phổ quát cho mọi hệ thống doanh nghiệp, Tầng 2 minh chứng bằng cấu trúc thực tế của dự án.
+Mô hình kiến trúc được cấu trúc 2 tầng độc lập: Tầng 1 đặc tả nguyên lý tiêu chuẩn cho mọi hệ thống doanh nghiệp, Tầng 2 minh chứng bằng cấu trúc thực tế của dự án.
 
 Khi ứng dụng phát triển vượt qua ranh giới của một SPA đơn lẻ (ví dụ: phát sinh thêm ứng dụng Mobile App bằng React Native, Cổng thông tin Đối tác, hoặc Admin Portal độc lập), tổ chức đứng trước 2 lựa chọn kiến trúc: **Modular Monolith** hoặc **Monorepo (Turborepo + pnpm workspaces)**.
 
@@ -252,7 +252,7 @@ export function ResponsiveImage({ src, alt, width, height, className }: Responsi
 
 ---
 
-## 5. TẦNG 1: Kỷ Luật Đặt Tên File Đa Nền Tảng (Cross-Platform Case-Sensitive Guard)
+## 5. TẦNG 1: Quy Ước Đặt Tên File Đa Nền Tảng (Cross-Platform Case-Sensitive Guard)
 
 Một lỗi kỹ thuật cực kỳ phổ biến trong các đội ngũ đa nền tảng (lập trình viên dùng Windows hoặc macOS, trong khi hệ thống CI/CD chạy Linux Container):
 - Hệ điều hành Windows và macOS theo mặc định là **Case-Insensitive** (không phân biệt chữ hoa/thường): File `UserCard.tsx` và `userCard.tsx` được coi là một.
@@ -442,7 +442,7 @@ client/src/pages/trainer/schedule/
 ├── types/                            ← Định nghĩa kiểu hiển thị riêng cho Calendar
 │   └── schedule-view.types.ts
 ├── TrainerSchedulePage.tsx           ← Smart Container đóng vai trò kết nối
-└── index.ts                          ← Điểm xuất khẩu duy nhất
+└── index.ts                          ← Điểm export duy nhất
 ```
 
 ### Sơ Đồ Luồng Dữ Liệu Co-location (Data Flow Diagram)
@@ -495,11 +495,11 @@ flowchart TD
 2. **Bước 2 - Trừu tượng hóa Props:** Loại bỏ toàn bộ các trường dữ liệu mang tính nghiệp vụ riêng biệt (ví dụ: thay `trainerId` bằng `id`, thay `trainerName` bằng `title`).
 3. **Bước 3 - Di chuyển file:** Đưa component vào `src/components/ui/` (nếu là primitive nguyên tử) hoặc `src/components/shared/` (nếu là khối phức hợp).
 4. **Bước 4 - Kiểm thử toàn diện:** Bắt buộc viết bộ Unit Test Vitest `ComponentName.test.tsx` với độ bao phủ các trạng thái (loading, empty, error, disabled).
-5. **Bước 5 - Xuất khẩu Trực tiếp (Direct Imports over Barrel Files - `PERF-VCL-001`):** Tránh tạo các barrel files trung gian re-export hàng loạt (`export * from './...'`). Khuyến nghị import trực tiếp từ đường dẫn tệp cụ thể (ví dụ: `import { Button } from '@/components/ui/button'`) hoặc cấu hình `optimizePackageImports` (trên Next.js) / Vite path resolution để loại bỏ chi phí nạp 200–800ms và bảo toàn hiệu năng tree-shaking của bundler. Cập nhật tài liệu tham chiếu trong [`04-component-patterns.md`](./04-component-patterns.md).
+5. **Bước 5 - Import Trực Tiếp Thay Vì Barrel Files (Direct Imports over Barrel Files - `PERF-VCL-001`):** Tránh tạo các barrel files trung gian re-export hàng loạt (`export * from './...'`). Khuyến nghị import trực tiếp từ đường dẫn tệp cụ thể (ví dụ: `import { Button } from '@/components/ui/button'`) hoặc cấu hình `optimizePackageImports` (trên Next.js) / Vite path resolution để loại bỏ chi phí nạp 200–800ms và bảo toàn hiệu năng tree-shaking của bundler. Cập nhật tài liệu tham chiếu trong [`04-component-patterns.md`](./04-component-patterns.md).
 
 ---
 
-## 11. Quy Ước Đặt Tên & Kỷ Luật Nhập Khẩu (Naming & Import Disciplines)
+## 11. Quy Ước Đặt Tên & Quy Tắc Import (Naming & Import Disciplines)
 
 ### 11.1. Quy ước Đặt Tên Tập Tin (File Naming)
 - **React Components:** Sử dụng `PascalCase.tsx` (ví dụ: `TrainerItemCard.tsx`, `FormField.tsx`, `DashboardLayout.tsx`).
@@ -508,7 +508,7 @@ flowchart TD
 - **API Services:** Sử dụng `kebab-case.service.ts` (ví dụ: `package.service.ts`, `member.service.ts`).
 - **Kiểm thử Unit Tests:** Đặt cùng thư mục với file được test, kèm hậu tố `.test.tsx` hoặc `.test.ts` (ví dụ: `Form.test.tsx`, `authStore.test.ts`).
 
-### 11.2. Kỷ Luật Tổ Chức Khối Import (Import Ordering)
+### 11.2. Quy Tắc Tổ Chức Khối Import (Import Ordering)
 Để giữ mã nguồn sạch sẽ và tránh lộn xộn, mọi file code trong dự án bắt buộc sắp xếp các câu lệnh `import` theo thứ tự 5 nhóm phân cách bởi một dòng trống:
 
 ```tsx
@@ -536,7 +536,7 @@ import type { PackageCardProps } from './types'
 
 ---
 
-## 12. Kỷ Luật Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)
+## 12. Quy Chuẩn Quản Lý CSS Trong Cấu Trúc Co-location (Tailwind vs BEM)
 
 Trong hệ thống, giao diện được xây dựng bằng sự phối hợp nhịp nhàng giữa **Tailwind CSS Utility Classes** và **Kiến trúc BEM Stylesheet thuần 100% mã HEX**:
 
@@ -665,7 +665,7 @@ TrainerItemCard.displayName = 'TrainerItemCard'
 
 ---
 
-## 14. Phân Tích So Sánh Thực Chiến: Anti-Pattern vs Chuẩn Mực Doanh Nghiệp
+## 14. Phân Tích Đối Chiếu Thực Tế: Anti-Pattern vs Chuẩn Mực Doanh Nghiệp
 
 Để thấy rõ sự khác biệt giữa phong cách lập trình lộn xộn và chuẩn mực doanh nghiệp, hãy cùng xem xét hai đoạn mã dưới đây:
 
@@ -692,7 +692,7 @@ export function BadTrainerCard({ trainer }: any) {
 }
 ```
 
-### ✅ Chuẩn Mực Doanh Nghiệp: Rõ Ràng, Tối Ưu, 100% Trợ Năng
+### ✅ Chuẩn Mực Doanh Nghiệp: Rõ Ràng, Tối Ưu, 100% Khả Năng Tiếp Cận (A11y)
 - Cấu trúc 4 khối phân minh rõ ràng.
 - Bọc bằng `Card as="article"`, thẻ tiêu đề `<h3>`, nút bấm `<Button>` chuẩn mực.
 - Tính toán trực tiếp trong render body, không gây tốn bộ nhớ cache cho `useMemo` thừa.

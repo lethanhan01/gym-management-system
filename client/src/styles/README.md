@@ -44,6 +44,7 @@ flowchart TD
 ```
 
 ### Ba Nguyên Tắc Cốt Lõi Bất Di Bất Dịch
+
 1. **Dark Mode First & Theme-Agnostic**: Toàn bộ hệ thống mặc định vận hành trên nền tối cao cấp (`#080e0b`). Khi chuyển sang light mode (`[data-theme='light']`), các biến semantic tự động chuyển đổi giá trị, mã JSX **không cần thay đổi class hay thêm tiền tố `dark:`**.
 2. **Kỷ luật 100% HEX trong Primitives (`SEM-TOKEN-001`)**: Tất cả mã màu khai báo tại `tokens/primitive.css` bắt buộc phải là HEX 6 ký tự (`#RRGGBB`) hoặc 8 ký tự (`#RRGGBBAA`). Tuyệt đối **CẤM** sử dụng `rgb()`, `rgba()`, `hsl()`, `hsla()` hay tên màu HTML (`red`, `blue`...).
 3. **100% Semantic Tokens trong Components & Primitives (`SEM-TOKEN-002`, `SEM-TOKEN-009`)**: Mọi component (kể cả UI Primitives tại `src/components/ui/`) **chỉ được phép tiêu thụ Semantic Tokens** (`bg-surface-*`, `text-fg-*`, `border-line-*`, `var(--color-*)`). Tuyệt đối **CẤM** dùng trực tiếp biến `--primitive-*` hoặc mã HEX thô trong JSX/TSX.
@@ -76,13 +77,6 @@ client/src/styles/
 └── README.md                     # Tài liệu này
 ```
 
-> [!NOTE]
-> **Các file và class đã bị KHAI TỬ HOÀN TOÀN (Dead Code Elimination):**
-> - `typography.css`: **Đã xóa**. Selector `.rogym-eyebrow` đã được gộp vào `globals.css`.
-> - `utilities.css`: **Đã xóa**. Selector `.no-scrollbar` đã được gộp vào `globals.css`. Các utility rác khác đã bị dọn dẹp.
-> - `src/styles/contrast-pairs.json` (tại thư mục root): **Đã xóa** để tránh trùng lặp. Toàn bộ công cụ kiểm toán hiện trỏ trực tiếp về `tokens/contrast-pairs.json`.
-> - Các class cũ: `.btn-primary`, `.btn-secondary`, `.rogym-btn`, `.input-base`, `.rogym-text-secondary`, `.rogym-text-dim`, `.rogym-text-accent`, `.rogym-text-green-dark` đã bị cấm và xóa sạch khỏi dự án.
-
 ---
 
 ## 3. Bảng Tra Cứu Toàn Diện Semantic Tokens (Dual-Theme Cheat Sheet)
@@ -91,65 +85,66 @@ Dưới đây là từ điển tra cứu đầy đủ 100% các Design Tokens ng
 
 ### 3.1. Surfaces (Bề Mặt & Nền Giao Diện)
 
-| Tailwind Class | Token Biến CSS | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng |
-| :--- | :--- | :--- | :--- | :--- |
-| `bg-surface-base` | `--color-surface-base` | `#080e0b` | `#f8fafc` | Nền canvas chính của toàn bộ trang web |
-| `bg-surface-sunken` | `--color-surface-sunken` | `#030907` | `#f1f5f9` | Nền chìm sâu hơn base (track thanh cuộn, container lõm) |
-| `bg-surface-sunken-alt` | `--color-surface-sunken-alt` | `#040d08` | `#e2e8f0` | Nền chìm thay thế cho các khối phân vùng sâu |
-| `bg-surface-card` | `--color-surface-card` | `#0f1c16` | `#ffffff` | Nền thẻ (card), panel, modal, widget floating chuẩn |
-| `bg-surface-card-hover` | `--color-surface-card-hover` | `#132218` | `#f1f5f9` | Trạng thái hover của các thẻ hoặc hàng danh sách tương tác |
-| `bg-surface-card-inset` | `--color-surface-card-inset` | `#0b1610` | `#f8fafc` | Nền input, dropdown item chìm, header bảng biểu |
-| `bg-surface-elevated` | `--color-surface-elevated` | `#1a2520` | `#ffffff` | Nền các phần tử nổi trên card (popover, dropdown menu, tooltip) |
-| `bg-surface-elevated-accent`| `--color-surface-elevated-accent`| `#1a3326` | `#ecfdf5` | Nền nổi bật có sắc xanh nhẹ cho item được chọn / active |
-| `bg-surface-inverse` | `--color-surface-inverse` | `#ffffff` | `#0f172a` | Nền tương phản đảo ngược (badge trắng trên nền tối, tooltip đen) |
-| `bg-surface-glass` | `--color-surface-glass` | `#0c1611d1` | `#ffffffcc` | Nền kính mờ thể thao cao cấp (Dark Glassmorphism kèm backdrop-blur) |
-| `bg-surface-overlay` | `--color-surface-overlay` | `#00000099` | `#ffffffeb` | Lớp backdrop làm mờ nền khi mở modal / dialog |
+| Tailwind Class               | Token Biến CSS                    | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng                                            |
+| :--------------------------- | :-------------------------------- | :------------ | :------------- | :------------------------------------------------------------------ |
+| `bg-surface-base`            | `--color-surface-base`            | `#080e0b`     | `#f8fafc`      | Nền canvas chính của toàn bộ trang web                              |
+| `bg-surface-sunken`          | `--color-surface-sunken`          | `#030907`     | `#f1f5f9`      | Nền chìm sâu hơn base (track thanh cuộn, container lõm)             |
+| `bg-surface-sunken-alt`      | `--color-surface-sunken-alt`      | `#040d08`     | `#e2e8f0`      | Nền chìm thay thế cho các khối phân vùng sâu                        |
+| `bg-surface-card`            | `--color-surface-card`            | `#0f1c16`     | `#ffffff`      | Nền thẻ (card), panel, modal, widget floating chuẩn                 |
+| `bg-surface-card-hover`      | `--color-surface-card-hover`      | `#132218`     | `#f1f5f9`      | Trạng thái hover của các thẻ hoặc hàng danh sách tương tác          |
+| `bg-surface-card-inset`      | `--color-surface-card-inset`      | `#0b1610`     | `#f8fafc`      | Nền input, dropdown item chìm, header bảng biểu                     |
+| `bg-surface-elevated`        | `--color-surface-elevated`        | `#1a2520`     | `#ffffff`      | Nền các phần tử nổi trên card (popover, dropdown menu, tooltip)     |
+| `bg-surface-elevated-accent` | `--color-surface-elevated-accent` | `#1a3326`     | `#ecfdf5`      | Nền nổi bật có sắc xanh nhẹ cho item được chọn / active             |
+| `bg-surface-inverse`         | `--color-surface-inverse`         | `#ffffff`     | `#0f172a`      | Nền tương phản đảo ngược (badge trắng trên nền tối, tooltip đen)    |
+| `bg-surface-glass`           | `--color-surface-glass`           | `#0c1611d1`   | `#ffffffcc`    | Nền kính mờ thể thao cao cấp (Dark Glassmorphism kèm backdrop-blur) |
+| `bg-surface-overlay`         | `--color-surface-overlay`         | `#00000099`   | `#ffffffeb`    | Lớp backdrop làm mờ nền khi mở modal / dialog                       |
 
 ### 3.2. Foregrounds (Màu Chữ, Nhãn & Biểu Tượng)
 
-| Tailwind Class | Token Biến CSS | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng |
-| :--- | :--- | :--- | :--- | :--- |
-| `text-fg-primary` | `--color-fg-primary` | `#ffffff` | `#0f172a` | Tiêu đề chính (H1-H6), văn bản quan trọng bậc nhất |
-| `text-fg-secondary` | `--color-fg-secondary` | `#bbcabf` | `#334155` | Văn bản nội dung phụ, nhãn mô tả thông thường |
-| `text-fg-muted` | `--color-fg-muted` | `#8ab89c` | `#64748b` | Placeholder, text chú thích, timestamp mờ |
-| `text-fg-subtle` | `--color-fg-subtle` | `#ffffff73` | `#94a3b8` | Icon vô hiệu, text trạng thái mờ tinh tế |
-| `text-fg-disabled` | `--color-fg-disabled` | `#ffffff40` | `#cbd5e1` | Văn bản và icon ở trạng thái bị vô hiệu hóa hoàn toàn |
-| `text-fg-on-inverse` | `--color-fg-on-inverse` | `#0a0f0e` | `#ffffff` | Chữ nằm trên nền đảo ngược `surface-inverse` |
-| `text-fg-on-inverse-muted`| `--color-fg-on-inverse-muted`| `#00000080` | `#e2e8f0` | Chữ mờ nằm trên nền đảo ngược `surface-inverse` |
-| `text-fg-on-solid` | `--color-fg-on-solid` | `#ffffff` | `#ffffff` | Chữ nằm trên nền solid đậm có màu (badge trạng thái, alert) |
+| Tailwind Class             | Token Biến CSS                | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng                                    |
+| :------------------------- | :---------------------------- | :------------ | :------------- | :---------------------------------------------------------- |
+| `text-fg-primary`          | `--color-fg-primary`          | `#ffffff`     | `#0f172a`      | Tiêu đề chính (H1-H6), văn bản quan trọng bậc nhất          |
+| `text-fg-secondary`        | `--color-fg-secondary`        | `#bbcabf`     | `#334155`      | Văn bản nội dung phụ, nhãn mô tả thông thường               |
+| `text-fg-muted`            | `--color-fg-muted`            | `#8ab89c`     | `#64748b`      | Placeholder, text chú thích, timestamp mờ                   |
+| `text-fg-subtle`           | `--color-fg-subtle`           | `#ffffff73`   | `#94a3b8`      | Icon vô hiệu, text trạng thái mờ tinh tế                    |
+| `text-fg-disabled`         | `--color-fg-disabled`         | `#ffffff40`   | `#cbd5e1`      | Văn bản và icon ở trạng thái bị vô hiệu hóa hoàn toàn       |
+| `text-fg-on-inverse`       | `--color-fg-on-inverse`       | `#0a0f0e`     | `#ffffff`      | Chữ nằm trên nền đảo ngược `surface-inverse`                |
+| `text-fg-on-inverse-muted` | `--color-fg-on-inverse-muted` | `#00000080`   | `#e2e8f0`      | Chữ mờ nằm trên nền đảo ngược `surface-inverse`             |
+| `text-fg-on-solid`         | `--color-fg-on-solid`         | `#ffffff`     | `#ffffff`      | Chữ nằm trên nền solid đậm có màu (badge trạng thái, alert) |
 
 ### 3.3. Lines & Borders (Đường Viền & Phân Cách)
 
-| Tailwind Class | Token Biến CSS | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng |
-| :--- | :--- | :--- | :--- | :--- |
-| `border-line-subtle` | `--color-line-subtle` | `#ffffff12` | `#e2e8f0` | Đường kẻ mờ, phân cách giữa các item trong danh sách |
-| `border-line-divider` | `--color-line-divider` | `#ffffff0a` | `#f1f5f9` | Đường phân chia khu vực lớn giữa các section |
-| `border-line-default` | `--color-line-default` | `#ffffff1a` | `#cbd5e1` | Viền mặc định cho card, container, bảng biểu, input |
-| `border-line-strong` | `--color-line-strong` | `#ffffff73` | `#94a3b8` | Viền tương tác nổi bật khi hover hoặc active |
-| `border-line-hover` | `--color-line-hover` | `#ffffff` | `#64748b` | Viền trạng thái hover nhấn mạnh |
-| `border-line-accent-subtle`| `--color-line-accent-subtle`| `#42e09e1a`| `#99f6e4` | Viền viền xanh teal tinh tế cho sidebar, card công nghệ |
-| `border-line-accent-hover` | `--color-line-accent-hover` | `#42e09e66`| `#2dd4bf` | Viền xanh teal khi hover vào các thẻ tính năng đặc biệt |
-| `ring-line-focus` | `--color-line-focus` | `#42e09e` | `#0d9488` | Vòng sáng focus-visible đạt chuẩn trợ năng tiếp cận (WCAG 2.1 AA) |
+| Tailwind Class              | Token Biến CSS               | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng                                          |
+| :-------------------------- | :--------------------------- | :------------ | :------------- | :---------------------------------------------------------------- |
+| `border-line-subtle`        | `--color-line-subtle`        | `#ffffff12`   | `#e2e8f0`      | Đường kẻ mờ, phân cách giữa các item trong danh sách              |
+| `border-line-divider`       | `--color-line-divider`       | `#ffffff0a`   | `#f1f5f9`      | Đường phân chia khu vực lớn giữa các section                      |
+| `border-line-default`       | `--color-line-default`       | `#ffffff1a`   | `#cbd5e1`      | Viền mặc định cho card, container, bảng biểu, input               |
+| `border-line-strong`        | `--color-line-strong`        | `#ffffff73`   | `#94a3b8`      | Viền tương tác nổi bật khi hover hoặc active                      |
+| `border-line-hover`         | `--color-line-hover`         | `#ffffff`     | `#64748b`      | Viền trạng thái hover nhấn mạnh                                   |
+| `border-line-accent-subtle` | `--color-line-accent-subtle` | `#42e09e1a`   | `#99f6e4`      | Viền viền xanh teal tinh tế cho sidebar, card công nghệ           |
+| `border-line-accent-hover`  | `--color-line-accent-hover`  | `#42e09e66`   | `#2dd4bf`      | Viền xanh teal khi hover vào các thẻ tính năng đặc biệt           |
+| `ring-line-focus`           | `--color-line-focus`         | `#42e09e`     | `#0d9488`      | Vòng sáng focus-visible đạt chuẩn trợ năng tiếp cận (WCAG 2.1 AA) |
 
 ### 3.4. Actions & Brand (Bản Sắc Thương Hiệu & Tương Tác)
 
-| Tailwind Class | Token Biến CSS | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng |
-| :--- | :--- | :--- | :--- | :--- |
-| `bg-action-primary` | `--color-action-primary` | `#06c384` | `#047857` | Nền nút bấm chính CTA (Call To Action), switch active |
-| `hover:bg-action-primary-hover`| `--color-action-primary-hover`| `#08d891` | `#00492f` | Trạng thái hover của nút bấm chính CTA |
-| `text-action-primary-fg` | `--color-action-primary-fg` | `#00492f` | `#ffffff` | Màu chữ trên nền nút bấm CTA (tương phản AA 4.5:1) |
-| `text-action-primary-fg-strong`| `--color-action-primary-fg-strong`| `#003d28` | `#ffffff` | Màu chữ đậm nét trên nút CTA khi active |
-| `bg-action-primary-soft` | `--color-action-primary-soft` | `#06c38414` | `#ecfdf5` | Nền nhạt cho nút phụ (ghost/outline), badge active |
-| `border-action-primary-soft-border`| `--color-action-primary-soft-border`| `#06c38438`| `#a7f3d0` | Viền cho nút bấm dạng soft/outline màu xanh thương hiệu |
-| `text-action-accent` | `--color-action-accent` | `#42e09e` | `#0d9488` | Màu nhấn hành động phụ Teal, link nổi bật, icon active |
-| `bg-action-accent-soft` | `--color-action-accent-soft` | `#42e09e1f` | `#99f6e4` | Nền mềm phụ màu Teal cho tag/badge thể thao |
-| `text-accent` | `--color-accent` | `#42e09e` | `#0d9488` | Alias đồng nghĩa cho điểm nhấn Accent |
-| `bg-accent-soft` | `--color-accent-soft` | `#42e09e1f` | `#99f6e4` | Alias đồng nghĩa cho nền mềm Accent |
-| `ring-focus-ring` | `--color-focus-ring` | `#42e09e` | `#0d9488` | Vòng tiêu điểm focus-visible cho bàn phím |
+| Tailwind Class                      | Token Biến CSS                       | Dark Mode HEX | Light Mode HEX | Ý Nghĩa & Vị Trí Sử Dụng                                |
+| :---------------------------------- | :----------------------------------- | :------------ | :------------- | :------------------------------------------------------ |
+| `bg-action-primary`                 | `--color-action-primary`             | `#06c384`     | `#047857`      | Nền nút bấm chính CTA (Call To Action), switch active   |
+| `hover:bg-action-primary-hover`     | `--color-action-primary-hover`       | `#08d891`     | `#00492f`      | Trạng thái hover của nút bấm chính CTA                  |
+| `text-action-primary-fg`            | `--color-action-primary-fg`          | `#00492f`     | `#ffffff`      | Màu chữ trên nền nút bấm CTA (tương phản AA 4.5:1)      |
+| `text-action-primary-fg-strong`     | `--color-action-primary-fg-strong`   | `#003d28`     | `#ffffff`      | Màu chữ đậm nét trên nút CTA khi active                 |
+| `bg-action-primary-soft`            | `--color-action-primary-soft`        | `#06c38414`   | `#ecfdf5`      | Nền nhạt cho nút phụ (ghost/outline), badge active      |
+| `border-action-primary-soft-border` | `--color-action-primary-soft-border` | `#06c38438`   | `#a7f3d0`      | Viền cho nút bấm dạng soft/outline màu xanh thương hiệu |
+| `text-action-accent`                | `--color-action-accent`              | `#42e09e`     | `#0d9488`      | Màu nhấn hành động phụ Teal, link nổi bật, icon active  |
+| `bg-action-accent-soft`             | `--color-action-accent-soft`         | `#42e09e1f`   | `#99f6e4`      | Nền mềm phụ màu Teal cho tag/badge thể thao             |
+| `text-accent`                       | `--color-accent`                     | `#42e09e`     | `#0d9488`      | Alias đồng nghĩa cho điểm nhấn Accent                   |
+| `bg-accent-soft`                    | `--color-accent-soft`                | `#42e09e1f`   | `#99f6e4`      | Alias đồng nghĩa cho nền mềm Accent                     |
+| `ring-focus-ring`                   | `--color-focus-ring`                 | `#42e09e`     | `#0d9488`      | Vòng tiêu điểm focus-visible cho bàn phím               |
 
 ### 3.5. Statuses (Trạng Thái Phản Hồi Toàn Diện)
 
 Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
+
 - `solid`: Nền đậm cho badge hoặc nút cảnh báo quan trọng
 - `on-solid`: Màu chữ tương phản cao hiển thị trên nền solid
 - `fg`: Màu chữ và biểu tượng tương phản cao hiển thị trên nền nhạt
@@ -157,58 +152,58 @@ Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
 - `border`: Đường viền mềm đi kèm nền nhạt
 - `surface`: Nền tối ưu cho Toast notification hoặc hộp thoại nổi
 
-| Trạng Thái | Vai Trò | Tailwind Class | Dark HEX | Light HEX | Mô Tả |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Success** | `solid` | `bg-status-success-solid` | `#06c384` | `#059669` | Nền đậm badge thành công |
-| | `on-solid` | `text-status-success-on-solid`| `#00492f` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-success-fg` | `#b6f4d7` | `#065f46` | Chữ / icon trên nền nhạt |
-| | `bg` | `bg-status-success-bg` | `#06c38421`| `#ecfdf5` | Nền nhạt thông báo thành công |
-| | `border` | `border-status-success-border`| `#06c38445`| `#a7f3d0` | Viền thông báo thành công |
-| | `surface`| `bg-status-success-surface` | `#173527` | `#ffffff` | Nền Toast thông báo thành công |
-| **Warning** | `solid` | `bg-status-warning-solid` | `#f59e0b` | `#d97706` | Nền đậm cảnh báo |
-| | `on-solid` | `text-status-warning-on-solid`| `#ffffff` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-warning-fg` | `#fcd34d` | `#92400e` | Chữ / icon cảnh báo trên nền nhạt |
-| | `bg` | `bg-status-warning-bg` | `#f59e0b14`| `#fffbeb` | Nền nhạt cảnh báo |
-| | `border` | `border-status-warning-border`| `#f59e0b38`| `#fde68a` | Viền thông báo cảnh báo |
-| | `surface`| `bg-status-warning-surface` | `#332412` | `#ffffff` | Nền Toast thông báo cảnh báo |
-| **Danger** | `solid` | `bg-status-danger-solid` | `#ef4444` | `#dc2626` | Nền đậm báo lỗi nguy hiểm |
-| | `on-solid` | `text-status-danger-on-solid` | `#ffffff` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-danger-fg` | `#ff6b6b` | `#991b1b` | Chữ / icon lỗi trên nền nhạt |
-| | `bg` | `bg-status-danger-bg` | `#ef444421`| `#fef2f2` | Nền nhạt báo lỗi |
-| | `border` | `border-status-danger-border` | `#ef444445`| `#fecaca` | Viền thông báo lỗi |
-| | `surface`| `bg-status-danger-surface` | `#321616` | `#ffffff` | Nền Toast báo lỗi nguy cấp |
-| **Info** | `solid` | `bg-status-info-solid` | `#3b82f6` | `#2563eb` | Nền đậm thông tin |
-| | `on-solid` | `text-status-info-on-solid` | `#ffffff` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-info-fg` | `#93c5fd` | `#1e40af` | Chữ / icon thông tin trên nền nhạt |
-| | `bg` | `bg-status-info-bg` | `#3b82f621`| `#eff6ff` | Nền nhạt thông tin |
-| | `border` | `border-status-info-border` | `#3b82f645`| `#bfdbfe` | Viền hộp thoại thông tin |
-| | `surface`| `bg-status-info-surface` | `#132238` | `#ffffff` | Nền Toast hộp thoại thông tin |
-| **Neutral** | `solid` | `bg-status-neutral-solid` | `#6b7280` | `#4b5563` | Nền đậm trung tính |
-| | `on-solid` | `text-status-neutral-on-solid`| `#ffffff` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-neutral-fg` | `#9ca3af` | `#374151` | Chữ / icon trung tính |
-| | `bg` | `bg-status-neutral-bg` | `#6b728021`| `#f3f4f6` | Nền nhạt trung tính |
-| | `border` | `border-status-neutral-border`| `#6b728045`| `#e5e7eb` | Viền trung tính |
-| | `surface`| `bg-status-neutral-surface` | `#1f2937` | `#ffffff` | Nền Toast trung tính |
-| **Accent** | `solid` | `bg-status-accent-solid` | `#8b5cf6` | `#7c3aed` | Nền đậm đặc quyền VIP / Hạng vé |
-| | `on-solid` | `text-status-accent-on-solid` | `#ffffff` | `#ffffff` | Chữ trên nền solid |
-| | `fg` | `text-status-accent-fg` | `#c4b5fd` | `#5b21b6` | Chữ / icon tím VIP |
-| | `bg` | `bg-status-accent-bg` | `#8b5cf621`| `#f5f3ff` | Nền nhạt tím VIP |
-| | `border` | `border-status-accent-border` | `#8b5cf645`| `#ddd6fe` | Viền nhãn tím VIP |
-| | `surface`| `bg-status-accent-surface` | `#2e1065` | `#ffffff` | Nền Toast tím VIP |
+| Trạng Thái  | Vai Trò    | Tailwind Class                 | Dark HEX    | Light HEX | Mô Tả                              |
+| :---------- | :--------- | :----------------------------- | :---------- | :-------- | :--------------------------------- |
+| **Success** | `solid`    | `bg-status-success-solid`      | `#06c384`   | `#059669` | Nền đậm badge thành công           |
+|             | `on-solid` | `text-status-success-on-solid` | `#00492f`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-success-fg`       | `#b6f4d7`   | `#065f46` | Chữ / icon trên nền nhạt           |
+|             | `bg`       | `bg-status-success-bg`         | `#06c38421` | `#ecfdf5` | Nền nhạt thông báo thành công      |
+|             | `border`   | `border-status-success-border` | `#06c38445` | `#a7f3d0` | Viền thông báo thành công          |
+|             | `surface`  | `bg-status-success-surface`    | `#173527`   | `#ffffff` | Nền Toast thông báo thành công     |
+| **Warning** | `solid`    | `bg-status-warning-solid`      | `#f59e0b`   | `#d97706` | Nền đậm cảnh báo                   |
+|             | `on-solid` | `text-status-warning-on-solid` | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-warning-fg`       | `#fcd34d`   | `#92400e` | Chữ / icon cảnh báo trên nền nhạt  |
+|             | `bg`       | `bg-status-warning-bg`         | `#f59e0b14` | `#fffbeb` | Nền nhạt cảnh báo                  |
+|             | `border`   | `border-status-warning-border` | `#f59e0b38` | `#fde68a` | Viền thông báo cảnh báo            |
+|             | `surface`  | `bg-status-warning-surface`    | `#332412`   | `#ffffff` | Nền Toast thông báo cảnh báo       |
+| **Danger**  | `solid`    | `bg-status-danger-solid`       | `#ef4444`   | `#dc2626` | Nền đậm báo lỗi nguy hiểm          |
+|             | `on-solid` | `text-status-danger-on-solid`  | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-danger-fg`        | `#ff6b6b`   | `#991b1b` | Chữ / icon lỗi trên nền nhạt       |
+|             | `bg`       | `bg-status-danger-bg`          | `#ef444421` | `#fef2f2` | Nền nhạt báo lỗi                   |
+|             | `border`   | `border-status-danger-border`  | `#ef444445` | `#fecaca` | Viền thông báo lỗi                 |
+|             | `surface`  | `bg-status-danger-surface`     | `#321616`   | `#ffffff` | Nền Toast báo lỗi nguy cấp         |
+| **Info**    | `solid`    | `bg-status-info-solid`         | `#3b82f6`   | `#2563eb` | Nền đậm thông tin                  |
+|             | `on-solid` | `text-status-info-on-solid`    | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-info-fg`          | `#93c5fd`   | `#1e40af` | Chữ / icon thông tin trên nền nhạt |
+|             | `bg`       | `bg-status-info-bg`            | `#3b82f621` | `#eff6ff` | Nền nhạt thông tin                 |
+|             | `border`   | `border-status-info-border`    | `#3b82f645` | `#bfdbfe` | Viền hộp thoại thông tin           |
+|             | `surface`  | `bg-status-info-surface`       | `#132238`   | `#ffffff` | Nền Toast hộp thoại thông tin      |
+| **Neutral** | `solid`    | `bg-status-neutral-solid`      | `#6b7280`   | `#4b5563` | Nền đậm trung tính                 |
+|             | `on-solid` | `text-status-neutral-on-solid` | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-neutral-fg`       | `#9ca3af`   | `#374151` | Chữ / icon trung tính              |
+|             | `bg`       | `bg-status-neutral-bg`         | `#6b728021` | `#f3f4f6` | Nền nhạt trung tính                |
+|             | `border`   | `border-status-neutral-border` | `#6b728045` | `#e5e7eb` | Viền trung tính                    |
+|             | `surface`  | `bg-status-neutral-surface`    | `#1f2937`   | `#ffffff` | Nền Toast trung tính               |
+| **Accent**  | `solid`    | `bg-status-accent-solid`       | `#8b5cf6`   | `#7c3aed` | Nền đậm đặc quyền VIP / Hạng vé    |
+|             | `on-solid` | `text-status-accent-on-solid`  | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `fg`       | `text-status-accent-fg`        | `#c4b5fd`   | `#5b21b6` | Chữ / icon tím VIP                 |
+|             | `bg`       | `bg-status-accent-bg`          | `#8b5cf621` | `#f5f3ff` | Nền nhạt tím VIP                   |
+|             | `border`   | `border-status-accent-border`  | `#8b5cf645` | `#ddd6fe` | Viền nhãn tím VIP                  |
+|             | `surface`  | `bg-status-accent-surface`     | `#2e1065`   | `#ffffff` | Nền Toast tím VIP                  |
 
 ### 3.6. Charts & Data Visualization (Biểu Đồ & Trực Quan Hóa Dữ Liệu)
 
-| Token Biến CSS | Dark Mode HEX | Light Mode HEX | Ý Nghĩa Dữ Liệu |
-| :--- | :--- | :--- | :--- |
-| `--color-chart-1` | `#06c384` | `#059669` | Chuỗi dữ liệu chính (Doanh thu, Buổi tập hoàn thành) |
-| `--color-chart-2` | `#42e09e` | `#0d9488` | Chuỗi dữ liệu phụ (Số hội viên mới, Tần suất tập) |
-| `--color-chart-3` | `#3b82f6` | `#2563eb` | Chuỗi so sánh kỳ trước, dữ liệu mục tiêu |
-| `--color-chart-4` | `#f59e0b` | `#d97706` | Dữ liệu chú ý, hội viên sắp hết hạn gói |
-| `--color-chart-5` | `#8b5cf6` | `#7c3aed` | Dữ liệu đặc quyền PT, phân khúc khách hàng VIP |
-| `--color-chart-6` | `#ef4444` | `#dc2626` | Tỉ lệ hủy lịch, sự cố thiết bị |
-| `--color-chart-grid` | `#ffffff12` | `#e2e8f0` | Lưới tọa độ Cartesian grid trong Recharts |
-| `--color-chart-axis` | `#8ab89c` | `#64748b` | Màu chữ và vạch chia trục tọa độ X/Y |
-| `--color-chart-tooltip-bg`| `#1a2520` | `#ffffff` | Nền tooltip hiển thị số liệu khi hover điểm |
+| Token Biến CSS             | Dark Mode HEX | Light Mode HEX | Ý Nghĩa Dữ Liệu                                      |
+| :------------------------- | :------------ | :------------- | :--------------------------------------------------- |
+| `--color-chart-1`          | `#06c384`     | `#059669`      | Chuỗi dữ liệu chính (Doanh thu, Buổi tập hoàn thành) |
+| `--color-chart-2`          | `#42e09e`     | `#0d9488`      | Chuỗi dữ liệu phụ (Số hội viên mới, Tần suất tập)    |
+| `--color-chart-3`          | `#3b82f6`     | `#2563eb`      | Chuỗi so sánh kỳ trước, dữ liệu mục tiêu             |
+| `--color-chart-4`          | `#f59e0b`     | `#d97706`      | Dữ liệu chú ý, hội viên sắp hết hạn gói              |
+| `--color-chart-5`          | `#8b5cf6`     | `#7c3aed`      | Dữ liệu đặc quyền PT, phân khúc khách hàng VIP       |
+| `--color-chart-6`          | `#ef4444`     | `#dc2626`      | Tỉ lệ hủy lịch, sự cố thiết bị                       |
+| `--color-chart-grid`       | `#ffffff12`   | `#e2e8f0`      | Lưới tọa độ Cartesian grid trong Recharts            |
+| `--color-chart-axis`       | `#8ab89c`     | `#64748b`      | Màu chữ và vạch chia trục tọa độ X/Y                 |
+| `--color-chart-tooltip-bg` | `#1a2520`     | `#ffffff`      | Nền tooltip hiển thị số liệu khi hover điểm          |
 
 ---
 
@@ -217,24 +212,28 @@ Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
 Tại `client/src/styles/tokens/non-color.css`, hệ thống định nghĩa các thông số hình học và chuyển động chuẩn mực:
 
 ### 4.1. Thang Z-Index Chuẩn 5 Tầng (`SEM-TOKEN-010`)
+
 Tuyệt đối **CẤM** sử dụng các giá trị z-index tùy tiện (`z-[999]`, `z-[9999]`). Bắt buộc dùng thang 5 tầng chuẩn sau:
 
-| Tầng | Biến CSS | Giá Trị Số | Vai Trò & Vị Trí Áp Dụng |
-| :--- | :--- | :--- | :--- |
-| **Base** | `--z-base` | `0` | Nội dung luồng thông thường trên trang (Static content) |
-| **Sticky** | `--z-sticky` | `10` | Header cố định, thanh lọc dính, tiêu đề bảng cuộn |
-| **Dropdown** | `--z-dropdown` | `20` | Dropdown menu, Popover, Autocomplete listbox, DatePicker |
-| **Modal** | `--z-modal` | `50` | Dialog, Modal popup, Drawer trượt từ cạnh, Backdrop phủ mờ |
-| **Toast** | `--z-toast` | `100` | Toast notifications (Sonner/Radix), Alert khẩn cấp, Top notification bar |
+| Tầng         | Biến CSS       | Giá Trị Số | Vai Trò & Vị Trí Áp Dụng                                                 |
+| :----------- | :------------- | :--------- | :----------------------------------------------------------------------- |
+| **Base**     | `--z-base`     | `0`        | Nội dung luồng thông thường trên trang (Static content)                  |
+| **Sticky**   | `--z-sticky`   | `10`       | Header cố định, thanh lọc dính, tiêu đề bảng cuộn                        |
+| **Dropdown** | `--z-dropdown` | `20`       | Dropdown menu, Popover, Autocomplete listbox, DatePicker                 |
+| **Modal**    | `--z-modal`    | `50`       | Dialog, Modal popup, Drawer trượt từ cạnh, Backdrop phủ mờ               |
+| **Toast**    | `--z-toast`    | `100`      | Toast notifications (Sonner/Radix), Alert khẩn cấp, Top notification bar |
 
 ### 4.2. Thang Bo Góc (Radius Scale)
+
 - `--radius-sm`: `0.375rem` (`6px`) — Badge nhỏ, checkbox, tooltip đơn giản
 - `--radius-md`: `0.5rem` (`8px`) — Nút bấm nhỏ, dropdown item, input phụ
 - `--radius-lg`: `0.75rem` (`12px`) — Nút CTA tiêu chuẩn, input chuẩn, card con
 - `--radius-full`: `9999px` — Avatar tròn, pill badge, nút bấm tròn tròn
 
 ### 4.3. Độ Đổ Bóng & Hiệu Ứng Phát Sáng (Elevation Shadows)
+
 Tất cả độ đổ bóng đều tuân thủ kỷ luật **100% HEX với alpha**:
+
 - `--shadow-primary`: `0 8px 24px -4px #06c3844d` — Bóng đổ nổi bật cho nút CTA xanh
 - `--shadow-card`: `0 24px 56px -12px #06c38433` — Bóng đổ nhẹ sang trọng cho card Dashboard
 - `--shadow-glass`: `0 24px 64px #0000008c, inset 0 1px 0 #ffffff0d` — Bóng đổ kính mờ Dark Glassmorphism kèm viền sáng mép trên
@@ -243,6 +242,7 @@ Tất cả độ đổ bóng đều tuân thủ kỷ luật **100% HEX với alp
 - `--shadow-warning-glow`: `0 0 16px #f59e0b59` — Phát sáng vàng cảnh báo (workout paused)
 
 ### 4.4. Gia Tốc Chuyển Động (Motion & Transitions)
+
 - `--ease-standard`: `cubic-bezier(0.4, 0, 0.2, 1)` — Gia tốc chuẩn mượt mà
 - `--duration-button`: `380ms` — Thời lượng hiệu ứng quét sáng (sweep) của nút bấm
 - `--duration-link`: `280ms` — Chuyển đổi màu chữ của liên kết
@@ -250,6 +250,7 @@ Tất cả độ đổ bóng đều tuân thủ kỷ luật **100% HEX với alp
 - **Reduced Motion Support**: Khi người dùng kích hoạt `prefers-reduced-motion: reduce`, toàn bộ hoạt ảnh tự động rút xuống `0.01ms` hoặc thời lượng tối giản để bảo vệ sức khỏe thị giác.
 
 ### 4.5. Phông Chữ & Layout Metrics
+
 - Phông chính (Body): `'Be Vietnam Pro', sans-serif` (`--font-body`)
 - Phông trưng bày thể thao (Display): `'Anton', sans-serif` (`--font-display`)
 - Thanh điều hướng di động: `--bottom-nav-height: 64px`, khoảng hở nút tập luyện trung tâm `--bottom-nav-center-action-clearance: 44px`.
@@ -305,6 +306,7 @@ Nhờ lớp ánh xạ này, khi bổ sung bất kỳ primitive nào từ hệ si
 Khi vẽ biểu đồ (Recharts) hoặc thao tác đồ họa canvas, **tuyệt đối không hardcode chuỗi mã màu hex** (như `stroke="#06c384"`). Hãy sử dụng module chuẩn hóa `token-values.ts`:
 
 ### Ngữ cảnh 1: SVG & Recharts (Tự Động Đổi Theo Theme)
+
 Recharts nằm trong React DOM hỗ trợ trực tiếp cú pháp `var(--color-*)`. Sử dụng đối tượng `SEMANTIC_TOKEN_COLORS` với các key camelCase phẳng:
 
 ```tsx
@@ -315,13 +317,8 @@ export function WorkoutProgressChart({ data }: { data: Array<{ date: string; wei
   return (
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={data}>
-        <XAxis 
-          dataKey="date" 
-          stroke={SEMANTIC_TOKEN_COLORS.fgMuted} 
-        />
-        <YAxis 
-          stroke={SEMANTIC_TOKEN_COLORS.fgMuted} 
-        />
+        <XAxis dataKey="date" stroke={SEMANTIC_TOKEN_COLORS.fgMuted} />
+        <YAxis stroke={SEMANTIC_TOKEN_COLORS.fgMuted} />
         <Tooltip
           contentStyle={{
             backgroundColor: SEMANTIC_TOKEN_COLORS.surfaceCard,
@@ -346,6 +343,7 @@ export function WorkoutProgressChart({ data }: { data: Array<{ date: string; wei
 > **Lưu ý cú pháp:** `SEMANTIC_TOKEN_COLORS` sử dụng **cấu trúc phẳng camelCase** (`SEMANTIC_TOKEN_COLORS.fgMuted`, `SEMANTIC_TOKEN_COLORS.surfaceCard`, `SEMANTIC_TOKEN_COLORS.actionPrimary`), **KHÔNG dùng dạng lồng nhau** như `SEMANTIC_TOKEN_COLORS.fg.muted` (sẽ gây lỗi `TypeError: Cannot read properties of undefined` tại runtime).
 
 ### Ngữ cảnh 2: Canvas 2D API / WebGL (Cần Giá Trị Màu Thực Tế)
+
 Trong môi trường Canvas 2D thuần (`ctx.fillStyle = ...`), trình duyệt không phân giải trực tiếp được chuỗi `var(--color-*)`. Hãy sử dụng hàm trợ năng `getTokenColor` hoặc trích xuất từ DOM:
 
 ```ts
@@ -443,6 +441,7 @@ Bạn muốn style một phần tử giao diện?
 Hệ thống cung cấp bộ kiểm toán và kiểm thử nghiêm ngặt để đảm bảo chất lượng CSS không bao giờ suy thoái:
 
 ### 9.1. Năm Bất Biến Kiểm Thử Tokens (`src/styles/__tests__/semantic-tokens.test.ts`)
+
 1. **Dual-Theme Symmetry**: 100% biến `--color-*` xuất hiện đối xứng giữa chế độ `:root` (dark) và `[data-theme='light']`.
 2. **No HEX Leak Outside Primitive**: Ngoại trừ `tokens/primitive.css`, tuyệt đối không có mã màu HEX thô nào xuất hiện trong `tokens/semantic.css`, `tokens/compat.css` hay `tokens/shadcn.css`.
 3. **Oracle Invariance**: Các biến legacy `--rogym-*` trong `tokens/compat.css` phải phân giải chính xác 100% về giá trị neo gốc.

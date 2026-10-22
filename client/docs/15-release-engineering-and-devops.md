@@ -1,6 +1,6 @@
 # Chuyên Đề 15: Kỹ Thuật Phát Hành, Đa Môi Trường & CI/CD DevOps Frontend (Release Engineering & DevOps)
 
-> **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Quản trị biến môi trường (Zod), Dockerfile multi-stage, Cache-Busting, Feature Flags, CI/CD Quality Gates, Semantic Versioning  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [The Twelve-Factor App (III. Config)](https://12factor.net/config), [Docker Multi-Stage Builds](https://docs.docker.com/build/building/multi-stage/), [Semantic Versioning 2.0.0](https://semver.org/), [Zod Schema Validation](https://zod.dev), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/)  
@@ -13,13 +13,13 @@
 1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn OPS-001 đến OPS-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-ops-001-đến-ops-010)
-   - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Phát Hành & DevOps Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-phát-hành--devops-doanh-nghiệp)
+   - 3.1. [Bảng Tổng Hợp 10 Quy Chuẩn Phát Hành & DevOps Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-phát-hành-devops-doanh-nghiệp)
    - 3.2. [Ma Trận Phân Định Chiến Lược Bộ Đệm (Cache-Busting Matrix)](#32-ma-trận-phân-định-chiến-lược-bộ-đệm-cache-busting-matrix)
    - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-review-gate)
 
@@ -215,7 +215,7 @@ flowchart TD
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 

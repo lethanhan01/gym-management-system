@@ -321,7 +321,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`STD-TIME-002`](./03-coding-standards.md#std-time-002) | Định dạng ngày tháng hiển thị qua `Intl.DateTimeFormat` | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-ERR-001`](./03-coding-standards.md#std-err-001) | Cấu trúc hóa lỗi theo chuẩn quốc tế RFC 9457 / RFC 7807 | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-EXEMPT-001`](./03-coding-standards.md#std-exempt-001) | Cú pháp chú thích ngoại lệ chuẩn `rogym-convention-exempt` có `until:` | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
-| [`STD-MEMO-001`](./03-coding-standards.md#std-memo-001) | Kỷ luật sử dụng `useMemo` & `useCallback` có đo lường | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
+| [`STD-MEMO-001`](./03-coding-standards.md#std-memo-001) | Quy tắc sử dụng `useMemo` & `useCallback` có đo lường | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-CLEAN-001`](./03-coding-standards.md#std-clean-001) | Cấm `console.log` và `debugger` trong mã nguồn sản phẩm | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-REF-001`](./03-coding-standards.md#std-ref-001) | Khai báo `displayName` bắt buộc cho mọi component `forwardRef` | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-SIZE-001`](./03-coding-standards.md#std-size-001) | Giới hạn dung lượng tệp `.tsx` không vượt quá 250 dòng | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
@@ -365,7 +365,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`A11Y-003`](./09-accessibility.md#a11y-003) | Cấu trúc vùng địa Landmark (`<main>`, `<nav>`) & Skip-link | 🔴 ERROR | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-004`](./09-accessibility.md#a11y-004) | Phân cấp tiêu đề H1-H6 tuyến tính, không nhảy cóc | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-005`](./09-accessibility.md#a11y-005) | 100% thẻ `<img>` có thuộc tính `alt` mô tả chính xác | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
-| [`A11Y-006`](./09-accessibility.md#a11y-006) | Nối dây trợ năng Form controls (`id` $\leftrightarrow$ `htmlFor`, `aria-describedby`) | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
+| [`A11Y-006`](./09-accessibility.md#a11y-006) | Nối liên kết khả năng tiếp cận (A11y) Form controls (`id` $\leftrightarrow$ `htmlFor`, `aria-describedby`) | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-007`](./09-accessibility.md#a11y-007) | Cấm `outline: none` thiếu viền tiêu điểm `:focus-visible` | 🔴 ERROR | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-008`](./09-accessibility.md#a11y-008) | Điều hướng bàn phím đầy đủ, không gây bẫy bàn phím | 🔴 ERROR | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-009`](./09-accessibility.md#a11y-009) | ARIA Live Regions (`polite` / `assertive`) cho nội dung động | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
@@ -396,12 +396,12 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`PERF-003`](./11-performance-and-web-vitals.md#perf-003) | Phân tách tuyến đường qua `lazyWithRetry()` và `<Suspense>` | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-004`](./11-performance-and-web-vitals.md#perf-004) | Bắt buộc ảo hóa danh sách/bảng vượt quá 100 phần tử | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-005`](./11-performance-and-web-vitals.md#perf-005) | Tối ưu hình ảnh WebP/AVIF, lazy loading và kích thước cố định | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
-| [`PERF-006`](./11-performance-and-web-vitals.md#perf-006) | Kỷ luật dùng `useMemo`/`useCallback` cho tác vụ nặng | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| [`PERF-006`](./11-performance-and-web-vitals.md#perf-006) | Quy tắc dùng `useMemo`/`useCallback` cho tác vụ nặng | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-007`](./11-performance-and-web-vitals.md#perf-007) | Preload Web Fonts WOFF2 và chỉ thị `font-display: swap` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-008`](./11-performance-and-web-vitals.md#perf-008) | Tách biệt thao tác đọc/ghi DOM chống Layout Thrashing | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-009`](./11-performance-and-web-vitals.md#perf-009) | Atomic Selectors cho Zustand (`s => s.user`) chống re-render | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-010`](./11-performance-and-web-vitals.md#perf-010) | Cấm nhập monolithic libraries lớn (dùng ES modular tree-shaking) | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
-| [`PERF-011`](./11-performance-and-web-vitals.md#perf-011) / `PERF-VCL-002` | Tối ưu bỏ qua layout dưới nếp gấp `[rendering-content-visibility]` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
+| [`PERF-011`](./11-performance-and-web-vitals.md#perf-011) / `PERF-VCL-002` | Tối ưu bỏ qua layout ngoài viewport (Below the fold) `[rendering-content-visibility]` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-012`](./11-performance-and-web-vitals.md#perf-012) / `PERF-VCL-003` | Hoisting phần tử JSX tĩnh khỏi render scope `[rendering-hoist-jsx]` | 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | [`PERF-013`](./11-performance-and-web-vitals.md#perf-013) / `PERF-VCL-004` | Trì hoãn script bên thứ ba đến khi rảnh rỗi `[bundle-defer-third-party]` | 🔴 ERROR | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 
@@ -411,12 +411,12 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`OBS-001`](./12-observability-and-telemetry.md#obs-001) | Bắt lỗi tập trung toàn cục (Unhandled Rejections + React Errors) | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-002`](./12-observability-and-telemetry.md#obs-002) | Gắn header chuẩn W3C TraceContext (`traceparent`) vào 100% API | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-003`](./12-observability-and-telemetry.md#obs-003) | Cấu hình Sentry phân cấp môi trường (Production/Staging sampling) | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
-| [`OBS-004`](./12-observability-and-telemetry.md#obs-004) | Bộ lọc làm sạch PII (`beforeSend`) trước khi gửi viễn đo | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
+| [`OBS-004`](./12-observability-and-telemetry.md#obs-004) | Bộ lọc làm sạch PII (`beforeSend`) trước khi gửi telemetry log | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-005`](./12-observability-and-telemetry.md#obs-005) | Ghi log qua `EnterpriseLogger` phân cấp chuẩn RFC 5424 | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-006`](./12-observability-and-telemetry.md#obs-006) | Thu thập chỉ số trải nghiệm người dùng thực (RUM) qua `sendBeacon` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-007`](./12-observability-and-telemetry.md#obs-007) | Chỉ log Plain Objects (POJO), cấm đối tượng vòng (Circular DOM) | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-008`](./12-observability-and-telemetry.md#obs-008) | Tự động loại bỏ console log debug trong bản build Production | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
-| [`OBS-009`](./12-observability-and-telemetry.md#obs-009) / `OBS-VCL-001` | Viễn đo RUM qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
+| [`OBS-009`](./12-observability-and-telemetry.md#obs-009) / `OBS-VCL-001` | Đo lường từ xa (Telemetry / RUM) qua Vercel Analytics & Speed Insights `[client-rum-telemetry]` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 
 ### 5.7. Nhóm API Contracts & Resilience (`API-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |

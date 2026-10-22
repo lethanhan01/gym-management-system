@@ -9,49 +9,49 @@
 
 ## MỤC LỤC TỔNG QUAN
 
-1. [Chương 1: Kiến Trúc Thư Viện Component & Tháp Tái Sử Dụng Nội Bộ 3 Cấp](#chương-1-kiến-trúc-thư-viện-component--tháp-tái-sử-dụng-nội-bộ-3-cấp)
-2. [Chương 2: Bản Đồ Cấu Trúc Thư Mục & Kỷ Luật Import Chống Vòng Lặp](#chương-2-bản-đồ-cấu-trúc-thư-mục--kỷ-luật-import-chống-vòng-lặp)
-3. [Chương 3: Quy Chuẩn Vercel Composition Patterns & Hiệu Năng](#chương-3-quy-chuẩn-vercel-composition-patterns--hiệu-năng)
+1. [Chương 1: Kiến Trúc Thư Viện Component & Mô Hình Tái Sử Dụng Nội Bộ 3 Cấp](#chương-1-kiến-trúc-thư-viện-component-mô-hình-tái-sử-dụng-nội-bộ-3-cấp)
+2. [Chương 2: Bản Đồ Cấu Trúc Thư Mục & Quy Chuẩn Import Chống Vòng Lặp](#chương-2-bản-đồ-cấu-trúc-thư-mục-quy-chuẩn-import-chống-vòng-lặp)
+3. [Chương 3: Quy Chuẩn Vercel Composition Patterns & Hiệu Năng](#chương-3-quy-chuẩn-vercel-composition-patterns-hiệu-năng)
    - [3.1 Compound Components thay thế Boolean Props Proliferation](#31-compound-components-thay-thế-boolean-props-proliferation)
    - [3.2 Explicit CVA Variants thay thế Boolean Modes](#32-explicit-cva-variants-thay-thế-boolean-modes)
-   - [3.3 Heavy Primitives & Kỷ Luật Bundle Size / Lazy Loading](#33-heavy-primitives--kỷ-luật-bundle-size--lazy-loading)
-   - [3.4 Tách Biệt State Nội Bộ & Context Decoupling](#34-tách-biệt-state-nội-bộ--context-decoupling)
-   - [3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals](#35-tối-ưu-re-render--ngăn-chặn-suy-giảm-web-vitals)
-4. [Chương 4: Cẩm Nang & Lộ Trình Refactor Tái Cấu Trúc Toàn Diện](#chương-4-cẩm-nang--lộ-trình-refactor-tái-cấu-trúc-toàn-diện)
-   - [4.1 Bảng Nhận Diện 6 Anti-Patterns & Code Smells](#41-bảng-nhận-diện-6-anti-patterns--code-smells)
+   - [3.3 Heavy Primitives & Quy Chuẩn Bundle Size / Lazy Loading](#33-heavy-primitives-quy-chuẩn-bundle-size-lazy-loading)
+   - [3.4 Tách Biệt State Nội Bộ & Context Decoupling](#34-tách-biệt-state-nội-bộ-context-decoupling)
+   - [3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals](#35-tối-ưu-re-render-ngăn-chặn-suy-giảm-web-vitals)
+4. [Chương 4: Cẩm Nang & Lộ Trình Refactor Tái Cấu Trúc Toàn Diện](#chương-4-cẩm-nang-lộ-trình-refactor-tái-cấu-trúc-toàn-diện)
+   - [4.1 Bảng Nhận Diện 6 Anti-Patterns & Code Smells](#41-bảng-nhận-diện-6-anti-patterns-code-smells)
    - [4.2 Bốn Công Thức Chuyển Đổi Refactoring Chuẩn Vercel](#42-bốn-công-thức-chuyển-đổi-refactoring-chuẩn-vercel)
    - [4.3 Ma Trận Lộ Trình Refactor 3 Giai Đoạn](#43-ma-trận-lộ-trình-refactor-3-giai-đoạn)
 5. [Chương 5: Cây Quyết Định Chọn Component (10 Decision Trees)](#chương-5-cây-quyết-định-chọn-component-10-decision-trees)
-   - [5.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)](#51-cây-1-chọn-nút-bấm--bộ-điều-hướng-actions--navigation)
-   - [5.2 Cây 2: Hiển Thị Dữ Liệu Bảng & Danh Sách (Tables & Grids)](#52-cây-2-hiển-thị-dữ-liệu-bảng--danh-sách-tables--grids)
-   - [5.3 Cây 3: Hiển Thị Trạng Thái Trang & Tiến Trình (States, Feedback & Progress)](#53-cây-3-hiển-thị-trạng-thái-trang--tiến-trình-states-feedback--progress)
+   - [5.1 Cây 1: Chọn Nút Bấm & Bộ Điều Hướng (Actions & Navigation)](#51-cây-1-chọn-nút-bấm-bộ-điều-hướng-actions-navigation)
+   - [5.2 Cây 2: Hiển Thị Dữ Liệu Bảng & Danh Sách (Tables & Grids)](#52-cây-2-hiển-thị-dữ-liệu-bảng-danh-sách-tables-grids)
+   - [5.3 Cây 3: Hiển Thị Trạng Thái Trang & Tiến Trình (States, Feedback & Progress)](#53-cây-3-hiển-thị-trạng-thái-trang-tiến-trình-states-feedback-progress)
    - [5.4 Cây 4: Nhập Liệu Form (Form Input Controls)](#54-cây-4-nhập-liệu-form-form-input-controls)
-   - [5.5 Cây 5: Hộp Thoại, Popup & Menu Lớp Phủ (Overlays & Dialogs)](#55-cây-5-hộp-thoại-popup--menu-lớp-phủ-overlays--dialogs)
-   - [5.6 Cây 6: Bố Cục Khối, Thẻ & Phân Cách (Layout, Cards & Badges)](#56-cây-6-bố-cục-khối-thẻ--phân-cách-layout-cards--badges)
-   - [5.7 Cây 7: Bố Cục Khung & Hệ Thống Lưới Layout (Grid, Flex, Box & Container)](#57-cây-7-bố-cục-khung--hệ-thống-lưới-layout-grid-flex-box--container)
-   - [5.8 Cây 8: Kiểu Chữ & Phân Cấp Nội Dung Typography (Heading & Text)](#58-cây-8-kiểu-chữ--phân-cấp-nội-dung-typography-heading--text)
-   - [5.9 Cây 9: Hình Ảnh & Phương Tiện Media CLS = 0 (Image & Avatar)](#59-cây-9-hình-ảnh--phương-tiện-media-cls--0-image--avatar)
-   - [5.10 Cây 10: Trình Diễn Dữ Liệu Key-Value & Metadata (DescriptionList & Tables)](#510-cây-10-trình-diễn-dữ-liệu-key-value--metadata-descriptionlist--tables)
+   - [5.5 Cây 5: Hộp Thoại, Popup & Menu Lớp Phủ (Overlays & Dialogs)](#55-cây-5-hộp-thoại-popup-menu-lớp-phủ-overlays-dialogs)
+   - [5.6 Cây 6: Bố Cục Khối, Thẻ & Phân Cách (Layout, Cards & Badges)](#56-cây-6-bố-cục-khối-thẻ-phân-cách-layout-cards-badges)
+   - [5.7 Cây 7: Bố Cục Khung & Hệ Thống Lưới Layout (Grid, Flex, Box & Container)](#57-cây-7-bố-cục-khung-hệ-thống-lưới-layout-grid-flex-box-container)
+   - [5.8 Cây 8: Kiểu Chữ & Phân Cấp Nội Dung Typography (Heading & Text)](#58-cây-8-kiểu-chữ-phân-cấp-nội-dung-typography-heading-text)
+   - [5.9 Cây 9: Hình Ảnh & Phương Tiện Media CLS = 0 (Image & Avatar)](#59-cây-9-hình-ảnh-phương-tiện-media-cls-0-image-avatar)
+   - [5.10 Cây 10: Trình Diễn Dữ Liệu Key-Value & Metadata (DescriptionList & Tables)](#510-cây-10-trình-diễn-dữ-liệu-key-value-metadata-descriptionlist-tables)
 6. [Chương 6: Catalog Toàn Diện 100% UI Primitives (`ui/`)](#chương-6-catalog-toàn-diện-100-ui-primitives-ui)
-   - [6.1 Buttons & Actions](#61-buttons--actions)
-   - [6.2 Form Controls & Inputs](#62-form-controls--inputs)
-   - [6.3 Filter & Search Controls](#63-filter--search-controls)
-   - [6.4 Overlays, Modals & Dialogs](#64-overlays-modals--dialogs)
-   - [6.5 Data Display, Cards, Badges & Separator](#65-data-display-cards-badges--separator)
-   - [6.6 Tables & Lists](#66-tables--lists)
-   - [6.7 Navigation, Accordion & Layout Controls](#67-navigation-accordion--layout-controls)
-   - [6.8 Feedback, Loaders & Progress States](#68-feedback-loaders--progress-states)
-   - [6.9 Security & Data Optimization](#69-security--data-optimization)
-   - [6.10 Icons & Graphics](#610-icons--graphics)
+   - [6.1 Buttons & Actions](#61-buttons-actions)
+   - [6.2 Form Controls & Inputs](#62-form-controls-inputs)
+   - [6.3 Filter & Search Controls](#63-filter-search-controls)
+   - [6.4 Overlays, Modals & Dialogs](#64-overlays-modals-dialogs)
+   - [6.5 Data Display, Cards, Badges & Separator](#65-data-display-cards-badges-separator)
+   - [6.6 Tables & Lists](#66-tables-lists)
+   - [6.7 Navigation, Accordion & Layout Controls](#67-navigation-accordion-layout-controls)
+   - [6.8 Feedback, Loaders & Progress States](#68-feedback-loaders-progress-states)
+   - [6.9 Security & Data Optimization](#69-security-data-optimization)
+   - [6.10 Icons & Graphics](#610-icons-graphics)
    - [6.11 Layout Primitives (Box, Flex, HStack, VStack, Grid, Container)](#611-layout-primitives-box-flex-hstack-vstack-grid-container)
-   - [6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)](#612-typography-media--presentation-primitives-text-heading-label-image-descriptionlist)
-7. [Chương 7: Catalog Shared Composites & Application Shells (`shared/`)](#chương-7-catalog-shared-composites--application-shells-shared)
-8. [Chương 8: Kỷ Luật Thép Chống Trùng Lặp & Nghiêm Cấm Facades](#chương-8-kỷ-luật-thép-chống-trùng-lặp--nghiêm-cấm-facades)
+   - [6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)](#612-typography-media-presentation-primitives-text-heading-label-image-descriptionlist)
+7. [Chương 7: Catalog Shared Composites & Application Shells (`shared/`)](#chương-7-catalog-shared-composites-application-shells-shared)
+8. [Chương 8: Quy Chuẩn Chuẩn Mực Chống Trùng Lặp & Không Dùng Facades](#chương-8-quy-chuẩn-chuẩn-mực-chống-trùng-lặp-không-dùng-facades)
 9. [Chương 9: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-9-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
 
 ---
 
-## CHƯƠNG 1: KIẾN TRÚC THƯ VIỆN COMPONENT & THÁP TÁI SỬ DỤNG NỘI BỘ 3 CẤP
+## CHƯƠNG 1: KIẾN TRÚC THƯ VIỆN COMPONENT & MÔ HÌNH TÁI SỬ DỤNG NỘI BỘ 3 CẤP
 
 Hệ thống thành phần giao diện RoGym được xây dựng trên nền tảng **Design System 2 lớp (Two-Layer Token System)**, tuân thủ chuẩn tiếp cận **W3C WAI-ARIA Authoring Practices Guide (APG)** và áp dụng triệt để mô hình **Tái sử dụng nội bộ tối đa (Maximum Internal Composition & Reusability)**.
 
@@ -107,7 +107,7 @@ Theo quy ước phát triển RoGym Frontend, việc viết thẻ HTML tương t
 
 ---
 
-## CHƯƠNG 2: BẢN ĐỒ CẤU TRÚC THƯ MỤC & KỶ LUẬT IMPORT CHỐNG VÒNG LẶP
+## CHƯƠNG 2: BẢN ĐỒ CẤU TRÚC THƯ MỤC & QUY CHUẨN IMPORT CHỐNG VÒNG LẶP
 
 ### 2.1 Cấu Trúc Thư Mục Chuẩn Hóa
 ```
@@ -181,7 +181,7 @@ client/src/components/
 └── README.md               # Tài liệu chuẩn hóa kiến trúc này
 ```
 
-### 2.2 Kỷ Luật Import Chống Vòng Lặp Tuyệt Đối (Anti-Circular Dependency Import Rule)
+### 2.2 Quy Chuẩn Import Chống Vòng Lặp Tuyệt Đối (Anti-Circular Dependency Import Rule)
 
 Để triệt tiêu 100% rủi ro tạo vòng lặp phụ thuộc (Circular Dependency) trong bundler Rollup/Vite khi các component tái sử dụng lẫn nhau, quy tắc import được phân định rành mạch như sau:
 
@@ -282,14 +282,14 @@ import { Sidebar } from '@/components/shared/sidebar/Sidebar'
 <ProgressBar tone="accent" size="md" value={75} />
 ```
 
-### 3.3 Heavy Primitives & Kỷ Luật Bundle Size / Lazy Loading
+### 3.3 Heavy Primitives & Quy Chuẩn Bundle Size / Lazy Loading
 
 > **Nguyên tắc Vercel (`bundle-barrel-imports` & `bundle-dynamic-imports`):**  
 > Trong hệ thống UI Primitives, hầu hết các component có kích thước rất nhỏ (< 5KB) và được đóng gói tối ưu. Tuy nhiên, có **hai Heavy Primitives** mang theo thư viện bên thứ ba có dung lượng lớn:
 > 1. [`VirtualDataTable`](ui/data-display/VirtualDataTable.tsx): Sử dụng `@tanstack/react-virtual` để ảo hóa DOM cho bảng hàng nghìn dòng.
 > 2. [`SanitizedHTML`](ui/typography/SanitizedHTML.tsx): Sử dụng `dompurify` (~20KB gzip) để làm sạch mã HTML chống XSS.
 
-#### Kỷ Luật Sử Dụng Heavy Primitives:
+#### Quy Chuẩn Sử Dụng Heavy Primitives:
 - **Tránh import đồng bộ ở màn hình Landing / Critical Path:** Không được import `VirtualDataTable` hoặc `SanitizedHTML` tại các trang đầu tiên cần First Contentful Paint (FCP) nhanh nếu trang đó chỉ cần bảng nhỏ hoặc hiển thị văn bản tĩnh.
 - **Sử dụng React.lazy / Dynamic Import:** Khi trang cần hiển thị bảng dữ liệu ảo hóa hoặc nội dung HTML người dùng, bắt buộc dùng `React.lazy()` kết hợp `<Suspense>`:
 
@@ -1065,7 +1065,7 @@ import { Plus } from 'lucide-react'
 
 #### 2. `Heading`
 - **File nguồn:** [`ui/Heading.tsx`](ui/typography/Heading.tsx), [`ui/heading-utils.ts`](ui/typography/heading-utils.ts)
-- **Vai trò:** Đảm bảo thứ tự tiêu đề trợ năng W3C APG (`A11Y_HEADING_ORDER`), tự động kết xuất thẻ HTML5 `<h1>` đến `<h6>`.
+- **Vai trò:** Đảm bảo thứ tự tiêu đề tiếp cận (A11y) W3C APG (`A11Y_HEADING_ORDER`), tự động kết xuất thẻ HTML5 `<h1>` đến `<h6>`.
 - **Props chính:** `level: 1 | 2 | 3 | 4 | 5 | 6` (Bắt buộc), `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'`, `tone?: 'default' | 'accent' | 'muted'`.
 - **Code mẫu:**
 ```tsx
@@ -1076,7 +1076,7 @@ import { Plus } from 'lucide-react'
 
 #### 3. `Label`
 - **File nguồn:** [`ui/Label.tsx`](ui/forms/Label.tsx), [`ui/label-utils.ts`](ui/forms/label-utils.ts)
-- **Vai trò:** Nhãn trường nhập liệu độc lập thay thế các thẻ `<label>` trần. Tự động hiển thị dấu `*` đỏ khi `required={true}` (có `aria-hidden="true"`) và liên kết trợ năng qua `htmlFor`.
+- **Vai trò:** Nhãn trường nhập liệu độc lập thay thế các thẻ `<label>` trần. Tự động hiển thị dấu `*` đỏ khi `required={true}` (có `aria-hidden="true"`) và liên kết khả năng tiếp cận (a11y) qua `htmlFor`.
 - **Props chính:** `htmlFor?: string`, `required?: boolean`, `size?: 'sm' | 'md'`, `disabled?: boolean`.
 - **Code mẫu:**
 ```tsx
@@ -1090,7 +1090,7 @@ import { Plus } from 'lucide-react'
 - **Vai trò:** Triệt tiêu hoàn toàn hiện tượng rung giật giao diện (Web Vitals CLS = 0) khi tải ảnh, tự động xử lý lazy loading và fallback icon khi ảnh mạng bị lỗi.
 - **Props chính:**
   - `src?: string | null`: Đường dẫn ảnh.
-  - `alt: string`: Mô tả trợ năng bắt buộc theo chuẩn WCAG 2.1 AA.
+  - `alt: string`: Mô tả khả năng tiếp cận (a11y) bắt buộc theo chuẩn WCAG 2.1 AA.
   - `aspectRatio?: '1/1' | '16/9' | '4/3' | '21/9' | 'auto'`: Tỉ lệ khung hình cố định.
   - `fit?: 'cover' | 'contain' | 'fill' | 'none'`.
   - `radius?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
@@ -1160,7 +1160,7 @@ Tất cả các thành phần trong `client/src/components/shared/` phục vụ 
 
 ---
 
-## CHƯƠNG 8: KỶ LUẬT THÉP CHỐNG TRÙNG LẶP & NGHIÊM CẤM FACADES
+## CHƯƠNG 8: QUY CHUẨN CHUẨN MỰC CHỐNG TRÙNG LẶP & KHÔNG DÙNG FACADES
 
 ### 8.1 Năm Quy Tắc Vàng (The 5 Golden Rules)
 

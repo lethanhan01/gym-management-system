@@ -9,14 +9,14 @@
 
 ## MỤC LỤC TỔNG QUAN
 
-1. [Chương 1: Kiến Trúc Phân Hệ Thư Viện Lõi & 7 Cụm Chức Năng (Core Architecture)](#chương-1-kiến-trúc-phân-hệ-thư-viện-lõi--7-cụm-chức-năng-core-architecture)
-2. [Chương 2: Chiến Lược Tối Ưu Bundle Size & Kỷ Luật Import Trực Tiếp (Vercel Bundle Rules)](#chương-2-chiến-lược-tối-ưu-bundle-size--kỷ-luật-import-trực-tiếp-vercel-bundle-rules)
-3. [Chương 3: Giao Thức Khả Năng Phục Hồi & Xử Lý Lỗi (API Resilience & RFC Standards)](#chương-3-giao-thức-khả-năng-phục-hồi--xử-lý-lỗi-api-resilience--rfc-standards)
-4. [Chương 4: Bảo Mật PII, Vệ Sinh Dữ Liệu & Logging Có Cấu Trúc (Security & Observability)](#chương-4-bảo-mật-pii-vệ-sinh-dữ-liệu--logging-có-cấu-trúc-security--observability)
-5. [Chương 5: Định Dạng Chuẩn Hóa & Hiệu Năng Cao (High-Performance Formatters & i18n)](#chương-5-định-dạng-chuẩn-hóa--hiệu-năng-cao-high-performance-formatters--i18n)
-6. [Chương 6: Cẩm Nang Nâng Cấp, Tái Cấu Trúc & Mở Rộng Thư Viện (Library Refactoring Playbook)](#chương-6-cẩm-nang-nâng-cấp-tái-cấu-trúc--mở-rộng-thư-viện-library-refactoring-playbook)
+1. [Chương 1: Kiến Trúc Phân Hệ Thư Viện Lõi & 7 Cụm Chức Năng (Core Architecture)](#chương-1-kiến-trúc-phân-hệ-thư-viện-lõi-7-cụm-chức-năng-core-architecture)
+2. [Chương 2: Chiến Lược Tối Ưu Bundle Size & Quy Chuẩn Import Trực Tiếp (Vercel Bundle Rules)](#chương-2-chiến-lược-tối-ưu-bundle-size-quy-chuẩn-import-trực-tiếp-vercel-bundle-rules)
+3. [Chương 3: Giao Thức Khả Năng Phục Hồi & Xử Lý Lỗi (API Resilience & RFC Standards)](#chương-3-giao-thức-khả-năng-phục-hồi-xử-lý-lỗi-api-resilience-rfc-standards)
+4. [Chương 4: Bảo Mật PII, Vệ Sinh Dữ Liệu & Logging Có Cấu Trúc (Security & Observability)](#chương-4-bảo-mật-pii-vệ-sinh-dữ-liệu-logging-có-cấu-trúc-security-observability)
+5. [Chương 5: Định Dạng Chuẩn Hóa & Hiệu Năng Cao (High-Performance Formatters & i18n)](#chương-5-định-dạng-chuẩn-hóa-hiệu-năng-cao-high-performance-formatters-i18n)
+6. [Chương 6: Cẩm Nang Nâng Cấp, Tái Cấu Trúc & Mở Rộng Thư Viện (Library Refactoring Playbook)](#chương-6-cẩm-nang-nâng-cấp-tái-cấu-trúc-mở-rộng-thư-viện-library-refactoring-playbook)
 7. [Chương 7: Catalog Toàn Diện 100% Thư Viện Lõi (27 Modules Theo 7 Cụm)](#chương-7-catalog-toàn-diện-100-thư-viện-lõi-27-modules-theo-7-cụm)
-8. [Chương 8: Kỷ Luật Thép, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-kỷ-luật-thép-quy-trình-đóng-góp--ma-trận-tra-cứu-nhanh-5-giây)
+8. [Chương 8: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
 
 ---
 
@@ -45,14 +45,14 @@ graph TD
    - Lỗi API tuân thủ **IETF RFC 7807 / RFC 9457 (Problem Details for HTTP APIs)**.
    - Truy vết phân tán tuân thủ **W3C Distributed Trace Context Recommendation**.
    - Thời gian tuân thủ **ISO 8601** và khóa cứng múi giờ Việt Nam **`Asia/Ho_Chi_Minh` (UTC+7)**.
-3. **Kỷ Luật 100% Design Tokens & Không Hardcode**:
+3. **Quy Tắc 100% Design Tokens & Không Hardcode**:
    - Toàn bộ màu sắc và tone trạng thái (như `status.ts`, `tone-styles.ts`, `owner-constants.ts`, `score-utils.ts`) tuyệt đối không dùng mã HEX thô, mà ánh xạ trực tiếp sang **Semantic Token CSS Variables** (`--color-...`, `--rogym-...`) hoặc `SEMANTIC_TOKEN_COLORS`.
 4. **Nghiêm Cấm Sử Dụng `console.log` Tùy Tiện**:
    - 100% thông tin theo dõi và cảnh báo trong ứng dụng phải đi qua [`logger.ts`](logger.ts) để tự động bảo vệ thông tin cá nhân (PII) và tự động tắt chế độ debug trên môi trường Production.
 
 ---
 
-## CHƯƠNG 2: CHIẾN LƯỢC TỐI ƯU BUNDLE SIZE & KỶ LUẬT IMPORT TRỰC TIẾP (VERCEL BUNDLE RULES)
+## CHƯƠNG 2: CHIẾN LƯỢC TỐI ƯU BUNDLE SIZE & QUY CHUẨN IMPORT TRỰC TIẾP (VERCEL BUNDLE RULES)
 
 ### 2.1 Nguyên Tắc Vercel `bundle-barrel-imports`: Nghiêm Cấm Monolithic Barrel
 
@@ -68,7 +68,7 @@ Nếu tạo tệp barrel `lib/index.ts`:
   - `axios` instance và toàn bộ runtime dependencies
 - Việc này phá vỡ khả năng Tree-shaking của Vite/Rollup, làm tăng chỉ số **First Contentful Paint (FCP)** và **Largest Contentful Paint (LCP)** trên thiết bị di động kết nối mạng 3G/4G.
 
-### 2.2 Kỷ Luật Import Trực Tiếp (Static Analyzable Direct Imports)
+### 2.2 Quy Chuẩn Import Trực Tiếp (Static Analyzable Direct Imports)
 
 Mọi module trong `client/src/lib/` bắt buộc phải được import trực tiếp theo từng tệp chức năng cụ thể:
 
@@ -358,7 +358,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 
 ---
 
-## CHƯƠNG 8: KỶ LUẬT THÉP, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+## CHƯƠNG 8: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
 
 ### 8.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
 

@@ -1,6 +1,6 @@
 # Chuyên Đề 16: Kỹ Thuật Chuyển Cảnh Giao Diện Tự Nhiên & Native View Transitions
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Chuyển cảnh giao diện tự nhiên (Native View Transition API), Phân cấp không gian (Spatial Continuity), Thành phần chia sẻ (Shared Element Transitions), Bố cục trượt thích ứng (Layout Displacement Morph), Cải thiện hiệu ứng theo ngữ cảnh điều hướng (Directional Slide vs Fade), Khả năng tiếp cận an toàn chuyển động (`prefers-reduced-motion`)  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -15,19 +15,19 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh Kỹ Thuật, Tầm Quan Trọng & Cơ Sở Tham Chiếu](#1-bối-cảnh-kỹ-thuật-tầm-quan-trọng--cơ-sở-tham-chiếu)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh Kỹ Thuật, Tầm Quan Trọng & Cơ Sở Tham Chiếu](#1-bối-cảnh-kỹ-thuật-tầm-quan-trọng-cơ-sở-tham-chiếu)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
    - [2.1. Triết Lý Tiếp Nối Không Gian (Spatial Continuity)](#21-triết-lý-tiếp-nối-không-gian-spatial-continuity)
    - [2.2. Kim Tự Tháp 5 Cấp Độ Chuyển Cảnh Ưu Tiên](#22-kim-tự-tháp-5-cấp-độ-chuyển-cảnh-ưu-tiên)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn MOTION-001 đến MOTION-008)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-motion-001-đến-motion-008)
    - [3.1. Bảng Tổng Hợp 8 Quy Chuẩn Chuyển Cảnh Giao Diện](#31-bảng-tổng-hợp-8-quy-chuẩn-chuyển-cảnh-giao-diện)
    - [3.2. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#32-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies](#4-thực-chiến-dos--donts--case-studies)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies](#4-thực-hành-thực-tế-dos-donts-case-studies)
    - [4.1. Case Study 1: Shared Element Morph Từ Thẻ Gói Tập Sang Trang Chi Tiết](#41-case-study-1-shared-element-morph-từ-thẻ-gói-tập-sang-trang-chi-tiết)
-   - [4.2. Case Study 2: Sắp Xếp Danh Sách & Bố Cục Trượt Thích Ứng (Layout Displacement Morph)](#42-case-study-2-sắp-xếp-danh-sách--bố-cục-trượt-thích-ứng-layout-displacement-morph)
+   - [4.2. Case Study 2: Sắp Xếp Danh Sách & Bố Cục Trượt Thích Ứng (Layout Displacement Morph)](#42-case-study-2-sắp-xếp-danh-sách-bố-cục-trượt-thích-ứng-layout-displacement-morph)
    - [4.3. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#43-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 5. [Bộ CSS Recipes Chuẩn Doanh Nghiệp Cho View Transitions](#5-bộ-css-recipes-chuẩn-doanh-nghiệp-cho-view-transitions)
-6. [Ánh Xạ Tooling Kiểm Toán CI & Checklist Review PR](#6-ánh-xạ-tooling-kiểm-toán-ci--checklist-review-pr)
+6. [Ánh Xạ Tooling Kiểm Toán CI & Checklist Review PR](#6-ánh-xạ-tooling-kiểm-toán-ci-checklist-review-pr)
 
 ---
 
@@ -49,7 +49,7 @@ Sự ra đời của **W3C View Transition API** kết hợp cùng component `<V
 ### 2.1. Triết Lý Tiếp Nối Không Gian (Spatial Continuity)
 
 > [!IMPORTANT]
-> **Tuyên ngôn cốt lõi:** *"Mỗi hiệu ứng View Transition bắt buộc phải truyền tải một mối quan hệ không gian hoặc sự tiếp nối trạng thái rõ ràng. Nếu bạn không thể giải thích bằng lời hiệu ứng đó truyền tải điều gì cho người dùng, tuyệt đối không được thêm vào mã nguồn."*
+> **Nguyên tắc cốt lõi:** *"Mỗi hiệu ứng View Transition bắt buộc phải truyền tải một mối quan hệ không gian hoặc sự tiếp nối trạng thái rõ ràng. Nếu bạn không thể giải thích bằng lời hiệu ứng đó truyền tải điều gì cho người dùng, tuyệt đối không được thêm vào mã nguồn."*
 
 ```mermaid
 flowchart TD
@@ -90,7 +90,7 @@ Hệ thống phân cấp thứ tự ưu tiên áp dụng chuyển cảnh từ ca
 | `MOTION-005` | Khai Báo `default="none"` Có Chủ Đích (`vt-default-none`) | `WARN` | Tắt cross-fade mặc định trên các phần tử chỉ muốn kích hoạt animation theo type. | Để `default="auto"` khiến trang bị chớp nháy khi TanStack Query revalidate ngầm. | Khai báo tường minh `default="none"` cho các type-keyed transitions. |
 | `MOTION-006` | Bố Cục Trượt Thích Ứng (`vt-displacement-morph`) | `WARN` | Các phần tử bên dưới danh sách co giãn trượt êm ái thay vì giật bước (teleport). | Để nội dung chân trang (Footer) nhảy giật khi danh sách lọc co lại. | Bọc phần tử bên dưới trong `<ViewTransition update="auto">` để kích hoạt layout morph. |
 | `MOTION-007` | Triển Khai Kép Tương Thích (`vt-dual-track-compat`) | `ERROR` | Mã nguồn hoạt động hoàn hảo trên React 19 Canary/Stable và có helper fallback cho React 18. | Gọi trực tiếp `document.startViewTransition` mà không kiểm tra trình duyệt hỗ trợ. | Sử dụng wrapper `executeViewTransition()` chuẩn hóa kiểm tra tính sẵn sàng. |
-| `MOTION-008` | Kỷ Luật An Toàn Chuyển Động (`vt-reduced-motion`) | `ERROR` | Vô hiệu hóa 100% hoạt ảnh chuyển cảnh khi người dùng bật `prefers-reduced-motion: reduce`. | Tiếp tục chạy hiệu ứng trượt màn hình đối với người dùng bị rối loạn tiền đình. | Bắt buộc khai báo CSS rule tắt toàn bộ pseudo-elements khi reduced motion bật. |
+| `MOTION-008` | Quy Chuẩn An Toàn Chuyển Động (`vt-reduced-motion`) | `ERROR` | Vô hiệu hóa 100% hoạt ảnh chuyển cảnh khi người dùng bật `prefers-reduced-motion: reduce`. | Tiếp tục chạy hiệu ứng trượt màn hình đối với người dùng bị rối loạn tiền đình. | Bắt buộc khai báo CSS rule tắt toàn bộ pseudo-elements khi reduced motion bật. |
 
 ---
 
@@ -218,12 +218,12 @@ export function executeViewTransition(updateCallback: () => void | Promise<void>
 ```
 
 <a id="motion-008"></a>
-#### `MOTION-008`: Kỷ Luật An Toàn Chuyển Động (`vt-reduced-motion`)
+#### `MOTION-008`: Quy Chuẩn An Toàn Chuyển Động (`vt-reduced-motion`)
 - **Quy tắc:** Bắt buộc nhúng đoạn CSS vô hiệu hóa chuyển cảnh trong tệp CSS toàn cục `src/index.css`. Khi người dùng bật tính năng giảm chuyển động trên hệ điều hành, thời lượng hoạt ảnh sẽ lập tức gán về 0 giây.
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies
 
 ### 4.1. Case Study 1: Shared Element Morph Từ Thẻ Gói Tập Sang Trang Chi Tiết
 

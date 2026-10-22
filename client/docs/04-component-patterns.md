@@ -1,6 +1,6 @@
 # Chuyên Đề 04: React Component Design Patterns Nâng Cao (Enterprise Component Architecture & Headless Patterns)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -16,22 +16,22 @@
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Kiến Trúc Component Doanh Nghiệp](#1-tuyên-ngôn-triết-lý-kiến-trúc-component-doanh-nghiệp)
+1. [Triết Lý Kiến Trúc Component Doanh Nghiệp](#1-triết-lý-kiến-trúc-component-doanh-nghiệp)
 2. [Pattern 1: Compound Components (Thành Phần Phức Hợp)](#2-pattern-1-compound-components-thành-phần-phức-hợp)
-3. [Pattern 2: Container / Presentational Pattern (Phân Tách Điều Phối & Hiển Thị)](#3-pattern-2-container--presentational-pattern-phân-tách-điều-phối--hiển-thị)
+3. [Pattern 2: Container / Presentational Pattern (Phân Tách Điều Phối & Hiển Thị)](#3-pattern-2-container-presentational-pattern-phân-tách-điều-phối-hiển-thị)
 4. [Pattern 3: Multi-level Error Boundaries (Phân Tầng Bắt Lỗi 3 Cấp)](#4-pattern-3-multi-level-error-boundaries-phân-tầng-bắt-lỗi-3-cấp)
 5. [Pattern 4: Polymorphic Component Pattern (Thành Phần Đa Hình với `as` Prop)](#5-pattern-4-polymorphic-component-pattern-thành-phần-đa-hình-với-as-prop)
-6. [Pattern 5: Headless UI Primitives & Composable Slot Pattern (`asChild`)](#6-pattern-5-headless-ui-primitives--composable-slot-pattern-aschild)
+6. [Pattern 5: Headless UI Primitives & Composable Slot Pattern (`asChild`)](#6-pattern-5-headless-ui-primitives-composable-slot-pattern-aschild)
 7. [Pattern 6: Nâng Cấp Đồng Bộ Controlled vs Uncontrolled State (`useControllableState`)](#7-pattern-6-nâng-cấp-đồng-bộ-controlled-vs-uncontrolled-state-usecontrollablestate)
 8. [Tích Hợp CVA Vào Presentational Components](#8-tích-hợp-cva-vào-presentational-components)
-9. [Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-7-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap--thang-5-tầng-z-index)
+9. [Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)](#9-pattern-7-quản-trị-ngữ-cảnh-xếp-chồng-stacking-context-portal-focus-trap-thang-5-tầng-z-index)
 10. [Bảng Tổng Hợp So Sánh Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#10-bảng-tổng-hợp-so-sánh-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 11. [Bảng Checklist Định Lượng Đánh Giá Component Pattern Trước Khi Mở PR](#11-bảng-checklist-định-lượng-đánh-giá-component-pattern-trước-khi-mở-pr)
 12. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#12-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Kiến Trúc Component Doanh Nghiệp
+## 1. Triết Lý Kiến Trúc Component Doanh Nghiệp
 
 Giao diện Single Page Application (SPA) doanh nghiệp được xây dựng dựa trên 5 nguyên tắc cốt lõi:
 
@@ -895,7 +895,7 @@ export function Tabs({
 ## 8. Tích Hợp CVA Vào Presentational Components
 
 > [!NOTE]
-> **Nguồn Chân Lý Duy Nhất (SSOT):** Toàn bộ kiến trúc và quy chuẩn về hợp đồng CVA Multi-Axis (`variant`, `tone`, `emphasis`, `size`), định nghĩa kiểu dữ liệu trong `src/lib/variants.ts`, và các quy tắc `SEM-PROPS-001..013` được quy định chính thức tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa §4](./08-semantic-design-system.md#4-s3--semantic-component-props--cva-patterns)**.
+> **Nguồn Dữ Liệu Chuẩn Duy Nhất (SSOT):** Toàn bộ kiến trúc và quy chuẩn về hợp đồng CVA Multi-Axis (`variant`, `tone`, `emphasis`, `size`), định nghĩa kiểu dữ liệu trong `src/lib/variants.ts`, và các quy tắc `SEM-PROPS-001..013` được quy định chính thức tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa §4](./08-semantic-design-system.md#4-s3-semantic-component-props-cva-patterns)**.
 
 ### 8.1. Nguyên Tắc Tích Hợp CVA Trong Component Doanh Nghiệp
 Khi xây dựng UI Primitives và Presentational Components, việc phân định rõ các trục biến thể là chìa khóa để ngăn chặn bùng nổ tổ hợp classes:
@@ -974,7 +974,7 @@ Badge.displayName = 'Badge'
 ## 9. Pattern 7: Quản Trị Ngữ Cảnh Xếp Chồng (Stacking Context, Portal, Focus Trap & Thang 5 Tầng Z-Index)
 
 > [!NOTE]
-> **Nguồn Chân Lý Cho Biến CSS Z-Index:** Toàn bộ thang biến CSS `--z-*` (`--z-base`, `--z-sticky`, `--z-dropdown`, `--z-modal`, `--z-toast`) được định nghĩa chính thức tại **[Chuyên Đề 06: Styling & Design Tokens §4.4](./06-styling-and-design-tokens.md)**.
+> **Chuẩn Mực Định Nghĩa Biến CSS Z-Index:** Toàn bộ thang biến CSS `--z-*` (`--z-base`, `--z-sticky`, `--z-dropdown`, `--z-modal`, `--z-toast`) được định nghĩa chính thức tại **[Chuyên Đề 06: Styling & Design Tokens §4.4](./06-styling-and-design-tokens.md)**.
 
 ### 9.1. Bản Chất Stacking Context & Hiện Tượng Overlays Bị Cắt Khuất
 Một trong những lỗi hiển thị giao diện dai dẳng nhất là hiện tượng các thành phần overlay (Modal, Dialog, Dropdown, Tooltip, Drawer) bị che khuất hoặc bị cắt xén (clipping) bởi các phần tử cha.
@@ -1181,7 +1181,7 @@ Hệ thống CI Gatekeeper kiểm soát việc tuân thủ các pattern thông q
 | :---: | :--- | :---: | :--- | :--- |
 | **RULE-02** | `NO_RAW_BUTTON_IN_PAGES` | 🔴 **ERROR** | Quét thẻ `<button>` trần trên các trang nghiệp vụ | Thay bằng UI Primitive `<Button>`, `<SubmitButton>` hoặc `<Button asChild>`. |
 | **RULE-03** | `NO_NONSEMANTIC_TAGS` | 🟡 **WARNING** | Quét thẻ `<div>` và `<span>` thiếu chú thích | Chuyển sang UI Primitives (`Card`, `Page`) hoặc bổ sung `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
-| **RULE-15** | `FORWARD_REF_REQUIRED` | 🟡 **WARNING** | Kiểm tra xuất khẩu UI Primitives thiếu `forwardRef` | Bọc component bằng `React.forwardRef` và khai báo `Component.displayName`. |
+| **RULE-15** | `FORWARD_REF_REQUIRED` | 🟡 **WARNING** | Kiểm tra export UI Primitives thiếu `forwardRef` | Bọc component bằng `React.forwardRef` và khai báo `Component.displayName`. |
 | **RULE-11** | `NO_EXPLICIT_ANY` | 🔴 **ERROR** | Quét kiểu dữ liệu `: any` hoặc `as any` | Thay thế bằng Generic Types hoặc Union Types chặt chẽ. |
 | **RULE-18** | `NO_MAGIC_Z_INDEX` | 🟡 **WARNING** | Quét class magic z-index `z-[9999]`, `z-[1000]`, `z-[80]` | Thay bằng Thang 5 Tầng Z-Index chuẩn (`z-0`, `z-10`, `z-20`, `z-50`, `z-100`). |
 | **RULE-17** | `NO_MAGIC_DIMENSIONS` | 🟡 **WARNING** | Quét arbitrary dimensions pixel `w-[320px]`, `h-[45px]` | Dùng Spacing Scale chuẩn của Tailwind hoặc Layout Tokens. |

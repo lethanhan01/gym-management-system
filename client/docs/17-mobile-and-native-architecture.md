@@ -1,7 +1,7 @@
 # Chuyên Đề 17: Kiến Trúc Ứng Dụng Di Động Đa Nền Tảng (LINE LIFF WebView & React Native / Expo)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
-> **Phạm vi kỹ thuật:** Kiến trúc di động phổ quát (Universal Mobile Architecture), Tối ưu hóa trình duyệt nhúng LINE LIFF (In-App Browser), Ảo hóa danh sách di động (FlashList & TanStack Virtual), Hoạt ảnh tăng tốc phần cứng (GPU-Accelerated Transforms), Quản trị vùng an toàn (Safe Area Insets), Chuẩn công thái học ngón cái Touch Targets ($\ge 44\text{px}$), Cấm rò rỉ cú pháp `&&` trong JSX di động, Chiến lược chia sẻ mã nguồn Monorepo  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
+> **Phạm vi kỹ thuật:** Kiến trúc di động đa nền tảng (Universal Mobile Architecture), Tối ưu hóa trình duyệt nhúng LINE LIFF (In-App Browser), Ảo hóa danh sách di động (FlashList & TanStack Virtual), Hoạt ảnh tăng tốc phần cứng (GPU-Accelerated Transforms), Quản trị vùng an toàn (Safe Area Insets), Chuẩn công thái học ngón cái Touch Targets ($\ge 44\text{px}$), Cấm rò rỉ cú pháp `&&` trong JSX di động, Chiến lược chia sẻ mã nguồn Monorepo  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:**  
 > - [Vercel React Native Skills Specification](../.agents/skills/vercel-react-native-skills/SKILL.md)  
@@ -16,19 +16,19 @@
 ---
 
 ## MỤC LỤC
-1. [Bối Cảnh Kỹ Thuật, Thách Thức Di Động & Cơ Sở Tham Chiếu](#1-bối-cảnh-kỹ-thuật-thách-thức-di-động--cơ-sở-tham-chiếu)
-2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc--sơ-đồ-tư-duy-visual-mental-model)
+1. [Bối Cảnh Kỹ Thuật, Thách Thức Di Động & Cơ Sở Tham Chiếu](#1-bối-cảnh-kỹ-thuật-thách-thức-di-động-cơ-sở-tham-chiếu)
+2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
    - [2.1. Triết Lý Universal Mobile Architecture](#21-triết-lý-universal-mobile-architecture)
-   - [2.2. Sơ Đồ Luồng Chia Sẻ Mã Nguồn Web & Mobile](#22-sơ-đồ-luồng-chia-sẻ-mã-nguồn-web--mobile)
+   - [2.2. Sơ Đồ Luồng Chia Sẻ Mã Nguồn Web & Mobile](#22-sơ-đồ-luồng-chia-sẻ-mã-nguồn-web-mobile)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn MOB-001 đến MOB-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-mob-001-đến-mob-010)
    - [3.1. Bảng Tổng Hợp 10 Quy Chuẩn Di Động Doanh Nghiệp](#31-bảng-tổng-hợp-10-quy-chuẩn-di-động-doanh-nghiệp)
    - [3.2. Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#32-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies](#4-thực-chiến-dos--donts--case-studies)
-   - [4.1. Case Study 1: Ảo Hóa Danh Sách Lịch Sử Điểm Danh & Cuộn Mượt 60fps](#41-case-study-1-ảo-hóa-danh-sách-lịch-sử-điểm-danh--cuộn-mượt-60fps)
-   - [4.2. Case Study 2: Quản Trị Safe Area Insets Cho Thanh Đặt Đơn & Home Bar](#42-case-study-2-quản-trị-safe-area-insets-cho-thanh-đặt-đơn--home-bar)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies](#4-thực-hành-thực-tế-dos-donts-case-studies)
+   - [4.1. Case Study 1: Ảo Hóa Danh Sách Lịch Sử Điểm Danh & Cuộn Mượt 60fps](#41-case-study-1-ảo-hóa-danh-sách-lịch-sử-điểm-danh-cuộn-mượt-60fps)
+   - [4.2. Case Study 2: Quản Trị Safe Area Insets Cho Thanh Đặt Đơn & Home Bar](#42-case-study-2-quản-trị-safe-area-insets-cho-thanh-đặt-đơn-home-bar)
    - [4.3. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#43-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
 5. [Toàn Bộ 38 Quy Tắc Vercel React Native Ánh Xạ Sang Môi Trường Doanh Nghiệp](#5-toàn-bộ-38-quy-tắc-vercel-react-native-ánh-xạ-sang-môi-trường-doanh-nghiệp)
-6. [Ánh Xạ Tooling Kiểm Toán CI & Checklist Review PR](#6-ánh-xạ-tooling-kiểm-toán-ci--checklist-review-pr)
+6. [Ánh Xạ Tooling Kiểm Toán CI & Checklist Review PR](#6-ánh-xạ-tooling-kiểm-toán-ci-checklist-review-pr)
 
 ---
 
@@ -50,7 +50,7 @@ Tại chuỗi phòng tập RoGym, hơn **85% tương tác của hội viên** (�
 ### 2.1. Triết Lý Universal Mobile Architecture
 
 > [!IMPORTANT]
-> **Tuyên ngôn cốt lõi:** *"Một bộ não nghiệp vụ — Đa tầng trải nghiệm hiển thị (One Business Engine — Multi-surface Rendering). 100% logic nghiệp vụ (Zod Validation, TanStack Query Cache, Zustand State, API Resilience) phải hoàn toàn độc lập với nền tảng hiển thị, cho phép chia sẻ liền mạch giữa Web, LINE LIFF và React Native Native App."*
+> **Nguyên tắc cốt lõi:** *"Một bộ não nghiệp vụ — Đa tầng trải nghiệm hiển thị (One Business Engine — Multi-surface Rendering). 100% logic nghiệp vụ (Zod Validation, TanStack Query Cache, Zustand State, API Resilience) phải hoàn toàn độc lập với nền tảng hiển thị, cho phép chia sẻ liền mạch giữa Web, LINE LIFF và React Native Native App."*
 
 ### 2.2. Sơ Đồ Luồng Chia Sẻ Mã Nguồn Web & Mobile
 
@@ -211,7 +211,7 @@ export const CheckinItemRow = memo(function CheckinItemRow({
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies
 
 ### 4.1. Case Study 1: Ảo Hóa Danh Sách Lịch Sử Điểm Danh & Cuộn Mượt 60fps
 
@@ -380,7 +380,7 @@ Dưới đây là bảng tra cứu đầy đủ **38 quy tắc Vercel React Nati
 | `monorepo-native-deps-in-app` | Monorepo | Đặt các phụ thuộc native tại gói ứng dụng di động chính | `MOB-VCL-029` |
 | `monorepo-single-dependency-versions` | Monorepo | Đồng nhất phiên bản thư viện dùng chung trong repo | `MOB-VCL-030` |
 | `fonts-config-plugin` | Config | Cấu hình phông chữ thông qua Expo Config Plugins | `MOB-VCL-031` |
-| `imports-design-system-folder` | Config | Tổ chức thư mục nhập khẩu Design System nhất quán | `MOB-VCL-032` |
+| `imports-design-system-folder` | Config | Tổ chức thư mục import Design System nhất quán | `MOB-VCL-032` |
 | `js-hoist-intl` | Config | Hoist khởi tạo đối tượng `Intl` ra ngoài module level | `MOB-VCL-033` |
 
 ---

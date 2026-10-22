@@ -1,6 +1,6 @@
 # Chuyên Đề 14: Quốc Tế Hóa & Bản Địa Hóa (Internationalization - i18n & Localization - l10n)
 
-> **Dự án:** Doanh nghiệp Phổ quát & RoGym Management System  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Đa ngôn ngữ, Zero Hardcoded Strings, Chuẩn hóa `Intl` API, Bố cục hai chiều LTR/RTL, TypeScript Strict Typing cho i18next  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [i18next Official Documentation](https://www.i18next.com/), [MDN JavaScript Internationalization API (Intl)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl), [W3C Internationalization (i18n) Activity](https://www.w3.org/International/), [Unicode CLDR Project](https://cldr.unicode.org/)  
@@ -13,13 +13,13 @@
 1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn I18N-001 đến I18N-008)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-i18n-001-đến-i18n-008)
-   - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Quốc Tế Hóa & Bản Địa Hóa Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-quốc-tế-hóa--bản-địa-hóa-doanh-nghiệp)
+   - 3.1. [Bảng Tổng Hợp 8 Quy Chuẩn Quốc Tế Hóa & Bản Địa Hóa Doanh Nghiệp](#31-bảng-tổng-hợp-8-quy-chuẩn-quốc-tế-hóa-bản-địa-hóa-doanh-nghiệp)
    - 3.2. [Ma Trận Phân Giải Locale & Chuỗi Ngôn Ngữ Dự Phòng (Fallback Matrix)](#32-ma-trận-phân-giải-locale-chuỗi-ngôn-ngữ-dự-phòng-fallback-matrix)
    - 3.3. [Đặc Tả Chi Tiết Từng Quy Chuẩn Kỹ Thuật](#33-đặc-tả-chi-tiết-từng-quy-chuẩn-kỹ-thuật)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-review-gate)
 
@@ -29,7 +29,7 @@
 
 Trong kỷ nguyên chuyển đổi số và hội nhập toàn cầu, một ứng dụng phần mềm doanh nghiệp cấp cao (Enterprise-Grade Software) không thể xem quốc tế hóa (i18n) và bản địa hóa (l10n) như một tính năng phụ trợ lắp ráp sau cùng (afterthought). Ngược lại, i18n/l10n phải là một **nền tảng kiến trúc tiên quyết** chi phối trực tiếp tới cách viết template JSX, cách tổ chức state, cách lưu trữ dữ liệu thời gian, cách định dạng tiền tệ và thiết kế giao diện thích ứng.
 
-Một hệ thống i18n yếu kém thường dẫn tới các thảm họa thực chiến:
+Một hệ thống i18n yếu kém thường dẫn tới các sự cố thực tế:
 1. **Ô nhiễm chuỗi cứng (Hardcoded Strings Leakage):** Trộn lẫn chữ tiếng Việt, tiếng Anh và tiếng Nhật trong cùng một trang màn hình, khiến trải nghiệm khách hàng trở nên chắp vá, thiếu chuyên nghiệp.
 2. **Lệch pha múi giờ và định dạng số (Timezone & Number Formatting Glitches):** Hiển thị ngày giao dịch theo giờ trình duyệt của lập trình viên thay vì múi giờ vận hành phòng tập (`Asia/Ho_Chi_Minh` hoặc `Asia/Tokyo`), hoặc parse dấu chấm phẩy thập phân sai chuẩn dẫn đến sai lệch dữ liệu tài chính kế toán.
 3. **Thắt cổ chai CPU do khởi tạo lại đối tượng định dạng (Intl Instantiation Overhead):** Việc gọi `new Intl.NumberFormat()` hoặc `new Intl.DateTimeFormat()` lặp đi lặp lại hàng nghìn lần bên trong vòng lặp render của bảng biểu sẽ gây tụt FPS và rò rỉ rác bộ nhớ (GC pauses).
@@ -250,7 +250,7 @@ flowchart TD
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 

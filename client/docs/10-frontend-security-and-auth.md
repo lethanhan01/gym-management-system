@@ -1,6 +1,6 @@
 # Chuyên Đề 10: Bảo Mật Giao Diện & Quản Trị Phiên (Frontend Security & Session Governance)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Phạm vi kỹ thuật:** Kiến trúc bảo mật Client-Side, Chính sách CSP, Quản trị Vòng đời Phiên & Token, Phòng chống OWASP Client-Side Top 10, Bảo vệ PII  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:** [OWASP Client-Side Top 10](https://owasp.org), [RFC 6749 / 6750 OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749), [RFC 7519 JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519), [MDN Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), [DOMPurify](https://github.com/cure53/DOMPurify), [W3C WebAppSec Guidelines](https://www.w3.org/TR/webappsec-intro/)  
@@ -13,10 +13,10 @@
 1. [Bối Cảnh, Tầm Quan Trọng & Cơ Sở Tham Chiếu Quốc Tế](#1-bối-cảnh-tầm-quan-trọng-cơ-sở-tham-chiếu-quốc-tế)
 2. [Triết Lý Kiến Trúc & Sơ Đồ Tư Duy (Visual Mental Model)](#2-triết-lý-kiến-trúc-sơ-đồ-tư-duy-visual-mental-model)
 3. [Đặc Tả Kỹ Thuật Chi Tiết (Bộ Quy Chuẩn SEC-001 đến SEC-010)](#3-đặc-tả-kỹ-thuật-chi-tiết-bộ-quy-chuẩn-sec-001-đến-sec-010)
-4. [Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-chiến-dos--donts--case-studies-mô-hình-2-tầng)
+4. [Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)](#4-thực-hành-thực-tế-dos-donts-case-studies-mô-hình-2-tầng)
    - 4.1. [Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp](#41-bảng-đối-chiếu-anti-patterns-vs-chuẩn-mực-doanh-nghiệp)
    - 4.2. [Tầng 1: Enterprise Reference Implementations (Mã Nguồn Mẫu Chuẩn)](#42-tầng-1-enterprise-reference-implementations-mã-nguồn-mẫu-chuẩn)
-   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile--gap-analysis-hồ-sơ-thực-tế)
+   - 4.3. [Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)](#43-tầng-2-rogym-implementation-profile-gap-analysis-hồ-sơ-thực-tế)
 5. [Ánh Xạ Tooling Kiểm Toán CI (Automation Integration)](#5-ánh-xạ-tooling-kiểm-toán-ci-automation-integration)
 6. [Bảng Checklist Định Lượng Trước Khi Mở PR (Security PR Review Gate)](#6-bảng-checklist-định-lượng-trước-khi-mở-pr-security-pr-review-gate)
 
@@ -29,7 +29,7 @@ Trong môi trường Single Page Application (SPA) doanh nghiệp hiện đại,
 - **Chiếm quyền điều khiển phiên (Session Hijacking):** Do lưu trữ JWT không đúng cách (lưu vào `localStorage` hoặc `sessionStorage`), bất kỳ lỗ hổng XSS nào từ một thư viện bên thứ ba cũng có thể dẫn đến việc toàn bộ phiên làm việc của người dùng bị khai thác.
 - **Rò rỉ dữ liệu nhạy cảm (PII - Personally Identifiable Information):** Hiển thị số CCCD, tài khoản ngân hàng, số điện thoại nguyên bản trên UI hoặc vô tình ghi ra `console.log` khiến dữ liệu cá nhân bị phơi nhiễm.
 
-Hệ thống tiêu chuẩn bảo mật này được xây dựng trên 5 trụ cột tham chiếu chuẩn quốc tế có thẩm quyền:
+Hệ thống tiêu chuẩn bảo mật này được xây dựng trên 5 trụ cột tham chiếu chuẩn quốc tế uy tín:
 1. **OWASP Client-Side Top 10:** Hướng dẫn tiêu chuẩn quốc tế về phòng chống 10 lỗ hổng bảo mật nghiêm trọng nhất phía trình duyệt (XSS, Prototype Pollution, Broken Access Control, DOM Clobbering...).
 2. **RFC 6749 / RFC 6750 (OAuth 2.0 Authorization Framework & Bearer Token):** Chuẩn hóa việc phân định ranh giới giữa Access Token ngắn hạn và Refresh Token bảo mật.
 3. **RFC 7519 (JSON Web Token - JWT):** Quy chuẩn định dạng, ký số và kiểm tra tính toàn vẹn của token xác thực.
@@ -291,7 +291,7 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
 
 ---
 
-## 4. Thực Chiến Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
+## 4. Thực Hành Thực Tế: Do's & Don'ts & Case Studies (Mô Hình 2 Tầng)
 
 ### 4.1. Bảng Đối Chiếu Anti-Patterns vs Chuẩn Mực Doanh Nghiệp
 

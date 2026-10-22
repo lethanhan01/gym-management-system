@@ -1,6 +1,6 @@
 # Chuyên Đề 06: Styling, Design Tokens 100% HEX, Brand Namespacing & Theming Kiến Trúc Doanh Nghiệp
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md) | [**Bản Đồ Styles & Tokens** (`src/styles/README.md`)](../src/styles/README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -10,20 +10,20 @@
 > - [W3C Design Tokens Community Group (DTCG Specification)](https://design-tokens.github.io/community-group/format/)  
 > - [Open Props Design Tokens Architecture](https://open-props.style/)  
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
-> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này tập trung chuyên sâu vào **Kiến trúc Brand Namespacing 2 Tầng, Kỷ luật 100% HEX Tokens, Cơ chế Theming Không Chớp Trắng (Zero-FOUC), Thiết kế Đáp Ứng Theo Khối (@container), Thang Z-index & Spacing, và Công cụ Tiện Ích Tailwind-First**. Đối với toàn bộ kiến trúc ngữ nghĩa 4 trụ cột (Semantic HTML, Semantic Tokens, CVA Props, Accessibility), xem tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa](./08-semantic-design-system.md)** (Nguồn chân lý cao nhất).  
+> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này tập trung chuyên sâu vào **Kiến trúc Brand Namespacing 2 Tầng, Quy chuẩn 100% HEX Tokens, Cơ chế Theming Không Chớp Trắng (Zero-FOUC), Thiết kế Đáp Ứng Theo Khối (@container), Thang Z-index & Spacing, và Công cụ Tiện Ích Tailwind-First**. Đối với toàn bộ kiến trúc ngữ nghĩa 4 trụ cột (Semantic HTML, Semantic Tokens, CVA Props, Accessibility), xem tại **[Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa](./08-semantic-design-system.md)** (Nguồn chuẩn mực cao nhất).  
 > **Áp dụng cho:** Toàn bộ CSS Stylesheets (`src/styles/`), UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), và High-level Page Views (`src/pages/`)  
 > **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Styling & Mô Hình Phân Tách 2 Tầng (2-Tier Decoupled Architecture)](#1-tuyên-ngôn-triết-lý-styling--mô-hình-phân-tách-2-tầng-2-tier-decoupled-architecture)
-2. [Kiến Trúc Brand Namespacing & Hệ Thống Design Tokens 2 Tầng](#2-kiến-trúc-brand-namespacing--hệ-thống-design-tokens-2-tầng)
+1. [Triết Lý Styling & Mô Hình Phân Tách 2 Tầng (2-Tier Decoupled Architecture)](#1-triết-lý-styling-mô-hình-phân-tách-2-tầng-2-tier-decoupled-architecture)
+2. [Kiến Trúc Brand Namespacing & Hệ Thống Design Tokens 2 Tầng](#2-kiến-trúc-brand-namespacing-hệ-thống-design-tokens-2-tầng)
    - [2.1. Tầng 1: Universal Core Design Token Specification (Độc Lập Thương Hiệu)](#21-tầng-1-universal-core-design-token-specification-độc-lập-thương-hiệu)
    - [2.2. Tầng 2: RoGym Implementation Profile (`--rogym-*`)](#22-tầng-2-rogym-implementation-profile---rogym)
    - [2.3. Quy Chuẩn Đổi Tên Thương Hiệu (White-Labeling & Rebranding Recipe)](#23-quy-chuẩn-đổi-tên-thương-hiệu-white-labeling-rebranding-recipe)
-3. [Kỷ Luật Tuyệt Đối 100% HEX Tokens Trong CSS Primitives (`SEM-TOKEN-001`)](#3-kỷ-luật-tuyệt-đối-100-hex-tokens-trong-css-primitives-sem-token-001)
-   - [3.1. Quy Tắc Kỷ Luật Màu Sắc Bắt Buộc](#31-quy-tắc-kỷ-luật-màu-sắc-bắt-buộc)
+3. [Quy Chuẩn Tuyệt Đối 100% HEX Tokens Trong CSS Primitives (`SEM-TOKEN-001`)](#3-quy-chuẩn-tuyệt-đối-100-hex-tokens-trong-css-primitives-sem-token-001)
+   - [3.1. Quy Tắc Màu Sắc Bắt Buộc](#31-quy-tắc-màu-sắc-bắt-buộc)
    - [3.2. Bảng Tra Cứu Toàn Diện 19 Mức Độ Alpha Sang 2 Ký Tự Hex](#32-bảng-tra-cứu-toàn-diện-19-mức-độ-alpha-sang-2-ký-tự-hex)
    - [3.3. Công Thức Chuyển Đổi Alpha Toán Học](#33-công-thức-chuyển-đổi-alpha-toán-học)
 4. [Từ Điển Toàn Diện Hệ Thống Tokens `--rogym-*` & Đồng Bộ Hóa JS](#4-từ-điển-toàn-diện-hệ-thống-tokens---rogym--đồng-bộ-hóa-js)
@@ -49,11 +49,11 @@
    - [7.1. Nguyên Tắc Tailwind-First Trong JSX](#71-nguyên-tắc-tailwind-first-trong-jsx)
    - [7.2. Đóng Gói Biến Thể Bằng CVA (Class Variance Authority)](#72-đóng-gói-biến-thể-bằng-cva-class-variance-authority)
    - [7.3. Tiêu Trừ Stylesheet Cục Bộ BEM Sang Utilities](#73-tiêu-trừ-stylesheet-cục-bộ-bem-sang-utilities)
-8. [Hệ Thống Tiện Ích Tailwind & Chuẩn Bị Tailwind v4](#8-hệ-thống-tiện-ích-tailwind--chuẩn-bị-tailwind-v4)
+8. [Hệ Thống Tiện Ích Tailwind & Chuẩn Bị Tailwind v4](#8-hệ-thống-tiện-ích-tailwind-chuẩn-bị-tailwind-v4)
    - [8.1. Nguyên Tắc Ánh Xạ Semantic Utilities](#81-nguyên-tắc-ánh-xạ-semantic-utilities)
    - [8.2. Cấm Tuyệt Đối Hardcode Mã Màu Thô Trong JSX (`SEM-TOKEN-002`)](#82-cấm-tuyệt-đối-hardcode-mã-màu-thô-trong-jsx-sem-token-002)
    - [8.3. Chuẩn Hóa Thang 5 Tầng Z-Index Hệ Thống (`SEM-TOKEN-010`)](#83-chuẩn-hóa-thang-5-tầng-z-index-hệ-thống-sem-token-010)
-   - [8.4. Kỷ Luật Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)](#84-kỷ-luật-spacing-kích-thước-bội-số-4px-sem-token-011)
+   - [8.4. Quy Chuẩn Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)](#84-quy-chuẩn-spacing-kích-thước-bội-số-4px-sem-token-011)
    - [8.5. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide](#85-đóng-gói-ui-primitive-chuẩn-doanh-nghiệp-tích-hợp-lucide)
    - [8.6. Chuẩn Hóa Transitions & Elevation Shadows Hệ Thống](#86-chuẩn-hóa-transitions-elevation-shadows-hệ-thống)
 9. [Phương Pháp Luận Mobile-First & Tối Ưu Cho LINE LIFF](#9-phương-pháp-luận-mobile-first-tối-ưu-cho-line-liff)
@@ -67,7 +67,7 @@
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Styling & Mô Hình Phân Tách 2 Tầng (2-Tier Decoupled Architecture)
+## 1. Triết Lý Styling & Mô Hình Phân Tách 2 Tầng (2-Tier Decoupled Architecture)
 
 Hệ thống giao diện người dùng của RoGym được định hình bởi phong cách **Modern Athletic Dark Aesthetic** — kết hợp giữa sắc đen sâu thẳm (`#080e0b`), sắc xanh lá thương hiệu giàu năng lượng (`#06c384`, `#42e09e`) và hiệu ứng **Dark Glassmorphism** cao cấp.
 
@@ -78,8 +78,8 @@ flowchart TD
 
     subgraph Tier1 ["TẦNG 1: CORE UNIVERSAL SPECIFICATION (ĐỘC LẬP THƯƠNG HIỆU)"]
         direction TB
-        U1["<b>System Tokens Trừu Tượng</b><br/>--sys-color-primary, --sys-color-surface-base<br/>Thang đo 4px, Thang Z-index 5 tầng, Kỷ luật 100% HEX"]
-        U2["<b>Nguyên Lý Vận Hành Phổ Quát</b><br/>Zero-FOUC Inlined Pre-render Script<br/>Container Queries (@container inline-size)<br/>Mobile-First Touch Target &ge; 44x44px"]
+        U1["<b>System Tokens Trừu Tượng</b><br/>--sys-color-primary, --sys-color-surface-base<br/>Thang đo 4px, Thang Z-index 5 tầng, Tiêu chuẩn 100% HEX"]
+        U2["<b>Nguyên Lý Vận Hành Chuẩn Hóa</b><br/>Zero-FOUC Inlined Pre-render Script<br/>Container Queries (@container inline-size)<br/>Mobile-First Touch Target &ge; 44x44px"]
     end
     Tier1
 
@@ -99,10 +99,10 @@ flowchart TD
     Tier2 -- "Cung cấp tokens &amp; classes thực tế" --> Consumer
 ```
 
-1. **Tầng 1 — Core Universal Specification (Chuẩn Mực Phổ Quát)**:
+1. **Tầng 1 — Core Universal Specification (Chuẩn Mực Chung)**:
    - Đặc tả kiến trúc độc lập thương hiệu (Brand-Agnostic).
    - Quy chuẩn cú pháp Design Tokens hệ thống trung tính (`--sys-color-*`, `--color-surface-*`, `--color-action-*`).
-   - Định nghĩa các thuật toán chuyển đổi màu sắc, thang đo Spacing bội số 4px, kỷ luật Z-index 5 tầng, cơ chế Zero-FOUC Theming và Container Queries chuẩn W3C.
+   - Định nghĩa các thuật toán chuyển đổi màu sắc, thang đo Spacing bội số 4px, quy chuẩn Z-index 5 tầng, cơ chế Zero-FOUC Theming và Container Queries chuẩn W3C.
 2. **Tầng 2 — Project Implementation Profile (RoGym Case Study)**:
    - Minh chứng hiện thực hóa cụ thể bằng mã nguồn đang hoạt động trong `client/src/styles/`.
    - Áp dụng namespace thương hiệu `--rogym-*` bảo toàn 100% tài nguyên CSS hiện hữu mà không gây xáo trộn mã nguồn.
@@ -127,7 +127,7 @@ flowchart LR
     B1 --> B2 --> B3 --> B4
 ```
 
-| Cấp Độ Token | Định Dạng Cú Pháp Chuẩn Tầng 1 | Mục Đích Kỹ Thuật | Ví Dụ Doanh Nghiệp Phổ Quát |
+| Cấp Độ Token | Định Dạng Cú Pháp Chuẩn Tầng 1 | Mục Đích Kỹ Thuật | Ví Dụ Doanh Nghiệp Chuẩn Hóa |
 | :--- | :--- | :--- | :--- |
 | **Cấp 1: Raw Value** | Giá trị HEX 6/8-digit | Xác định bước sóng màu sắc cụ thể | `#06c384`, `#080e0b`, `#ffffff12` |
 | **Cấp 2: System / Brand** | `--sys-color-<role>` hoặc `--{brand}-*` | Gắn giá trị thô vào danh tính hệ thống | `--sys-color-primary: #06c384;` |
@@ -199,9 +199,9 @@ Toàn bộ hàng trăm component, bảng biểu, modal và form sẽ tự độn
 
 ---
 
-## 3. Kỷ Luật Tuyệt Đối 100% HEX Tokens Trong CSS Primitives (`SEM-TOKEN-001`)
+## 3. Quy Chuẩn Tuyệt Đối 100% HEX Tokens Trong CSS Primitives (`SEM-TOKEN-001`)
 
-### 3.1. Quy Tắc Kỷ Luật Màu Sắc Bắt Buộc
+### 3.1. Quy Tắc Màu Sắc Bắt Buộc
 
 Trong toàn bộ hệ thống file `.css` tại thư mục `client/src/styles/`, quy chuẩn kỹ thuật bắt buộc áp dụng:
 
@@ -343,7 +343,7 @@ Dưới đây là danh mục toàn bộ **42 CSS Custom Properties** chuẩn đa
 
 ### 4.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động
 
-Khi vẽ biểu đồ (Recharts, Canvas 2D) hoặc xử lý tính toán trong JS, không thể truy cập trực tiếp CSS variables nếu canvas render off-screen. Tệp [`client/src/styles/token-values.ts`](../src/styles/token-values.ts) đóng vai trò là **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cung cấp đối tượng hằng số `TOKEN_COLORS` đồng bộ 100% với CSS variables từ [`client/src/styles/tokens.css`](../src/styles/tokens.css):
+Khi vẽ biểu đồ (Recharts, Canvas 2D) hoặc xử lý tính toán trong JS, không thể truy cập trực tiếp CSS variables nếu canvas render off-screen. Tệp [`client/src/styles/token-values.ts`](../src/styles/token-values.ts) đóng vai trò là **Nguồn Dữ Liệu Chuẩn Duy Nhất (Single Source of Truth - SSOT)** cung cấp đối tượng hằng số `TOKEN_COLORS` đồng bộ 100% với CSS variables từ [`client/src/styles/tokens.css`](../src/styles/tokens.css):
 
 ```typescript
 // Trích xuất từ client/src/styles/token-values.ts
@@ -826,7 +826,7 @@ export function PricingHeader() {
 > - ❌ `fill="#06c384"` hoặc `stroke="#ffffff"` (trên SVG / Recharts) $\rightarrow$ Phải import từ `TOKEN_COLORS` (`client/src/styles/token-values.ts`).
 
 > [!IMPORTANT]
-> **Kỷ Luật Tái Sử Dụng Mã Màu Sẵn Có (REUSE_EXISTING_COLOR_TOKENS):**  
+> **Quy Chuẩn Tái Sử Dụng Mã Màu Sẵn Có (REUSE_EXISTING_COLOR_TOKENS):**  
 > Tuyệt đối **CẤM** tạo thêm các class CSS hoặc token mới chỉ để lưu các mã màu đã có sẵn trong hệ thống (`tokens.css`, `token-values.ts`, hoặc các biến toàn cục).  
 > - Bắt buộc tái sử dụng các semantic tokens hiện hữu: `primary`, `accent`, `card`, `border`, `success`, `warning`, `destructive`.  
 > - Không tạo các utility classes màu cục bộ khi đã có sẵn semantic tokens hoặc biến màu thương hiệu toàn cục, nhằm tránh làm phình to CSS bundle và gây cảnh báo vi phạm tương phản (WCAG AA Contrast).
@@ -854,7 +854,7 @@ import { TOKEN_COLORS } from '@/styles/token-values'
 
 > ❌ **CẤM TUYỆT ĐỐI:** Sử dụng các giá trị arbitrary như `z-[999]`, `z-[1000]`, `z-[9999]`. Bất kỳ xung đột layer nào đều phải được giải quyết bằng cách đưa component về đúng tầng trong 5 mức độ trên.
 
-### 8.4. Kỷ Luật Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)
+### 8.4. Quy Chuẩn Spacing & Kích Thước Bội Số 4px (`SEM-TOKEN-011`)
 Theo Quyết định Kiến trúc D16, toàn bộ layout và padding/margin trong RoGym phải tuân thủ nghiêm ngặt thang đo chuẩn của Tailwind dựa trên **bội số 4px**:
 - **Padding & Margin**: `p-1` (4px), `p-2` (8px), `p-3` (12px), `p-4` (16px), `p-5` (20px), `p-6` (24px), `p-8` (32px), `p-12` (48px).
 - **Gap & Grid**: `gap-1`, `gap-2`, `gap-3`, `gap-4`, `gap-6`.
@@ -896,7 +896,7 @@ export interface IconProps extends Omit<LucideProps, 'size'> {
   - `error`: `text-destructive` (`#ff6b6b`)
   - `inherit`: Kế thừa màu của phần tử cha
 
-#### 2. Khả Năng Tiếp Cận Trợ Năng Tự Động (ARIA Accessibility)
+#### 2. Khả Năng Tiếp Cận Tự Động (ARIA Accessibility / A11y)
 - Mặc định khi không truyền `label`, component tự động gán `aria-hidden="true"` để ẩn khỏi thiết bị đọc màn hình (Screen Reader), bảo vệ người khiếm thị khỏi các thông báo icon rác.
 - Khi truyền `label="Mô tả"`, component tự động gán `aria-label={label}` và bỏ `aria-hidden`.
 
@@ -1023,7 +1023,7 @@ Hiệu ứng Dark Glassmorphism là điểm nhấn thị giác quan trọng nh�
    - 100% hiệu ứng chuyển động và hoạt ảnh trong stylesheet bắt buộc chỉ tác động lên hai thuộc tính phần cứng: `transform` và `opacity`.
    - Tuyệt đối cấm animate các thuộc tính hình học (`width`, `height`, `top`, `left`, `margin`, `padding`) vì làm kích hoạt Layout/Reflow tốn kém tài nguyên trên thiết bị di động.
 
-2. **Kỷ Luật An Toàn Chuyển Động (`MOTION-008` [vt-reduced-motion]):**
+2. **Quy Chuẩn An Toàn Chuyển Động (`MOTION-008` [vt-reduced-motion]):**
    - Bắt buộc khai báo media query `@media (prefers-reduced-motion: reduce)` trong tệp CSS toàn cục để vô hiệu hóa toàn bộ animations đối với người dùng bật chế độ hỗ trợ tiếp cận:
    ```css
    @media (prefers-reduced-motion: reduce) {
@@ -1067,7 +1067,7 @@ Trước khi tạo Pull Request liên quan đến giao diện người dùng, l�
 
 | STT | Tiêu Chí Kiểm Tra (Checklist Item) | Quy Chuẩn Tham Chiếu | Ngưỡng Định Lượng / Yêu Cầu Kỹ Thuật | Phương Thức Kiểm Tra & Mã Lệnh | Trạng Thái |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **1** | **Kỷ Luật 100% HEX Trong CSS** | Rule 01: `NO_NON_HEX_CSS` | 100% thuộc tính màu sắc dùng HEX 6 hoặc 8 ký tự; 0 `rgba`, `hsla`, `color-mix`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
+| **1** | **Quy Chuẩn 100% HEX Trong CSS** | Rule 01: `NO_NON_HEX_CSS` | 100% thuộc tính màu sắc dùng HEX 6 hoặc 8 ký tự; 0 `rgba`, `hsla`, `color-mix`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
 | **2** | **Tra Cứu Đúng Biến `--rogym-*`** | [`tokens.css`](../src/styles/tokens.css) | 100% màu sắc, bán kính viền, font chữ đều dùng biến CSS token chuẩn. | Code review & VS Code CSS intellisense | Bắt buộc |
 | **3** | **Cấm Hardcode HEX Trong JSX** | Rule 06: `NO_RAW_HEX_IN_JSX` | Tuyệt đối 0 class dạng `bg-[#...]` hay `text-[#...]` hardcode tùy ý trong `.tsx`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |
 | **4** | **Tuân Thủ Tháp Ngữ Nghĩa Semantic** | Rule 03: `NO_NONSEMANTIC_TAGS` | Dùng UI Primitives (`Card`, `Page`) hoặc thẻ HTML5. Mọi `<div>`/`<span>` có comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. | `node client/scripts/audit-conventions.mjs` | Bắt buộc |

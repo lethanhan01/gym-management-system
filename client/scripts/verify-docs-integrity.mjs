@@ -170,14 +170,17 @@ const VALID_MERMAID_TYPES = [
   'classDiagram', 'erDiagram', 'gantt', 'pie', 'gitGraph', 'mindmap'
 ];
 
-function slugify(text) {
+function strictGfmSlug(text) {
   return text
     .toLowerCase()
     .trim()
-    .replace(/[^\p{L}\p{N}\s-]/gu, '') // Keep unicode letters & digits
-    .replace(/[\s_]+/g, '-')
-    .replace(/^-+/, '')
-    .replace(/-+$/, '');
+    .replace(/<[^>]+>/g, '') // Remove HTML tags
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\-\s]/gu, '') // Remove punctuation
+    .replace(/\s+/g, '-'); // Collapse whitespace to single hyphen
+}
+
+function slugify(text) {
+  return strictGfmSlug(text);
 }
 
 function validateTargetFile(filePath) {
@@ -302,19 +305,7 @@ function getFileAnchors(fPath, fileAnchorsCache) {
       const match = trimmed.match(/^#{1,6}\s+(.+)$/);
       if (match) {
         const cleanHeading = match[1].replace(/<[^>]*>/g, '').trim();
-        anchors.add(slugify(cleanHeading));
-        const gfmSlug = cleanHeading
-          .toLowerCase()
-          .trim()
-          .replace(/[^\p{L}\p{N}\s-]/gu, '')
-          .replace(/\s+/g, '-');
-        anchors.add(gfmSlug);
-        const gfmSingleSpaceSlug = cleanHeading
-          .toLowerCase()
-          .trim()
-          .replace(/[^\p{L}\p{N}\s-]/gu, '')
-          .replace(/\s/g, '-');
-        anchors.add(gfmSingleSpaceSlug);
+        anchors.add(strictGfmSlug(cleanHeading));
       }
     }
   }
@@ -416,6 +407,116 @@ function checkSemHeadingUniqueness(targetFiles) {
   return errors;
 }
 
+const BANNED_PHRASES = [
+  { phrase: 'Doanh Nghiệp Phổ Quát', pattern: /Doanh\s*Nghiệp\s*Phổ\s*Quát/i, message: 'Dùng "Khung Tiêu Chuẩn Doanh Nghiệp" thay thế' },
+  { phrase: 'Tôn chỉ', pattern: /tôn\s*chỉ/i, message: 'Dùng "nguyên tắc cốt lõi / tiêu chí" thay thế' },
+  { phrase: 'Kỷ luật thép', pattern: /kỷ\s*luật\s*thép/i, message: 'Dùng "quy tắc nghiêm ngặt" thay thế' },
+  { phrase: 'Viễn đo trình thấu suốt', pattern: /viễn\s*đo\s*trình\s*thấu\s*suốt/i, message: 'Dùng "Hệ Thống Quan Sát, Đo Lường Từ Xa (Telemetry)" thay thế' },
+  { phrase: 'nhập khẩu module', pattern: /nhập\s*khẩu\s+module/i, message: 'Dùng "import module" thay thế' },
+  { phrase: 'xuất khẩu module', pattern: /xuất\s*khẩu\s+module/i, message: 'Dùng "export module" thay thế' },
+  { phrase: 'thư mục nhập khẩu', pattern: /thư\s*mục\s+nhập\s*khẩu/i, message: 'Dùng "thư mục import" thay thế' },
+];
+
+function checkTableOfContentsIntegrity(targetFiles) {
+  console.log('\n🔍 Kiểm tra tính toàn vẹn của Mục lục (Table of Contents Integrity)...');
+  let errors = 0;
+  let totalTocLinks = 0;
+
+  for (const filePath of targetFiles) {
+    const fileName = path.basename(filePath);
+    if (!fs.existsSync(filePath)) continue;
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n');
+
+    let inToc = false;
+    const headings = [];
+    const explicitAnchors = new Set();
+    const tocLinks = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+
+      // Explicit HTML anchors
+      for (const m of line.matchAll(/<a\s+(?:id|name)=["']([^"']+)["']/gi)) {
+        explicitAnchors.add(m[1].toLowerCase());
+      }
+
+      // Detect TOC section
+      if (/^##\s+(MỤC LỤC|TABLE OF CONTENTS)/i.test(line)) {
+        inToc = true;
+        continue;
+      }
+      if (inToc) {
+        if ((/^##\s+[^M]/i.test(line) && !line.includes('MỤC LỤC')) || (/^---/.test(line) && i > 15)) {
+          inToc = false;
+        } else {
+          for (const m of line.matchAll(/\[([^\]]+)\]\(#([^)]+)\)/g)) {
+            tocLinks.push({ line: i + 1, text: m[1].trim(), href: m[2].trim() });
+          }
+        }
+      }
+
+      const h = line.match(/^(#{1,6})\s+(.+)$/);
+      if (h) {
+        headings.push({
+          line: i + 1,
+          clean: h[2].replace(/<[^>]*>/g, '').trim(),
+        });
+      }
+    }
+
+    if (tocLinks.length === 0) continue;
+
+    for (const link of tocLinks) {
+      totalTocLinks++;
+      const target = decodeURIComponent(link.href).toLowerCase();
+      if (explicitAnchors.has(target)) continue;
+
+      const isHeadingMatch = headings.some(h => strictGfmSlug(h.clean) === target);
+      if (!isHeadingMatch) {
+        const cleanLower = link.text.toLowerCase().replace(/^\d+(\.\d+)*\.\s*/, '').replace(/chương\s+\d+:\s*/i, '');
+        const match = headings.find(h => {
+          const hLower = h.clean.toLowerCase();
+          return hLower.includes(cleanLower.slice(0, 15)) || cleanLower.includes(hLower.slice(0, 15));
+        });
+        console.error(`❌ [${fileName}:${link.line}] Lỗi điều hướng Mục lục: [${link.text}](#${link.href})`);
+        if (match) {
+          console.error(`   👉 Tiêu đề khớp tại dòng ${match.line}: "${match.clean}" -> Slug chuẩn: "#${strictGfmSlug(match.clean)}"`);
+        } else {
+          console.error(`   👉 Không tìm thấy tiêu đề tương ứng trong tệp!`);
+        }
+        errors++;
+      }
+    }
+  }
+
+  console.log(`✅ [TOC Integrity] Đã kiểm tra ${totalTocLinks} liên kết trong Mục lục (${errors} lỗi).`);
+  return errors;
+}
+
+function checkBannedPhrases(targetFiles) {
+  console.log('\n🔍 Kiểm tra từ ngữ sáo rỗng / thuật ngữ dịch thô (Banned/Deprecated Phrasing)...');
+  let warnings = 0;
+  for (const filePath of targetFiles) {
+    const fileName = path.basename(filePath);
+    if (!fs.existsSync(filePath)) continue;
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n');
+    lines.forEach((line, idx) => {
+      for (const b of BANNED_PHRASES) {
+        if (b.pattern.test(line)) {
+          console.warn(`⚠️ [${fileName}:${idx + 1}] Phát hiện từ ngữ cần chuẩn hóa "${b.phrase}": ${b.message}`);
+          warnings++;
+        }
+      }
+    });
+  }
+  if (warnings === 0) {
+    console.log('✅ [Phrasing Linter] 100% tệp không chứa từ ngữ sáo rỗng / dịch thô.');
+  }
+  return warnings;
+}
+
 function checkAppendixBSync(targetFiles) {
   if (!fs.existsSync(APPENDIX_B_PATH)) {
     console.warn(`⚠️ Không tìm thấy tệp Appendix B tại: ${APPENDIX_B_PATH}`);
@@ -478,6 +579,8 @@ function verifyFiles() {
 
   const fileAnchorsCache = new Map();
   totalErrors += checkDocLinksAndAnchors(extendedFiles, fileAnchorsCache);
+  totalErrors += checkTableOfContentsIntegrity(TARGET_FILES);
+  totalWarnings += checkBannedPhrases(TARGET_FILES);
   totalErrors += checkSemHeadingUniqueness(TARGET_FILES);
 
   const appendixResult = checkAppendixBSync(TARGET_FILES);

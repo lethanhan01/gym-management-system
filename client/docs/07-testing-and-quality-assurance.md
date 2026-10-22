@@ -1,6 +1,6 @@
 # Chuyên Đề 07: Chiến Lược Kiểm Thử 4 Tầng & Đảm Bảo Chất Lượng Doanh Nghiệp (Enterprise Testing & QA)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -10,25 +10,25 @@
 > - [Playwright Multi-Browser E2E & Visual Comparisons Specification](https://playwright.dev/docs/test-snapshots)  
 > - [Google Chrome Web.dev - Performance Budgets with bundlesize](https://web.dev/use-bundlesize-with-github-actions/)  
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
-> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này tập trung chuyên sâu vào **Kim Tự Tháp Kiểm Thử 4 Tầng (Unit/Integration, MSW v2 Network Interception, Playwright E2E, Visual Regression), Ngân Sách Kích Thước Bundle (bundlesize), Kỷ Luật Accessible Queries W3C, Kiểm Thử Tiếp Cận Tự Động vitest-axe, và 12 Tiêu Chí PR Definition of Done**.  
+> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này tập trung chuyên sâu vào **Kim Tự Tháp Kiểm Thử 4 Tầng (Unit/Integration, MSW v2 Network Interception, Playwright E2E, Visual Regression), Ngân Sách Kích Thước Bundle (bundlesize), Quy Chuẩn Accessible Queries W3C, Kiểm Thử Tiếp Cận Tự Động vitest-axe, và 12 Tiêu Chí PR Definition of Done**.  
 > **Áp dụng cho:** Toàn bộ test suites (`*.test.ts`, `*.test.tsx`, `*.spec.ts`) trên UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), Pages (`src/pages/`), Hooks, Stores và Services  
 > **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Kiểm Thử Doanh Nghiệp & Mô Hình 2 Tầng](#1-tuyên-ngôn-triết-lý-kiểm-thử-doanh-nghiệp--mô-hình-2-tầng)
+1. [Triết Lý Kiểm Thử Doanh Nghiệp & Mô Hình 2 Tầng](#1-triết-lý-kiểm-thử-doanh-nghiệp-mô-hình-2-tầng)
 2. [Mở Rộng Kim Tự Tháp Kiểm Thử Doanh Nghiệp 4 Tầng Đầy Đủ](#2-mở-rộng-kim-tự-tháp-kiểm-thử-doanh-nghiệp-4-tầng-đầy-đủ)
    - [2.1. Tầng 1: Unit & Component Testing (Vitest 2.1 + RTL + Accessible Queries)](#21-tầng-1-unit-component-testing-vitest-21-rtl-accessible-queries)
    - [2.2. Tầng 2: Network Interception & Contract Testing (Mock Service Worker - MSW v2)](#22-tầng-2-network-interception-contract-testing-mock-service-worker---msw-v2)
    - [2.3. Tầng 3: End-to-End User Journeys (Playwright Multi-Browser & Auth State Reusability)](#23-tầng-3-end-to-end-user-journeys-playwright-multi-browser-auth-state-reusability)
    - [2.4. Tầng 4: Kiểm Thử Hồi Quy Trực Quan (Playwright Visual Regression Testing & Dynamic Masking)](#24-tầng-4-kiểm-thử-hồi-quy-trực-quan-playwright-visual-regression-testing-dynamic-masking)
    - [2.5. Cấu Hình Chuẩn Playwright Multi-Project (`playwright.config.ts`)](#25-cấu-hình-chuẩn-playwright-multi-project-playwrightconfigts)
-3. [Cấu Hình Runner Vitest 2.1 & Setup Môi Trường Kiểm Thử](#3-cấu-hình-runner-vitest-21--setup-môi-trường-kiểm-thử)
+3. [Cấu Hình Runner Vitest 2.1 & Setup Môi Trường Kiểm Thử](#3-cấu-hình-runner-vitest-21-setup-môi-trường-kiểm-thử)
 4. [Thứ Tự Ưu Tiên Accessible Queries (W3C APG Standard)](#4-thứ-tự-ưu-tiên-accessible-queries-w3c-apg-standard)
    - [4.1. Bảng Ma Trận 5 Bậc Ưu Tiên Truy Vấn RTL](#41-bảng-ma-trận-5-bậc-ưu-tiên-truy-vấn-rtl)
    - [4.2. Quy Định Nghiêm Ngặt Về `getByTestId`](#42-quy-định-nghiêm-ngặt-về-getbytestid)
-5. [Chiến Lược Network Mocking Chuẩn Quốc Tế Với MSW v2 & Mocking Boundaries](#5-chiến-lược-network-mocking-chuẩn-quốc-tế-với-msw-v2--mocking-boundaries)
+5. [Chiến Lược Network Mocking Chuẩn Quốc Tế Với MSW v2 & Mocking Boundaries](#5-chiến-lược-network-mocking-chuẩn-quốc-tế-với-msw-v2-mocking-boundaries)
    - [5.1. Thiết Lập MSW v2 Server & Shared Handlers (`handlers.ts`, `server.ts`, `browser.ts`)](#51-thiết-lập-msw-v2-server-shared-handlers-handlersts-serverts-browserts)
    - [5.2. Kỹ Thuật Ghi Đè Handler Cục Bộ Theo Từng Test Case (`server.use(...)`)](#52-kỹ-thuật-ghi-đè-handler-cục-bộ-theo-từng-test-case-serveruse)
    - [5.3. Chiến Lược Hybrid: Khi Nào Dùng MSW v2 vs Khi Nào Dùng `vi.spyOn`](#53-chiến-lược-hybrid-khi-nào-dùng-msw-v2-vs-khi-nào-dùng-vispyon)
@@ -39,7 +39,7 @@
    - [6.1. Nguyên Tắc Vàng: `findBy*` vs `waitFor`](#61-nguyên-tắc-vàng-findby-vs-waitfor)
    - [6.2. Nghiêm Cấm Gọi `act()` Thủ Công](#62-nghiêm-cấm-gọi-act-thủ-công)
    - [6.3. Ưu Tiên Tuyệt Đối `userEvent` Thay Cho `fireEvent`](#63-ưu-tiên-tuyệt-đối-userevent-thay-cho-fireevent)
-   - [6.4. Kỷ Luật Loại Bỏ Flaky Tests (Flaky Test Quarantine Protocol & Auto-retry Rules)](#64-kỷ-luật-loại-bỏ-flaky-tests-flaky-test-quarantine-protocol-auto-retry-rules)
+   - [6.4. Quy Trình Loại Bỏ Flaky Tests (Flaky Test Quarantine Protocol & Auto-retry Rules)](#64-quy-trình-loại-bỏ-flaky-tests-flaky-test-quarantine-protocol-auto-retry-rules)
 7. [Cấu Trúc Chuẩn Cho Một File Test & Pattern AAA (Case Studies)](#7-cấu-trúc-chuẩn-cho-một-file-test-pattern-aaa-case-studies)
    - [7.1. Quy Ước Định Danh Mã Test Case: `TC-[MODULE]-[INDEX]`](#71-quy-ước-định-danh-mã-test-case-tc-module-index)
    - [7.2. Case Study 1: Component & UI Primitive Test (`SubmitButton.test.tsx`)](#72-case-study-1-component-ui-primitive-test-submitbuttontesttsx)
@@ -54,7 +54,7 @@
    - [9.2. Cấu Hình `bundlesize` / `size-limit` Chặn Cứng (Hard Gate) PR](#92-cấu-hình-bundlesize-size-limit-chặn-cứng-hard-gate-pr)
    - [9.3. Tích Hợp Workflow GitHub Actions Chặn Merge Khi Vượt Ngân Sách](#93-tích-hợp-workflow-github-actions-chặn-merge-khi-vượt-ngân-sách)
    - [9.4. Báo Cáo Phân Tích Chunk Visualizer Trong Pull Request](#94-báo-cáo-phân-tích-chunk-visualizer-trong-pull-request)
-10. [Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 12 Tiêu Chí)](#10-đo-lường-độ-phủ-coverage--pr-definition-of-done-dod-12-tiêu-chí)
+10. [Đo Lường Độ Phủ (Coverage) & PR Definition of Done (DoD 12 Tiêu Chí)](#10-đo-lường-độ-phủ-coverage-pr-definition-of-done-dod-12-tiêu-chí)
    - [10.1. Ngưỡng Coverage V8 Bắt Buộc & Bẫy Độ Phủ Nhánh](#101-ngưỡng-coverage-v8-bắt-buộc-bẫy-độ-phủ-nhánh)
    - [10.2. Bảng 12 Tiêu Chí Definition of Done Bắt Buộc Trước Khi Mở PR](#102-bảng-12-tiêu-chí-definition-of-done-bắt-buộc-trước-khi-mở-pr)
 11. [Bảng Checklist Định Lượng 12 Điểm Tự Đánh Giá Test Suite Trước Khi Mở PR](#11-bảng-checklist-định-lượng-12-điểm-tự-đánh-giá-test-suite-trước-khi-mở-pr)
@@ -62,7 +62,7 @@
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Kiểm Thử Doanh Nghiệp & Mô Hình 2 Tầng
+## 1. Triết Lý Kiểm Thử Doanh Nghiệp & Mô Hình 2 Tầng
 
 Trong các hệ sinh thái phần mềm doanh nghiệp quy mô lớn, kiểm thử tự động không nhằm mục đích tích lũy số lượng test case hình thức hay chạy theo độ phủ phần trăm ảo. Triết lý kiểm thử cốt lõi được xây dựng trên định hướng của Kent C. Dodds & Martin Fowler:
 
@@ -505,7 +505,7 @@ await user.type(input, 'Nguyễn Văn A')
 await user.click(button)
 ```
 
-### 6.4. Kỷ Luật Loại Bỏ Flaky Tests (Flaky Test Quarantine Protocol & Auto-retry Rules)
+### 6.4. Quy Trình Loại Bỏ Flaky Tests (Flaky Test Quarantine Protocol & Auto-retry Rules)
 
 Flaky tests (các bài kiểm thử lúc đỗ lúc trượt mà không thay đổi code) là "kẻ hủy diệt" niềm tin lớn nhất đối với hệ thống CI/CD. Đội ngũ kỹ sư bắt buộc tuân thủ quy chuẩn phòng chống:
 
@@ -680,12 +680,12 @@ test.describe('E2E & Visual Regression: Hội Viên Đăng Ký Gói Tập', () =
 
 ## 8. Kiểm Thử Tiếp Cận (Accessibility `vitest-axe`), Ma Trận Tương Phản & Token Snapshot Oracle
 
-Để đảm bảo các quy chuẩn Semantic Design System và Trợ năng WCAG 2.1 AA được kiểm chứng tự động liên tục, RoGym tích hợp 3 cơ chế kiểm thử chuyên biệt:
+Để đảm bảo các quy chuẩn Semantic Design System và Khả năng tiếp cận WCAG 2.1 AA được kiểm chứng tự động liên tục, RoGym tích hợp 3 cơ chế kiểm thử chuyên biệt:
 
 ```mermaid
 flowchart LR
 
-    subgraph A11y_Testing ["Bộ Ba Kiểm Chứng Ngữ Nghĩa & Trợ Năng Tự Động"]
+    subgraph A11y_Testing ["Bộ Ba Kiểm Chứng Ngữ Nghĩa & Khả Năng Tiếp Cận (A11y) Tự Động"]
         T1["1. vitest-axe<br/>DOM Tree a11y audit"]
         T2["2. audit:contrast Engine<br/>Relative Luminance WCAG AA"]
         T3["3. Token Snapshot Oracle<br/>Computed CSS Token Regression"]
@@ -871,7 +871,7 @@ Trước khi một Pull Request được phép merge vào nhánh chính (`develo
 | **2** | **TypeScript Zero Errors** | `npm run type-check` | `tsc --noEmit` hoàn thành với 0 lỗi; cấm dùng kiểu `any` (`: any`, `as any`). |
 | **3** | **Tháp Ngữ Nghĩa Semantic** | `audit-conventions.mjs` | Không có thẻ `<button>` hoặc `<form>` raw ngoài `src/components/ui/` và `shared/`. |
 | **4** | **Chú Thích Ngoại Lệ Nonsemantic** | `audit-conventions.mjs` | 100% thẻ `<div>` và `<span>` ngoài UI Primitives bắt buộc có comment `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
-| **5** | **Kỷ Luật 100% CSS HEX** | `verify-batch-1.mjs` | 0 mã màu `rgba`, `rgb`, `hsl`, `hsla`, `color-mix` trong toàn bộ file CSS. |
+| **5** | **Quy Chuẩn 100% CSS HEX** | `verify-batch-1.mjs` | 0 mã màu `rgba`, `rgb`, `hsl`, `hsla`, `color-mix` trong toàn bộ file CSS. |
 | **6** | **Accessibility (W3C APG)** | Vitest RTL queries | Mọi control tương tác đều có accessible name; form field liên kết chặt chẽ `label/id`. |
 | **7** | **A11y Automated Checks (`vitest-axe`)** | `vitest-axe` | 0 vi phạm khả năng tiếp cận WCAG trên các UI primitives cốt lõi (`SEM-A11Y-001..012`). |
 | **8** | **Độ Tương Phản WCAG AA** | `npm run audit:contrast` | 100% cặp màu đạt $\ge 4.5:1$ (text) và $\ge 3.0:1$ (UI) trên cả Dark và Light mode. |

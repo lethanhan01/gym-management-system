@@ -1,6 +1,6 @@
 # Chuyên Đề 09: Tiêu Chuẩn Khả Năng Tiếp Cận & W3C WCAG 2.2 AA (Enterprise Accessibility & APG Guidelines)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/06-styling-and-design-tokens.md`](./06-styling-and-design-tokens.md) | [`client/docs/07-testing-and-quality-assurance.md`](./07-testing-and-quality-assurance.md) | [`client/docs/08-semantic-design-system.md`](./08-semantic-design-system.md) | [`client/docs/16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | [`client/docs/17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -10,14 +10,14 @@
 > - [axe-core & vitest-axe Automated Accessibility Testing](https://github.com/chaance/vitest-axe)  
 > - [Apple Human Interface Guidelines & Google Material Design Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)  
 > **Phiên bản:** 8.0 (Enterprise Quality Standard — 15 Spokes & Universal Decoupling)  
-> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này là nguồn chân lý chuyên sâu cho **Trụ cột S4 (Semantic Accessibility)**, chịu trách nhiệm thiết lập tiêu chuẩn khả năng tiếp cận WCAG 2.2 Cấp độ AA, chuẩn hóa 12 quy tắc doanh nghiệp `A11Y-001..012`, ma trận điều hướng phím bấm W3C APG, kỹ thuật giảm chuyển động và kiểm thử tự động với `vitest-axe`.  
+> **Mô hình phối hợp (Hub-and-Spoke):** Chuyên đề này là nguồn chuẩn mực chuyên sâu cho **Trụ cột S4 (Semantic Accessibility)**, chịu trách nhiệm thiết lập tiêu chuẩn khả năng tiếp cận WCAG 2.2 Cấp độ AA, chuẩn hóa 12 quy tắc doanh nghiệp `A11Y-001..012`, ma trận điều hướng phím bấm W3C APG, kỹ thuật giảm chuyển động và kiểm thử tự động với `vitest-axe`.  
 > **Áp dụng cho:** Toàn bộ thành phần giao diện, trang nghiệp vụ, biểu mẫu nhập liệu và widget tương tác trong `client/src/`  
 > **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn Triết Lý Trợ Năng Doanh Nghiệp & Mô Hình 2 Tầng](#1-tuyên-ngôn-triết-lý-trợ-năng-doanh-nghiệp--mô-hình-2-tầng)
+1. [Triết Lý Khả Năng Tiếp Cận (A11y) & Mô Hình 2 Tầng](#1-triết-lý-khả-năng-tiếp-cận-a11y-mô-hình-2-tầng)
 2. [Chuẩn Hóa Toàn Diện 12 Quy Tắc Doanh Nghiệp `A11Y-001` Đến `A11Y-012` (WCAG 2.2 AA)](#2-chuẩn-hóa-toàn-diện-12-quy-tắc-doanh-nghiệp-a11y-001-đến-a11y-012-wcag-22-aa)
 3. [Bảng Đối Chiếu Song Song & Ánh Xạ Alias (Alias Mapping Table)](#3-bảng-đối-chiếu-song-song-ánh-xạ-alias-alias-mapping-table)
 4. [Cấu Trúc DOM Ngữ Nghĩa & Vùng Địa Tiêu Chuẩn (Landmarks & Heading Order)](#4-cấu-trúc-dom-ngữ-nghĩa-vùng-địa-tiêu-chuẩn-landmarks-heading-order)
@@ -34,21 +34,21 @@
    - [6.3. Widget 3: Modal Dialog & Slide-over Drawer](#63-widget-3-modal-dialog-slide-over-drawer)
    - [6.4. Widget 4: Tabs Panel Navigation](#64-widget-4-tabs-panel-navigation)
    - [6.5. Widget 5: Accordion & Collapsible Section](#65-widget-5-accordion-collapsible-section)
-7. [Chuẩn Vùng Bấm Chạm Mobile $\ge 44\text{px}$ & Tối Ưu Cho LINE LIFF](#7-chuẩn-vùng-bấm-chạm-mobile-ge-44textpx--tối-ưu-cho-line-liff)
-8. [Kỷ Luật Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React](#8-kỷ-luật-giảm-chuyển-động-prefers-reduced-motion-custom-hook-react)
+7. [Chuẩn Vùng Bấm Chạm Mobile $\ge 44\text{px}$ & Tối Ưu Cho LINE LIFF](#7-chuẩn-vùng-bấm-chạm-mobile-ge-44textpx-tối-ưu-cho-line-liff)
+8. [Quy Chuẩn Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React](#8-quy-chuẩn-giảm-chuyển-động-prefers-reduced-motion-custom-hook-react)
    - [8.1. Quy Tắc CSS Khử Gia Tốc Đột Ngột](#81-quy-tắc-css-khử-gia-tốc-đột-ngột)
    - [8.2. Custom Hook `usePrefersReducedMotion`](#82-custom-hook-useprefersreducedmotion)
-9. [Kỷ Luật Độ Tương Phản Màu Sắc WCAG 2.2 AA (Contrast Matrix)](#9-kỷ-luật-độ-tương-phản-màu-sắc-wcag-22-aa-contrast-matrix)
+9. [Quy Chuẩn Độ Tương Phản Màu Sắc WCAG 2.2 AA (Contrast Matrix)](#9-quy-chuẩn-độ-tương-phản-màu-sắc-wcag-22-aa-contrast-matrix)
    - [9.1. Tiêu Chuẩn Tương Phản Định Lượng Theo SC 1.4.3 & SC 1.4.11](#91-tiêu-chuẩn-tương-phản-định-lượng-theo-sc-143-sc-1411)
    - [9.2. Ma Trận Cặp Token Bắt Buộc Đạt Chuẩn (Contrast Pairs)](#92-ma-trận-cặp-token-bắt-buộc-đạt-chuẩn-contrast-pairs)
-10. [Trợ Năng Biểu Mẫu Nhập Liệu (Form Accessibility Wiring)](#10-trợ-năng-biểu-mẫu-nhập-liệu-form-accessibility-wiring)
+10. [Khả Năng Tiếp Cận Biểu Mẫu Nhập Liệu (Form Accessibility Wiring)](#10-khả-năng-tiếp-cận-biểu-mẫu-nhập-liệu-form-accessibility-wiring)
 11. [Kiểm Thử Khả Năng Tiếp Cận Tự Động Với `vitest-axe` Trong CI/CD](#11-kiểm-thử-khả-năng-tiếp-cận-tự-động-với-vitest-axe-trong-cicd)
 12. [Bảng Checklist Định Lượng 12 Điểm Tự Đánh Giá Accessibility Trước Khi Mở PR](#12-bảng-checklist-định-lượng-12-điểm-tự-đánh-giá-accessibility-trước-khi-mở-pr)
 13. [Ánh Xạ Tooling Kiểm Toán CI & Static Rules](#13-ánh-xạ-tooling-kiểm-toán-ci-static-rules)
 
 ---
 
-## 1. Tuyên Ngôn Triết Lý Trợ Năng Doanh Nghiệp & Mô Hình 2 Tầng
+## 1. Triết Lý Khả Năng Tiếp Cận (A11y) & Mô Hình 2 Tầng
 
 Trong các sản phẩm phần mềm hiện đại, **Khả Năng Tiếp Cận (Accessibility - a11y)** không phải là một tùy chọn thêm vào sau cùng, mà là thước đo cơ bản nhất về chất lượng kỹ thuật, trách nhiệm xã hội và tính chuyên nghiệp của đội ngũ kỹ sư.
 
@@ -87,10 +87,10 @@ flowchart TD
 
 ## 2. Chuẩn Hóa Toàn Diện 12 Quy Tắc Doanh Nghiệp `A11Y-001` Đến `A11Y-012` (WCAG 2.2 AA)
 
-12 Quy tắc doanh nghiệp phổ quát được xây dựng trực tiếp trên các điều khoản thành công (Success Criteria) của W3C WCAG 2.2 Cấp độ AA:
+12 Quy tắc tiêu chuẩn doanh nghiệp được xây dựng trực tiếp trên các điều khoản thành công (Success Criteria) của W3C WCAG 2.2 Cấp độ AA:
 
 <a id="a11y-001"></a>
-### `A11Y-001`: Kỷ Luật Tương Phản Màu Sắc (WCAG 2.2 SC 1.4.3 & SC 1.4.11)
+### `A11Y-001`: Quy Chuẩn Tương Phản Màu Sắc (WCAG 2.2 SC 1.4.3 & SC 1.4.11)
 - **Yêu cầu:** Tỷ lệ tương phản giữa màu chữ và màu nền đạt tối thiểu $\ge 4.5:1$ đối với văn bản thông thường, $\ge 3.0:1$ đối với văn bản lớn ($\ge 18\text{pt}$ hoặc $\ge 14\text{pt}$ đậm), và $\ge 3.0:1$ đối với các thành phần đồ họa giao diện người dùng (đường viền input, focus ring, icon chức năng).
 - **Phạm vi:** Bắt buộc đạt chuẩn độc lập trên cả Dark Theme (`:root`) và Light Theme (`[data-theme=light]`).
 
@@ -111,7 +111,7 @@ flowchart TD
 - **Yêu cầu:** 100% thẻ `<img>` phải có thuộc tính `alt`. Ảnh truyền tải thông tin (avatar, ảnh bài tập, sơ đồ phòng gym) phải có mô tả chính xác nội dung; ảnh trang trí nền bắt buộc khai báo rõ ràng `alt=""` kèm `aria-hidden="true"`.
 
 <a id="a11y-006"></a>
-### `A11Y-006`: Liên Kết Trợ Năng Form Controls (WCAG 2.2 SC 1.3.1 & SC 3.3.2)
+### `A11Y-006`: Liên Kết Tiếp Cận (A11y) Form Controls (WCAG 2.2 SC 1.3.1 & SC 3.3.2)
 - **Yêu cầu:** Mọi trường nhập liệu (`Input`, `Select`, `Textarea`) bắt buộc phải liên kết 2 chiều với thẻ `<label>` qua cặp thuộc tính `id` $\leftrightarrow$ `htmlFor`. Khi phát sinh lỗi, phải nối dây `aria-invalid="true"` và `aria-describedby` trỏ tới ID của thông báo lỗi.
 
 <a id="a11y-007"></a>
@@ -127,7 +127,7 @@ flowchart TD
 - **Yêu cầu:** Các thông báo cập nhật dữ liệu tự động, toast notifications hoặc kết quả lọc không làm tải lại trang phải được bao bọc trong ARIA Live Region (`role="status"`, `aria-live="polite"` cho thông tin thường; `role="alert"`, `aria-live="assertive"` cho lỗi nguy hiểm).
 
 <a id="a11y-010"></a>
-### `A11Y-010`: Kỷ Luật Giảm Chuyển Động Cho Người Nhạy Cảm Tiền Đình (WCAG 2.2 SC 2.3.3)
+### `A11Y-010`: Quy Chuẩn Giảm Chuyển Động Cho Người Nhạy Cảm Tiền Đình (WCAG 2.2 SC 2.3.3)
 - **Yêu cầu:** Toàn bộ hiệu ứng hoạt họa (CSS animations, keyframes, transitions) phải tự động triệt tiêu hoặc giảm thời lượng xuống $\le 0.01\text{ms}$ khi phát hiện người dùng bật chế độ giảm chuyển động trong hệ điều hành (`prefers-reduced-motion: reduce`).
 
 <a id="a11y-011"></a>
@@ -146,12 +146,12 @@ flowchart TD
 
 | Mã Chuẩn Quốc Tế | Tên Quy Tắc Doanh Nghiệp | Mã RoGym Tương Ứng (Alias) | Mã Rule Static Audit (CI Tool) | Mức Độ Kiểm Toán | Điều Khoản WCAG 2.2 |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **`A11Y-001`** | Kỷ Luật Tương Phản Màu Sắc | `SEM-A11Y-010` | `audit:contrast` engine | 🔴 **ERROR** | SC 1.4.3 & SC 1.4.11 |
+| **`A11Y-001`** | Quy Chuẩn Tương Phản Màu Sắc | `SEM-A11Y-010` | `audit:contrast` engine | 🔴 **ERROR** | SC 1.4.3 & SC 1.4.11 |
 | **`A11Y-002`** | Vùng Bấm Chạm Mobile $\ge 44\text{px}$ | `SEM-A11Y-009` | Mobile Target Inspector | 🟡 **WARNING** | SC 2.5.8 (Mở rộng) |
 | **`A11Y-003`** | Vùng Địa Landmark & Skip-Link | `SEM-A11Y-001` | `vitest-axe` (Landmarks) | 🔴 **ERROR** | SC 1.3.1 & SC 2.4.1 |
 | **`A11Y-004`** | Thứ Tự Cấp Bậc Heading Tuyến Tính | `SEM-A11Y-002` | `A11Y_HEADING_ORDER` | 🟡 **WARNING** | SC 1.3.1 & SC 2.4.6 |
 | **`A11Y-005`** | Thuộc Tính Alt Cho Thẻ Ảnh | `SEM-A11Y-005` | `A11Y_IMG_ALT` | 🟡 **WARNING** | SC 1.1.1 Non-text Content |
-| **`A11Y-006`** | Nối Dây Trợ Năng Form Controls | `SEM-A11Y-003` / `SEM-A11Y-007` | `FORMS_LABEL_ASSOC` | 🟡 **WARNING** | SC 1.3.1 & SC 3.3.2 |
+| **`A11Y-006`** | Nối Liên Kết Tiếp Cận (A11y) Form Controls | `SEM-A11Y-003` / `SEM-A11Y-007` | `FORMS_LABEL_ASSOC` | 🟡 **WARNING** | SC 1.3.1 & SC 3.3.2 |
 | **`A11Y-007`** | Bảo Toàn Tiêu Điểm Visible Ring | `SEM-A11Y-006` | `A11Y_OUTLINE_NONE` | 🔴 **ERROR** | SC 2.4.7 & SC 2.4.11 |
 | **`A11Y-008`** | Điều Hướng Bàn Phím Không Bẫy | `SEM-A11Y-004` / `SEM-A11Y-012` | `A11Y_ICON_BUTTON_LABEL` | 🔴 **ERROR** | SC 2.1.1 & SC 2.1.2 |
 | **`A11Y-009`** | ARIA Live Regions Trạng Thái Động | `SEM-A11Y-003` (Alerts) | RTL Assertions (`findByRole`) | 🟡 **WARNING** | SC 4.1.3 Status Messages |
@@ -173,7 +173,7 @@ Mỗi tuyến đường giao diện (page route) bắt buộc phải có đầy 
 - `<footer>`: Chân trang, bản quyền và thông tin liên hệ.
 
 ### 4.2. Liên Kết Bỏ Qua (Skip-Link)
-Tại layout gốc của ứng dụng (`AppShell`), bắt buộc cung cấp một liên kết ẩn trợ năng đầu tiên:
+Tại layout gốc của ứng dụng (`AppShell`), bắt buộc cung cấp một liên kết ẩn hỗ trợ tiếp cận (Skip-link) đầu tiên:
 
 ```tsx
 // src/components/shared/SkipLink.tsx
@@ -394,7 +394,7 @@ export function MobileBackButton({ onBack }: { onBack: () => void }) {
 
 ---
 
-## 8. Kỷ Luật Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React
+## 8. Quy Chuẩn Giảm Chuyển Động (`prefers-reduced-motion`) & Custom Hook React
 
 ### 8.1. Quy Tắc CSS Khử Gia Tốc Đột Ngột
 
@@ -455,7 +455,7 @@ return <span>{isReduced ? finalScore : animatedCounter}</span>
 
 ---
 
-## 9. Kỷ Luật Độ Tương Phản Màu Sắc WCAG 2.2 AA (Contrast Matrix)
+## 9. Quy Chuẩn Độ Tương Phản Màu Sắc WCAG 2.2 AA (Contrast Matrix)
 
 ### 9.1. Tiêu Chuẩn Tương Phản Định Lượng Theo SC 1.4.3 & SC 1.4.11
 - **Văn bản thường (Normal text, $< 18\text{pt}$ hoặc $< 14\text{pt}$ đậm)**: Tỷ lệ tương phản $L_1 / L_2 \ge 4.5:1$.
@@ -478,9 +478,9 @@ Hệ thống kiểm toán tự động `npm run audit:contrast` sẽ liên tục
 
 ---
 
-## 10. Trợ Năng Biểu Mẫu Nhập Liệu (Form Accessibility Wiring)
+## 10. Khả Năng Tiếp Cận Biểu Mẫu Nhập Liệu (Form Accessibility Wiring)
 
-Biểu mẫu là nơi phát sinh nhiều rào cản trợ năng nhất. Toàn bộ các trường dữ liệu trong RoGym phải được bao bọc bởi bộ ba Primitives `<Form>`, `<FormField>`, và `<SubmitButton>`:
+Biểu mẫu là nơi phát sinh nhiều rào cản tiếp cận nhất. Toàn bộ các trường dữ liệu trong RoGym phải được bao bọc bởi bộ ba Primitives `<Form>`, `<FormField>`, và `<SubmitButton>`:
 
 ```mermaid
 flowchart LR
@@ -491,7 +491,7 @@ flowchart LR
 
 1. **Liên kết Label và Input**: Mỗi `<Input>`, `<Select>`, hoặc `<Textarea>` bắt buộc phải có thuộc tính `id` khớp với thuộc tính `htmlFor` của thẻ `<label>`.
 2. **Thông báo lỗi với `aria-invalid`**: Khi có lỗi xác thực (validation error), trường nhập liệu phải có `aria-invalid="true"`.
-3. **Mô tả trợ năng với `aria-describedby`**: Thuộc tính `aria-describedby` của input phải trỏ tới danh sách ID của cả dòng gợi ý (hint) và dòng thông báo lỗi (error), ví dụ: `aria-describedby="email-hint email-error"`.
+3. **Mô tả tiếp cận với `aria-describedby`**: Thuộc tính `aria-describedby` của input phải trỏ tới danh sách ID của cả dòng gợi ý (hint) và dòng thông báo lỗi (error), ví dụ: `aria-describedby="email-hint email-error"`.
 
 ---
 
@@ -568,7 +568,7 @@ node client/scripts/audit-conventions.mjs
 # 2. Kiểm tra độ tương phản màu sắc tự động toàn bộ ma trận Design Tokens
 npm run audit:contrast
 
-# 3. Chạy test suite kiểm thử trợ năng tự động hóa bằng axe-core
+# 3. Chạy test suite kiểm thử khả năng tiếp cận tự động hóa bằng axe-core
 npm test -- src/components/ui/Button.test.tsx
 
 # 4. Kiểm tra tính toàn vẹn 43 mã quy chuẩn SEM-* và liên kết tài liệu

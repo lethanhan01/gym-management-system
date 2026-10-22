@@ -1,6 +1,6 @@
 # Chuyên Đề 05: Kiến Trúc Biểu Mẫu & Xác Thực Dữ Liệu Doanh Nghiệp (Enterprise Forms, Wizard State & Zod Validation)
 
-> **Dự án:** Doanh Nghiệp Phổ Quát & RoGym Management System Profile  
+> **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & RoGym Management System Profile  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Tài liệu liên quan:** [`client/docs/01-architecture-and-structure.md`](./01-architecture-and-structure.md) | [`client/docs/03-coding-standards.md`](./03-coding-standards.md) | [`client/docs/04-component-patterns.md`](./04-component-patterns.md) | [`client/docs/09-accessibility.md`](./09-accessibility.md)  
 > **Cơ sở tham chiếu quốc tế:**  
@@ -15,16 +15,16 @@
 ---
 
 ## MỤC LỤC
-1. [Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp](#1-tuyên-ngôn-mô-hình-phân-tầng-kiến-trúc-form-doanh-nghiệp)
+1. [Nguyên Tắc & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp](#1-nguyên-tắc-mô-hình-phân-tầng-kiến-trúc-form-doanh-nghiệp)
 2. [Nền Tảng Form Tầng 1: Bộ Ba Primitives Bắt Buộc](#2-nền-tảng-form-tầng-1-bộ-ba-primitives-bắt-buộc)
 3. [Danh Mục Input Controls Trong Hệ Sinh Thái Doanh Nghiệp](#3-danh-mục-input-controls-trong-hệ-sinh-thái-doanh-nghiệp)
-4. [Quy Chuẩn Semantic Layout & Khả Năng Tiếp Cận W3C Trong Form](#4-quy-chuẩn-semantic-layout--khả-năng-tiếp-cận-w3c-trong-form)
+4. [Quy Chuẩn Semantic Layout & Khả Năng Tiếp Cận W3C Trong Form](#4-quy-chuẩn-semantic-layout-khả-năng-tiếp-cận-w3c-trong-form)
 5. [Chiến Lược Validation & Error UX Phân Tầng](#5-chiến-lược-validation-error-ux-phân-tầng)
    - [5.1. Mô Hình Báo Lỗi 2 Tuyến](#51-mô-hình-báo-lỗi-2-tuyến)
    - [5.2. Quy Tắc On-input Error Clearing](#52-quy-tắc-on-input-error-clearing)
-   - [5.3. Xác Thực Bất Đồng Bộ Có Debounce & AbortController](#53-xác-thực-bất-đồng-bộ-có-debounce--abortcontroller-async-debounced-validation)
-6. [Hai Case Studies Thực Chiến Chi Tiết (Production-Ready)](#6-hai-case-studies-thực-chiến-chi-tiết-production-ready)
-7. [Kiến Trúc Form Tầng 2 Doanh Nghiệp (React Hook Form & Zod)](#7-kiến-trúc-form-tầng-2-doanh-nghiệp-react-hook-form--zod)
+   - [5.3. Xác Thực Bất Đồng Bộ Có Debounce & AbortController](#53-xác-thực-bất-đồng-bộ-có-debounce-abortcontroller-async-debounced-validation)
+6. [Hai Case Studies Triển Khai Thực Tế (Production-Ready)](#6-hai-case-studies-triển-khai-thực-tế-production-ready)
+7. [Kiến Trúc Form Tầng 2 Doanh Nghiệp (React Hook Form & Zod)](#7-kiến-trúc-form-tầng-2-doanh-nghiệp-react-hook-form-zod)
    - [7.1. Ma Trận Quyết Định Nâng Cấp Lên Tầng 2](#71-ma-trận-quyết-định-khi-nào-nên-chuyển-đổi-lên-tầng-2)
    - [7.2. Nguyên Tắc Tổ Chức File: Co-location Zod Schema](#72-nguyên-tắc-tổ-chức-file-co-location-zod-schema)
    - [7.3. Hướng Tiếp Cận Tích Hợp Hybrid Primitives](#73-hướng-tiếp-cận-tích-hợp-hybrid-primitives)
@@ -36,7 +36,7 @@
 
 ---
 
-## 1. Tuyên Ngôn & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp
+## 1. Nguyên Tắc & Mô Hình Phân Tầng Kiến Trúc Form Doanh Nghiệp
 
 Hệ thống quản lý doanh nghiệp và phòng gym RoGym có tần suất tương tác form biểu mẫu rất cao: từ đăng ký hội viên, tạo hợp đồng gói tập, chấm công điểm danh cho tới đặt lịch huấn luyện viên cá nhân (PT) và thiết kế lịch tập đa hiệp. 
 
@@ -49,7 +49,7 @@ flowchart TD
         direction TB
         F1["<b>TẦNG 1: FORM CƠ BẢN DOANH NGHIỆP (BẮT BUỘC HIỆN HÀNH)</b><br/>Primitive &lt;Form&gt; + &lt;FormField&gt; + &lt;SubmitButton&gt; + Controlled State<br/>─────────────<br/>[Áp dụng] 100% form đơn lẻ trong dự án hiện tại (&le; 5 fields)<br/>[Mục tiêu] Chuẩn hóa Semantic HTML, chặn Enter submit vô ý, ARIA APG"]
 
-        F2["<b>TẦNG 2: FORM NÂNG CAO &amp; VALIDATION SCHEMA (RHF + ZOD + WIZARD)</b><br/>React Hook Form + Zod Schema + useFieldArray + State Machine Wizard + Draft Storage<br/>─────────────<br/>[Áp dụng] Wizard đa bước, danh sách mảng động (Dynamic Sets), async validation<br/>[Cấu trúc] Schema Co-location: <code>*.schema.ts</code> làm nguồn chân lý kiểu dữ liệu"]
+        F2["<b>TẦNG 2: FORM NÂNG CAO &amp; VALIDATION SCHEMA (RHF + ZOD + WIZARD)</b><br/>React Hook Form + Zod Schema + useFieldArray + State Machine Wizard + Draft Storage<br/>─────────────<br/>[Áp dụng] Wizard đa bước, danh sách mảng động (Dynamic Sets), async validation<br/>[Cấu trúc] Schema Co-location: <code>*.schema.ts</code> làm nguồn dữ liệu chuẩn (SSOT) kiểu dữ liệu"]
 
         F1 -- "Khi form vượt quá 5 fields, cần wizard đa bước hoặc mảng động" --> F2
     end
@@ -91,7 +91,7 @@ Nằm tại [`client/src/components/ui/Form.tsx`](../src/components/ui/forms/For
 ### 2.2. Primitive `FormField.tsx` (Context-Driven Field Wrapper)
 Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/forms/FormField.tsx), component này chịu trách nhiệm đóng gói toàn diện quy chuẩn tiếp cận biểu mẫu (`SEM-A11Y-003`):
 
-1. **Tự động liên kết trợ năng qua `FormFieldContext` (`SEM-A11Y-003`)**:
+1. **Tự động liên kết khả năng tiếp cận (A11y) qua `FormFieldContext` (`SEM-A11Y-003`)**:
    - Sử dụng `useId()` sinh định danh duy nhất (hoặc nhận `customId`/`htmlFor`).
    - Tự động sinh `errorId = `${id}-error`` và `hintId = `${id}-hint``.
    - Tự động truyền xuống control con các thuộc tính: `id={id}`, `aria-describedby={error ? errorId : hint ? hintId : undefined}`, và `aria-invalid={Boolean(error)}`.
@@ -228,8 +228,8 @@ const handleFieldChange = (field: keyof FormValues, value: string) => {
 
 **Quy chuẩn kỹ thuật:**
 1. **Tách biệt 2 tầng validation:** Kiểm tra format đồng bộ bằng regex / Zod trước; chỉ khi định dạng hợp lệ mới kích hoạt kiểm tra bất đồng bộ qua API.
-2. **Kỷ luật Debounce 400ms:** Chờ người dùng ngừng gõ phím ít nhất 400ms mới phát lệnh HTTP request.
-3. **Kỷ luật Hủy yêu cầu (AbortController):** Nếu người dùng tiếp tục gõ ký tự mới trong khi yêu cầu trước đó đang chờ phản hồi, tín hiệu `AbortController.abort()` lập tức hủy bỏ request cũ.
+2. **Quy tắc Debounce 400ms:** Chờ người dùng ngừng gõ phím ít nhất 400ms mới phát lệnh HTTP request.
+3. **Quy tắc Hủy yêu cầu (AbortController):** Nếu người dùng tiếp tục gõ ký tự mới trong khi yêu cầu trước đó đang chờ phản hồi, tín hiệu `AbortController.abort()` lập tức hủy bỏ request cũ.
 4. **Phản hồi thị giác trực quan:** Hiển thị icon trạng thái (Loading spinner khi đang kiểm tra $\rightarrow$ Checkmark xanh khi hợp lệ $\rightarrow$ Chữ đỏ khi bị trùng) ngay trong `<FormField>`.
 
 ```mermaid
@@ -327,7 +327,7 @@ export function useAsyncFieldCheck(
 
 ---
 
-## 6. Hai Case Studies Thực Chiến Chi Tiết (Production-Ready)
+## 6. Hai Case Studies Triển Khai Thực Tế (Production-Ready)
 
 ### 6.1. Case Study 1: `MemberRegisterForm` (Form Đăng Ký Hội Viên Đầy Đủ)
 
@@ -685,7 +685,7 @@ export function WorkoutBookingForm({
 | **Tiến trình nhập liệu** | 1 bước duy nhất (Modal, Dialog, Card). | Wizard đa bước (Multi-step Form) cần lưu nháp tự động qua `sessionStorage`. |
 
 ### 7.2. Nguyên Tắc Tổ Chức File: Co-location Zod Schema
-File schema Zod bắt buộc phải được đặt cùng thư mục với trang/feature tương ứng (`*.schema.ts`). TypeScript type cho toàn bộ form phải được suy diễn trực tiếp thông qua `z.infer<typeof schema>` để đảm bảo **Nguồn Chân Lý Duy Nhất (Single Source of Truth)**:
+File schema Zod bắt buộc phải được đặt cùng thư mục với trang/feature tương ứng (`*.schema.ts`). TypeScript type cho toàn bộ form phải được suy diễn trực tiếp thông qua `z.infer<typeof schema>` để đảm bảo **Nguồn Dữ Liệu Chuẩn Duy Nhất (Single Source of Truth - SSOT)**:
 
 ```ts
 // client/src/pages/staff/members/member-register.schema.ts
@@ -778,7 +778,7 @@ export function MemberRegisterFormRHF() {
 - **Bước 2 (Package):** Chọn gói tập, ngày kích hoạt, huấn luyện viên cá nhân (PT).
 - **Bước 3 (Review & Payment):** Tóm tắt chi phí, phương thức thanh toán, điều khoản hợp đồng.
 
-#### 7.4.2. Kỷ Luật Step-level Validation với Sub-schemas Zod
+#### 7.4.2. Quy Tắc Step-level Validation với Sub-schemas Zod
 - Phân tách Zod schema thành các sub-schemas: `step1Schema`, `step2Schema`, `step3Schema`.
 - Trước khi cho phép chuyển từ Bước $N$ sang Bước $N+1$, bắt buộc gọi `const isValid = await trigger(stepFields)`. Nếu không đạt, focus ngay vào trường lỗi đầu tiên và chặn chuyển bước.
 
@@ -1001,7 +1001,7 @@ export function MemberRegistrationWizard() {
 
 Trong các tính năng như **Thiết kế Giáo án Thể hình (Workout Routine Builder)**, một bài tập có thể chứa nhiều hiệp tập (Sets), mỗi hiệp có số lần lặp (Reps), mức tạ (Weight kg), và chỉ số cảm nhận nỗ lực (RPE):
 
-#### 7.5.1. Kỷ Luật Key Identity (key={field.id}) & Tối Ưu Hiệu Năng Render
+#### 7.5.1. Quy Chuẩn Key Identity (key={field.id}) & Tối Ưu Hiệu Năng Render
 Bắt buộc truyền `key={field.id}` sinh tự động bởi React Hook Form. Tuyệt đối không dùng `key={index}` vì khi xóa một hàng ở giữa danh sách, React sẽ tái sử dụng nhầm DOM state của hàng bên dưới.
 
 #### 7.5.2. Schema Validation Mảng Lồng Nhau Cho Giáo Án Thể Hình
