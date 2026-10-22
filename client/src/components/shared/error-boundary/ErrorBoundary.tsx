@@ -1,22 +1,6 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { Component, type ErrorInfo } from 'react'
 import { AlertTriangle, RefreshCw, Home, ChevronDown } from 'lucide-react'
-
-export interface ErrorBoundaryProps {
-  children: ReactNode
-  fallbackTitle?: string
-  fallbackMessage?: string
-  onReset?: () => void
-  onNavigateHome?: () => void
-  onError?: (error: Error, errorInfo: ErrorInfo) => void
-  resetKeys?: Array<unknown>
-}
-
-interface ErrorBoundaryState {
-  hasError: boolean
-  error: Error | null
-  errorInfo: ErrorInfo | null
-  showDetails: boolean
-}
+import type { ErrorBoundaryProps, ErrorBoundaryState } from './error-boundary.types'
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   public state: ErrorBoundaryState = {
@@ -149,4 +133,4 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 }
 
-export default ErrorBoundary
+export type { ErrorBoundaryProps, ErrorBoundaryState } from './error-boundary.types'

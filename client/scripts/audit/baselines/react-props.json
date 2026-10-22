@@ -2,10 +2,7 @@
   "src/components/chat/FloatingChatWidget.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
-  "src/components/ui/Stepper.tsx": {
-    "NO_UNSTABLE_KEY": 2
-  },
-  "src/components/ui/TimeSlotPicker.tsx": {
+  "src/components/shared/bottom-nav/BottomNav.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {

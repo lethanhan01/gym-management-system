@@ -42,7 +42,7 @@ import workoutService, {
   type WorkoutAssignmentSummary,
   type WorkoutPlan,
 } from '@/services/workout.service'
-import { PageLoader } from '@/components/shared/Spinner'
+import { PageLoader } from '@/components/shared/spinner/Spinner'
 
 type Tab = 'overview' | 'sessions' | 'workout'
 

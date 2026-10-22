@@ -1,6 +1,6 @@
 import React from 'react'
 import { toast as sonnerToast, type ExternalToast } from 'sonner'
-import { NotificationToast, type NotificationTone } from '@/components/shared/NotificationUI'
+import { NotificationToast, type NotificationTone } from '@/components/shared/notification/NotificationUI'
 import { Button } from '@/components/ui'
 import { CheckCircle2, AlertCircle, Info, AlertTriangle } from 'lucide-react'
 

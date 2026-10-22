@@ -82,23 +82,11 @@
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/member/subscription/ActiveSubscriptionDetails.tsx": {
-    "NO_NONSEMANTIC_TAGS": 24
-  },
   "src/pages/member/subscription/AvailablePackagesModal.tsx": {
     "NO_NONSEMANTIC_TAGS": 16
   },
-  "src/pages/member/subscription/CurrentPackagePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/pages/member/subscription/PackageHistoryPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 8
-  },
   "src/pages/member/subscription/PaymentPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 12
-  },
-  "src/pages/member/subscription/RenewPackagePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 3
   },
   "src/pages/member/subscription/SubscriptionCheckoutPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 9

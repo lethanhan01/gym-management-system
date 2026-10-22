@@ -20,7 +20,7 @@ export default defineConfig({
         'src/lib/subscription.ts',
         'src/lib/subscriptionResponse.ts',
         'src/stores/subscriptionStore.ts',
-        'src/components/shared/SubscriptionRequired.tsx',
+        'src/components/shared/subscription-required/SubscriptionRequired.tsx',
       ],
       thresholds: {
         statements: 90,

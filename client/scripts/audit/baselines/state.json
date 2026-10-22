@@ -5,9 +5,6 @@
   "src/pages/member/subscription/CurrentPackagePage.tsx": {
     "NO_EFFECT_FETCH": 2
   },
-  "src/pages/member/subscription/PackageHistoryPage.tsx": {
-    "NO_EFFECT_FETCH": 1
-  },
   "src/pages/owner/DashboardPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },

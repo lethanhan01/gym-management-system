@@ -8,8 +8,8 @@ import subscriptionService from '@/services/subscription.service'
 import { authService } from '@/services/auth.service'
 import { makeSubscription } from '@/test/subscriptionFactory'
 
-vi.mock('@/components/shared/Sidebar', () => ({ default: () => <div>Sidebar</div> }))
-vi.mock('@/components/shared/Topbar', () => ({ default: () => <div>Topbar</div> }))
+vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
+vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))
 const subscriptionExpiryCallbacks = vi.hoisted(() => [] as Array<() => void>)
 const toastMock = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }))
 vi.mock('@/hooks/useSubscriptionExpiry', () => ({

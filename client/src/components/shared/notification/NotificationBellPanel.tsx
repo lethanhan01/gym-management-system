@@ -1,6 +1,6 @@
 import type { RefObject } from 'react'
 import { CheckCheck, Loader2 } from 'lucide-react'
-import { NotificationPanel } from '@/components/shared/NotificationUI'
+import { NotificationPanel } from './NotificationUI'
 import { translateNotification } from '@/lib/notification-i18n'
 import type { NotificationItem } from '@/services/notification.service'
 import { relativeTime, type Translate } from './notification-routing'

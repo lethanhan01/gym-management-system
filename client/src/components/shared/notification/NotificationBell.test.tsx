@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import NotificationBell from './NotificationBell'
+import { NotificationBell } from './NotificationBell'
 import { showRealtimeNotificationToast } from './notification-toast'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'

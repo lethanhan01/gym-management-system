@@ -13,21 +13,21 @@ import {
   mergeNotifications,
   getNotificationPath,
   type Translate,
-} from './notification/notification-routing'
+} from './notification-routing'
 import {
   fetchInitialNotifications,
   fetchUnreadCount,
   pollNewNotifications,
   markNotificationAsRead,
   markAllNotificationsAsRead,
-} from './notification/notification-api'
-import { NotificationBellPanel } from './notification/NotificationBellPanel'
+} from './notification-api'
+import { NotificationBellPanel } from './NotificationBellPanel'
 import { cn } from '@/utils/cn'
 
 const POLL_INTERVAL_MS = 20_000
 const TOAST_COOLDOWN_MS = 4_000
 
-export default function NotificationBell() {
+export function NotificationBell() {
   const [open, setOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)

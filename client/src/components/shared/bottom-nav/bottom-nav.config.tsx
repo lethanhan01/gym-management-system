@@ -1,4 +1,4 @@
-import { NavLink, matchPath, useLocation } from 'react-router-dom'
+import { matchPath, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   LayoutDashboard,
@@ -21,19 +21,9 @@ import {
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { useWorkoutSessionControlStore } from '@/stores/workoutSessionControlStore'
+import type { BottomNavItem } from './bottom-nav.types'
 
-interface BottomNavItem {
-  to?: string
-  onClick?: () => void
-  icon: React.ReactNode
-  label: string
-  end?: boolean
-  variant?: 'center'
-  disabled?: boolean
-  className?: string
-}
-
-function useBottomNavItems(): { items: BottomNavItem[]; effectiveRole?: string } {
+export function useBottomNavItems(): { items: BottomNavItem[]; effectiveRole?: string } {
   const user = useAuthStore((s) => s.user)
   const { pathname } = useLocation()
   const hasActiveSub = useSubscriptionStore((s) => s.hasActiveSub)
@@ -142,54 +132,3 @@ function useBottomNavItems(): { items: BottomNavItem[]; effectiveRole?: string }
 
   return { items: MAP[effectiveRole ?? ''] ?? [], effectiveRole }
 }
-
-export default function BottomNav() {
-  const { items, effectiveRole } = useBottomNavItems()
-  if (!items.length) return null
-  const isMemberNav = effectiveRole === 'member'
-
-  return (
-    <nav
-      className={`rogym-bottom-nav${isMemberNav ? ' rogym-bottom-nav--member' : ''}`}
-      aria-label="Điều hướng chính"
-    >
-      {items.map((item, index) => {
-        const itemKey = item.to ?? `action-${index}`
-        const centerClass = item.variant === 'center' ? ' rogym-bottom-nav__item--center' : ''
-        const customClass = item.className ? ` ${item.className}` : ''
-
-        if (item.onClick || item.disabled) {
-          return (
-            <button
-              key={itemKey}
-              type="button"
-              data-no-sweep
-              onClick={item.onClick}
-              disabled={item.disabled}
-              aria-label={item.label}
-              className={`rogym-bottom-nav__item${centerClass} is-active bg-transparent border-0 cursor-pointer p-0 text-inherit font-inherit disabled:opacity-60 disabled:cursor-not-allowed${customClass}`}
-            >
-              {item.icon}
-              <span className="rogym-bottom-nav__label">{item.label}</span>
-            </button>
-          )
-        }
-
-        return (
-          <NavLink
-            key={itemKey}
-            to={item.to!}
-            end={item.end}
-            className={({ isActive }) =>
-              `rogym-bottom-nav__item${centerClass}${isActive ? ' is-active' : ''}${customClass}`
-            }
-          >
-            {item.icon}
-            <span className="rogym-bottom-nav__label">{item.label}</span>
-          </NavLink>
-        )
-      })}
-    </nav>
-  )
-}
-

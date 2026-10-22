@@ -2,17 +2,17 @@ import { useRef, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Settings } from 'lucide-react'
-import { useAuthStore } from '../../stores/authStore'
-import { useSubscriptionStore } from '../../stores/subscriptionStore'
-import { useChatStore } from '../../stores/chat.store'
+import { useAuthStore } from '@/stores/authStore'
+import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useChatStore } from '@/stores/chat.store'
 import roGymLogo from '@/assets/rogym_logo.svg'
-import { SidebarNav } from './sidebar/SidebarNav'
-import { SidebarItem } from './sidebar/SidebarItem'
-import { SidebarSection } from './sidebar/SidebarSection'
-import { resolveNavSections } from './sidebar/sidebar.config'
-import type { SidebarProps } from './sidebar/sidebar.types'
+import { SidebarNav } from './SidebarNav'
+import { SidebarItem } from './SidebarItem'
+import { SidebarSection } from './SidebarSection'
+import { resolveNavSections } from './sidebar.config'
+import type { SidebarProps } from './sidebar.types'
 
-export default function Sidebar({
+export function Sidebar({
   isMobileOpen = false,
   onCloseMobile,
 }: Readonly<SidebarProps>) {
@@ -126,4 +126,4 @@ export default function Sidebar({
 Sidebar.Nav = SidebarNav
 Sidebar.Item = SidebarItem
 Sidebar.Section = SidebarSection
-export type { SidebarProps } from './sidebar/sidebar.types'
+export type { SidebarProps } from './sidebar.types'

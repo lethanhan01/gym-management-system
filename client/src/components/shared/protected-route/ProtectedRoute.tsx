@@ -1,15 +1,10 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { isLineInAppBrowser } from '@/utils/line-browser'
 import { getSafeMemberRedirect } from '@/pages/liff/liff-redirect'
-import { useAuthStore } from '../../stores/authStore'
-import type { Role } from '../../stores/authStore'
+import { useAuthStore, type Role } from '@/stores/authStore'
+import type { ProtectedRouteProps } from './protected-route.types'
 
-interface Props {
-  allowedRoles: Role[]
-  children: React.ReactNode
-}
-
-export default function ProtectedRoute({ allowedRoles, children }: Readonly<Props>) {
+export function ProtectedRoute({ allowedRoles, children }: Readonly<ProtectedRouteProps>) {
   const user = useAuthStore((state) => state.user)
   const hasHydrated = useAuthStore((state) => state.hasHydrated)
   const location = useLocation()
@@ -36,3 +31,5 @@ export default function ProtectedRoute({ allowedRoles, children }: Readonly<Prop
 
   return <>{children}</>
 }
+
+export type { ProtectedRouteProps } from './protected-route.types'

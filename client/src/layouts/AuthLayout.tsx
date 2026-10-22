@@ -2,8 +2,8 @@ import { Suspense } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
 import { LanguageSwitcher, ThemeToggle } from '@/components/ui'
-import { FullScreenLoader } from '@/components/shared/Spinner'
-import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
+import { FullScreenLoader } from '@/components/shared/spinner/Spinner'
+import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
 
 const roleRouteMap: Record<string, string> = {
   member: '/member',

@@ -2,19 +2,10 @@ import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button, PageErrorState } from '@/components/ui'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  useSubscriptionStore,
-  type SubscriptionCheckErrorCode,
-} from '@/stores/subscriptionStore'
+import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { RETRYABLE_ERRORS } from './subscription-required.types'
 
-const RETRYABLE_ERRORS = new Set<SubscriptionCheckErrorCode>([
-  'timeout',
-  'network',
-  'service_unavailable',
-  'unknown',
-])
-
-export default function SubscriptionRequired() {
+export function SubscriptionRequired() {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
   const clearAuth = useAuthStore((state) => state.clearAuth)
@@ -73,3 +64,5 @@ export default function SubscriptionRequired() {
 
   return <Outlet />
 }
+
+export type { SubscriptionCheckErrorCode } from './subscription-required.types'

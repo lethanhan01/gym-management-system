@@ -5,15 +5,15 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import LoginPage from './LoginPage'
 import AuthLayout from '@/layouts/AuthLayout'
 import DashboardLayout from '@/layouts/DashboardLayout'
-import SubscriptionRequired from '@/components/shared/SubscriptionRequired'
+import { SubscriptionRequired } from '@/components/shared/subscription-required/SubscriptionRequired'
 import { authService } from '@/services/auth.service'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { makeSubscription } from '@/test/subscriptionFactory'
 
-vi.mock('@/components/shared/Sidebar', () => ({ default: () => <div>Sidebar</div> }))
-vi.mock('@/components/shared/Topbar', () => ({ default: () => <div>Topbar</div> }))
+vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
+vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))
 vi.mock('@/hooks/useSubscriptionExpiry', () => ({ useSubscriptionExpiry: vi.fn() }))
 vi.mock('@/services/auth.service', async () => {
   const actual = await vi.importActual<typeof import('@/services/auth.service')>(

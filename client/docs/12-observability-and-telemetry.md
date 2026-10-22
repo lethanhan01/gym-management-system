@@ -87,7 +87,7 @@ flowchart TD
 
 | Mã Rule | Tên Quy Chuẩn & Phạm Vi | Mức Độ | Tiêu Chí Pass / Fail Kỹ Thuật | Anti-Pattern (Don't) | Best Practice (Do) | Tệp RoGym Đối Chiếu |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
-| `OBS-001` | Kiến Trúc Bắt Lỗi Tập Trung Toàn Cục | `ERROR` | **Pass:** 100% Unhandled Promise Rejections và React Render Errors đều được bắt giữ và gửi tới Sentry.<br/>**Fail:** Lỗi làm trắng màn hình hoặc console báo `Uncaught error` mà không có event gửi tới Sentry. | Bỏ qua việc lắng nghe sự kiện `unhandledrejection`. | Bọc ErrorBoundary cấp ứng dụng và đăng ký global error listener trong `main.tsx`. | [`client/src/components/shared/ErrorBoundary.tsx`](../src/components/shared/ErrorBoundary.tsx) |
+| `OBS-001` | Kiến Trúc Bắt Lỗi Tập Trung Toàn Cục | `ERROR` | **Pass:** 100% Unhandled Promise Rejections và React Render Errors đều được bắt giữ và gửi tới Sentry.<br/>**Fail:** Lỗi làm trắng màn hình hoặc console báo `Uncaught error` mà không có event gửi tới Sentry. | Bỏ qua việc lắng nghe sự kiện `unhandledrejection`. | Bọc ErrorBoundary cấp ứng dụng và đăng ký global error listener trong `main.tsx`. | [`client/src/components/shared/error-boundary/ErrorBoundary.tsx`](../src/components/shared/error-boundary/ErrorBoundary.tsx) |
 | `OBS-002` | Liên Kết W3C Trace Context Header | `ERROR` | **Pass:** 100% API request gửi đi từ client bắt buộc đính kèm header `traceparent` (chuẩn W3C) hoặc `X-Correlation-ID`.<br/>**Fail:** Gửi API request không mang correlation header khiến backend không thể đối chiếu log. | Gọi API không truyền header định danh phiên giao dịch. | Tự động sinh `traceparent` trong Axios request interceptor và ghi lại vào breadcrumbs. | [`client/src/services/api.ts`](../src/services/api.ts) |
 | `OBS-003` | Cấu Hình Sentry Phân Cấp Môi Trường | `WARN` | **Pass:** Bật Sentry trên Staging/Production với sample rate hợp lý (Error: 100%, Performance: 10%); tắt hoặc giả lập trên localhost.<br/>**Fail:** Gửi rác log debug từ môi trường phát triển máy cá nhân lên dashboard production. | Dùng chung DSN và config không kiểm tra môi trường. | Khởi tạo Sentry có điều kiện: `enabled: import.meta.env.PROD`. | [`client/src/main.tsx`](../src/main.tsx) |
 | `OBS-004` | Lọc Bỏ Triệt Để PII Khỏi Telemetry Payload | `ERROR` | **Pass:** Mọi breadcrumbs, error message và network payload trước khi gửi tới Sentry phải qua bộ lọc `beforeSend` làm sạch PII.<br/>**Fail:** Gửi mật khẩu, số thẻ tín dụng, số CCCD hoặc token trong URL/body về Sentry. | Đính kèm `formValues` chứa password vào event log. | Cấu hình hàm sanitize loại bỏ các trường cấm: `password`, `token`, `idCard`, `cardNumber`. | [`client/src/lib/`](../src/lib/) |
@@ -440,11 +440,11 @@ describe('Unit Test: Observability & Telemetry Utilities', () => {
 
 ### 4.3. Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)
 
-#### 1. Đánh Giá Hiện Trạng [`client/src/components/shared/ErrorBoundary.tsx`](../src/components/shared/ErrorBoundary.tsx)
+#### 1. Đánh Giá Hiện Trạng [`client/src/components/shared/error-boundary/ErrorBoundary.tsx`](../src/components/shared/error-boundary/ErrorBoundary.tsx)
 - **Điểm sáng xuất sắc đã đạt:**
-  - Component bắt lỗi [`ErrorBoundary.tsx:L21-L153`](../src/components/shared/ErrorBoundary.tsx) đã được xây dựng rất bài bản với giao diện thông báo lỗi thân thiện, nút bấm Thử lại (Reset State) và Điều hướng về Trang chủ.
+  - Component bắt lỗi [`ErrorBoundary.tsx:L21-L153`](../src/components/shared/error-boundary/ErrorBoundary.tsx) đã được xây dựng rất bài bản với giao diện thông báo lỗi thân thiện, nút bấm Thử lại (Reset State) và Điều hướng về Trang chủ.
 - **Khoảng cách kỹ thuật (Gap Analysis) cần nâng cấp:**
-  - Trong phương thức `componentDidCatch` ([`ErrorBoundary.tsx:L38-L44`](../src/components/shared/ErrorBoundary.tsx)), lỗi hiện chỉ được in ra `console.error` cục bộ mà chưa tích hợp gửi tự động về Sentry APM.
+  - Trong phương thức `componentDidCatch` ([`ErrorBoundary.tsx:L38-L44`](../src/components/shared/error-boundary/ErrorBoundary.tsx)), lỗi hiện chỉ được in ra `console.error` cục bộ mà chưa tích hợp gửi tự động về Sentry APM.
   - *Lộ trình chuẩn hóa:* Bổ sung lời gọi `logger.error('React ErrorBoundary Caught Error', error, { componentStack: errorInfo.componentStack })` để tự động kích hoạt Sentry capture.
 
 #### 2. Đánh Giá Hiện Trạng [`client/src/services/api.ts`](../src/services/api.ts)

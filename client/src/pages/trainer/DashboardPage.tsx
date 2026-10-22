@@ -17,7 +17,7 @@ import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, formatTime, todayInput } from '@/utils/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
-import { PageLoader } from '@/components/shared/Spinner'
+import { PageLoader } from '@/components/shared/spinner/Spinner'
 import { toast } from '@/lib/toast'
 
 const LOCAL_DAY_FORMATTER = new Intl.DateTimeFormat('en-CA', {

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
+import type { SpinnerProps, PageLoaderProps } from './spinner.types'
 
 // Vòng tròn xoay dùng chung cho mọi trạng thái lazy-load / loading.
-export function Spinner({ size = 24, className }: Readonly<{ size?: number; className?: string }>) {
+export function Spinner({ size = 24, className }: Readonly<SpinnerProps>) {
   return (
     <span
       aria-hidden="true"
@@ -20,11 +21,7 @@ export function PageLoader({
   className,
   minHeight = '60vh',
   size = 36,
-}: Readonly<{
-  className?: string
-  minHeight?: string
-  size?: number
-}>) {
+}: Readonly<PageLoaderProps>) {
   const { t } = useTranslation('common')
   return (
     <output
@@ -52,3 +49,5 @@ export function FullScreenLoader() {
     </output>
   )
 }
+
+export type { SpinnerProps, PageLoaderProps } from './spinner.types'

@@ -385,7 +385,7 @@ flowchart TD
 
     subgraph ErrorHierarchy ["MULTI-LEVEL ERROR BOUNDARIES (PHÂN TẦNG BẮT LỖI 3 CẤP)"]
         direction TB
-        E1["<b>CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)</b><br/>Bọc quanh toàn bộ React App (<code>src/components/shared/ErrorBoundary.tsx</code>)<br/>[Chức năng] Bắt lỗi sập fatal, cung cấp nút 'Tải lại trang' &amp; 'Về trang chủ'"]
+        E1["<b>CẤP 1: APPLICATION SHELL ERROR BOUNDARY (Global Fallback)</b><br/>Bọc quanh toàn bộ React App (<code>src/components/shared/error-boundary/ErrorBoundary.tsx</code>)<br/>[Chức năng] Bắt lỗi sập fatal, cung cấp nút 'Tải lại trang' &amp; 'Về trang chủ'"]
         
         E2["<b>CẤP 2: ROUTE-LEVEL ERROR BOUNDARY (Layout-preserved Fallback)</b><br/>Bọc từng màn hình bên trong Outlet (giữ nguyên Topbar &amp; Sidebar)<br/>[Chức năng] Khi 1 trang crash, người dùng vẫn bấm menu chuyển trang khác được"]
         

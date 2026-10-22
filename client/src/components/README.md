@@ -74,7 +74,7 @@ graph TD
 ### 1.1 Nguyên Tắc Vàng về Tái Sử Dụng Nội Bộ Tối Đa (Internal Maximum Reusability)
 
 1. **Tuyệt đối không tái phát minh bánh xe (Never Re-invent Primitives):**  
-   - Bất kỳ thành phần nào trong `shared/` (như [`Topbar`](shared/Topbar.tsx), [`Sidebar`](shared/Sidebar.tsx), [`NotificationBell`](shared/NotificationBell.tsx)) khi cần hiển thị nút bấm, avatar, huy hiệu số, menu thả nổi hay popover **BẮT BUỘC PHẢI TÁI SỬ DỤNG** các component từ `ui/` ([`Button`](ui/actions/Button.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Badge`](ui/data-display/Badge.tsx), [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Popover`](ui/overlay/Popover.tsx)).
+   - Bất kỳ thành phần nào trong `shared/` (như [`Topbar`](shared/topbar/Topbar.tsx), [`Sidebar`](shared/sidebar/Sidebar.tsx), [`NotificationBell`](shared/notification/NotificationBell.tsx)) khi cần hiển thị nút bấm, avatar, huy hiệu số, menu thả nổi hay popover **BẮT BUỘC PHẢI TÁI SỬ DỤNG** các component từ `ui/` ([`Button`](ui/actions/Button.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Badge`](ui/data-display/Badge.tsx), [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Popover`](ui/overlay/Popover.tsx)).
    - Tuyệt đối cấm viết lại thẻ HTML trần (`<button>`, `<span>`, `<div>`) hay tự viết các sự kiện click-outside thủ công trong `shared/`.
 
 2. **Tái sử dụng nội bộ ngay trong chính `ui/` (Molecular Composition):**  
@@ -86,7 +86,7 @@ graph TD
      - [`ThemeSegmentedControl`](ui/navigation/ThemeSegmentedControl.tsx) tái sử dụng icon primitives và token variables.
 
 3. **Tái sử dụng giữa các Shared Composites:**  
-   - Các component trong `shared/` có thể tái sử dụng lẫn nhau: [`Topbar`](shared/Topbar.tsx) tái sử dụng [`NotificationBell`](shared/NotificationBell.tsx); [`NotificationBell`](shared/NotificationBell.tsx) tái sử dụng [`NotificationUI`](shared/NotificationUI.tsx) (`NotificationPanel`).
+   - Các component trong `shared/` có thể tái sử dụng lẫn nhau: [`Topbar`](shared/topbar/Topbar.tsx) tái sử dụng [`NotificationBell`](shared/notification/NotificationBell.tsx); [`NotificationBell`](shared/notification/NotificationBell.tsx) tái sử dụng [`NotificationUI`](shared/notification/NotificationUI.tsx) (`NotificationPanel`).
 
 4. **Kiến Trúc Token 2 Lớp (2-Layer Token Architecture):**
    - **Layer 1: Primitive Tokens (`tokens/primitive.css`)**: Nơi duy nhất định nghĩa các giá trị màu HEX vật lý thuần túy (ví dụ: `--rogym-green: #06c384`).
@@ -207,13 +207,13 @@ import { OwnerPage, OwnerPageHeader } from '@/components/OwnerUI'
 import { Button } from './Button'
 import { SearchInput } from './SearchInput'
 
-// ✅ ĐÚNG: Trong client/src/components/shared/Topbar.tsx (Import UI qua barrel, Shared qua relative)
+// ✅ ĐÚNG: Trong client/src/components/shared/topbar/Topbar.tsx (Import UI qua barrel, Shared qua subfolder)
 import { Avatar, Button, DropdownMenu, LanguageSwitcher, ThemeToggle } from '@/components/ui'
-import NotificationBell from './NotificationBell'
+import { NotificationBell } from '@/components/shared/notification/NotificationBell'
 
 // ✅ ĐÚNG: Trên các trang Pages (import trực tiếp từ @/components/ui và @/components/shared)
 import { Button, Card, Page, PageHeader } from '@/components/ui'
-import { Sidebar } from '@/components/shared/Sidebar'
+import { Sidebar } from '@/components/shared/sidebar/Sidebar'
 ```
 
 ---
@@ -302,7 +302,7 @@ import {
 ```tsx
 // ✅ ĐÚNG: Tải động Heavy Primitive để bảo vệ Initial JS Bundle
 import { lazy, Suspense } from 'react'
-import { PageLoader } from '@/components/shared/Spinner'
+import { PageLoader } from '@/components/shared/spinner/Spinner'
 
 const VirtualDataTable = lazy(() =>
   import('@/components/ui/VirtualDataTable').then((mod) => ({ default: mod.VirtualDataTable }))
@@ -493,9 +493,9 @@ graph TD
 
 | Giai Đoạn | Component Mục Tiêu | Vị Trí File | Component Nội Bộ Cần Tái Sử Dụng | Mục Tiêu & Lợi Ích Đo Lường Được |
 | :---: | :--- | :--- | :--- | :--- |
-| **P0** | **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Button`](ui/actions/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
-| **P0** | **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | [`Badge`](ui/data-display/Badge.tsx), [`Accordion`](ui/data-display/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
-| **P0** | **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | [`Popover`](ui/overlay/Popover.tsx), [`Button`](ui/actions/Button.tsx), [`Badge`](ui/data-display/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
+| **P0** | **`Topbar`** | [`shared/topbar/Topbar.tsx`](shared/topbar/Topbar.tsx) | [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Button`](ui/actions/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
+| **P0** | **`Sidebar`** | [`shared/sidebar/Sidebar.tsx`](shared/sidebar/Sidebar.tsx) | [`Badge`](ui/data-display/Badge.tsx), [`Accordion`](ui/data-display/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
+| **P0** | **`NotificationBell`** | [`shared/notification/NotificationBell.tsx`](shared/notification/NotificationBell.tsx) | [`Popover`](ui/overlay/Popover.tsx), [`Button`](ui/actions/Button.tsx), [`Badge`](ui/data-display/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
 | **P1** | **`ResponsiveTable`** | [`ui/ResponsiveTable.tsx`](ui/data-display/ResponsiveTable.tsx) | [`Table`](ui/data-display/Table.tsx), [`Card`](ui/data-display/Card.tsx), [`Skeleton`](ui/feedback/Skeleton.tsx) | Thống nhất padding, border tokens giữa Desktop và Mobile card view. |
 | **P1** | **`ConfirmDialog`** | [`ui/ConfirmDialog.tsx`](ui/overlay/ConfirmDialog.tsx) | [`Modal`](ui/overlay/Modal.tsx), [`Button`](ui/actions/Button.tsx) | Loại bỏ trùng lặp Radix Dialog logic, hỗ trợ đầy đủ variant danger/warning. |
 | **P1** | **`SearchToolbar`** | [`ui/SearchToolbar.tsx`](ui/forms/SearchToolbar.tsx) | [`SearchInput`](ui/forms/SearchInput.tsx), [`Button`](ui/actions/Button.tsx), [`FilterDropdown`](ui/forms/FilterDropdown.tsx) | Đồng bộ debounce 300ms, chống lag Main Thread (INP tối ưu). |
@@ -1175,15 +1175,15 @@ Tất cả các thành phần trong `client/src/components/shared/` phục vụ 
 
 | Component | File nguồn | Vai trò chính | Cách áp dụng chuẩn |
 | :--- | :--- | :--- | :--- |
-| **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | Shell thanh điều hướng cạnh bên màn hình lớn cho Owner, Staff, Trainer | Đặt trong Layout chính của Desktop |
-| **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | Shell thanh tiêu đề đỉnh ứng dụng chứa Avatar, ThemeToggle, Chuông thông báo | Đặt trên cùng của mọi trang Dashboard |
-| **`BottomNav`** | [`shared/BottomNav.tsx`](shared/BottomNav.tsx) | Shell thanh điều hướng đáy ứng dụng trên di động & LINE LIFF | Tự động hiển thị trên thiết bị `< 768px` |
-| **`ProtectedRoute`** | [`shared/ProtectedRoute.tsx`](shared/ProtectedRoute.tsx) | Bọc bảo vệ Route: Kiểm tra hydrate store, vai trò `allowedRoles` và redirect LINE an toàn | `<ProtectedRoute allowedRoles={['owner', 'staff']}><Page /></ProtectedRoute>` |
-| **`NotificationUI`** | [`shared/NotificationUI.tsx`](shared/NotificationUI.tsx) | Hệ thống thành phần hiển thị thông báo: `NotificationToast`, `NotificationAlert`, `NotificationPanel` | Sử dụng trong hệ thống Toast & Notification Dropdown |
-| **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | Chuông thông báo Realtime tích hợp Supabase WebSocket | Đặt trên Topbar ứng dụng |
-| **`PageLoader`** | [`shared/Spinner.tsx`](shared/Spinner.tsx) | Spinner tải dữ liệu toàn màn hình hoặc khối Suspense fallback | `<Suspense fallback={<PageLoader />}>` |
-| **`SubscriptionRequired`** | [`shared/SubscriptionRequired.tsx`](shared/SubscriptionRequired.tsx) | Khóa màn hình nếu học viên chưa có gói tập hợp lệ | Bọc quanh nội dung trang tập luyện của Member |
-| **`ErrorBoundary`** | [`shared/ErrorBoundary.tsx`](shared/ErrorBoundary.tsx) | Bắt lỗi Runtime React, chống sập ứng dụng trắng màn hình | Bọc ở cấp Router hoặc Layout |
+| **`Sidebar`** | [`shared/sidebar/Sidebar.tsx`](shared/sidebar/Sidebar.tsx) | Shell thanh điều hướng cạnh bên màn hình lớn cho Owner, Staff, Trainer | Đặt trong Layout chính của Desktop |
+| **`Topbar`** | [`shared/topbar/Topbar.tsx`](shared/topbar/Topbar.tsx) | Shell thanh tiêu đề đỉnh ứng dụng chứa Avatar, ThemeToggle, Chuông thông báo | Đặt trên cùng của mọi trang Dashboard |
+| **`BottomNav`** | [`shared/bottom-nav/BottomNav.tsx`](shared/bottom-nav/BottomNav.tsx) | Shell thanh điều hướng đáy ứng dụng trên di động & LINE LIFF | Tự động hiển thị trên thiết bị `< 768px` |
+| **`ProtectedRoute`** | [`shared/protected-route/ProtectedRoute.tsx`](shared/protected-route/ProtectedRoute.tsx) | Bọc bảo vệ Route: Kiểm tra hydrate store, vai trò `allowedRoles` và redirect LINE an toàn | `<ProtectedRoute allowedRoles={['owner', 'staff']}><Page /></ProtectedRoute>` |
+| **`NotificationUI`** | [`shared/notification/NotificationUI.tsx`](shared/notification/NotificationUI.tsx) | Hệ thống thành phần hiển thị thông báo: `NotificationToast`, `NotificationAlert`, `NotificationPanel` | Sử dụng trong hệ thống Toast & Notification Dropdown |
+| **`NotificationBell`** | [`shared/notification/NotificationBell.tsx`](shared/notification/NotificationBell.tsx) | Chuông thông báo Realtime tích hợp Supabase WebSocket | Đặt trên Topbar ứng dụng |
+| **`PageLoader`** | [`shared/spinner/Spinner.tsx`](shared/spinner/Spinner.tsx) | Spinner tải dữ liệu toàn màn hình hoặc khối Suspense fallback | `<Suspense fallback={<PageLoader />}>` |
+| **`SubscriptionRequired`** | [`shared/subscription-required/SubscriptionRequired.tsx`](shared/subscription-required/SubscriptionRequired.tsx) | Khóa màn hình nếu học viên chưa có gói tập hợp lệ | Bọc quanh nội dung trang tập luyện của Member |
+| **`ErrorBoundary`** | [`shared/error-boundary/ErrorBoundary.tsx`](shared/error-boundary/ErrorBoundary.tsx) | Bắt lỗi Runtime React, chống sập ứng dụng trắng màn hình | Bọc ở cấp Router hoặc Layout |
 
 > [!CAUTION]
 > **Lưu ý về Tách biệt Phạm vi (Scope Boundary):**  
@@ -1263,13 +1263,13 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 | Tiêu đề chuẩn W3C APG heading order | `Heading` | `import { Heading } from '@/components/ui'` |
 | Hình ảnh chuẩn Web Vitals CLS = 0 | `Image` | `import { Image } from '@/components/ui'` |
 | Cặp dữ liệu Key-Value metadata chuẩn dl | `DescriptionList` | `import { DescriptionList } from '@/components/ui'` |
-| Khung ứng dụng: Sidebar cạnh bên | `Sidebar` | `import { Sidebar } from '@/components/shared/Sidebar'` |
-| Khung ứng dụng: Topbar đỉnh màn hình | `Topbar` | `import { Topbar } from '@/components/shared/Topbar'` |
-| Khung ứng dụng: BottomNav đáy mobile | `BottomNav` | `import { BottomNav } from '@/components/shared/BottomNav'` |
-| Bọc bảo vệ route theo role & hydrate | `ProtectedRoute` | `import ProtectedRoute from '@/components/shared/ProtectedRoute'` |
+| Khung ứng dụng: Sidebar cạnh bên | `Sidebar` | `import { Sidebar } from '@/components/shared/sidebar/Sidebar'` |
+| Khung ứng dụng: Topbar đỉnh màn hình | `Topbar` | `import { Topbar } from '@/components/shared/topbar/Topbar'` |
+| Khung ứng dụng: BottomNav đáy mobile | `BottomNav` | `import { BottomNav } from '@/components/shared/bottom-nav/BottomNav'` |
+| Bọc bảo vệ route theo role & hydrate | `ProtectedRoute` | `import { ProtectedRoute } from '@/components/shared/protected-route/ProtectedRoute'` |
 | Nhãn trạng thái nghiệp vụ (Học viên, PT, Gói tập, Thanh toán) | `Badge` (status, domain) | `import { Badge } from '@/components/ui'` |
 | Nhãn trạng thái hệ thống chung | `StatusBadge` | `import { StatusBadge } from '@/components/ui'` |
-| Chuông thông báo Realtime | `NotificationBell` | `import { NotificationBell } from '@/components/shared/NotificationBell'` |
-| Thông báo toast / panel thông báo | `NotificationUI` | `import { NotificationToast } from '@/components/shared/NotificationUI'` |
-| Spinner tải trang toàn màn hình | `PageLoader` | `import { PageLoader } from '@/components/shared/Spinner'` |
+| Chuông thông báo Realtime | `NotificationBell` | `import { NotificationBell } from '@/components/shared/notification/NotificationBell'` |
+| Thông báo toast / panel thông báo | `NotificationUI` | `import { NotificationToast } from '@/components/shared/notification/NotificationUI'` |
+| Spinner tải trang toàn màn hình | `PageLoader` | `import { PageLoader } from '@/components/shared/spinner/Spinner'` |
 | Biểu tượng LINE Messenger (LIFF / Login) | `LineIcon` | `import { LineIcon } from '@/components/ui'` |

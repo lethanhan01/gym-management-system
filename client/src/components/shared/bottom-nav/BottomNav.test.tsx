@@ -5,7 +5,7 @@ import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { useWorkoutSessionControlStore } from '@/stores/workoutSessionControlStore'
-import BottomNav from './BottomNav'
+import { BottomNav } from './BottomNav'
 
 function renderBottomNav(path = '/member') {
   return render(
