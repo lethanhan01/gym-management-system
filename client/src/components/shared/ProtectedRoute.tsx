@@ -1,5 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom'
-import { isLineInAppBrowser } from '@/lib/line-browser'
+import { isLineInAppBrowser } from '@/utils/line-browser'
 import { getSafeMemberRedirect } from '@/pages/liff/liff-redirect'
 import { useAuthStore } from '../../stores/authStore'
 import type { Role } from '../../stores/authStore'

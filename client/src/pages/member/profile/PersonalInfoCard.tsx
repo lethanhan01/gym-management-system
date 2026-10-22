@@ -20,7 +20,7 @@ import {
   LineIcon,
   Text,
 } from '@/components/ui'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import type { MemberProfile } from '@/services/member.service'
 import { PersonalInfoEditFields } from './PersonalInfoEditFields'

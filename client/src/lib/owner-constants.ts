@@ -1,5 +1,5 @@
 import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
-import type { BadgeTone } from '@/components/ui/Badge'
+import type { BadgeTone } from '@/components/ui'
 
 export const OWNER_ACCENT = SEMANTIC_TOKEN_COLORS.actionPrimary
 

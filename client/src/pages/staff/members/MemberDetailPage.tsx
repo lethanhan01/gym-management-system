@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
 import {
   ButtonLink,

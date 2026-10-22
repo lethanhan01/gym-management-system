@@ -40,9 +40,9 @@ import {
   X,
 } from 'lucide-react'
 import api from '@/services/api'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Form } from '@/components/ui/Form'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Form } from '@/components/ui'
 import { Separator } from '@/components/ui'
 import {
   Table,
@@ -51,7 +51,7 @@ import {
   TableRow,
   TableHead,
   TableCell,
-} from '@/components/ui/Table'
+} from '@/components/ui'
 
 type MockMessage = {
   id: string

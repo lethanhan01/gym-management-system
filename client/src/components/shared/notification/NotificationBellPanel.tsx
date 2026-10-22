@@ -4,7 +4,7 @@ import { NotificationPanel } from '@/components/shared/NotificationUI'
 import { translateNotification } from '@/lib/notification-i18n'
 import type { NotificationItem } from '@/services/notification.service'
 import { relativeTime, type Translate } from './notification-routing'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export interface NotificationBellPanelProps {
   panelRef: RefObject<HTMLDivElement>

@@ -15,7 +15,7 @@ import paymentAccountService, { type PaymentAccount } from '@/services/paymentAc
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
-import { formatVnd } from '@/lib/currency'
+import { formatVnd } from '@/utils/currency'
 import {
   getPaymentMethodLabel,
   getPaymentMethodOptions,

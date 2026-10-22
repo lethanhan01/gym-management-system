@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { facilityService, type Equipment, type GymRoom } from '@/services/facility.service'
 import {
   Page,

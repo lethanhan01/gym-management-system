@@ -12,7 +12,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
-import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
+import { formatDateTime, localDateTimeInputToIso, toDateTimeLocalInput } from '@/utils/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
 import { DateTimePickerInput, Button, Form, Modal, FormField, NumberInput, Select, Textarea, Badge } from '@/components/ui'

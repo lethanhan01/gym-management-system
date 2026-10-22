@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Palette } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui'
-import { ThemeSegmentedControl } from '@/components/ui/ThemeSegmentedControl'
+import { ThemeSegmentedControl } from '@/components/ui'
 
 export function ProfileAppearanceCard({ className }: Readonly<{ className?: string }>) {
   const { t } = useTranslation('common')

@@ -17,8 +17,8 @@ import {
   Text,
   VStack,
 } from '@/components/ui'
-import { parsePackageBenefits } from '@/lib/package'
-import { isSubscriptionActive } from '@/lib/subscription'
+import { parsePackageBenefits } from '@/utils/package'
+import { isSubscriptionActive } from '@/utils/subscription'
 import { toast } from '@/lib/toast'
 import { AvailablePackagesModal } from './AvailablePackagesModal'
 import { ActiveSubscriptionDetails } from './ActiveSubscriptionDetails'

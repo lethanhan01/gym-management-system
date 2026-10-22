@@ -16,7 +16,7 @@ import {
 import { useTrainerPlansQuery } from '@/hooks/queries/useTrainerPlansQuery'
 import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
 import { getApiError } from '@/lib/api-error'
-import { formatDate, todayInput } from '@/lib/date'
+import { formatDate, todayInput } from '@/utils/date'
 import workoutService, {
   type PlanAssignment,
   type WorkoutPlan,

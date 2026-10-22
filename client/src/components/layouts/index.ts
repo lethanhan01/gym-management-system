@@ -1,7 +1,7 @@
 export {
-  DashboardLayout,
-  type DashboardLayoutProps,
-} from './DashboardLayout'
+  DashboardGrid,
+  type DashboardGridProps,
+} from './DashboardGrid'
 
 export {
   SplitPane,

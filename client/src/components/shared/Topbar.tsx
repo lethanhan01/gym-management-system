@@ -17,7 +17,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui'
 import NotificationBell from '@/components/shared/NotificationBell'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export default function Topbar({ className }: { className?: string } = {}) {
   const user = useAuthStore((state) => state.user)

@@ -301,18 +301,28 @@ Một lỗi kỹ thuật cực kỳ phổ biến trong các đội ngũ đa nề
 
 ## 6. TẦNG 2: RoGym Implementation Profile — Bản Đồ Thư Mục `client/src/`
 
-Dưới đây là bản đồ chi tiết 12 thư mục chức năng hiện hữu trong `client/src/` được chuẩn hóa theo mô hình Modular Monolith:
+Dưới đây là bản đồ chi tiết 14 thư mục chức năng hiện hữu trong `client/src/` được chuẩn hóa theo mô hình Modular Monolith:
 
 ```
 client/src/
 ├── @types/          ← Định nghĩa TypeScript toàn cục (vite-env, global declarations)
 ├── assets/          ← Tài nguyên tĩnh nhúng mã nguồn (SVG logos, minh họa)
 ├── components/      ← Thư viện UI tái sử dụng toàn hệ thống
-│   ├── ui/          ← [LEAF NODES] Primitive Components (Button, Form, Card, Input...)
-│   └── shared/      ← [COMPOSITES] Shared Composites & Shells (Sidebar, Header, Modal)
+│   ├── ui/          ← [LEAF NODES] Primitive Components gom nhóm theo 8 danh mục chức năng
+│   │   ├── layout/       ← Bố cục cơ bản (Box, Flex, Grid, Container, Separator, PageUI)
+│   │   ├── actions/      ← Tương tác hành động (Button, BackButton, SubmitButton)
+│   │   ├── forms/        ← Biểu mẫu nhập liệu (Input, Select, Form, Switch, Checkbox...)
+│   │   ├── data-display/ ← Trình diễn dữ liệu (Card, Badge, Table, Avatar, Image...)
+│   │   ├── feedback/     ← Phản hồi trạng thái (Alert, ProgressBar, Skeleton, EmptyState)
+│   │   ├── overlay/      ← Lớp phủ ngữ cảnh (Modal, ConfirmDialog, Sheet, Popover, Tooltip...)
+│   │   ├── navigation/   ← Điều hướng (Breadcrumb, Pagination, Stepper, Tabs...)
+│   │   └── typography/   ← Kiểu chữ & biểu tượng (Heading, Text, Icon, LineIcon...)
+│   ├── shared/      ← [COMPOSITES] Shared Composites & Shells (Sidebar, Header, Modal)
+│   └── layouts/     ← Component layout phụ trợ (DashboardGrid, SplitPane, AnalyticsPanel)
+├── config/          ← Cấu hình môi trường (env.ts), hằng số hệ thống (constants.ts)
 ├── hooks/           ← Generic Utilities Hooks dùng chung (useDebounce, useMediaQuery)
 ├── layouts/         ← Master Layout Shells (AuthLayout, DashboardLayout, MemberLayout)
-├── lib/             ← Cấu hình & wrapper thư viện thứ ba (axios, queryClient, query-keys)
+├── lib/             ← Cấu hình & wrapper SDK/thư viện thứ ba (axios, queryClient, query-keys)
 ├── locales/         ← Tệp từ điển đa ngôn ngữ i18n (vi, en, ja)
 ├── pages/           ← Màn hình nghiệp vụ tổ chức theo vai trò người dùng
 │   ├── admin/       ← Phân hệ Quản trị viên
@@ -323,8 +333,10 @@ client/src/
 ├── services/        ← Tầng giao tiếp HTTP API tách biệt (package.service, auth.service)
 ├── stores/          ← Tầng Global Client State bằng Zustand (authStore, subscriptionStore)
 ├── styles/          ← CSS Tokens, Reset, Utilities & Stylesheets 100% HEX
-└── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
+├── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
+└── utils/           ← Hàm tiện ích thuần túy dùng chung (cn, date, currency, formatters...)
 ```
+
 
 ---
 

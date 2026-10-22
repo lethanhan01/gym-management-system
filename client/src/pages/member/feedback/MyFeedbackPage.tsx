@@ -33,7 +33,7 @@ import {
   VStack,
   type BadgeTone,
 } from '@/components/ui'
-import { formatDateTime } from '@/lib/date'
+import { formatDateTime } from '@/utils/date'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import { useAuthStore } from '@/stores/authStore'
 import { localizeTag } from './feedback-i18n'

@@ -11,8 +11,8 @@ import {
 } from '@/components/ui'
 import type { Payment } from '@/services/payment.service'
 import { getPaymentMethodLabel } from '@/components/payment/payment-method-data'
-import { formatVnd } from '@/lib/currency'
-import { formatDate } from '@/lib/date'
+import { formatVnd } from '@/utils/currency'
+import { formatDate } from '@/utils/date'
 
 export interface ActiveSubPaymentPreviewProps {
   payments: Payment[]

@@ -11,7 +11,7 @@ import {
   Text,
   VStack,
 } from '@/components/ui'
-import { formatTime } from '@/lib/date'
+import { formatTime } from '@/utils/date'
 import type { ScanState } from './checkInHelpers'
 
 export interface CheckInViewfinderProps {

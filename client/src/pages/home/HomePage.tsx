@@ -24,7 +24,7 @@ import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { Button, ButtonLink, ButtonAnchor, Badge, Image } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 type TrainingCardProps = {
   img: string

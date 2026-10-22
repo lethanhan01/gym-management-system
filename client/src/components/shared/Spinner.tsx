@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 // Vòng tròn xoay dùng chung cho mọi trạng thái lazy-load / loading.
 export function Spinner({ size = 24, className }: Readonly<{ size?: number; className?: string }>) {

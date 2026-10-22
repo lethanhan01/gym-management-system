@@ -120,7 +120,7 @@ flowchart TD
 
 <a id="ops-001"></a>
 #### `OPS-001`: Xác Thực Biến Môi Trường Chặt Chẽ Với Zod (Fail-Fast Env Schema)
-* **Yêu cầu kỹ thuật:** Toàn bộ biến môi trường của ứng dụng Frontend (tiền tố `VITE_`) phải được định nghĩa tường minh trong một schema Zod tại tệp `src/env.ts`.
+* **Yêu cầu kỹ thuật:** Toàn bộ biến môi trường của ứng dụng Frontend (tiền tố `VITE_`) phải được định nghĩa tường minh trong một schema Zod tại tệp `src/config/env.ts`.
 * **Cơ chế Fail-Fast:** Khi chạy lệnh biên dịch `npm run build` hoặc khởi động `npm run dev`, nếu thiếu bất kỳ biến môi trường bắt buộc nào (ví dụ: `VITE_API_URL` chưa khai báo), schema Zod sẽ ném ra ngoại lệ có định dạng rõ ràng và tiến trình phải dừng lại ngay lập tức (Exit Code khác 0). Không cho phép ứng dụng khởi động trong trạng thái cấu hình không hoàn chỉnh.
 
 <a id="ops-002"></a>
@@ -173,7 +173,7 @@ flowchart TD
 #### `OPS-009`: Tách Biệt Cấu Hình Thời Gian Chạy (Hybrid 12-Factor Runtime Config)
 * **Yêu cầu kỹ thuật:** Để hiện thực hóa mục tiêu *Build một lần, chạy cho mọi môi trường*, ứng dụng hỗ trợ cơ chế nạp biến môi trường hỗn hợp (Hybrid):
   1. Khi chạy cục bộ (Local Dev): Tự động nạp từ `import.meta.env` thông qua Vite dev server.
-  2. Khi chạy trong Docker Container (Production / Staging): Trước khi khởi động Nginx, một shell script `docker-entrypoint.sh` sẽ đọc các biến môi trường của container (như `API_URL`, `WS_URL`), sinh ra tệp tĩnh `runtime-config.js` chứa đối tượng toàn cục `window.__RUNTIME_CONFIG__`. Module `src/env.ts` sẽ ưu tiên đọc từ đối tượng này trước khi fallback về các giá trị biên dịch mặc định.
+  2. Khi chạy trong Docker Container (Production / Staging): Trước khi khởi động Nginx, một shell script `docker-entrypoint.sh` sẽ đọc các biến môi trường của container (như `API_URL`, `WS_URL`), sinh ra tệp tĩnh `runtime-config.js` chứa đối tượng toàn cục `window.__RUNTIME_CONFIG__`. Module `src/config/env.ts` sẽ ưu tiên đọc từ đối tượng này trước khi fallback về các giá trị biên dịch mặc định.
 
 <a id="ops-010"></a>
 #### `OPS-010`: Chốt Chặn Kiểm Toán Phụ Thuộc & Bundle Size CI
@@ -189,7 +189,7 @@ flowchart TD
 
 | Lĩnh vực | ❌ Anti-pattern Điển Hình (Don't) | ✅ Chuẩn Mực Doanh Nghiệp (Do) | Hậu Quả & Tác Động Kỹ Thuật |
 | :--- | :--- | :--- | :--- |
-| **Quản Lý Biến Môi Trường** | Gọi `import.meta.env.VITE_XYZ` trực tiếp khắp nơi trong code | Khai báo schema Zod tập trung trong `src/env.ts` và export đối tượng `env` | Gọi trực tiếp dễ bị sai chính tả (typo), app không báo lỗi lúc build mà sập ngầm lúc người dùng click. |
+| **Quản Lý Biến Môi Trường** | Gọi `import.meta.env.VITE_XYZ` trực tiếp khắp nơi trong code | Khai báo schema Zod tập trung trong `src/config/env.ts` và export đối tượng `env` | Gọi trực tiếp dễ bị sai chính tả (typo), app không báo lỗi lúc build mà sập ngầm lúc người dùng click. |
 | **Đóng Gói Ứng Dụng** | Dùng chung Docker image chứa cả Node, TypeScript compiler, devDeps để chạy web | Docker Multi-stage: Stage 1 build Node, Stage 2 chỉ dùng Nginx Alpine thuần túy | Kích thước container lên tới $1.2\text{GB}$, thời gian kéo image deploy chậm, tiềm ẩn nguy cơ bảo mật từ dev tools thừa. |
 | **Cấu Hình Cache HTML** | Đặt `Cache-Control: public, max-age=86400` cho cả trang chủ `index.html` | Đặt `no-cache, no-store, must-revalidate` cho `index.html` | Khách hàng tiếp tục chạy code cũ trong 24 giờ sau khi phát hành phiên bản mới, gây xung đột API và lỗi giao diện. |
 | **Điều Hướng SPA** | Để mặc định Nginx không có `try_files` khiến router client bị lỗi | Cấu hình `try_files $uri $uri/ /index.html;` trong khối `location /` | Người dùng chia sẻ đường dẫn chi tiết hoặc bấm F5 tải lại trang bị màn hình trắng xóa kèm lỗi HTTP 404 Not Found. |
@@ -202,7 +202,7 @@ flowchart TD
 
 Dưới đây là 4 khối mã nguồn mẫu độc lập, hoàn chỉnh, tuân thủ nghiêm ngặt các quy chuẩn `OPS-001` đến `OPS-010`.
 
-#### Khối Mã 1: Module Xác Thực Biến Môi Trường Chặt Chẽ (`src/env.ts`)
+#### Khối Mã 1: Module Xác Thực Biến Môi Trường Chặt Chẽ (`src/config/env.ts`)
 
 ```typescript
 /**
@@ -513,7 +513,7 @@ Phần này phân tích trực tiếp hiện trạng cơ sở hạ tầng phát 
 #### 1. Đánh Giá Hiện Trạng Các Tệp Tin Cấu Hình RoGym:
 * [`client/.env.example`](../.env.example):
   * **Điểm sáng:** Đã tài liệu hóa rõ ràng các biến `VITE_API_URL`, `API_PROXY_TARGET`, `VITE_WS_URL`, `VITE_LIFF_ID`.
-  * **Khoảng trống (Gap):** Dự án hiện chưa có tệp `src/env.ts` để thực hiện xác thực Zod lúc biên dịch. Các biến đang được gọi trực tiếp bằng `import.meta.env.*` rải rác trong `src/services/api.ts` và `src/lib/liff.ts`.
+  * **Khoảng trống (Gap):** Dự án hiện chưa có tệp `src/config/env.ts` để thực hiện xác thực Zod lúc biên dịch. Các biến đang được gọi trực tiếp bằng `import.meta.env.*` rải rác trong `src/services/api.ts` và `src/lib/liff.ts`.
 * [`client/vercel.json`](../vercel.json):
   * **Điểm sáng:** Đã thiết lập xuất sắc cấu hình `rewrites` cho SPA (`"source": "/(.*)", "destination": "/index.html"`). Đã phân tách quy chuẩn cache cho `/assets/(.*)` (`max-age=31536000, immutable`) và hình ảnh (`stale-while-revalidate`).
   * **Khoảng trống (Gap):** Mới chỉ hỗ trợ nền tảng Vercel Edge Serverless. Dự án chưa có tệp `Dockerfile` và `nginx.conf` tiêu chuẩn để triển khai trên các hạ tầng tự quản (On-Premise, VPS Docker, Kubernetes) của các chuỗi phòng tập lớn.
@@ -527,7 +527,7 @@ Phần này phân tích trực tiếp hiện trạng cơ sở hạ tầng phát 
 
 | Quy Chuẩn Kỹ Thuật | Trạng Thái RoGym | Điểm Đánh Giá | Chi Tiết Khoảng Trống (Gap) & Hướng Dẫn Refactor |
 | :--- | :---: | :---: | :--- |
-| **`OPS-001` (Zod Env Schema)** | **CHƯA CÓ** | `40%` | Đang đọc trực tiếp `import.meta.env`. Cần tạo tệp `src/env.ts` bọc Zod schema theo mẫu Khối Mã 1. |
+| **`OPS-001` (Zod Env Schema)** | **CHƯA CÓ** | `40%` | Đang đọc trực tiếp `import.meta.env`. Cần tạo tệp `src/config/env.ts` bọc Zod schema theo mẫu Khối Mã 1. |
 | **`OPS-002` (Docker Multi-Stage)** | **CẦN BỔ SUNG** | `50%` | Đã có hướng dẫn Vercel nhưng chưa có Dockerfile chuẩn cho client. Cần áp dụng Khối Mã 2. |
 | **`OPS-003` (Nginx Fallback & Gzip)** | **ĐẠT (Vercel)** | `85%` | `vercel.json` đã có rewrite SPA. Cần tệp `nginx.conf` tương đương cho hạ tầng Docker tự quản. |
 | **`OPS-004` (Cache-Busting Matrix)** | **ĐẠT XUẤT SẮC** | `95%` | Cấu hình cache-control trong `vercel.json` tuân thủ hoàn hảo quy chuẩn 1 năm cho assets. |
@@ -581,7 +581,7 @@ Nhằm đảm bảo tính thực tiễn và không làm ách tắc luồng phát
 ### Checklist 10 Tiêu Chí Nghiệm Thu DevOps Frontend:
 
 
-- [ ] **1. `OPS-001` (Zod Schema Validation):** 100% biến môi trường mới đã được định nghĩa trong schema Zod tại `src/env.ts` và có giá trị dự phòng hợp lệ.
+- [ ] **1. `OPS-001` (Zod Schema Validation):** 100% biến môi trường mới đã được định nghĩa trong schema Zod tại `src/config/env.ts` và có giá trị dự phòng hợp lệ.
 - [ ] **2. `OPS-002` (Docker Multi-Stage Isolation):** Bản đóng gói Dockerfile tách riêng 2 tầng rõ rệt; không để lọt `node_modules` hay mã nguồn TypeScript vào image cuối cùng.
 - [ ] **3. `OPS-003` (SPA Routing Fallback):** Thử nghiệm tải lại trang ở đường dẫn sâu trên máy chủ Web/Nginx không bị lỗi HTTP 404 Not Found.
 - [ ] **4. `OPS-004` (Cache-Busting Header Separation):** Tệp `index.html` được cấu hình `no-cache, no-store`. Toàn bộ tệp trong thư mục `/assets/` được gắn mã hash và lưu đệm 1 năm (`immutable`).

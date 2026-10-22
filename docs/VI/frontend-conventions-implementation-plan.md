@@ -43,7 +43,7 @@ Qua phiên phỏng vấn kỹ thuật chuyên sâu (`/grill-me`), 4 điểm bấ
    - **Quy tắc cấm Nonsemantic HTML (`<div>`, `<span>`, `<b>`, `<i>`, `<u>`)**: Bị nghiêm cấm trên toàn bộ các component cấp cao và trang. Thay thế 100% bằng thẻ HTML5 semantic (`<header>`, `<main>`, `<nav>`, `<aside>`, `<section>`, `<article>`, `<footer>`, `<figure>`, `<p>`, `<h1-h6>`, `<ul>`, `<ol>`, `<li>`...) hoặc UI primitives (`Card`, `Page`, `Badge`, `Separator`).
    - **Cơ chế Ngoại lệ Bắt buộc**: Chỉ được phép dùng `<div>` hoặc `<span>` khi gặp rào cản kỹ thuật bắt buộc từ thư viện thứ ba (Recharts container, Radix portal slot) hoặc layout flex/grid đa trục không có thẻ ngữ nghĩa tương đương; **ĐỒNG THỜI BẮT BUỘC** phải có comment định dạng: `{/* exception-nonsemantic: [lý do kỹ thuật cụ thể] */}` ngay cạnh hoặc ngay trên thẻ.
 2. **Bổ sung Primitive Component `Form.tsx` vào Codebase**:
-   - Hiện tại `@/components/ui` chỉ có `FormField` và `SubmitButton`, thiếu component bao bọc thẻ `<form>`. Kế hoạch bổ sung việc tạo mới [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) (bọc `<form>` native, chuyển tiếp `ref`, xử lý `onSubmit`, tích hợp ARIA attributes và `noValidate`) để các page có primitive chuẩn mực thay thế hoàn toàn thẻ `<form>` raw.
+   - Hiện tại `@/components/ui` chỉ có `FormField` và `SubmitButton`, thiếu component bao bọc thẻ `<form>`. Kế hoạch bổ sung việc tạo mới [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/forms/Form.tsx) (bọc `<form>` native, chuyển tiếp `ref`, xử lý `onSubmit`, tích hợp ARIA attributes và `noValidate`) để các page có primitive chuẩn mực thay thế hoàn toàn thẻ `<form>` raw.
 3. **Chuẩn hóa 100% Định nghĩa Màu sắc trong CSS sang Mã HEX**:
    - **Quy tắc tuyệt đối**: Toàn bộ thuộc tính màu sắc (color, background, border, shadow, gradient stops) trong TẤT CẢ các file CSS tại `client/src/styles/` bắt buộc phải sử dụng mã HEX.
    - **Định dạng cho phép**: 6-digit HEX (`#06c384`) cho màu đặc, và 8-digit HEX (`#42e09e66`, `#ffffff12`) cho màu có độ trong suốt (alpha channel). Cho phép từ khóa `transparent` và `currentColor`.
@@ -56,7 +56,7 @@ Qua phiên phỏng vấn kỹ thuật chuyên sâu (`/grill-me`), 4 điểm bấ
 ### 1.3. Phạm vi triển khai toàn diện (Scope Boundary)
 > [!IMPORTANT]
 > - **Batch 1 (Mã nguồn nền tảng - Production Code Foundation)**:
->   - Tạo mới primitive component [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) và re-export tại `client/src/components/ui/index.ts`.
+>   - Tạo mới primitive component [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/forms/Form.tsx) và re-export tại `client/src/components/ui/index.ts`.
 >   - Refactor toàn bộ các file CSS tại `client/src/styles/` sang 100% mã HEX (loại bỏ toàn bộ `rgba` và `color-mix`).
 > - **Batch 2 (Tài liệu cốt lõi & 16 Tiêu chuẩn Doanh nghiệp)**:
 >   - Master Portal [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) và [`client/docs/README.md`](../../client/docs/README.md).
@@ -236,7 +236,7 @@ Thiết lập đầy đủ nền tảng mã nguồn phục vụ quy chuẩn: Cun
     - Thay thế bằng các mã token 8-digit HEX cụ thể (ví dụ `#42e09e57` thay cho `color-mix(in srgb, ... 34%)`).
 
 #### 3. 📦 Sản phẩm đầu ra Batch 1
-- [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) (File mới, ~50 dòng).
+- [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/forms/Form.tsx) (File mới, ~50 dòng).
 - [`client/src/components/ui/index.ts`](../../client/src/components/ui/index.ts) (Cập nhật export `Form`).
 - Toàn bộ các file CSS tại `client/src/styles/` (Chuẩn hóa 100% mã HEX).
 
@@ -577,7 +577,7 @@ export function MemberRegisterForm({ onSuccess }: { onSuccess: () => void }) {
 
 | STT | Trạng thái | Đường dẫn File (Tương đối) | Loại sản phẩm | Batch | Mô tả sản phẩm |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| **1** | **[NEW]** | [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/Form.tsx) | Mã nguồn UI | **Batch 1** | Primitive Form bọc `<form>`, chuyển tiếp ref, a11y, noValidate |
+| **1** | **[NEW]** | [`client/src/components/ui/Form.tsx`](../../client/src/components/ui/forms/Form.tsx) | Mã nguồn UI | **Batch 1** | Primitive Form bọc `<form>`, chuyển tiếp ref, a11y, noValidate |
 | **2** | **[MODIFY]** | [`client/src/components/ui/index.ts`](../../client/src/components/ui/index.ts) | Mã nguồn UI | **Batch 1** | Re-export primitive `Form` và `type FormProps` |
 | **3** | **[MODIFY]** | [`client/src/styles/*.css`](../../client/src/styles/) (Toàn bộ) | Stylesheet | **Batch 1** | Chuẩn hóa 100% thuộc tính màu sắc sang mã HEX (6-digit & 8-digit) |
 | **4** | **[NEW]** | [`client/FRONTEND_CONVENTIONS.md`](../../client/FRONTEND_CONVENTIONS.md) | Master Portal | **Batch 2** | Cổng vào chính, Tháp Ngữ Nghĩa & Ma trận 16 Tiêu chuẩn |

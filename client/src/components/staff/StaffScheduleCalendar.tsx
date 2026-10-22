@@ -6,8 +6,8 @@ import {
   STAFF_SCHEDULE_SHIFTS,
   type StaffScheduleCalendarEntry,
   type StaffScheduleShift,
-} from '@/lib/staff-schedule-calendar'
-import { cn } from '@/lib/utils'
+} from '@/utils/staff-schedule-calendar'
+import { cn } from '@/utils/cn'
 
 function isToday(year: number, month: number, day: number): boolean {
   const now = new Date()

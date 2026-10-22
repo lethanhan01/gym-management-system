@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ButtonLink } from '@/components/ui/Button'
+import { ButtonLink } from '@/components/ui'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -16,7 +16,7 @@ import {
   Textarea,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
-import { todayInput } from '@/lib/date'
+import { todayInput } from '@/utils/date'
 import { memberService, type TrainerStudentDetail } from '@/services/member.service'
 import { toast } from '@/lib/toast'
 

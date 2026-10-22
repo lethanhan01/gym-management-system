@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
-import { hasActiveSubscription } from '@/lib/subscription'
+import { hasActiveSubscription } from '@/utils/subscription'
 import { queryKeys } from '@/lib/query-keys'
 
 const POLL_INTERVAL_MS = 60_000

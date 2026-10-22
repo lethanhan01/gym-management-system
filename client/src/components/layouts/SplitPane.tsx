@@ -1,8 +1,8 @@
 // rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Enterprise layout master-detail container]
 import type { HTMLAttributes, ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/Button'
+import { cn } from '@/utils/cn'
+import { Button } from '@/components/ui'
 
 export interface SplitPaneProps extends HTMLAttributes<HTMLDivElement> {
   masterList: ReactNode

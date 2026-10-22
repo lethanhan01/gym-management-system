@@ -10,7 +10,7 @@ import { trainingSessionService, type TrainingSession } from '@/services/trainin
 import { memberService, type MemberProgress, type MemberProfile } from '@/services/member.service'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import api from '@/services/api'
-import { hasActiveSubscription, isSubscriptionActive } from '@/lib/subscription'
+import { hasActiveSubscription, isSubscriptionActive } from '@/utils/subscription'
 import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import { todayYYYYMM } from './dashboard-utils'

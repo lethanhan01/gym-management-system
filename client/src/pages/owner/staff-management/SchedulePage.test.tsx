@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import i18n from '@/lib/i18n'
 import OwnerSchedulePage from './SchedulePage'
 import { staffService, type ScheduleWithStaff, type StaffProfile } from '@/services/staff.service'
-import { toScheduleISODate, getScheduleMonthRange } from '@/lib/staff-schedule-calendar'
+import { toScheduleISODate, getScheduleMonthRange } from '@/utils/staff-schedule-calendar'
 import { toast } from '@/lib/toast'
 
 vi.mock('@/services/staff.service', () => ({

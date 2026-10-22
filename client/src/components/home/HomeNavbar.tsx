@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, ButtonLink, Image, LanguageSwitcher, ThemeToggle } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
 export default function HomeNavbar() {

@@ -9,7 +9,7 @@ import {
   getScheduleMonthRange,
   STAFF_SCHEDULE_SHIFTS,
   type StaffScheduleShift,
-} from '@/lib/staff-schedule-calendar'
+} from '@/utils/staff-schedule-calendar'
 import { getApiError } from '@/lib/api-error'
 
 export default function OwnerSchedulePage() {

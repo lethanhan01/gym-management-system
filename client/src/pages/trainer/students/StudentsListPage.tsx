@@ -4,7 +4,7 @@ import { TrendingUp, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import type { TrainerStudentSummary } from '@/services/member.service'
 import {
   Page,

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Check, Dumbbell, Loader2 } from 'lucide-react'
 import workoutService, { type Exercise } from '@/services/workout.service'
 import { useExerciseMetadataQuery } from '@/hooks/queries/useExerciseMetadataQuery'
-import { SearchToolbar } from '@/components/ui/SearchToolbar'
+import { SearchToolbar } from '@/components/ui'
 import { ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { Button, Image } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export interface ExerciseSearchPickerProps {
   selectedExerciseId?: string | null

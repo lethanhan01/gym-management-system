@@ -11,7 +11,7 @@ import {
   PageSkeleton,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 

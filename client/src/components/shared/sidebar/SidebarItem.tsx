@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui'
 import type { NavItem } from './sidebar.types'
 
 function isGroupActive(item: NavItem, pathname: string): boolean {

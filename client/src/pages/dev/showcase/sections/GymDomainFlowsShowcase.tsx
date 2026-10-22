@@ -44,7 +44,7 @@ import {
   SHOWCASE_WEIGHT_DATA,
 } from '../mock-data/showcaseData'
 import type { Exercise } from '@/services/workout.service'
-import { formatVnd } from '@/lib/currency'
+import { formatVnd } from '@/utils/currency'
 import { toast } from '@/lib/toast'
 
 const CHART_RANGE_LABELS: Record<'3m' | '6m' | '1y', string> = {

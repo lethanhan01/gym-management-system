@@ -40,7 +40,7 @@ import workoutService, {
 } from '@/services/workout.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 // ── Active plan card (assignments) ────────────────────────────────────────────
 

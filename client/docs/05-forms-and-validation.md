@@ -57,7 +57,7 @@ flowchart TD
 
 > [!IMPORTANT]
 > **Quy định ranh giới Primitive Boundary đối với Thẻ Form**:  
-> Thẻ `<form>` native **BỊ CẤM TUYỆT ĐỐI** trên toàn bộ các file tại `src/pages/` và các component cấp cao ngoài `src/components/ui/`. Bắt buộc 100% phải sử dụng primitive component [`Form.tsx`](../src/components/ui/Form.tsx) import từ `@/components/ui`.
+> Thẻ `<form>` native **BỊ CẤM TUYỆT ĐỐI** trên toàn bộ các file tại `src/pages/` và các component cấp cao ngoài `src/components/ui/`. Bắt buộc 100% phải sử dụng primitive component [`Form.tsx`](../src/components/ui/forms/Form.tsx) import từ `@/components/ui`.
 
 ---
 
@@ -79,7 +79,7 @@ flowchart TD
 ```
 
 ### 2.1. Primitive `Form.tsx` (Wrapper Thẻ Form Chuẩn Mực)
-Nằm tại [`client/src/components/ui/Form.tsx`](../src/components/ui/Form.tsx), component này đóng gói các hành vi an toàn cốt lõi:
+Nằm tại [`client/src/components/ui/Form.tsx`](../src/components/ui/forms/Form.tsx), component này đóng gói các hành vi an toàn cốt lõi:
 
 1. **`noValidate={true}` (Mặc định)**: Ngăn chặn tooltip bong bóng xấu xí và không nhất quán giữa các trình duyệt web, nhường toàn quyền hiển thị thông báo lỗi cho giao diện RoGym Design System.
 2. **`preventEnterSubmit?: boolean`**:
@@ -89,7 +89,7 @@ Nằm tại [`client/src/components/ui/Form.tsx`](../src/components/ui/Form.tsx)
 4. **`forwardRef<HTMLFormElement, FormProps>`**: Chuyển tiếp ref hoàn chỉnh để các hook bên ngoài có thể reset hoặc đo kích thước DOM form khi cần.
 
 ### 2.2. Primitive `FormField.tsx` (Context-Driven Field Wrapper)
-Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/FormField.tsx), component này chịu trách nhiệm đóng gói toàn diện quy chuẩn tiếp cận biểu mẫu (`SEM-A11Y-003`):
+Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/forms/FormField.tsx), component này chịu trách nhiệm đóng gói toàn diện quy chuẩn tiếp cận biểu mẫu (`SEM-A11Y-003`):
 
 1. **Tự động liên kết trợ năng qua `FormFieldContext` (`SEM-A11Y-003`)**:
    - Sử dụng `useId()` sinh định danh duy nhất (hoặc nhận `customId`/`htmlFor`).
@@ -108,7 +108,7 @@ Nằm tại [`client/src/components/ui/FormField.tsx`](../src/components/ui/Form
    - Render thông báo lỗi với `role="alert"` và hiệu ứng chuyển cảnh mượt mà `animate-in fade-in`.
 
 ### 2.3. Primitive `SubmitButton.tsx` (Nút Submit Chống Double-Click)
-Nằm tại [`client/src/components/ui/SubmitButton.tsx`](../src/components/ui/SubmitButton.tsx):
+Nằm tại [`client/src/components/ui/SubmitButton.tsx`](../src/components/ui/actions/SubmitButton.tsx):
 - Tự động kích hoạt hiệu ứng xoay (loading spinner) khi prop `loading={true}`.
 - Tự động gán `disabled={disabled || loading}` để vô hiệu hóa hoàn toàn tương tác click của người dùng trong lúc API đang xử lý, triệt tiêu 100% rủi ro tạo bản ghi trùng lặp (duplicate transactions).
 - Áp dụng token trạng thái semantic focus-ring và min touch target $44 \times 44\text{px}$ (`SEM-A11Y-009`).

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import {
   Alert,
   Box,
@@ -48,7 +48,7 @@ import {
   type FeedbackSessionOption,
 } from '@/services/feedback.service'
 import { useAuthStore } from '@/stores/authStore'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { localizeTag } from './feedback-i18n'
 
 type FeedbackTarget = 'staff' | 'facility'

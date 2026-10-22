@@ -4,7 +4,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { ArrowLeft, Save, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import {
   type StaffPosition,

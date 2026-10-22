@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui'
 import {
   Modal,
   Page,
@@ -19,7 +19,7 @@ import {
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import {
   memberService,
   type MemberProgress,

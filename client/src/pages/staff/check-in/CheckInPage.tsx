@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { QRCodeCanvas } from 'qrcode.react'
 import { CheckCircle2, LogIn, QrCode, RefreshCcw } from 'lucide-react'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
-import { formatDate, formatTime, todayInput, startOfLocalDayIso, endOfLocalDayIso } from '@/lib/date'
+import { formatDate, formatTime, todayInput, startOfLocalDayIso, endOfLocalDayIso } from '@/utils/date'
 import { attendanceService, type AttendanceLog, type QrTokenResponse } from '@/services/attendance.service'
 import {
   Button,

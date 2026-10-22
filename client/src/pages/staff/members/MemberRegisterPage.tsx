@@ -19,7 +19,7 @@ import {
   Form,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
 

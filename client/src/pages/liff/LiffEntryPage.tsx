@@ -6,8 +6,8 @@ import { authService } from '@/services/auth.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { getApiError } from '@/lib/api-error'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { LanguageSwitcher } from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui'
 import { extractLiffRedirectPath, getCleanLiffRedirectUri, storeLiffRedirectPath, consumeLiffRedirectPath } from './liff-redirect'
 
 type LiffInstance = Awaited<ReturnType<typeof initLiff>>

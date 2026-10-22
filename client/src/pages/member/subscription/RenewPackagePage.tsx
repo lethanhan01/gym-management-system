@@ -16,7 +16,7 @@ import {
   Text,
   VStack,
 } from '@/components/ui'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 
 function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * 86_400_000)

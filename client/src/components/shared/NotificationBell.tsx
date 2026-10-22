@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Bell } from 'lucide-react'
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui'
 import { translateNotification } from '@/lib/notification-i18n'
 import type { NotificationItem } from '@/services/notification.service'
 import { useAuthStore } from '@/stores/authStore'
@@ -22,7 +22,7 @@ import {
   markAllNotificationsAsRead,
 } from './notification/notification-api'
 import { NotificationBellPanel } from './notification/NotificationBellPanel'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 const POLL_INTERVAL_MS = 20_000
 const TOAST_COOLDOWN_MS = 4_000

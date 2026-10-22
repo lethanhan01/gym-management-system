@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { create } from 'zustand'
-import { hasActiveSubscription } from '@/lib/subscription'
-import { InvalidSubscriptionResponseError } from '@/lib/subscriptionResponse'
+import { hasActiveSubscription } from '@/utils/subscription'
+import { InvalidSubscriptionResponseError } from '@/utils/subscriptionResponse'
 import subscriptionService, { type Subscription } from '@/services/subscription.service'
 
 export type SubscriptionCheckStatus = 'idle' | 'loading' | 'success' | 'error'

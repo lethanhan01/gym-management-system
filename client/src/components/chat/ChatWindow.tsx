@@ -13,21 +13,21 @@ import {
 } from 'lucide-react'
 import { format, isToday, isYesterday, isValid, parseISO } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
-import { Avatar } from '@/components/ui/Avatar'
-import { Button } from '@/components/ui/Button'
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { Avatar } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { ConfirmDialog } from '@/components/ui'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from '@/components/ui/DropdownMenu'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { Image } from '@/components/ui/Image'
+} from '@/components/ui'
+import { EmptyState } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
+import { Image } from '@/components/ui'
 import { ChatImageModal } from './ChatImageModal'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import type { ChatMessage, ConversationSummary } from '@/@types/chat'
 
 export interface ChatWindowProps {

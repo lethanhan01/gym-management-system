@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { AlertTriangle, Eye, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import {
   facilityService,
   type Equipment,
@@ -26,7 +26,7 @@ import {
   type ColumnDef,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export default function EquipmentPage() {
   const { t } = useTranslation('staff')

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError, isApiConflict } from '@/lib/api-error'
-import { formatVnd } from '@/lib/currency'
+import { formatVnd } from '@/utils/currency'
 import packageService, {
   type Package,
   type CreatePackageDto,

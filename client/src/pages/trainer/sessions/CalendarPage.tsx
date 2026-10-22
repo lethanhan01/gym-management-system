@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { CalendarPlus, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
@@ -32,7 +32,7 @@ import {
   startOfLocalDayIso,
   toDateInput,
   todayInput,
-} from '@/lib/date'
+} from '@/utils/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import type { TrainingSession } from '@/services/training-session.service'
 

@@ -1,7 +1,7 @@
 import api from './api'
-import { parseSubscriptionListResponse } from '@/lib/subscriptionResponse'
+import { parseSubscriptionListResponse } from '@/utils/subscriptionResponse'
 
-export { InvalidSubscriptionResponseError } from '@/lib/subscriptionResponse'
+export { InvalidSubscriptionResponseError } from '@/utils/subscriptionResponse'
 
 export interface SubscriptionRequestOptions {
   timeout?: number

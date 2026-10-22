@@ -4,7 +4,7 @@ import { Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
-import { Form } from "@/components/ui/Form";
+import { Form } from '@/components/ui';
 import { AuthShell, BtnPrimary, ErrorMsg } from "./_authui";
 import { OtpInput, OTP_LENGTH, ResendOtpButton } from "./OtpInput";
 

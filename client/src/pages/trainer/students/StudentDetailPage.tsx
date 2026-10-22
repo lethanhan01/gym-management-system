@@ -1,7 +1,7 @@
 import { FormEvent, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui'
 import { ArrowLeft, CalendarPlus, ClipboardList, MessageSquare, Plus, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -31,7 +31,7 @@ import {
   Textarea,
 } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
-import { formatDate, formatDateTime, todayInput } from '@/lib/date'
+import { formatDate, formatDateTime, todayInput } from '@/utils/date'
 import {
   memberService,
   type MemberProgress,

@@ -74,16 +74,16 @@ graph TD
 ### 1.1 Nguyên Tắc Vàng về Tái Sử Dụng Nội Bộ Tối Đa (Internal Maximum Reusability)
 
 1. **Tuyệt đối không tái phát minh bánh xe (Never Re-invent Primitives):**  
-   - Bất kỳ thành phần nào trong `shared/` (như [`Topbar`](shared/Topbar.tsx), [`Sidebar`](shared/Sidebar.tsx), [`NotificationBell`](shared/NotificationBell.tsx)) khi cần hiển thị nút bấm, avatar, huy hiệu số, menu thả nổi hay popover **BẮT BUỘC PHẢI TÁI SỬ DỤNG** các component từ `ui/` ([`Button`](ui/Button.tsx), [`Avatar`](ui/Avatar.tsx), [`Badge`](ui/Badge.tsx), [`DropdownMenu`](ui/DropdownMenu.tsx), [`Popover`](ui/Popover.tsx)).
+   - Bất kỳ thành phần nào trong `shared/` (như [`Topbar`](shared/Topbar.tsx), [`Sidebar`](shared/Sidebar.tsx), [`NotificationBell`](shared/NotificationBell.tsx)) khi cần hiển thị nút bấm, avatar, huy hiệu số, menu thả nổi hay popover **BẮT BUỘC PHẢI TÁI SỬ DỤNG** các component từ `ui/` ([`Button`](ui/actions/Button.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Badge`](ui/data-display/Badge.tsx), [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Popover`](ui/overlay/Popover.tsx)).
    - Tuyệt đối cấm viết lại thẻ HTML trần (`<button>`, `<span>`, `<div>`) hay tự viết các sự kiện click-outside thủ công trong `shared/`.
 
 2. **Tái sử dụng nội bộ ngay trong chính `ui/` (Molecular Composition):**  
    - Các UI Primitives phức hợp cấp cao (Molecular Primitives) được khuyến khích mạnh mẽ tái sử dụng các primitives nguyên tử anh em:
-     - [`SearchToolbar`](ui/SearchToolbar.tsx) tái sử dụng [`SearchInput`](ui/SearchInput.tsx) và [`Button`](ui/Button.tsx).
-     - [`FilterBar`](ui/FilterBar.tsx) tái sử dụng [`Chip`](ui/Chip.tsx) và [`Button`](ui/Button.tsx).
-     - [`ConfirmDialog`](ui/ConfirmDialog.tsx) tái sử dụng [`Modal`](ui/Modal.tsx) và [`Button`](ui/Button.tsx).
-     - [`ResponsiveTable`](ui/ResponsiveTable.tsx) tái sử dụng [`Table`](ui/Table.tsx) và [`Card`](ui/Card.tsx).
-     - [`ThemeSegmentedControl`](ui/ThemeSegmentedControl.tsx) tái sử dụng icon primitives và token variables.
+     - [`SearchToolbar`](ui/forms/SearchToolbar.tsx) tái sử dụng [`SearchInput`](ui/forms/SearchInput.tsx) và [`Button`](ui/actions/Button.tsx).
+     - [`FilterBar`](ui/forms/FilterBar.tsx) tái sử dụng [`Chip`](ui/data-display/Chip.tsx) và [`Button`](ui/actions/Button.tsx).
+     - [`ConfirmDialog`](ui/overlay/ConfirmDialog.tsx) tái sử dụng [`Modal`](ui/overlay/Modal.tsx) và [`Button`](ui/actions/Button.tsx).
+     - [`ResponsiveTable`](ui/data-display/ResponsiveTable.tsx) tái sử dụng [`Table`](ui/data-display/Table.tsx) và [`Card`](ui/data-display/Card.tsx).
+     - [`ThemeSegmentedControl`](ui/navigation/ThemeSegmentedControl.tsx) tái sử dụng icon primitives và token variables.
 
 3. **Tái sử dụng giữa các Shared Composites:**  
    - Các component trong `shared/` có thể tái sử dụng lẫn nhau: [`Topbar`](shared/Topbar.tsx) tái sử dụng [`NotificationBell`](shared/NotificationBell.tsx); [`NotificationBell`](shared/NotificationBell.tsx) tái sử dụng [`NotificationUI`](shared/NotificationUI.tsx) (`NotificationPanel`).
@@ -98,12 +98,12 @@ Theo quy ước phát triển RoGym Frontend, việc viết thẻ HTML tương t
 
 | Raw HTML Element | Mức độ vi phạm | Nguyên nhân cấm | Giải pháp thay thế bắt buộc |
 | :--- | :---: | :--- | :--- |
-| `<button type="...">` | **CRITICAL** | Thiếu APG focus-visible, token state, loading state, tap-target 44px | [`Button`](ui/Button.tsx), [`ButtonLink`](ui/Button.tsx), [`SubmitButton`](ui/SubmitButton.tsx) |
-| `<input type="...">` | **CRITICAL** | Thiếu semantic token, vi phạm contrast dark-mode, thiếu aria error auto-link | [`Input`](ui/Input.tsx), [`NumberInput`](ui/NumberInput.tsx), [`SearchInput`](ui/SearchInput.tsx) |
-| `<select>` | **CRITICAL** | UI native không đồng bộ, thiếu Radix accessibility cho bàn phím | [`Select`](ui/Select.tsx) |
-| `<textarea>` | **CRITICAL** | Thiếu autosize, vi phạm border-tokens và focus-ring | [`Textarea`](ui/Textarea.tsx) |
-| `<table>`, `<th>`, `<td>` | **CRITICAL** | Không hỗ trợ responsive table wrapper, thiếu border và padding token chuẩn | [`Table`](ui/Table.tsx) + [`TableContainer`](ui/Table.tsx) hoặc [`ResponsiveTable`](ui/ResponsiveTable.tsx) |
-| `<div onClick={...}>` | **CRITICAL** | Vi phạm nghiêm trọng APG: thiếu role button, không focusable bằng bàn phím, thiếu phím Enter/Space | Dùng [`Button`](ui/Button.tsx) với `variant="plain"` |
+| `<button type="...">` | **CRITICAL** | Thiếu APG focus-visible, token state, loading state, tap-target 44px | [`Button`](ui/actions/Button.tsx), [`ButtonLink`](ui/actions/Button.tsx), [`SubmitButton`](ui/actions/SubmitButton.tsx) |
+| `<input type="...">` | **CRITICAL** | Thiếu semantic token, vi phạm contrast dark-mode, thiếu aria error auto-link | [`Input`](ui/forms/Input.tsx), [`NumberInput`](ui/forms/NumberInput.tsx), [`SearchInput`](ui/forms/SearchInput.tsx) |
+| `<select>` | **CRITICAL** | UI native không đồng bộ, thiếu Radix accessibility cho bàn phím | [`Select`](ui/forms/Select.tsx) |
+| `<textarea>` | **CRITICAL** | Thiếu autosize, vi phạm border-tokens và focus-ring | [`Textarea`](ui/forms/Textarea.tsx) |
+| `<table>`, `<th>`, `<td>` | **CRITICAL** | Không hỗ trợ responsive table wrapper, thiếu border và padding token chuẩn | [`Table`](ui/data-display/Table.tsx) + [`TableContainer`](ui/data-display/Table.tsx) hoặc [`ResponsiveTable`](ui/data-display/ResponsiveTable.tsx) |
+| `<div onClick={...}>` | **CRITICAL** | Vi phạm nghiêm trọng APG: thiếu role button, không focusable bằng bàn phím, thiếu phím Enter/Space | Dùng [`Button`](ui/actions/Button.tsx) với `variant="plain"` |
 
 ---
 
@@ -292,8 +292,8 @@ import {
 
 > **Nguyên tắc Vercel (`bundle-barrel-imports` & `bundle-dynamic-imports`):**  
 > Trong hệ thống UI Primitives, hầu hết các component có kích thước rất nhỏ (< 5KB) và được đóng gói tối ưu. Tuy nhiên, có **hai Heavy Primitives** mang theo thư viện bên thứ ba có dung lượng lớn:
-> 1. [`VirtualDataTable`](ui/VirtualDataTable.tsx): Sử dụng `@tanstack/react-virtual` để ảo hóa DOM cho bảng hàng nghìn dòng.
-> 2. [`SanitizedHTML`](ui/SanitizedHTML.tsx): Sử dụng `dompurify` (~20KB gzip) để làm sạch mã HTML chống XSS.
+> 1. [`VirtualDataTable`](ui/data-display/VirtualDataTable.tsx): Sử dụng `@tanstack/react-virtual` để ảo hóa DOM cho bảng hàng nghìn dòng.
+> 2. [`SanitizedHTML`](ui/typography/SanitizedHTML.tsx): Sử dụng `dompurify` (~20KB gzip) để làm sạch mã HTML chống XSS.
 
 #### Kỷ Luật Sử Dụng Heavy Primitives:
 - **Tránh import đồng bộ ở màn hình Landing / Critical Path:** Không được import `VirtualDataTable` hoặc `SanitizedHTML` tại các trang đầu tiên cần First Contentful Paint (FCP) nhanh nếu trang đó chỉ cần bảng nhỏ hoặc hiển thị văn bản tĩnh.
@@ -320,21 +320,21 @@ export function LargeAttendanceLogView({ records }: { records: AttendanceRecord[
 ### 3.4 Tách Biệt State Nội Bộ & Context Decoupling
 
 > **Nguyên tắc Vercel (`state-decouple-implementation` & `state-lift-state`):**  
-> Khi xây dựng hoặc mở rộng các Compound Components tương tác phức tạp ([`Accordion`](ui/Accordion.tsx), [`Tabs`](ui/Tabs.tsx), [`FormField`](ui/FormField.tsx), [`RadioGroup`](ui/RadioGroup.tsx)), việc quản lý trạng thái mở/đóng, tiêu điểm hoặc giá trị chọn PHẢI được đóng gói hoàn toàn bên trong Provider Component thông qua React Context. Người tiêu thụ bên ngoài chỉ tương tác qua props `value` / `defaultValue` / `onValueChange` mà không cần quản lý DOM ref thủ công.
+> Khi xây dựng hoặc mở rộng các Compound Components tương tác phức tạp ([`Accordion`](ui/data-display/Accordion.tsx), [`Tabs`](ui/navigation/Tabs.tsx), [`FormField`](ui/forms/FormField.tsx), [`RadioGroup`](ui/forms/RadioGroup.tsx)), việc quản lý trạng thái mở/đóng, tiêu điểm hoặc giá trị chọn PHẢI được đóng gói hoàn toàn bên trong Provider Component thông qua React Context. Người tiêu thụ bên ngoài chỉ tương tác qua props `value` / `defaultValue` / `onValueChange` mà không cần quản lý DOM ref thủ công.
 
 ### 3.5 Tối Ưu Re-render & Ngăn Chặn Suy Giảm Web Vitals
 
 1. **Triệt tiêu Layout Shift (CLS = 0):**  
-   - Khi tải hình ảnh hoặc tài nguyên ngoài, BẮT BUỘC sử dụng [`Image`](ui/Image.tsx) với prop `aspectRatio` ("16/9", "1/1", "4/3", "21/9") để trình duyệt cấp phát trước kích thước khung hình, chống rung lắc DOM (Zero Layout Shift).
-   - Khi dữ liệu đang tải, PHẢI sử dụng [`PageSkeleton`](ui/PageUI.tsx), `TableSkeleton`, hoặc [`ProgressBar`](ui/ProgressBar.tsx) với chiều cao cố định (`min-h-[...]`, `h-[...]`) tương đương nội dung thực tế.
+   - Khi tải hình ảnh hoặc tài nguyên ngoài, BẮT BUỘC sử dụng [`Image`](ui/data-display/Image.tsx) với prop `aspectRatio` ("16/9", "1/1", "4/3", "21/9") để trình duyệt cấp phát trước kích thước khung hình, chống rung lắc DOM (Zero Layout Shift).
+   - Khi dữ liệu đang tải, PHẢI sử dụng [`PageSkeleton`](ui/layout/PageUI.tsx), `TableSkeleton`, hoặc [`ProgressBar`](ui/feedback/ProgressBar.tsx) với chiều cao cố định (`min-h-[...]`, `h-[...]`) tương đương nội dung thực tế.
 2. **Ngăn chặn trễ tương tác (INP):**  
-   - Đối với các ô tìm kiếm nhập liệu văn bản liên tục, PHẢI sử dụng [`SearchToolbar`](ui/SearchToolbar.tsx) hoặc [`SearchInput`](ui/SearchInput.tsx) (đã tích hợp sẵn `useDebounce` 300ms) để không gây block Main Thread khi người dùng gõ phím.
+   - Đối với các ô tìm kiếm nhập liệu văn bản liên tục, PHẢI sử dụng [`SearchToolbar`](ui/forms/SearchToolbar.tsx) hoặc [`SearchInput`](ui/forms/SearchInput.tsx) (đã tích hợp sẵn `useDebounce` 300ms) để không gây block Main Thread khi người dùng gõ phím.
 3. **Tránh định nghĩa component con bên trong hàm render (`rerender-no-inline-components`):**  
    - Tuyệt đối không viết `const ActionButton = () => <Button ... />` hoặc `function SubItem() { ... }` bên trong thân của một React Page/Component vì nó sẽ khiến React hủy bỏ và tạo mới DOM node ở mỗi lần re-render, gây mất focus bàn phím và rò rỉ state nội bộ.
 4. **Rendering điều kiện tường minh (`rendering-conditional-render`):**  
    - Luôn sử dụng toán tử ba ngôi `{condition ? <Component /> : null}` hoặc `{Boolean(count) ? <Badge>{count}</Badge> : null}`. Tuyệt đối không dùng `{count && <Component />}` vì khi `count === 0`, React sẽ render số `0` vô nghĩa trực tiếp ra DOM.
 5. **Cấm Boolean Props Proliferation (`architecture-avoid-boolean-props`):**  
-   - Thay thế việc nhồi nhét cờ boolean (`isRow`, `isCol`, `isCenter`, `isSmall`, `hasBorder`) bằng CVA Multi-Axis Variants (`direction`, `align`, `justify`, `size`, `border`, `tone`) hoặc các Presets tường minh ([`HStack`](ui/Flex.tsx), [`VStack`](ui/Flex.tsx)).
+   - Thay thế việc nhồi nhét cờ boolean (`isRow`, `isCol`, `isCenter`, `isSmall`, `hasBorder`) bằng CVA Multi-Axis Variants (`direction`, `align`, `justify`, `size`, `border`, `tone`) hoặc các Presets tường minh ([`HStack`](ui/layout/Flex.tsx), [`VStack`](ui/layout/Flex.tsx)).
 
 ---
 
@@ -349,9 +349,9 @@ Trước khi bắt tay refactor bất kỳ component nào, hãy đối chiếu v
 | STT | Dấu Hiệu Vi Phạm (Code Smell) | Triệu chứng trong Codebase | Nguyên tắc vi phạm | Hướng khắc phục chuẩn |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **Monolithic God File** | Tệp component vượt quá 250 dòng vật lý (`Sidebar.tsx` 461 dòng, `NotificationBell.tsx` 416 dòng). | `SEM-ARCH-001` (Single Responsibility) | Phân rã thành các subcomponents hoặc tách hook xử lý logic riêng biệt. |
-| **2** | **Raw HTML Interactive Leaks** | Sử dụng trực tiếp thẻ `<button>`, `<input>`, `<table>` trong các shared shell (`Topbar.tsx:67`, `Sidebar.tsx:71`). | `SEM-HTML-001` - `SEM-HTML-005` | Thay thế bằng [`Button`](ui/Button.tsx), [`Input`](ui/Input.tsx), [`Table`](ui/Table.tsx). |
-| **3** | **Re-inventing Dropdowns / Popovers** | Tự gắn sự kiện `document.addEventListener('mousedown')` để đóng mở menu (`Topbar.tsx:37`). | WAI-ARIA APG & `rerender-defer-reads` | Tái sử dụng [`DropdownMenu`](ui/DropdownMenu.tsx) hoặc [`Popover`](ui/Popover.tsx) chuẩn Radix. |
-| **4** | **Hardcoded Badges & Tokens** | Tự code class `bg-status-danger-solid rounded-full text-[10px]` để hiển thị số đếm badge (`Sidebar.tsx:85`). | DRY & Two-Layer Tokens | Tái sử dụng [`Badge`](ui/Badge.tsx) với `tone="danger"` và `size="sm"`. |
+| **2** | **Raw HTML Interactive Leaks** | Sử dụng trực tiếp thẻ `<button>`, `<input>`, `<table>` trong các shared shell (`Topbar.tsx:67`, `Sidebar.tsx:71`). | `SEM-HTML-001` - `SEM-HTML-005` | Thay thế bằng [`Button`](ui/actions/Button.tsx), [`Input`](ui/forms/Input.tsx), [`Table`](ui/data-display/Table.tsx). |
+| **3** | **Re-inventing Dropdowns / Popovers** | Tự gắn sự kiện `document.addEventListener('mousedown')` để đóng mở menu (`Topbar.tsx:37`). | WAI-ARIA APG & `rerender-defer-reads` | Tái sử dụng [`DropdownMenu`](ui/overlay/DropdownMenu.tsx) hoặc [`Popover`](ui/overlay/Popover.tsx) chuẩn Radix. |
+| **4** | **Hardcoded Badges & Tokens** | Tự code class `bg-status-danger-solid rounded-full text-[10px]` để hiển thị số đếm badge (`Sidebar.tsx:85`). | DRY & Two-Layer Tokens | Tái sử dụng [`Badge`](ui/data-display/Badge.tsx) với `tone="danger"` và `size="sm"`. |
 | **5** | **`NO_EFFECT_FETCH` Polling** | Gọi API hoặc polling WebSocket trực tiếp trong `useEffect` (`NotificationBell.tsx:173`). | `SEM-STATE-001` & Vercel Waterfall | Chuyển toàn bộ việc truy vấn dữ liệu sang TanStack Query v5 hooks. |
 | **6** | **Boolean Props Explosion** | Nhồi nhét hơn 4 props boolean để thay đổi giao diện hoặc logic hiển thị. | `architecture-avoid-boolean-props` | Chuyển đổi sang Compound Components Pattern hoặc CVA Explicit Variants. |
 
@@ -471,8 +471,8 @@ export function NotificationBell() {
 ```
 
 #### Công Thức 4: Chuẩn Hóa Tái Sử Dụng Chéo Bảng Dữ Liệu (VD: `ResponsiveTable.tsx`)
-- Khi render trên Desktop (>= 768px): Tái sử dụng trực tiếp [`Table`](ui/Table.tsx), `TableHeader`, `TableRow`, `TableCell`.
-- Khi render trên Mobile (< 768px): Tái sử dụng [`Card`](ui/Card.tsx), `CardHeader`, `CardTitle`, `CardContent`.
+- Khi render trên Desktop (>= 768px): Tái sử dụng trực tiếp [`Table`](ui/data-display/Table.tsx), `TableHeader`, `TableRow`, `TableCell`.
+- Khi render trên Mobile (< 768px): Tái sử dụng [`Card`](ui/data-display/Card.tsx), `CardHeader`, `CardTitle`, `CardContent`.
 - Khi tải dữ liệu: Tái sử dụng `TableSkeleton` hoặc `CardSkeleton`.
 
 ---
@@ -493,14 +493,14 @@ graph TD
 
 | Giai Đoạn | Component Mục Tiêu | Vị Trí File | Component Nội Bộ Cần Tái Sử Dụng | Mục Tiêu & Lợi Ích Đo Lường Được |
 | :---: | :--- | :--- | :--- | :--- |
-| **P0** | **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | [`DropdownMenu`](ui/DropdownMenu.tsx), [`Avatar`](ui/Avatar.tsx), [`Button`](ui/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
-| **P0** | **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | [`Badge`](ui/Badge.tsx), [`Accordion`](ui/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
-| **P0** | **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | [`Popover`](ui/Popover.tsx), [`Button`](ui/Button.tsx), [`Badge`](ui/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
-| **P1** | **`ResponsiveTable`** | [`ui/ResponsiveTable.tsx`](ui/ResponsiveTable.tsx) | [`Table`](ui/Table.tsx), [`Card`](ui/Card.tsx), [`Skeleton`](ui/Skeleton.tsx) | Thống nhất padding, border tokens giữa Desktop và Mobile card view. |
-| **P1** | **`ConfirmDialog`** | [`ui/ConfirmDialog.tsx`](ui/ConfirmDialog.tsx) | [`Modal`](ui/Modal.tsx), [`Button`](ui/Button.tsx) | Loại bỏ trùng lặp Radix Dialog logic, hỗ trợ đầy đủ variant danger/warning. |
-| **P1** | **`SearchToolbar`** | [`ui/SearchToolbar.tsx`](ui/SearchToolbar.tsx) | [`SearchInput`](ui/SearchInput.tsx), [`Button`](ui/Button.tsx), [`FilterDropdown`](ui/FilterDropdown.tsx) | Đồng bộ debounce 300ms, chống lag Main Thread (INP tối ưu). |
+| **P0** | **`Topbar`** | [`shared/Topbar.tsx`](shared/Topbar.tsx) | [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Button`](ui/actions/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
+| **P0** | **`Sidebar`** | [`shared/Sidebar.tsx`](shared/Sidebar.tsx) | [`Badge`](ui/data-display/Badge.tsx), [`Accordion`](ui/data-display/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
+| **P0** | **`NotificationBell`** | [`shared/NotificationBell.tsx`](shared/NotificationBell.tsx) | [`Popover`](ui/overlay/Popover.tsx), [`Button`](ui/actions/Button.tsx), [`Badge`](ui/data-display/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
+| **P1** | **`ResponsiveTable`** | [`ui/ResponsiveTable.tsx`](ui/data-display/ResponsiveTable.tsx) | [`Table`](ui/data-display/Table.tsx), [`Card`](ui/data-display/Card.tsx), [`Skeleton`](ui/feedback/Skeleton.tsx) | Thống nhất padding, border tokens giữa Desktop và Mobile card view. |
+| **P1** | **`ConfirmDialog`** | [`ui/ConfirmDialog.tsx`](ui/overlay/ConfirmDialog.tsx) | [`Modal`](ui/overlay/Modal.tsx), [`Button`](ui/actions/Button.tsx) | Loại bỏ trùng lặp Radix Dialog logic, hỗ trợ đầy đủ variant danger/warning. |
+| **P1** | **`SearchToolbar`** | [`ui/SearchToolbar.tsx`](ui/forms/SearchToolbar.tsx) | [`SearchInput`](ui/forms/SearchInput.tsx), [`Button`](ui/actions/Button.tsx), [`FilterDropdown`](ui/forms/FilterDropdown.tsx) | Đồng bộ debounce 300ms, chống lag Main Thread (INP tối ưu). |
 | **P2** | **`OwnerDateRangeFilter`** | `shared/OwnerDateRangeFilter.tsx` (Đã xóa) | — | Đã xóa bỏ dead-code vi phạm quy chuẩn khỏi codebase. |
-| **P2** | **`VirtualDataTable`** | [`ui/VirtualDataTable.tsx`](ui/VirtualDataTable.tsx) | `React.lazy` | Đưa vào Dynamic Import trên các view quản lý lớn, giảm Initial Bundle ~40KB. |
+| **P2** | **`VirtualDataTable`** | [`ui/VirtualDataTable.tsx`](ui/data-display/VirtualDataTable.tsx) | `React.lazy` | Đưa vào Dynamic Import trên các view quản lý lớn, giảm Initial Bundle ~40KB. |
 
 ---
 
@@ -665,7 +665,7 @@ Tất cả các thành phần dưới đây được xuất (export) chính th�
 ### 6.1 Buttons & Actions
 
 #### 1. `Button`
-- **File nguồn:** [`ui/Button.tsx`](ui/Button.tsx)
+- **File nguồn:** [`ui/Button.tsx`](ui/actions/Button.tsx)
 - **Vai trò ngữ nghĩa APG:** Render thẻ `<button>` tương tác, tự động quản lý focus outline, `disabled`, `loading` state và hỗ trợ bàn phím `Enter`/`Space`.
 - **Props & Variants chính:**
   - `variant`: `'primary'` | `'outline'` | `'outline-white'` | `'outline-green'` | `'secondary'` | `'danger'` | `'ghost'` | `'text'` | `'text-accent'` | `'plain'` | `'icon'`
@@ -690,16 +690,16 @@ import { Plus } from 'lucide-react'
 ```
 
 #### 2. `ButtonLink` & `ButtonAnchor`
-- **File nguồn:** [`ui/Button.tsx`](ui/Button.tsx)
+- **File nguồn:** [`ui/Button.tsx`](ui/actions/Button.tsx)
 - **Vai trò:** Render thẻ link (`<Link>` của React Router hoặc `<a>` ngoại vi) nhưng khoác giao diện và hiệu ứng hover/focus chuẩn của `Button`.
 - **Props:** Tương tự `Button`, kèm prop `to` (với `ButtonLink`) hoặc `href` (với `ButtonAnchor`).
 
 #### 3. `SubmitButton`
-- **File nguồn:** [`ui/SubmitButton.tsx`](ui/SubmitButton.tsx)
+- **File nguồn:** [`ui/SubmitButton.tsx`](ui/actions/SubmitButton.tsx)
 - **Vai trò:** Nút bấm chuyên biệt cho Form submit (`type="submit"`). Tự động vô hiệu hóa khi `disabled` hoặc `loading`.
 
 #### 4. `BackButton`
-- **File nguồn:** [`ui/BackButton.tsx`](ui/BackButton.tsx)
+- **File nguồn:** [`ui/BackButton.tsx`](ui/actions/BackButton.tsx)
 - **Vai trò:** Nút điều hướng quay lại trang trước, tích hợp sẵn icon mũi tên lùi và i18n fallback route.
 
 ---
@@ -707,7 +707,7 @@ import { Plus } from 'lucide-react'
 ### 6.2 Form Controls & Inputs
 
 #### 1. `Form` & `FormField`
-- **File nguồn:** [`ui/Form.tsx`](ui/Form.tsx), [`ui/FormField.tsx`](ui/FormField.tsx)
+- **File nguồn:** [`ui/Form.tsx`](ui/forms/Form.tsx), [`ui/FormField.tsx`](ui/forms/FormField.tsx)
 - **Vai trò ngữ nghĩa APG:**
   - `<Form>` bọc khối nhập liệu với `noValidate`, chuẩn hóa submit event.
   - `<FormField>` tự sinh cặp `id` duy nhất và liên kết tự động `htmlFor` của `<label>` với `id` của input con, đồng thời tự động đẩy `aria-invalid="true"` và `aria-describedby` trỏ tới dòng thông báo lỗi `error`.
@@ -727,19 +727,19 @@ import { Form, FormField, Input } from '@/components/ui'
 ```
 
 #### 2. `Input`, `NumberInput`, `OtpInput` & `Textarea`
-- **File nguồn:** [`ui/Input.tsx`](ui/Input.tsx), [`ui/NumberInput.tsx`](ui/NumberInput.tsx), [`ui/OtpInput.tsx`](ui/OtpInput.tsx), [`ui/Textarea.tsx`](ui/Textarea.tsx)
+- **File nguồn:** [`ui/Input.tsx`](ui/forms/Input.tsx), [`ui/NumberInput.tsx`](ui/forms/NumberInput.tsx), [`ui/OtpInput.tsx`](ui/forms/OtpInput.tsx), [`ui/Textarea.tsx`](ui/forms/Textarea.tsx)
 - **Vai trò:** Input văn bản, số tiền, mã OTP 6 số và textarea chuẩn Design Token, chống vỡ giao diện trên Safari iOS (zoom-prevention 16px font-size) và hiển thị focus-ring xanh thương hiệu RoGym.
 
 #### 3. `Select` & `Combobox`
-- **File nguồn:** [`ui/Select.tsx`](ui/Select.tsx), [`ui/Combobox.tsx`](ui/Combobox.tsx)
+- **File nguồn:** [`ui/Select.tsx`](ui/forms/Select.tsx), [`ui/Combobox.tsx`](ui/forms/Combobox.tsx)
 - **Vai trò ngữ nghĩa APG:** Select dạng Radix UI Headless. Lập trình viên truyền thẻ `<option>` bên trong như select native, component tự parse thành Radix Accessible Select Item.
 
 #### 4. `Checkbox`, `Switch` & `RadioGroup` (kèm `RadioCard`)
-- **File nguồn:** [`ui/Checkbox.tsx`](ui/Checkbox.tsx), [`ui/Switch.tsx`](ui/Switch.tsx), [`ui/RadioGroup.tsx`](ui/RadioGroup.tsx)
+- **File nguồn:** [`ui/Checkbox.tsx`](ui/forms/Checkbox.tsx), [`ui/Switch.tsx`](ui/forms/Switch.tsx), [`ui/RadioGroup.tsx`](ui/forms/RadioGroup.tsx)
 - **Vai trò:** Điều khiển chọn lựa đa dạng tuân thủ chuẩn APG (`role="checkbox"`, `role="switch"`, `role="radiogroup"`). Hỗ trợ `RadioCard` với viền highlight khi được active.
 
 #### 5. `DatePickerInput`, `DateTimePickerInput`, `TimeSlotPicker` & `FileUpload`
-- **File nguồn:** [`ui/DatePickerInput.tsx`](ui/DatePickerInput.tsx), [`ui/DateTimePickerInput.tsx`](ui/DateTimePickerInput.tsx), [`ui/TimeSlotPicker.tsx`](ui/TimeSlotPicker.tsx), [`ui/FileUpload.tsx`](ui/FileUpload.tsx)
+- **File nguồn:** [`ui/DatePickerInput.tsx`](ui/forms/DatePickerInput.tsx), [`ui/DateTimePickerInput.tsx`](ui/forms/DateTimePickerInput.tsx), [`ui/TimeSlotPicker.tsx`](ui/forms/TimeSlotPicker.tsx), [`ui/FileUpload.tsx`](ui/forms/FileUpload.tsx)
 - **Vai trò:** Nhập ngày tháng định dạng chuẩn ISO/Địa phương Việt Nam (`Asia/Ho_Chi_Minh`), popup lịch popover chống tràn mobile và upload ảnh kéo thả.
 
 ---
@@ -747,11 +747,11 @@ import { Form, FormField, Input } from '@/components/ui'
 ### 6.3 Filter & Search Controls
 
 #### 1. `SearchInput` & `SearchToolbar`
-- **File nguồn:** [`ui/SearchInput.tsx`](ui/SearchInput.tsx), [`ui/SearchToolbar.tsx`](ui/SearchToolbar.tsx)
+- **File nguồn:** [`ui/SearchInput.tsx`](ui/forms/SearchInput.tsx), [`ui/SearchToolbar.tsx`](ui/forms/SearchToolbar.tsx)
 - **Vai trò:** Hộp tìm kiếm có sẵn icon kính lúp, nút xóa (clear icon), debounce tự động 300ms, tích hợp slot `filters` và `actions` thành một thanh công cụ chuẩn mực.
 
 #### 2. `FilterDropdown`, `FilterBar`, `Chip`, `TagInput`
-- **File nguồn:** [`ui/FilterDropdown.tsx`](ui/FilterDropdown.tsx), [`ui/FilterBar.tsx`](ui/FilterBar.tsx), [`ui/Chip.tsx`](ui/Chip.tsx), [`ui/TagInput.tsx`](ui/TagInput.tsx)
+- **File nguồn:** [`ui/FilterDropdown.tsx`](ui/forms/FilterDropdown.tsx), [`ui/FilterBar.tsx`](ui/forms/FilterBar.tsx), [`ui/Chip.tsx`](ui/data-display/Chip.tsx), [`ui/TagInput.tsx`](ui/forms/TagInput.tsx)
 - **Vai trò:** Hỗ trợ xây dựng giao diện lọc dữ liệu phức tạp nhiều tiêu chí (status, date range, coach, package).
 
 ---
@@ -759,7 +759,7 @@ import { Form, FormField, Input } from '@/components/ui'
 ### 6.4 Overlays, Modals & Dialogs
 
 #### 1. `Modal` & `ModalFooter`
-- **File nguồn:** [`ui/Modal.tsx`](ui/Modal.tsx)
+- **File nguồn:** [`ui/Modal.tsx`](ui/overlay/Modal.tsx)
 - **Vai trò ngữ nghĩa APG:** Hộp thoại Radix Dialog (`role="dialog"`, `aria-modal="true"`). Tự động khóa scroll body khi mở, bẫy tiêu điểm (focus trap), đóng bằng phím ESC.
 - **Code mẫu chuẩn TSX:**
 ```tsx
@@ -784,11 +784,11 @@ import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
 ```
 
 #### 2. `ConfirmDialog`
-- **File nguồn:** [`ui/ConfirmDialog.tsx`](ui/ConfirmDialog.tsx)
-- **Vai trò:** Hộp thoại xác nhận nhanh các thao tác nguy hiểm (Xóa tài khoản, Hủy buổi tập, Gỡ ảnh đại diện, Đăng xuất) với nút xác nhận màu đỏ khi `variant="danger"`. Tái sử dụng [`Button`](ui/Button.tsx).
+- **File nguồn:** [`ui/ConfirmDialog.tsx`](ui/overlay/ConfirmDialog.tsx)
+- **Vai trò:** Hộp thoại xác nhận nhanh các thao tác nguy hiểm (Xóa tài khoản, Hủy buổi tập, Gỡ ảnh đại diện, Đăng xuất) với nút xác nhận màu đỏ khi `variant="danger"`. Tái sử dụng [`Button`](ui/actions/Button.tsx).
 
 #### 3. `Sheet`, `DropdownMenu`, `Popover`, `Tooltip`
-- **File nguồn:** [`ui/Sheet.tsx`](ui/Sheet.tsx), [`ui/DropdownMenu.tsx`](ui/DropdownMenu.tsx), [`ui/Popover.tsx`](ui/Popover.tsx), [`ui/Tooltip.tsx`](ui/Tooltip.tsx)
+- **File nguồn:** [`ui/Sheet.tsx`](ui/overlay/Sheet.tsx), [`ui/DropdownMenu.tsx`](ui/overlay/DropdownMenu.tsx), [`ui/Popover.tsx`](ui/overlay/Popover.tsx), [`ui/Tooltip.tsx`](ui/overlay/Tooltip.tsx)
 - **Vai trò:** Radix-based primitives cho drawer trượt bên hông, menu ngữ cảnh, popup thả nổi và gợi ý tooltip.
 
 ---
@@ -796,7 +796,7 @@ import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
 ### 6.5 Data Display, Cards, Badges & Separator
 
 #### 1. `Card` & Toàn bộ Compound Subcomponents
-- **File nguồn:** [`ui/Card.tsx`](ui/Card.tsx)
+- **File nguồn:** [`ui/Card.tsx`](ui/data-display/Card.tsx)
 - **Vai trò:** Khung hiển thị nội dung khối chuẩn RoGym với viền `border-line-subtle`, nền `bg-surface-card` và border-radius bo tròn chuẩn mực.
 - **Subcomponents đầy đủ:**
   - `CardHeader`: Khối tiêu đề đầu thẻ
@@ -809,11 +809,11 @@ import { Modal, ModalFooter, Button, SubmitButton, Form } from '@/components/ui'
   - `CardSkeleton`: Khung xương tải cho toàn bộ thẻ Card
 
 #### 2. `StatCard`
-- **File nguồn:** [`ui/StatCard.tsx`](ui/StatCard.tsx)
+- **File nguồn:** [`ui/StatCard.tsx`](ui/data-display/StatCard.tsx)
 - **Vai trò:** Thẻ số liệu thống kê chuẩn Dashboard (KPI card) với icon, nhãn, giá trị số lớn, gợi ý trend hoặc link chuyển tiếp.
 
 #### 3. `Badge` & `StatusBadge`
-- **File nguồn:** [`ui/Badge.tsx`](ui/Badge.tsx), [`ui/StatusBadge.tsx`](ui/StatusBadge.tsx)
+- **File nguồn:** [`ui/Badge.tsx`](ui/data-display/Badge.tsx), [`ui/StatusBadge.tsx`](ui/data-display/StatusBadge.tsx)
 - **Vai trò:** Smart Unified Primitive hiển thị nhãn phân loại, từ khóa hoặc trạng thái hệ thống tự động suy luận tone và đa ngôn ngữ i18n theo domain.
 - **Props & Cấu hình chính:**
   - `status?: string | null`: Mã trạng thái nghiệp vụ (ví dụ: `active`, `pending`, `expired`, `in_progress`...).
@@ -848,7 +848,7 @@ import { Badge, StatusBadge } from '@/components/ui'
 ```
 
 #### 4. `Separator`
-- **File nguồn:** [`ui/Separator.tsx`](ui/Separator.tsx)
+- **File nguồn:** [`ui/Separator.tsx`](ui/layout/Separator.tsx)
 - **Vai trò:** Đường phân cách ngữ nghĩa dựa trên Radix Separator. Hỗ trợ hiển thị nhãn chữ giữa dòng (`label`) và xoay chiều `orientation="horizontal" | "vertical"`.
 - **Code mẫu:**
 ```tsx
@@ -866,7 +866,7 @@ import { Separator } from '@/components/ui'
 ```
 
 #### 5. `Avatar` & `AvatarGroup`
-- **File nguồn:** [`ui/Avatar.tsx`](ui/Avatar.tsx)
+- **File nguồn:** [`ui/Avatar.tsx`](ui/data-display/Avatar.tsx)
 - **Vai trò:** Hiển thị ảnh đại diện học viên / HLV với fallback ký tự chữ cái đầu tiên (Initials) và viền chuẩn.
 
 ---
@@ -874,15 +874,15 @@ import { Separator } from '@/components/ui'
 ### 6.6 Tables & Lists
 
 #### 1. `Table` & `TableContainer`
-- **File nguồn:** [`ui/Table.tsx`](ui/Table.tsx)
+- **File nguồn:** [`ui/Table.tsx`](ui/data-display/Table.tsx)
 - **Vai trò:** Bộ khung bảng dữ liệu chuẩn semantic: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`.
 
 #### 2. `ResponsiveTable`
-- **File nguồn:** [`ui/ResponsiveTable.tsx`](ui/ResponsiveTable.tsx)
+- **File nguồn:** [`ui/ResponsiveTable.tsx`](ui/data-display/ResponsiveTable.tsx)
 - **Vai trò:** Nhận vào danh sách `columns` (`ColumnDef<T>`) và mảng `data`. Tự động render dạng Bảng dữ liệu trên Desktop (>= 768px) và tự chuyển sang danh sách dạng Card bo góc trên Mobile (< 768px).
 
 #### 3. `VirtualDataTable` *(Heavy Primitive)*
-- **File nguồn:** [`ui/VirtualDataTable.tsx`](ui/VirtualDataTable.tsx)
+- **File nguồn:** [`ui/VirtualDataTable.tsx`](ui/data-display/VirtualDataTable.tsx)
 - **Vai trò:** Tối ưu hiệu năng cho danh sách lớn (> 500 records) bằng kỹ thuật ảo hóa DOM (Windowing/Virtualization qua `@tanstack/react-virtual`).
 - **Chỉ dẫn:** Bắt buộc áp dụng `React.lazy` khi sử dụng ở các màn hình thông thường để tránh làm nặng initial bundle (Xem mục 3.3).
 
@@ -891,7 +891,7 @@ import { Separator } from '@/components/ui'
 ### 6.7 Navigation, Accordion & Layout Controls
 
 #### 1. `Accordion` & `AccordionGroup`
-- **File nguồn:** [`ui/Accordion.tsx`](ui/Accordion.tsx)
+- **File nguồn:** [`ui/Accordion.tsx`](ui/data-display/Accordion.tsx)
 - **Vai trò ngữ nghĩa APG:** Khối gập mở thu gọn nội dung tuân thủ APG Accordion pattern. Hỗ trợ phím mũi tên `ArrowUp`/`ArrowDown`/`Home`/`End`, tự động đồng bộ `aria-expanded` và `aria-controls`.
 - **Subcomponents & Props:**
   - `Accordion`: Provider chính (`type`: `'single'` | `'multiple'`, `variant`: `'card'` | `'separated'` | `'flush'`)
@@ -912,19 +912,19 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 ```
 
 #### 2. `Page` & `PageHeader` (from `PageUI.tsx`)
-- **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx)
+- **File nguồn:** [`ui/PageUI.tsx`](ui/layout/PageUI.tsx)
 - **Vai trò:** Khung bao bọc layout của toàn bộ màn hình chức năng. `PageHeader` chuẩn hóa tiêu đề trang, dòng thông tin phụ (eyebrow, description) và khối các nút hành động (actions).
 
 #### 3. `Tabs`, `TabsBar` & `SegmentedControl`
-- **File nguồn:** [`ui/Tabs.tsx`](ui/Tabs.tsx), [`ui/SegmentedControl.tsx`](ui/SegmentedControl.tsx)
+- **File nguồn:** [`ui/Tabs.tsx`](ui/navigation/Tabs.tsx), [`ui/SegmentedControl.tsx`](ui/navigation/SegmentedControl.tsx)
 - **Vai trò:** Điều hướng tab pills/underline và thanh chọn phân đoạn.
 
 #### 4. `Breadcrumb` & `Stepper`
-- **File nguồn:** [`ui/Breadcrumb.tsx`](ui/Breadcrumb.tsx), [`ui/Stepper.tsx`](ui/Stepper.tsx)
+- **File nguồn:** [`ui/Breadcrumb.tsx`](ui/navigation/Breadcrumb.tsx), [`ui/Stepper.tsx`](ui/navigation/Stepper.tsx)
 - **Vai trò:** Vệt điều hướng phân cấp trang và thanh điều khiển tiến trình nhiều bước (Wizard steps).
 
 #### 5. `ThemeToggle` & `ThemeSegmentedControl`
-- **File nguồn:** [`ui/ThemeToggle.tsx`](ui/ThemeToggle.tsx), [`ui/ThemeSegmentedControl.tsx`](ui/ThemeSegmentedControl.tsx)
+- **File nguồn:** [`ui/ThemeToggle.tsx`](ui/navigation/ThemeToggle.tsx), [`ui/ThemeSegmentedControl.tsx`](ui/navigation/ThemeSegmentedControl.tsx)
 - **Vai trò:** Điều khiển giao diện Dark/Light/System theme theo Design Tokens 2 lớp:
   - `ThemeToggle`: Nút tròn icon Sun/Moon xoay hiệu ứng mượt mà.
   - `ThemeSegmentedControl`: Thanh chọn phân đoạn chuẩn APG RadioGroup hỗ trợ 3 chế độ (`light`, `dark`, `system`).
@@ -940,7 +940,7 @@ import { ThemeToggle, ThemeSegmentedControl } from '@/components/ui'
 ```
 
 #### 6. `LanguageSwitcher`
-- **File nguồn:** [`ui/LanguageSwitcher.tsx`](ui/LanguageSwitcher.tsx)
+- **File nguồn:** [`ui/LanguageSwitcher.tsx`](ui/typography/LanguageSwitcher.tsx)
 - **Vai trò:** Nút chuyển đổi nhanh ngôn ngữ i18n giữa Tiếng Việt (`vi`) và Tiếng Nhật (`ja`).
 
 ---
@@ -948,7 +948,7 @@ import { ThemeToggle, ThemeSegmentedControl } from '@/components/ui'
 ### 6.8 Feedback, Loaders & Progress States
 
 #### 1. `ProgressBar`
-- **File nguồn:** [`ui/ProgressBar.tsx`](ui/ProgressBar.tsx)
+- **File nguồn:** [`ui/ProgressBar.tsx`](ui/feedback/ProgressBar.tsx)
 - **Vai trò ngữ nghĩa APG:** Thanh tiến trình định lượng tuân thủ chuẩn `role="progressbar"`, tự động cập nhật `aria-valuenow`, `aria-valuemin`, `aria-valuemax`.
 - **Props chính:** `value: number`, `max?: number`, `tone?: Tone`, `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `label?: ReactNode`, `showValue?: boolean`, `animated?: boolean`.
 - **Code mẫu:**
@@ -967,15 +967,15 @@ import { ProgressBar } from '@/components/ui'
 ```
 
 #### 2. `PageSkeleton`, `Skeleton`, `TableSkeleton`
-- **File nguồn:** [`ui/Skeleton.tsx`](ui/Skeleton.tsx), [`ui/PageUI.tsx`](ui/PageUI.tsx)
+- **File nguồn:** [`ui/Skeleton.tsx`](ui/feedback/Skeleton.tsx), [`ui/PageUI.tsx`](ui/layout/PageUI.tsx)
 - **Vai trò:** Hiệu ứng khung xương tải dữ liệu (Shimmer animation) cố định kích thước để triệt tiêu hiện tượng giật giao diện (CLS = 0).
 
 #### 3. `PageEmptyState` & `EmptyState`
-- **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx), [`ui/EmptyState.tsx`](ui/EmptyState.tsx)
+- **File nguồn:** [`ui/PageUI.tsx`](ui/layout/PageUI.tsx), [`ui/EmptyState.tsx`](ui/feedback/EmptyState.tsx)
 - **Vai trò:** Hiển thị khi danh sách trống dữ liệu kèm hình minh họa, thông điệp hướng dẫn và nút tạo mới (Action CTA).
 
 #### 4. `PageErrorState` & `Alert`
-- **File nguồn:** [`ui/PageUI.tsx`](ui/PageUI.tsx), [`ui/Alert.tsx`](ui/Alert.tsx)
+- **File nguồn:** [`ui/PageUI.tsx`](ui/layout/PageUI.tsx), [`ui/Alert.tsx`](ui/feedback/Alert.tsx)
 - **Vai trò:** Báo lỗi tải dữ liệu với nút "Thử lại" (`onRetry`) hoặc thông báo cảnh báo inline (`tone`: `'danger'` | `'warning'`).
 
 ---
@@ -983,7 +983,7 @@ import { ProgressBar } from '@/components/ui'
 ### 6.9 Security & Data Optimization
 
 #### 1. `SanitizedHTML` *(Heavy Primitive)*
-- **File nguồn:** [`ui/SanitizedHTML.tsx`](ui/SanitizedHTML.tsx)
+- **File nguồn:** [`ui/SanitizedHTML.tsx`](ui/typography/SanitizedHTML.tsx)
 - **Vai trò:** Làm sạch chuỗi HTML bằng DOMPurify trước khi render, chống tấn công XSS. Tuyệt đối không dùng `dangerouslySetInnerHTML` trần trụi.
 - **Chỉ dẫn:** Bắt buộc áp dụng Dynamic Import khi trang không thuộc Critical Rendering Path (Xem mục 3.3).
 
@@ -992,7 +992,7 @@ import { ProgressBar } from '@/components/ui'
 ### 6.10 Icons & Graphics
 
 #### 1. `Icon` & `LineIcon`
-- **File nguồn:** [`ui/Icon.tsx`](ui/Icon.tsx), [`ui/LineIcon.tsx`](ui/LineIcon.tsx)
+- **File nguồn:** [`ui/Icon.tsx`](ui/typography/Icon.tsx), [`ui/LineIcon.tsx`](ui/typography/LineIcon.tsx)
 - **Vai trò:** UI Primitives biểu tượng tuân thủ hệ thống Design Tokens (size `xs` - `xl`, tone, fg) và chuẩn WCAG 2.1 AA a11y (`aria-hidden="true"` khi trang trí, `role="img"` kèm `<title>` và `aria-label` khi có label). `LineIcon` cung cấp icon vector chuẩn của nền tảng LINE messenger/LIFF cho các tác vụ đăng nhập và liên kết tài khoản.
 
 ---
@@ -1000,7 +1000,7 @@ import { ProgressBar } from '@/components/ui'
 ### 6.11 Layout Primitives (Box, Flex, HStack, VStack, Grid, Container)
 
 #### 1. `Box`
-- **File nguồn:** [`ui/Box.tsx`](ui/Box.tsx), [`ui/box-utils.ts`](ui/box-utils.ts)
+- **File nguồn:** [`ui/Box.tsx`](ui/layout/Box.tsx), [`ui/box-utils.ts`](ui/layout/box-utils.ts)
 - **Vai trò:** Vỏ bọc bố cục đa hình (Polymorphic Container) thay thế các thẻ `<div>`, `section`, `article`, `aside`, `header`, `footer`. Hỗ trợ gắn token surface, padding, border và bo góc chuẩn mực.
 - **Props chính:** `as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'main'`, `surface?: 'transparent' | 'default' | 'card' | 'elevated' | 'subtle'`, `padding?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `border?: 'none' | 'subtle' | 'default'`, `rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`.
 - **Code mẫu chuẩn TSX:**
@@ -1013,7 +1013,7 @@ import { Box } from '@/components/ui'
 ```
 
 #### 2. `Flex`, `HStack`, `VStack`
-- **File nguồn:** [`ui/Flex.tsx`](ui/Flex.tsx), [`ui/flex-utils.ts`](ui/flex-utils.ts)
+- **File nguồn:** [`ui/Flex.tsx`](ui/layout/Flex.tsx), [`ui/flex-utils.ts`](ui/layout/flex-utils.ts)
 - **Vai trò:** Hệ thống bố cục Flexbox một chiều trực quan tuân thủ nguyên tắc `patterns-explicit-variants`.
   - `HStack`: Preset cố định `direction="row"`, `align="center"`. Chuyên dùng cho toolbar, icon + text, hàng nút hành động.
   - `VStack`: Preset cố định `direction="column"`, `align="stretch"`. Chuyên dùng cho cột dọc form fields, danh sách thẻ.
@@ -1037,7 +1037,7 @@ import { HStack, VStack, Button, Text } from '@/components/ui'
 ```
 
 #### 3. `Grid`, `GridItem`
-- **File nguồn:** [`ui/Grid.tsx`](ui/Grid.tsx), [`ui/grid-utils.ts`](ui/grid-utils.ts)
+- **File nguồn:** [`ui/Grid.tsx`](ui/layout/Grid.tsx), [`ui/grid-utils.ts`](ui/layout/grid-utils.ts)
 - **Vai trò:** Hệ thống CSS Grid responsive hai chiều thay thế các thẻ `<div className="grid...">`. Hỗ trợ khai báo số cột theo từng breakpoint Tailwind ngay trên props.
 - **Props chính:**
   - `Grid`: `cols?: 1..12`, `smCols?`, `mdCols?`, `lgCols?`, `xlCols?`, `gap?: 1 | 2 | 3 | 4 | 6 | 8`, `as?: 'div' | 'section' | 'ul' | 'ol'`.
@@ -1054,7 +1054,7 @@ import { Grid, GridItem, Card } from '@/components/ui'
 ```
 
 #### 4. `Container`
-- **File nguồn:** [`ui/Container.tsx`](ui/Container.tsx), [`ui/container-utils.ts`](ui/container-utils.ts)
+- **File nguồn:** [`ui/Container.tsx`](ui/layout/Container.tsx), [`ui/container-utils.ts`](ui/layout/container-utils.ts)
 - **Vai trò:** Giới hạn chiều rộng trang chuẩn doanh nghiệp, tự động căn giữa `mx-auto` và đệm lề `px-4 sm:px-6 lg:px-8`.
 - **Props chính:** `size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'`, `centered?: boolean`.
 - **Code mẫu:**
@@ -1071,7 +1071,7 @@ import { Container } from '@/components/ui'
 ### 6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)
 
 #### 1. `Text`
-- **File nguồn:** [`ui/Text.tsx`](ui/Text.tsx), [`ui/text-utils.ts`](ui/text-utils.ts)
+- **File nguồn:** [`ui/Text.tsx`](ui/typography/Text.tsx), [`ui/text-utils.ts`](ui/typography/text-utils.ts)
 - **Vai trò:** UI Primitive kiểu chữ đa hình (Polymorphic Typography) thay thế 100% thẻ `<span>` trần và các thẻ `<p>` định kiểu thủ công.
 - **Props chính:**
   - `variant?: 'body' | 'caption' | 'overline' | 'code' | 'lead'`.
@@ -1091,7 +1091,7 @@ import { Text } from '@/components/ui'
 ```
 
 #### 2. `Heading`
-- **File nguồn:** [`ui/Heading.tsx`](ui/Heading.tsx), [`ui/heading-utils.ts`](ui/heading-utils.ts)
+- **File nguồn:** [`ui/Heading.tsx`](ui/typography/Heading.tsx), [`ui/heading-utils.ts`](ui/typography/heading-utils.ts)
 - **Vai trò:** Đảm bảo thứ tự tiêu đề trợ năng W3C APG (`A11Y_HEADING_ORDER`), tự động kết xuất thẻ HTML5 `<h1>` đến `<h6>`.
 - **Props chính:** `level: 1 | 2 | 3 | 4 | 5 | 6` (Bắt buộc), `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'`, `tone?: 'default' | 'accent' | 'muted'`.
 - **Code mẫu:**
@@ -1103,7 +1103,7 @@ import { Heading } from '@/components/ui'
 ```
 
 #### 3. `Label`
-- **File nguồn:** [`ui/Label.tsx`](ui/Label.tsx), [`ui/label-utils.ts`](ui/label-utils.ts)
+- **File nguồn:** [`ui/Label.tsx`](ui/forms/Label.tsx), [`ui/label-utils.ts`](ui/forms/label-utils.ts)
 - **Vai trò:** Nhãn trường nhập liệu độc lập thay thế các thẻ `<label>` trần. Tự động hiển thị dấu `*` đỏ khi `required={true}` (có `aria-hidden="true"`) và liên kết trợ năng qua `htmlFor`.
 - **Props chính:** `htmlFor?: string`, `required?: boolean`, `size?: 'sm' | 'md'`, `disabled?: boolean`.
 - **Code mẫu:**
@@ -1115,7 +1115,7 @@ import { Label, Input } from '@/components/ui'
 ```
 
 #### 4. `Image`
-- **File nguồn:** [`ui/Image.tsx`](ui/Image.tsx), [`ui/image-utils.ts`](ui/image-utils.ts)
+- **File nguồn:** [`ui/Image.tsx`](ui/data-display/Image.tsx), [`ui/image-utils.ts`](ui/data-display/image-utils.ts)
 - **Vai trò:** Triệt tiêu hoàn toàn hiện tượng rung giật giao diện (Web Vitals CLS = 0) khi tải ảnh, tự động xử lý lazy loading và fallback icon khi ảnh mạng bị lỗi.
 - **Props chính:**
   - `src?: string | null`: Đường dẫn ảnh.
@@ -1139,7 +1139,7 @@ import { Image } from '@/components/ui'
 ```
 
 #### 5. `DescriptionList`
-- **File nguồn:** [`ui/DescriptionList.tsx`](ui/DescriptionList.tsx), [`ui/description-list-utils.ts`](ui/description-list-utils.ts)
+- **File nguồn:** [`ui/DescriptionList.tsx`](ui/data-display/DescriptionList.tsx), [`ui/description-list-utils.ts`](ui/data-display/description-list-utils.ts)
 - **Vai trò:** Trình diễn các cặp dữ liệu nhãn - giá trị (Key-Value metadata) bằng thẻ ngữ nghĩa HTML5 `<dl>`, `<dt>`, `<dd>`. Thay thế hoàn toàn các khối lồng ghép `div` + `span` lộn xộn.
 - **Compound Subcomponents:** `DescriptionList`, `DescriptionItem`, `DescriptionTerm`, `DescriptionDetails`.
 - **Props chính:** `layout?: 'horizontal' | 'vertical' | 'grid'`, `columns?: 1 | 2 | 3 | 4`, `size?: 'sm' | 'md' | 'lg'`, `items?: DescriptionItemData[]`.

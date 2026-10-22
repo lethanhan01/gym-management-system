@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Calendar as CalendarIcon, Clock3, Dumbbell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { localDateTimeInputToIso, toDateTimeLocalInput } from '@/lib/date'
+import { localDateTimeInputToIso, toDateTimeLocalInput } from '@/utils/date'
 import { facilityService, type GymRoom } from '@/services/facility.service'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { trainingSessionService } from '@/services/training-session.service'
@@ -34,7 +34,7 @@ import {
   SubmitButton,
 } from '@/components/ui'
 import { toast } from '@/lib/toast'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 type PlanDayOption = Pick<
   WorkoutPlanDay,

@@ -15,7 +15,7 @@ import {
 } from '@/components/ui'
 import { PageLoader } from '@/components/shared/Spinner'
 import type { MemberProgress } from '@/services/member-progress.service'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import { bmiLabel, bmiTone, BMI_TONE_CLASS, fmtDate } from './progress-utils'
 
 const MemberWeightChart = lazy(() => import('@/components/charts/MemberWeightChart'))

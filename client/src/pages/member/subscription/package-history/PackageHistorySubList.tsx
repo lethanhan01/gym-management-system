@@ -11,7 +11,7 @@ import {
   VStack,
 } from '@/components/ui'
 import type { Subscription } from '@/services/subscription.service'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 
 const SUB_STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' }> = {
   active: { label: 'Đang hoạt động', tone: 'success' },

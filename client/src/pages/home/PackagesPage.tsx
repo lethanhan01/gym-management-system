@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { Card, Badge, ButtonLink } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export default function PackagesPage() {
   const { t } = useTranslation('home')

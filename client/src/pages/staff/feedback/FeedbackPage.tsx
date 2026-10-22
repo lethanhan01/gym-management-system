@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, MessageSquare, Star, EyeOff, User, Building2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { feedbackService, type Feedback } from '@/services/feedback.service'
 import {
   Button,

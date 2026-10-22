@@ -9,13 +9,13 @@
 
 ## 1. TỔNG QUAN & BỐI CẢNH
 
-Sau khi hoàn tất việc hợp nhất thành công hệ thống [`Badge`](../../client/src/components/ui/Badge.tsx) (loại bỏ 4 component phân mảnh trong `shared/`, thống nhất về `Badge.tsx` với CVA đa trục, Shorthand + Compound Sub-components, và Domain Adapter), hệ thống UI RoGym cần một **Khuôn Mẫu Chuẩn Mực Bậc Cao (Gold Standard Blueprint)** để tiếp tục nâng cấp các UI primitives cốt lõi khác:
-- **[`Button`](../../client/src/components/ui/Button.tsx) (Actionable Primitive):** Thành phần tương tác phổ biến nhất, cần chuẩn hóa CVA đa trục đầy đủ (variants, sizes, tones, explicit width variants), Sub-components (`Button.Icon`, `Button.Spinner`, `Button.Text`), W3C APG Button & Keyboard Navigation, vùng chạm vô hình (Pseudo-element Touch Target Expander) $\ge 44\text{px}$ trên mobile LINE LIFF, tích hợp đồng bộ [`ButtonLink`](../../client/src/components/ui/Button.tsx#L170-L248) / [`ButtonAnchor`](../../client/src/components/ui/Button.tsx#L250-L330), và tuân thủ ngưỡng độ dài tệp $\le 250$ dòng vật lý.
-- **[`Alert`](../../client/src/components/ui/Alert.tsx) (Feedback/Message Primitive):** Thành phần thông báo trạng thái, chuẩn hóa Compound Components (`Alert.Title`, `Alert.Description`, `Alert.Icon`, `Alert.Action`, `Alert.CloseButton`, `Alert.ProgressBar`), W3C APG Live Region (`role="alert"` / `role="status"`), Semantic Tones, cơ chế đếm ngược tự đóng `autoDismiss={ms}` tích hợp tạm dừng khi hover/focus theo chuẩn WCAG 2.2.1, và duy trì 100% tương thích ngược với các import hiện hành.
-- **[`Select`](../../client/src/components/ui/Select.tsx) (Form & Selection Primitive - All-in-One):** Hợp nhất tính năng Dropdown và Tìm kiếm (Combobox) thông qua kiến trúc **Dual-Engine nội bộ**:
+Sau khi hoàn tất việc hợp nhất thành công hệ thống [`Badge`](../../client/src/components/ui/data-display/Badge.tsx) (loại bỏ 4 component phân mảnh trong `shared/`, thống nhất về `Badge.tsx` với CVA đa trục, Shorthand + Compound Sub-components, và Domain Adapter), hệ thống UI RoGym cần một **Khuôn Mẫu Chuẩn Mực Bậc Cao (Gold Standard Blueprint)** để tiếp tục nâng cấp các UI primitives cốt lõi khác:
+- **[`Button`](../../client/src/components/ui/actions/Button.tsx) (Actionable Primitive):** Thành phần tương tác phổ biến nhất, cần chuẩn hóa CVA đa trục đầy đủ (variants, sizes, tones, explicit width variants), Sub-components (`Button.Icon`, `Button.Spinner`, `Button.Text`), W3C APG Button & Keyboard Navigation, vùng chạm vô hình (Pseudo-element Touch Target Expander) $\ge 44\text{px}$ trên mobile LINE LIFF, tích hợp đồng bộ [`ButtonLink`](../../client/src/components/ui/actions/Button.tsx#L170-L248) / [`ButtonAnchor`](../../client/src/components/ui/actions/Button.tsx#L250-L330), và tuân thủ ngưỡng độ dài tệp $\le 250$ dòng vật lý.
+- **[`Alert`](../../client/src/components/ui/feedback/Alert.tsx) (Feedback/Message Primitive):** Thành phần thông báo trạng thái, chuẩn hóa Compound Components (`Alert.Title`, `Alert.Description`, `Alert.Icon`, `Alert.Action`, `Alert.CloseButton`, `Alert.ProgressBar`), W3C APG Live Region (`role="alert"` / `role="status"`), Semantic Tones, cơ chế đếm ngược tự đóng `autoDismiss={ms}` tích hợp tạm dừng khi hover/focus theo chuẩn WCAG 2.2.1, và duy trì 100% tương thích ngược với các import hiện hành.
+- **[`Select`](../../client/src/components/ui/forms/Select.tsx) (Form & Selection Primitive - All-in-One):** Hợp nhất tính năng Dropdown và Tìm kiếm (Combobox) thông qua kiến trúc **Dual-Engine nội bộ**:
   - Khi không tìm kiếm: Vận hành trên động cơ `@radix-ui/react-select` (chuẩn W3C APG Listbox).
   - Khi bật tìm kiếm (`searchable={true}` hoặc chứa `<Select.SearchInput>`): Vận hành trên động cơ `@radix-ui/react-popover` kết hợp bộ lọc autocomplete.
-  - Chuyển đổi [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) thành Facade Alias trỏ về `<Select searchable>` nhằm triệt tiêu hoàn toàn mã nguồn trùng lặp.
+  - Chuyển đổi [`Combobox.tsx`](../../client/src/components/ui/forms/Combobox.tsx) thành Facade Alias trỏ về `<Select searchable>` nhằm triệt tiêu hoàn toàn mã nguồn trùng lặp.
 
 ---
 
@@ -187,7 +187,7 @@ export const useButtonContext = () => useContext(ButtonContext)
    - Tiếp tục hỗ trợ các boolean props cũ `loading`, `loadingText`, `leftIcon`, `rightIcon`, `fullWidth`, `wide`, `mobileFull`, `responsiveIconOnly`, `truncate`.
    - Bộ chuyển đổi nội bộ trong `button-utils.ts` tự động ánh xạ `{ fullWidth, wide, mobileFull }` sang trục `width` tường minh.
 3. **Đồng Bộ Hóa Kiến Trúc Nút Liên Kết (`ButtonLink` & `ButtonAnchor`):**
-   - Giữ nguyên top-level named export [`ButtonLink`](../../client/src/components/ui/Button.tsx#L170-L248) và [`ButtonAnchor`](../../client/src/components/ui/Button.tsx#L250-L330) để tuân thủ 100% quy chuẩn `AGENTS.md` & `FRONTEND_CONVENTIONS.md`.
+   - Giữ nguyên top-level named export [`ButtonLink`](../../client/src/components/ui/actions/Button.tsx#L170-L248) và [`ButtonAnchor`](../../client/src/components/ui/actions/Button.tsx#L250-L330) để tuân thủ 100% quy chuẩn `AGENTS.md` & `FRONTEND_CONVENTIONS.md`.
    - Gắn đồng thời vào namespace `Button`:
      - `Button.Link = ButtonLink`
      - `Button.Anchor = ButtonAnchor`
@@ -253,7 +253,7 @@ export const useButtonContext = () => useContext(ButtonContext)
 #### Thực Trạng Cần Khắc Phục:
 1. `Select.tsx` hiện tại dùng `@radix-ui/react-select` nhưng đóng kín toàn bộ trong một component duy nhất, phân tích `children` thông qua `Children.toArray(children)` để tìm `<option>`, gây cứng nhắc và không thể tùy biến giao diện item/nhóm.
 2. Chưa có `select-utils.ts`: Toàn bộ CSS classes được hardcode bên trong `Select.tsx`.
-3. Phân mảnh với [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx): Hiện tại hai thành phần chọn dữ liệu (Select không search và Combobox có search) chạy trên hai codebase tách rời, lặp lại logic trigger, error handling và FormField integration.
+3. Phân mảnh với [`Combobox.tsx`](../../client/src/components/ui/forms/Combobox.tsx): Hiện tại hai thành phần chọn dữ liệu (Select không search và Combobox có search) chạy trên hai codebase tách rời, lặp lại logic trigger, error handling và FormField integration.
 
 #### Kế Hoạch Triển Khai Chi Tiết:
 1. **Kiến Trúc Động Cơ Kép (Dual-Engine Architecture):**
@@ -292,18 +292,18 @@ export const useButtonContext = () => useContext(ButtonContext)
      </Select>
      ```
 3. **Kế Hoạch Hợp Nhất & Chuyển Đổi `Combobox.tsx`:**
-   - Sau khi hoàn tất `Select.tsx` All-in-One: Biến [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) thành một Facade Adapter bọc `<Select searchable={true} {...props} />`.
+   - Sau khi hoàn tất `Select.tsx` All-in-One: Biến [`Combobox.tsx`](../../client/src/components/ui/forms/Combobox.tsx) thành một Facade Adapter bọc `<Select searchable={true} {...props} />`.
    - Đảm bảo toàn bộ 15+ vị trí đang import `Combobox` tiếp tục hoạt động 100% mà không bị lỗi biên dịch, đồng thời loại bỏ mã nguồn trùng lặp.
 4. **Tích Hợp Chặt Chẽ với `<FormField>`:**
    - Tự động nhận diện `error`, `id`, `disabled`, `required`, `aria-describedby` từ `useFormField()`.
 
 #### Kết Quả Nghiệm Thu Thực Tế (Phase 4 Completed):
-- ✅ **Kiến trúc Tách Tệp Mô-đun Chuẩn Mực:** [`Select.tsx`](../../client/src/components/ui/Select.tsx) (244 dòng $\le 250$), [`select-subcomponents.tsx`](../../client/src/components/ui/select-subcomponents.tsx) (242 dòng $\le 250$), [`select-utils.ts`](../../client/src/components/ui/select-utils.ts) (232 dòng $\le 250$), và [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) (27 dòng $\le 250$).
+- ✅ **Kiến trúc Tách Tệp Mô-đun Chuẩn Mực:** [`Select.tsx`](../../client/src/components/ui/forms/Select.tsx) (244 dòng $\le 250$), [`select-subcomponents.tsx`](../../client/src/components/ui/forms/select-subcomponents.tsx) (242 dòng $\le 250$), [`select-utils.ts`](../../client/src/components/ui/forms/select-utils.ts) (232 dòng $\le 250$), và [`Combobox.tsx`](../../client/src/components/ui/forms/Combobox.tsx) (27 dòng $\le 250$).
 - ✅ **Động Cơ Kép (Dual-Engine Architecture):** Vận hành trên `@radix-ui/react-select` (mặc định - W3C APG Listbox) và tự động chuyển sang `@radix-ui/react-popover` khi `searchable={true}`.
-- ✅ **Hợp Nhất Toàn Diện & Facade Adapter:** [`Combobox.tsx`](../../client/src/components/ui/Combobox.tsx) chuyển thành Facade Adapter bọc `<Select searchable {...props} />` giúp loại bỏ hoàn toàn mã nguồn trùng lặp và giảm thêm 3 cảnh báo toàn dự án (Delta: -9).
+- ✅ **Hợp Nhất Toàn Diện & Facade Adapter:** [`Combobox.tsx`](../../client/src/components/ui/forms/Combobox.tsx) chuyển thành Facade Adapter bọc `<Select searchable {...props} />` giúp loại bỏ hoàn toàn mã nguồn trùng lặp và giảm thêm 3 cảnh báo toàn dự án (Delta: -9).
 - ✅ **Đầy Đủ 8 Compound Sub-components:** `Select.Trigger`, `Select.Value`, `Select.Content`, `Select.SearchInput`, `Select.Group`, `Select.Item`, `Select.Separator`, `Select.Empty` kèm gán `displayName` chuẩn DevTools.
 - ✅ **Trợ Năng & Tương Thích Biểu Mẫu:** Tích hợp `useFormField()` (id, aria-describedby, aria-invalid), hỗ trợ mobile touch-target $\ge 44\text{px}$ qua lớp phủ vô hình `after:min-h-[44px]`, tương thích 100% với thẻ `<option>` legacy và mảng children text phức tạp.
-- ✅ **Kiểm Thử & Audit Xuất Sắc:** 21/21 tests PASS trong [`Select.test.tsx`](../../client/src/components/ui/Select.test.tsx) và [`Combobox.test.tsx`](../../client/src/components/ui/Combobox.test.tsx); Coverage đạt **99.57% Statements**, **100% Functions**, **99.57% Lines**, **88.72% Branches**; 0 lỗi `audit:strict`, 0 lỗi `verify:docs`, 0 lỗi `type-check`, 897/897 tests toàn client PASS, `build` thành công 100%.
+- ✅ **Kiểm Thử & Audit Xuất Sắc:** 21/21 tests PASS trong [`Select.test.tsx`](../../client/src/components/ui/forms/Select.test.tsx) và [`Combobox.test.tsx`](../../client/src/components/ui/forms/Combobox.test.tsx); Coverage đạt **99.57% Statements**, **100% Functions**, **99.57% Lines**, **88.72% Branches**; 0 lỗi `audit:strict`, 0 lỗi `verify:docs`, 0 lỗi `type-check`, 897/897 tests toàn client PASS, `build` thành công 100%.
 
 ---
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
 import { Page, PageHeader, PageSkeleton, PageErrorState } from '@/components/ui'
 import { getApiError } from '@/lib/api-error'
-import { getScheduleMonthRange } from '@/lib/staff-schedule-calendar'
+import { getScheduleMonthRange } from '@/utils/staff-schedule-calendar'
 import { staffService, type StaffProfile, type StaffSchedule } from '@/services/staff.service'
 
 export default function StaffSchedulePage() {

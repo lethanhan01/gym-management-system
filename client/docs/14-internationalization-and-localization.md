@@ -511,10 +511,10 @@ describe('formatDate() Enterprise Unit Tests', () => {
 Phần này tiến hành giải phẫu trực tiếp các tệp tin liên quan đến i18n hiện có trong mã nguồn RoGym tại [`client/src/lib/`](../src/lib/), chỉ rõ các điểm sáng tạo đã đạt được và các khoảng trống kỹ thuật cần nâng cấp.
 
 #### 1. Đánh Giá Hiện Trạng Các Tệp Tin RoGym:
-* [`client/src/lib/currency.ts`](../src/lib/currency.ts):
+* [`client/src/utils/currency.ts`](../src/utils/currency.ts):
   * **Điểm sáng:** Đã sử dụng `const VND_FORMATTER = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })` ở phạm vi module, đây chính là hình thái sơ khởi của Singleton instance memoization. Có thêm hàm `formatVndCompact`.
   * **Khoảng trống (Gap):** Đang gắn cứng (hardcode) đơn vị tiền `VND` và locale `vi-VN`. Chưa hỗ trợ tham số linh hoạt cho chi nhánh sử dụng Yên Nhật (`JPY`) hoặc Đô la Mỹ (`USD`).
-* [`client/src/lib/date.ts`](../src/lib/date.ts):
+* [`client/src/utils/date.ts`](../src/utils/date.ts):
   * **Điểm sáng:** Đã cấu hình chỉ định rõ ràng `timeZone: 'Asia/Ho_Chi_Minh'` trong các hàm `formatDate`, `formatDateTime`, `formatTime`. Có hàm `getIntlLocale()` đồng bộ động giữa `vi-VN` và `ja-JP`.
   * **Khoảng trống (Gap):** Tại mỗi lần gọi hàm `formatDate()`, một đối tượng `new Intl.DateTimeFormat()` mới lại được khởi tạo (chưa có Map Cache Singleton). Khi render bảng danh sách 1.000 lịch tập hoặc điểm danh, việc này sẽ tạo áp lực rác bộ nhớ đáng kể lên trình thu gom rác (Garbage Collector).
 * [`client/src/lib/i18n.ts`](../src/lib/i18n.ts):

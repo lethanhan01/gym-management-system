@@ -862,7 +862,7 @@ Theo Quyết định Kiến trúc D16, toàn bộ layout và padding/margin tron
 
 ### 8.5. Đóng Gói UI Primitive `<Icon>` Chuẩn Doanh Nghiệp & Tích Hợp Lucide
 
-Hệ thống cung cấp UI primitive chuẩn mực tại [`client/src/components/ui/Icon.tsx`](../src/components/ui/Icon.tsx) phục vụ nhu cầu render icon đồ họa:
+Hệ thống cung cấp UI primitive chuẩn mực tại [`client/src/components/ui/Icon.tsx`](../src/components/ui/typography/Icon.tsx) phục vụ nhu cầu render icon đồ họa:
 
 #### 1. Kiến Trúc Type-Safe & Tree-Shakeable
 Component `<Icon>` nhận trực tiếp Lucide component làm prop `icon`, cho phép Vite và Rollup bundler loại bỏ mã thừa (tree-shaking) tối đa:

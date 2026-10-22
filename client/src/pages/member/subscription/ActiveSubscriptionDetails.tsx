@@ -23,8 +23,8 @@ import {
   VStack,
   type BadgeTone,
 } from '@/components/ui'
-import { formatDate } from '@/lib/date'
-import { gymDateKey, subscriptionEndDateKey } from '@/lib/subscription'
+import { formatDate } from '@/utils/date'
+import { gymDateKey, subscriptionEndDateKey } from '@/utils/subscription'
 import { ActiveSubBenefits } from './active-sub/ActiveSubBenefits'
 import { ActiveSubPaymentPreview } from './active-sub/ActiveSubPaymentPreview'
 

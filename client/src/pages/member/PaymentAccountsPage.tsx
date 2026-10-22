@@ -29,7 +29,7 @@ import {
   maskPaymentAccountRef,
 } from '@/components/payment/payment-method-data'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export default function PaymentAccountsPage() {
   const { t } = useTranslation('member')

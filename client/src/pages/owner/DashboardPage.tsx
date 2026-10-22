@@ -11,7 +11,7 @@ import {
   Shield,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { FEEDBACK_SEVERITY_TONE } from '@/lib/owner-constants'
 import { useAuthStore } from '@/stores/authStore'
 import { feedbackService, type Feedback } from '@/services/feedback.service'

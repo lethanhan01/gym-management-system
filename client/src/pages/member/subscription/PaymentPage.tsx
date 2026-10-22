@@ -24,8 +24,8 @@ import {
   PageSkeleton,
 } from '@/components/ui'
 import { getPaymentMethodOptions } from '@/components/payment/payment-method-data'
-import { formatVnd } from '@/lib/currency'
-import { parsePackageBenefits } from '@/lib/package'
+import { formatVnd } from '@/utils/currency'
+import { parsePackageBenefits } from '@/utils/package'
 
 export default function PaymentPage() {
   const { t } = useTranslation('member')

@@ -115,7 +115,7 @@ Hệ thống backend RoGym trả về lỗi theo chuẩn Problem Details. Fronte
 
 ### 3.2 Cơ Chế Exponential Backoff Kèm Full Jitter (`backoff-retry.ts`)
 
-Khi gặp sự cố mạng chập chờn hoặc máy chủ phản hồi mã lỗi 5xx tạm thời, tiện ích [`retryWithBackoff`](backoff-retry.ts) tự động thực hiện lại yêu cầu:
+Khi gặp sự cố mạng chập chờn hoặc máy chủ phản hồi mã lỗi 5xx tạm thời, tiện ích [`retryWithBackoff`](../utils/backoff-retry.ts) tự động thực hiện lại yêu cầu:
 
 $$\text{CalculatedDelay} = \min\left(\text{maxDelayMs}, \text{initialDelayMs} \times \text{factor}^{\text{attempt} - 1}\right)$$
 
@@ -142,7 +142,7 @@ const ratio = uint32Array[0] / (0xffffffff + 1)
 
 ### 4.1 Bộ Che Giấu Thông Tin Định Danh Cá Nhân (`pii-masker.ts`)
 
-Để tuân thủ các quy định bảo mật dữ liệu người dùng (GDPR / Nghị định bảo vệ dữ liệu cá nhân), [`pii-masker.ts`](pii-masker.ts) cung cấp các thuật toán che giấu ở cấp độ trường và đệ quy toàn bộ object:
+Để tuân thủ các quy định bảo mật dữ liệu người dùng (GDPR / Nghị định bảo vệ dữ liệu cá nhân), [`pii-masker.ts`](../utils/pii-masker.ts) cung cấp các thuật toán che giấu ở cấp độ trường và đệ quy toàn bộ object:
 
 | Loại dữ liệu nhạy cảm | Đầu vào mẫu | Kết quả sau che giấu | Thuật toán áp dụng |
 | :--- | :--- | :--- | :--- |
@@ -177,7 +177,7 @@ const sanitizedMember = maskObjectPII({
 
 Việc gọi `new Intl.NumberFormat()` hoặc `new Intl.DateTimeFormat()` liên tục bên trong vòng lặp render hàng nghìn dòng bảng dữ liệu gây nghẽn Garbage Collection và tụt FPS.
 
-[`formatters.ts`](formatters.ts) giải quyết triệt để vấn đề này bằng cơ chế **Memoization Map Cache**:
+[`formatters.ts`](../utils/formatters.ts) giải quyết triệt để vấn đề này bằng cơ chế **Memoization Map Cache**:
 ```ts
 const numberFormatCache = new Map<string, Intl.NumberFormat>()
 function getNumberFormatter(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
@@ -233,7 +233,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 - **Vai trò:** Parser chuẩn RFC 7807/9457 trích xuất `title`, `detail`, `status`, `code`, và mảng validation errors từ phản hồi của server.
 
 #### 3. `backoff-retry.ts`
-- **File nguồn:** [`backoff-retry.ts`](backoff-retry.ts) | **Kiểm thử:** [`backoff-retry.test.ts`](backoff-retry.test.ts)
+- **File nguồn:** [`backoff-retry.ts`](../utils/backoff-retry.ts) | **Kiểm thử:** [`backoff-retry.test.ts`](../utils/backoff-retry.test.ts)
 - **Vai trò:** Hàm thử lại bất đồng bộ với thuật toán Exponential Backoff và Full Jitter sử dụng bộ sinh số ngẫu nhiên an toàn mã hóa.
 
 #### 4. `trace-context.ts`
@@ -245,7 +245,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 ### 7.2 Cụm 2: Security & Privacy
 
 #### 5. `pii-masker.ts`
-- **File nguồn:** [`pii-masker.ts`](pii-masker.ts) | **Kiểm thử:** [`pii-masker.test.ts`](pii-masker.test.ts)
+- **File nguồn:** [`pii-masker.ts`](../utils/pii-masker.ts) | **Kiểm thử:** [`pii-masker.test.ts`](../utils/pii-masker.test.ts)
 - **Vai trò:** Che giấu thông tin cá nhân (SĐT, Email, CCCD, STK) cho từng chuỗi hoặc đệ quy toàn bộ cấu trúc Object.
 
 ---
@@ -261,15 +261,15 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 ### 7.4 Cụm 4: Formatters & Internationalization
 
 #### 7. `date.ts`
-- **File nguồn:** [`date.ts`](date.ts) | **Kiểm thử:** [`date.test.ts`](date.test.ts)
+- **File nguồn:** [`date.ts`](../utils/date.ts) | **Kiểm thử:** [`date.test.ts`](../utils/date.test.ts)
 - **Vai trò:** Định dạng ngày tháng, giờ giấc, chuyển đổi qua lại giữa ISO UTC và giờ địa phương Việt Nam (`Asia/Ho_Chi_Minh`).
 
 #### 8. `formatters.ts`
-- **File nguồn:** [`formatters.ts`](formatters.ts) | **Kiểm thử:** [`formatters.test.ts`](formatters.test.ts)
+- **File nguồn:** [`formatters.ts`](../utils/formatters.ts) | **Kiểm thử:** [`formatters.test.ts`](../utils/formatters.test.ts)
 - **Vai trò:** Cung cấp các formatter hiệu năng cao có bộ đệm memoization cho tiền tệ, ngày tháng và số lượng.
 
 #### 9. `currency.ts`
-- **File nguồn:** [`currency.ts`](currency.ts) | **Kiểm thử:** [`currency.test.ts`](currency.test.ts)
+- **File nguồn:** [`currency.ts`](../utils/currency.ts) | **Kiểm thử:** [`currency.test.ts`](../utils/currency.test.ts)
 - **Vai trò:** Điểm re-export quy chuẩn duy nhất cho các hàm định dạng tiền tệ `formatVnd` và `formatVndCompact`.
 
 #### 10. `i18n.ts`
@@ -285,7 +285,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 ### 7.5 Cụm 5: Design Tokens & Styling Engine
 
 #### 12. `utils.ts`
-- **File nguồn:** [`utils.ts`](utils.ts) | **Kiểm thử:** [`utils.test.ts`](utils.test.ts)
+- **File nguồn:** [`utils.ts`](../utils/utils.ts) | **Kiểm thử:** [`utils.test.ts`](../utils/utils.test.ts)
 - **Vai trò:** Xuất hàm `cn(...inputs)` kết hợp giữa `clsx` và `tailwind-merge` để xử lý classnames điều kiện và khử xung đột class Tailwind.
 
 #### 13. `variants.ts`
@@ -305,7 +305,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 - **Vai trò:** Tích hợp bộ SDK LINE Front-end Framework (LIFF), hỗ trợ đăng nhập, trích xuất ID token và chế độ Mock giả lập trong môi trường phát triển local.
 
 #### 16. `line-browser.ts`
-- **File nguồn:** [`line-browser.ts`](line-browser.ts) | **Kiểm thử:** [`line-browser.test.ts`](line-browser.test.ts)
+- **File nguồn:** [`line-browser.ts`](../utils/line-browser.ts) | **Kiểm thử:** [`line-browser.test.ts`](../utils/line-browser.test.ts)
 - **Vai trò:** Kiểm tra xem trình duyệt hiện tại có phải là LINE In-App Browser hay không để tối ưu giao diện.
 
 #### 17. `lazyWithRetry.ts`
@@ -325,31 +325,31 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 - **Vai trò:** Hệ thống thông báo nổi (Sonner toast wrapper) tích hợp giao diện RoGym Notification UI, hỗ trợ tone màu và tự động khử trùng lặp (Deduplication trong 1.5s).
 
 #### 20. `status.ts`
-- **File nguồn:** [`status.ts`](status.ts) | **Kiểm thử:** [`status.test.ts`](status.test.ts)
+- **File nguồn:** [`status.ts`](../utils/status.ts) | **Kiểm thử:** [`status.test.ts`](../utils/status.test.ts)
 - **Vai trò:** Ánh xạ trạng thái chuỗi bất kỳ từ backend (`active`, `pending`, `completed`, `cancelled`...) sang nhãn dịch thuật (`statusLabel`) và Semantic Tone (`statusTone`).
 
 #### 21. `subscription.ts`
-- **File nguồn:** [`subscription.ts`](subscription.ts) | **Kiểm thử:** [`subscription.test.ts`](subscription.test.ts)
+- **File nguồn:** [`subscription.ts`](../utils/subscription.ts) | **Kiểm thử:** [`subscription.test.ts`](../utils/subscription.test.ts)
 - **Vai trò:** Tính toán tính hợp lệ của hợp đồng tập luyện theo ngày địa phương Việt Nam (`hasActiveSubscription`, `isSubscriptionActive`).
 
 #### 22. `subscriptionResponse.ts`
-- **File nguồn:** [`subscriptionResponse.ts`](subscriptionResponse.ts) | **Kiểm thử:** [`subscriptionResponse.test.ts`](subscriptionResponse.test.ts)
+- **File nguồn:** [`subscriptionResponse.ts`](../utils/subscriptionResponse.ts) | **Kiểm thử:** [`subscriptionResponse.test.ts`](../utils/subscriptionResponse.test.ts)
 - **Vai trò:** Kiểm tra và bóc tách dữ liệu phản hồi danh sách hợp đồng hội viên, ném ngoại lệ `InvalidSubscriptionResponseError` nếu cấu trúc sai lệch.
 
 #### 23. `package.ts`
-- **File nguồn:** [`package.ts`](package.ts) | **Kiểm thử:** [`package.test.ts`](package.test.ts)
+- **File nguồn:** [`package.ts`](../utils/package.ts) | **Kiểm thử:** [`package.test.ts`](../utils/package.test.ts)
 - **Vai trò:** Phân tích cú pháp danh sách quyền lợi gói tập (`parsePackageBenefits`), tương thích cả định dạng JSON lẫn văn bản xuống dòng cũ.
 
 #### 24. `shift.ts`
-- **File nguồn:** [`shift.ts`](shift.ts)
+- **File nguồn:** [`shift.ts`](../utils/shift.ts)
 - **Vai trò:** Chuyển đổi mã ca làm việc của nhân viên (`morning`, `afternoon`, `evening`) sang nhãn hiển thị đa ngôn ngữ.
 
 #### 25. `staff-schedule-calendar.ts`
-- **File nguồn:** [`staff-schedule-calendar.ts`](staff-schedule-calendar.ts)
+- **File nguồn:** [`staff-schedule-calendar.ts`](../utils/staff-schedule-calendar.ts)
 - **Vai trò:** Tiện ích tính toán khoảng ngày bắt đầu/kết thúc tháng phục vụ dựng lưới lịch làm việc ca nhân viên.
 
 #### 26. `score-utils.ts`
-- **File nguồn:** [`score-utils.ts`](score-utils.ts) | **Kiểm thử:** [`score-utils.test.ts`](score-utils.test.ts)
+- **File nguồn:** [`score-utils.ts`](../utils/score-utils.ts) | **Kiểm thử:** [`score-utils.test.ts`](../utils/score-utils.test.ts)
 - **Vai trò:** Tính toán tone màu và định dạng điểm số thể trạng học viên (`scoreTone`, `scoreColor`, `scoreLabel`).
 
 #### 27. `owner-constants.ts`

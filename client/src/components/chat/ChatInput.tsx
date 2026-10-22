@@ -11,12 +11,12 @@ import {
 } from 'react'
 import { ImageIcon, Smile, Send, X, Loader2 } from 'lucide-react'
 import type { EmojiClickData } from 'emoji-picker-react'
-import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/Popover'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import { Button, Image, Input, Textarea } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 const LazyEmojiPicker = lazy(() =>
   import('./LazyEmojiPicker').then((mod) => ({ default: mod.LazyEmojiPicker }))

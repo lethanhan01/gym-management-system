@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Lock, Mail } from 'lucide-react'
 import { authService } from '@/services/auth.service'
 import subscriptionService from '@/services/subscription.service'
-import { hasActiveSubscription } from '@/lib/subscription'
+import { hasActiveSubscription } from '@/utils/subscription'
 import { useAuthStore, type AuthUser } from '@/stores/authStore'
 import {
   classifySubscriptionCheckError,

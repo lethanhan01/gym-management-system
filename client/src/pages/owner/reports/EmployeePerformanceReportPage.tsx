@@ -21,15 +21,15 @@ import {
   PageEmptyState,
   Select,
 } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import { getApiError } from '@/lib/api-error'
-import { formatTime, todayInput } from '@/lib/date'
+import { formatTime, todayInput } from '@/utils/date'
 import {
   reportService,
   type EmployeePerformanceItem,
   type EmployeePerformanceDetail,
 } from '@/services/report.service'
-import { scoreLabel, scoreTone } from '@/lib/score-utils'
+import { scoreLabel, scoreTone } from '@/utils/score-utils'
 import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
 
 type FilterMode = 'month' | 'quarter' | 'custom'

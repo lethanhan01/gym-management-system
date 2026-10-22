@@ -13,7 +13,7 @@ import {
   Text,
   VStack,
 } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import {
   buildCalendarGrid,
   fmtMonthYear,

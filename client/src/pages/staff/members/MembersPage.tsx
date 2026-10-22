@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { formatDate } from '@/lib/date'
+import { formatDate } from '@/utils/date'
 import { memberService, type TrainerStudentSummary } from '@/services/member.service'
 import { useAuthStore } from '@/stores/authStore'
 import {

@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { Check, Pencil, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
 import {
   Button,

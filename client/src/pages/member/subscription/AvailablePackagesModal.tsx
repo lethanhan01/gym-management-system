@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { ArrowUpDown, Check, Users, UserX } from 'lucide-react'
 import packageService, { type Package } from '@/services/package.service'
 import { Badge, Button, Card, Modal, SearchToolbar } from '@/components/ui'
-import { formatVnd } from '@/lib/currency'
-import { parsePackageBenefits } from '@/lib/package'
+import { formatVnd } from '@/utils/currency'
+import { parsePackageBenefits } from '@/utils/package'
 
 export interface AvailablePackagesModalProps {
   open: boolean
