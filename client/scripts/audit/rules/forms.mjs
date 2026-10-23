@@ -35,4 +35,25 @@ export const rules = {
     },
     message: 'Trường nhập liệu biểu mẫu thiếu nhãn liên kết trợ năng',
   },
+
+  NO_UNCONTROLLED_TO_CONTROLLED_DRIFT: {
+    id: 'NO_UNCONTROLLED_TO_CONTROLLED_DRIFT',
+    domain: 'forms',
+    canonicalId: 'STD-FORM-002',
+    docRef: 'SEM-FORM-002',
+    severity: 'WARNING',
+    description: 'Cấm truyền value={data?.field} vào input mà thiếu fallback ?? "" hoặc || "".',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_UNCONTROLLED_TO_CONTROLLED_DRIFT')) return null
+      if (/<(?:Input|Textarea|input|textarea)\b/.test(line) || /value=\{/.test(line)) {
+        const block = getTagBlock(lines, idx, 6)
+        if (/value=\{\s*[\w.]+\?\.\w+\s*\}/.test(block)) {
+          return 'Truyền value={...?.field} vào input thiếu fallback ?? "" hoặc || "" gây Uncontrolled to Controlled drift'
+        }
+      }
+      return null
+    },
+    message: 'Input nhận value={...?.field} thiếu fallback ?? "" gây Uncontrolled to Controlled drift',
+  },
 }

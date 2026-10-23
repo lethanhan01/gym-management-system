@@ -5,6 +5,12 @@
   "src/components/shared/bottom-nav/BottomNav.tsx": {
     "NO_UNSTABLE_KEY": 1
   },
+  "src/components/subscription/PackagePicker.tsx": {
+    "NO_BYPASS_PORTAL_OVERLAYS": 1
+  },
+  "src/components/ui/forms/FilterDropdown.tsx": {
+    "NO_BYPASS_PORTAL_OVERLAYS": 1
+  },
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_RAW_SVG_IN_JSX": 1
   },
@@ -13,6 +19,9 @@
   },
   "src/pages/trainer/chat/TrainerChatPage.tsx": {
     "NO_UNSTABLE_KEY": 1
+  },
+  "src/pages/trainer/DashboardPage.tsx": {
+    "NO_BYPASS_PORTAL_OVERLAYS": 1
   },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "NO_UNSTABLE_KEY": 1

@@ -1,23 +1,69 @@
 {
+  "src/components/home/HomeNavbar.tsx": {
+    "NO_LEAKING_EVENT_LISTENERS": 1
+  },
+  "src/components/subscription/PackagePicker.tsx": {
+    "NO_LEAKING_EVENT_LISTENERS": 1
+  },
+  "src/components/ui/data-display/Image.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 2
+  },
+  "src/components/ui/forms/DatePickerInput.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
+  "src/pages/liff/LiffEntryPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
   "src/pages/member/PaymentAccountsPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },
   "src/pages/member/subscription/CurrentPackagePage.tsx": {
     "NO_EFFECT_FETCH": 2
   },
+  "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 2
+  },
+  "src/pages/member/workout/CancelPtBookingModal.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
+  "src/pages/member/workout/create-session/useCreateWorkoutDaySession.ts": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
+  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 2
+  },
   "src/pages/owner/DashboardPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },
+  "src/pages/owner/packages/PackagesPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
+  "src/pages/staff/attendance/AttendancePage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
   "src/pages/staff/DashboardPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_EFFECT_FETCH": 2
   },
   "src/pages/staff/equipment/EquipmentPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },
+  "src/pages/staff/renewal/RenewalPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
+  "src/pages/trainer/chat/TrainerChatPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 1
+  },
   "src/pages/trainer/DashboardPage.tsx": {
     "NO_EFFECT_FETCH": 1
   },
+  "src/pages/trainer/plans/PlanBuilderPage.tsx": {
+    "NO_EFFECT_DERIVED_STATE": 2
+  },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "NO_EFFECT_FETCH": 1
+  },
+  "src/stores/subscriptionStore.ts": {
+    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
   }
 }

@@ -242,5 +242,38 @@ export const rules = {
     },
     message: 'Sử dụng class CSS tùy tiện hoặc class legacy đã bị giải thể. Bắt buộc dùng Semantic Tokens (bg-surface-*, text-fg-*, border-line-*, bg-action-*, status-*) hoặc Primitive Components đã được phê duyệt.',
   },
+
+  NO_DECORATIVE_BORDER_OVERLOAD: {
+    id: 'NO_DECORATIVE_BORDER_OVERLOAD',
+    domain: 'css-tokens',
+    canonicalId: 'SEM-TOKEN-013',
+    docRef: 'SEM-TOKEN-013',
+    severity: 'WARNING',
+    description: 'Cấm sử dụng các viền dày kịt border-2, border-4, border-8 trên các component giao diện thông thường.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      !rel.startsWith('src/components/ui/') &&
+      !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_DECORATIVE_BORDER_OVERLOAD')) return false
+      return /(?:^|[\s"'`])border-(?:2|4|8)(?:[\s"'`]|$)/.test(line)
+    },
+    message: 'Sử dụng viền dày kịt (border-2 / border-4 / border-8) gây hiệu ứng Prison Grid',
+  },
+
+  NO_PADDING_OVERFLOW_DRIFT: {
+    id: 'NO_PADDING_OVERFLOW_DRIFT',
+    domain: 'css-tokens',
+    canonicalId: 'SEM-TOKEN-014',
+    docRef: 'SEM-TOKEN-014',
+    severity: 'WARNING',
+    description: 'Cấm đặt padding quá lớn gây tràn màn hình ngang (Horizontal Overflow) trên LINE Mini App / Mobile viewport.',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_PADDING_OVERFLOW_DRIFT')) return false
+      return /(?<![a-z0-9:-])p-(?:8|10|12|14|16|20)\b/.test(line)
+    },
+    message: 'Đặt padding quá lớn (p-8/p-10/p-12/p-16) thiếu tiền tố responsive gây tràn màn hình trên mobile',
+  },
 }
 

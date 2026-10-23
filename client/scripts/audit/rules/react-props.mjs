@@ -141,4 +141,110 @@ export const rules = {
     },
     message: 'Sử dụng giá trị tone không chuẩn (đặc biệt cấm "error"; dùng "danger" thay thế)',
   },
+
+  NO_INLINE_COMPONENT_DEFINITION: {
+    id: 'NO_INLINE_COMPONENT_DEFINITION',
+    domain: 'react-props',
+    canonicalId: 'STD-REACT-007',
+    docRef: 'SEM-REACT-007',
+    severity: 'ERROR',
+    description: 'Cấm định nghĩa component con trong render body của component cha.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      (rel.startsWith('src/components/') || rel.startsWith('src/pages/')) &&
+      !isTestFile(rel),
+    checkFile: (content, rel, lines, isExempt) => {
+      if (isExempt('NO_INLINE_COMPONENT_DEFINITION')) return []
+      const violations = []
+      let depth = 0
+      let inParentComponent = false
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i]
+        const trimmed = line.trim()
+        if (trimmed.startsWith('//') || trimmed.startsWith('/*')) continue
+
+        if (depth === 0) {
+          if (
+            /(?:export\s+(?:default\s+)?)?(?:function\s+[A-Z]\w*|const\s+[A-Z]\w*\s*=\s*(?:React\.)?(?:memo|forwardRef|\([^)]*\)\s*=>))/.test(trimmed)
+          ) {
+            inParentComponent = true
+          }
+        } else if (inParentComponent && depth > 0) {
+          const isInlineComponent =
+            /(?:function\s+([A-Z]\w*)|const\s+([A-Z]\w*)\s*=\s*(?:React\.)?(?:memo|forwardRef|\([^)]*\)\s*=>))/.test(trimmed)
+          if (isInlineComponent) {
+            const peek = lines.slice(i, Math.min(lines.length, i + 15)).join('\n')
+            if (/<[A-Z]\w*|<[a-z]+|\/>|<\//.test(peek)) {
+              violations.push({
+                line: i + 1,
+                text: `Component con định nghĩa bên trong thân component cha (${path.basename(rel)}). Bắt buộc tách ra ngoài module scope.`,
+              })
+            }
+          }
+        }
+
+        for (const ch of line) {
+          if (ch === '{') depth++
+          else if (ch === '}') {
+            depth--
+            if (depth <= 0) {
+              depth = 0
+              inParentComponent = false
+            }
+          }
+        }
+      }
+
+      return violations
+    },
+    message: 'Component con được định nghĩa bên trong thân render của component cha',
+  },
+
+  NO_ZERO_LEAK_CONDITIONAL_RENDER: {
+    id: 'NO_ZERO_LEAK_CONDITIONAL_RENDER',
+    domain: 'react-props',
+    canonicalId: 'STD-REACT-008',
+    docRef: 'SEM-REACT-008',
+    severity: 'WARNING',
+    description: 'Cấm conditional rendering dạng count && <Component /> hoặc total && gây rò rỉ số 0.',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_ZERO_LEAK_CONDITIONAL_RENDER')) return false
+      if (/^\s*(?:if|while|for)\b/.test(line)) return false
+      return /(?<![><!=])\b(?:\w+\.)?(?:count|total|amount|score|balance|unreadCount|itemCount)\s*&&(?!&)/i.test(line)
+    },
+    message: 'Biểu thức số đếm && trong JSX có thể render ký tự số "0". Dùng count > 0 ? ... : null hoặc Boolean(count) &&',
+  },
+
+  NO_BYPASS_PORTAL_OVERLAYS: {
+    id: 'NO_BYPASS_PORTAL_OVERLAYS',
+    domain: 'react-props',
+    canonicalId: 'STD-REACT-009',
+    docRef: 'SEM-REACT-009',
+    severity: 'WARNING',
+    description: 'Cấm tự dựng Modal/Dialog/Overlay toàn màn hình mà không kết xuất qua Portal/Modal primitive.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      (rel.startsWith('src/pages/') || rel.startsWith('src/components/')) &&
+      !rel.startsWith('src/components/ui/overlay/') &&
+      !isTestFile(rel),
+    checkFile: (content, rel, lines, isExempt) => {
+      if (isExempt('NO_BYPASS_PORTAL_OVERLAYS')) return []
+      const hasOverlayClass = /\bfixed\s+inset-0\b/.test(content) || /role=["']dialog["']/.test(content)
+      if (!hasOverlayClass) return []
+      const hasPortalImport = /import\b[^;]*\b(?:Portal|Modal|Dialog|Sheet|Popover)\b[^;]*from\b/.test(content)
+      if (!hasPortalImport) {
+        const lineIdx = lines.findIndex((l) => /\bfixed\s+inset-0\b/.test(l) || /role=["']dialog["']/.test(l))
+        return [
+          {
+            line: lineIdx !== -1 ? lineIdx + 1 : 1,
+            text: `Dựng Overlay/Dialog tự chế (${path.basename(rel)}) mà không kết xuất qua <Portal> hoặc primitive Modal/Dialog`,
+          },
+        ]
+      }
+      return []
+    },
+    message: 'Overlay/Dialog tự chế không kết xuất qua <Portal> gây nguy cơ clipping và sai lệch stacking context',
+  },
 }
