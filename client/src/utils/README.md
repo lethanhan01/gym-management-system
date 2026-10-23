@@ -17,7 +17,8 @@
 5. [Chương 5: Cây Quyết Định Định Vị Tiện Ích Trong 15 Giây (Decision Tree)](#chương-5-cây-quyết-định-định-vị-tiện-ích-trong-15-giây-decision-tree)
 6. [Chương 6: Catalog Toàn Diện 100% Modules Tại `utils/` (15 Modules)](#chương-6-catalog-toàn-diện-100-modules-tại-utils-15-modules)
 7. [Chương 7: Tiêu Chuẩn Kiểm Thử Tiện Ích Với Vitest (Unit Testing Standards)](#chương-7-tiêu-chuẩn-kiểm-thử-tiện-ích-với-vitest-unit-testing-standards)
-8. [Chương 8: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-8-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-9-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
 
 ---
 
@@ -260,9 +261,99 @@ describe('formatDate()', () => {
 
 ---
 
-## CHƯƠNG 8: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+## CHƯƠNG 8: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
 
-### 8.1 Năm Nguyên Tắc Bắt Buộc Khi Làm Việc Với `src/utils/`
+> [!CAUTION]
+> Tầng tiện ích (`client/src/utils/`) là nền tảng tính toán toán học và nghiệp vụ cốt lõi cho toàn bộ giao diện RoGym. Việc đột biến trực tiếp mảng đầu vào, duy trì biến toàn cục mutable, hoặc phân tán logic tính toán nghiệp vụ gym ra các components sẽ ngay lập tức gây ra các lỗi bóng ma (Ghost Mutation Bugs), phá vỡ cơ chế phát hiện thay đổi của React và gây sai lệch dữ liệu tài chính nghiêm trọng. 100% lập trình viên phải tuyệt đối tuân thủ các quy tắc sau.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm & Đo Lường Hậu Quả Hệ Thống
+
+| Mã Quy Tắc | Hành Vi Nghiêm Cấm Tuyệt Đối | Mức Độ | Bán Kính Ảnh Hưởng (Blast Radius) | Hậu Quả Hệ Thống & Trải Nghiệm Người Dùng |
+| :--- | :--- | :---: | :--- | :--- |
+| `RULE_NO_MUTATING_PROPS_OR_STATE` | Đột biến trực tiếp mảng hoặc đối tượng đầu vào trong hàm tiện ích (dùng `sort()`, `splice()`, `reverse()` thay vì `toSorted()`, `slice()`) | **CRITICAL** | Bộ Nhớ Cache & Toàn Bộ Cây DOM | Gây đột biến ngầm React Query Cache hoặc State nội bộ (Ghost Mutation Bug); React không phát hiện thay đổi con trỏ tham chiếu nên không kích hoạt re-render; giao diện hiển thị dữ liệu sai lệch. |
+| `RULE_NO_MUTABLE_UTILS` | Khai báo biến `let` toàn cục hoặc lưu trữ in-memory state bên trong các module tiện ích | **CRITICAL** | Toàn Ứng Dụng & Test Suites | Biến hàm thuần túy thành impure (bất định); gây ô nhiễm dữ liệu giữa các test cases (Test Pollution) và rò rỉ trạng thái giữa các phiên người dùng. |
+| `RULE_NO_FRAGMENTED_CALCULATORS` | Viết logic tính toán nghiệp vụ gym (tính hạn gói tập, tính lương/ca PT, tính điểm thể trạng) rải rác trong UI component | **SEVERE** | Nghiệp Vụ Kinh Doanh & Báo Cáo | Gây hiện tượng trôi dạt nghiệp vụ (Business Logic Drift); số liệu trên Dashboard lệch so với trang Thanh toán; cực kỳ rủi ro khi có thay đổi chính sách gói tập. |
+| `RULE_NO_UNLOCKED_TIMEZONE` | Sử dụng `new Date()` thuần mà không khóa cứng múi giờ `Asia/Ho_Chi_Minh` (UTC+7) | **SEVERE** | Dữ Liệu Thời Gian Toàn Hệ Thống | Gây lệch ngày điểm danh, nhảy sai ca trực của PT khi thiết bị học viên/nhân viên ở múi giờ khác hoặc server trả về chuỗi UTC. |
+| `RULE_NO_BARREL_IMPORT_UTILS` | Import tiện ích từ barrel file `src/utils/index.ts` thay vì import trực tiếp từ file cụ thể | **SEVERE** | Bundle Size & Tốc Độ Tải Trang | Vô hiệu hóa tính năng Tree-shaking; kéo theo toàn bộ regex và helpers không dùng vào chunk của trang, làm tăng kích thước tải trang ban đầu. |
+
+---
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật Đột Biến Dữ Liệu
+
+#### Lỗi Đột Biến Mảng Trực Tiếp (In-Place Mutation Bug) So Với Chuẩn Mực Hàm Thuần Túy Bất Biến:
+
+```mermaid
+graph TD
+    subgraph AntiPattern["Đột Biến Trực Tiếp Mảng (In-Place Mutation Bug)"]
+        Cache1["TanStack Query Cache: [LogA, LogB, LogC]"] --> SortFunc["sortWorkoutLogs(logs) dùng logs.sort()"]
+        SortFunc --> Mutated["Cache Gốc Bị Đột Biến Ngầm Cùng Tham Chiếu"]
+        Mutated --> Bug["React So Sánh prev === next (Bỏ Qua Render) -> UI Giữ Nguyên Dữ Liệu Cũ!"]
+    end
+
+    subgraph BestPractice["Chuẩn Mực: Hàm Thuần Túy Bất Biến (Immutable Pure Function)"]
+        Cache2["TanStack Query Cache: [LogA, LogB, LogC]"] --> PureFunc["sortWorkoutLogs(logs) dùng [...logs].sort()"]
+        PureFunc --> NewArray["Tạo Ra Mảng Mới Hoàn Toàn [LogC, LogB, LogA]"]
+        NewArray --> SafeRender["React Phát Hiện Tham Chiếu Mới -> Kích Hoạt Re-render Chính Xác 100%"]
+    end
+```
+
+---
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Công thức 1: Khắc phục triệt để lỗi đột biến mảng bằng bản sao bất biến (`sortWorkoutLogs`)
+
+##### ❌ Code Sai Phạm (Đột Biến Trực Tiếp Tham Chiếu Props / Cache):
+```typescript
+// ANTI-PATTERN: logs.sort() thay đổi trực tiếp thứ tự phần tử trong mảng gốc!
+export function sortWorkoutLogs(logs: WorkoutLog[]): WorkoutLog[] {
+  return logs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+import type { WorkoutLog } from '@/types'
+
+// CHUẨN MỰC: Nhận mảng readonly và sao chép trước khi sắp xếp (Pure Function)
+export function sortWorkoutLogs(logs: readonly WorkoutLog[]): WorkoutLog[] {
+  return [...logs].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+```
+
+---
+
+#### Công thức 2: Hợp nhất logic tính toán hạn dùng gói tập vào Domain Calculator tập trung
+
+##### ❌ Code Sai Phạm (Tự Viết Logic Kiểm Tra Rải Rác Trên UI):
+```typescript
+// ANTI-PATTERN: Viết ad-hoc trên component UI, không xử lý timezone UTC+7
+const isExpired = new Date(subscription.endDate).getTime() < Date.now()
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+// CHUẨN MỰC: Sử dụng domain calculator tập trung tại @/utils/subscription
+import { hasActiveSubscription } from '@/utils/subscription'
+
+const isExpired = !hasActiveSubscription(subscription)
+```
+
+---
+
+### 8.4 Checklist Nghiệm Thu PR Dành Cho Utilities & Calculators (Definition of Done)
+
+- [ ] **100% Pure Functions:** Toàn bộ hàm tính toán nhận tham số `readonly`, không làm thay đổi giá trị của đối số truyền vào và không sinh side-effect.
+- [ ] **100% An Toàn Thao Tác Mảng:** Các hàm thao tác mảng (`sort`, `reverse`, `splice`) phải tạo bản sao mới bằng toán tử spread `[...items]` hoặc phương thức chuẩn ES2023 (`toSorted()`, `toReversed()`).
+- [ ] **Khóa Múi Giờ UTC+7:** Toàn bộ tiện ích xử lý định dạng ngày tháng phải sử dụng múi giờ Việt Nam `Asia/Ho_Chi_Minh`.
+- [ ] **Hợp Nhất Nghiệp Vụ:** Không viết logic tính toán gói tập, ca trực hoặc thang điểm rải rác trong UI components; 100% phải quy tụ về `@/utils/<domain>.ts`.
+- [ ] **100% Direct Import:** Tuyệt đối không import từ file barrel `@/utils`; 100% import phải trỏ trực tiếp (ví dụ `@/utils/date`, `@/utils/cn`).
+
+---
+
+## CHƯƠNG 9: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+
+### 9.1 Năm Nguyên Tắc Bắt Buộc Khi Làm Việc Với `src/utils/`
 
 1. **Hàm Phải Thuần Túy:** Tuyệt đối không tạo kết nối mạng, không đọc `window.localStorage` hoặc biến toàn cục mutable trong hàm tiện ích.
 2. **Khóa Múi Giờ UTC+7:** Xử lý ngày tháng luôn chỉ định múi giờ `Asia/Ho_Chi_Minh` để bảo đảm tính thống nhất cho hệ thống phòng gym.

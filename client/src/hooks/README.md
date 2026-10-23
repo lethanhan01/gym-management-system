@@ -16,7 +16,8 @@
 5. [Chương 5: Cây Quyết Định Thiết Kế & Lựa Chọn Hook (3 Decision Trees)](#chương-5-cây-quyết-định-thiết-kế-lựa-chọn-hook-3-decision-trees)
 6. [Chương 6: Catalog Toàn Diện 100% Hooks (`hooks/` & `hooks/queries/`)](#chương-6-catalog-toàn-diện-100-hooks-hooks-hooksqueries)
 7. [Chương 7: Chuẩn Mực Kiểm Thử Hook (Testing Standards With Vitest & RTL)](#chương-7-chuẩn-mực-kiểm-thử-hook-testing-standards-with-vitest-rtl)
-8. [Chương 8: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-9-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
 
 ---
 
@@ -549,9 +550,159 @@ describe('useTrainerPlansQuery', () => {
 
 ---
 
-## CHƯƠNG 8: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+## CHƯƠNG 8: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
 
-### 8.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
+> [!CAUTION]
+> Hooks là trái tim điều khiển vòng đời và trạng thái phản ứng (reactivity) của RoGym. Việc lạm dụng hooks (đặc biệt là `useEffect`), tính toán sai vòng đời, hoặc bỏ quên hàm dọn dẹp tài nguyên sẽ lập tức dẫn đến Memory Leak, Race Conditions, giật lag UI do render thừa, và phá vỡ kiến trúc đơn hướng của React. 100% lập trình viên phải tuyệt đối tuân thủ các điều cấm sau đây.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm & Đo Lường Hậu Quả Hệ Thống
+
+| Mã Quy Tắc | Hành Vi Nghiêm Cấm Tuyệt Đối | Mức Độ | Bán Kính Ảnh Hưởng (Blast Radius) | Hậu Quả Hệ Thống & Trải Nghiệm Người Dùng |
+| :--- | :--- | :---: | :--- | :--- |
+| `RULE_NO_EFFECT_FETCH` | Tự viết `fetch` / `axios` trực tiếp trong `useEffect` trên UI component hoặc custom utility hook | **CRITICAL** | Tầng Mạng & Toàn bộ Màn hình | Gây Race Conditions (dữ liệu request trước đè request sau), Request Waterfall, mất sạch cơ chế caching, deduplication, retry tự động của TanStack Query. |
+| `RULE_NO_EFFECT_DERIVED_STATE` | Dùng `useEffect` kết hợp `setState` để tính toán giá trị phụ thuộc vào Props hoặc State khác | **SEVERE** | Chu kỳ Render Component | Gây ra **Double Render Cycle** (Render 1 với data cũ -> Effect kích hoạt -> setState -> Render 2 với data mới). Gây giật lag UI, layout flash, và lãng phí CPU. |
+| `RULE_NO_EFFECT_EVENT_HANDLING` | Đặt logic phản hồi hành động người dùng (click, submit) vào `useEffect` dựa trên cờ boolean | **SEVERE** | Luồng Tương Tác & Form | Làm mất tính nhân quả (causality) trực tiếp, dễ gây vòng lặp vô tận (Infinite Re-render Loops), cực kỳ khó lần vết và debug khi form bị submit lặp. |
+| `RULE_NO_LEAKING_EVENT_LISTENERS` | Đăng ký `addEventListener` (resize, scroll, keydown, socket) mà thiếu cleanup function hoặc thiếu `{ passive: true }` | **CRITICAL** | Trình Duyệt & Bộ Nhớ RAM | Gây **Memory Leak** nghiêm trọng; các ghost listeners tiếp tục chạy ngầm sau khi unmount gây đơ lag trình duyệt và bắn sự kiện rác. |
+| `RULE_NO_HOOK_COLOCATION_VIOLATION` | Đưa các hook chỉ dùng riêng cho 1 page/feature vào thư mục dùng chung `src/hooks/` | **MODERATE** | Cấu Trúc Mã Nguồn | Làm ô nhiễm global namespace của hooks, tăng sự phụ thuộc lỏng lẻo, gây khó khăn cho việc bảo trì hoặc dọn dẹp code khi xóa tính năng. |
+
+---
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật Vòng Đời Render
+
+#### Vòng Lặp Render Lãng Phí (Double Render Cycle) Do Lạm Dụng useEffect So Với Pure Derived Computation:
+
+```mermaid
+graph TD
+    subgraph AntiPattern["Lạm Dụng useEffect Cho Derived State (Anti-Pattern)"]
+        P1["Props hoặc State Thay Đổi"] --> R1["Render Lần 1: Hiển Thị Dữ Liệu Cũ (Stale UI)"]
+        R1 --> E1["useEffect Kích Hoạt Sau Render"]
+        E1 --> S1["Gọi setState Với Giá Trị Mới"]
+        S1 --> R2["Render Lần 2: Cập Nhật Dữ Liệu Mới (Flicker / Layout Shift)"]
+    end
+
+    subgraph BestPractice["Chuẩn Mực: Tính Trực Tiếp Hoặc useMemo"]
+        P2["Props hoặc State Thay Đổi"] --> C2["Tính Trực Tiếp Trong Quá Trình Render"]
+        C2 --> R3["Render Duy Nhất 1 Lần: Hiển Thị Ngay Dữ Liệu Mới Chính Xác"]
+    end
+```
+
+---
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Công thức 1: Phòng chống rò rỉ tài nguyên với Event Listener an toàn (`useWindowDimensions`)
+
+##### ❌ Code Sai Phạm (Gây Memory Leak & Cản Trở Scroll Performance):
+```typescript
+// ANTI-PATTERN: Không dọn dẹp listener, không có passive flag
+export function useWindowDimensions() {
+  const [dimensions, setDimensions] = useState({ width: window.innerWidth, height: window.innerHeight })
+
+  useEffect(() => {
+    window.addEventListener('resize', () => {
+      setDimensions({ width: window.innerWidth, height: window.innerHeight })
+    })
+    // THIẾU return () => window.removeEventListener(...)
+  }, [])
+
+  return dimensions
+}
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+import { useState, useEffect } from 'react'
+
+export interface WindowDimensions {
+  width: number
+  height: number
+}
+
+export function useWindowDimensions(): WindowDimensions {
+  const [dimensions, setDimensions] = useState<WindowDimensions>(() => ({
+    width: typeof window !== 'undefined' ? window.innerWidth : 0,
+    height: typeof window !== 'undefined' ? window.innerHeight : 0,
+  }))
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const handleResize = () => {
+      setDimensions({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      })
+    }
+
+    // Luôn sử dụng { passive: true } cho các sự kiện kích thước/cuộn
+    window.addEventListener('resize', handleResize, { passive: true })
+
+    // BẮT BUỘC có hàm cleanup để triệt tiêu 100% memory leak
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return dimensions
+}
+```
+
+---
+
+#### Công thức 2: Khai tử Double Render - Chuyển đổi từ `useEffect` sang Pure Derived State
+
+##### ❌ Code Sai Phạm (Double Render Cycle & Giật Lag UI):
+```typescript
+// ANTI-PATTERN: useEffect để tính toán dữ liệu dẫn xuất từ danh sách học viên
+export function useFilteredStudents(students: Student[], searchTerm: string) {
+  const [filtered, setFiltered] = useState<Student[]>([])
+
+  useEffect(() => {
+    // Gây render lần 1 với state cũ, sau đó mới filter và kích hoạt render lần 2!
+    const result = students.filter((s) =>
+      s.fullName.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    setFiltered(result)
+  }, [students, searchTerm])
+
+  return filtered
+}
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+import { useMemo } from 'react'
+import type { Student } from '@/types'
+
+// CHUẨN MỰC: Tính toán trực tiếp trong chu kỳ render, chỉ cache khi danh sách lớn
+export function useFilteredStudents(students: Student[], searchTerm: string): Student[] {
+  return useMemo(() => {
+    const normalizedTerm = searchTerm.trim().toLowerCase()
+    if (!normalizedTerm) return students
+
+    return students.filter((student) =>
+      student.fullName.toLowerCase().includes(normalizedTerm) ||
+      student.phone.includes(normalizedTerm)
+    )
+  }, [students, searchTerm])
+}
+```
+
+---
+
+### 8.4 Checklist Nghiệm Thu PR Dành Cho Hooks (Definition of Done)
+
+- [ ] **100% Không Có Fetch Trực Tiếp:** Mọi truy vấn dữ liệu từ API đều phải sử dụng TanStack Query Hooks tại `@/hooks/queries/` kết hợp khóa `queryKeys`, tuyệt đối cấm gọi `fetch`/`axios` trong `useEffect`.
+- [ ] **100% Triệt Tiêu Derived State Trong Effect:** Không tồn tại bất kỳ cặp `useEffect` + `setState` nào chỉ phục vụ việc tính toán phụ thuộc vào Props/State khác.
+- [ ] **100% Cleanup Đầy Đủ:** Mọi `useEffect` có đăng ký listener, interval, timeout, hoặc kết nối WebSocket đều phải trả về hàm cleanup tương ứng.
+- [ ] **Tối Ưu Sự Kiện Trình Duyệt:** Các listener lắng nghe sự kiện `resize`, `scroll`, `touch` bắt buộc cấu hình `{ passive: true }`.
+- [ ] **Nguyên Tắc Colocation:** Custom hook chỉ phục vụ riêng 1 màn hình/tính năng phải được đặt tại thư mục của tính năng đó, không đưa vào `@/hooks/` dùng chung.
+
+---
+
+## CHƯƠNG 9: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+
+### 9.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
 
 > [!CAUTION]
 > 1. **Cấm Fetch API Trong useEffect Trên UI:** 100% Server State phải được trừu tượng hóa thành Query Hooks kết hợp `queryKeys`.
@@ -560,7 +711,7 @@ describe('useTrainerPlansQuery', () => {
 > 4. **Bảo Vệ Tính Toàn Vẹn Của Cache:** Sau khi thực hiện Mutation (Thêm, Sửa, Xóa), bắt buộc gọi `queryClient.invalidateQueries({ queryKey: queryKeys.<domain>.all })`.
 > 5. **Bắt Buộc Viết Unit Test Đạt 100% Pass:** Không hợp nhất bất kỳ hook nào vào codebase nếu thiếu test suite đi kèm.
 
-### 8.2 Quy Trình 4 Bước Đóng Góp Hook Mới
+### 9.2 Quy Trình 4 Bước Đóng Góp Hook Mới
 
 ```mermaid
 graph TD
@@ -571,7 +722,7 @@ graph TD
     Step1 --> Step2 --> Step3 --> Step4
 ```
 
-### 8.3 Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)
+### 9.3 Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)
 
 | Nhu cầu của bạn | Sử dụng Hook | Đường dẫn Import |
 | :--- | :--- | :--- |

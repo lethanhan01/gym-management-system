@@ -155,7 +155,35 @@ Các page đặt trực tiếp trong `pages/owner/` phụ trách dashboard và h
 | `src/styles/components/` | CSS theo nhóm giao diện như auth, button, card, form, layout, sidebar, table, checkout và session. |
 | `src/test/` | `setup.ts` mở rộng matcher DOM; các factory giúp tạo dữ liệu test nhất quán. |
 
-## 4. Luồng phụ thuộc frontend
+## 4. Kỷ Luật Nghiêm Cấm Lạm Dụng & Phòng Ngừa Nợ Kỹ Thuật (Anti-Abuse Directives & Technical Debt Governance)
+
+Để duy trì chất lượng mã nguồn cấp doanh nghiệp, bảo vệ trải nghiệm người dùng cuối và ngăn ngừa suy thoái hiệu năng hệ thống theo thời gian, phân hệ RoGym Frontend áp dụng kỷ luật **Nghiêm cấm lạm dụng bừa bãi** trên toàn bộ 7 domain kỹ thuật.
+
+Mỗi domain sở hữu một chương quy chuẩn riêng biệt, đóng vai trò là **hợp đồng kỹ thuật tối thượng** bắt buộc tuân thủ khi viết mới hoặc refactor mã nguồn:
+
+| Phân Hệ (Domain) | Tài Liệu Quy Chuẩn Chuyên Sâu | Điều Cấm Trọng Tâm & Hậu Quả Cảnh Báo |
+| :--- | :--- | :--- |
+| **UI Components** | [src/components/README.md](src/components/README.md#chương-9-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm lạm dụng nút bấm (button clutter / chèn link bằng button), cấm hội chứng "Hộp trong hộp" (Box-in-Box / thừa border padding), cấm định nghĩa component con lồng trong body cha, cấm rò rỉ số 0 trong render mảng. |
+| **Styles & Design Tokens** | [src/styles/README.md](src/styles/README.md#8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm dùng arbitrary spacing/dimensions (`p-[13px]`), cấm overload viền khung (Prison Grid effect), cấm padding tràn màn hình mobile, cấm inline style JSX, cấm rò rỉ mã màu HEX thô ra ngoài `tokens/primitive.css`. |
+| **Zustand Client Stores** | [src/stores/README.md](src/stores/README.md#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm lưu trữ Server State trong Zustand (gây race condition & cache drift), cấm đưa state cục bộ màn hình lên store toàn cục, cấm quên đăng ký dọn dẹp tại `onLogout` (gây rò rỉ dữ liệu chéo giữa các phiên đăng nhập). |
+| **Network Services** | [src/services/README.md](src/services/README.md#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm bỏ qua `AbortSignal` trong service calls, cấm gọi trực tiếp Axios trong UI component, cấm nhúng Toast/Router navigate vào tầng service, cấm trả về raw `AxiosResponse` thay vì `data`. |
+| **Custom Hooks & State** | [src/hooks/README.md](src/hooks/README.md#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm fetch API trực tiếp trong `useEffect` trên UI, cấm dùng `useEffect` để tính toán derived state (gây double render cycle giật lag), cấm bỏ quên cleanup event listeners/timers/sockets (gây memory leak). |
+| **Infrastructure Libraries** | [src/lib/README.md](src/lib/README.md#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm tạo barrel file `lib/index.ts` làm tê liệt tree-shaking tăng bundle size, cấm cài npm dependencies khi chưa kiểm toán (< 10kB), cấm dùng `console.log` trần trụi làm rò rỉ thông tin nhạy cảm PII, cấm parse lỗi ad-hoc bỏ qua RFC 7807. |
+| **Utilities & Calculators** | [src/utils/README.md](src/utils/README.md#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences) | Cấm đột biến trực tiếp tham chiếu mảng/đối tượng đầu vào (gây ghost mutation bug trong cache), cấm lưu trữ mutable state trong utils, cấm viết logic tính toán gói tập/ca trực rải rác ngoài UI thay vì domain calculator, cấm không khóa múi giờ UTC+7. |
+
+### Ba Trụ Cột Phòng Ngừa Nợ Kỹ Thuật (Technical Debt Prevention Pillars)
+
+```mermaid
+graph TD
+    Pillar1["Trụ Cột 1: Static Audits Tự Động<br/>Bộ script audit:strict & verify:batch-1 khóa chặt vi phạm ngay khi dev gõ code"]
+    Pillar2["Trụ Cột 2: CI/CD Quality Gates Bắt Buộc<br/>100% test suites, verify:docs và lint phải pass trước khi mở PR"]
+    Pillar3["Trụ Cột 3: Definition of Done Kiểm Thử Thực Chiến<br/>Mỗi domain có checklist nghiệm thu cụ thể chống suy thoái runtime"]
+    Pillar1 --> Gate["Cổng Kiểm Soát Chất Lượng RoGym Frontend (Zero Degradation)"]
+    Pillar2 --> Gate
+    Pillar3 --> Gate
+```
+
+## 5. Luồng phụ thuộc frontend
 
 ```text
 main.tsx
@@ -173,7 +201,7 @@ main.tsx
 - Logic format, chuẩn hóa response và business helper dùng lại đặt trong `src/lib/`.
 - Giao diện tái sử dụng đặt trong `src/components/`; page chỉ điều phối dữ liệu và hành vi của một route.
 
-## 5. Cài đặt và chạy
+## 6. Cài đặt và chạy
 
 Yêu cầu: Node.js 20, npm 10+ và backend chạy tại `http://localhost:3000`.
 
@@ -199,7 +227,7 @@ Sau khi seed database phía server, có thể đăng nhập bằng tài khoản 
 | Email | `owner@gym.local` |
 | Mật khẩu | `Password123!` |
 
-## 6. Scripts
+## 7. Scripts
 
 | Lệnh | Mô tả |
 | --- | --- |
@@ -214,7 +242,7 @@ Sau khi seed database phía server, có thể đăng nhập bằng tài khoản 
 
 Coverage hiện tập trung vào luồng subscription, subscription store, route guard và các điểm tích hợp liên quan; ngưỡng được cấu hình trong `vitest.config.ts`.
 
-## 7. Biến môi trường
+## 8. Biến môi trường
 
 | Biến | Mặc định | Vai trò |
 | --- | --- | --- |
@@ -224,7 +252,7 @@ Coverage hiện tập trung vào luồng subscription, subscription store, route
 
 Xem mẫu cấu hình tại [`.env.example`](./.env.example).
 
-## 8. Quy ước phát triển
+## 9. Quy ước phát triển
 
 - Dùng alias `@/` cho `client/src/`; tránh import tương đối nhiều cấp.
 - Page mới phải đặt đúng role/domain trong `src/pages/` và khai báo route trong `src/App.tsx`.
@@ -234,7 +262,7 @@ Xem mẫu cấu hình tại [`.env.example`](./.env.example).
 - Khi thêm nội dung hiển thị, cập nhật đồng thời namespace tương ứng trong `locales/vi` và `locales/ja`.
 - Trước khi commit, chạy tối thiểu `npm run lint`, `npm run test` và `npm run build`.
 
-## 9. Tài liệu liên quan
+## 10. Tài liệu liên quan
 
 - [Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (RoGym Frontend Conventions)](./FRONTEND_CONVENTIONS.md)
 - [Hệ Thống Tài Liệu Kỹ Thuật Chuyên Sâu (Docs Index)](./docs/README.md)

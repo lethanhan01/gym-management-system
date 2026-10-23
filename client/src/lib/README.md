@@ -16,7 +16,8 @@
 5. [Chương 5: Đa Ngôn Ngữ & Thông Báo Hệ Thống (Internationalization & Notifications)](#chương-5-đa-ngôn-ngữ-thông-báo-hệ-thống-internationalization-notifications)
 6. [Chương 6: Cẩm Nang Nâng Cấp, Tái Cấu Trúc & Mở Rộng Thư Viện (Library Refactoring Playbook)](#chương-6-cẩm-nang-nâng-cấp-tái-cấu-trúc-mở-rộng-thư-viện-library-refactoring-playbook)
 7. [Chương 7: Catalog Toàn Diện 12 Infrastructure Modules Cốt Lõi](#chương-7-catalog-toàn-diện-12-infrastructure-modules-cốt-lõi)
-8. [Chương 8: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-9-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
 
 ---
 
@@ -296,9 +297,98 @@ Toàn bộ 15 modules tính toán thuần túy (formatters, ngày tháng, tiền
 
 ---
 
-## CHƯƠNG 8: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+## CHƯƠNG 8: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
 
-### 8.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
+> [!CAUTION]
+> Thư viện lõi (`client/src/lib/`) là tầng hạ tầng nền móng liên kết trực tiếp với các chuẩn giao thức quốc tế (RFC, W3C, ISO). Việc lạm dụng Barrel File làm tê liệt tree-shaking, tự ý nạp thư viện rác, hoặc bỏ qua cơ chế lọc dữ liệu nhạy cảm PII sẽ ngay lập tức kéo sập hiệu năng tải trang và gây ra các lỗ hổng an ninh thông tin nghiêm trọng. 100% lập trình viên phải tuyệt đối tuân thủ các quy tắc sau.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm & Đo Lường Hậu Quả Hệ Thống
+
+| Mã Quy Tắc | Hành Vi Nghiêm Cấm Tuyệt Đối | Mức Độ | Bán Kính Ảnh Hưởng (Blast Radius) | Hậu Quả Hệ Thống & Trải Nghiệm Người Dùng |
+| :--- | :--- | :---: | :--- | :--- |
+| `RULE_NO_BARREL_IMPORT_LIB` | Tạo hoặc sử dụng barrel file `src/lib/index.ts` để re-export tập trung các modules hạ tầng | **CRITICAL** | Tốc Độ Tải & Bundle Size Toàn Ứng Dụng | Làm tê liệt cơ chế Tree-Shaking của Vite/Rollup; ép trình duyệt tải toàn bộ các module nặng (Axios, i18next, date utilities, toast) ngay tại initial chunk, làm tăng Total Blocking Time (TBT) thêm 400-800ms trên mobile. |
+| `RULE_NO_UNAUDITED_DEPENDENCY` | Tự ý cài đặt npm package mới vào dự án mà không qua kiểm toán Bundlephobia (< 10kB) và phê duyệt kiến trúc | **CRITICAL** | An Ninh Mã Nguồn & Hiệu Năng | Phình to bundle size ngoài tầm kiểm soát, tăng nguy cơ rò rỉ lỗ hổng bảo mật Supply Chain (CVEs) và gây xung đột transitive dependencies. |
+| `RULE_NO_RAW_CONSOLE_LOG` | Dùng lệnh `console.log`, `console.error` trần trụi thay vì module `logger.ts` | **SEVERE** | Bảo Mật Dữ Liệu & Tuân Thủ Pháp Lý | Rò rỉ thông tin định danh cá nhân nhạy cảm (PII: SĐT, Email, CCCD, Token) trên Console trình duyệt; vi phạm tiêu chuẩn OWASP và luật bảo vệ dữ liệu cá nhân; không tắt được trên Production. |
+| `RULE_NO_NON_RFC_ERROR_FORMAT` | Tự bóc tách lỗi API dạng ad-hoc (`err.response.data.message`) thay vì parser chuẩn RFC 7807/9457 | **SEVERE** | Trải Nghiệm Lỗi & Khả Năng Phục Hồi | Bỏ sót các lỗi validation lồng nhau (`invalid-params`); hiển thị thông báo lỗi kỹ thuật khó hiểu (như "[object Object]") cho người dùng cuối. |
+
+---
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật Tree-Shaking
+
+#### Lạm Dụng Barrel File Làm Tê Liệt Tree-Shaking So Với Chuẩn Mực Direct Modular Import:
+
+```mermaid
+graph TD
+    subgraph AntiPattern["Lạm Dụng Barrel File (lib/index.ts)"]
+        UI1["Component UI Chỉ Cần Tiện Ích logger"] --> Barrel["import { logger } from '@/lib'"]
+        Barrel --> HeavyChunk["Vite Bundler Ép Tải Cả Cụm Hạ Tầng:<br/>- i18next (50kB)<br/>- Axios & Interceptors (35kB)<br/>- Date utilities (25kB)<br/>- CVA & Styling runtime (20kB)"]
+        HeavyChunk --> Bloat["Bundle Size Phình To 130kB+ (TBT Tăng 400-800ms)"]
+    end
+
+    subgraph BestPractice["Chuẩn Mực: Direct Granular Import"]
+        UI2["Component UI Chỉ Cần Tiện Ích logger"] --> Direct["import { logger } from '@/lib/logger'"]
+        Direct --> LightChunk["Vite Bundler Chỉ Tải Duy Nhất:<br/>- logger.ts (2.5kB)"]
+        LightChunk --> Fast["Zero Bloat, TBT = 0ms, Tải Trang Tức Thì"]
+    end
+```
+
+---
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Công thức 1: Loại bỏ triệt để Barrel Import sang Direct Granular Import
+
+##### ❌ Code Sai Phạm (Vô Hiệu Hóa Tree-Shaking, Kéo Theo Toàn Bộ Libs Nặng):
+```typescript
+// ANTI-PATTERN: Import từ barrel index làm phình to bundle của route
+import { logger, toast, createTraceHeaders, queryKeys } from '@/lib'
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+// CHUẨN MỰC: Import trực tiếp từng module hạ tầng độc lập
+import { logger } from '@/lib/logger'
+import { toast } from '@/lib/toast'
+import { createTraceHeaders } from '@/lib/trace-context'
+import { queryKeys } from '@/lib/query-keys'
+```
+
+---
+
+#### Công thức 2: Thay thế `console.log` trần trụi bằng Structured Logger bảo vệ PII
+
+##### ❌ Code Sai Phạm (Rò Rỉ Thông Tin Cá Nhân & Không Thể Tắt Trên Production):
+```typescript
+// ANTI-PATTERN: console.log trần trụi làm lộ SĐT, Token và CCCD
+console.error('Đăng ký gói tập thất bại cho hội viên:', memberData)
+```
+
+##### ✅ Code Tái Cấu Trúc Chuẩn Mực RoGym:
+```typescript
+import { logger } from '@/lib/logger'
+
+// CHUẨN MỰC: Structured Logger tự động che PII và tự tắt debug trên Production
+logger.error('Đăng ký gói tập thất bại cho hội viên', {
+  memberId: memberData.id,
+  packageId: memberData.packageId,
+  // Dữ liệu nhạy cảm được logger tự động lọc hoặc che qua maskPhone / maskEmail
+})
+```
+
+---
+
+### 8.4 Checklist Nghiệm Thu PR Dành Cho Infrastructure Libs (Definition of Done)
+
+- [ ] **100% Direct Import:** Tuyệt đối không import qua barrel file (`@/lib`), 100% import phải trỏ trực tiếp tới từng file cụ thể (ví dụ `@/lib/logger`, `@/lib/toast`).
+- [ ] **100% Cấm Console Trần Trụi:** Không tồn tại bất kỳ lệnh `console.log`, `console.warn`, `console.error` nào trong mã nguồn giao diện; toàn bộ log phải thông qua `@/lib/logger`.
+- [ ] **Kiểm Toán Phụ Thuộc:** Không có bất kỳ npm package mới nào được thêm vào dự án nếu chưa qua kiểm tra Bundlephobia (< 10kB) và được Technical Lead phê duyệt.
+- [ ] **Chuẩn Hóa Phản Hồi Lỗi:** 100% lỗi API phải được trích xuất thông qua parser chuẩn RFC 7807/9457 tại `@/lib/rfc7807-parser` hoặc `@/lib/api-error`.
+
+---
+
+## CHƯƠNG 9: QUY CHUẨN CHUẨN MỰC, QUY TRÌNH ĐÓNG GÓP & MA TRẬN TRA CỨU NHANH 5 GIÂY
+
+### 9.1 Năm Quy Tắc Vàng Bất Khả Xâm Phạm (The 5 Golden Rules)
 
 > [!CAUTION]
 > 1. **Cấm Tạo Tệp Re-export Tập Trung (`index.ts`):** 100% import phải trỏ trực tiếp tới từng file cụ thể (`@/lib/<module>`).
@@ -307,7 +397,7 @@ Toàn bộ 15 modules tính toán thuần túy (formatters, ngày tháng, tiền
 > 4. **Bao Phủ Unit Test Toàn Diện:** Mọi tiện ích mới phải có file `.test.ts` kiểm thử đầy đủ các trường hợp ngoại lệ.
 > 5. **Bảo Mật Tuyệt Đối:** Không bao giờ log dữ liệu nhạy cảm ra ngoài mà không qua `maskPII` hoặc `logger`.
 
-### 8.2 Quy Trình 4 Bước Đóng Góp Tiện Ích Mới
+### 9.2 Quy Trình 4 Bước Đóng Góp Tiện Ích Mới
 
 ```mermaid
 graph TD
@@ -318,7 +408,7 @@ graph TD
     Step1 --> Step2 --> Step3 --> Step4
 ```
 
-### 8.3 Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)
+### 9.3 Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)
 
 | Bạn muốn làm gì? | Sử dụng Hàm / Đối tượng | Đường dẫn Import |
 | :--- | :--- | :--- |

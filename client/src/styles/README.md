@@ -6,6 +6,21 @@
 
 ---
 
+## MỤC LỤC TỔNG QUAN
+
+1. [Chương 1: Tổng quan Kiến trúc Design Tokens 2 Tầng (2-Layer Token Architecture)](#1-tổng-quan-kiến-trúc-design-tokens-2-tầng-2-layer-token-architecture)
+2. [Chương 2: Bản đồ Cấu trúc Thư mục `src/styles/`](#2-bản-đồ-cấu-trúc-thư-mục-srcstyles)
+3. [Chương 3: Bảng Tra Cứu Toàn Diện Semantic Tokens (Dual-Theme Cheat Sheet)](#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet)
+4. [Chương 4: Non-Color Tokens (Kích Thước, Bo Góc, Z-Index, Bóng Đổ & Chuyển Động)](#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động)
+5. [Chương 5: Lớp Tương Thích Shadcn UI & Radix Primitives (`tokens/shadcn.css`)](#5-lớp-tương-thích-shadcn-ui-radix-primitives-tokensshadcncss)
+6. [Chương 6: Sử dụng Design Tokens trong TypeScript / JS (Recharts, Canvas, SVG)](#6-sử-dụng-design-tokens-trong-typescript-js-recharts-canvas-svg)
+7. [Chương 7: Bảy Điều Cấm Kỵ Tối Cao (Seven Deadly Sins)](#7-bảy-điều-cấm-kỵ-tối-cao-seven-deadly-sins)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Cây Quyết Định Tạo Kiểu (Developer Decision Tree)](#9-cây-quyết-định-tạo-kiểu-developer-decision-tree)
+10. [Chương 10: Bộ Kiểm Thử Tự Động & Lệnh Kiểm Toán Thường Dùng](#10-bộ-kiểm-thử-tự-động-lệnh-kiểm-toán-thường-dùng)
+
+---
+
 ## 1. Tổng quan Kiến trúc Design Tokens 2 Tầng (2-Layer Token Architecture)
 
 Hệ thống token của RoGym được thiết kế theo mô hình **2-layer token architecture** hiện đại, tách biệt hoàn toàn giữa giá trị vật lý thô (Primitive) và ngữ cảnh sử dụng (Semantic):
@@ -480,7 +495,87 @@ Hệ thống CI/CD và Script kiểm toán tĩnh `client/scripts/audit-conventio
 
 ---
 
-## 8. Cây Quyết Định Tạo Kiểu (Developer Decision Tree)
+## 8. Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)
+
+Tài liệu này là **hợp đồng kỹ thuật chuẩn mực** cho toàn bộ hệ thống styles và design tokens của RoGym. Mọi vi phạm về lạm dụng border, padding, arbitrary spacing hoặc rò rỉ mã màu đều dẫn đến sự suy thoái nghiêm trọng về nhận diện thương hiệu, tính ổn định giao diện và trải nghiệm đa nền tảng.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm Trong Styles
+
+| Mã Rule ID | Hành Vi Lạm Dụng Bị Nghiêm Cấm | Mức Độ | Hậu Quả Nặng Nề & Blast Radius |
+| :--- | :--- | :---: | :--- |
+| `RULE_NO_ARBITRARY_SPACING_DIMENSIONS` | Tùy tiện dùng arbitrary values (`p-[13px]`, `m-[17px]`, `w-[325px]`, `h-[47px]`) thay vì thang đo Tailwind chuẩn 4px/8px. | `CRITICAL` | Phá vỡ nhịp điệu không gian thị giác (Visual Rhythm); gây lệch pixel giữa các màn hình; làm vỡ responsive trên thiết bị di động. |
+| `RULE_NO_DECORATIVE_BORDER_OVERLOAD` | Dùng viền dày kịt (`border-2`, `border-4`, neon borders) hoặc dùng viền bao quanh mọi phần tử con khi whitespace và surface elevation đã đủ rõ. | `SEVERE` | Biến giao diện hiện đại Dark Mode thành một mớ lưới chằng chịt (Visual Clutter / Prison Grid effect), phân tán sự tập trung vào dữ liệu. |
+| `RULE_NO_PADDING_OVERFLOW_DRIFT` | Đặt đệm quá mức (`p-8`, `p-10`) trên các component con khiến màn hình bị cuộn ngang (Horizontal Overflow) trên LINE Mini App / Mobile viewport. | `CRITICAL` | Gây lỗi hiển thị nghiêm trọng trên 100% thiết bị di động; người dùng không thể bấm các nút hành động nằm ngoài màn hình. |
+| `RULE_NO_INLINE_STYLES_JSX` | Sử dụng thuộc tính `style={{ ... }}` trực tiếp trong JSX thay vì class tiện ích hoặc Design Tokens. | `CRITICAL` | Đối tượng style object bị khởi tạo mới ở mỗi lần render làm mất tối ưu shallow equality, không tương thích với bộ lọc Dark/Light Theme. |
+| `RULE_NO_RAW_COLOR_HEX_LEAK` | Rò rỉ mã HEX thô ra ngoài `tokens/primitive.css` hoặc dùng trực tiếp biến primitive trong JSX/CSS component. | `CRITICAL` | Làm tê liệt tính năng chuyển đổi Dual-Theme (Dark/Light mode); giao diện bị loang lổ màu sắc khi người dùng đổi theme. |
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật
+
+```
+❌ LẠM DỤNG VIỀN KHUNG (PRISON GRID SYNDROME)
+┌─────────────────────────────────────────────────────────────┐
+│ ┌───────────────┐ ┌───────────────┐ ┌─────────────────────┐ │
+│ │ Viền dày kịt  │ │ Viền dày kịt  │ │ Viền dày kịt        │ │ <── Quá nhiều border-2 / border-line-*
+│ └───────────────┘ └───────────────┘ └─────────────────────┘ │     khiến mắt người mệt mỏi
+├─────────────────────────────────────────────────────────────┤ <── Viền phân cách dày đặc
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Lại thêm một khối có viền bao quanh                     │ │
+│ └─────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+
+✅ BỐ CỤC THỞ TỰ NHIÊN BẰNG KHOẢNG TRẮNG (WHITESPACE SEPARATION)
+┌─────────────────────────────────────────────────────────────┐
+│ [Card Section 1]       [Card Section 2]      [Card Section 3]
+│ (Phân cách nhẹ nhàng bằng gap-6 và nền card phân tầng)     │
+│                                                             │
+│ Nội dung chính nằm trên cùng một mặt phẳng thị giác êm ái   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Recipe 1: Khắc Phục Arbitrary Spacing & Inline Styles Bằng Semantic Tokens
+```tsx
+// ❌ TRƯỚC REFACTOR: Inline styles và arbitrary padding phá vỡ design system
+<div style={{ backgroundColor: '#0f1c16' }} className="p-[19px] border-2 border-[#ffffff1a] rounded-[14px]">
+  <div className="border border-[#ffffff12] p-[11px] mb-[9px]">
+    <span style={{ color: '#06c384' }}>Doanh thu hôm nay</span>
+  </div>
+</div>
+
+// ✅ SAU REFACTOR: 100% Semantic Token classes và spacing scale chuẩn
+<div className="bg-surface-card p-4 rounded-xl border border-line-default">
+  <div className="bg-surface-card-inset p-3 rounded-lg">
+    <span className="text-action-primary font-medium">Doanh thu hôm nay</span>
+  </div>
+</div>
+```
+
+#### Recipe 2: Khắc Phục Prison Grid Bằng Phân Tầng Surface Tokens
+```tsx
+// ❌ TRƯỚC REFACTOR: Bọc viền dày khắp nơi gây nhức mắt
+<div className="border-2 border-line-strong p-4 rounded-xl">
+  <div className="border border-line-default p-2 mb-2">Dòng 1</div>
+  <div className="border border-line-default p-2">Dòng 2</div>
+</div>
+
+// ✅ SAU REFACTOR: Dùng màu nền phân tầng (Surface Elevation) và khoảng cách
+<div className="bg-surface-card p-4 rounded-xl border border-line-default space-y-2">
+  <div className="bg-surface-card-inset p-3 rounded-lg">Dòng 1</div>
+  <div className="bg-surface-card-inset p-3 rounded-lg">Dòng 2</div>
+</div>
+```
+
+### 8.4 Checklist Nghiệm Thu PR (Definition of Done)
+- [ ] 100% padding, margin, width, height dùng thang Tailwind chuẩn (`p-2`, `p-3`, `p-4`, `p-6`). Không có arbitrary pixel `p-[...px]`.
+- [ ] Không có thẻ nào dùng `border-2`, `border-4` cho mục đích phân chia khu vực thông thường.
+- [ ] Padding trên mobile (màn hình 375px) không vượt quá `p-4` để chống cuộn ngang.
+- [ ] 100% không có `style={{ ... }}` trong file JSX/TSX.
+- [ ] Không có mã màu HEX thô nào xuất hiện ngoài `tokens/primitive.css`.
+
+---
+
+## 9. Cây Quyết Định Tạo Kiểu (Developer Decision Tree)
 
 Khi bạn muốn áp dụng kiểu dáng cho một phần tử giao diện, hãy tuân theo lưu đồ chuẩn hóa sau:
 
@@ -523,7 +618,7 @@ Bạn muốn style một phần tử giao diện?
 
 ---
 
-## 9. Bộ Kiểm Thử Tự Động & Lệnh Kiểm Toán Thường Dùng
+## 10. Bộ Kiểm Thử Tự Động & Lệnh Kiểm Toán Thường Dùng
 
 Hệ thống cung cấp bộ kiểm toán và kiểm thử nghiêm ngặt để đảm bảo chất lượng CSS không bao giờ suy thoái:
 

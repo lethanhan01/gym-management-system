@@ -17,7 +17,8 @@
 5. [Chương 5: Cây Quyết Định Thiết Kế & Đặt Tên Phương Thức Service Trong 15 Giây (Decision Tree)](#chương-5-cây-quyết-định-thiết-kế-đặt-tên-phương-thức-service-trong-15-giây-decision-tree)
 6. [Chương 6: Catalog Toàn Diện 100% Services Tại `services/` (22 Modules Dịch Vụ)](#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ)
 7. [Chương 7: Tiêu Chuẩn Kiểm Thử Tầng Dịch Vụ Với Vitest & Mocking (Unit & Mocking Standards)](#chương-7-tiêu-chuẩn-kiểm-thử-tầng-dịch-vụ-với-vitest-mocking-unit-mocking-standards)
-8. [Chương 8: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-8-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-9-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
 
 ---
 
@@ -345,9 +346,97 @@ describe('attendanceService', () => {
 
 ---
 
-## CHƯƠNG 8: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+## CHƯƠNG 8: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
 
-### 8.1 5 Quy Định Bắt Buộc Dành Cho Lập Trình Viên
+Tài liệu này là **hợp đồng kỹ thuật tối thượng** cho toàn bộ tầng giao tiếp mạng RESTful API của RoGym. Mọi vi phạm về bỏ qua AbortSignal, nhồi nhét UI state hoặc bypass kiến trúc Axios Client đều gây ra hậu quả nặng nề về tính toàn vẹn dữ liệu và độ tin cậy của ứng dụng.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm Trong Services
+
+| Mã Rule ID | Hành Vi Lạm Dụng Bị Nghiêm Cấm | Mức Độ | Hậu Quả Nặng Nề & Blast Radius |
+| :--- | :--- | :---: | :--- |
+| `RULE_NO_BYPASS_ABORT_SIGNAL` | Không nhận hoặc không truyền `signal?: AbortSignal` vào request Axios khi fetch dữ liệu/search. | `CRITICAL` | Lỗi Race Condition nguy hiểm (kết quả tìm kiếm ký tự cũ về sau đè bẹp kết quả mới); lãng phí tài nguyên CPU của backend; ngốn băng thông 3G/4G của học viên. |
+| `RULE_NO_UI_IN_SERVICE` | Gọi trực tiếp `toast.success`, `toast.error`, `navigate('/...')` bên trong các hàm service. | `CRITICAL` | Vi phạm triệt để nguyên tắc Đơn trách nhiệm (Single Responsibility Principle); khiến service không thể tái sử dụng cho background syncing hoặc cron; không thể chạy unit test trong môi trường Node.js. |
+| `RULE_NO_DIRECT_AXIOS_IN_UI` | Tự import `axios` gốc để gọi HTTP request trong component hoặc `useEffect`. | `CRITICAL` | Vượt rào kiểm soát bảo mật, không được gắn JWT Bearer token và bỏ qua cơ chế Mutex Silent Token Refresh, gây lỗi 401 văng người dùng ra màn hình đăng nhập. |
+| `RULE_NO_RAW_AXIOS_RESPONSE` | Trả về nguyên đối tượng `AxiosResponse` thay vì unwrap dữ liệu sạch (`res.data.data`). | `SEVERE` | Ép các hooks và components phải xử lý chi tiết giao thức HTTP (`response.status`, `response.headers`), phá vỡ tính bao đóng DTO. |
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật
+
+```mermaid
+sequenceDiagram
+    participant User as Người Dùng
+    participant App as React App
+    participant BE as Backend Server
+
+    User->>App: Gõ từ khóa "Gym"
+    App->>BE: Request 1: GET /members?search=Gym (Mạng chậm trễ 800ms)
+    User->>App: Gõ tiếp "Gym VIP"
+    App->>BE: Request 2: GET /members?search=Gym VIP (Mạng nhanh 200ms)
+    BE-->>App: Phản hồi Request 2: Trả về danh sách [Gym VIP]
+    App->>App: Cập nhật giao diện: [Gym VIP]
+    BE-->>App: Phản hồi Request 1 (về sau): Trả về danh sách [Gym]
+    App->>App: GHI ĐÈ SAI KẾT QUẢ CŨ LÊN MÀN HÌNH! (Race Condition)
+```
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Recipe 1: Tái Cấu Trúc Service Method Chuẩn Dumb Transport Kèm AbortSignal
+```typescript
+// ❌ TRƯỚC REFACTOR: Bỏ quên signal, tự gọi toast, trả về AxiosResponse thô
+export const attendanceService = {
+  getLogs: async (memberId: string) => {
+    try {
+      const res = await axios.get(`/api/v1/attendance-logs?memberId=${memberId}`)
+      return res
+    } catch (err) {
+      toast.error('Không thể tải lịch sử điểm danh')
+      return null
+    }
+  }
+}
+
+// ✅ SAU REFACTOR: Dumb Transport, hỗ trợ AbortSignal, unwrap DTO, để UI bắt lỗi
+export const attendanceService = {
+  getLogs: async (
+    params: { memberId: string },
+    options?: { signal?: AbortSignal }
+  ): Promise<AttendanceLog[]> => {
+    const res = await api.get<ApiResponse<AttendanceLog[]>>('/attendance-logs', {
+      params,
+      signal: options?.signal,
+    })
+    return res.data.data
+  }
+}
+```
+
+#### Recipe 2: Chặn Đứng Direct Axios Trong UI Bằng Service Method Chuẩn
+```typescript
+// ❌ TRƯỚC REFACTOR: Component tự gọi axios trực tiếp, mất token và mutex refresh
+useEffect(() => {
+  axios.get('/api/v1/packages').then(res => setPackages(res.data.data))
+}, [])
+
+// ✅ SAU REFACTOR: Đóng gói vào packageService và dùng qua TanStack Query
+export function usePackagesQuery() {
+  return useQuery({
+    queryKey: queryKeys.packages.all(),
+    queryFn: ({ signal }) => packageService.getAll({ signal }),
+    staleTime: 300_000,
+  })
+}
+```
+
+### 8.4 Checklist Nghiệm Thu PR (Definition of Done)
+- [ ] 100% các phương thức GET / Search / Filter đều nhận tham số `options?: { signal?: AbortSignal }` và truyền vào Axios config.
+- [ ] Tệp service không import bất kỳ thư viện UI nào (`sonner`, `toast`, `react-router-dom`).
+- [ ] 100% HTTP requests trong dự án đều đi qua instance `api.ts` duy nhất.
+- [ ] Mọi phương thức service đều unwrap và trả về `res.data.data` (DTO sạch).
+
+---
+
+## CHƯƠNG 9: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+
+### 9.1 5 Quy Định Bắt Buộc Dành Cho Lập Trình Viên
 
 1. **100% Request Bắt Buộc Qua `api.ts`:** Tuyệt đối không import thư viện `axios` gốc để tự tạo HTTP request trong components hoặc services khác.
 2. **Hỗ Trợ `AbortSignal` Cho Các Hàm Tìm Kiếm & Lấy Danh Sách:** Mọi phương thức fetch dữ liệu cần có tùy chọn `options?: { signal?: AbortSignal }`.
@@ -355,7 +444,7 @@ describe('attendanceService', () => {
 4. **Luôn Bóc Tách Envelope (`res.data.data`):** Trả về dữ liệu sạch cho tầng trên sử dụng, không bắt các hooks phải gọi thêm `.data.data`.
 5. **Đồng Bộ Kiểu Dữ Liệu DTO:** Mọi Response và Request Payload bắt buộc phải được định nghĩa kiểu bằng TypeScript Interface rõ ràng, không sử dụng `any`.
 
-### 8.2 Bảng Tra Cứu Nhanh 5 Giây (5-Second Cheat Sheet)
+### 9.2 Bảng Tra Cứu Nhanh 5 Giây (5-Second Cheat Sheet)
 
 ```typescript
 // 1. Khai báo interface chuẩn

@@ -47,7 +47,8 @@
    - [6.12 Typography, Media & Presentation Primitives (Text, Heading, Label, Image, DescriptionList)](#612-typography-media-presentation-primitives-text-heading-label-image-descriptionlist)
 7. [Chương 7: Catalog Shared Composites & Application Shells (`shared/`)](#chương-7-catalog-shared-composites-application-shells-shared)
 8. [Chương 8: Quy Chuẩn Chuẩn Mực Chống Trùng Lặp & Không Dùng Facades](#chương-8-quy-chuẩn-chuẩn-mực-chống-trùng-lặp-không-dùng-facades)
-9. [Chương 9: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-9-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
+9. [Chương 9: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-9-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+10. [Chương 10: Bảng Tra Cứu Nhanh 5 Giây (Cheat Sheet Matrix)](#chương-10-bảng-tra-cứu-nhanh-5-giây-cheat-sheet-matrix)
 
 ---
 
@@ -1211,7 +1212,191 @@ graph TD
 
 ---
 
-## CHƯƠNG 9: BẢNG TRA CỨU NHANH 5 GIÂY (CHEAT SHEET MATRIX)
+## CHƯƠNG 9: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
+
+Tài liệu này là **hợp đồng kỹ thuật tối thượng** bắt buộc tuân thủ khi xây dựng mới hoặc tái cấu trúc các components trong RoGym. Việc lạm dụng bừa bãi hoặc áp dụng sai mục đích sẽ gây ra suy thoái nghiêm trọng về trải nghiệm người dùng, khả năng tiếp cận (A11y) và hiệu năng của toàn hệ thống.
+
+### 9.1 Bảng Ma Trận Quy Tắc Cấm & Đo Lường Hậu Quả Hệ Thống
+
+| Mã Rule ID | Hành Vi Lạm Dụng Bị Nghiêm Cấm | Mức Độ | Hậu Quả Nặng Nề & Blast Radius |
+| :--- | :--- | :---: | :--- |
+| `RULE_NO_BUTTON_ABUSE` | Đặt $\ge 2$ Primary CTA trên 1 view/card; dùng Button thay cho link điều hướng; lồng nút trong container click; dàn trải $\ge 3$ nút bấm rời rạc trên từng dòng bảng; icon button thiếu `aria-label`. | `CRITICAL` | Phá vỡ phân cấp thị giác (Visual Hierarchy); người dùng bối rối không biết hành động chính là gì; mất chuột phải mở tab mới và SEO; xung đột sự kiện click ngoài tầm kiểm soát (`e.stopPropagation`); bảng biểu bị tràn vỡ giao diện trên mobile. |
+| `RULE_NO_REDUNDANT_BORDER_PADDING` | Bọc nhiều thẻ `<div>` lồng nhau có border/padding; tạo viền đôi (Double Border); tự style card lặp đi lặp lại bằng `<div>` thay vì dùng `<Card as="...">`. | `CRITICAL` | Gây hiệu ứng "Hộp trong hộp" (Box-in-Box); 60% diện tích màn hình bị lãng phí cho viền và đệm; nội dung bị bóp nghẹt trên thiết bị di động; duplicate mã CSS lên 300%. |
+| `RULE_NO_INLINE_COMPONENT_DEFINITION` | Định nghĩa component con (`function SubComponent() { ... }`) ngay bên trong render body của component cha. | `CRITICAL` | Con trỏ hàm component con bị tạo mới ở **mọi lần cha render**; ép React phải unmount/remount toàn bộ cây DOM con; mất vĩnh viễn focus bàn phím khi đang gõ text; reset toàn bộ state nội bộ; suy thoái hiệu năng render nghiêm trọng. |
+| `RULE_NO_ZERO_LEAK_CONDITIONAL_RENDER` | Dùng `{items.length && <Component />}` trong JSX khi hiển thị có điều kiện. | `SEVERE` | Khi mảng rỗng (`length === 0`), biểu thức trả về số `0`, khiến React in số `0` trần trụi ra giao diện gây mất thẩm mỹ chuyên nghiệp. |
+| `RULE_NO_UNCONTROLLED_TO_CONTROLLED_DRIFT` | Truyền `value={data?.field}` vào input mà không có fallback `value={data?.field ?? ''}`. | `SEVERE` | Ban đầu input nhận `undefined` (Uncontrolled), khi dữ liệu về nhận string (Controlled). React cảnh báo đỏ console và gây mất đồng bộ ký tự người dùng đang nhập. |
+| `RULE_NO_BYPASS_PORTAL_OVERLAYS` | Đặt Modal, Popover, Dropdown Menu trực tiếp trong container cha có `overflow: hidden` hoặc `transform` thay vì kết xuất qua `<Portal>`. | `CRITICAL` | Nội dung popup bị cắt cụt (Clipping Hazard); bị kẹt bên dưới các tầng giao diện khác do giới hạn của Stacking Context cục bộ. |
+| `RULE_NO_MAGIC_Z_INDEX` | Tự đặt giá trị z-index tùy tiện (`z-[9999]`, `z-[1000]`, `z-[999]`) thay vì Thang 5 Tầng chuẩn. | `SEVERE` | Khơi mào cuộc chiến z-index (Z-Index War), modal bị chìm dưới dropdown hoặc toast bị chìm dưới modal. |
+
+### 9.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật Runtime/DOM
+
+#### Hiện Tượng Nhiễu Loạn Nút Bấm (Button Clutter)
+```
+❌ GIAO DIỆN BỊ NHIỄU LOẠN NÚT BẤM (BUTTON CLUTTER)
+┌─────────────────────────────────────────────────────────────┐
+│ HỘI VIÊN: NGUYỄN VĂN A                           [Gói VIP]  │
+│                                                             │
+│ [Gia Hạn Ngay]   [Đổi Gói]   [Xem Lịch Sử]   [In Hóa Đơn]   │ <── 4 nút bấm cùng kích thước, cùng tone màu
+│ (Primary Solid)  (Primary)    (Primary)      (Primary)      │     gây tranh chấp thị giác gay gắt!
+└─────────────────────────────────────────────────────────────┘
+
+✅ GIAO DIỆN PHÂN CẤP RÕ RÀNG (CLEAR HIERARCHY)
+┌─────────────────────────────────────────────────────────────┐
+│ HỘI VIÊN: NGUYỄN VĂN A                           [Gói VIP]  │
+│                                                             │
+│ [Gia Hạn Ngay (Primary CTA)]    [Xem Chi Tiết (Ghost)]  [⋮] │ <── 1 Primary CTA duy nhất, các thao tác phụ
+│                                                             │     được đưa vào DropdownMenu tinh gọn
+└─────────────────────────────────────────────────────────────┘
+```
+
+#### Hiện Tượng Hộp Trong Hộp (Box-in-Box) & Padding Stacking
+```
+❌ BOX-IN-BOX & PADDING STACKING (LÃNG PHÍ KHÔNG GIAN)
+┌─────────────────────────────────────────────────────────────┐ <── Outer Wrapper: border p-6
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │  ┌─────────────────────────────────────────────────┐  │  │ <── Inner Container: border p-4
+│  │  │  ┌───────────────────────────────────────────┐  │  │  │
+│  │  │  │ Card Content bị bóp nghẹt chỉ còn 40% bề  │  │  │  │ <── Nested Card: border p-4
+│  │  │  │ rộng, 60% diện tích là viền và đệm thừa!  │  │  │  │
+│  │  │  └───────────────────────────────────────────┘  │  │  │
+│  │  └─────────────────────────────────────────────────┘  │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 9.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Recipe 1: Khắc Phục Button Proliferation Trên Hàng Bảng Biểu (`MemberTableRow`)
+```tsx
+// ❌ TRƯỚC REFACTOR: Dàn trải nhiều nút, lạm dụng Button để chuyển trang, vỡ responsive
+export function MemberTableRow({ member }: { member: Member }) {
+  const navigate = useNavigate()
+  return (
+    <tr>
+      <td>{member.fullName}</td>
+      <td className="flex gap-2">
+        <Button tone="primary" size="sm" onClick={() => navigate(`/members/${member.id}`)}>Xem</Button>
+        <Button tone="primary" size="sm" onClick={() => handleRenew(member.id)}>Gia hạn</Button>
+        <Button tone="danger" size="sm" onClick={() => handleDelete(member.id)}>Xóa</Button>
+      </td>
+    </tr>
+  )
+}
+
+// ✅ SAU REFACTOR: Dùng ButtonLink ngữ nghĩa và DropdownMenu tinh gọn
+export function MemberTableRow({ member }: { member: Member }) {
+  return (
+    <tr>
+      <td>{member.fullName}</td>
+      <td className="text-right">
+        <div className="flex items-center justify-end gap-2">
+          <ButtonLink to={`/members/${member.id}`} variant="outline" size="sm">
+            Xem
+          </ButtonLink>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" aria-label={`Thao tác cho hội viên ${member.fullName}`}>
+                <Icon name="MoreHorizontal" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => handleRenew(member.id)}>Gia hạn hợp đồng</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem tone="danger" onClick={() => handleDelete(member.id)}>Xóa hội viên</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </td>
+    </tr>
+  )
+}
+```
+
+#### Recipe 2: Khắc Phục Lỗi Inline Component Definition Gây Mất Focus Bàn Phím
+```tsx
+// ❌ TRƯỚC REFACTOR: Component con bị remount liên tục mỗi khi gõ phím
+export function MemberSearchFilter() {
+  const [keyword, setKeyword] = useState('')
+
+  // LỖI NGUY HIỂM: Function này bị tạo mới ở MỖI lần render, React remount toàn bộ input!
+  function FilterInput() {
+    return <input value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+  }
+
+  return <div><FilterInput /></div>
+}
+
+// ✅ SAU REFACTOR: Tách biệt component con ra ngoài phạm vi hàm cha
+interface FilterInputProps {
+  value: string
+  onChange: (val: string) => void
+}
+
+function FilterInput({ value, onChange }: FilterInputProps) {
+  return (
+    <Input
+      value={value ?? ''}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder="Tìm kiếm hội viên..."
+    />
+  )
+}
+
+export function MemberSearchFilter() {
+  const [keyword, setKeyword] = useState('')
+  return <FilterInput value={keyword} onChange={setKeyword} />
+}
+```
+
+#### Recipe 3: Khắc Phục Box-in-Box & Padding Stacking
+```tsx
+// ❌ TRƯỚC REFACTOR: 3 tầng container đều có border và padding
+<div className="bg-surface-card border border-line-default p-6 rounded-xl">
+  <div className="border border-line-subtle p-4 rounded-lg">
+    <Card className="p-4 border border-line-default">
+      <h3>Thông tin buổi tập</h3>
+    </Card>
+  </div>
+</div>
+
+// ✅ SAU REFACTOR: Chỉ 1 Card bao bọc duy nhất, bên trong dùng layout spacing
+<Card as="article" padding="lg">
+  <CardHeader>
+    <Heading level={3}>Thông tin buổi tập</Heading>
+  </CardHeader>
+  <CardContent className="space-y-4">
+    <p>Nội dung buổi tập tinh gọn, thoáng đãng</p>
+  </CardContent>
+</Card>
+```
+
+#### Recipe 4: Khắc Phục Rò Rỉ Số 0 Trong Conditional Rendering (The 0 Leak)
+```tsx
+// ❌ TRƯỚC REFACTOR: Render ra số 0 khi danh sách rỗng
+<div>
+  {notifications.length && <NotificationList items={notifications} />}
+</div>
+
+// ✅ SAU REFACTOR: So sánh rõ ràng hoặc ép kiểu boolean
+<div>
+  {notifications.length > 0 ? <NotificationList items={notifications} /> : null}
+</div>
+```
+
+### 9.4 Checklist Nghiệm Thu PR (Definition of Done)
+- [ ] View/Card chỉ có tối đa 1 nút Primary Solid CTA. Các nút phụ dùng Outline, Ghost hoặc gom vào DropdownMenu.
+- [ ] Không sử dụng `<Button onClick={() => navigate(...)}>` cho điều hướng đơn thuần. 100% dùng `<ButtonLink>`.
+- [ ] Không có nút tương tác nào nằm bên trong Card có click handler hoặc nằm trong thẻ `<a>`.
+- [ ] 100% Icon Buttons đều có thuộc tính `aria-label` mô tả rõ hành động.
+- [ ] Không có cấu trúc Card nằm lồng bên trong Card hoặc container có cùng màu nền/viền (Box-in-Box).
+- [ ] Không có component con nào được khai báo bên trong render body của component cha.
+- [ ] 100% biểu thức render mảng có điều kiện dùng `items.length > 0 ? ... : null` (chống rò rỉ số 0).
+- [ ] 100% text input có fallback `value ?? ''` (chống uncontrolled sang controlled).
+- [ ] 100% Overlays (Modal, Popover) được kết xuất qua `<Portal>` vào `#portal-root` và tuân thủ Thang 5 Tầng Z-Index.
+
+---
+
+## CHƯƠNG 10: BẢNG TRA CỨU NHANH 5 GIÂY (CHEAT SHEET MATRIX)
 
 Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bảng sau để biết chính xác component và đường dẫn import:
 

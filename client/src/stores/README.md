@@ -17,7 +17,8 @@
 5. [Chương 5: Cây Quyết Định Chọn Nơi Lưu Trữ Trạng Thái Trong 15 Giây (Decision Tree)](#chương-5-cây-quyết-định-chọn-nơi-lưu-trữ-trạng-thái-trong-15-giây-decision-tree)
 6. [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (7 Modules Stores)](#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores)
 7. [Chương 7: Tiêu Chuẩn Kiểm Thử Zustand Stores Với Vitest (Unit Testing Standards)](#chương-7-tiêu-chuẩn-kiểm-thử-zustand-stores-với-vitest-unit-testing-standards)
-8. [Chương 8: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-8-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
+8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
+9. [Chương 9: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-9-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
 
 ---
 
@@ -268,9 +269,92 @@ describe('useFeatureFlagStore', () => {
 
 ---
 
-## CHƯƠNG 8: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+## CHƯƠNG 8: QUY CHUẨN NGHIÊM CẤM & CẢNH BÁO LẠM DỤNG (ANTI-ABUSE DIRECTIVES & SEVERE SYSTEM CONSEQUENCES)
 
-### 8.1 5 Quy Định Bắt Buộc Dành Cho Lập Trình Viên
+Tài liệu này là **hợp đồng kỹ thuật tối thượng** quy định ranh giới vận hành của Zustand Stores trong RoGym. Việc lạm dụng lưu trữ Server Cache hoặc quản lý Local State sai chỗ sẽ làm phá vỡ toàn bộ tính dự đoán được của ứng dụng, gây rò rỉ dữ liệu cá nhân (PII) và suy giảm hiệu năng nghiêm trọng.
+
+### 8.1 Bảng Ma Trận Quy Tắc Cấm Trong Stores
+
+| Mã Rule ID | Hành Vi Lạm Dụng Bị Nghiêm Cấm | Mức Độ | Hậu Quả Nặng Nề & Blast Radius |
+| :--- | :--- | :---: | :--- |
+| `RULE_NO_SERVER_STATE_IN_ZUSTAND` | Sao chép mảng dữ liệu máy chủ (`members`, `attendanceLogs`, `subscriptions`) vào Zustand Store và tự viết hàm retry/fetch thủ công. | `CRITICAL` | Gây phân kỳ dữ liệu (Stale State Divergence) giữa các màn hình; triệt tiêu cơ chế tự động refetch và xóa rác của TanStack Query; phát sinh bug "dữ liệu ma" khi dữ liệu máy chủ đã thay đổi nhưng store client vẫn giữ giá trị cũ. |
+| `RULE_NO_GLOBAL_LOCAL_STATE` | Đưa trạng thái đóng/mở modal, popover, tab active hoặc giá trị ô tìm kiếm của 1 component cụ thể vào Zustand Store toàn cục. | `SEVERE` | Kích hoạt chu kỳ re-render diện rộng (Global Re-render Cascades) trên toàn bộ cây giao diện; làm phức tạp hóa vòng đời component; khiến unit test bị phụ thuộc chéo vào global state. |
+| `RULE_NO_UNREGISTERED_LOGOUT_CLEANUP` | Khởi tạo store chứa dữ liệu định danh người dùng hoặc kết nối WebSocket mà không đăng ký dọn dẹp qua `onLogout`. | `CRITICAL` | Rò rỉ dữ liệu phiên (Session & PII Data Leakage); học viên sau đăng nhập vào máy tính của lễ tân có thể nhìn thấy tin nhắn hoặc thông tin của học viên trước đó. |
+| `RULE_NO_BULK_STORE_DESTRUCTURING` | Gọi store theo cú pháp destructure toàn bộ: `const { a, b, c } = useStore()`. | `SEVERE` | Thành phần React sẽ bị ép re-render mỗi khi **bất kỳ** giá trị nào trong store thay đổi, dù component hoàn toàn không sử dụng giá trị đó. |
+| `RULE_NO_UNVALIDATED_LOCALSTORAGE` | Đọc `JSON.parse` từ `localStorage` trong custom store mà không có `try/catch` hoặc Zod Schema an toàn. | `CRITICAL` | Khi cấu trúc state trong phiên bản mới thay đổi, chuỗi dữ liệu cũ trong localStorage làm văng lỗi runtime, khiến ứng dụng bị **Crash trắng màn hình vĩnh viễn** cho đến khi người dùng tự xóa cache trình duyệt. |
+
+### 8.2 Sơ Đồ Trực Quan & Phân Tích Kỹ Thuật
+
+```mermaid
+sequenceDiagram
+    participant BE as Backend Server
+    participant TQ as TanStack Query Cache
+    participant ZS as Zustand Store (Lạm dụng)
+    participant UI as UI Component
+
+    BE->>TQ: Dữ liệu mới: Gói tập đã hết hạn
+    Note over TQ,ZS: TanStack Query tự động cập nhật Cache
+    Note over ZS: Zustand Store KHÔNG BIẾT dữ liệu đã đổi!
+    ZS-->>UI: Hiển thị: Gói tập vẫn còn hạn (SAI LỆCH NGHIỆM TRỌNG)
+    UI->>BE: Thực hiện check-in -> Bị Backend từ chối 403 Forbidden!
+```
+
+### 8.3 Công Thức Tái Cấu Trúc Thực Chiến (Refactoring Recipes)
+
+#### Recipe 1: Tái Cấu Trúc `subscriptionStore.ts` Sang TanStack Query v5 Hook
+```typescript
+// ❌ TRƯỚC REFACTOR: 192 dòng tự làm inFlight, retry, generation count trong Zustand
+export const useSubscriptionStore = create((set, get) => ({
+  status: 'idle',
+  hasActiveSub: false,
+  check: async (memberId: string) => {
+    // Logic fetch, retry, mảng lỗi tự tạo cực kỳ cồng kềnh...
+  }
+}))
+
+// ✅ SAU REFACTOR: Chỉ 15 dòng TanStack Query v5 hook, tự động dedup và refetch
+export function useSubscriptionCheck(memberId: string) {
+  return useQuery({
+    queryKey: queryKeys.subscriptions.byMember(memberId),
+    queryFn: ({ signal }) => subscriptionService.getByMember(memberId, { signal }),
+    enabled: Boolean(memberId),
+    select: (subs) => ({
+      subscriptions: subs,
+      hasActiveSub: hasActiveSubscription(subs),
+    }),
+    staleTime: 30_000,
+    retry: 1,
+  })
+}
+```
+
+#### Recipe 2: Khắc Phục Unvalidated LocalStorage Gây Crash Trắng Trang
+```typescript
+// ❌ TRƯỚC REFACTOR: Parse trực tiếp localStorage, app crash vĩnh viễn nếu dữ liệu hỏng
+const savedFilter = JSON.parse(localStorage.getItem('member-filter')!)
+
+// ✅ SAU REFACTOR: Bọc try/catch và fallback an toàn
+let savedFilter = DEFAULT_FILTER
+try {
+  const raw = localStorage.getItem('member-filter')
+  if (raw) savedFilter = JSON.parse(raw)
+} catch (err) {
+  logger.warn('Failed to parse member filter from storage, fallback to default', { err })
+}
+```
+
+### 8.4 Checklist Nghiệm Thu PR (Definition of Done)
+- [ ] Store không chứa bất kỳ mảng hay thực thể nào thuộc quyền sở hữu của Backend API.
+- [ ] Trạng thái UI cục bộ (modal, dropdown, tab active) được giữ trong `useState` hoặc URL search params.
+- [ ] Store có lưu token, user profile, websocket phải đăng ký callback dọn dẹp với `onLogout`.
+- [ ] 100% component gọi store bằng Atomic Selector `useStore((s) => s.value)` hoặc `useShallow`.
+- [ ] Việc đọc `localStorage` có bọc khối `try/catch` với giá trị fallback an toàn.
+
+---
+
+## CHƯƠNG 9: QUY ĐỊNH BẮT BUỘC & BẢNG TRA CỨU NHANH 5 GIÂY (QUICK REFERENCE)
+
+### 9.1 5 Quy Định Bắt Buộc Dành Cho Lập Trình Viên
 
 1. **Tuyệt Đối Không Lưu Server Data Trong Zustand:** Server State phải được xử lý bởi TanStack Query v5. Zustand chỉ quản lý Client State thuần túy.
 2. **Luôn Sử Dụng Atomic Selector:** Không bao giờ gọi `const { a, b } = useStore()`. Hãy viết `const a = useStore(s => s.a)` để tránh re-render thừa.
@@ -278,7 +362,7 @@ describe('useFeatureFlagStore', () => {
 4. **Không Gọi Thông Báo `toast` Trong Store Actions:** Store actions chỉ thay đổi state. Việc hiển thị thông báo giao diện phải do tầng UI hoặc hook đảm nhiệm.
 5. **Dùng Logger Chuẩn Khi Bắt Lỗi:** Sử dụng `logger.error` từ `@/lib/logger` khi xử lý lỗi trong middleware hoặc listeners, không dùng `console.log`.
 
-### 8.2 Bảng Tra Cứu Nhanh 5 Giây (5-Second Cheat Sheet)
+### 9.2 Bảng Tra Cứu Nhanh 5 Giây (5-Second Cheat Sheet)
 
 ```typescript
 // 1. Tạo store chuẩn cho Client State
