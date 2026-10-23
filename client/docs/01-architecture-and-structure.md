@@ -330,11 +330,11 @@ client/src/
 │   ├── owner/       ← Phân hệ Chủ phòng tập
 │   ├── staff/       ← Phân hệ Nhân viên lễ tân
 │   └── trainer/     ← Phân hệ Huấn luyện viên
-├── services/        ← Tầng giao tiếp HTTP API tách biệt (package.service, auth.service)
-├── stores/          ← Tầng Global Client State bằng Zustand (authStore, subscriptionStore)
+├── services/        ← Tầng giao tiếp HTTP API tách biệt (package.service, auth.service, hỗ trợ AbortSignal)
+├── stores/          ← Tầng Global Client State bằng Zustand (authStore, themeStore, feature-flag.store)
 ├── styles/          ← CSS Tokens, Reset, Utilities & Stylesheets 100% HEX
 ├── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
-└── utils/           ← Hàm tiện ích thuần túy dùng chung (cn, date, currency, formatters...)
+└── utils/           ← Hàm tiện ích thuần túy & tính toán nghiệp vụ (cn, date, currency, formatters, domain calculators)
 ```
 
 ---

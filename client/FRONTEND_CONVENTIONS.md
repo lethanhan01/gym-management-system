@@ -325,16 +325,33 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 ---
 
+### Bảng 10 Quy Tắc Bắt Buộc Dành Cho Lập Trình Viên (10 Core Rules)
+
+| STT | Mã Quy Tắc | Tên Quy Tắc | Nội Dung Bắt Buộc | Lỗi Thường Gặp Cần Tránh |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | `RULE-SEMANTIC-BOUNDARY` | Biên Giới UI Primitives | 100% trang và component cấp cao không dùng thẻ `<button>`, `<a>`, `<form>` thô. Bắt buộc dùng UI Primitives (`Button`, `ButtonLink`, `Form`). | Dùng thẻ `<button onClick={...}>` trên trang nghiệp vụ. |
+| **02** | `RULE-EXEMPT-COMMENT` | Chú Thích Thẻ Không Ngữ Nghĩa | Dùng `<div>` hoặc `<span>` bắt buộc phải có comment giải thích lý do ngay phía trên: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [...] */}`. | Dùng `<div>` bừa bãi để bọc layout mà không chú thích. |
+| **03** | `RULE-SEMANTIC-TOKENS` | Kỷ Luật 100% Semantic Tokens | 100% màu sắc trong JSX/TSX phải dùng Semantic Tokens (`bg-card`, `text-primary`, `border-border`). Cấm class màu thô (`slate-`, `blue-`) và cấm inline style màu. | Viết `className="bg-slate-900 text-[#06c384]"`. |
+| **04** | `RULE-NO-EFFECT-FETCH` | Cấm Gọi API Bằng useEffect | 100% dữ liệu từ server (Server State) phải lấy qua TanStack Query v5 (`useQuery`). Tuyệt đối cấm viết `useEffect` gọi API rồi `setUsers(res)`. | Dùng `useEffect` fetch dữ liệu gây race condition và mất cache. |
+| **05** | `RULE-ZUSTAND-CLIENT-ONLY` | Zustand Chỉ Dành Cho Client State | Zustand chỉ dùng để lưu trạng thái client (Auth session, Theme, Feature Flags, Ephemeral Chat Socket). Cấm lưu dữ liệu server trong store. | Tự tạo store lưu mảng danh sách từ server và tự viết logic retry. |
+| **06** | `RULE-MANDATORY-ABORT-SIGNAL` | Hỗ Trợ AbortSignal Cho Service | 100% hàm trong `services/` phải nhận tham số tùy chọn `signal?: AbortSignal` và truyền vào Axios request. | Viết hàm service không nhận signal khiến request không thể hủy khi unmount. |
+| **07** | `RULE-I18N-MANDATORY` | Đa Ngôn Ngữ Bắt Buộc | 100% chuỗi văn bản hiển thị cho người dùng (kể cả trong toast và validation) phải gọi qua `const { t } = useTranslation()`. Cấm hardcode tiếng Việt. | Viết `toast.success("Thành công")` hoặc `<Input placeholder="Họ tên" />`. |
+| **08** | `RULE-STRUCTURED-LOGGER` | Ghi Log Qua Logger Tiện Ích | Cấm để sót lệnh `console.log()` hoặc `debugger` trong code. Mọi thông tin theo dõi nghiệp vụ phải gọi qua `logger.info`, `logger.error` từ `@/lib/logger`. | Viết `console.log("data:", res)` trong component hoặc store. |
+| **09** | `RULE-NO-BARREL-MONOLITH` | Cấm Import Monolithic Barrel | Khuyến khích import trực tiếp từ file cụ thể (`@/utils/date`, `@/utils/cn`) để tối ưu bundle size và tree-shaking của Vercel. Tránh lạm dụng file barrel `index.ts`. | Viết `import { a, b, c, d } from '@/utils'` kéo theo toàn bộ 15 modules. |
+| **10** | `RULE-PURE-CALCULATORS` | Hàm Tiện Ích Phải Là Pure Function | Các hàm tiện ích tại `utils/` phải là pure functions: cùng đầu vào luôn cho cùng kết quả, không phụ thuộc mutable state, an toàn với múi giờ UTC+7. | Viết hàm format ngày tháng bằng chuỗi regex tự chế hoặc không cố định múi giờ. |
+
+---
+
 ## 10. Bản Đồ 17 Chuyên Đề Chuyên Sâu Doanh Nghiệp
 
-Để nghiên cứu sâu từng lĩnh vực, vui lòng truy cập trực tiếp vào 17 chuyên đề kỹ thuật phân bổ theo 4 nhóm chức năng:
+Để nghiên cứu sâu từng lĩnh vực, vui lòng truy cập trực tiếp vào 17 chuyên đề kỹ thuật phân bổ theo 4 nhóm chức năng cùng hệ thống tài liệu kiến trúc module:
 
 ### Nhóm 1: Kiến Trúc & Nền Tảng Cốt Lõi
 
-1. **Kiến Trúc & Co-location:** [`docs/01-architecture-and-structure.md`](./docs/01-architecture-and-structure.md) — Modular Monolith, Co-location, Rule of Three & Asset Pipeline.
-2. **Quản Lý State 4 Lớp:** [`docs/02-state-management.md`](./docs/02-state-management.md) — 4 Lớp State, TanStack Query, Zustand, BroadcastChannel & Persistent Cache.
+1. **Kiến Trúc & Co-location:** [`docs/01-architecture-and-structure.md`](./docs/01-architecture-and-structure.md) | [**Hướng Dẫn Tiện Ích Thuần & Domain Calculators** (`src/utils/README.md`)](./src/utils/README.md) — Modular Monolith, Co-location, Rule of Three & Asset Pipeline.
+2. **Quản Lý State 4 Lớp:** [`docs/02-state-management.md`](./docs/02-state-management.md) | [**Hướng Dẫn Custom Hooks & Server State** (`src/hooks/README.md`)](./src/hooks/README.md) | [**Hướng Dẫn Quản Lý Client State Bằng Zustand** (`src/stores/README.md`)](./src/stores/README.md) — 4 Lớp State, TanStack Query, Zustand, BroadcastChannel & Persistent Cache.
 3. **19 Tiêu Chuẩn Coding Standards:** [`docs/03-coding-standards.md`](./docs/03-coding-standards.md) — TypeScript Strict, AbortController, UTC Discipline & Primitive Boundary.
-4. **React Component Design Patterns:** [`docs/04-component-patterns.md`](./docs/04-component-patterns.md) — Compound Components, Headless UI, Portal Stacking & Error Boundary.
+4. **React Component Design Patterns:** [`docs/04-component-patterns.md`](./docs/04-component-patterns.md) | [**Kiến Trúc UI Components & Primitives** (`src/components/README.md`)](./src/components/README.md) — Compound Components, Headless UI, Portal Stacking & Error Boundary.
 5. **Kiến Trúc Di Động Đa Nền Tảng & React Native:** [`docs/17-mobile-and-native-architecture.md`](./docs/17-mobile-and-native-architecture.md) — Universal Component Tree, LINE LIFF Bridge, Expo / React Native, Touch Target $\ge 44\text{px}$.
 
 ### Nhóm 2: Giao Diện, Design System & Tương Tác
@@ -349,8 +366,8 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 11. **Bảo Mật Giao Diện & Quản Trị Phiên:** [`docs/10-frontend-security-and-auth.md`](./docs/10-frontend-security-and-auth.md) — OWASP Top 10, CSP, HttpOnly Cookie, Token Rotation & PII Masking.
 12. **Kỹ Thuật Hiệu Năng & Web Vitals:** [`docs/11-performance-and-web-vitals.md`](./docs/11-performance-and-web-vitals.md) — Core Web Vitals, Bundle Budget, Code-splitting & Virtualization.
-13. **Hệ Thống Quan Sát, Đo Lường Từ Xa (Telemetry) & Ghi Log:** [`docs/12-observability-and-telemetry.md`](./docs/12-observability-and-telemetry.md) — Sentry/Datadog, RUM Metrics, Trace Context & Privacy Scrubbing.
-14. **Hợp Đồng API & Độ Bền Mạng:** [`docs/13-api-contracts-and-resilience.md`](./docs/13-api-contracts-and-resilience.md) — Contract Code-gen, RFC 7807 Errors, Exponential Backoff & MSW.
+13. **Hệ Thống Quan Sát, Đo Lường Từ Xa (Telemetry) & Ghi Log:** [`docs/12-observability-and-telemetry.md`](./docs/12-observability-and-telemetry.md) | [**Kiến Trúc Thư Viện Lõi & Tiện Ích Hạ Tầng** (`src/lib/README.md`)](./src/lib/README.md) — Sentry/Datadog, RUM Metrics, Trace Context & Privacy Scrubbing.
+14. **Hợp Đồng API & Độ Bền Mạng:** [`docs/13-api-contracts-and-resilience.md`](./docs/13-api-contracts-and-resilience.md) | [**Hướng Dẫn Tầng Dịch Vụ API & AbortSignal** (`src/services/README.md`)](./src/services/README.md) — Contract Code-gen, RFC 7807 Errors, Exponential Backoff & MSW.
 15. **Quốc Tế Hóa & Bản Địa Hóa:** [`docs/14-internationalization-and-localization.md`](./docs/14-internationalization-and-localization.md) — Zero Hardcoded String, i18next, Intl API & Logical RTL Layout.
 16. **Kỹ Thuật Phát Hành & DevOps Frontend:** [`docs/15-release-engineering-and-devops.md`](./docs/15-release-engineering-and-devops.md) — Zod Env Schema, Docker Nginx SPA, Cache-Busting & Feature Flags.
 

@@ -335,21 +335,24 @@ export function VirtualDataTable<T extends { id?: string | number }>({
 
   if (data.length === 0) {
     return (
-      <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-slate-700 text-slate-400">
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Empty state box wrapper] */}
+      <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground">
         <p>{emptyMessage}</p>
       </div>
     )
   }
 
   return (
+    {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Virtualized viewport scroll container] */}
     <div
       ref={parentRef}
-      className="overflow-auto rounded-lg border border-slate-700 bg-slate-900 shadow-sm"
+      className="overflow-auto rounded-lg border border-border bg-card shadow-sm"
       style={{ height, willChange: 'transform' }}
       role="table"
       aria-rowcount={data.length}
     >
-      <div className="sticky top-0 z-10 flex border-b border-slate-700 bg-slate-800 font-semibold text-slate-200" role="row">
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Virtualized sticky table header] */}
+      <div className="sticky top-0 z-10 flex border-b border-border bg-muted/60 font-semibold text-foreground backdrop-blur-sm" role="row">
         {columns.map((col) => (
           <div
             key={col.key}
@@ -362,17 +365,19 @@ export function VirtualDataTable<T extends { id?: string | number }>({
         ))}
       </div>
 
+      {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Virtualized virtual list wrapper] */}
       <div style={{ height: `${totalSize}px`, width: '100%', position: 'relative' }}>
         {virtualRows.map((virtualRow) => {
           const row = data[virtualRow.index]
           if (!row) return null
 
           return (
+            {/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Virtualized absolute positioned row] */}
             <div
               key={virtualRow.key}
               role="row"
               aria-rowindex={virtualRow.index + 1}
-              className="absolute left-0 top-0 flex w-full border-b border-slate-800 text-sm text-slate-300 hover:bg-slate-800/50"
+              className="absolute left-0 top-0 flex w-full border-b border-border/50 text-sm text-foreground hover:bg-muted/40 transition-colors"
               style={{
                 height: `${virtualRow.size}px`,
                 transform: `translateY(${virtualRow.start}px)`,

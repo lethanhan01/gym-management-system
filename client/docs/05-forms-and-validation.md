@@ -302,11 +302,11 @@ export function useAsyncFieldCheck(
         const available = await checkFn(value.trim(), abortController.signal)
         setIsAvailable(available)
         if (!available) {
-          setAsyncError('Giá trị này đã được sử dụng. Vui lòng chọn giá trị khác.')
+          setAsyncError(t('validation.valueAlreadyInUse'))
         }
       } catch (err: unknown) {
         if ((err as Error).name !== 'AbortError' && (err as Error).name !== 'CanceledError') {
-          setAsyncError('Không thể kiểm tra tính khả dụng lúc này.')
+          setAsyncError(t('validation.cannotCheckAvailability'))
         }
       } finally {
         if (!abortController.signal.aborted) {
@@ -814,10 +814,19 @@ flowchart LR
 // ✅ DO: Triển khai Code Blueprint hoàn chỉnh cho Multi-step Form có lưu nháp
 import React, { useEffect, useState } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 
 import { toast } from '@/lib/toast'
+import { Form } from '@/components/ui/forms/Form'
+import { FormField } from '@/components/ui/forms/FormField'
+import { Input } from '@/components/ui/forms/Input'
+import { Select, SelectOption } from '@/components/ui/forms/Select'
+import { Checkbox } from '@/components/ui/forms/Checkbox'
+import { Button } from '@/components/ui/actions/Button'
+import { SubmitButton } from '@/components/ui/actions/SubmitButton'
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/data-display/Card'
 
 const STORAGE_KEY = 'rogym_draft_member_wizard_v1'
 
@@ -847,6 +856,7 @@ const STEP_FIELDS: Record<number, (keyof WizardFormValues)[]> = {
 }
 
 export function MemberRegistrationWizard() {
+  const { t } = useTranslation()
   const [currentStep, setCurrentStep] = useState<number>(1)
 
   // Khôi phục nháp từ sessionStorage nếu có
@@ -903,32 +913,32 @@ export function MemberRegistrationWizard() {
       // Gửi dữ liệu tạo hồ sơ và hợp đồng
       await new Promise((res) => setTimeout(res, 1000))
       sessionStorage.removeItem(STORAGE_KEY)
-      toast.success('Đăng ký hội viên và kích hoạt hợp đồng thành công!')
+      toast.success(t('member.registerSuccess'))
     } catch (err: unknown) {
-      toast.error('Có lỗi xảy ra khi hoàn tất đăng ký.')
+      toast.error(t('member.registerError'))
     }
   }
 
   return (
     <Card as="section" variant="default" className="max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle>Quy Trình Đăng Ký Hội Viên Mới (Bước {currentStep}/3)</CardTitle>
+        <CardTitle>{t('member.wizardTitle', { step: currentStep, total: 3 })}</CardTitle>
       </CardHeader>
 
       <CardContent>
         <Form onSubmit={handleSubmit(onSubmit)} preventEnterSubmit={true} noValidate={true}>
           {currentStep === 1 ? (
             <fieldset className="space-y-4">
-              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
-                1. Thông Tin Cá Nhân
+              <legend className="text-sm font-semibold text-primary mb-3">
+                1. {t('member.personalInfo')}
               </legend>
-              <FormField label="Họ và tên" required error={errors.fullName?.message}>
+              <FormField label={t('member.fullName')} required error={errors.fullName?.message}>
                 <Input {...register('fullName')} placeholder="Nguyễn Văn A" />
               </FormField>
-              <FormField label="Số điện thoại" required error={errors.phone?.message}>
+              <FormField label={t('member.phone')} required error={errors.phone?.message}>
                 <Input {...register('phone')} placeholder="0901234567" />
               </FormField>
-              <FormField label="Địa chỉ Email" required error={errors.email?.message}>
+              <FormField label={t('member.email')} required error={errors.email?.message}>
                 <Input {...register('email')} type="email" placeholder="example@rogym.vn" />
               </FormField>
             </fieldset>
@@ -936,17 +946,17 @@ export function MemberRegistrationWizard() {
 
           {currentStep === 2 ? (
             <fieldset className="space-y-4">
-              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
-                2. Gói Tập & Thời Hạn
+              <legend className="text-sm font-semibold text-primary mb-3">
+                2. {t('member.packageAndDuration')}
               </legend>
-              <FormField label="Gói thành viên" required error={errors.packageType?.message}>
+              <FormField label={t('member.membershipPackage')} required error={errors.packageType?.message}>
                 <Select {...register('packageType')}>
-                  <option value="standard">Standard Membership</option>
-                  <option value="premium">Premium Pro (Bao gồm Sauna & Locker)</option>
-                  <option value="vip">VIP Platinum (Full Access 24/7 + PT 1:1)</option>
+                  <SelectOption value="standard">Standard Membership</SelectOption>
+                  <SelectOption value="premium">Premium Pro (Bao gồm Sauna & Locker)</SelectOption>
+                  <SelectOption value="vip">VIP Platinum (Full Access 24/7 + PT 1:1)</SelectOption>
                 </Select>
               </FormField>
-              <FormField label="Thời hạn đăng ký (Tháng)" required error={errors.durationMonths?.message}>
+              <FormField label={t('member.durationMonths')} required error={errors.durationMonths?.message}>
                 <Input {...register('durationMonths')} type="number" min={1} max={36} />
               </FormField>
             </fieldset>
@@ -954,45 +964,44 @@ export function MemberRegistrationWizard() {
 
           {currentStep === 3 ? (
             <fieldset className="space-y-4">
-              <legend className="text-sm font-semibold text-[var(--rogym-teal)] mb-3">
-                3. Thanh Toán & Xác Nhận
+              <legend className="text-sm font-semibold text-primary mb-3">
+                3. {t('member.paymentAndConfirm')}
               </legend>
-              <FormField label="Phương thức thanh toán" required error={errors.paymentMethod?.message}>
+              <FormField label={t('member.paymentMethod')} required error={errors.paymentMethod?.message}>
                 <Select {...register('paymentMethod')}>
-                  <option value="cash">Tiền mặt tại quầy</option>
-                  <option value="bank_transfer">Chuyển khoản VietQR</option>
-                  <option value="credit_card">Thẻ tín dụng / Ghi nợ POS</option>
+                  <SelectOption value="cash">{t('member.paymentCash')}</SelectOption>
+                  <SelectOption value="bank_transfer">{t('member.paymentTransfer')}</SelectOption>
+                  <SelectOption value="credit_card">{t('member.paymentPos')}</SelectOption>
                 </Select>
               </FormField>
               <FormField error={errors.agreedToTerms?.message}>
-                <label className="flex items-center gap-2 cursor-pointer text-sm text-white">
-                  <input type="checkbox" {...register('agreedToTerms')} className="rounded border-white/20" />
-                  <span>Tôi đã đọc và đồng ý với Quy chế hoạt động & Hợp đồng dịch vụ RoGym</span>
+                <label htmlFor="agreedToTerms" className="flex items-center gap-2 cursor-pointer text-sm text-foreground">
+                  <Checkbox id="agreedToTerms" {...register('agreedToTerms')} />
+                  <span>{t('member.termsAgreement')}</span>
                 </label>
               </FormField>
             </fieldset>
-          )}
+          ) : null}
 
-          <footer className="flex items-center justify-between pt-6 border-t border-[var(--rogym-border-subtle)] mt-6">
+          <footer className="flex items-center justify-between pt-6 border-t border-border mt-6">
             {currentStep > 1 ? (
-              <Button type="button" variant="outline-white" onClick={prevStep}>
-                Quay lại
+              <Button type="button" variant="outline" onClick={prevStep}>
+                {t('common.back')}
               </Button>
             ) : <div />}
 
             {currentStep < 3 ? (
-              <Button type="button" variant="primary" onClick={nextStep}>
-                Tiếp tục
+              <Button type="button" tone="primary" onClick={nextStep}>
+                {t('common.continue')}
               </Button>
             ) : (
               <SubmitButton loading={isSubmitting}>
-                Hoàn tất & Kích hoạt
+                {t('member.completeActivation')}
               </SubmitButton>
             )}
           </footer>
         </Form>
       </CardContent>
-    </Card>
   )
 }
 ```

@@ -104,7 +104,7 @@ flowchart TD
     subgraph StateTiers ["MÔ HÌNH PHÂN TẦNG STATE 4 LỚP CHUẨN DOANH NGHIỆP"]
         direction TB
         L1["<b>LỚP 1: SERVER STATE</b><br/>• Công nghệ: TanStack Query v5 | Query Key Factory<br/>• Bản chất: Bất đồng bộ, thuộc sở hữu Backend, lưu tạm dạng Cache"]
-        L2["<b>LỚP 2: GLOBAL CLIENT STATE</b><br/>• Công nghệ: Zustand (authStore, subscriptionStore)<br/>• Bản chất: Đồng bộ, chia sẻ xuyên suốt toàn bộ Session ứng dụng"]
+        L2["<b>LỚP 2: GLOBAL CLIENT STATE</b><br/>• Công nghệ: Zustand (authStore, themeStore)<br/>• Bản chất: Đồng bộ, chia sẻ xuyên suốt toàn bộ Session ứng dụng"]
         L3["<b>LỚP 3: URL STATE</b><br/>• Công nghệ: React Router useSearchParams / useParams<br/>• Bản chất: Nguồn dữ liệu chuẩn (SSOT) cho View/Filters, hỗ trợ Deep-linking"]
         L4["<b>LỚP 4: LOCAL UI STATE</b><br/>• Công nghệ: React useState / useReducer<br/>• Bản chất: Cục bộ trong component, tự giải phóng khi unmount"]
 

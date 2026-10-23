@@ -51,16 +51,17 @@ Node.js được khóa ở phiên bản **20** trong [`.nvmrc`](./.nvmrc).
 | --- | --- |
 | `src/@types/` | Khai báo hoặc mở rộng type cho thư viện bên ngoài, hiện có type bổ sung cho i18next. |
 | `src/assets/` | Ảnh được import vào component và được Vite tối ưu khi build. |
-| `src/components/` | Component dùng lại giữa nhiều page hoặc nhiều vai trò. |
-| `src/hooks/` | Hook nghiệp vụ dùng lại, hiện tập trung vào subscription và dữ liệu Trainer. |
+| `src/components/` | Component giao diện dùng lại giữa nhiều page hoặc nhiều vai trò. Chi tiết tại [src/components/README.md](src/components/README.md). |
+| `src/hooks/` | Custom hooks nghiệp vụ dùng lại và server state query hooks. Chi tiết tại [src/hooks/README.md](src/hooks/README.md). |
 | `src/layouts/` | Khung trang cấp cao: layout cho auth và dashboard theo vai trò. |
-| `src/lib/` | Hàm tiện ích thuần, formatter, xử lý lỗi API, subscription, lịch/ca làm và cấu hình i18n. |
+| `src/lib/` | Tầng hạ tầng & cầu nối thư viện bên ngoài (Axios client, Logger, i18n, LIFF, RFC 7807, Query Key Factory). Chi tiết tại [src/lib/README.md](src/lib/README.md). |
 | `src/locales/` | Tài nguyên dịch được chia theo ngôn ngữ và namespace nghiệp vụ. |
 | `src/pages/` | Page gắn trực tiếp với route, được chia theo khu vực public và vai trò người dùng. |
-| `src/services/` | Lớp giao tiếp REST API theo domain; mọi request dùng Axios instance chung. |
-| `src/stores/` | State dùng chung bằng Zustand như auth, subscription và chấm công Staff. |
-| `src/styles/` | Design token, reset, typography, utility và CSS component của toàn ứng dụng. |
+| `src/services/` | Lớp giao tiếp REST API theo domain; mọi request dùng Axios instance chung và hỗ trợ AbortSignal. Chi tiết tại [src/services/README.md](src/services/README.md). |
+| `src/stores/` | Quản lý Client State bằng Zustand (auth session, theme, feature flags, ephemeral realtime). Chi tiết tại [src/stores/README.md](src/stores/README.md). |
+| `src/styles/` | Design token 2 tầng 100% HEX, reset, typography, utility và theme styles. Chi tiết tại [src/styles/README.md](src/styles/README.md). |
 | `src/test/` | Thiết lập môi trường Vitest và factory/helper dùng chung cho test. |
+| `src/utils/` | Hàm tiện ích tính toán thuần túy (formatters, date, currency), bảo mật (PII masker) và bộ tính toán nghiệp vụ gym (subscription, shift, package). Chi tiết tại [src/utils/README.md](src/utils/README.md). |
 
 Hai file điều phối chính:
 

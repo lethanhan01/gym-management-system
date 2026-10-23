@@ -33,6 +33,9 @@ const TARGET_FILES = [
   path.resolve(CLIENT_DIR, 'src/components/README.md'),
   path.resolve(CLIENT_DIR, 'src/hooks/README.md'),
   path.resolve(CLIENT_DIR, 'src/lib/README.md'),
+  path.resolve(CLIENT_DIR, 'src/services/README.md'),
+  path.resolve(CLIENT_DIR, 'src/stores/README.md'),
+  path.resolve(CLIENT_DIR, 'src/utils/README.md'),
 ];
 
 function findMarkdownFiles(dir) {
@@ -162,6 +165,15 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   'src/lib/README.md': [
     'RFC 7807', 'pii-masker', 'logger', 'Trace Context', 'formatDate',
     'formatVnd', 'toneClasses', 'backoff-retry', 'bundle-barrel-imports'
+  ],
+  'src/services/README.md': [
+    'Axios', 'AbortSignal', 'api.ts', 'Vitest', 'Silent Token Refresh'
+  ],
+  'src/stores/README.md': [
+    'Zustand', 'Client State', 'onLogout', 'Atomic Selectors', 'Vitest'
+  ],
+  'src/utils/README.md': [
+    'Pure Functions', 'UTC+7', 'cn', 'pii-masker', 'Vitest'
   ],
 };
 
@@ -546,6 +558,90 @@ function checkAppendixBSync(targetFiles) {
   return { errors: 0, warnings: 0 };
 }
 
+function checkMarkdownCodeBlocks(targetFiles) {
+  console.log('\n🔍 Kiểm tra tuân thủ quy chuẩn mã nguồn trong các khối code Markdown (Code Block Standards)...');
+  let errors = 0;
+  let codeBlocksCount = 0;
+
+  for (const filePath of targetFiles) {
+    const fileName = path.basename(filePath);
+    if (!fs.existsSync(filePath)) continue;
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n');
+
+    let inCodeBlock = false;
+    let codeLang = '';
+    let blockStartLine = 0;
+    let blockLines = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const codeFenceMatch = line.match(/^```([a-zA-Z0-9_-]*)/);
+
+      if (codeFenceMatch && !inCodeBlock) {
+        inCodeBlock = true;
+        codeLang = codeFenceMatch[1].toLowerCase();
+        blockStartLine = i + 1;
+        blockLines = [];
+        codeBlocksCount++;
+        continue;
+      }
+
+      if (line.startsWith('```') && inCodeBlock) {
+        inCodeBlock = false;
+        if (['tsx', 'ts', 'jsx', 'js'].includes(codeLang)) {
+          blockLines.forEach((bLine, bIdx) => {
+            const actualLineNumber = blockStartLine + bIdx + 1;
+            const trimmed = bLine.trim();
+
+            const isNegativeExample =
+              trimmed.startsWith('// ❌') ||
+              trimmed.startsWith('// TRÁNH') ||
+              trimmed.toLowerCase().includes('anti-pattern') ||
+              trimmed.toLowerCase().includes('antipattern') ||
+              trimmed.toLowerCase().includes('bad-example') ||
+              trimmed.toLowerCase().includes('cũ:') ||
+              trimmed.toLowerCase().includes('sai:') ||
+              trimmed.toLowerCase().includes('legacy') ||
+              trimmed.toLowerCase().includes('không nên');
+
+            if (isNegativeExample) return;
+
+            if (/from\s+['"]@\/lib\/utils['"]/.test(trimmed)) {
+              console.error(`❌ [${fileName}:${actualLineNumber}] Import lỗi thời "@\/lib\/utils". Bắt buộc đổi sang "@\/utils\/cn" hoặc "@\/utils/*"!`);
+              errors++;
+            }
+            if (/from\s+['"]@\/lib\/pii-masker['"]/.test(trimmed)) {
+              console.error(`❌ [${fileName}:${actualLineNumber}] Import lỗi thời "@\/lib\/pii-masker". Bắt buộc đổi sang "@\/utils\/pii-masker"!`);
+              errors++;
+            }
+            if (/(?:text|bg|border|ring)-slate-\d+/.test(trimmed)) {
+              if (!trimmed.includes('rogym-convention-exempt') && !trimmed.includes('//')) {
+                console.error(`❌ [${fileName}:${actualLineNumber}] Sử dụng màu thô Slate ("${trimmed}"). Bắt buộc dùng Semantic Tokens (text-muted-foreground, bg-card, border-border)!`);
+                errors++;
+              }
+            }
+            if (/console\.log\(/.test(trimmed)) {
+              if (!trimmed.startsWith('//') && !trimmed.includes('logger.')) {
+                console.error(`❌ [${fileName}:${actualLineNumber}] Sử dụng trực tiếp "console.log". Bắt buộc dùng "logger.info / logger.debug" từ "@\/lib\/logger"!`);
+                errors++;
+              }
+            }
+          });
+        }
+        continue;
+      }
+
+      if (inCodeBlock) {
+        blockLines.push(line);
+      }
+    }
+  }
+
+  console.log(`✅ [Code Block Linter] Đã kiểm tra ${codeBlocksCount} khối mã nguồn (${errors} lỗi).`);
+  return errors;
+}
+
 function verifyFiles() {
   console.log('🔍 Bắt đầu kiểm tra tính toàn vẹn và đối chiếu tài liệu RoGym...');
   let totalErrors = 0;
@@ -582,6 +678,7 @@ function verifyFiles() {
   totalErrors += checkTableOfContentsIntegrity(TARGET_FILES);
   totalWarnings += checkBannedPhrases(TARGET_FILES);
   totalErrors += checkSemHeadingUniqueness(TARGET_FILES);
+  totalErrors += checkMarkdownCodeBlocks(TARGET_FILES);
 
   const appendixResult = checkAppendixBSync(TARGET_FILES);
   totalErrors += appendixResult.errors;

@@ -158,12 +158,14 @@ export function renderContent<T>(state: AsyncState<T>, renderData: (data: T) => 
 ```typescript
 // ❌ Không nên: Giả định phần tử luôn tồn tại
 const firstItem = items[0]
-console.log(firstItem.name) // Crash runtime nếu items rỗng!
+// firstItem có thể undefined nếu items rỗng!
 
 // ✅ Nên làm: Kiểm tra an toàn trước khi sử dụng
+import { logger } from '@/lib/logger'
+
 const firstItem = items[0]
 if (firstItem) {
-  console.log(firstItem.name)
+  logger.info('Truy cập phần tử mảng an toàn', { itemName: firstItem.name })
 }
 ```
 
@@ -181,7 +183,7 @@ Khi người dùng nhập từ khóa vào ô tìm kiếm hoặc chuyển trang n
 
 ```typescript
 // ✅ Nên làm: Service API hỗ trợ AbortSignal
-import axios from 'axios'
+import api from '@/services/api'
 
 export interface SearchUsersParams {
   query: string
@@ -189,35 +191,26 @@ export interface SearchUsersParams {
 }
 
 export async function searchUsers({ query, signal }: SearchUsersParams): Promise<User[]> {
-  const response = await axios.get<User[]>('/api/users/search', {
+  const response = await api.get<User[]>('/users/search', {
     params: { q: query },
     signal, // Tự động hủy kết nối khi signal kích hoạt
   })
   return response.data
 }
 
-// ✅ Cách sử dụng trong React Hook / Component:
-useEffect(() => {
-  const controller = new AbortController()
+// ✅ Cách sử dụng trong Custom Query Hook (TanStack Query v5):
+// TanStack Query tự động inject AbortSignal vào queryFn và tự hủy request khi queryKey đổi hoặc unmount
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
 
-  async function performSearch() {
-    try {
-      const results = await searchUsers({ query, signal: controller.signal })
-      setUsers(results)
-    } catch (err) {
-      if (axios.isCancel(err)) {
-        // Request bị hủy có chủ đích, không phải lỗi hệ thống
-        return
-      }
-      handleError(err)
-    }
-  }
-
-  performSearch()
-
-  // Hủy request ngay lập tức khi người dùng nhập ký tự mới hoặc unmount
-  return () => controller.abort()
-}, [query])
+export function useUserSearch(query: string) {
+  return useQuery({
+    queryKey: queryKeys.members.search(query),
+    queryFn: ({ signal }) => searchUsers({ query, signal }),
+    enabled: query.trim().length > 0,
+    staleTime: 30_000,
+  })
+}
 ```
 
 ---
@@ -231,7 +224,7 @@ useEffect(() => {
 
 <a id="std-time-002"></a>
 ### 4.2. Định Dạng Hiển Thị Qua `Intl.DateTimeFormat` (`STD-TIME-002`)
-* **Quy định:** Không tự format chuỗi ngày tháng bằng nối chuỗi thủ công (`date.getDate() + '/' + ...`). Bắt buộc sử dụng API chuẩn của trình duyệt `Intl.DateTimeFormat` thông qua tiện ích dùng chung `@/lib/formatters`.
+* **Quy định:** Không tự format chuỗi ngày tháng bằng nối chuỗi thủ công (`date.getDate() + '/' + ...`). Bắt buộc sử dụng API chuẩn của trình duyệt `Intl.DateTimeFormat` thông qua tiện ích dùng chung `@/utils/date`.
 * **Cách thực hiện:**
 
 ```typescript
@@ -239,7 +232,7 @@ useEffect(() => {
 const formatted = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
 
 // ✅ Nên làm: Dùng Intl.DateTimeFormat tự động định dạng theo ngôn ngữ
-import { formatDate } from '@/lib/formatters'
+import { formatDate } from '@/utils/date'
 
 // Tiếng Việt: "15 tháng 10, 2026, 15:30"
 // Tiếng Anh: "Oct 15, 2026, 3:30 PM"

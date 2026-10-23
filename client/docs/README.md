@@ -142,6 +142,20 @@ Dưới đây là danh mục chi tiết 17 chuyên đề kỹ thuật thuộc b�
 | **16** | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) | Chuyển cảnh trang W3C Native View Transitions, FLIP Morphing, Quy tắc ưu tiên chuyển động 4 tầng, CSS Recipes & `@media (prefers-reduced-motion)`. | [W3C View Transitions](https://www.w3.org/TR/css-view-transitions-1/) & [Vercel View Transitions](https://github.com/vercel-labs/react-view-transitions) |
 | **17** | [`17-mobile-and-native-architecture.md`](./17-mobile-and-native-architecture.md) | Kiến trúc di động đa nền tảng Universal Component Tree, WebView Bridge LINE LIFF, Expo / React Native, Quy chuẩn Touch target $\ge 44\text{px}$, Virtualization di động. | [React Native Architecture](https://reactnative.dev) & [LINE Developers LIFF](https://developers.line.biz/en/docs/liff/) |
 
+### 3.1. Danh Mục Tài Liệu Kiến Trúc Module Cấp Cao (`src/*/README.md`)
+
+Bên cạnh 17 chuyên đề nghiệp vụ, mỗi thư mục chức năng trong `client/src/` sở hữu một tài liệu kiến trúc riêng biệt (Enterprise README) phục vụ tra cứu catalog và lộ trình refactor:
+
+| Module Thư Mục | Tài Liệu README | Trách Nhiệm Kiến Trúc Cốt Lõi |
+| :--- | :--- | :--- |
+| `src/components/` | [`../src/components/README.md`](../src/components/README.md) | Thư viện UI Primitives và Application Composites, Compound Components & Vercel Patterns. |
+| `src/hooks/` | [`../src/hooks/README.md`](../src/hooks/README.md) | Tháp phân tầng Hooks 4 cấp, TanStack Query hooks, Caching & Deduplication. |
+| `src/lib/` | [`../src/lib/README.md`](../src/lib/README.md) | 12 Infrastructure Modules: Axios instance, Logger, i18n, LIFF, RFC 7807, Query Key Factory. |
+| `src/services/` | [`../src/services/README.md`](../src/services/README.md) | 28 RESTful API services, giao thức AbortSignal bắt buộc, xử lý lỗi RFC 7807/9457. |
+| `src/stores/` | [`../src/stores/README.md`](../src/stores/README.md) | Quản lý Client State bằng Zustand, ranh giới cấm Server Cache, atomic selectors & đa tab. |
+| `src/styles/` | [`../src/styles/README.md`](../src/styles/README.md) | Hệ thống Design Tokens 2 tầng 100% HEX, Dark mode chống FOUC, Container Queries. |
+| `src/utils/` | [`../src/utils/README.md`](../src/utils/README.md) | Generic Formatters, PII Masker, và Domain Business Calculators (subscription, shift, package). |
+
 ---
 
 ## 4. Khung Cấu Trúc 6 Phần Doanh Nghiệp Của Bộ Chuyên Đề (Unified 6-Part Anatomy)

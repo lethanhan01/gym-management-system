@@ -77,7 +77,7 @@ Trong RoGym, `Card` là khối giao diện nền tảng xuất hiện trên hầ
 ```tsx
 // ✅ DO: Triển khai Compound Card Component hỗ trợ Context và Semantic Tags
 import { createContext, useContext, forwardRef, type HTMLAttributes, type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 interface CardContextValue {
   variant: 'default' | 'compact' | 'glass'
@@ -547,7 +547,7 @@ export type PolymorphicRef<E extends ElementType> = ComponentPropsWithRef<E>['re
 ```tsx
 // ✅ DO: Xây dựng Box/Section đa hình gợi ý props chính xác theo thẻ đích
 import { forwardRef, type ElementType, type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export interface SectionBaseProps {
   title?: string
@@ -635,7 +635,7 @@ Cơ chế Slot thực hiện các nhiệm vụ hòa trộn (merging) tự độn
 ```tsx
 // src/components/ui/Slot/Slot.tsx
 import * as React from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export type AsChildProps<DefaultElementProps> =
   | ({ asChild?: false } & DefaultElementProps)
@@ -716,7 +716,7 @@ Slot.displayName = 'Slot'
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Slot } from './Slot'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export const buttonVariants = cva(
   'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rogym-teal)] disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer',
@@ -907,7 +907,7 @@ Khi xây dựng UI Primitives và Presentational Components, việc phân địn
 ```tsx
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
 
 export const badgeVariants = cva(
   'inline-flex items-center gap-1.5 rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2',

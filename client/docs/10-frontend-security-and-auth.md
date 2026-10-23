@@ -163,21 +163,28 @@ Bảng tổng hợp đặc tả 10 quy chuẩn bảo mật bắt buộc trong to
 - **Code mẫu UI Component hỗ trợ bật/tắt hiển thị có kiểm soát quyền:**
   ```tsx
   import { useState } from 'react'
-  import { maskPII, type PIIType } from '@/lib/pii-masker'
+  import { useTranslation } from 'react-i18next'
+  import { maskPII, type PIIType } from '@/utils/pii-masker'
+  import { Button } from '@/components/ui/actions/Button'
+  import { Text } from '@/components/ui/typography/Text'
 
   export function MaskedField({ value, type }: { value: string; type: PIIType }) {
+    const { t } = useTranslation()
     const [revealed, setRevealed] = useState(false)
+
     return (
-      <span className="inline-flex items-center gap-2 font-mono text-sm">
+      <Text as="span" className="inline-flex items-center gap-2 font-mono text-sm">
         <span>{revealed ? value : maskPII(value, type)}</span>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="compact"
           onClick={() => setRevealed(prev => !prev)}
-          className="text-xs text-slate-400 hover:text-slate-200 underline focus:outline-none"
+          className="text-xs text-muted-foreground hover:text-foreground underline"
         >
-          {revealed ? 'Ẩn' : 'Hiện'}
-        </button>
-      </span>
+          {revealed ? t('common.hide') : t('common.show')}
+        </Button>
+      </Text>
     )
   }
   ```

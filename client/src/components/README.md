@@ -407,9 +407,9 @@ return (
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
-    <button type="button" className="cursor-pointer rounded-full focus-visible:ring-2">
+    <Button variant="ghost" className="rounded-full p-0 h-auto cursor-pointer focus-visible:ring-2" aria-label="Menu cá nhân">
       <Avatar src={user?.avatarUrl} name={user?.fullName} size="md" />
-    </button>
+    </Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end" className="w-56">
     <DropdownMenuItem onClick={goProfile}>Hồ sơ cá nhân</DropdownMenuItem>

@@ -9,64 +9,65 @@
 
 ## MỤC LỤC TỔNG QUAN
 
-1. [Chương 1: Kiến Trúc Phân Hệ Thư Viện Lõi & 7 Cụm Chức Năng (Core Architecture)](#chương-1-kiến-trúc-phân-hệ-thư-viện-lõi-7-cụm-chức-năng-core-architecture)
-2. [Chương 2: Chiến Lược Tối Ưu Bundle Size & Quy Chuẩn Import Trực Tiếp (Vercel Bundle Rules)](#chương-2-chiến-lược-tối-ưu-bundle-size-quy-chuẩn-import-trực-tiếp-vercel-bundle-rules)
+1. [Chương 1: Kiến Trúc Hạ Tầng Thư Viện Lõi & Phân Tầng Trách Nhiệm (Core Architecture)](#chương-1-kiến-trúc-hạ-tầng-thư-viện-lõi-phân-tầng-trách-nhiệm-core-architecture)
+2. [Chương 2: Tối Ưu Bundle Size & Quy Chuẩn Direct Imports (Vercel Bundle Rules)](#chương-2-tối-ưu-bundle-size-quy-chuẩn-direct-imports-vercel-bundle-rules)
 3. [Chương 3: Giao Thức Khả Năng Phục Hồi & Xử Lý Lỗi (API Resilience & RFC Standards)](#chương-3-giao-thức-khả-năng-phục-hồi-xử-lý-lỗi-api-resilience-rfc-standards)
 4. [Chương 4: Bảo Mật PII, Vệ Sinh Dữ Liệu & Logging Có Cấu Trúc (Security & Observability)](#chương-4-bảo-mật-pii-vệ-sinh-dữ-liệu-logging-có-cấu-trúc-security-observability)
-5. [Chương 5: Định Dạng Chuẩn Hóa & Hiệu Năng Cao (High-Performance Formatters & i18n)](#chương-5-định-dạng-chuẩn-hóa-hiệu-năng-cao-high-performance-formatters-i18n)
+5. [Chương 5: Đa Ngôn Ngữ & Thông Báo Hệ Thống (Internationalization & Notifications)](#chương-5-đa-ngôn-ngữ-thông-báo-hệ-thống-internationalization-notifications)
 6. [Chương 6: Cẩm Nang Nâng Cấp, Tái Cấu Trúc & Mở Rộng Thư Viện (Library Refactoring Playbook)](#chương-6-cẩm-nang-nâng-cấp-tái-cấu-trúc-mở-rộng-thư-viện-library-refactoring-playbook)
-7. [Chương 7: Catalog Toàn Diện 100% Thư Viện Lõi (27 Modules Theo 7 Cụm)](#chương-7-catalog-toàn-diện-100-thư-viện-lõi-27-modules-theo-7-cụm)
+7. [Chương 7: Catalog Toàn Diện 12 Infrastructure Modules Cốt Lõi](#chương-7-catalog-toàn-diện-12-infrastructure-modules-cốt-lõi)
 8. [Chương 8: Quy Chuẩn Chuẩn Mực, Quy Trình Đóng Góp & Ma Trận Tra Cứu Nhanh 5 Giây](#chương-8-quy-chuẩn-chuẩn-mực-quy-trình-đóng-góp-ma-trận-tra-cứu-nhanh-5-giây)
 
 ---
 
-## CHƯƠNG 1: KIẾN TRÚC PHÂN HỆ THƯ VIỆN LÕI & 7 CỤM CHỨC NĂNG (CORE ARCHITECTURE)
+## CHƯƠNG 1: KIẾN TRÚC HẠ TẦNG THƯ VIỆN LÕI & PHÂN TẦNG TRÁCH NHIỆM (CORE ARCHITECTURE)
 
-Thư mục `client/src/lib/` là tầng hạ tầng nền móng (Foundation Infrastructure) của toàn bộ frontend RoGym. Phân hệ bao gồm **27 modules độc lập**, được tổ chức thành **7 cụm chức năng** chuyên biệt:
+Thư mục `client/src/lib/` là tầng hạ tầng nền tảng (Foundation Infrastructure) của frontend RoGym. Phân hệ bao gồm **12 modules độc lập** đóng vai trò cầu nối với các thư viện bên thứ ba và giao thức hệ thống:
 
 ```mermaid
 graph TD
     subgraph "RoGym Core Library Architecture (@/lib)"
-        C1["Cụm 1: API Resilience & Protocols<br/>- api-error, rfc7807-parser<br/>- backoff-retry, trace-context"]
-        C2["Cụm 2: Security & Privacy<br/>- pii-masker (Phone, Email, CCCD, Bank)"]
-        C3["Cụm 3: Observability & Telemetry<br/>- logger (StructuredLogger, PII redaction)"]
-        C4["Cụm 4: Formatters & Internationalization<br/>- date, formatters, currency, i18n, notification-i18n"]
-        C5["Cụm 5: Design Tokens & Styling Engine<br/>- utils (cn), variants, tone-styles"]
-        C6["Cụm 6: Platform & Browser Capabilities<br/>- liff, line-browser, lazyWithRetry"]
-        C7["Cụm 7: Domain Business Calculators<br/>- query-keys, status, subscription, subscriptionResponse<br/>- package, shift, staff-schedule-calendar, score-utils, owner-constants, toast"]
+        C1["Cụm 1: API Resilience & Protocols<br/>- api-error, rfc7807-parser, trace-context"]
+        C2["Cụm 2: Observability & Telemetry<br/>- logger (StructuredLogger, PII redaction)"]
+        C3["Cụm 3: Internationalization Engine<br/>- i18n (i18next setup), notification-i18n"]
+        C4["Cụm 4: Design Tokens & Styling Contract<br/>- variants (CVA constants), tone-styles (Tone mappings)"]
+        C5["Cụm 5: Platform & Dynamic Import Resilience<br/>- liff (LINE SDK & Mock), lazyWithRetry"]
+        C6["Cụm 6: Caching & System UI Adapters<br/>- query-keys (TanStack Query Key Factory)<br/>- toast (Sonner adapter), owner-constants"]
     end
 ```
 
-### 1.1 Bốn Trụ Cột Thiết Kế Bất Biến (The 4 Architectural Pillars)
+> [!NOTE]
+> **Phân định ranh giới kiến trúc:** Các hàm tiện ích tính toán thuần túy (`date.ts`, `currency.ts`, `formatters.ts`, `cn.ts`) và các bộ tính toán nghiệp vụ gym (`subscription.ts`, `shift.ts`, `package.ts`, `status.ts`, `score-utils.ts`) thuộc về tầng tiện ích tại `client/src/utils/`. Vui lòng xem tài liệu chi tiết tại [**src/utils/README.md**](../utils/README.md).
 
-1. **Hàm Thuần Túy (Pure Functions & Deterministic Output)**:
-   - Các hàm tính toán tiện ích (format, parse, mask, calculate) phải là Pure Functions: Cùng một giá trị đầu vào luôn luôn trả về cùng một kết quả đầu ra; không gây tác dụng phụ ẩn (no hidden side-effects) và không phụ thuộc vào mutable global state.
-2. **Tuân Thủ Tuyệt Đối Các Chuẩn Quốc Tế W3C & IETF RFC**:
+### 1.1 Bốn Trụ Cột Thiết Kế Cốt Lõi (The 4 Architectural Pillars)
+
+1. **Hàm Thuần Túy & Deterministic Output**:
+   - Các hàm tiện ích phải là Pure Functions: Cùng đầu vào luôn trả về cùng kết quả; không gây side-effects ngầm và không phụ thuộc vào mutable global state.
+2. **Tuân Thủ Tuyệt Đối Các Chuẩn W3C & IETF RFC**:
    - Lỗi API tuân thủ **IETF RFC 7807 / RFC 9457 (Problem Details for HTTP APIs)**.
    - Truy vết phân tán tuân thủ **W3C Distributed Trace Context Recommendation**.
    - Thời gian tuân thủ **ISO 8601** và khóa cứng múi giờ Việt Nam **`Asia/Ho_Chi_Minh` (UTC+7)**.
 3. **Quy Tắc 100% Design Tokens & Không Hardcode**:
-   - Toàn bộ màu sắc và tone trạng thái (như `status.ts`, `tone-styles.ts`, `owner-constants.ts`, `score-utils.ts`) tuyệt đối không dùng mã HEX thô, mà ánh xạ trực tiếp sang **Semantic Token CSS Variables** (`--color-...`, `--rogym-...`) hoặc `SEMANTIC_TOKEN_COLORS`.
-4. **Nghiêm Cấm Sử Dụng `console.log` Tùy Tiện**:
-   - 100% thông tin theo dõi và cảnh báo trong ứng dụng phải đi qua [`logger.ts`](logger.ts) để tự động bảo vệ thông tin cá nhân (PII) và tự động tắt chế độ debug trên môi trường Production.
+   - Toàn bộ màu sắc và tone trạng thái (như `tone-styles.ts`, `owner-constants.ts`) tuyệt đối không dùng mã HEX thô, mà ánh xạ trực tiếp sang **Semantic Token CSS Variables** (`--color-...`, `--rogym-...`) hoặc `SEMANTIC_TOKEN_COLORS`.
+4. **Ghi Log Qua Structured Logger**:
+   - 100% thông tin theo dõi và cảnh báo trong ứng dụng phải đi qua [`logger.ts`](logger.ts) để tự động lọc thông tin cá nhân (PII) và tự động tắt chế độ debug trên môi trường Production.
 
 ---
 
-## CHƯƠNG 2: CHIẾN LƯỢC TỐI ƯU BUNDLE SIZE & QUY CHUẨN IMPORT TRỰC TIẾP (VERCEL BUNDLE RULES)
+## CHƯƠNG 2: TỐI ƯU BUNDLE SIZE & QUY CHUẨN DIRECT IMPORTS (VERCEL BUNDLE RULES)
 
 ### 2.1 Nguyên Tắc Vercel `bundle-barrel-imports`: Nghiêm Cấm Monolithic Barrel
 
 > [!CAUTION]
-> **QUY TẮC CỐT LÕI:** Tuyệt đối **KHÔNG ĐƯỢC TẠO** tệp `client/src/lib/index.ts` tập trung để re-export toàn bộ 27 modules.
+> **QUY TẮC CỐT LÕI:** Tuyệt đối **KHÔNG ĐƯỢC TẠO** tệp `client/src/lib/index.ts` tập trung để re-export toàn bộ các modules hạ tầng.
 
-#### Phân Tích Kỹ Thuật Về Chi Phí Bundle (Bundle Cost Analysis):
+#### Phân Tích Chi Phí Bundle (Bundle Cost Analysis):
 Nếu tạo tệp barrel `lib/index.ts`:
-- Khi một component đơn giản chỉ cần hàm gộp class `cn` từ `utils.ts`, cơ chế import từ barrel `import { cn } from '@/lib'` sẽ kéo theo toàn bộ:
+- Khi một component đơn giản chỉ cần hàm `getApiError`, cơ chế import từ barrel `import { getApiError } from '@/lib'` sẽ kéo theo toàn bộ:
   - `@line/liff` SDK (~120KB)
-  - `date-fns` locale engines (~45KB)
   - `sonner` toast animations (~20KB)
-  - `axios` instance và toàn bộ runtime dependencies
-- Việc này phá vỡ khả năng Tree-shaking của Vite/Rollup, làm tăng chỉ số **First Contentful Paint (FCP)** và **Largest Contentful Paint (LCP)** trên thiết bị di động kết nối mạng 3G/4G.
+  - `axios` runtime dependencies
+- Việc này phá vỡ khả năng Tree-shaking của Vite/Rollup, làm tăng chỉ số **First Contentful Paint (FCP)** và **Largest Contentful Paint (LCP)** trên thiết bị di động.
 
 ### 2.2 Quy Chuẩn Import Trực Tiếp (Static Analyzable Direct Imports)
 
@@ -74,15 +75,18 @@ Mọi module trong `client/src/lib/` bắt buộc phải được import trực 
 
 ```tsx
 // ❌ SAI: Import từ barrel trung gian (BỊ CẤM HOÀN TOÀN)
-import { cn, formatDate, toast, logger } from '@/lib'
+import { toast, logger, getApiError } from '@/lib'
 
 // ✅ ĐÚNG: Import trực tiếp đích danh từng tệp tiện ích
-import { cn } from '@/lib/utils'
-import { formatDate } from '@/lib/date'
 import { toast } from '@/lib/toast'
 import { logger } from '@/lib/logger'
 import { getApiError } from '@/lib/api-error'
 import { queryKeys } from '@/lib/query-keys'
+import { TONES, SIZES } from '@/lib/variants'
+
+// ✅ Với các hàm format và class names, import từ @/utils:
+import { cn } from '@/utils/cn'
+import { formatDate } from '@/utils/date'
 ```
 
 ---
@@ -171,38 +175,23 @@ const sanitizedMember = maskObjectPII({
 
 ---
 
-## CHƯƠNG 5: ĐỊNH DẠNG CHUẨN HÓA & HIỆU NĂNG CAO (HIGH-PERFORMANCE FORMATTERS & I18N)
+## CHƯƠNG 5: ĐA NGÔN NGỮ & THÔNG BÁO HỆ THỐNG (INTERNATIONALIZATION & NOTIFICATIONS)
 
-### 5.1 Kỹ Thuật Memoized Cache Cho `Intl` API (`formatters.ts`)
+### 5.1 Cấu Hình i18next Đa Ngôn Ngữ (`i18n.ts`)
 
-Việc gọi `new Intl.NumberFormat()` hoặc `new Intl.DateTimeFormat()` liên tục bên trong vòng lặp render hàng nghìn dòng bảng dữ liệu gây nghẽn Garbage Collection và tụt FPS.
+Module [`i18n.ts`](i18n.ts) khởi tạo thư viện `i18next` và `react-i18next`, thiết lập song ngữ Tiếng Việt (`vi`) làm mặc định và Tiếng Nhật (`ja`).
+- Tự động phát hiện ngôn ngữ qua `i18next-browser-languagedetector`.
+- Nạp động tài nguyên từ `locales/` theo các namespace nghiệp vụ (common, auth, member, trainer, staff, owner).
+- Khóa chế độ `escapeValue: false` để tương thích hoàn toàn với React JSX (React đã tự động chống XSS).
 
-[`formatters.ts`](../utils/formatters.ts) giải quyết triệt để vấn đề này bằng cơ chế **Memoization Map Cache**:
-```ts
-const numberFormatCache = new Map<string, Intl.NumberFormat>()
-function getNumberFormatter(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
-  const cacheKey = `${locale}-${JSON.stringify(options)}`
-  let formatter = numberFormatCache.get(cacheKey)
-  if (!formatter) {
-    formatter = new Intl.NumberFormat(locale, options)
-    numberFormatCache.set(cacheKey, formatter)
-  }
-  return formatter
-}
-```
+### 5.2 Bản Địa Hóa Thông Báo Hệ Thống (`notification-i18n.ts`)
 
-### 5.2 Khóa Múi Giờ Cứng Việt Nam (`date.ts`)
+Module [`notification-i18n.ts`](notification-i18n.ts) chịu trách nhiệm định dạng thông báo theo thời gian thực (Realtime Notifications):
+- Phân tích payload sự kiện từ backend (buổi tập mới, chấm công, gia hạn hợp đồng, thanh toán).
+- Ánh xạ mã sự kiện sang tiêu đề và nội dung thông báo đa ngôn ngữ thân thiện với người dùng cuối.
 
-Mọi phép định dạng ngày giờ (`formatDate`, `formatDateTime`, `formatTime`, `todayInput`, `startOfLocalDayIso`) đều khóa cứng múi giờ:
-```ts
-timeZone: 'Asia/Ho_Chi_Minh'
-```
-Điều này ngăn chặn 100% lỗi lệch ngày khi người dùng mở ứng dụng từ các múi giờ khác nhau (ví dụ: học viên ở Nhật Bản UTC+9 hay Châu Âu UTC+1 vẫn xem đúng giờ tập tại phòng tập Việt Nam UTC+7).
-
-### 5.3 Định Dạng Tiền Tệ Chuẩn Việt Nam Đồng (`currency.ts` & `formatters.ts`)
-
-- `formatVnd(1500000)` ➔ `1.500.000 ₫`
-- `formatVndCompact(15000000)` ➔ `15 Tr`
+> [!TIP]
+> Các hàm định dạng ngày tháng (`date.ts`), tiền tệ (`currency.ts`) và số lượng (`formatters.ts`) được quản lý tập trung tại tầng tiện ích. Xem chi tiết tại [**src/utils/README.md**](../utils/README.md).
 
 ---
 
@@ -220,7 +209,7 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 
 ---
 
-## CHƯƠNG 7: CATALOG TOÀN DIỆN 100% THƯ VIỆN LÕI (27 MODULES THEO 7 CỤM)
+## CHƯƠNG 7: CATALOG TOÀN DIỆN 12 INFRASTRUCTURE MODULES CỐT LÕI
 
 ### 7.1 Cụm 1: API Resilience & Error Protocols
 
@@ -233,128 +222,77 @@ Khi nâng cấp hoặc mở rộng tầng thư viện, lập trình viên cần 
 - **Vai trò:** Parser chuẩn RFC 7807/9457 trích xuất `title`, `detail`, `status`, `code`, và mảng validation errors từ phản hồi của server.
 
 #### 3. `backoff-retry.ts`
-- **File nguồn:** [`backoff-retry.ts`](../utils/backoff-retry.ts) | **Kiểm thử:** [`backoff-retry.test.ts`](../utils/backoff-retry.test.ts)
-- **Vai trò:** Hàm thử lại bất đồng bộ với thuật toán Exponential Backoff và Full Jitter sử dụng bộ sinh số ngẫu nhiên an toàn mã hóa.
-
-#### 4. `trace-context.ts`
 - **File nguồn:** [`trace-context.ts`](trace-context.ts) | **Kiểm thử:** [`trace-context.test.ts`](trace-context.test.ts)
 - **Vai trò:** Sinh mã `trace-id` (16 bytes hex), `span-id` (8 bytes hex) và tiêu đề `traceparent` theo chuẩn W3C Distributed Tracing.
 
 ---
 
-### 7.2 Cụm 2: Security & Privacy
+### 7.2 Cụm 2: Observability & Telemetry
 
-#### 5. `pii-masker.ts`
-- **File nguồn:** [`pii-masker.ts`](../utils/pii-masker.ts) | **Kiểm thử:** [`pii-masker.test.ts`](../utils/pii-masker.test.ts)
-- **Vai trò:** Che giấu thông tin cá nhân (SĐT, Email, CCCD, STK) cho từng chuỗi hoặc đệ quy toàn bộ cấu trúc Object.
-
----
-
-### 7.3 Cụm 3: Observability & Telemetry
-
-#### 6. `logger.ts`
+#### 4. `logger.ts`
 - **File nguồn:** [`logger.ts`](logger.ts) | **Kiểm thử:** [`logger.test.ts`](logger.test.ts)
 - **Vai trò:** Structured Logger phân cấp (`debug`, `info`, `warn`, `error`), tự động lọc credentials và tắt debug trên Production.
 
 ---
 
-### 7.4 Cụm 4: Formatters & Internationalization
+### 7.3 Cụm 3: Internationalization Engine
 
-#### 7. `date.ts`
-- **File nguồn:** [`date.ts`](../utils/date.ts) | **Kiểm thử:** [`date.test.ts`](../utils/date.test.ts)
-- **Vai trò:** Định dạng ngày tháng, giờ giấc, chuyển đổi qua lại giữa ISO UTC và giờ địa phương Việt Nam (`Asia/Ho_Chi_Minh`).
-
-#### 8. `formatters.ts`
-- **File nguồn:** [`formatters.ts`](../utils/formatters.ts) | **Kiểm thử:** [`formatters.test.ts`](../utils/formatters.test.ts)
-- **Vai trò:** Cung cấp các formatter hiệu năng cao có bộ đệm memoization cho tiền tệ, ngày tháng và số lượng.
-
-#### 9. `currency.ts`
-- **File nguồn:** [`currency.ts`](../utils/currency.ts) | **Kiểm thử:** [`currency.test.ts`](../utils/currency.test.ts)
-- **Vai trò:** Điểm re-export quy chuẩn duy nhất cho các hàm định dạng tiền tệ `formatVnd` và `formatVndCompact`.
-
-#### 10. `i18n.ts`
+#### 5. `i18n.ts`
 - **File nguồn:** [`i18n.ts`](i18n.ts)
 - **Vai trò:** Cấu hình và khởi tạo thư viện `i18next`, thiết lập ngôn ngữ mặc định (`vi`), nạp các tài nguyên dịch thuật từ `locales/`.
 
-#### 11. `notification-i18n.ts`
+#### 6. `notification-i18n.ts`
 - **File nguồn:** [`notification-i18n.ts`](notification-i18n.ts)
 - **Vai trò:** Bản địa hóa nội dung thông báo hệ thống (buổi tập, điểm danh, thanh toán, hợp đồng) dựa trên metadata sự kiện.
 
 ---
 
-### 7.5 Cụm 5: Design Tokens & Styling Engine
+### 7.4 Cụm 4: Design Tokens & Styling Contract
 
-#### 12. `utils.ts`
-- **File nguồn:** [`utils.ts`](../utils/utils.ts) | **Kiểm thử:** [`utils.test.ts`](../utils/utils.test.ts)
-- **Vai trò:** Xuất hàm `cn(...inputs)` kết hợp giữa `clsx` và `tailwind-merge` để xử lý classnames điều kiện và khử xung đột class Tailwind.
-
-#### 13. `variants.ts`
+#### 7. `variants.ts`
 - **File nguồn:** [`variants.ts`](variants.ts)
 - **Vai trò:** Single Source of Truth định nghĩa các hằng số và Type Guards cho hệ thống Semantic Design System: `TONES`, `EMPHASES`, `SIZES`.
 
-#### 14. `tone-styles.ts`
+#### 8. `tone-styles.ts`
 - **File nguồn:** [`tone-styles.ts`](tone-styles.ts) | **Kiểm thử:** [`__tests__/tone-styles.test.ts`](__tests__/tone-styles.test.ts)
 - **Vai trò:** Ma trận ánh xạ 6 Tones (`success`, `warning`, `danger`, `info`, `neutral`, `accent`) $\times$ 3 Emphases (`solid`, `subtle`, `outline`) sang các class Tailwind Semantic Tokens tự động hỗ trợ Dark/Light mode.
 
 ---
 
-### 7.6 Cụm 6: Platform & Browser Capabilities
+### 7.5 Cụm 5: Platform & Dynamic Import Resilience
 
-#### 15. `liff.ts`
+#### 9. `liff.ts`
 - **File nguồn:** [`liff.ts`](liff.ts)
 - **Vai trò:** Tích hợp bộ SDK LINE Front-end Framework (LIFF), hỗ trợ đăng nhập, trích xuất ID token và chế độ Mock giả lập trong môi trường phát triển local.
 
-#### 16. `line-browser.ts`
-- **File nguồn:** [`line-browser.ts`](../utils/line-browser.ts) | **Kiểm thử:** [`line-browser.test.ts`](../utils/line-browser.test.ts)
-- **Vai trò:** Kiểm tra xem trình duyệt hiện tại có phải là LINE In-App Browser hay không để tối ưu giao diện.
-
-#### 17. `lazyWithRetry.ts`
+#### 10. `lazyWithRetry.ts`
 - **File nguồn:** [`lazyWithRetry.ts`](lazyWithRetry.ts) | **Kiểm thử:** [`lazyWithRetry.test.tsx`](lazyWithRetry.test.tsx)
 - **Vai trò:** Bọc `React.lazy` với cơ chế tự động thử lại (Retry) khi tải chunk JavaScript thất bại do mất mạng đột ngột hoặc bản release mới làm mất chunk cũ.
 
 ---
 
-### 7.7 Cụm 7: Domain Business Calculators & Mappers
+### 7.6 Cụm 6: Caching, UI Adapters & Constants
 
-#### 18. `query-keys.ts`
+#### 11. `query-keys.ts`
 - **File nguồn:** [`query-keys.ts`](query-keys.ts) | **Kiểm thử:** [`query-keys.test.ts`](query-keys.test.ts)
-- **Vai trò:** Quản lý khóa bộ nhớ đệm tập trung cho 12 domains TanStack Query v5.
+- **Vai trò:** Quản lý khóa bộ nhớ đệm tập trung (Query Key Factory) cho 10 domains của TanStack Query v5.
 
-#### 19. `toast.tsx`
+#### 12. `toast.tsx`
 - **File nguồn:** [`toast.tsx`](toast.tsx) | **Kiểm thử:** [`toast.test.tsx`](toast.test.tsx)
 - **Vai trò:** Hệ thống thông báo nổi (Sonner toast wrapper) tích hợp giao diện RoGym Notification UI, hỗ trợ tone màu và tự động khử trùng lặp (Deduplication trong 1.5s).
 
-#### 20. `status.ts`
-- **File nguồn:** [`status.ts`](../utils/status.ts) | **Kiểm thử:** [`status.test.ts`](../utils/status.test.ts)
-- **Vai trò:** Ánh xạ trạng thái chuỗi bất kỳ từ backend (`active`, `pending`, `completed`, `cancelled`...) sang nhãn dịch thuật (`statusLabel`) và Semantic Tone (`statusTone`).
-
-#### 21. `subscription.ts`
-- **File nguồn:** [`subscription.ts`](../utils/subscription.ts) | **Kiểm thử:** [`subscription.test.ts`](../utils/subscription.test.ts)
-- **Vai trò:** Tính toán tính hợp lệ của hợp đồng tập luyện theo ngày địa phương Việt Nam (`hasActiveSubscription`, `isSubscriptionActive`).
-
-#### 22. `subscriptionResponse.ts`
-- **File nguồn:** [`subscriptionResponse.ts`](../utils/subscriptionResponse.ts) | **Kiểm thử:** [`subscriptionResponse.test.ts`](../utils/subscriptionResponse.test.ts)
-- **Vai trò:** Kiểm tra và bóc tách dữ liệu phản hồi danh sách hợp đồng hội viên, ném ngoại lệ `InvalidSubscriptionResponseError` nếu cấu trúc sai lệch.
-
-#### 23. `package.ts`
-- **File nguồn:** [`package.ts`](../utils/package.ts) | **Kiểm thử:** [`package.test.ts`](../utils/package.test.ts)
-- **Vai trò:** Phân tích cú pháp danh sách quyền lợi gói tập (`parsePackageBenefits`), tương thích cả định dạng JSON lẫn văn bản xuống dòng cũ.
-
-#### 24. `shift.ts`
-- **File nguồn:** [`shift.ts`](../utils/shift.ts)
-- **Vai trò:** Chuyển đổi mã ca làm việc của nhân viên (`morning`, `afternoon`, `evening`) sang nhãn hiển thị đa ngôn ngữ.
-
-#### 25. `staff-schedule-calendar.ts`
-- **File nguồn:** [`staff-schedule-calendar.ts`](../utils/staff-schedule-calendar.ts)
-- **Vai trò:** Tiện ích tính toán khoảng ngày bắt đầu/kết thúc tháng phục vụ dựng lưới lịch làm việc ca nhân viên.
-
-#### 26. `score-utils.ts`
-- **File nguồn:** [`score-utils.ts`](../utils/score-utils.ts) | **Kiểm thử:** [`score-utils.test.ts`](../utils/score-utils.test.ts)
-- **Vai trò:** Tính toán tone màu và định dạng điểm số thể trạng học viên (`scoreTone`, `scoreColor`, `scoreLabel`).
-
-#### 27. `owner-constants.ts`
+#### 13. `owner-constants.ts`
 - **File nguồn:** [`owner-constants.ts`](owner-constants.ts)
 - **Vai trò:** Bảng hằng số và ánh xạ màu sắc chuẩn token cho bảng điều khiển của Chủ phòng tập (Owner Dashboard).
+
+---
+
+### 7.7 Phân Định Sang Tầng Tiện Ích Thuần Túy & Domain Calculators (`src/utils/`)
+
+Toàn bộ 15 modules tính toán thuần túy (formatters, ngày tháng, tiền tệ, class names) và các bộ tính toán nghiệp vụ gym đã được phân định ranh giới sang thư mục `client/src/utils/`. Xem catalog chi tiết tại [**src/utils/README.md**](../utils/README.md):
+- **Formatters & Math:** `date.ts`, `currency.ts`, `formatters.ts`, `cn.ts`, `utils.ts`.
+- **Platform & Security:** `pii-masker.ts`, `backoff-retry.ts`, `line-browser.ts`.
+- **Domain Calculators:** `subscription.ts`, `subscriptionResponse.ts`, `package.ts`, `shift.ts`, `staff-schedule-calendar.ts`, `score-utils.ts`, `status.ts`.
 
 ---
 

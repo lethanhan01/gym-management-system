@@ -75,7 +75,7 @@ Sao chép khối markdown bên dưới dán trực tiếp vào phần mô tả c
 ```tsx
 import React, { forwardRef } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '@/lib/utils';
+import { cn } from '@/utils/cn';
 
 const cardVariants = cva(
   'rounded-xl border transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-action-focus',
@@ -501,6 +501,21 @@ Hệ thống quy chuẩn Vercel được cấu trúc thành 5 bộ quy tắc chu
 | **Vercel React Native Skills (38 Rules)** | `rn-universal-tree`, `rn-touch-target-44`, `rn-gpu-transforms`, `rn-flash-list-virtual`, `rn-safe-areas`, `rn-conditional-no-zero`, `rn-keyboard-avoiding`, `rn-isolated-liff-bridge`, `rn-fast-image-cache`, `rn-offline-first-queue`, `rn-layout-flex-only`, `rn-text-wrapper-only`, `rn-no-css-units`, `rn-platform-extensions`, `rn-interaction-manager`, `rn-hermes-opt`, `rn-style-sheet-create`, `rn-memo-renders`, `rn-unmount-abort`, `rn-native-event-emitters`, `rn-deep-linking`, `rn-reanimated-worklets`, `rn-gesture-handler-root`, `rn-status-bar-translucent`, `rn-hardware-back-press`, `rn-app-state-listener`, `rn-splash-screen-hide`, `rn-secure-keystore`, `rn-biometrics-auth`, `rn-network-info-sync`, `rn-svg-native-inline`, `rn-font-scaling-limits`, `rn-rtl-i18n-manager`, `rn-haptic-feedback`, `rn-audio-session-category`, `rn-camera-permissions-justification`, `rn-push-notification-tokens`, `rn-ota-codepush-safety` | Chuyên đề `17` | 🔴 ERROR / 🟡 WARN |
 | **Vercel Optimize Doctrines (6 Doctrines)** | `opt-profile-first`, `opt-measure-rum`, `opt-eliminate-waterfalls`, `opt-content-visibility-skip`, `opt-hoist-static-jsx`, `opt-defer-third-party-scripts` | Chuyên đề `11` | 🔴 ERROR / 🟡 WARN |
 
+### 5.13. Bảng 10 Quy Tắc Bắt Buộc Dành Cho Lập Trình Viên (10 Core Rules)
+
+| STT | Mã Quy Tắc | Tên Quy Tắc | Nội Dung Bắt Buộc | Lỗi Thường Gặp Cần Tránh |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | `RULE-SEMANTIC-BOUNDARY` | Biên Giới UI Primitives | 100% trang và component cấp cao không dùng thẻ `<button>`, `<a>`, `<form>` thô. Bắt buộc dùng UI Primitives (`Button`, `ButtonLink`, `Form`). | Dùng thẻ `<button onClick={...}>` trên trang nghiệp vụ. |
+| **02** | `RULE-EXEMPT-COMMENT` | Chú Thích Thẻ Không Ngữ Nghĩa | Dùng `<div>` hoặc `<span>` bắt buộc phải có comment giải thích lý do ngay phía trên: `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [...] */}`. | Dùng `<div>` bừa bãi để bọc layout mà không chú thích. |
+| **03** | `RULE-SEMANTIC-TOKENS` | Kỷ Luật 100% Semantic Tokens | 100% màu sắc trong JSX/TSX phải dùng Semantic Tokens (`bg-card`, `text-primary`, `border-border`). Cấm class màu thô (`slate-`, `blue-`) và cấm inline style màu. | Viết `className="bg-slate-900 text-[#06c384]"`. |
+| **04** | `RULE-NO-EFFECT-FETCH` | Cấm Gọi API Bằng useEffect | 100% dữ liệu từ server (Server State) phải lấy qua TanStack Query v5 (`useQuery`). Tuyệt đối cấm viết `useEffect` gọi API rồi `setUsers(res)`. | Dùng `useEffect` fetch dữ liệu gây race condition và mất cache. |
+| **05** | `RULE-ZUSTAND-CLIENT-ONLY` | Zustand Chỉ Dành Cho Client State | Zustand chỉ dùng để lưu trạng thái client (Auth session, Theme, Feature Flags, Ephemeral Chat Socket). Cấm lưu dữ liệu server trong store. | Tự tạo store lưu mảng danh sách từ server và tự viết logic retry. |
+| **06** | `RULE-MANDATORY-ABORT-SIGNAL` | Hỗ Trợ AbortSignal Cho Service | 100% hàm trong `services/` phải nhận tham số tùy chọn `signal?: AbortSignal` và truyền vào Axios request. | Viết hàm service không nhận signal khiến request không thể hủy khi unmount. |
+| **07** | `RULE-I18N-MANDATORY` | Đa Ngôn Ngữ Bắt Buộc | 100% chuỗi văn bản hiển thị cho người dùng (kể cả trong toast và validation) phải gọi qua `const { t } = useTranslation()`. Cấm hardcode tiếng Việt. | Viết `toast.success("Thành công")` hoặc `<Input placeholder="Họ tên" />`. |
+| **08** | `RULE-STRUCTURED-LOGGER` | Ghi Log Qua Logger Tiện Ích | Cấm để sót lệnh `console.log()` hoặc `debugger` trong code. Mọi thông tin theo dõi nghiệp vụ phải gọi qua `logger.info`, `logger.error` từ `@/lib/logger`. | Viết `console.log("data:", res)` trong component hoặc store. |
+| **09** | `RULE-NO-BARREL-MONOLITH` | Cấm Import Monolithic Barrel | Khuyến khích import trực tiếp từ file cụ thể (`@/utils/date`, `@/utils/cn`) để tối ưu bundle size và tree-shaking của Vercel. Tránh lạm dụng file barrel `index.ts`. | Viết `import { a, b, c, d } from '@/utils'` kéo theo toàn bộ 15 modules. |
+| **10** | `RULE-PURE-CALCULATORS` | Hàm Tiện Ích Phải Là Pure Function | Các hàm tiện ích tại `utils/` phải là pure functions: cùng đầu vào luôn cho cùng kết quả, không phụ thuộc mutable state, an toàn với múi giờ UTC+7. | Viết hàm format ngày tháng bằng chuỗi regex tự chế hoặc không cố định múi giờ. |
+
 ---
 
 ## 6. Các Lệnh CLI Hàng Ngày Cho Kỹ Sư
@@ -519,5 +534,5 @@ npm run audit:strict
 npm test
 
 # 5. Kiểm tra tính toàn vẹn và không gãy liên kết tài liệu
-node client/scripts/verify-docs-integrity.mjs
+npm run verify:docs
 ```
