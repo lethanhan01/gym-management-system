@@ -301,6 +301,18 @@ Một lỗi kỹ thuật cực kỳ phổ biến trong các đội ngũ đa nề
 
 ## 6. TẦNG 2: RoGym Implementation Profile — Bản Đồ Thư Mục `client/src/`
 
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAINS HẠ TẦNG THƯ VIỆN & TIỆN ÍCH THUẦN TÚY:**  
+> Toàn bộ đặc tả kỹ thuật, tối ưu bundle direct imports, và catalog 100% modules được duy trì tập trung tại:  
+> - 👉 [**client/src/lib/README.md — Cẩm Nang Hạ Tầng Thư Viện Lõi (12 Modules)**](../src/lib/README.md)  
+>   - [Chương 1: Kiến Trúc Hạ Tầng Thư Viện Lõi](../src/lib/README.md#chương-1-kiến-trúc-hạ-tầng-thư-viện-lõi-phân-tầng-trách-nhiệm-core-architecture)  
+>   - [Chương 2: Tối Ưu Bundle Size & Quy Chuẩn Direct Imports](../src/lib/README.md#chương-2-tối-ưu-bundle-size-quy-chuẩn-direct-imports-vercel-bundle-rules)  
+>   - [Chương 7: Catalog Toàn Diện 12 Infrastructure Modules Cốt Lõi](../src/lib/README.md#chương-7-catalog-toàn-diện-12-infrastructure-modules-cốt-lõi)  
+> - 👉 [**client/src/utils/README.md — Cẩm Nang Tiện Ích Thuần Túy & Domain Calculators (15 Modules)**](../src/utils/README.md)  
+>   - [Chương 1: Kiến Trúc Phân Hệ Tiện Ích & 3 Vùng Trách Nhiệm](../src/utils/README.md#chương-1-kiến-trúc-phân-hệ-tiện-ích-3-vùng-trách-nhiệm-core-architecture)  
+>   - [Chương 3: Tính Thuần Túy Của Hàm & An Toàn Múi Giờ UTC+7](../src/utils/README.md#chương-3-tính-thuần-túy-của-hàm-an-toàn-múi-giờ-utc7-pure-functions-timezone-safety)  
+>   - [Chương 6: Catalog Toàn Diện 100% Modules Tại `utils/` (15 Modules)](../src/utils/README.md#chương-6-catalog-toàn-diện-100-modules-tại-utils-15-modules)
+
 Dưới đây là bản đồ chi tiết 14 thư mục chức năng hiện hữu trong `client/src/` được chuẩn hóa theo mô hình Modular Monolith:
 
 ```
@@ -336,6 +348,19 @@ client/src/
 ├── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
 └── utils/           ← Hàm tiện ích thuần túy & tính toán nghiệp vụ (cn, date, currency, formatters, domain calculators)
 ```
+
+### Bảng Ma Trận Phân Quyền & Điều Hướng Thư Mục Con (Domain README Directory Hub)
+
+| Thư Mục Con | Quy Mô & Phạm Vi Quản Lý | Quy Tắc Import Bắt Buộc | Tài Liệu Chi Tiết Cấp Domain |
+| :--- | :--- | :--- | :--- |
+| `src/components/ui/` | 100% UI Primitives lá (8 categories) | Dùng Design Tokens, cấm raw HTML tag | [**Kiến Trúc UI Components**](../src/components/README.md) |
+| `src/components/shared/` | Shared Composites & Shells | Chỉ import từ `ui/`, không phụ thuộc page | [**Catalog Shared Composites**](../src/components/README.md#chương-7-catalog-shared-composites-application-shells-shared) |
+| `src/styles/` | 100% HEX Tokens & Stylesheets | Ranh giới 2 tầng Primitive/Semantic | [**Kiến Trúc CSS & Tokens**](../src/styles/README.md) |
+| `src/hooks/` | Custom Hooks 4 tầng & Query Hooks | Cấm fetch API bằng useEffect | [**Cẩm Nang Custom Hooks**](../src/hooks/README.md) |
+| `src/stores/` | 7 modules Zustand Stores | Chỉ quản lý Client State, cấm Server Cache | [**Kiến Trúc Zustand Stores**](../src/stores/README.md) |
+| `src/services/` | 22 modules Dịch vụ mạng & API Client | 100% nhận AbortSignal, dumb transport | [**Cẩm Nang RESTful Services**](../src/services/README.md) |
+| `src/lib/` | 12 modules Hạ tầng nền tảng & Adapters | Cấm barrel imports, direct imports 100% | [**Hạ Tầng Thư Viện Lõi**](../src/lib/README.md) |
+| `src/utils/` | 15 modules Tiện ích & Domain Calculators | Hàm thuần túy, an toàn múi giờ UTC+7 | [**Tiện Ích & Calculators**](../src/utils/README.md) |
 
 ---
 

@@ -26,15 +26,9 @@
    - [3.1. Quy Tắc Màu Sắc Bắt Buộc](#31-quy-tắc-màu-sắc-bắt-buộc)
    - [3.2. Bảng Tra Cứu Toàn Diện 19 Mức Độ Alpha Sang 2 Ký Tự Hex](#32-bảng-tra-cứu-toàn-diện-19-mức-độ-alpha-sang-2-ký-tự-hex)
    - [3.3. Công Thức Chuyển Đổi Alpha Toán Học](#33-công-thức-chuyển-đổi-alpha-toán-học)
-4. [Từ Điển Toàn Diện Hệ Thống Tokens `--rogym-*` & Đồng Bộ Hóa JS](#4-từ-điển-toàn-diện-hệ-thống-tokens---rogym--đồng-bộ-hóa-js)
-   - [4.1. Nhóm 1: Brand Color Palette](#41-nhóm-1-brand-color-palette)
-   - [4.2. Nhóm 2: Backgrounds & Surfaces (Bề Mặt Giao Diện)](#42-nhóm-2-backgrounds-surfaces-bề-mặt-giao-diện)
-   - [4.3. Nhóm 3: Typography & Text Colors](#43-nhóm-3-typography-text-colors)
-   - [4.4. Nhóm 4: Borders & Outlines (Đường Viền)](#44-nhóm-4-borders-outlines-đường-viền)
-   - [4.5. Nhóm 5: Shadows & Glow Effects (Độ Đổ Bóng & Hiệu Ứng Phát Sáng)](#45-nhóm-5-shadows-glow-effects-độ-đổ-bóng-hiệu-ứng-phát-sáng)
-   - [4.6. Nhóm 6: Typography Fonts, Motion Timing & Layout Metrics](#46-nhóm-6-typography-fonts-motion-timing-layout-metrics)
-   - [4.7. Nhóm 7: Semantic Aliases (Ánh Xạ Chuẩn Radix & Shadcn)](#47-nhóm-7-semantic-aliases-ánh-xạ-chuẩn-radix-shadcn)
-   - [4.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động](#48-đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests-chống-lệch-màu-tự-động)
+4. [Từ Điển Hệ Thống Tokens & Đồng Bộ Hóa JS](#4-từ-điển-hệ-thống-tokens-đồng-bộ-hóa-js)
+   - [4.1. Bảng Tóm Tắt 7 Phân Nhóm Tokens Hệ Thống](#41-bảng-tóm-tắt-7-phân-nhóm-tokens-hệ-thống)
+   - [4.2. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động](#42-đồng-bộ-giá-trị-token-cho-javascript-consumers-token-valuests-chống-lệch-màu-tự-động)
 5. [Kiến Trúc Theming Không Chớp Trắng (Zero-FOUC Multi-Theme Architecture)](#5-kiến-trúc-theming-không-chớp-trắng-zero-fouc-multi-theme-architecture)
    - [5.1. Cơ Chế Phát Sinh Lỗi FOUC & Tác Hại Đến Trải Nghiệm Người Dùng](#51-cơ-chế-phát-sinh-lỗi-fouc-tác-hại-đến-trải-nghiệm-người-dùng)
    - [5.2. Giải Pháp Inlined Pre-render Script Trong `<head>` (Josh W. Comeau Pattern)](#52-giải-pháp-inlined-pre-render-script-trong-josh-w-comeau-pattern)
@@ -258,90 +252,37 @@ Ví dụ minh họa:
 
 ---
 
-## 4. Từ Điển Toàn Diện Hệ Thống Tokens `--rogym-*` & Đồng Bộ Hóa JS
+## 4. Từ Điển Hệ Thống Tokens & Đồng Bộ Hóa JS
 
-Dưới đây là danh mục toàn bộ **42 CSS Custom Properties** chuẩn đang được định nghĩa trong [`client/src/styles/tokens.css`](../src/styles/tokens.css):
+Hệ thống Design Tokens của RoGym được chuẩn hóa theo mô hình 2 tầng (Primitive và Semantic), trong đó toàn bộ 42 biến CSS `--rogym-*` cũ đóng vai trò là Lớp Tương Thích Ngược (Compatibility Layer) được định nghĩa tại `client/src/styles/tokens/compat.css`.
 
-### 4.1. Nhóm 1: Brand Color Palette
-- `--rogym-green: #06c384`: Màu xanh chủ đạo thương hiệu RoGym, đại diện cho năng lượng và sức khỏe thể thao.
-- `--rogym-green-hover: #08d891`: Trạng thái hover của các nút bấm và liên kết chính.
-- `--rogym-teal: #42e09e`: Màu nhấn phụ trợ (accent highlight), dùng cho các chi tiết cần sự tươi mới.
-- `--rogym-green-dark: #00492f`: Màu nền tương phản khi đặt chữ trên nút primary.
-- `--rogym-green-deeper: #003d28`: Tông màu xanh đậm nhất, dùng cho gradient chuyển tiếp.
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN STYLES & DESIGN TOKENS:**  
+> Toàn bộ từ điển tra cứu 100% tokens, bảng mã màu HEX chi tiết, bảng chuyển đổi 19 mức alpha sang hex, và bảng ánh xạ 42 biến `--rogym-*` cũ sang Semantic Tokens mới được quản trị tập trung tại:  
+> 👉 [**client/src/styles/README.md — Kiến Trúc CSS & Design Tokens**](../src/styles/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Tổng quan Kiến trúc Design Tokens 2 Tầng](../src/styles/README.md#1-tổng-quan-kiến-trúc-design-tokens-2-tầng-2-layer-token-architecture)  
+> - [Chương 3: Bảng Tra Cứu Toàn Diện Semantic Tokens (Dual-Theme Cheat Sheet)](../src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet)  
+> - [Chương 3.7: Bảng Tra Cứu 19 Mức Độ Alpha Sang 2 Ký Tự Hex & Công Thức](../src/styles/README.md#37-bảng-tra-cứu-toàn-diện-19-mức-độ-alpha-sang-2-ký-tự-hex-công-thức-chuyển-đổi-toán-học)  
+> - [Chương 3.8: Từ Điển Ánh Xạ Tương Thích Ngược 42 Biến --rogym-* Cũ](../src/styles/README.md#38-từ-điển-ánh-xạ-tương-thích-ngược-42-biến---rogym--cũ-sang-semantic-tokens-mới)  
+> - [Chương 4: Non-Color Tokens (Kích Thước, Bo Góc, Z-Index, Bóng Đổ & Chuyển Động)](../src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động)
 
-### 4.2. Nhóm 2: Backgrounds & Surfaces (Bề Mặt Giao Diện)
-- `--rogym-bg-base: #080e0b`: Nền ứng dụng chính (App Shell background).
-- `--rogym-bg-deep: #030907`: Nền tối sâu thẳm dùng cho các khoang hero hoặc section phân tách.
-- `--rogym-bg-deep-alt: #040d08`: Nền tối phụ biến thể.
-- `--rogym-bg-card: #0f1c16`: Nền mặc định của thẻ nội dung (`Card`).
-- `--rogym-bg-card-hover: #132218`: Nền của thẻ khi người dùng rê chuột tương tác.
-- `--rogym-bg-card-darker: #0b1610`: Nền của thẻ phụ trợ hoặc khối con bên trong thẻ lớn.
-- `--rogym-bg-elevated: #1a2520`: Bề mặt nâng cấp (Dropdown menu, Popover, Tooltip, Dialog).
-- `--rogym-bg-elevated-green: #1a3326`: Bề mặt nâng cấp ánh xanh nhẹ, dùng cho card nổi bật.
-- `--rogym-bg-light: #ffffff`: Nền màu trắng tinh khiết (dùng cho modal đối chiếu đặc biệt).
-- `--rogym-bg-glass: #0c1611d1`: Bề mặt kính mờ đặc thù RoGym (82% alpha kết hợp backdrop-filter blur).
+### 4.1. Bảng Tóm Tắt 7 Phân Nhóm Tokens Hệ Thống
 
-### 4.3. Nhóm 3: Typography & Text Colors
-- `--rogym-text-primary: #ffffff`: Văn bản chính, tiêu đề cấp 1-6, dữ liệu quan trọng nhất.
-- `--rogym-text-secondary: #bbcabf`: Văn bản phụ trợ, nhãn trường, mô tả thẻ.
-- `--rogym-text-muted: #8ab89c`: Văn bản gợi ý, chú thích, số liệu phụ.
-- `--rogym-text-dim: #ffffff73`: Văn bản mờ nhạt (45% alpha).
-- `--rogym-text-faint: #ffffff40`: Văn bản trạng thái vô hiệu hóa (disabled).
-- `--rogym-text-on-light: #0a0f0e`: Màu chữ tương phản trên nền sáng.
-- `--rogym-text-on-light-muted: #00000080`: Màu chữ phụ trên nền sáng.
-- `--rogym-error: #ff6b6b`: Màu cảnh báo lỗi validation và trạng thái nguy hiểm.
+| Nhóm Token | Số Lượng Biến | Phạm Vi Ứng Dụng | File Nguồn Khai Báo |
+| :--- | :--- | :--- | :--- |
+| **Nhóm 1: Brand Color Palette** | 5 biến | Màu thương hiệu xanh chính (`#06c384`), hover, teal | `tokens/primitive.css` |
+| **Nhóm 2: Backgrounds & Surfaces** | 10 biến | Nền base (`#080e0b`), card, sunken, elevated, glassmorphism | `tokens/semantic.css` |
+| **Nhóm 3: Typography & Text Colors** | 8 biến | Chữ chính (`#ffffff`), secondary, muted, dim, error | `tokens/semantic.css` |
+| **Nhóm 4: Borders & Outlines** | 8 biến | Viền thẻ (`#ffffff12`), viền input nghỉ, hover, focus | `tokens/semantic.css` |
+| **Nhóm 5: Shadows & Glow Effects** | 5 biến | Bóng phát sáng xanh, bóng thẻ, bóng kính glassmorphism | `tokens/non-color.css` |
+| **Nhóm 6: Fonts, Motion & Layout** | 9 biến | Phông chữ Be Vietnam Pro/Anton, easing, padding container | `tokens/non-color.css` |
+| **Nhóm 7: Radix & Shadcn Bridge** | 12 biến | Ánh xạ chuẩn Radix UI (`--primary`, `--card`, `--radius`) | `tokens/shadcn.css` |
 
-### 4.4. Nhóm 4: Borders & Outlines (Đường Viền)
-- `--rogym-border-subtle: #ffffff12`: Đường viền mặc định của toàn bộ các thẻ và khối (7% alpha).
-- `--rogym-border-section: #ffffff0a`: Đường viền phân cách giữa các section lớn (4% alpha).
-- `--rogym-border-white-dim: #ffffff1a`: Viền trường nhập liệu (`Input`, `Select`) ở trạng thái nghỉ.
-- `--rogym-border-white-button: #ffffff73`: Viền nút bấm outline trắng.
-- `--rogym-border-white-hover: #ffffff`: Viền khi hover vào nút outline.
-- `--rogym-border-teal-dim: #42e09e1a`: Viền ánh xanh ngọc mờ (10% alpha).
-- `--rogym-border-teal-hover: #42e09e66`: Viền ánh xanh ngọc khi hover (40% alpha).
-- `--rogym-border-teal-focus: var(--rogym-teal)`: Viền ánh xanh ngọc khi trường dữ liệu được focus.
+*(Xem danh mục giá trị cụ thể của từng biến trong từng nhóm tại [src/styles/README.md#38-từ-điển-ánh-xạ-tương-thích-ngược-42-biến---rogym--cũ-sang-semantic-tokens-mới](../src/styles/README.md#38-từ-điển-ánh-xạ-tương-thích-ngược-42-biến---rogym--cũ-sang-semantic-tokens-mới)).*
 
-### 4.5. Nhóm 5: Shadows & Glow Effects (Độ Đổ Bóng & Hiệu Ứng Phát Sáng)
-- `--rogym-shadow-primary: 0 8px 24px -4px #06c3844d`: Bóng đổ phát sáng xanh cho nút chính và badge nổi bật.
-- `--rogym-shadow-card: 0 24px 56px -12px #06c38433`: Bóng đổ khuếch tán cho thẻ gói tập và huấn luyện viên.
-- `--rogym-shadow-glass: 0 24px 64px #0000008c, inset 0 1px 0 #ffffff0d`: Bóng đổ chiều sâu đa tầng kết hợp inset viền trắng trên bề mặt kính.
-- `--rogym-shadow-tone-sm: 0 0 12px #06c38459`: Phát sáng kích thước nhỏ.
-- `--rogym-shadow-tone-md: 0 0 15px #06c38466`: Phát sáng kích thước trung bình.
-
-### 4.6. Nhóm 6: Typography Fonts, Motion Timing & Layout Metrics
-- `--rogym-font-body: 'Be Vietnam Pro', sans-serif`: Font chữ nội dung và giao diện chính.
-- `--rogym-font-display: 'Anton', sans-serif`: Font chữ hiển thị tiêu đề lớn, banner, số đo động lực.
-- `--rogym-ease-standard: cubic-bezier(0.4, 0, 0.2, 1)`: Hàm gia tốc chuyển động tự nhiên chuẩn.
-- `--rogym-duration-button: 380ms`: Thời lượng hiệu ứng chuyển đổi trạng thái của nút bấm.
-- `--rogym-duration-link: 280ms`: Thời lượng hiệu ứng chuyển đổi của liên kết.
-- `--rogym-duration-image: 650ms`: Thời lượng hiệu ứng zoom/fade ảnh bìa.
-- `--rogym-container-width: 1280px`: Độ rộng tối đa của layout container trung tâm.
-- `--rogym-container-padding: 40px`: Khoảng đệm 2 bên của container trên màn hình desktop.
-- `--rogym-section-padding: 128px`: Khoảng cách dọc chuẩn giữa các khối nội dung lớn.
-
-### 4.7. Nhóm 7: Semantic Aliases (Ánh Xạ Chuẩn Radix & Shadcn)
-Để tương thích với các UI Primitives của Radix UI và Tailwind theme, các bí danh ngữ nghĩa được gắn trực tiếp vào biến `--rogym-*`:
-- `--background: var(--rogym-bg-base)`
-- `--foreground: var(--rogym-text-primary)`
-- `--card: var(--rogym-bg-card)`
-- `--card-foreground: var(--rogym-text-primary)`
-- `--popover: var(--rogym-bg-elevated)`
-- `--popover-foreground: var(--rogym-text-primary)`
-- `--primary: var(--rogym-green)`
-- `--primary-foreground: var(--rogym-green-dark)`
-- `--secondary: var(--rogym-bg-elevated)`
-- `--secondary-foreground: var(--rogym-text-primary)`
-- `--muted: var(--rogym-bg-card)`
-- `--muted-foreground: var(--rogym-text-muted)`
-- `--accent: var(--rogym-teal)`
-- `--accent-foreground: var(--rogym-bg-base)`
-- `--destructive: var(--rogym-error)`
-- `--border: var(--rogym-border-subtle)`
-- `--input: var(--rogym-border-white-dim)`
-- `--ring: var(--rogym-teal)`
-- `--radius: 0.75rem`
-
-### 4.8. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động
+### 4.2. Đồng Bộ Giá Trị Token Cho JavaScript Consumers (`token-values.ts`) & Chống Lệch Màu Tự Động
 
 Khi vẽ biểu đồ (Recharts, Canvas 2D) hoặc xử lý tính toán trong JS, không thể truy cập trực tiếp CSS variables nếu canvas render off-screen. Tệp [`client/src/styles/token-values.ts`](../src/styles/token-values.ts) đóng vai trò là **Nguồn Dữ Liệu Chuẩn Duy Nhất (Single Source of Truth - SSOT)** cung cấp đối tượng hằng số `TOKEN_COLORS` đồng bộ 100% với CSS variables từ [`client/src/styles/tokens.css`](../src/styles/tokens.css):
 

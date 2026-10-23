@@ -28,7 +28,7 @@
 3. [S2 – Semantic Design Tokens & Theme Management](#3-s2-semantic-design-tokens-theme-management)
    - [3.1. Kiến Trúc Token 2 Tầng Cốt Lõi (+ Lớp Tương Thích)](#31-kiến-trúc-token-2-tầng-cốt-lõi-lớp-tương-thích)
    - [3.2. Quy Ước Đặt Tên Token Semantic](#32-quy-ước-đặt-tên-token-semantic)
-   - [3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)](#33-danh-mục-quy-chuẩn-s2-sem-token-001011)
+   - [3.3. Bảng Ma Trận Tóm Tắt Quy Chuẩn S2 (`SEM-TOKEN-001..011`)](#33-bảng-ma-trận-tóm-tắt-quy-chuẩn-s2-sem-token-001011)
 4. [S3 – Semantic Component Props & CVA Patterns](#4-s3-semantic-component-props-cva-patterns)
    - [4.1. Hợp Đồng Enum Chung (`lib/variants.ts`)](#41-hợp-đồng-enum-chung-libvariantsts)
    - [4.2. Khuôn Mẫu CVA (`class-variance-authority`) Cho UI Primitives](#42-khuôn-mẫu-cva-class-variance-authority-cho-ui-primitives)
@@ -99,6 +99,17 @@ flowchart TD
 ---
 
 ## 2. S1 – Semantic HTML & Primitives Boundary
+
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN UI COMPONENTS & PRIMITIVES:**  
+> Chi tiết toàn diện 100% UI Primitives, 10 cây quyết định lựa chọn component và ma trận ánh xạ native sang primitives được quản trị tập trung tại:  
+> 👉 [**client/src/components/README.md — Kiến Trúc UI Components**](../src/components/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Kiến Trúc Thư Viện Component & Mô Hình Tái Sử Dụng 3 Cấp](../src/components/README.md#chương-1-kiến-trúc-thư-viện-component-mô-hình-tái-sử-dụng-nội-bộ-3-cấp)  
+> - [Chương 1.3: Bảng Ma Trận Ánh Xạ Toàn Diện 1-1: Native sang Primitives](../src/components/README.md#13-bảng-ma-trận-ánh-xạ-toàn-diện-1-1-native-sang-primitives-semantic-tags)  
+> - [Chương 5: Cây Quyết Định Chọn Component (10 Decision Trees)](../src/components/README.md#chương-5-cây-quyết-định-chọn-component-10-decision-trees)  
+> - [Chương 6: Catalog Toàn Diện 100% UI Primitives (ui/)](../src/components/README.md#chương-6-catalog-toàn-diện-100-ui-primitives-ui)
 
 ### 2.1. Nguyên Tắc Ranh Giới Thẻ Thô (Primitive Boundary)
 Toàn bộ các thẻ HTML tương tác (`<button>`, `<a>`, `<form>`, `<input>`, `<select>`, `<textarea>`) và các thẻ container thô (`<div>`, `<span>`) phải tuân theo ranh giới phân tầng:
@@ -191,126 +202,79 @@ Kịch bản kiểm toán `audit-conventions.mjs` và CI Quality Gate sẽ tự 
 
 ### 3.1. Kiến Trúc Token 2 Tầng Cốt Lõi (+ Lớp Tương Thích)
 
-Hệ thống token được thiết kế phân tầng triệt để, cấm tuyệt đối việc sử dụng trực tiếp mã màu HEX hoặc token primitive trong các components:
+Hệ thống token của RoGym được thiết kế theo mô hình **2-layer token architecture** hiện đại, tách biệt hoàn toàn giữa giá trị vật lý thô (Primitive) và ngữ cảnh sử dụng (Semantic):
 
 ```mermaid
 flowchart TD
-    subgraph L1["TẦNG 1: PRIMITIVE TOKENS (tokens/primitive.css)"]
-        P1["--rogym-green: #06c384"]
-        P2["--rogym-teal: #42e09e"]
-        P3["--rogym-bg-base: #080e0b"]
-        P4["--rogym-error: #ff6b6b"]
+    subgraph Layer1 ["TẦNG 1: PRIMITIVE TOKENS (tokens/primitive.css)"]
+        direction TB
+        P1["<b>Bảng mã màu vật lý thô (100% 6/8-digit HEX)</b><br/>--primitive-green-500: #06c384<br/>--primitive-dark-bg-card: #0f1c16<br/>--primitive-dark-text-primary: #ffffff<br/><i>Tuyệt đối CẤM dùng trực tiếp trong Components &amp; Pages</i>"]
     end
 
-    subgraph L2["TẦNG 2: SEMANTIC TOKENS (tokens/semantic.css)"]
-        S_Dark[":root (Dark Theme Mặc Định)"]
-        S_Light["[data-theme=light] (Light Theme Đối Xứng)"]
-        S_Dark --> ST1["--color-action-primary: var(--rogym-green)"]
-        S_Dark --> ST2["--color-surface-base: var(--rogym-bg-base)"]
-        S_Dark --> ST3["--color-status-danger-fg: var(--rogym-error)"]
-        S_Light --> STL1["--color-action-primary: #059669"]
-        S_Light --> STL2["--color-surface-base: #f8fafc"]
-        S_Light --> STL3["--color-status-danger-fg: #dc2626"]
+    subgraph Layer2 ["TẦNG 2: SEMANTIC TOKENS (tokens/semantic.css)"]
+        direction TB
+        S1["<b>Gán ý nghĩa ngữ cảnh theo vai trò giao diện (Dual-Theme)</b><br/>--color-surface-card: var(--primitive-dark-bg-card) [Dark] / var(--primitive-light-bg-card) [Light]<br/>--color-fg-primary: var(--primitive-dark-text-primary) [Dark] / var(--primitive-light-text-primary) [Light]<br/>--color-action-primary: var(--primitive-green-500) [Dark] / var(--primitive-green-700) [Light]"]
     end
 
-    subgraph COMPAT["LỚP TƯƠNG THÍCH (Compatibility Layer)"]
-        C1["tokens/compat.css (Chứa alias --rogym-* cũ, ratchet giảm dần)"]
-        C2["tokens/shadcn.css (--primary, --card trỏ vào semantic)"]
+    subgraph Bridges ["CÁC LỚP ÁNH XẠ TIỆN ÍCH (BRIDGES)"]
+        direction TB
+        B1["<b>Tailwind v4 Theme Bridge (theme.css)</b><br/>@theme inline map thành utility classes:<br/>bg-surface-card, text-fg-primary, border-line-default"]
+        B2["<b>Shadcn / Radix Bridge (tokens/shadcn.css)</b><br/>--background, --foreground, --primary, --card"]
+        B3["<b>TypeScript / Runtime Bridge (token-values.ts)</b><br/>SEMANTIC_TOKEN_COLORS cho SVG, Recharts, Canvas"]
     end
 
-    subgraph USAGE["SỬ DỤNG TRONG GIAO DIỆN"]
-        T1["Tailwind Utilities (bg-action-primary, text-status-danger-fg)"]
-        T2["CSS Stylesheets (var(--color-surface-card))"]
-        T3["Canvas / Recharts (TOKEN_COLORS từ token-values.ts)"]
+    subgraph Consumers ["ỨNG DỤNG THỰC TẾ TRONG CODEBASE"]
+        direction TB
+        C1["<b>React Components &amp; Pages (src/components/, src/pages/)</b><br/>Chỉ tiêu thụ 100% Semantic Tokens qua Tailwind classes hoặc var(--color-*)"]
     end
 
-    L1 --> L2
-    L2 --> COMPAT
-    L2 --> USAGE
-    COMPAT --> USAGE
+    Layer1 -->|"Ánh xạ ngữ nghĩa độc lập theme"| Layer2
+    Layer2 -->|"Phơi bày utility classes"| B1
+    Layer2 -->|"Tương thích Radix Primitives"| B2
+    Layer2 -->|"Hỗ trợ đồ họa JS / Canvas"| B3
+    B1 --> Consumers
+    B2 --> Consumers
+    B3 --> Consumers
 ```
 
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN STYLES & SEMANTIC DESIGN TOKENS:**  
+> Toàn bộ đặc tả kỹ thuật 100% tokens ngữ nghĩa, bảng tra cứu Dark/Light HEX, bảng chuyển đổi alpha, và mã nguồn CSS stylesheets được chuẩn hóa và duy trì tập trung tại:  
+> 👉 [**client/src/styles/README.md — Kiến Trúc CSS & Design Tokens**](../src/styles/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Tổng quan Kiến trúc Design Tokens 2 Tầng](../src/styles/README.md#1-tổng-quan-kiến-trúc-design-tokens-2-tầng-2-layer-token-architecture)  
+> - [Chương 2: Bản Đồ Cấu Trúc Thư Mục src/styles/](../src/styles/README.md#2-bản-đồ-cấu-trúc-thư-mục-srcstyles)  
+> - [Chương 3: Bảng Tra Cứu Toàn Diện Semantic Tokens (Dual-Theme Cheat Sheet)](../src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet)  
+> - [Chương 3.7: Bảng Tra Cứu 19 Mức Độ Alpha Sang 2 Ký Tự Hex & Công Thức](../src/styles/README.md#37-bảng-tra-cứu-toàn-diện-19-mức-độ-alpha-sang-2-ký-tự-hex-công-thức-chuyển-đổi-toán-học)  
+> - [Chương 3.8: Từ Điển Ánh Xạ Tương Thích Ngược 42 Biến --rogym-* Cũ](../src/styles/README.md#38-từ-điển-ánh-xạ-tương-thích-ngược-42-biến---rogym--cũ-sang-semantic-tokens-mới)  
+> - [Chương 4: Non-Color Tokens (Kích Thước, Bo Góc, Z-Index, Bóng Đổ & Chuyển Động)](../src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động)  
+> - [Chương 9: Bộ Kiểm Thử Tự Động & Lệnh Kiểm Toán Thường Dùng](../src/styles/README.md#9-bộ-kiểm-thử-tự-động-lệnh-kiểm-toán-thường-dùng)
+
 ### 3.2. Quy Ước Đặt Tên Token Semantic
-Mọi token ngữ nghĩa tuân theo định dạng:
+Mọi token ngữ nghĩa tuân theo định dạng chuẩn:  
 `--color-<category>-<role>[-<state>]`
 
-- **Category**: `surface` (nền/bề mặt), `text` (chữ), `border` (đường viền), `action` (tương tác/nút), `status` (trạng thái nghiệp vụ), `focus` (tiêu điểm), `overlay` (lớp phủ).
-- **Status Roles**:
-  - `-fg`: Màu chữ hoặc icon hiển thị trên nền mềm.
-  - `-bg`: Nền mềm nhẹ (alpha/tint) của thẻ/hộp thoại.
-  - `-border`: Đường viền phân cách.
-  - `-solid`: Màu nền khối đặc của badge hoặc notification.
-  - `-on-solid`: Màu chữ/icon hiển thị trực tiếp trên nền khối đặc `-solid`.
-  - `-surface`: Bề mặt chuyên biệt cho thẻ card trạng thái.
+- **Category**: `surface` (nền/bề mặt), `text` / `fg` (chữ), `border` / `line` (đường viền), `action` (tương tác/nút), `status` (trạng thái nghiệp vụ), `focus` (tiêu điểm), `overlay` (lớp phủ).
+- **Status Roles**: `-fg` (màu chữ/icon trên nền mềm), `-bg` (nền mềm nhẹ alpha/tint), `-border` (đường viền phân cách), `-solid` (nền khối đặc của badge/thông báo), `-on-solid` (chữ/icon trên nền khối đặc), `-surface` (bề mặt chuyên biệt cho card trạng thái).
 
-### 3.3. Danh Mục Quy Chuẩn S2 (`SEM-TOKEN-001..011`)
+### 3.3. Bảng Ma Trận Tóm Tắt Quy Chuẩn S2 (`SEM-TOKEN-001..011`)
 
-<a id="sem-token-001"></a>
-#### `SEM-TOKEN-001` Quy Chuẩn 100% HEX Cho Lớp Primitive
-- **Trạng thái:** `Enforced`
-- **Mức độ kiểm toán:** `ERROR` (`HEX_COLOR_ONLY_IN_CSS`)
-- **Mô tả:** Mọi khai báo giá trị màu trong `tokens/primitive.css` bắt buộc phải sử dụng mã HEX 6 hoặc 8 ký tự. Lớp `semantic.css` được phép sử dụng `color-mix()` hoặc `var()`. Cấm `rgb()`, `hsl()`, hoặc mã HEX viết tắt 3 ký tự.
-- **Lý do:** Đảm bảo độ chính xác tuyệt đối của bảng màu và hỗ trợ kiểm thử tự động.
+<a id="sem-token-001"></a><a id="sem-token-002"></a><a id="sem-token-003"></a><a id="sem-token-004"></a><a id="sem-token-005"></a><a id="sem-token-006"></a><a id="sem-token-007"></a><a id="sem-token-008"></a><a id="sem-token-009"></a><a id="sem-token-010"></a><a id="sem-token-011"></a>
 
-<a id="sem-token-002"></a>
-#### `SEM-TOKEN-002` Cấm Hardcode Mã Màu Thô Trong JSX/TSX
-- **Trạng thái:** `Enforced`
-- **Mức độ kiểm toán:** `ERROR` (`NO_RAW_COLORS_IN_JSX`)
-- **Mô tả:** Cấm hardcode trực tiếp các chuỗi HEX, RGB, HSL trong mã TSX. Bắt buộc sử dụng `TOKEN_COLORS` từ `token-values.ts` hoặc class Tailwind ngữ nghĩa.
-
-<a id="sem-token-003"></a>
-#### `SEM-TOKEN-003` Cấm Inline Style Trong JSX/TSX
-- **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_INLINE_STYLE`)
-- **Mô tả:** Cấm sử dụng thuộc tính `style={{...}}` trong component TSX, ngoại trừ trường hợp gán biến động `--rogym-tone` hoặc tính toán kích thước động từ server đã có comment giải trình.
-
-<a id="sem-token-004"></a>
-#### `SEM-TOKEN-004` Cấm Khai Báo Component-Level Tokens Chứa Màu
-- **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_COMPONENT_COLOR_TOKEN`)
-- **Mô tả:** Cấm khai báo các biến CSS màu cục bộ dạng `--rogym-<tone|session|button-sweep|...>: #HEX` trong `styles/components/*.css`.
-
-<a id="sem-token-005"></a>
-#### `SEM-TOKEN-005` Cấm Sử Dụng Primitive Token Trong Component
-- **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_PRIMITIVE_IN_COMPONENT`)
-- **Mô tả:** Cấm sử dụng trực tiếp `var(--rogym-*)` hoặc class `*-rogym-*` trong component UI; bắt buộc sử dụng Semantic Tokens tương ứng (`--color-action-primary`).
-
-<a id="sem-token-006"></a>
-#### `SEM-TOKEN-006` Cấm Class Bảng Màu Thô Tailwind Trong TSX
-- **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_RAW_TAILWIND_PALETTE`)
-- **Mô tả:** Cấm sử dụng các class màu mặc định của Tailwind (`bg-red-500`, `text-green-600`, `bg-white`, `text-black`) trong mã nguồn TSX; thay thế 100% bằng semantic utilities.
-
-<a id="sem-token-007"></a>
-#### `SEM-TOKEN-007` Cấm Opacity Modifier Trên Primitive Tokens
-- **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_OPACITY_MODIFIER_ON_PRIMITIVE`)
-- **Mô tả:** Cấm sử dụng cú pháp slash modifier (như `bg-rogym-green/20`) trên các biến CSS primitive.
-
-<a id="sem-token-008"></a>
-#### `SEM-TOKEN-008` Bắt Buộc Đối Xứng Dual-Theme (Dark & Light)
-- **Trạng thái:** `Planned` (Phase 4) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** Test Suite `semantic-tokens.test.ts`
-- **Mô tả:** Mọi Semantic Token khai báo tại `:root` (dark theme) bắt buộc phải có khai báo đối xứng tại `[data-theme=light]` (light theme) với độ tương phản đạt chuẩn WCAG AA.
-
-<a id="sem-token-009"></a>
-#### `SEM-TOKEN-009` Cấm Sử Dụng Biến Thể `dark:` Thủ Công Cho Màu Sắc
-- **Trạng thái:** `Planned` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_DARK_VARIANT_COLOR`)
-- **Mô tả:** Cấm sử dụng các class gắn tiền tố `dark:` để đảo màu thủ công trong TSX (vd: `text-black dark:text-white`).
-
-<a id="sem-token-010"></a>
-#### `SEM-TOKEN-010` Quy Chuẩn Thang Z-Index 5 Tầng Chuẩn
-- **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_Z_INDEX`)
-- **Mô tả:** Bắt buộc sử dụng đúng thang 5 tầng chuẩn: `z-0` (Base), `z-10` (Sticky), `z-20` (Dropdown/Popover), `z-50` (Modal/Dialog), `z-100` (Toast Notification).
-
-<a id="sem-token-011"></a>
-#### `SEM-TOKEN-011` Quy Chuẩn Spacing & Kích Thước Bội Số 4px
-- **Trạng thái:** `Audited` (Phase 2) → `Enforced` (Phase 8)
-- **Mức độ kiểm toán:** `WARNING` (`NO_MAGIC_DIMENSIONS`)
-- **Mô tả:** Cấm các class arbitrary pixel dimensions (`w-[320px]`, `h-[45px]`, `p-[15px]`). Bắt buộc sử dụng thang đo chuẩn của Tailwind (`p-1`, `p-2`, `p-3`, `p-4`, `p-6`, `gap-4`...).
+| Mã Quy Chuẩn | Tên Tiêu Chuẩn Kỹ Thuật | Mức Độ Kiểm Toán CI | Tóm Tắt Yêu Cầu Kỹ Thuật | Link Chi Tiết Sang `src/styles/README.md` |
+| :--- | :--- | :--- | :--- | :--- |
+| `SEM-TOKEN-001` | 100% HEX Cho Lớp Primitive | `ERROR` (`HEX_COLOR_ONLY_IN_CSS`) | Mọi giá trị màu trong `tokens/primitive.css` bắt buộc là HEX 6/8 ký tự. Cấm `rgb()`, `hsl()`, `color-mix()` (hàm `color-mix()` chỉ được phép sử dụng tại semantic tokens). | [src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch](../src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch) |
+| `SEM-TOKEN-002` | Cấm Hardcode Màu Thô Trong JSX/TSX | `ERROR` (`NO_RAW_COLORS_IN_JSX`) | Cấm chuỗi HEX, RGB, HSL trong TSX. Dùng `TOKEN_COLORS` hoặc class Tailwind ngữ nghĩa. | [src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet](../src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet) |
+| `SEM-TOKEN-003` | Cấm Inline Style Trong JSX/TSX | `WARNING` (`NO_INLINE_STYLE`) | Cấm `style={{...}}` trong TSX, ngoại trừ biến động `--rogym-tone` có comment giải trình. | [src/styles/README.md#7-bảy-điều-cấm-kỵ-tối-cao-seven-deadly-sins](../src/styles/README.md#7-bảy-điều-cấm-kỵ-tối-cao-seven-deadly-sins) |
+| `SEM-TOKEN-004` | Cấm Khai Báo Token Chứa Màu Cục Bộ | `WARNING` (`NO_COMPONENT_COLOR_TOKEN`) | Cấm khai báo biến màu cục bộ dạng `--rogym-*: #HEX` trong `styles/components/*.css`. | [src/styles/README.md#2-bản-đồ-cấu-trúc-thư-mục-srcstyles](../src/styles/README.md#2-bản-đồ-cấu-trúc-thư-mục-srcstyles) |
+| `SEM-TOKEN-005` | Cấm Dùng Primitive Token Trong Component | `WARNING` (`NO_PRIMITIVE_IN_COMPONENT`) | Cấm `var(--rogym-*)` hoặc class primitive trong component UI; bắt buộc dùng Semantic Tokens. | [src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch](../src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch) |
+| `SEM-TOKEN-006` | Cấm Bảng Màu Thô Tailwind Trong TSX | `WARNING` (`NO_RAW_TAILWIND_PALETTE`) | Cấm `bg-red-500`, `text-green-600`, `bg-white` trong TSX; thay thế 100% bằng semantic utilities. | [src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet](../src/styles/README.md#3-bảng-tra-cứu-toàn-diện-semantic-tokens-dual-theme-cheat-sheet) |
+| `SEM-TOKEN-007` | Cấm Opacity Modifier Trên Primitive | `WARNING` (`NO_OPACITY_MODIFIER_ON_PRIMITIVE`) | Cấm slash modifier (như `bg-rogym-green/20`) trên các biến CSS primitive. | [src/styles/README.md#7-bảy-điều-cấm-kỵ-tối-cao-seven-deadly-sins](../src/styles/README.md#7-bảy-điều-cấm-kỵ-tối-cao-seven-deadly-sins) |
+| `SEM-TOKEN-008` | Đối Xứng Dual-Theme Bắt Buộc | Test Suite `semantic-tokens.test.ts` | Token khai báo tại `:root` (dark) bắt buộc có khai báo đối xứng tại `[data-theme=light]`. | [src/styles/README.md#9-bộ-kiểm-thử-tự-động-lệnh-kiểm-toán-thường-dùng](../src/styles/README.md#9-bộ-kiểm-thử-tự-động-lệnh-kiểm-toán-thường-dùng) |
+| `SEM-TOKEN-009` | Cấm Dùng Biến Thể `dark:` Thủ Công Cho Màu | `WARNING` (`NO_DARK_VARIANT_COLOR`) | Cấm gắn tiền tố `dark:` để đảo màu thủ công trong TSX (vd: `text-black dark:text-white`). | [src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch](../src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch) |
+| `SEM-TOKEN-010` | Thang Z-Index 5 Tầng Chuẩn | `WARNING` (`NO_MAGIC_Z_INDEX`) | Sử dụng đúng thang: `z-0` (Base), `z-10` (Sticky), `z-20` (Dropdown), `z-50` (Modal), `z-100` (Toast). | [src/styles/README.md#41-thang-z-index-chuẩn-5-tầng-sem-token-010](../src/styles/README.md#41-thang-z-index-chuẩn-5-tầng-sem-token-010) |
+| `SEM-TOKEN-011` | Thang Spacing Bội Số 4px | `WARNING` (`NO_MAGIC_DIMENSIONS`) | Cấm pixel dimensions tuỳ tiện (`w-[320px]`). Dùng thang chuẩn của Tailwind (`p-1`, `gap-4`). | [src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động](../src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động) |
 
 ---
 

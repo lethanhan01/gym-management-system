@@ -105,6 +105,32 @@ Theo quy ước phát triển RoGym Frontend, việc viết thẻ HTML tương t
 | `<table>`, `<th>`, `<td>` | **CRITICAL** | Không hỗ trợ responsive table wrapper, thiếu border và padding token chuẩn | [`Table`](ui/data-display/Table.tsx) + [`TableContainer`](ui/data-display/Table.tsx) hoặc [`ResponsiveTable`](ui/data-display/ResponsiveTable.tsx) |
 | `<div onClick={...}>` | **CRITICAL** | Vi phạm nghiêm trọng APG: thiếu role button, không focusable bằng bàn phím, thiếu phím Enter/Space | Dùng [`Button`](ui/actions/Button.tsx) với `variant="plain"` |
 
+### 1.3 Bảng Ma Trận Ánh Xạ Toàn Diện 1-1: Native sang Primitives & Semantic Tags
+
+Nhằm loại bỏ tính mơ hồ khi phát triển giao diện, bảng quy chuẩn dưới đây là **nguyên tắc bắt buộc** cho toàn bộ lập trình viên khi phát triển mã nguồn tại các trang giao diện (`src/pages/`) và các components ngoài thư mục `ui/`/`shared/`:
+
+| STT | Thẻ Bị Cấm trên Page / High-Level | Nhóm Phân Loại | Thành Phần / Thẻ Bắt Buộc Dùng Thay Thế | Hướng Dẫn & Cách Dùng Chuẩn |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | `<button>` | Native Interactive | [`Button`](ui/actions/Button.tsx), [`SubmitButton`](ui/actions/SubmitButton.tsx), [`BackButton`](ui/actions/BackButton.tsx) | Import từ `@/components/ui`. Chọn đúng `tone` (`primary`, `neutral`, `danger`...) và `variant` (`solid`, `outline`, `ghost`). |
+| **02** | `<a href="...">` (Nội bộ) | Native Interactive | [`ButtonLink`](ui/actions/Button.tsx), [`BreadcrumbLink`](ui/navigation/Breadcrumb.tsx) | Dùng cho liên kết nội bộ `react-router-dom`. Đồng bộ giao diện Button. |
+| **03** | `<a href="...">` (Ngoài) | Native Interactive | [`ButtonAnchor`](ui/actions/Button.tsx) | Dùng cho liên kết ngoài. Tự động kiểm soát an toàn `rel="noopener noreferrer"`. |
+| **04** | `<form>` | Native Interactive | [`Form`](ui/forms/Form.tsx) | Import từ `@/components/ui`. Bọc toàn bộ form nghiệp vụ với `noValidate`. |
+| **05** | `<div>` (Container chính của Page) | Nonsemantic Layout | [`Page`](ui/layout/PageUI.tsx), [`PageHeader`](ui/layout/PageUI.tsx) | Import từ `@/components/ui`. Chuẩn hóa layout container. |
+| **06** | `<div>` (Khối nội dung độc lập) | Nonsemantic Layout | [`Card as="article">`](ui/data-display/Card.tsx), [`Card as="section">`](ui/data-display/Card.tsx) | Import từ `@/components/ui`. Chọn variant (`default`, `compact`, `glass`...). |
+| **07** | `<div>` (Section phân vùng nội dung) | Nonsemantic Layout | `<section aria-labelledby="...">` | Thẻ HTML5 Semantic bắt buộc có heading liên kết nhận diện. |
+| **08** | `<div>` (Khối bài viết / item danh sách) | Nonsemantic Layout | `<article>` hoặc [`Card as="article">`](ui/data-display/Card.tsx) | Đại diện cho một đơn vị dữ liệu hoàn chỉnh. |
+| **09** | `<div>` (Header / Footer của card/vùng) | Nonsemantic Layout | `<header>`, `<footer>` hoặc [`CardHeader`](ui/data-display/Card.tsx), [`CardFooter`](ui/data-display/Card.tsx) | Cấu trúc phân cấp ngữ nghĩa chuẩn W3C. |
+| **10** | `<div>` (Thanh điều hướng / tabs bar) | Nonsemantic Layout | `<nav aria-label="...">` hoặc [`Tabs`](ui/navigation/Tabs.tsx), [`Breadcrumb`](ui/navigation/Breadcrumb.tsx) | Đảm bảo khả năng điều hướng bằng phím và screen reader. |
+| **11** | `<div>` (Sidebar / Cột thông tin phụ) | Nonsemantic Layout | `<aside>` hoặc [`Sidebar`](shared/sidebar/Sidebar.tsx) | Phân tách nội dung phụ trợ khỏi luồng chính. |
+| **12** | `<div>` (Đường kẻ phân cách) | Nonsemantic Layout | [`Separator`](ui/layout/Separator.tsx) hoặc `<hr>` | Import từ `@/components/ui`. Hỗ trợ label chữ ở giữa. |
+| **13** | `<div>` (Chỉ để flexbox/grid layout) | Nonsemantic Layout | Bọc trực tiếp bằng thẻ ngữ nghĩa (`<section>`, `<fieldset>`, `<ul/ol>`) | **Nếu bắt buộc dùng div**: Dùng chú thích ngoại lệ `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS [Lý do] */}`. |
+| **14** | `<span>` (Nhãn trạng thái / tag) | Nonsemantic Text | [`Badge`](ui/data-display/Badge.tsx), [`StatusBadge`](ui/data-display/StatusBadge.tsx), [`Chip`](ui/data-display/Chip.tsx) | Import từ `@/components/ui`. Chuẩn hóa tone màu semantic. |
+| **15** | `<span>` (Đoạn văn / text mô tả) | Nonsemantic Text | `<p>`, `<small>`, `<time>`, `<data>` | Dùng đúng thẻ ngữ nghĩa văn bản theo chuẩn HTML5. |
+| **16** | `<span>` (Nhãn tiêu đề trường nhập) | Nonsemantic Text | [`FormField`](ui/forms/FormField.tsx) hoặc `<label htmlFor="...">` | Đảm bảo liên kết trực tiếp với id của input field. |
+| **17** | `<span>` (Chỉ để đổi màu/font inline) | Nonsemantic Text | `<strong className="...">`, `<em className="...">` | **Nếu bắt buộc dùng span**: Thêm chú thích ngoại lệ có cấu trúc. |
+| **18** | `<b>` | Nonsemantic Formatting | `<strong>` | Nhấn mạnh tầm quan trọng của nội dung văn bản. |
+| **19** | `<i>` | Nonsemantic Formatting | `<em>` (nhấn mạnh ngữ nghĩa) hoặc SVG icons từ `lucide-react` | Cấm dùng `<i>` làm icon class hoặc text in nghiêng thuần túy. |
+
 ---
 
 ## CHƯƠNG 2: BẢN ĐỒ CẤU TRÚC THƯ MỤC & QUY CHUẨN IMPORT CHỐNG VÒNG LẶP

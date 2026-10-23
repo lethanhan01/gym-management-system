@@ -499,24 +499,48 @@ describe('Unit Test: API Resilience & RFC 7807 Parser', () => {
 
 ### 4.3. Tầng 2: RoGym Implementation Profile & Gap Analysis (Hồ Sơ Thực Tế)
 
-#### 1. Đánh Giá Hiện Trạng [`client/src/lib/api-error.ts`](../src/lib/api-error.ts)
-- **Điểm sáng xuất sắc đã đạt:**
-  - Tệp [`api-error.ts`](../src/lib/api-error.ts) đã có hàm kiểm tra lỗi mạng `isNetworkError()` nhận diện các mã 502, 503, 504 và tích hợp đa ngôn ngữ i18n trích xuất mã lỗi `error.api.${code}` ([`api-error.ts:L9-L35`](../src/lib/api-error.ts)).
-- **Khoảng cách kỹ thuật (Gap Analysis) cần nâng cấp:**
-  - Hiện tại kiểu `ApiErrorPayload` chỉ hỗ trợ định dạng thô `{ code?: string; message?: string | string[] }` ([`api-error.ts:L4-L7`](../src/lib/api-error.ts)), chưa hỗ trợ tiêu chuẩn quốc tế RFC 7807 Problem Details (`invalidParams`, `title`, `type`, `instance`).
-  - *Lộ trình chuẩn hóa:* Cập nhật hàm `getApiError()` để parse RFC 7807 theo mô hình `rfc7807-parser.ts`, giúp tự động bóc tách lỗi chi tiết cho từng trường input trên Form.
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN RESTFUL SERVICES & API CLIENT:**  
+> Toàn bộ kiến trúc tầng dịch vụ 4 lớp, cấu hình Axios Client, interceptors, AbortSignal 100% và catalog toàn diện 22 modules dịch vụ được quản trị tập trung tại:  
+> 👉 [**client/src/services/README.md — Cẩm Nang RESTful Services & API Client**](../src/services/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Kiến Trúc Tầng Dịch Vụ Mạng & Luồng Dữ Liệu 4 Lớp](../src/services/README.md#chương-1-kiến-trúc-tầng-dịch-vụ-mạng-luồng-dữ-liệu-4-lớp-network-service-layer-architecture)  
+> - [Chương 2: Cấu Hình Axios Client, Interceptors & Cơ Chế Silent Token Refresh](../src/services/README.md#chương-2-cấu-hình-axios-client-interceptors-cơ-chế-silent-token-refresh)  
+> - [Chương 3: Giao Thức AbortSignal Bắt Buộc 100% Cho Mọi Service Calls](../src/services/README.md#chương-3-giao-thức-abortsignal-bắt-buộc-100-cho-mọi-service-calls-prevent-race-conditions-memory-leaks)  
+> - [Chương 6: Catalog Toàn Diện 100% Services Tại `services/` (22 Modules Dịch Vụ)](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ)
 
-#### 2. Đánh Giá Hiện Trạng [`client/src/services/member.service.ts`](../src/services/member.service.ts)
-- **Điểm sáng xuất sắc đã đạt:**
-  - Tệp tổ chức mã nguồn theo mô hình Service Module độc lập, đóng gói sạch sẽ toàn bộ các lời gọi API của domain Hội viên.
-- **Khoảng cách kỹ thuật (Gap Analysis) cần nâng cấp:**
-  - Các hàm nghiệp vụ (ví dụ `memberService.list` tại [`member.service.ts:L178-L197`](../src/services/member.service.ts)) hiện tại không nhận tham số `{ signal?: AbortSignal }`, khiến các trang tìm kiếm không thể hủy request khi người dùng gõ phím nhanh.
-  - Các interface (`MemberProfile`, `TrainerStudentSummary`) đang được viết tay thủ công thay vì sinh tự động từ schema OpenAPI.
-  - *Lộ trình chuẩn hóa:* Thêm tham số `options?: { signal?: AbortSignal }` vào toàn bộ phương thức trong các tệp services và tích hợp công cụ Orval sinh types tự động.
+#### Bảng Ma Trận Tóm Tắt 22 Modules Dịch Vụ Mạng Tại `client/src/services/`:
 
-#### 3. Đánh Giá Hiện Trạng [`client/src/services/api.ts`](../src/services/api.ts)
-- **Khoảng cách kỹ thuật:** Instance Axios hiện tại có cấu hình `timeout: 60000` (60 giây là quá dài cho các truy vấn thông thường) và chưa tích hợp thuật toán thử lại tự động Exponential Backoff có Jitter cho các lỗi mạng tạm thời 502/503/504.
-- *Lộ trình chuẩn hóa:* Hạ timeout mặc định xuống 10 giây cho truy vấn đọc và tích hợp interceptor thử lại tự động với Full Jitter.
+| STT | File Service | Phạm Vi Trách Nhiệm Nghiệp Vụ | Nhóm Endpoints Chính | Link Catalog Chi Tiết |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | [`api.ts`](../src/services/api.ts) | Cấu hình lõi Axios Client, Interceptors, Mutex Refresh | Toàn bộ các endpoints | [api.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 2 | [`auth.service.ts`](../src/services/auth.service.ts) | Xác thực người dùng, đăng ký, thông tin tài khoản | `/auth/*` | [auth.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 3 | [`attendance.service.ts`](../src/services/attendance.service.ts) | Điểm danh học viên, tạo QR code, lịch sử quét thẻ | `/attendance/*` | [attendance.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 4 | [`chat.service.ts`](../src/services/chat.service.ts) | Hội thoại Socket.IO, gửi nhận tin nhắn & tệp đính kèm | `/chat/*` | [chat.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 5 | [`facility.service.ts`](../src/services/facility.service.ts) | Cơ sở phòng tập, máy móc thiết bị, bảo trì cơ sở | `/facilities/*`, `/equipment/*` | [facility.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 6 | [`feedback.service.ts`](../src/services/feedback.service.ts) | Đánh giá buổi tập, phản ánh chất lượng dịch vụ | `/feedbacks/*` | [feedback.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 7 | [`file.service.ts`](../src/services/file.service.ts) | Upload ảnh avatar, chứng từ thanh toán lên storage | `/files/upload` | [file.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 8 | [`member-progress.service.ts`](../src/services/member-progress.service.ts) | Tiến trình thể trạng InBody, chỉ số cơ, mỡ, cân nặng | `/members/:id/progress` | [member-progress Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 9 | [`member.service.ts`](../src/services/member.service.ts) | Quản lý danh sách học viên, hồ sơ hội viên | `/members/*` | [member.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 10 | [`notification.service.ts`](../src/services/notification.service.ts) | Thông báo đẩy, đánh dấu đã đọc, tùy chọn nhận tin | `/notifications/*` | [notification.service Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 11 | [`owner.service.ts`](../src/services/owner.service.ts) | Báo cáo tài chính tổng quan dành riêng cho chủ phòng tập | `/owner/*` | [owner.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 12 | [`package.service.ts`](../src/services/package.service.ts) | Danh mục gói dịch vụ, giá bán, thời hạn, quyền lợi | `/packages/*` | [package.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 13 | [`payment.service.ts`](../src/services/payment.service.ts) | Tạo hóa đơn thanh toán, VietQR, đối soát giao dịch | `/payments/*` | [payment.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 14 | [`paymentAccount.service.ts`](../src/services/paymentAccount.service.ts) | Cấu hình tài khoản ngân hàng thụ hưởng, QR thanh toán | `/payment-accounts/*` | [paymentAccount Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 15 | [`rbac.service.ts`](../src/services/rbac.service.ts) | Vai trò (Roles) và ma trận phân quyền (Permissions) | `/rbac/*` | [rbac.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 16 | [`report.service.ts`](../src/services/report.service.ts) | Thống kê số lượng học viên, báo cáo doanh thu | `/reports/*` | [report.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 17 | [`staff.service.ts`](../src/services/staff.service.ts) | Hồ sơ nhân viên, phân công ca trực lễ tân / PT | `/staff/*` | [staff.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 18 | [`staffAttendance.service.ts`](../src/services/staffAttendance.service.ts) | Chấm công vào/ra hàng ngày của nhân viên phòng tập | `/staff-attendance/*` | [staffAttendance Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 19 | [`subscription.service.ts`](../src/services/subscription.service.ts) | Hợp đồng hội viên, kích hoạt thẻ, bảo lưu, chuyển nhượng | `/subscriptions/*` | [subscription.service Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 20 | [`trainer.service.ts`](../src/services/trainer.service.ts) | Thông tin Huấn luyện viên, danh sách học viên phụ trách | `/trainers/*` | [trainer.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 21 | [`training-session.service.ts`](../src/services/training-session.service.ts) | Lịch tập 1:1 với PT, đặt buổi tập, xác nhận hoàn thành | `/training-sessions/*` | [training-session Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+| 22 | [`workout.service.ts`](../src/services/workout.service.ts) | Giáo án tập luyện, bài tập, ghi nhận kết quả set/rep | `/workouts/*` | [workout.service.ts Catalog](../src/services/README.md#chương-6-catalog-toàn-diện-100-services-tại-services-22-modules-dịch-vụ) |
+
+#### Đánh Giá Hiện Trạng & Gap Analysis
+1. **[`client/src/lib/api-error.ts`](../src/lib/api-error.ts):** Đã có hàm kiểm tra lỗi mạng `isNetworkError()`, trích xuất mã lỗi `error.api.${code}`. Cần tiếp tục chuẩn hóa RFC 7807 Problem Details (`invalidParams`).
+2. **[`client/src/services/member.service.ts`](../src/services/member.service.ts):** Tổ chức theo Service Module độc lập. Cần tiếp tục bổ sung tham số `options?: { signal?: AbortSignal }` vào 100% methods.
+3. **[`client/src/services/api.ts`](../src/services/api.ts):** Đã có Axios Client với Mutex Silent Refresh cho LINE LIFF & Web. Cần tối ưu timeout mặc định và tích hợp Exponential Backoff có Full Jitter cho mã lỗi tạm thời.
 
 ---
 

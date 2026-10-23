@@ -33,6 +33,17 @@
 
 ## 1. Triết Lý Kiến Trúc Component Doanh Nghiệp
 
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN UI COMPONENTS & PRIMITIVES:**  
+> Toàn bộ 10 cây quyết định lựa chọn component trong 15 giây, catalog toàn diện 100% UI Primitives (`ui/`), và Shared Composites (`shared/`) được duy trì tập trung tại:  
+> 👉 [**client/src/components/README.md — Kiến Trúc UI Components**](../src/components/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Kiến Trúc Thư Viện Component & Mô Hình Tái Sử Dụng 3 Cấp](../src/components/README.md#chương-1-kiến-trúc-thư-viện-component-mô-hình-tái-sử-dụng-nội-bộ-3-cấp)  
+> - [Chương 5: Cây Quyết Định Chọn Component (10 Decision Trees)](../src/components/README.md#chương-5-cây-quyết-định-chọn-component-10-decision-trees)  
+> - [Chương 6: Catalog Toàn Diện 100% UI Primitives (ui/)](../src/components/README.md#chương-6-catalog-toàn-diện-100-ui-primitives-ui)  
+> - [Chương 7: Catalog Shared Composites & Application Shells (shared/)](../src/components/README.md#chương-7-catalog-shared-composites-application-shells-shared)
+
 Giao diện Single Page Application (SPA) doanh nghiệp được xây dựng dựa trên 5 nguyên tắc cốt lõi:
 
 ```mermaid

@@ -205,6 +205,93 @@ Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
 | `--color-chart-axis`       | `#8ab89c`     | `#64748b`      | Màu chữ và vạch chia trục tọa độ X/Y                 |
 | `--color-chart-tooltip-bg` | `#1a2520`     | `#ffffff`      | Nền tooltip hiển thị số liệu khi hover điểm          |
 
+### 3.7. Bảng Tra Cứu Toàn Diện 19 Mức Độ Alpha Sang 2 Ký Tự Hex & Công Thức Chuyển Đổi Toán Học
+
+Khi làm việc với màu sắc có độ trong suốt (alpha channel) trong CSS Primitives (`tokens/primitive.css`) hoặc các hiệu ứng kính mờ (glassmorphism), backdrop modal, và overlay, chuẩn mực doanh nghiệp bắt buộc **100% sử dụng mã HEX 8 ký tự** (`#RRGGBBAA`). Tuyệt đối **CẤM** sử dụng `rgba()`, `hsla()` hay cú pháp slash modifier trên primitive (`SEM-TOKEN-001`, `SEM-TOKEN-007`).
+
+Dưới đây là bảng tra cứu chuẩn 19 mức alpha thường dùng trong RoGym:
+
+| Giá Trị Alpha Số Thập Phân | Phần Trăm (%) | 2 Ký Tự Hex | Ví Dụ Mã Màu Trắng (`#ffffff`) | Ví Dụ Mã Màu Xanh (`#06c384`) | Ngữ Cảnh Ứng Dụng Thực Tế Trong RoGym |
+| :------------------------- | :------------ | :---------- | :----------------------------- | :---------------------------- | :------------------------------------ |
+| `0.04`                     | 4%            | `0a`        | `#ffffff0a`                    | `#06c3840a`                   | Viền phân chia khu vực lớn (`--color-line-divider`) |
+| `0.07`                     | 7%            | `12`        | `#ffffff12`                    | `#06c38412`                   | Viền thẻ mặc định (`--color-line-subtle`) |
+| `0.10`                     | 10%           | `1a`        | `#ffffff1a`                    | `#06c3841a`                   | Viền trường nhập liệu nghỉ (`--color-line-default`) |
+| `0.13`                     | 13%           | `21`        | `#ffffff21`                    | `#06c38421`                   | Nền nhạt thông báo trạng thái (`--color-status-*-bg`) |
+| `0.15`                     | 15%           | `26`        | `#ffffff26`                    | `#06c38426`                   | Nền hover nút phụ nhẹ |
+| `0.20`                     | 20%           | `33`        | `#ffffff33`                    | `#06c38433`                   | Bóng đổ thẻ card khuếch tán (`--shadow-card`) |
+| `0.22`                     | 22%           | `38`        | `#ffffff38`                    | `#06c38438`                   | Viền nút dạng soft (`--color-action-primary-soft-border`) |
+| `0.25`                     | 25%           | `40`        | `#ffffff40`                    | `#06c38440`                   | Chữ/icon trạng thái vô hiệu (`--color-fg-disabled`) |
+| `0.27`                     | 27%           | `45`        | `#ffffff45`                    | `#06c38445`                   | Viền thông báo trạng thái (`--color-status-*-border`) |
+| `0.30`                     | 30%           | `4d`        | `#ffffff4d`                    | `#06c3844d`                   | Bóng phát sáng xanh nút chính (`--shadow-primary`) |
+| `0.35`                     | 35%           | `59`        | `#ffffff59`                    | `#06c38459`                   | Bóng phát sáng xanh ngọc nhỏ (`--shadow-tone-sm`) |
+| `0.40`                     | 40%           | `66`        | `#ffffff66`                    | `#06c38466`                   | Viền xanh teal khi hover (`--color-line-accent-hover`) |
+| `0.45`                     | 45%           | `73`        | `#ffffff73`                    | `#06c38473`                   | Văn bản phụ mờ (`--color-fg-subtle`), viền nổi bật |
+| `0.50`                     | 50%           | `80`        | `#ffffff80`                    | `#06c38480`                   | Overlay nền phụ, chữ mờ trên nền đảo ngược |
+| `0.55`                     | 55%           | `8c`        | `#ffffff8c`                    | `#06c3848c`                   | Bóng đổ đa tầng bề mặt kính (`--shadow-glass`) |
+| `0.60`                     | 60%           | `99`        | `#ffffff99`                    | `#06c38499`                   | Lớp backdrop mờ khi mở modal dialog (`--color-surface-overlay`) |
+| `0.70`                     | 70%           | `b3`        | `#ffffffb3`                    | `#06c384b3`                   | Nền phủ làm tối vừa |
+| `0.82`                     | 82%           | `d1`        | `#ffffffd1`                    | `#0c1611d1`                   | **Nền Dark Glassmorphism đặc thù RoGym** (`--color-surface-glass`) |
+| `0.97`                     | 97%           | `f7`        | `#fffffff7`                    | `#080e0bf7`                   | Bề mặt gần như đặc tuyệt đối, che phủ nền dưới |
+
+#### Công Thức Chuyển Đổi Alpha Toán Học
+
+Khi cần xác định 2 ký tự hex của một mức alpha bất kỳ ngoài bảng trên, công thức tính toán chuẩn:
+
+$$\text{hex\_alpha} = \text{Math.round}(\text{alpha} \times 255).\text{toString}(16).\text{padStart}(2, '0')$$
+
+Ví dụ minh họa:
+- Alpha $0.82 \rightarrow \text{Math.round}(0.82 \times 255) = 209 \rightarrow 209_{10} = \text{d1}_{16}$. Do đó màu đen xanh có alpha 0.82 chuyển đổi từ `rgba(12, 22, 17, 0.82)` sang `#0c1611d1`.
+- Alpha $0.45 \rightarrow \text{Math.round}(0.45 \times 255) = 115 \rightarrow 115_{10} = \text{73}_{16}$. Do đó màu trắng alpha 0.45 chuyển đổi từ `rgba(255, 255, 255, 0.45)` sang `#ffffff73`.
+
+### 3.8. Từ Điển Ánh Xạ Tương Thích Ngược 42 Biến `--rogym-*` Cũ Sang Semantic Tokens Mới
+
+Hệ thống kế thừa 42 CSS Custom Properties từ các phiên bản đầu, hiện được duy trì trong lớp tương thích ngược tại `client/src/styles/tokens/compat.css`. Khi bảo trì hoặc refactor code cũ, đối chiếu theo bảng sau để chuyển đổi sang Semantic Tokens chuẩn:
+
+| Biến CSS Legacy (`--rogym-*`) | Giá Trị HEX (Dark) | Biến Semantic Token Chuẩn Mới | Class Tailwind Ngữ Nghĩa | Vai Trò & Vị Trí Sử Dụng |
+| :--- | :--- | :--- | :--- | :--- |
+| `--rogym-green` | `#06c384` | `--color-action-primary` | `bg-action-primary` | Màu xanh chủ đạo thương hiệu |
+| `--rogym-green-hover` | `#08d891` | `--color-action-primary-hover` | `hover:bg-action-primary-hover` | Hover nút bấm & liên kết chính |
+| `--rogym-teal` | `#42e09e` | `--color-action-accent` / `--color-accent` | `text-action-accent` | Điểm nhấn phụ trợ Teal |
+| `--rogym-green-dark` | `#00492f` | `--color-action-primary-fg` | `text-action-primary-fg` | Màu chữ trên nền nút primary |
+| `--rogym-green-deeper` | `#003d28` | `--color-action-primary-fg-strong` | `text-action-primary-fg-strong` | Tông màu xanh đậm khi active |
+| `--rogym-bg-base` | `#080e0b` | `--color-surface-base` | `bg-surface-base` | Nền canvas chính ứng dụng |
+| `--rogym-bg-deep` | `#030907` | `--color-surface-sunken` | `bg-surface-sunken` | Nền tối sâu thẳm, khoang hero |
+| `--rogym-bg-deep-alt` | `#040d08` | `--color-surface-sunken-alt` | `bg-surface-sunken-alt` | Nền chìm thay thế phân vùng |
+| `--rogym-bg-card` | `#0f1c16` | `--color-surface-card` | `bg-surface-card` | Nền mặc định của thẻ Card |
+| `--rogym-bg-card-hover` | `#132218` | `--color-surface-card-hover` | `bg-surface-card-hover` | Nền thẻ khi hover tương tác |
+| `--rogym-bg-card-darker` | `#0b1610` | `--color-surface-card-inset` | `bg-surface-card-inset` | Nền input, dropdown chìm |
+| `--rogym-bg-elevated` | `#1a2520` | `--color-surface-elevated` | `bg-surface-elevated` | Nền popover, menu, dialog |
+| `--rogym-bg-elevated-green` | `#1a3326` | `--color-surface-elevated-accent`| `bg-surface-elevated-accent` | Nền nổi bật ánh xanh nhẹ |
+| `--rogym-bg-light` | `#ffffff` | `--color-surface-inverse` | `bg-surface-inverse` | Nền trắng tinh khiết tương phản |
+| `--rogym-bg-glass` | `#0c1611d1` | `--color-surface-glass` | `bg-surface-glass` | Bề mặt kính mờ Glassmorphism |
+| `--rogym-text-primary` | `#ffffff` | `--color-fg-primary` | `text-fg-primary` | Chữ chính, tiêu đề H1-H6 |
+| `--rogym-text-secondary` | `#bbcabf` | `--color-fg-secondary` | `text-fg-secondary` | Chữ phụ trợ, mô tả thẻ |
+| `--rogym-text-muted` | `#8ab89c` | `--color-fg-muted` | `text-fg-muted` | Gợi ý, chú thích, placeholder |
+| `--rogym-text-dim` | `#ffffff73` | `--color-fg-subtle` | `text-fg-subtle` | Văn bản mờ nhạt (45% alpha) |
+| `--rogym-text-faint` | `#ffffff40` | `--color-fg-disabled` | `text-fg-disabled` | Chữ trạng thái disabled |
+| `--rogym-text-on-light` | `#0a0f0e` | `--color-fg-on-inverse` | `text-fg-on-inverse` | Chữ tương phản trên nền sáng |
+| `--rogym-text-on-light-muted`| `#00000080` | `--color-fg-on-inverse-muted` | `text-fg-on-inverse-muted` | Chữ phụ trên nền sáng |
+| `--rogym-error` | `#ff6b6b` | `--color-status-danger-fg` | `text-status-danger-fg` | Màu cảnh báo lỗi validation |
+| `--rogym-border-subtle` | `#ffffff12` | `--color-line-subtle` | `border-line-subtle` | Viền mặc định của thẻ (7% alpha) |
+| `--rogym-border-section` | `#ffffff0a` | `--color-line-divider` | `border-line-divider` | Viền phân cách section (4% alpha) |
+| `--rogym-border-white-dim` | `#ffffff1a` | `--color-line-default` | `border-line-default` | Viền input ở trạng thái nghỉ |
+| `--rogym-border-white-button`| `#ffffff73` | `--color-line-strong` | `border-line-strong` | Viền nút bấm outline trắng |
+| `--rogym-border-white-hover` | `#ffffff` | `--color-line-hover` | `border-line-hover` | Viền khi hover nút outline |
+| `--rogym-border-teal-dim` | `#42e09e1a` | `--color-line-accent-subtle` | `border-line-accent-subtle` | Viền xanh ngọc mờ (10% alpha) |
+| `--rogym-border-teal-hover` | `#42e09e66` | `--color-line-accent-hover` | `border-line-accent-hover` | Viền xanh ngọc hover (40% alpha) |
+| `--rogym-border-teal-focus` | `#42e09e` | `--color-line-focus` | `ring-line-focus` | Viền xanh ngọc khi focus |
+| `--rogym-shadow-primary` | `0 8px 24px -4px #06c3844d` | `--shadow-primary` | `--` | Bóng phát sáng nút chính |
+| `--rogym-shadow-card` | `0 24px 56px -12px #06c38433` | `--shadow-card` | `--` | Bóng khuếch tán thẻ Dashboard |
+| `--rogym-shadow-glass` | `0 24px 64px #0000008c...` | `--shadow-glass` | `--` | Bóng đa tầng bề mặt kính mờ |
+| `--rogym-shadow-tone-sm` | `0 0 12px #06c38459` | `--shadow-tone-sm` | `--` | Phát sáng xanh ngọc nhỏ |
+| `--rogym-shadow-tone-md` | `0 0 15px #06c38466` | `--shadow-tone-md` | `--` | Phát sáng xanh ngọc trung bình |
+| `--rogym-font-body` | `'Be Vietnam Pro', sans-serif` | `--font-body` | `font-body` | Phông nội dung và giao diện chính |
+| `--rogym-font-display` | `'Anton', sans-serif` | `--font-display` | `font-display` | Phông hiển thị tiêu đề lớn, banner |
+| `--rogym-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)`| `--ease-standard` | `--` | Hàm gia tốc chuyển động tự nhiên |
+| `--rogym-duration-button` | `380ms` | `--duration-button` | `--` | Thời lượng quét sáng nút bấm |
+| `--rogym-duration-link` | `280ms` | `--duration-link` | `--` | Thời lượng chuyển màu liên kết |
+| `--rogym-duration-image` | `650ms` | `--duration-image` | `--` | Thời lượng zoom/fade ảnh bìa |
+
 ---
 
 ## 4. Non-Color Tokens (Kích Thước, Bo Góc, Z-Index, Bóng Đổ & Chuyển Động)

@@ -641,36 +641,72 @@ Khi một màn hình chuyển đổi giữa các thực thể khác nhau (ví d�
 <a id="server-state"></a>
 ### 9.1. Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains
 
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN HOOKS & SERVER STATE QUERIES:**  
+> Toàn bộ kiến trúc Custom Hooks 4 tầng, chiến lược caching TanStack Query v5, cây quyết định lựa chọn hook và catalog 100% hooks & queries được duy trì tập trung tại:  
+> 👉 [**client/src/hooks/README.md — Cẩm Nang Custom Hooks & Server State**](../src/hooks/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Kiến Trúc State & Tháp Phân Tầng Hook](../src/hooks/README.md#chương-1-kiến-trúc-state-tháp-phân-tầng-hook-state-hook-hierarchy)  
+> - [Chương 3: Chiến Lược Caching & TanStack Query v5 Best Practices](../src/hooks/README.md#chương-3-chiến-lược-caching-tanstack-query-v5-best-practices)  
+> - [Chương 4: Cẩm Nang Tái Cấu Trúc & 5 Anti-patterns Điển Hình](../src/hooks/README.md#chương-4-cẩm-nang-tái-cấu-trúc-5-anti-patterns-điển-hình-refactoring-playbook)  
+> - [Chương 6: Catalog Toàn Diện 100% Hooks (`hooks/` & `hooks/queries/`)](../src/hooks/README.md#chương-6-catalog-toàn-diện-100-hooks-hooks-hooksqueries)
+
 Toàn bộ các API queries trong `client/src` bắt buộc gọi khóa truy vấn thông qua tệp tập trung [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) bao phủ đủ 10 domains cốt lõi:
 
+| STT | Domain Key | Phạm Vi Dữ Liệu | Thời Gian Fresh (`staleTime`) | Cơ Chế Invalidation | Link Chi Tiết Sang `src/hooks/README.md` |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `auth` | Phiên làm việc & Profile người dùng | `0` (luôn fresh check) | Xóa khi đăng xuất / refresh token | [Chương 3.1: Nguồn Dữ Liệu Chuẩn](../src/hooks/README.md#31-nguồn-dữ-liệu-chuẩn-duy-nhất-single-source-of-truth-cho-query-keys-querykeys) |
+| 2 | `members` | Danh sách & Chi tiết hồ sơ học viên | `3 phút` | Khi cập nhật thông tin hội viên | [Chương 6.4: Server State Query Hooks](../src/hooks/README.md#chương-6-catalog-toàn-diện-100-hooks-hooks-hooksqueries) |
+| 3 | `packages` | Gói tập đang mở bán & chính sách giá | `5 phút` (dữ liệu tĩnh) | Khi quản trị viên đổi gói | [Chương 6.4: useActivePackagesQuery](../src/hooks/README.md#6-useactivepackagesquery) |
+| 4 | `trainers` | Danh sách HLV, lịch dạy, học viên PT | `3 phút` | Khi đổi ca / phân công học viên | [Chương 6.4: useTrainerSessionsQuery](../src/hooks/README.md#9-usetrainersessionsquery) |
+| 5 | `classes` | Lớp học nhóm, ca tập, lịch tuần | `3 phút` | Khi điểm danh / hủy lớp | [Chương 3.1: Nguồn Dữ Liệu Chuẩn](../src/hooks/README.md#31-nguồn-dữ-liệu-chuẩn-duy-nhất-single-source-of-truth-cho-query-keys-querykeys) |
+| 6 | `bookings` | Lịch hẹn tập cá nhân & PT sessions | `1 phút` | Khi tạo / hủy lịch hẹn | [Chương 3.2: Quy Chuẩn Cache](../src/hooks/README.md#32-quy-chuẩn-thời-gian-sống-cache-staletime-vs-gctime) |
+| 7 | `attendance` | Nhật ký điểm danh quầy & cổng vân tay | `3 phút` | Khi phát sinh lượt quẹt thẻ | [Chương 6.4: useAttendanceLogsQuery](../src/hooks/README.md#11-useattendancelogsquery) |
+| 8 | `billing` / `payments` | Hóa đơn, giao dịch & thanh toán | `0` (dữ liệu tài chính) | Khi thanh toán thành công | [Chương 3.1: Nguồn Dữ Liệu Chuẩn](../src/hooks/README.md#31-nguồn-dữ-liệu-chuẩn-duy-nhất-single-source-of-truth-cho-query-keys-querykeys) |
+| 9 | `equipment` | Thiết bị phòng tập & bảo trì máy | `5 phút` | Khi cập nhật bảo trì | [Chương 3.1: Nguồn Dữ Liệu Chuẩn](../src/hooks/README.md#31-nguồn-dữ-liệu-chuẩn-duy-nhất-single-source-of-truth-cho-query-keys-querykeys) |
+| 10 | `reports` / `analytics` | Báo cáo doanh thu & chỉ số vận hành | `5 phút` | Khi đóng ca / chốt kỳ | [Chương 3.2: Quy Chuẩn Cache](../src/hooks/README.md#32-quy-chuẩn-thời-gian-sống-cache-staletime-vs-gctime) |
+
 ```typescript
-// Trích xuất cấu trúc Query Key Factory chuẩn hóa
-export const queryKeys = {
-  auth: {
-    all: ['auth'] as const,
-    profile: () => [...queryKeys.auth.all, 'profile'] as const,
-  },
-  members: {
-    all: ['members'] as const,
-    lists: () => [...queryKeys.members.all, 'list'] as const,
-    list: (filters: Record<string, unknown>) => [...queryKeys.members.lists(), filters] as const,
-    details: () => [...queryKeys.members.all, 'detail'] as const,
-    detail: (id: string) => [...queryKeys.members.details(), id] as const,
-  },
-  packages: {
-    all: ['packages'] as const,
-    active: () => [...queryKeys.packages.all, 'active'] as const,
-  },
-  trainers: {
-    all: ['trainers'] as const,
-    schedule: (trainerId: string, week: number) => [...queryKeys.trainers.all, trainerId, 'schedule', week] as const,
-  },
-  // Các domains khác: classes, bookings, attendance, billing, equipment, reports
+// Cú pháp chuẩn tạo Query Hook kết hợp Query Key Factory
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
+import packageService from '@/services/package.service'
+
+export function useActivePackages() {
+  return useQuery({
+    queryKey: queryKeys.packages.active(),
+    queryFn: ({ signal }) => packageService.getActivePackages({ signal }),
+    staleTime: 5 * 60 * 1000,
+  })
 }
 ```
 
 <a id="global-client-state"></a>
 ### 9.2. Lớp 2: Global Client State với Zustand & Atomic Selectors
+
+> [!IMPORTANT]
+> 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN ZUSTAND STORES & CLIENT STATE:**  
+> Toàn bộ kiến trúc Global Client State, cơ chế Atomic Selectors, đồng bộ đa tab, xử lý dọn dẹp logout và catalog 100% 7 store modules được quản trị tập trung tại:  
+> 👉 [**client/src/stores/README.md — Kiến Trúc Zustand Stores & Client State**](../src/stores/README.md)  
+>  
+> **Các chương mục chi tiết cần đọc:**  
+> - [Chương 1: Ranh Giới Bắt Buộc: Zustand = Client State ONLY](../src/stores/README.md#chương-1-kiến-trúc-quản-lý-trạng-thái-toàn-cục-ranh-giới-zustand-client-state-only-no-server-cache)  
+> - [Chương 2: Atomic Selectors & Đồng Bộ Đa Tab](../src/stores/README.md#chương-2-atomic-selectors-đồng-bộ-đa-tab-qua-broadcastchannel-storage)  
+> - [Chương 3: Cơ Chế Dọn Dẹp Tập Trung Với `onLogout` Listener Pattern](../src/stores/README.md#chương-3-cơ-chế-dọn-dẹp-tài-nguyên-tập-trung-với-onlogout-listener-pattern)  
+> - [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (7 Modules Stores)](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores)
+
+Bảng tổng hợp nhanh 7 modules Zustand Stores trong hệ thống:
+
+| STT | File Store | Mục Đích Nghiệp Vụ | Cơ Chế Lưu Trữ & Persist | Quy Ước Tiêu Thụ Chuẩn | Link Chi Tiết Sang `src/stores/README.md` |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | [`authStore.ts`](../src/stores/authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng | Persist `localStorage` (`gym-auth`), hỗ trợ `onLogout` listener | Atomic Selector: `useAuthStore(s => s.user)` | [authStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
+| 2 | [`themeStore.ts`](../src/stores/themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành | Persist `localStorage` (`theme`), đồng bộ class `html` | Atomic Selector: `useThemeStore(s => s.theme)` | [themeStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
+| 3 | [`feature-flag.store.ts`](../src/stores/feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ | Client Memory (In-memory flags) | Atomic Selector: `useFeatureFlagStore(s => s.flags)` | [feature-flag Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
+| 4 | [`chat.store.ts`](../src/stores/chat.store.ts) | Phiên nhắn tin Socket.IO thời gian thực & cửa sổ nổi | Client Memory, đăng ký dọn dẹp `onLogout` | Atomic Selector: `useChatStore(s => s.conversations)` | [chat.store Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
+| 5 | [`workoutSessionControlStore.ts`](../src/stores/workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp | Client Memory, đăng ký dừng timer `onLogout` | Atomic Selector: `useWorkoutControl(s => s.status)` | [workoutSession Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
+| 6 | [`subscriptionStore.ts`](../src/stores/subscriptionStore.ts) | Kiểm tra quyền truy cập hội viên theo hợp đồng | Client Memory (Đang trong kế hoạch chuyển sang TanStack Query) | Kế hoạch refactor sang `useSubscriptionCheck` | [Cẩm Nang Refactor](../src/stores/README.md#chương-4-nhận-diện-anti-patterns-cẩm-nang-tái-cấu-trúc-refactoring-playbook) |
+| 7 | [`staffAttendanceStore.ts`](../src/stores/staffAttendanceStore.ts) | Chấm công nhanh của nhân viên ca trực tại quầy | Client Memory (Đang trong kế hoạch tách sang query hooks) | Kế hoạch refactor sang `useStaffAttendanceLogs` | [Cẩm Nang Refactor](../src/stores/README.md#chương-4-nhận-diện-anti-patterns-cẩm-nang-tái-cấu-trúc-refactoring-playbook) |
 
 ```typescript
 // Cú pháp tiêu thụ store chuẩn mực chống re-render diện rộng
