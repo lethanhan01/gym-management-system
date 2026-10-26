@@ -1,7 +1,7 @@
 import { type ReactNode, forwardRef, type HTMLAttributes } from 'react'
 import { Inbox } from 'lucide-react'
 import { Button } from '../actions/Button'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg'
 

@@ -38,6 +38,7 @@ export const queryKeys = {
   payments: {
     all: ['payments'] as const,
     history: (memberId?: string) => ['payments', 'history', memberId] as const,
+    accounts: (memberId?: string) => ['payments', 'accounts', memberId] as const,
   },
   feedback: {
     all: ['feedback'] as const,

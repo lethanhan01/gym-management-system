@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo } from 'react'
 import { AlertTriangle, RefreshCw, Home, ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
 import type { ErrorBoundaryProps, ErrorBoundaryState } from './error-boundary.types'
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -71,10 +73,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       const isDev = import.meta.env.DEV
 
       return (
-        <div
+        <Card
+          as="div"
           role="alert"
           aria-live="assertive"
-          className="flex min-h-[400px] w-full flex-col items-center justify-center rounded-2xl border border-status-danger-border bg-surface-card p-8 text-center shadow-glass"
+          className="flex min-h-[400px] w-full flex-col items-center justify-center border-status-danger-border p-8 text-center shadow-glass"
         >
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-danger-bg text-status-danger-fg">
             <AlertTriangle className="h-8 w-8" />
@@ -90,21 +93,25 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-2 text-sm font-medium text-fg-primary hover:bg-surface-card-hover transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2"
             >
               <RefreshCw className="h-4 w-4" /> Thử tải lại / Reload
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="primary"
+              size="sm"
               onClick={this.handleNavigateHome}
-              className="inline-flex items-center gap-2 rounded-xl bg-action-primary px-4 py-2 text-sm font-semibold text-action-primary-fg hover:bg-action-primary-hover transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2"
             >
               <Home className="h-4 w-4" /> Về trang chủ / Home
-            </button>
+            </Button>
           </div>
 
           {isDev && this.state.error && (
@@ -125,7 +132,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               )}
             </div>
           )}
-        </div>
+        </Card>
       )
     }
 

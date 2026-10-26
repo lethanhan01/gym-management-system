@@ -3,7 +3,7 @@ import {
   type TextareaHTMLAttributes,
   type ReactNode,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   textareaVariants,
   useTextareaContext,

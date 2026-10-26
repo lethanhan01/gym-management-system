@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { useRadioGroupContext } from './radio-group-utils'
 
 // ─── RadioCard (Compound Sub-component) ───────────────────────────────────────

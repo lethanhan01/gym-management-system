@@ -3,7 +3,7 @@ import {
   type InputHTMLAttributes,
 } from 'react'
 import { Search, X } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Button } from '../actions/Button'
 import { useFormField } from './form-field-context'
 import {

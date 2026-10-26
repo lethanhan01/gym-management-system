@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ToggleGroup as RadixToggleGroup } from 'radix-ui'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface SegmentedControlOption {
   value: string

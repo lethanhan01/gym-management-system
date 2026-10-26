@@ -1,11 +1,10 @@
 import {
   forwardRef,
   useState,
-  useEffect,
   type SyntheticEvent,
 } from 'react'
 import { ImageIcon } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Skeleton } from '../feedback/Skeleton'
 import {
   imageContainerVariants,
@@ -46,10 +45,12 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
     const [isLoaded, setIsLoaded] = useState(false)
     const [hasError, setHasError] = useState(false)
 
-    useEffect(() => {
+    const [prevSrc, setPrevSrc] = useState(src)
+    if (prevSrc !== src) {
+      setPrevSrc(src)
       setIsLoaded(false)
       setHasError(false)
-    }, [src])
+    }
 
     const handleLoad = (e: SyntheticEvent<HTMLImageElement>) => {
       setIsLoaded(true)

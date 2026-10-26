@@ -3,7 +3,7 @@ import {
   type ReactNode, forwardRef, Children, isValidElement,
 } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   type BaseButtonProps, type ButtonSize, getSpinnerClass,
   useButtonRuntimeProps, ButtonContext, useButtonContext,

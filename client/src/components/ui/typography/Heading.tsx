@@ -1,15 +1,14 @@
 import { forwardRef, type ElementType } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   headingVariants,
   defaultLevelSizeMap,
   type HeadingProps,
   type HeadingLevel,
-  type HeadingSize,
-  type HeadingVariantsProps,
 } from './heading-utils'
 
-export type { HeadingProps, HeadingLevel, HeadingSize, HeadingVariantsProps }
+export type { HeadingProps, HeadingLevel }
+export type { HeadingSize, HeadingVariantsProps } from './heading-utils'
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
   ({ level, as, size, tone, truncate, className, children, ...props }, ref) => {

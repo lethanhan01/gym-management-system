@@ -4,7 +4,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Eye, EyeOff, X } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   inputFieldVariants,
   useInputContext,

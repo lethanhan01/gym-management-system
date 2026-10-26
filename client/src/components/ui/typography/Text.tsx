@@ -1,14 +1,13 @@
 import { forwardRef, type ElementType } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   textVariants,
   clampMap,
   type TextProps,
-  type TextSemanticTag,
-  type TextVariantsProps,
 } from './text-utils'
 
-export type { TextProps, TextSemanticTag, TextVariantsProps }
+export type { TextProps }
+export type { TextSemanticTag, TextVariantsProps } from './text-utils'
 
 export const Text = forwardRef<HTMLElement, TextProps>(
   (

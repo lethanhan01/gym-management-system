@@ -106,6 +106,7 @@ export function ExerciseTargetFields({
         )}
         <FormField label={t('workout.planBuilder.fieldWeight')} className={fieldClassName} fullWidth>
           <Input
+            aria-label={t('workout.planBuilder.fieldWeight')}
             type="number"
             min={0}
             step={0.25}

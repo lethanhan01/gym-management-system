@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export type InputSize = 'sm' | 'md' | 'lg' | 'default'
 export type InputTone = 'neutral' | 'danger'

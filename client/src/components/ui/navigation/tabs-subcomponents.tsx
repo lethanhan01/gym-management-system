@@ -5,7 +5,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   LIST_VARIANT_CLASSES,
   SIZE_CLASSES,

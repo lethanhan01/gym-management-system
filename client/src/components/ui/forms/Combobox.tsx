@@ -1,4 +1,4 @@
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Select, type SelectOption, type SelectProps } from './Select'
 
 export type ComboboxOption = SelectOption

@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { tableVariants, type TableVariantsProps } from './table-utils'
 
 export type { TableVariantsProps }

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { X } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { Tone, Emphasis } from '@/lib/variants'
 import { toneClasses } from '@/lib/tone-styles'
 import {

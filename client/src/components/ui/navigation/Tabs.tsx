@@ -7,7 +7,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   TabsContext,
   type TabsContextValue,

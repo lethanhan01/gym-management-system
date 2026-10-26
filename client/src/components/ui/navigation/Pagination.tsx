@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../actions/Button'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface PaginationProps {
   page: number

@@ -1,7 +1,7 @@
 import { forwardRef, useRef, useEffect, type Ref, type ReactNode } from 'react'
 import { Check, ChevronDown, ChevronsUpDown, Search, X } from 'lucide-react'
 import { Select as RadixSelect, Popover as RadixPopover } from 'radix-ui'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   useSelectContext,
   selectTriggerVariants,

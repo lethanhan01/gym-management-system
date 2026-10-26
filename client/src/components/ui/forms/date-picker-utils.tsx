@@ -2,7 +2,7 @@ import { type ChangeEvent } from 'react'
 import { parse, isValid } from 'date-fns'
 import type { DropdownProps } from 'react-day-picker'
 import { Select } from './Select'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const DEFAULT_FROM_YEAR = 1900
 export const DEFAULT_FUTURE_YEARS = 20

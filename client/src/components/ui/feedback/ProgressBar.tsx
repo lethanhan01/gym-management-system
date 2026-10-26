@@ -1,5 +1,5 @@
 import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { Tone } from '@/lib/variants'
 import {
   progressBarTrackVariants,

@@ -1,5 +1,5 @@
 import { forwardRef, type ElementType } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   boxVariants,
   type BoxProps,

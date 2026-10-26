@@ -4,7 +4,7 @@ import { FilterDropdown } from './FilterDropdown'
 import { Chip, type ChipTone } from '../data-display/Chip'
 import { Button } from '../actions/Button'
 import { RotateCcw } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface FilterChipItem {
   id: string

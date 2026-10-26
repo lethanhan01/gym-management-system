@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Popover as RadixPopover } from 'radix-ui'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const Popover = RadixPopover.Root
 export const PopoverTrigger = RadixPopover.Trigger
@@ -9,7 +9,7 @@ export const PopoverPortal = RadixPopover.Portal
 export const PopoverClose = RadixPopover.Close
 
 export const PopoverContent = React.forwardRef<
-  React.ElementRef<typeof RadixPopover.Content>,
+  React.ComponentRef<typeof RadixPopover.Content>,
   React.ComponentPropsWithoutRef<typeof RadixPopover.Content> & {
     showArrow?: boolean
   }

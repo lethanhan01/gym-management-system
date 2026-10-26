@@ -3,7 +3,7 @@ import { AlertCircle, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../actions/Button'
 import { Card } from '../data-display/Card'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export function Page({ children, className }: Readonly<{ children: ReactNode; className?: string }>) {
   return <div className={cn('mx-auto w-full max-w-[1280px] space-y-6', className)}>{children}</div>

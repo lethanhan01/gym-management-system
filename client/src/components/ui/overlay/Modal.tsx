@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { type ReactNode, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../actions/Button'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 
@@ -76,6 +76,7 @@ export function Modal({
   if (!open) return null
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <dialog
       open
       aria-modal="true"

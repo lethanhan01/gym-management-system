@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import { Badge } from '../data-display/Badge'
 import { Skeleton } from '../feedback/Skeleton'
 import { Alert } from '../feedback/Alert'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface TimeSlot {
   slotIndex?: number

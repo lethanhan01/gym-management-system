@@ -63,6 +63,7 @@ describe('query-keys.ts — Centralized TanStack Query Key Factory', () => {
   it('produces correct query key tuples for payments', () => {
     expect(queryKeys.payments.all).toEqual(['payments'])
     expect(queryKeys.payments.history('m-1')).toEqual(['payments', 'history', 'm-1'])
+    expect(queryKeys.payments.accounts('m-1')).toEqual(['payments', 'accounts', 'm-1'])
   })
 
   it('produces correct query key tuples for feedback, facilities, and equipment', () => {

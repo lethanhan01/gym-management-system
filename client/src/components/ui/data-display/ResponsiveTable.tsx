@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, Ta
 import { Pagination, type PaginationProps } from '../navigation/Pagination'
 import { PageEmptyState, PageErrorState, PageSkeleton } from '../layout/PageUI'
 import { Card } from './Card'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface ColumnDef<T> {
   key: string

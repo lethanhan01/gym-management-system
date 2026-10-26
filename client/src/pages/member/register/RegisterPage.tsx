@@ -6,6 +6,7 @@ import { DatePickerInput, Form, Label } from '@/components/ui/forms'
 import { Box, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { authService } from '@/services/auth.service'
+import { toDateInput } from '@/utils/date'
 import {
   AuthShell,
   BtnPrimary,
@@ -130,7 +131,7 @@ export default function RegisterPage() {
             value={dob}
             onChange={setDob}
             aria-label={t('register.dob')}
-            max={new Date().toISOString().split('T')[0]}
+            max={toDateInput(new Date())}
             fromYear={1920}
             toYear={new Date().getFullYear()}
             defaultMonth={new Date(2000, 0, 1)}

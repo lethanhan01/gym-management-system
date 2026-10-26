@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import DOMPurify from 'dompurify'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface SanitizedHTMLProps extends React.HTMLAttributes<HTMLDivElement> {
   html: string

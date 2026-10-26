@@ -2,7 +2,7 @@ import { useRef, type KeyboardEvent } from 'react'
 import { Sun, Moon, Monitor } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTheme, type Theme } from '@/stores/themeStore'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface ThemeSegmentedControlProps {
   className?: string

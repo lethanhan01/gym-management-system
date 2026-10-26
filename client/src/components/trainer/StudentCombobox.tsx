@@ -29,6 +29,7 @@ export function StudentCombobox({
   )
   return (
     <Select
+      aria-label={t('students.selectStudent')}
       value={value}
       onValueChange={onChange}
       disabled={disabled}

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { ChevronRight, MoreHorizontal } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const Breadcrumb = React.forwardRef<
   HTMLElement,

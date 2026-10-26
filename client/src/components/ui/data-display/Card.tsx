@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Link } from 'react-router-dom'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { Tone } from '@/lib/variants'
 import {
   cardVariants,

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import axios from 'axios'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Lock, Mail } from 'lucide-react'
@@ -11,7 +10,7 @@ import {
   classifySubscriptionCheckError,
   useSubscriptionStore,
 } from '@/stores/subscriptionStore'
-import { getApiError, isNetworkError } from '@/lib/api-error'
+import { getApiError, isApiUnauthorized, isNetworkError } from '@/lib/api-error'
 import { Form } from '@/components/ui/forms'
 import { LineIcon } from '@/components/ui/typography'
 import { AuthShell, BtnPrimary, TextLink, MutedLink, Field, PasswordField, ErrorMsg } from './_authui'
@@ -70,7 +69,7 @@ export default function LoginPage() {
         navigate('/member/subscription/setup', { replace: true })
       }
     } catch (subscriptionError) {
-      if (axios.isAxiosError(subscriptionError) && subscriptionError.response?.status === 401) {
+      if (isApiUnauthorized(subscriptionError)) {
         clearAuth()
         clearSubscription()
         setError(t('login.invalidCredentials'))

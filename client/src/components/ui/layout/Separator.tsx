@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Separator as RadixSeparator } from 'radix-ui'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface SeparatorProps
   extends React.ComponentPropsWithoutRef<typeof RadixSeparator.Root> {
@@ -8,7 +8,7 @@ export interface SeparatorProps
 }
 
 export const Separator = React.forwardRef<
-  React.ElementRef<typeof RadixSeparator.Root>,
+  React.ComponentRef<typeof RadixSeparator.Root>,
   SeparatorProps
 >(
   (

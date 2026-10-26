@@ -1,6 +1,6 @@
 import { forwardRef, isValidElement } from 'react'
 import { X, type LucideIcon } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { toneClasses } from '@/lib/tone-styles'
 import { Icon } from '../typography/Icon'
 import { Button } from '../actions/Button'

@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { Minus, Plus } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Button } from '../actions/Button'
 import { type InputSize, getInputClasses } from './input-utils'
 import {
@@ -99,7 +99,7 @@ export const NumberField = forwardRef<HTMLInputElement, { className?: string }>(
         min={ctx?.min}
         max={ctx?.max}
         step={ctx?.step}
-        value={ctx?.value}
+        value={ctx?.value ?? ''}
         disabled={ctx?.disabled}
         readOnly
         className={inputClasses}

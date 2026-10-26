@@ -1,71 +1,33 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { AlertCircle, ShoppingBag } from 'lucide-react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import subscriptionService, { type Subscription } from '@/services/subscription.service'
-import packageService, { type Package } from '@/services/package.service'
-import paymentService, { type Payment } from '@/services/payment.service'
+import packageService from '@/services/package.service'
+import paymentService from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
 import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { Button } from '@/components/ui/actions'
-import { Card } from '@/components/ui/data-display'
 import { Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
 import { parsePackageBenefits } from '@/utils/package'
 import { isSubscriptionActive } from '@/utils/subscription'
 import { toast } from '@/lib/toast'
+import { queryKeys } from '@/lib/query-keys'
 import { AvailablePackagesModal } from './AvailablePackagesModal'
 import { ActiveSubscriptionDetails } from './ActiveSubscriptionDetails'
-
-interface SubscriptionEmptyStateProps {
-  error: string | null
-  onNavigateSetup: () => void
-  emptyStateText: string
-  actionText: string
-}
-
-function SubscriptionEmptyState({
-  error,
-  onNavigateSetup,
-  emptyStateText,
-  actionText,
-}: Readonly<SubscriptionEmptyStateProps>) {
-  if (error) {
-    return (
-      <Card variant="compact" className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-        <AlertCircle size={40} className="text-status-danger-fg" />
-        <Text size="sm" tone="muted">{error}</Text>
-        <Button onClick={onNavigateSetup} variant="primary">
-          {actionText}
-        </Button>
-      </Card>
-    )
-  }
-  return (
-    <Card variant="compact" className="flex flex-col items-center justify-center text-center py-16 gap-4">
-      <ShoppingBag size={48} className="text-fg-secondary" />
-      <Text size="sm" tone="muted">{emptyStateText}</Text>
-      <Button onClick={onNavigateSetup} variant="primary">
-        {actionText}
-      </Button>
-    </Card>
-  )
-}
+import { SubscriptionEmptyState } from './SubscriptionEmptyState'
 
 export default function CurrentPackagePage() {
   const { t } = useTranslation('member')
-  const [subscription, setSubscription] = useState<Subscription | null>(null)
-  const [pkg, setPkg] = useState<Package | null>(null)
-  const [payments, setPayments] = useState<Payment[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [cancelTarget, setCancelTarget] = useState<Subscription | null>(null)
   const [cancelling, setCancelling] = useState(false)
   const [pkgModalOpen, setPkgModalOpen] = useState(false)
 
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
   const user = useAuthStore((state) => state.user)
   const clearAuth = useAuthStore((state) => state.clearAuth)
   const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
@@ -77,44 +39,52 @@ export default function CurrentPackagePage() {
     }
   }, [location.state?.justActivated, t])
 
-  useEffect(() => {
-    if (!user?.memberId) return
-    const memberId = user.memberId
+  const memberId = user?.memberId ?? undefined
 
-    void Promise.allSettled([
-      subscriptionService.getByMember(memberId),
-      paymentService.listByMember(memberId),
-    ])
-      .then(([subRes, payRes]) => {
-        if (subRes.status === 'fulfilled') {
-          const sorted = [...subRes.value].sort(
-            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          )
-          const active = sorted.find((s) => isSubscriptionActive(s))
-          const pending = sorted.find((s) => s.status === 'pending')
-          const current = active ?? pending
-          setSubscription(current ?? null)
-          setResolvedStatus(Boolean(active), memberId)
-          if (current?.packageId) {
-            packageService
-              .get(current.packageId)
-              .then(setPkg)
-              .catch(() => {})
-          }
-        } else {
-          const status = (subRes.reason as { response?: { status?: number } })?.response?.status
-          if (status === 401) {
-            clearAuth()
-            navigate('/login')
-          }
-          setError(t('subscription.current.errorLoad'))
-        }
-        if (payRes.status === 'fulfilled') {
-          setPayments(payRes.value.slice(0, 3))
-        }
-      })
-      .finally(() => setLoading(false))
-  }, [user?.memberId, navigate, clearAuth, setResolvedStatus, t])
+  const subscriptionsQuery = useQuery({
+    queryKey: queryKeys.subscription.member(memberId),
+    queryFn: () => (memberId ? subscriptionService.getByMember(memberId) : Promise.resolve([])),
+    enabled: Boolean(memberId),
+  })
+
+  const paymentsQuery = useQuery({
+    queryKey: queryKeys.payments.history(memberId),
+    queryFn: () => (memberId ? paymentService.listByMember(memberId) : Promise.resolve([])),
+    enabled: Boolean(memberId),
+  })
+
+  const sortedSubs = useMemo(() => {
+    if (!subscriptionsQuery.data) return []
+    return [...subscriptionsQuery.data].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
+  }, [subscriptionsQuery.data])
+
+  const activeSub = useMemo(() => sortedSubs.find((s) => isSubscriptionActive(s)), [sortedSubs])
+  const pendingSub = useMemo(() => sortedSubs.find((s) => s.status === 'pending'), [sortedSubs])
+  const subscription = activeSub ?? pendingSub ?? null
+
+  const packageQuery = useQuery({
+    queryKey: queryKeys.packages.detail(subscription?.packageId ?? ''),
+    queryFn: () => packageService.get(subscription!.packageId),
+    enabled: Boolean(subscription?.packageId),
+  })
+
+  useEffect(() => {
+    if (memberId) {
+      setResolvedStatus(Boolean(activeSub), memberId)
+    }
+  }, [activeSub, memberId, setResolvedStatus])
+
+  useEffect(() => {
+    if (subscriptionsQuery.isError) {
+      const err = subscriptionsQuery.error as { response?: { status?: number } }
+      if (err?.response?.status === 401) {
+        clearAuth()
+        navigate('/login')
+      }
+    }
+  }, [subscriptionsQuery.isError, subscriptionsQuery.error, clearAuth, navigate])
 
   async function handleCancel() {
     if (!cancelTarget || !user?.memberId) return
@@ -123,6 +93,9 @@ export default function CurrentPackagePage() {
       await subscriptionService.cancel(cancelTarget.subscriptionId)
       setCancelTarget(null)
       setResolvedStatus(false, user.memberId)
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.subscription.member(user.memberId),
+      })
       toast.success(t('subscription.current.toastCancelled'))
       navigate('/member/subscription/setup', { replace: true })
     } catch (err) {
@@ -137,6 +110,11 @@ export default function CurrentPackagePage() {
       setCancelling(false)
     }
   }
+
+  const pkg = packageQuery.data ?? null
+  const payments = (paymentsQuery.data ?? []).slice(0, 3)
+  const loading = (subscriptionsQuery.isLoading || paymentsQuery.isLoading) && !subscriptionsQuery.data
+  const error = subscriptionsQuery.isError ? t('subscription.current.errorLoad') : null
 
   const daysLeft = subscription?.daysLeft ?? 0
   const spanDays = subscription
@@ -190,7 +168,7 @@ export default function CurrentPackagePage() {
       {/* Cancel dialog */}
       {cancelTarget && (
         <ConfirmDialog
-          open={!!cancelTarget}
+          open={Boolean(cancelTarget)}
           title={t('subscription.current.cancelDialog.title')}
           variant="danger"
           loading={cancelling}

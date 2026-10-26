@@ -7,7 +7,7 @@ import {
   type FormHTMLAttributes,
   type KeyboardEvent,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface FormProps extends FormHTMLAttributes<HTMLFormElement> {
   /**

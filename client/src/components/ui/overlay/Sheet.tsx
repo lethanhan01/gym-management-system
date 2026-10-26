@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Dialog as RadixDialog } from 'radix-ui'
 import { X } from 'lucide-react'
 import { Button } from '../actions/Button'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const Sheet = RadixDialog.Root
 export const SheetTrigger = RadixDialog.Trigger
@@ -10,7 +10,7 @@ export const SheetClose = RadixDialog.Close
 export const SheetPortal = RadixDialog.Portal
 
 export const SheetOverlay = React.forwardRef<
-  React.ElementRef<typeof RadixDialog.Overlay>,
+  React.ComponentRef<typeof RadixDialog.Overlay>,
   React.ComponentPropsWithoutRef<typeof RadixDialog.Overlay>
 >(({ className, ...props }, ref) => (
   <RadixDialog.Overlay
@@ -43,7 +43,7 @@ export interface SheetContentProps
 }
 
 export const SheetContent = React.forwardRef<
-  React.ElementRef<typeof RadixDialog.Content>,
+  React.ComponentRef<typeof RadixDialog.Content>,
   SheetContentProps
 >(
   (
@@ -116,7 +116,7 @@ export const SheetFooter = ({
 SheetFooter.displayName = 'SheetFooter'
 
 export const SheetTitle = React.forwardRef<
-  React.ElementRef<typeof RadixDialog.Title>,
+  React.ComponentRef<typeof RadixDialog.Title>,
   React.ComponentPropsWithoutRef<typeof RadixDialog.Title>
 >(({ className, ...props }, ref) => (
   <RadixDialog.Title
@@ -128,7 +128,7 @@ export const SheetTitle = React.forwardRef<
 SheetTitle.displayName = RadixDialog.Title.displayName
 
 export const SheetDescription = React.forwardRef<
-  React.ElementRef<typeof RadixDialog.Description>,
+  React.ComponentRef<typeof RadixDialog.Description>,
   React.ComponentPropsWithoutRef<typeof RadixDialog.Description>
 >(({ className, ...props }, ref) => (
   <RadixDialog.Description

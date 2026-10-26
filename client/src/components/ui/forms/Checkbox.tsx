@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { useFormField } from './form-field-context'
 import {
   type CheckboxSize,

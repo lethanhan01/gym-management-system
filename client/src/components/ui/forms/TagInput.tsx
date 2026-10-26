@@ -3,7 +3,7 @@ import {
   type KeyboardEvent, type ReactNode,
 } from 'react'
 import { Chip, type ChipTone } from '../data-display/Chip'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { useFormField } from './form-field-context'
 import {
   type TagInputSize, tagInputWrapperVariants,

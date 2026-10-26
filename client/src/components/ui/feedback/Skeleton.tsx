@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   className?: string

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { toneClasses } from '@/lib/tone-styles'
 import type { Tone, Emphasis, Size } from '@/lib/variants'
 

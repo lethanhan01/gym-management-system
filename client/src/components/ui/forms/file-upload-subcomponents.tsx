@@ -1,6 +1,6 @@
 import { type DragEvent, type ReactNode } from 'react'
 import { UploadCloud, X, Image as ImageIcon, CheckCircle2 } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Button } from '../actions/Button'
 import { ProgressBar } from '../feedback/ProgressBar'
 import {

@@ -4,7 +4,7 @@ import {
   type ReactNode,
   type KeyboardEvent,
 } from 'react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { Tone, Emphasis, Size } from '@/lib/variants'
 import { getStatusTone, getStatusLabel, type StatusDomain } from '@/utils/status'
 import {

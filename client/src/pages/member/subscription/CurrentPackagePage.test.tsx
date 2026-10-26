@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { createTestQueryClient } from '@/test/query-test-utils'
 import CurrentPackagePage from './CurrentPackagePage'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
@@ -49,23 +51,29 @@ const toastMock = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }))
 vi.mock('@/lib/toast', () => ({ toast: toastMock }))
 
 function renderCurrentPackageWithActivatedState() {
+  const queryClient = createTestQueryClient()
   return render(
-    <MemoryRouter initialEntries={[{ pathname: '/member/subscription/current', state: { justActivated: true } }]}>
-      <Routes>
-        <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[{ pathname: '/member/subscription/current', state: { justActivated: true } }]}>
+        <Routes>
+          <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>
   )
 }
 
 function renderCurrentPackage() {
+  const queryClient = createTestQueryClient()
   return render(
-    <MemoryRouter initialEntries={['/member/subscription/current']}>
-      <Routes>
-        <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
-        <Route path="/member/subscription/setup" element={<div>Subscription setup</div>} />
-      </Routes>
-    </MemoryRouter>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={['/member/subscription/current']}>
+        <Routes>
+          <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
+          <Route path="/member/subscription/setup" element={<div>Subscription setup</div>} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>
   )
 }
 

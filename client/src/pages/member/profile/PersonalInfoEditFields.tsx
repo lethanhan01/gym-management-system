@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { DatePickerInput, FormField, Input } from '@/components/ui/forms'
 import { Box } from '@/components/ui/layout'
+import { toDateInput } from '@/utils/date'
 
 export interface PersonalInfoEditFieldsProps {
   editFullName: string
@@ -22,7 +23,7 @@ export function PersonalInfoEditFields({
   setEditDateOfBirth,
   editAddress,
   setEditAddress,
-}: PersonalInfoEditFieldsProps) {
+}: Readonly<PersonalInfoEditFieldsProps>) {
   const { t } = useTranslation('member')
 
   return (
@@ -30,6 +31,7 @@ export function PersonalInfoEditFields({
       <Box className="border-b border-border-default py-3">
         <FormField label={t('profile.fieldName')} required>
           <Input
+            aria-label={t('profile.fieldName')}
             type="text"
             value={editFullName}
             onChange={(e) => setEditFullName(e.target.value)}
@@ -42,6 +44,7 @@ export function PersonalInfoEditFields({
       <Box className="border-b border-border-default py-3">
         <FormField label={t('profile.fieldPhone')}>
           <Input
+            aria-label={t('profile.fieldPhone')}
             type="tel"
             value={editPhone}
             onChange={(e) => setEditPhone(e.target.value)}
@@ -54,8 +57,9 @@ export function PersonalInfoEditFields({
       <Box className="border-b border-border-default py-3">
         <FormField label={t('profile.fieldBirthday')}>
           <DatePickerInput
+            aria-label={t('profile.fieldBirthday')}
             value={editDateOfBirth}
-            max={new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })}
+            max={toDateInput(new Date())}
             onChange={(value) => setEditDateOfBirth(value)}
             className="mt-1"
           />
@@ -65,6 +69,7 @@ export function PersonalInfoEditFields({
       <Box className="border-b border-border-default py-3">
         <FormField label={t('profile.fieldAddress')}>
           <Input
+            aria-label={t('profile.fieldAddress')}
             type="text"
             value={editAddress}
             onChange={(e) => setEditAddress(e.target.value)}

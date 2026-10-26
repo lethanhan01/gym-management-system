@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { DayPicker } from 'react-day-picker'
 import { Popover } from 'radix-ui'
 import { Calendar } from 'lucide-react'
 import { format, parse, isValid, isAfter, isBefore } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Input } from './Input'
 import { Button } from '../actions/Button'
 import {
@@ -69,12 +69,13 @@ export function DatePickerInput({
   const formattedSelected = validSelected ? format(validSelected, 'dd/MM/yyyy') : ''
 
   // Sync display text from external value when not actively typing
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState(value)
+  if (prevValue !== value) {
+    setPrevValue(value)
     if (!focused) {
       setInputText(formattedSelected)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value])
+  }
 
   function handleSelect(date: Date | undefined) {
     if (!date) return

@@ -1,7 +1,7 @@
 import { Sun, Moon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '@/stores/themeStore'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface ThemeToggleProps {
   className?: string

@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { Tone, Size } from '@/lib/variants'
 
 export type ModernButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'link' | 'plain'

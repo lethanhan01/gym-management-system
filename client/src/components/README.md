@@ -140,71 +140,23 @@ Nhằm loại bỏ tính mơ hồ khi phát triển giao diện, bảng quy chu�
 ```
 client/src/components/
 ├── ui/                     # 100% Design System Primitives (Radix Headless + CVA)
-│   ├── Button.tsx          # Button, ButtonLink, ButtonAnchor, ButtonContent
-│   ├── SubmitButton.tsx    # Nút submit tự động tích hợp loading & disabled states
-│   ├── BackButton.tsx      # Nút quay lại trang trước tích hợp i18n
-│   ├── Input.tsx           # Text input chuẩn token
-│   ├── NumberInput.tsx     # Number input tiền tệ / số học
-│   ├── OtpInput.tsx        # Ô nhập mã OTP 6 số
-│   ├── Textarea.tsx        # Textarea tự co giãn
-│   ├── Form.tsx            # Form wrapper noValidate
-│   ├── FormField.tsx       # FormField tự liên kết label, aria-describedby, error
-│   ├── Select.tsx          # Radix Custom Accessible Select
-│   ├── Combobox.tsx        # Combobox tìm kiếm gõ lọc danh sách
-│   ├── Checkbox.tsx        # Accessible checkbox
-│   ├── Switch.tsx          # Accessible toggle switch
-│   ├── RadioGroup.tsx      # RadioGroup & RadioCard
-│   ├── DatePickerInput.tsx # Popover lịch chọn ngày chuẩn ISO
-│   ├── DateTimePickerInput.tsx # Chọn ngày & giờ
-│   ├── TimeSlotPicker.tsx  # Bộ chọn khung ca tập slot-based
-│   ├── FileUpload.tsx      # Tải file / ảnh kéo thả
-│   ├── SearchInput.tsx     # Ô tìm kiếm tích hợp debounce & clear icon
-│   ├── SearchToolbar.tsx   # Thanh công cụ tìm kiếm kèm slot filter & actions
-│   ├── FilterBar.tsx       # Thanh lọc trạng thái đa chip
-│   ├── FilterDropdown.tsx  # Dropdown lọc nhiều tiêu chí
-│   ├── Modal.tsx           # Radix Dialog (Modal & ModalFooter)
-│   ├── ConfirmDialog.tsx   # Hộp thoại xác nhận thao tác nguy hiểm
-│   ├── Sheet.tsx           # Drawer trượt từ cạnh màn hình (Radix Sheet)
-│   ├── DropdownMenu.tsx    # Menu ngữ cảnh (Radix DropdownMenu)
-│   ├── Popover.tsx         # Popup thả nổi (Radix Popover)
-│   ├── Tooltip.tsx         # Gợi ý ngữ cảnh khi hover (Radix Tooltip)
-│   ├── Card.tsx            # Card Container, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardFooter, CardRibbon, CardSkeleton
-│   ├── StatCard.tsx        # Thẻ KPI thống kê Dashboard
-│   ├── Table.tsx           # Semantic Table, TableContainer, TableHeader, TableRow, TableCell...
-│   ├── ResponsiveTable.tsx # Bảng dữ liệu tự động chuyển thẻ Card trên mobile
-│   ├── VirtualDataTable.tsx# [HEAVY PRIMITIVE] Bảng ảo hóa DOM cho danh sách cực lớn
-│   ├── PageUI.tsx          # Page, PageHeader, PageSkeleton, PageErrorState, PageEmptyState
-│   ├── Accordion.tsx       # Accordion, AccordionItem, AccordionTrigger, AccordionContent, AccordionGroup
-│   ├── Tabs.tsx            # Tabs, TabsList, TabsTrigger, TabsContent, TabsBar
-│   ├── SegmentedControl.tsx# Thanh chọn phân đoạn
-│   ├── Stepper.tsx         # Thanh tiến trình bước (Wizard stepper)
-│   ├── LanguageSwitcher.tsx# Bộ chuyển ngôn ngữ giao diện (VI/JA)
-│   ├── ThemeToggle.tsx     # Nút chuyển đổi Dark/Light theme dạng toggle
-│   ├── ThemeSegmentedControl.tsx # Điều khiển Dark/Light/System theme dạng radio group
-│   ├── Separator.tsx       # Đường phân cách ngữ nghĩa (Radix Separator + label)
-│   ├── ProgressBar.tsx     # Thanh tiến trình định lượng có label & animation
-│   ├── Skeleton.tsx        # Skeleton, SkeletonText, SkeletonCircle
-│   ├── EmptyState.tsx      # Khối trống dữ liệu trong container/card
-│   ├── Alert.tsx           # Hộp thông báo cảnh báo inline
-│   ├── StatusBadge.tsx     # Nhãn trạng thái hệ thống
-│   ├── Badge.tsx           # Nhãn phân loại tag/chip
-│   ├── Chip.tsx            # Thẻ chip lọc có thể xóa
-│   ├── TagInput.tsx        # Ô nhập thẻ tag tương tác
-│   ├── Avatar.tsx          # Ảnh đại diện cá nhân & AvatarGroup
-│   ├── Icon.tsx            # Wrapper biểu tượng chuẩn a11y & token
-│   ├── LineIcon.tsx        # Biểu tượng LINE Messenger chuẩn LIFF
-│   ├── SanitizedHTML.tsx   # [HEAVY PRIMITIVE] Render HTML an toàn qua DOMPurify
-│   └── index.ts            # Canonical Export Barrel (Điểm nhập chuẩn hóa duy nhất)
+│   ├── actions/            # Button, SubmitButton, BackButton, button-utils
+│   ├── data-display/       # Card, Table, ResponsiveTable, VirtualDataTable, Badge, StatusBadge, Avatar, Accordion, Image, DescriptionList, Chip, StatCard
+│   ├── feedback/           # Alert, EmptyState, ProgressBar, Skeleton
+│   ├── forms/              # Input, Form, FormField, Select, Combobox, Checkbox, Switch, RadioGroup, DatePickerInput, DateTimePickerInput, TimeSlotPicker, FileUpload, SearchInput, SearchToolbar, FilterBar, FilterDropdown, Label, NumberInput, OtpInput, TagInput, Textarea
+│   ├── layout/             # Box, Container, Flex, Grid, PageUI, Separator
+│   ├── navigation/         # Tabs, SegmentedControl, Breadcrumb, Stepper, ThemeToggle, ThemeSegmentedControl, Pagination
+│   ├── overlay/            # Modal, ConfirmDialog, Sheet, DropdownMenu, Popover, Tooltip
+│   └── typography/         # Text, Heading, Icon, LineIcon, SanitizedHTML, LanguageSwitcher
 ├── shared/                 # Multi-domain Composites & Application Shells
-│   ├── Sidebar.tsx         # Shell thanh điều hướng cạnh bên màn hình lớn
-│   ├── Topbar.tsx          # Shell thanh tiêu đề đỉnh ứng dụng
-│   ├── BottomNav.tsx       # Shell thanh điều hướng đáy ứng dụng trên di động/LIFF
-│   ├── ProtectedRoute.tsx  # Component bọc bảo vệ Route theo quyền & trạng thái đăng nhập
-│   ├── NotificationUI.tsx  # Hệ thống UI hiển thị thông báo (Toast, Panel, Alert)
-│   ├── NotificationBell.tsx# Chuông thông báo Realtime tích hợp WebSocket
-│   ├── Spinner.tsx         # PageLoader, ComponentLoader
-│   ├── SubscriptionRequired.tsx # Khóa màn hình khi chưa có gói tập hợp lệ
-│   └── ErrorBoundary.tsx   # Bắt lỗi sập React runtime
+│   ├── bottom-nav/         # BottomNav.tsx, bottom-nav-item.tsx, bottom-nav.config.ts, bottom-nav.types.ts
+│   ├── error-boundary/     # ErrorBoundary.tsx
+│   ├── notification/       # NotificationBell.tsx, NotificationBellPanel.tsx, NotificationUI.tsx, notification-api.ts, notification-routing.ts, notification-toast.ts
+│   ├── protected-route/    # ProtectedRoute.tsx
+│   ├── sidebar/            # Sidebar.tsx, SidebarNav.tsx, SidebarItem.tsx, SidebarSection.tsx, sidebar.config.ts, sidebar.types.ts
+│   ├── spinner/            # Spinner.tsx (PageLoader, ComponentLoader)
+│   ├── subscription-required/ # SubscriptionRequired.tsx
+│   └── topbar/             # Topbar.tsx, TopbarAvatarDropdown.tsx, topbar.types.ts
 └── README.md               # Tài liệu chuẩn hóa kiến trúc này
 ```
 
@@ -505,9 +457,9 @@ graph TD
 
 | Giai Đoạn | Component Mục Tiêu | Vị Trí File | Component Nội Bộ Cần Tái Sử Dụng | Mục Tiêu & Lợi Ích Đo Lường Được |
 | :---: | :--- | :--- | :--- | :--- |
-| **P0** | **`Topbar`** | [`shared/topbar/Topbar.tsx`](shared/topbar/Topbar.tsx) | [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Button`](ui/actions/Button.tsx) | Xóa bỏ `mousedown` listener thủ công, loại bỏ raw `<button>`, chuẩn hóa APG focus. |
-| **P0** | **`Sidebar`** | [`shared/sidebar/Sidebar.tsx`](shared/sidebar/Sidebar.tsx) | [`Badge`](ui/data-display/Badge.tsx), [`Accordion`](ui/data-display/Accordion.tsx) | Giảm từ 461 dòng xuống < 250 dòng (`SEM-ARCH-001`), loại bỏ hardcoded badge classes. |
-| **P0** | **`NotificationBell`** | [`shared/notification/NotificationBell.tsx`](shared/notification/NotificationBell.tsx) | [`Popover`](ui/overlay/Popover.tsx), [`Button`](ui/actions/Button.tsx), [`Badge`](ui/data-display/Badge.tsx) | Xóa bỏ `useEffect` direct fetch (`SEM-STATE-001`), giảm từ 416 dòng xuống < 200 dòng. |
+| **P0** | **`Topbar`** | [`shared/topbar/Topbar.tsx`](shared/topbar/Topbar.tsx) | [`DropdownMenu`](ui/overlay/DropdownMenu.tsx), [`Avatar`](ui/data-display/Avatar.tsx), [`Button`](ui/actions/Button.tsx) | **Đã hoàn thành:** Tách `TopbarAvatarDropdown.tsx`, chuẩn hóa Radix DropdownMenu, file chỉ còn 47 dòng. |
+| **P0** | **`Sidebar`** | [`shared/sidebar/Sidebar.tsx`](shared/sidebar/Sidebar.tsx) | [`Badge`](ui/data-display/Badge.tsx), [`Accordion`](ui/data-display/Accordion.tsx) | **Đã hoàn thành:** Phân tách `SidebarNav`, `SidebarItem`, `SidebarSection`, file chỉ còn 130 dòng. |
+| **P0** | **`NotificationBell`** | [`shared/notification/NotificationBell.tsx`](shared/notification/NotificationBell.tsx) | [`Popover`](ui/overlay/Popover.tsx), [`Button`](ui/actions/Button.tsx), [`Badge`](ui/data-display/Badge.tsx) | **Đã hoàn thành:** Chuyển đổi sang `Popover` Radix và custom hook `useNotifications` (TanStack Query v5 polling 20s), xóa bỏ `mousedown` listener thủ công, file chỉ còn 108 dòng. |
 | **P1** | **`ResponsiveTable`** | [`ui/ResponsiveTable.tsx`](ui/data-display/ResponsiveTable.tsx) | [`Table`](ui/data-display/Table.tsx), [`Card`](ui/data-display/Card.tsx), [`Skeleton`](ui/feedback/Skeleton.tsx) | Thống nhất padding, border tokens giữa Desktop và Mobile card view. |
 | **P1** | **`ConfirmDialog`** | [`ui/ConfirmDialog.tsx`](ui/overlay/ConfirmDialog.tsx) | [`Modal`](ui/overlay/Modal.tsx), [`Button`](ui/actions/Button.tsx) | Loại bỏ trùng lặp Radix Dialog logic, hỗ trợ đầy đủ variant danger/warning. |
 | **P1** | **`SearchToolbar`** | [`ui/SearchToolbar.tsx`](ui/forms/SearchToolbar.tsx) | [`SearchInput`](ui/forms/SearchInput.tsx), [`Button`](ui/actions/Button.tsx), [`FilterDropdown`](ui/forms/FilterDropdown.tsx) | Đồng bộ debounce 300ms, chống lag Main Thread (INP tối ưu). |

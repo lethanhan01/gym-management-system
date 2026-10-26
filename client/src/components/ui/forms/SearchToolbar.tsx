@@ -1,6 +1,6 @@
 import { forwardRef, type ReactNode } from 'react'
 import { SearchInput } from './SearchInput'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import type { InputSize } from './Input'
 
 export type SearchToolbarVariant = 'card' | 'compact' | 'plain'

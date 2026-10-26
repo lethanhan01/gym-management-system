@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { Button, ButtonLink, type ButtonSize, type ButtonVariant } from './Button'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface BackButtonProps {
   to?: string

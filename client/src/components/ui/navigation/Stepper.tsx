@@ -1,6 +1,6 @@
 import { Fragment, forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export interface StepItem {
   id?: string | number

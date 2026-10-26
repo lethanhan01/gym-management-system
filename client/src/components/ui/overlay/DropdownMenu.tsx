@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { DropdownMenu as RadixDropdownMenu } from 'radix-ui'
 import { Check, ChevronRight, Circle } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const DropdownMenu = RadixDropdownMenu.Root
 export const DropdownMenuTrigger = RadixDropdownMenu.Trigger

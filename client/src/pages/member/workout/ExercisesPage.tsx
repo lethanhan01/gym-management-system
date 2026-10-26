@@ -2,12 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Dumbbell } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
-import { DescriptionList, Image } from '@/components/ui/data-display'
+import { ButtonLink } from '@/components/ui/actions'
 import { SearchToolbar } from '@/components/ui/forms'
-import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
-import { Modal } from '@/components/ui/overlay'
-import { Text } from '@/components/ui/typography'
+import { Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import workoutService, {
   type Exercise,
   type ExerciseBodyPart,
@@ -17,6 +14,7 @@ import workoutService, {
 import { getApiError } from '@/lib/api-error'
 import { ExerciseCard, ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { filterExercises } from '@/components/workout/exercise-data'
+import { ExerciseDetailModal } from './ExerciseDetailModal'
 
 export default function MemberExercisesPage() {
   const { t } = useTranslation('member')
@@ -148,18 +146,17 @@ export default function MemberExercisesPage() {
         title={t('workout.exercises.pageTitle')}
         description={t('workout.exercises.description')}
         actions={
-          <Button
+          <ButtonLink
+            to="/member/workout/builder"
             variant="primary"
-            onClick={() => navigate('/member/workout/builder')}
             leftIcon={<Dumbbell size={15} />}
           >
             {t('workout.exercises.buttonOpenBuilder')}
-          </Button>
+          </ButtonLink>
         }
       />
 
       <main className="space-y-6">
-        {/* Search + filter */}
         <SearchToolbar
           value={search}
           onChange={setSearch}
@@ -194,92 +191,14 @@ export default function MemberExercisesPage() {
         {renderExerciseContent()}
       </main>
 
-      {/* Detail modal */}
-      {detail ? (
-        <Modal
-          open={Boolean(detail)}
-          onClose={() => setDetail(null)}
-          title={detail.name}
-          size="lg"
-          footer={
-            <>
-              <Button
-                variant="secondary"
-                onClick={() => setDetail(null)}
-              >
-                {t('workout.exercises.buttonClose')}
-              </Button>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  setDetail(null)
-                  navigate('/member/workout/builder')
-                }}
-                leftIcon={<Dumbbell size={14} />}
-              >
-                {t('workout.exercises.buttonAddToBuilder')}
-              </Button>
-            </>
-          }
-        >
-          {detail.gifUrl || detail.imageUrl ? (
-            <Image
-              src={detail.gifUrl || detail.imageUrl}
-              alt={t('workout.exercises.imageAlt', { name: detail.name })}
-              aspectRatio="16/9"
-              fit="contain"
-              radius="xl"
-              className="max-h-64 sm:max-h-80 p-2 sm:p-3"
-              containerClassName="mb-4 border border-border-subtle"
-            />
-          ) : null}
-
-          <Text as="p" variant="overline" tone="accent" className="mb-2">
-            {detail.targetMuscle?.name ?? '—'}
-          </Text>
-
-          {detail.description ? (
-            <Text as="p" variant="body" size="sm" tone="neutral" className="mb-4 leading-7">
-              {detail.description}
-            </Text>
-          ) : null}
-
-          {detail.instructions && detail.instructions.length > 0 ? (
-            <Box className="max-h-48 overflow-y-auto pr-2 mb-4">
-              <Text as="p" size="sm" weight="semibold" className="mb-2 text-fg-primary">
-                {t('workout.exercises.fieldInstructions', 'Instructions')}
-              </Text>
-              <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-fg-secondary">
-                {detail.instructions.map((step) => (
-                  <li key={step} className="pl-1">
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </Box>
-          ) : null}
-
-          <DescriptionList
-            layout="grid"
-            columns={2}
-            gap="md"
-            className="mt-2"
-            items={[
-              {
-                id: 'detail-body-part',
-                term: t('workout.exercises.fieldBodyPart', 'Body Part'),
-                details: detail.bodyPart?.name ?? '—',
-              },
-              {
-                id: 'detail-equipment',
-                term: t('workout.exercises.fieldEquipment', 'Equipment'),
-                details: detail.equipment?.name ?? t('workout.exercises.equipmentNone', 'None'),
-              },
-            ]}
-          />
-        </Modal>
-      ) : null}
+      <ExerciseDetailModal
+        exercise={detail}
+        onClose={() => setDetail(null)}
+        onAddToBuilder={() => {
+          setDetail(null)
+          navigate('/member/workout/builder')
+        }}
+      />
     </Page>
   )
 }
-

@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { User } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   avatarVariants,
   getInitials,

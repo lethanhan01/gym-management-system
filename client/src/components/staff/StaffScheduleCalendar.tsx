@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import {
@@ -8,6 +8,7 @@ import {
   type StaffScheduleShift,
 } from '@/utils/staff-schedule-calendar'
 import { cn } from '@/utils/cn'
+import { StaffScheduleDetailPanel } from './StaffScheduleDetailPanel'
 
 function isToday(year: number, month: number, day: number): boolean {
   const now = new Date()
@@ -42,7 +43,7 @@ function getDateCellTheme(selected: boolean, todayCell: boolean): string {
   return 'text-fg-muted hover:text-fg-primary'
 }
 
-type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
+export type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
   schedules: TSchedule[]
   targetYear: number
   targetMonth: number
@@ -82,7 +83,6 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
   const { t, i18n } = useTranslation('common')
   const locale = i18n.language === 'ja' ? 'ja-JP' : 'vi-VN'
 
-  // 2024-01-01 is a Monday — generates Mon–Sun day abbreviations for current locale
   const DOW_LABELS = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i))
   )
@@ -151,7 +151,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
             className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.prevMonth')}
           >
-            <ChevronLeft size={16} className="text-fg-muted" />
+            <ChevronLeft size={16} className="text-fg-muted" aria-hidden="true" />
           </Button>
           <span className="text-sm font-bold text-fg-primary">
             {monthLabel}
@@ -164,7 +164,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
             className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.nextMonth')}
           >
-            <ChevronRight size={16} className="text-fg-muted" />
+            <ChevronRight size={16} className="text-fg-muted" aria-hidden="true" />
           </Button>
         </div>
 
@@ -228,53 +228,19 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
         </div>
       </div>
 
-      <div className="rogym-card rogym-card--compact p-5">
-        {selectedDate === null ? (
-          <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-fg-dim">
-              <CalendarDays size={20} />
-            </div>
-            <p className="text-sm font-medium text-fg-primary">{emptySelectionTitle ?? t('calendar.emptySelectionTitle')}</p>
-            <p className="mt-1 text-xs text-fg-dim">{emptySelectionDescription ?? t('calendar.emptySelectionDescription')}</p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs text-fg-dim">{detailEyebrow}</p>
-                <p className="text-sm font-bold text-fg-primary">{formatSelectedDate(selectedDate)}</p>
-              </div>
-              {headerAction}
-            </div>
-
-            {selectedDaySchedules?.every((shift) => shift.entries.length === 0) ? (
-              <div className="rounded-xl border border-line-subtle bg-surface-sunken p-6 text-center">
-                <p className="text-sm text-fg-dim">{emptyDayMessage ?? t('calendar.emptyDayMessage')}</p>
-                {emptyDayAction && <div className="mt-3">{emptyDayAction}</div>}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {selectedDaySchedules?.map(({ shift, entries }) => (
-                  <div key={shift}>
-                    <p className="mb-1.5 text-xs font-bold uppercase text-fg-dim">
-                      {t(`shift.${shift}` as const)}
-                    </p>
-                    {entries.length === 0 ? (
-                      <p className="pl-2 text-xs italic text-fg-dim">{emptyShiftMessage ?? t('calendar.emptyShiftMessage')}</p>
-                    ) : (
-                      <div className="space-y-1">
-                        {entries.map((entry) => (
-                          <div key={entry.scheduleId}>{renderEntry(entry)}</div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <StaffScheduleDetailPanel
+        selectedDate={selectedDate}
+        detailEyebrow={detailEyebrow}
+        formatSelectedDate={formatSelectedDate}
+        headerAction={headerAction}
+        selectedDaySchedules={selectedDaySchedules}
+        renderEntry={renderEntry}
+        emptySelectionTitle={emptySelectionTitle}
+        emptySelectionDescription={emptySelectionDescription}
+        emptyDayMessage={emptyDayMessage}
+        emptyDayAction={emptyDayAction}
+        emptyShiftMessage={emptyShiftMessage}
+      />
     </div>
   )
 }

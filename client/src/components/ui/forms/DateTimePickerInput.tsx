@@ -5,7 +5,7 @@ import { Calendar, Clock3 } from 'lucide-react'
 import { format, parse, isValid } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import { Button } from '../actions/Button'
 import { Input } from './Input'
 import {

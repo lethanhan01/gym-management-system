@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Tooltip as RadixTooltip } from 'radix-ui'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 
 export const TooltipProvider = RadixTooltip.Provider
 export const TooltipRoot = RadixTooltip.Root

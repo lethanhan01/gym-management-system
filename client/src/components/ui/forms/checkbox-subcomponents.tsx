@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Check, Minus } from 'lucide-react'
-import { cn } from '@/utils'
+import { cn } from '@/utils/cn'
 import {
   checkboxBoxVariants,
   useCheckboxContext,
