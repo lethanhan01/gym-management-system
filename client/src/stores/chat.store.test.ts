@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import chatService from '@/services/chat.service'
 import { useAuthStore } from './authStore'
 import { useChatStore } from './chat.store'
-import type { ChatMessage, ConversationSummary, MessagesListResponse } from '@/@types/chat'
+import type { ChatMessage, ConversationSummary, MessagesListResponse } from '@/types/chat'
 
 // Mock chat.service
 vi.mock('@/services/chat.service', () => ({

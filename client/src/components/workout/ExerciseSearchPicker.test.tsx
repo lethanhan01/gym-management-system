@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, fireEvent, waitFor } from '@testing-library/react'
 import { renderWithQueryClient } from '@/test/query-test-utils'
 import { ExerciseSearchPicker } from './ExerciseSearchPicker'
-import workoutService, { type Exercise } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 
 vi.mock('@/services/workout.service', () => {
   return {

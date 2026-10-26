@@ -1,7 +1,20 @@
+/**
+ * ============================================================================
+ * CHAT & REAL-TIME MESSAGING TYPES
+ * ============================================================================
+ */
+
+// 1. ENUMS & UNION TYPES
 export type MessageDeliveryStatus = 'sending' | 'sent' | 'failed'
 export type ConversationStatus = 'active' | 'archived'
 export type MessageType = 'text' | 'image'
+export type MemberChatEligibility =
+  | 'NO_ACTIVE_SUBSCRIPTION'
+  | 'NO_PT_PACKAGE'
+  | 'PT_NOT_SELECTED'
+  | 'READY'
 
+// 2. DOMAIN MODELS & ENTITIES
 export interface ConversationParticipant {
   userId: string
   fullName: string
@@ -41,16 +54,7 @@ export interface ChatMessage {
   errorText?: string
 }
 
-export interface MessagesListResponse {
-  messages: ChatMessage[]
-  nextCursor: string | null
-  hasMore: boolean
-}
-
-export interface UploadAttachmentResponse {
-  message: ChatMessage
-}
-
+// 3. DTOS & WEBSOCKET PAYLOADS
 export interface WsTypingPayload {
   conversationId: string
   userId: string
@@ -78,4 +82,27 @@ export interface WsAckResponse<T = unknown> {
   data?: T
   error?: string
   message?: string
+}
+
+// 4. QUERY PARAMS & RESPONSES
+export interface MessagesListResponse {
+  messages: ChatMessage[]
+  nextCursor: string | null
+  hasMore: boolean
+}
+
+export interface UploadAttachmentResponse {
+  message: ChatMessage
+}
+
+export interface ActiveMemberConversationResult {
+  eligibility: MemberChatEligibility
+  conversation: ConversationSummary | null
+  primaryTrainer?: {
+    staffId: string
+    userId: string
+    fullName: string
+    avatarUrl: string | null
+    specialty?: string | null
+  } | null
 }

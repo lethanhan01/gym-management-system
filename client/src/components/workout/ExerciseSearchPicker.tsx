@@ -1,7 +1,7 @@
 import { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Dumbbell, Loader2 } from 'lucide-react'
-import type { Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 import { useExerciseMetadataQuery } from '@/hooks/queries/useExerciseMetadataQuery'
 import { Button } from '@/components/ui/actions'
 import { SearchToolbar } from '@/components/ui/forms'

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import i18n from '@/lib/i18n'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 import type { SessionTimerRuntime } from './sessionDraft'
 import { WorkoutFocusModal } from './WorkoutFocusModal'
 

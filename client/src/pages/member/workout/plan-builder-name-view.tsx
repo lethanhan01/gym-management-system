@@ -1,7 +1,7 @@
 import { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, BookOpen, Dumbbell } from 'lucide-react'
-import type { WorkoutPlan } from '@/services/workout.service'
+import type { WorkoutPlan } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui/forms'
 import { Box, HStack, Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'

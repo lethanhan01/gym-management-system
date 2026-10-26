@@ -5,7 +5,7 @@ import { Avatar, Badge, Card } from '@/components/ui/data-display'
 import { HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { localizeSpecialty, localizeTag } from '@/pages/member/feedback/feedback-i18n'
-import type { TrainerSummary } from '@/services/member.service'
+import type { TrainerSummary } from '@/types/member'
 
 export interface ChooseTrainerCardProps {
   trainer: TrainerSummary

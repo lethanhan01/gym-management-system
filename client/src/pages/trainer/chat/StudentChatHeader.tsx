@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Badge } from '@/components/ui/data-display'
 import { Tooltip } from '@/components/ui/overlay'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 
 interface StudentChatHeaderProps {
   conversation: ConversationSummary

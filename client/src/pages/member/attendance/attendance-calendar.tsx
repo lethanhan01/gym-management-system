@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react'
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react'
-import type { AttendanceLog } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Box, Grid, HStack, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'

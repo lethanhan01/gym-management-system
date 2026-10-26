@@ -4,7 +4,8 @@ import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { getApiError } from '@/lib/api-error'
 import { getScheduleMonthRange } from '@/utils/staff-schedule-calendar'
-import { staffService, type StaffProfile, type StaffSchedule } from '@/services/staff.service'
+import { staffService } from '@/services/staff.service'
+import type { StaffProfile, StaffSchedule } from '@/types/staff'
 
 export default function StaffSchedulePage() {
   const { t } = useTranslation('staff')

@@ -2,12 +2,7 @@ import { memo, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ImageIcon } from 'lucide-react'
-import type {
-  Exercise,
-  ExerciseBodyPart,
-  ExerciseMuscle,
-  ExerciseEquipment,
-} from '@/services/workout.service'
+import type { Exercise, ExerciseBodyPart, ExerciseMuscle, ExerciseEquipment } from '@/types/workout'
 import { Card, type CardAspectRatio, CardContent, CardDescription, CardMedia, CardTitle, DescriptionList } from '@/components/ui/data-display'
 import { FilterDropdown, type FilterDropdownSize, Label, Select, type SelectOption } from '@/components/ui/forms'
 import { Box, HStack, VStack } from '@/components/ui/layout'

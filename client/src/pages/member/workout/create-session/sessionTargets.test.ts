@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type {
-  WorkoutAssignmentSummary,
-  WorkoutPlanDay,
-} from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlanDay } from '@/types/workout'
 import {
   getSessionConfigKey,
   makeSessionDayConfig,

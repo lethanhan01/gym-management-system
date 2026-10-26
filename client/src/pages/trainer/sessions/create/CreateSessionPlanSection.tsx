@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Skeleton } from '@/components/ui/feedback'
 import { FormField, Select } from '@/components/ui/forms'
-import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 
 export type PlanDayOption = Pick<
   WorkoutPlanDay,

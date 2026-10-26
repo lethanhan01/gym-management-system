@@ -9,25 +9,9 @@ import type {
   WsMessagesSeenPayload,
   WsTypingPayload,
   WsUserStopTypingPayload,
-} from '@/@types/chat'
-
-export type MemberChatEligibility =
-  | 'NO_ACTIVE_SUBSCRIPTION'
-  | 'NO_PT_PACKAGE'
-  | 'PT_NOT_SELECTED'
-  | 'READY'
-
-export interface ActiveMemberConversationResult {
-  eligibility: MemberChatEligibility
-  conversation: ConversationSummary | null
-  primaryTrainer?: {
-    staffId: string
-    userId: string
-    fullName: string
-    avatarUrl: string | null
-    specialty?: string | null
-  } | null
-}
+  MemberChatEligibility,
+  ActiveMemberConversationResult,
+} from '@/types/chat'
 
 class ChatService {
   private socket: Socket | null = null

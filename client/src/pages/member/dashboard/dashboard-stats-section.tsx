@@ -5,7 +5,7 @@ import {
   Scale,
   Activity,
 } from 'lucide-react'
-import { type MemberProgress } from '@/services/member.service'
+import type { MemberProgress } from '@/types/member'
 import { StatCard } from '@/components/ui/data-display'
 import { Skeleton } from '@/components/ui/feedback'
 import { Box, Grid } from '@/components/ui/layout'

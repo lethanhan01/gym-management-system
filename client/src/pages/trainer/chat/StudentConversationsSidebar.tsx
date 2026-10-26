@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/data-display'
 import { EmptyState, Skeleton } from '@/components/ui/feedback'
 import { SearchInput } from '@/components/ui/forms'
 import { cn } from '@/utils/cn'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 import { TrainerConversationItem } from './TrainerConversationItem'
 
 const SKELETON_CHAT_KEYS = [

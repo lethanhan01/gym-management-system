@@ -4,8 +4,8 @@ import { Modal } from '@/components/ui/overlay'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { DatePickerInput, Form, FormField, Textarea } from '@/components/ui/forms'
 import { StudentCombobox } from '@/components/trainer/StudentCombobox'
-import type { TrainerStudentSummary } from '@/services/member.service'
-import type { WorkoutPlan } from '@/services/workout.service'
+import type { TrainerStudentSummary } from '@/types/member'
+import type { WorkoutPlan } from '@/types/workout'
 
 interface AssignStudentModalProps {
   assignPlan: WorkoutPlan | null

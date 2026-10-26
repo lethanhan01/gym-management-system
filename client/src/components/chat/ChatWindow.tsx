@@ -8,7 +8,7 @@ import {
 import { format, isToday, isYesterday, isValid, parseISO } from 'date-fns'
 import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
-import type { ChatMessage, ConversationSummary } from '@/@types/chat'
+import type { ChatMessage, ConversationSummary } from '@/types/chat'
 import { Button } from '@/components/ui/actions'
 import { EmptyState } from '@/components/ui/feedback'
 import { ConfirmDialog } from '@/components/ui/overlay'

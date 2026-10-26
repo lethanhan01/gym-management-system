@@ -4,7 +4,7 @@ import { Modal } from '@/components/ui/overlay'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
 import { NumberField } from '@/components/workout/PlanBuilderUI'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 
 interface DayModalProps {
   open: boolean

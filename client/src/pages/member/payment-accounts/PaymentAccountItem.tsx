@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Box, HStack } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
-import { type PaymentAccount } from '@/services/paymentAccount.service'
+import type { PaymentAccount } from '@/types/payment-account'
 import {
   getPaymentMethodLabel,
   maskPaymentAccountRef,

@@ -1,13 +1,5 @@
 import api from './api'
-
-export interface OwnerProfile {
-  userId: string
-  email: string
-  fullName: string
-  phone: string | null
-  status: string
-  roles: string[]
-}
+import type { OwnerProfile } from '@/types/owner'
 
 export const ownerService = {
   getMe: async (): Promise<OwnerProfile> => {

@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import StaffFeedbackPage from './FeedbackPage'
-import { feedbackService, type Feedback } from '@/services/feedback.service'
+import { feedbackService } from '@/services/feedback.service'
+import type { Feedback } from '@/types/feedback'
 
 vi.mock('@/services/feedback.service', () => ({
   feedbackService: {

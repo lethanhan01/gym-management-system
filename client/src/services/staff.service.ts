@@ -1,83 +1,14 @@
 import api from './api'
 
-export type StaffPosition = 'owner' | 'staff' | 'trainer' | 'member'
-
-export interface StaffProfile {
-  staffId: string
-  userId: string
-  staffCode: string
-  position: StaffPosition
-  fullName: string
-  email: string
-  phone: string | null
-  status: string
-  specialty?: string | null
-  experienceYears?: number | null
-  bio?: string | null
-  avatarFileId?: string | null
-  avatarUrl?: string | null
-  ratingAverage?: number | null
-  totalReviews?: number
-}
-
-export interface UpdateMyProfileDto {
-  fullName?: string
-  phone?: string | null
-  specialty?: string | null
-  experienceYears?: number | null
-  bio?: string | null
-}
-
-
-export interface StaffSchedule {
-  scheduleId: string
-  staffId: string
-  shift: 'morning' | 'afternoon' | 'evening'
-  workDate: string
-}
-
-export interface ScheduleWithStaff {
-  scheduleId: string
-  staffId: string
-  staffCode: string
-  fullName: string
-  shift: 'morning' | 'afternoon' | 'evening'
-  workDate: string // YYYY-MM-DD
-}
-
-export interface StaffListItem {
-  staffId: string
-  userId: string
-  staffCode: string
-  position: string
-  fullName: string
-  email: string
-  phone: string | null
-  status?: string
-}
-
-export interface ListStaffParams {
-  page?: number
-  pageSize?: number
-  position?: StaffPosition
-  status?: string
-  search?: string
-  sort?: string
-}
-
-export interface CreateStaffDto {
-  email: string
-  fullName: string
-  phone?: string
-  position: StaffPosition
-  groupIds?: string[]
-}
-
-export interface UpdateStaffDto {
-  fullName?: string
-  phone?: string | null
-  position?: StaffPosition
-}
+import type {
+  StaffProfile,
+  UpdateMyProfileDto,
+  StaffSchedule,
+  ScheduleWithStaff,
+  ListStaffParams,
+  CreateStaffDto,
+  UpdateStaffDto,
+} from '@/types/staff'
 
 export const staffService = {
   getMe: async (): Promise<StaffProfile> => {

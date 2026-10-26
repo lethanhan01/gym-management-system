@@ -10,11 +10,8 @@ import { Modal } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 import { getApiError } from '@/lib/api-error'
 import { formatTime, todayInput } from '@/utils/date'
-import {
-  reportService,
-  type EmployeePerformanceItem,
-  type EmployeePerformanceDetail,
-} from '@/services/report.service'
+import { reportService } from '@/services/report.service'
+import type { EmployeePerformanceItem, EmployeePerformanceDetail } from '@/types/report'
 import { scoreLabel, scoreTone } from '@/utils/score-utils'
 import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
 

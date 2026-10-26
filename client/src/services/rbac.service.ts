@@ -1,37 +1,6 @@
 import api from './api'
 
-export interface Permission {
-  permissionId: string
-  code: string
-  name: string
-  description: string | null
-}
-
-export interface Group {
-  groupId: string
-  name: string
-  description: string | null
-  memberCount: number
-  permissionCount: number
-  permissions?: Permission[]
-  createdAt: string
-  deletedAt: string | null
-}
-
-export interface GroupDetail extends Group {
-  permissions: Permission[]
-}
-
-export interface User {
-  userId: string
-  email: string
-  fullName: string
-  phone: string | null
-  status: string
-  roles: string[]
-  createdAt: string
-  deletedAt: string | null
-}
+import type { Permission, Group, GroupDetail, User } from '@/types/rbac'
 
 export const rbacService = {
   // Permissions

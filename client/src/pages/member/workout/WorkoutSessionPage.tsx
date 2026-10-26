@@ -5,12 +5,8 @@ import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Alert } from '@/components/ui/feedback'
 import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-  type Exercise,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay, Exercise } from '@/types/workout'
 import { useAuthStore } from '@/stores/authStore'
 import {
   ExerciseInfoModal,

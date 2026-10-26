@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import { authService } from '@/services/auth.service'
-import { staffService, type StaffProfile } from '@/services/staff.service'
+import { staffService } from '@/services/staff.service'
+import type { StaffProfile } from '@/types/staff'
 import { useAuthStore } from '@/stores/authStore'
 
 export function useTrainerProfileForm() {

@@ -1,6 +1,6 @@
 import type { SessionTimerRuntime } from './sessionDraft'
 import type { SessionDayConfig } from './types'
-import type { WorkoutAssignmentSummary, WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlanDay } from '@/types/workout'
 
 export type LoadedSession = {
   assignment: WorkoutAssignmentSummary

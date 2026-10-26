@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
 import { useAuthStore } from '@/stores/authStore'
 
 export function useMyPlan() {

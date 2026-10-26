@@ -4,12 +4,8 @@ import type { TFunction } from 'i18next'
 import { Edit2, Plus, Trash2 } from 'lucide-react'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { formatVnd } from '@/utils/currency'
-import packageService, {
-  type Package,
-  type CreatePackageDto,
-  type ListPackagesParams,
-  type UpdatePackageDto,
-} from '@/services/package.service'
+import packageService from '@/services/package.service'
+import type { Package, CreatePackageDto, ListPackagesParams, UpdatePackageDto } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
 import { Form, FormField, Input, SearchToolbar, Select, Textarea } from '@/components/ui/forms'

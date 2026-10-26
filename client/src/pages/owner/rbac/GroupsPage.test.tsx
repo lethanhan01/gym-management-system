@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import i18n from '@/lib/i18n'
 import GroupsPage from './GroupsPage'
-import { rbacService, type Group, type GroupDetail, type Permission } from '@/services/rbac.service'
+import { rbacService } from '@/services/rbac.service'
+import type { Group, GroupDetail, Permission } from '@/types/rbac'
 
 vi.mock('@/services/rbac.service', () => ({
   rbacService: {

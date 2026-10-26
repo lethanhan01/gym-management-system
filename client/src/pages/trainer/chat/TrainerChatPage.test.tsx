@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import TrainerChatPage from './TrainerChatPage'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 
 const mockedNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import staffAttendanceService, { type StaffAttendanceLog } from '@/services/staffAttendance.service'
+import staffAttendanceService from '@/services/staffAttendance.service'
+import type { StaffAttendanceLog } from '@/types/staff-attendance'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
 import { todayInput, startOfLocalDayIso, endOfLocalDayIso } from '@/utils/date'
 import { toast } from '@/lib/toast'

@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { createTestQueryClient } from '@/test/query-test-utils'
 import { useAuthStore } from '@/stores/authStore'
-import paymentAccountService, { type PaymentAccount } from '@/services/paymentAccount.service'
+import paymentAccountService from '@/services/paymentAccount.service'
+import type { PaymentAccount } from '@/types/payment-account'
 import PaymentAccountsPage from './PaymentAccountsPage'
 
 vi.mock('@/services/paymentAccount.service', () => ({

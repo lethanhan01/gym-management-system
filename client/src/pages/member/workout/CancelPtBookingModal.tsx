@@ -9,7 +9,8 @@ import { Modal } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
 import { toast } from '@/lib/toast'
 import { getApiError } from '@/lib/api-error'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 export interface CancelPtBookingModalProps {
   open: boolean

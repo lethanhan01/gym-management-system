@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import i18n from '@/lib/i18n'
 import { StudentCombobox } from './StudentCombobox'
-import type { TrainerStudentSummary } from '@/services/member.service'
+import type { TrainerStudentSummary } from '@/types/member'
 
 const mockStudents: TrainerStudentSummary[] = [
   {

@@ -5,7 +5,7 @@ import { EmptyState, Skeleton } from '@/components/ui/feedback'
 import { Box, Flex, HStack, VStack } from '@/components/ui/layout'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
-import { type ChatMessage, type ConversationSummary } from '@/@types/chat'
+import { type ChatMessage, type ConversationSummary } from '@/types/chat'
 
 export interface MemberChatBodyProps {
   isInitialLoading: boolean

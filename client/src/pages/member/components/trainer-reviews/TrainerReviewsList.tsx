@@ -8,7 +8,7 @@ import { Box, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { fileService } from '@/services/file.service'
 import { localizeTag } from '@/pages/member/feedback/feedback-i18n'
-import type { TrainerReviewItem, TrainerReviewDetail } from '@/services/member.service'
+import type { TrainerReviewItem, TrainerReviewDetail } from '@/types/member'
 import { renderStars, formatReviewDate } from './trainer-review-stars'
 
 export interface TrainerReviewsListProps {

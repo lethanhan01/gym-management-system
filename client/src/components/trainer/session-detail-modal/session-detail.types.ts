@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react'
-import type { GymRoom } from '@/services/facility.service'
-import type { TrainingSessionDetail } from '@/services/training-session.service'
+import type { GymRoom } from '@/types/facility'
+import type { TrainingSessionDetail } from '@/types/training-session'
 
 export type ModalMode = 'view' | 'edit' | 'cancel' | 'status-confirm'
 export type SessionStatusTarget = 'in_progress' | 'completed' | null

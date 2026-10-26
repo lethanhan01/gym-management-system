@@ -1,9 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import workoutService, {
-  type ExerciseBodyPart,
-  type ExerciseMuscle,
-  type ExerciseEquipment,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { ExerciseBodyPart, ExerciseMuscle, ExerciseEquipment } from '@/types/workout'
 
 export interface ExerciseMetadata {
   bodyParts: ExerciseBodyPart[]

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Modal } from '@/components/ui/overlay'
 import { Button } from '@/components/ui/actions'
-import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/services/workout.service'
+import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 
 export type DeleteTarget =
   | { type: 'day'; day: WorkoutPlanDay }

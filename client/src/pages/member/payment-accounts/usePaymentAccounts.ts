@@ -1,8 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query-keys'
-import paymentAccountService, {
-  type CreatePaymentAccountPayload,
-} from '@/services/paymentAccount.service'
+import paymentAccountService from '@/services/paymentAccount.service'
+import type { CreatePaymentAccountPayload } from '@/types/payment-account'
 import { useAuthStore } from '@/stores/authStore'
 
 export function usePaymentAccounts() {

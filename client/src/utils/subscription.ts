@@ -1,4 +1,4 @@
-import type { Subscription } from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 
 export const GYM_TIME_ZONE = 'Asia/Ho_Chi_Minh'
 

@@ -1,10 +1,7 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  memberService,
-  type TrainerSummary,
-  type TrainerReviewDetail,
-} from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerSummary, TrainerReviewDetail } from '@/types/member'
 import { fileService } from '@/services/file.service'
 import { Button } from '@/components/ui/actions'
 import { VStack } from '@/components/ui/layout'

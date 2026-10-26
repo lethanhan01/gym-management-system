@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 import { trainingSessionService } from '@/services/training-session.service'
 import { useAuthStore } from '@/stores/authStore'
 import { loadSessionDraft, saveSessionDraft } from './sessionDraft'

@@ -3,7 +3,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
-import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
+import { attendanceService } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import AttendancePage from './AttendancePage'
 
 const mockLogs: AttendanceLog[] = [

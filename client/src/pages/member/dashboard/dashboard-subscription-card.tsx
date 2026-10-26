@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { type Subscription } from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
 import { Alert, ProgressBar, Skeleton } from '@/components/ui/feedback'

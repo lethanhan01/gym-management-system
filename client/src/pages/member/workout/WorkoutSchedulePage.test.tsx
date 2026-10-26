@@ -2,11 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import WorkoutSchedulePage from './WorkoutSchedulePage'
-import {
-  trainingSessionService,
-  type TrainingSession,
-  type TrainingSessionDetail,
-} from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession, TrainingSessionDetail } from '@/types/training-session'
 
 vi.mock('@/services/training-session.service', () => ({
   trainingSessionService: {

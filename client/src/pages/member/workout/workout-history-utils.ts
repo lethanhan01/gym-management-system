@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import type { WorkoutLog, WorkoutLogSet } from '@/services/workout.service'
+import type { WorkoutLog, WorkoutLogSet } from '@/types/workout'
 
 type PlanExercise = NonNullable<WorkoutLogSet['planExercise']>
 

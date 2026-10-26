@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Badge } from '@/components/ui/data-display'
 import { cn } from '@/utils/cn'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 
 interface TrainerConversationItemProps {
   conv: ConversationSummary

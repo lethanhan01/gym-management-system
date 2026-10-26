@@ -3,11 +3,7 @@ import { FormField, Select } from '@/components/ui/forms'
 import { VStack } from '@/components/ui/layout'
 import { SegmentedControl } from '@/components/ui/navigation'
 import { Text } from '@/components/ui/typography'
-import {
-  type FeedbackOptions,
-  type FeedbackTrainerOption,
-  type FeedbackSessionOption,
-} from '@/services/feedback.service'
+import type { FeedbackOptions, FeedbackTrainerOption, FeedbackSessionOption } from '@/types/feedback'
 import { formatDate } from '@/utils/date'
 
 interface TrainerFeedbackFieldsProps {

@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { PageEmptyState } from '@/components/ui/layout'
 import { PlanDayCard } from './PlanDayCard'
-import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/services/workout.service'
+import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 
 interface PlanWeeksListProps {
   days: WorkoutPlanDay[]

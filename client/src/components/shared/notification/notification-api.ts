@@ -1,4 +1,5 @@
-import { notificationService, type NotificationItem } from '@/services/notification.service'
+import { notificationService } from '@/services/notification.service'
+import type { NotificationItem } from '@/types/notification'
 
 export async function fetchInitialNotifications() {
   return notificationService.list({ page: 1, pageSize: 20, status: 'all' })

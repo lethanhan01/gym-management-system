@@ -5,7 +5,7 @@ import { DescriptionList, Image } from '@/components/ui/data-display'
 import { Box } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
-import { type Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 
 interface ExerciseDetailModalProps {
   exercise: Exercise | null

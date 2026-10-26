@@ -13,12 +13,8 @@ import { PaymentMethodIcon } from '@/components/payment/payment-methods'
 import { formatVnd } from '@/utils/currency'
 import { formatDateTime, monthStart, todayInput } from '@/utils/date'
 import { getApiError } from '@/lib/api-error'
-import paymentService, {
-  type ListPaymentsParams,
-  type Payment,
-  type PaymentMethod,
-  type PaymentStatus,
-} from '@/services/payment.service'
+import paymentService from '@/services/payment.service'
+import type { ListPaymentsParams, Payment, PaymentMethod, PaymentStatus } from '@/types/payment'
 import { downloadPaymentListExcel } from './invoice-excel'
 
 const PAGE_SIZE = 12

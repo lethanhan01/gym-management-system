@@ -6,7 +6,7 @@ import { FormField, Input } from '@/components/ui/forms'
 import { Box, Grid, HStack, VStack } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 import { makeSessionDayConfig, makeSessionSetConfig } from './sessionTargets'
 import type { SessionDayConfig, SessionSetConfig } from './types'
 

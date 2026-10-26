@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Trash2 } from 'lucide-react'
-import type { Exercise, WorkoutPlanDay } from '@/services/workout.service'
+import type { Exercise, WorkoutPlanDay } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'

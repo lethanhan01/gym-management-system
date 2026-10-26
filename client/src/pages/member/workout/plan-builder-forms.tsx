@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Exercise, WorkoutPlanDay } from '@/services/workout.service'
+import type { Exercise, WorkoutPlanDay } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { Form, FormField, Input } from '@/components/ui/forms'
 import { HStack } from '@/components/ui/layout'

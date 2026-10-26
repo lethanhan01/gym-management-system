@@ -5,7 +5,8 @@ import { NotificationBell } from './NotificationBell'
 import { showRealtimeNotificationToast } from './notification-toast'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import { notificationService, type NotificationItem } from '@/services/notification.service'
+import { notificationService } from '@/services/notification.service'
+import type { NotificationItem } from '@/types/notification'
 import type { Role } from '@/stores/authStore'
 
 const navigateMock = vi.hoisted(() => vi.fn())

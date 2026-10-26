@@ -1,5 +1,6 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
-import { memberService, type TrainerStudentSummary } from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerStudentSummary } from '@/types/member'
 import { queryKeys } from '@/lib/query-keys'
 
 export interface TrainerStudentsParams {

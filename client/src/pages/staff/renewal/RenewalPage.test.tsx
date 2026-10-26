@@ -3,8 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import RenewalPage from './RenewalPage'
-import { memberService, type TrainerStudentSummary } from '@/services/member.service'
-import subscriptionService, { type Subscription } from '@/services/subscription.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerStudentSummary } from '@/types/member'
+import subscriptionService from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 
 vi.mock('@/services/member.service', () => ({
   memberService: {

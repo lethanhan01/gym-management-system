@@ -2,7 +2,7 @@ import { Calendar, Check, Expand, UserCheck, UserX } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
-import type { Package } from '@/services/package.service'
+import type { Package } from '@/types/package'
 import { cn } from '@/utils/cn'
 import { formatVnd } from '@/utils/currency'
 

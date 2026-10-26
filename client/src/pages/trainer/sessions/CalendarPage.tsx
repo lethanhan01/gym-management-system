@@ -20,8 +20,9 @@ import {
   toDateInput,
   todayInput,
 } from '@/utils/date'
-import { facilityService, type GymRoom } from '@/services/facility.service'
-import type { TrainingSession } from '@/services/training-session.service'
+import { facilityService } from '@/services/facility.service'
+import type { GymRoom } from '@/types/facility'
+import type { TrainingSession } from '@/types/training-session'
 
 function startOfWeekVN(value: Date) {
   const vnDateStr = toDateInput(value)

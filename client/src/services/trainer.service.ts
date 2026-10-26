@@ -1,10 +1,5 @@
 import api from './api'
-
-export interface Trainer {
-  staffId: string
-  fullName: string
-  position: string
-}
+import type { Trainer } from '@/types/trainer'
 
 const trainerService = {
   list: async (): Promise<Trainer[]> => {

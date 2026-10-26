@@ -34,7 +34,7 @@ import {
   SHOWCASE_TIME_SLOTS,
   SHOWCASE_WEIGHT_DATA,
 } from '../mock-data/showcaseData'
-import type { Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 import { formatVnd } from '@/utils/currency'
 import { toast } from '@/lib/toast'
 

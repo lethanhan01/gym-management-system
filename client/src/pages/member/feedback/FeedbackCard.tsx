@@ -11,7 +11,7 @@ import { Badge, type BadgeTone, Card, Image } from '@/components/ui/data-display
 import { Box, Flex, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { formatDateTime } from '@/utils/date'
-import type { Feedback } from '@/services/feedback.service'
+import type { Feedback } from '@/types/feedback'
 import { localizeTag } from './feedback-i18n'
 
 export interface FeedbackCardProps {

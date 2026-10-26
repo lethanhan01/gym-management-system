@@ -3,12 +3,8 @@ import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from '@/lib/toast'
 import { getApiError, getApiErrorCode, isApiConflict } from '@/lib/api-error'
-import workoutService, {
-  type Exercise,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-  type WorkoutPlanExercise,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise, WorkoutPlan, WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 import type { DeleteTarget } from './DeleteTargetModal'
 
 export function usePlanBuilder() {

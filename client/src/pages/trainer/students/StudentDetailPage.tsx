@@ -13,16 +13,12 @@ import { useTranslation } from 'react-i18next'
 
 import { getApiError } from '@/lib/api-error'
 import { formatDate, formatDateTime, todayInput } from '@/utils/date'
-import {
-  memberService,
-  type MemberProgress,
-  type TrainerStudentDetail,
-} from '@/services/member.service'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-} from '@/services/workout.service'
+import { memberService } from '@/services/member.service'
+import type { MemberProgress, TrainerStudentDetail } from '@/types/member'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
 
 type Tab = 'overview' | 'sessions' | 'workout'

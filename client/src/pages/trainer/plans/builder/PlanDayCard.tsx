@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
-import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/services/workout.service'
+import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 
 interface PlanDayCardProps {
   day: WorkoutPlanDay

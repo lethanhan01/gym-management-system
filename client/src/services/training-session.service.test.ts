@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import api from './api'
-import { trainingSessionService, type TrainingSession } from './training-session.service'
+import { trainingSessionService } from './training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 vi.mock('./api', () => ({ default: { get: vi.fn(), post: vi.fn(), patch: vi.fn() } }))
 

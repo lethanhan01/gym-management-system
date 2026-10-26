@@ -85,12 +85,10 @@ describe('AppRoutes Modular Routing', () => {
   it('renders Member Dashboard for authenticated member with active subscription', async () => {
     useAuthStore.setState({
       user: {
-        id: 'member-1',
+        userId: 'member-1',
         email: 'member@test.com',
         fullName: 'Test Member',
         roles: ['member'],
-        isActive: true,
-        createdAt: '2026-01-01',
       },
       token: 'mock-token',
       isAuthenticated: true,

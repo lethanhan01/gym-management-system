@@ -2,11 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CalendarPlus } from 'lucide-react'
-import {
-  trainingSessionService,
-  type TrainingSession,
-  type TrainingSessionDetail,
-} from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession, TrainingSessionDetail } from '@/types/training-session'
 import { getApiError } from '@/lib/api-error'
 import { Button } from '@/components/ui/actions'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'

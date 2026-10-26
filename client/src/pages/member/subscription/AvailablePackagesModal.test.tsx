@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AvailablePackagesModal } from './AvailablePackagesModal'
 import i18n from '@/lib/i18n'
-import packageService, { type Package } from '@/services/package.service'
+import packageService from '@/services/package.service'
+import type { Package } from '@/types/package'
 
 vi.mock('@/services/package.service', () => ({
   default: {

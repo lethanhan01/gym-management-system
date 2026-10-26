@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/data-display'
 import { HStack, VStack } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 import type { SessionTimerRuntime } from './sessionDraft'
 import { WorkoutCelebrationModal } from './WorkoutCelebrationModal'
 import {

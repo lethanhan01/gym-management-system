@@ -5,7 +5,7 @@ import { ProgressBar } from '@/components/ui/feedback'
 import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { localizeTag } from '@/pages/member/feedback/feedback-i18n'
-import type { TrainerReviewStats } from '@/services/member.service'
+import type { TrainerReviewStats } from '@/types/member'
 import { renderStars } from './trainer-review-stars'
 
 export interface TrainerReviewsStatsProps {

@@ -5,11 +5,7 @@ import { Button } from '@/components/ui/actions'
 import { Badge, Card, CardTitle } from '@/components/ui/data-display'
 import { Box, HStack, PageEmptyState, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
-import type {
-  WorkoutAssignmentSummary,
-  WorkoutPlan,
-  WorkoutPlanDay,
-} from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 
 type DayAction = (day: WorkoutPlanDay, assignment: WorkoutAssignmentSummary) => void
 

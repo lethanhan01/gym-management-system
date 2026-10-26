@@ -5,7 +5,7 @@ import { Box, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 import type { TrainerModalTarget } from '../TrainerReviewsModal'
-import type { TrainerSummary } from '@/services/member.service'
+import type { TrainerSummary } from '@/types/member'
 
 export interface TrainerReviewsHeaderProps {
   activeTrainer: (TrainerModalTarget | TrainerSummary) & {

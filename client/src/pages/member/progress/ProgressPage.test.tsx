@@ -3,9 +3,11 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import { memberProgressService, type MemberProgress } from '@/services/member-progress.service'
+import { memberProgressService } from '@/services/member-progress.service'
+import type { MemberProgress } from '@/types/member-progress'
 import { memberService } from '@/services/member.service'
-import workoutService, { type WorkoutAssignmentSummary } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary } from '@/types/workout'
 import ProgressPage from './ProgressPage'
 
 const mockProgressList: MemberProgress[] = [

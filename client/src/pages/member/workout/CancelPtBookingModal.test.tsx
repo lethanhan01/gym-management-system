@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { CancelPtBookingModal } from './CancelPtBookingModal'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 vi.mock('@/services/training-session.service', () => ({
   trainingSessionService: {

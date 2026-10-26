@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import i18n from '@/lib/i18n'
 import TransactionInvoicesPage from './TransactionInvoicesPage'
-import paymentService, { type Payment, type PaymentsListResult } from '@/services/payment.service'
+import paymentService from '@/services/payment.service'
+import type { Payment, PaymentsListResult } from '@/types/payment'
 
 vi.mock('@/services/payment.service', () => ({
   default: {

@@ -6,12 +6,8 @@ import { Modal } from '@/components/ui/overlay'
 import { useTranslation } from 'react-i18next'
 import { Pencil, Plus, X } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
-import workoutService, {
-  type Exercise,
-  type ExerciseBodyPart,
-  type ExerciseMuscle,
-  type ExerciseEquipment,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise, ExerciseBodyPart, ExerciseMuscle, ExerciseEquipment } from '@/types/workout'
 import { ExerciseCard, ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { filterExercises } from '@/components/workout/exercise-data'
 

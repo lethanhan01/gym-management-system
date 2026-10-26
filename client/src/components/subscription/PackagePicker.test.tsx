@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { PackagePicker } from './PackagePicker'
-import type { Package } from '@/services/package.service'
+import type { Package } from '@/types/package'
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function showModal() {

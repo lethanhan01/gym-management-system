@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/actions'
 import { Spinner } from '@/components/shared/spinner'
 import { Box, Page, PageHeader } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
-import { type Package } from '@/services/package.service'
-import { type Trainer } from '@/services/trainer.service'
+import type { Package } from '@/types/package'
+import type { Trainer } from '@/types/trainer'
 
 interface TrainerPickerStepProps {
   selectedPackage: Package | null

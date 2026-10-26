@@ -9,11 +9,8 @@ import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
-import {
-  memberService,
-  type MemberProgress,
-  type TrainerStudentDetail,
-} from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { MemberProgress, TrainerStudentDetail } from '@/types/member'
 import { useAuthStore } from '@/stores/authStore'
 
 export default function ProgressListPage() {

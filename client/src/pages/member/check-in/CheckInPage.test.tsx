@@ -3,7 +3,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import CheckInPage from './CheckInPage'
 import { resolveQrErrorMessage, getScanStatusLabel } from './checkInHelpers'
-import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
+import { attendanceService } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 
 const mockStop = vi.fn()
 let mockDecodeCallback: ((result: { getText: () => string }) => void) | null = null

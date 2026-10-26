@@ -1,11 +1,7 @@
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { Dumbbell } from 'lucide-react'
-import type {
-  TrainingSession,
-  TrainingSessionDetail,
-  TrainingSessionPlanExercise,
-} from '@/services/training-session.service'
+import type { TrainingSession, TrainingSessionDetail, TrainingSessionPlanExercise } from '@/types/training-session'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Alert } from '@/components/ui/feedback'

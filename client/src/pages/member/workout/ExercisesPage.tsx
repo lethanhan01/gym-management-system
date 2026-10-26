@@ -5,12 +5,8 @@ import { Dumbbell } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/actions'
 import { SearchToolbar } from '@/components/ui/forms'
 import { Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
-import workoutService, {
-  type Exercise,
-  type ExerciseBodyPart,
-  type ExerciseMuscle,
-  type ExerciseEquipment,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise, ExerciseBodyPart, ExerciseMuscle, ExerciseEquipment } from '@/types/workout'
 import { getApiError } from '@/lib/api-error'
 import { ExerciseCard, ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { filterExercises } from '@/components/workout/exercise-data'

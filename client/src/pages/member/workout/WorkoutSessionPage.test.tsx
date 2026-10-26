@@ -3,10 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
 import WorkoutSessionPage from './WorkoutSessionPage'
 
 const mockAssignment: WorkoutAssignmentSummary = {

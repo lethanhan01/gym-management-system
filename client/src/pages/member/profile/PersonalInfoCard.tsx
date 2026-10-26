@@ -13,7 +13,7 @@ import { Box } from '@/components/ui/layout'
 import { LineIcon, Text } from '@/components/ui/typography'
 import { formatDate } from '@/utils/date'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
-import type { MemberProfile } from '@/services/member.service'
+import type { MemberProfile } from '@/types/member'
 import { PersonalInfoEditFields } from './PersonalInfoEditFields'
 
 export interface PersonalInfoCardProps {

@@ -6,7 +6,7 @@ import {
   WalletCards,
   Hash,
 } from 'lucide-react'
-import type { PaymentMethod } from '@/services/payment.service'
+import type { PaymentMethod } from '@/types/payment'
 import { Checkbox, FormField, Input } from '@/components/ui/forms'
 import { VStack } from '@/components/ui/layout'
 

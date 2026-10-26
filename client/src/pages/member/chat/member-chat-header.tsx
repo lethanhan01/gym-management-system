@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/feedback'
 import { HStack, VStack } from '@/components/ui/layout'
 import { Tooltip } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import { type ConversationSummary } from '@/@types/chat'
+import { type ConversationSummary } from '@/types/chat'
 
 export interface MemberChatHeaderProps {
   isInitialLoading: boolean

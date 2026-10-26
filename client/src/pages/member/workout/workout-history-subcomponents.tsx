@@ -5,7 +5,7 @@ import { Card, StatCard } from '@/components/ui/data-display'
 import { ProgressBar } from '@/components/ui/feedback'
 import { Box, Flex, PageEmptyState, PageSkeleton } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
-import type { WorkoutLog, WorkoutLogSet } from '@/services/workout.service'
+import type { WorkoutLog, WorkoutLogSet } from '@/types/workout'
 import {
   completedSets,
   fmtDate,

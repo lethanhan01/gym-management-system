@@ -8,9 +8,8 @@ import { localDateTimeInputToIso, todayInput, toDateTimeLocalInput } from '@/uti
 import { facilityService } from '@/services/facility.service'
 import { memberService } from '@/services/member.service'
 import { trainingSessionService } from '@/services/training-session.service'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary } from '@/types/workout'
 import { toast } from '@/lib/toast'
 import type { Slot } from './CreateSessionTimeSection'
 import type { PlanDayOption } from './CreateSessionPlanSection'

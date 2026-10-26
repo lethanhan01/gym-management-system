@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@/utils/date'
-import type { TrainerStudentSummary } from '@/services/member.service'
+import type { TrainerStudentSummary } from '@/types/member'
 
 interface ExpiringStudentLinkProps {
   student: TrainerStudentSummary

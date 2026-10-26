@@ -1,10 +1,10 @@
 # RoGym RESTful Services & API Client Architecture (README)
 
 > **Cẩm Nang Kiến Trúc Tầng Dịch Vụ Mạng & API Client RoGym Frontend (`client/src/services/`)**  
-> *Phiên bản:* 2.0.0 (React Enterprise Standard)  
-> *Cập nhật lần cuối:* 2026-10-23  
+> *Phiên bản:* 2.1.0 (Clean Break Domain Types Migration)  
+> *Cập nhật lần cuối:* 2026-10-26  
 > *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi định nghĩa, sử dụng hoặc tái cấu trúc các cuộc gọi API, cấu hình Axios instance, bộ lọc request/response interceptors và tích hợp với TanStack Query v5 trong RoGym Management System.  
-> *Tài liệu liên quan:* [Cổng Quy Chuẩn Master Frontend](../../FRONTEND_CONVENTIONS.md) | [Chuyên Đề 01: Kiến Trúc & Cấu Trúc Thư Mục](../../docs/01-architecture-and-structure.md) | [Chuyên Đề 02: Quản Lý Trạng Thái](../../docs/02-state-management.md) | [Chuyên Đề 10: Bảo Mật & Xác Thực](../../docs/10-frontend-security-and-auth.md) | [Hạ Tầng Thư Viện Lõi (`src/lib/README.md`)](../lib/README.md)
+> *Tài liệu liên quan:* [Cổng Quy Chuẩn Master Frontend](../../FRONTEND_CONVENTIONS.md) | [Kiến Trúc Quản Lý Types Tập Trung](../types/README.md) | [Chuyên Đề 01: Kiến Trúc & Cấu Trúc Thư Mục](../../docs/01-architecture-and-structure.md) | [Chuyên Đề 02: Quản Lý Trạng Thái](../../docs/02-state-management.md) | [Chuyên Đề 10: Bảo Mật & Xác Thực](../../docs/10-frontend-security-and-auth.md) | [Hạ Tầng Thư Viện Lõi (`src/lib/README.md`)](../lib/README.md)
 
 ---
 
@@ -442,26 +442,23 @@ export function usePackagesQuery() {
 2. **Hỗ Trợ `AbortSignal` Cho Các Hàm Tìm Kiếm & Lấy Danh Sách:** Mọi phương thức fetch dữ liệu cần có tùy chọn `options?: { signal?: AbortSignal }`.
 3. **Cấm Chứa UI State & Toast Trong Services:** Tầng service chỉ làm nhiệm vụ giao tiếp dữ liệu. Thông báo thành công/thất bại thuộc về tầng UI / Mutation callbacks.
 4. **Luôn Bóc Tách Envelope (`res.data.data`):** Trả về dữ liệu sạch cho tầng trên sử dụng, không bắt các hooks phải gọi thêm `.data.data`.
-5. **Đồng Bộ Kiểu Dữ Liệu DTO:** Mọi Response và Request Payload bắt buộc phải được định nghĩa kiểu bằng TypeScript Interface rõ ràng, không sử dụng `any`.
+5. **Đồng Bộ Kiểu Dữ Liệu DTO Qua `@/types`:** Toàn bộ kiểu dữ liệu (DTO, Request/Response Payload, Entities) được quản lý tập trung tại `client/src/types/`. Mọi file service **tuyệt đối không khai báo kiểu dữ liệu nội bộ** mà phải import trực tiếp từ `@/types/[domain]` (chi tiết xem tại [Kiến Trúc Quản Lý Types Tập Trung](../types/README.md)).
 
 ### 9.2 Bảng Tra Cứu Nhanh 5 Giây (5-Second Cheat Sheet)
 
 ```typescript
-// 1. Khai báo interface chuẩn
-export interface CreatePackagePayload {
-  name: string
-  price: number
-  durationDays: number
-}
+// 1. Import kiểu dữ liệu tập trung từ @/types/[domain]
+import type { CreatePackagePayload, Package } from '@/types/package'
+import api from './api'
 
-// 2. Viết service method chuẩn
+// 2. Viết service method chuẩn (Dumb Transport, bóc tách envelope, hỗ trợ AbortSignal)
 export const packageService = {
   create: async (payload: CreatePackagePayload): Promise<Package> => {
-    const res = await api.post<ApiResponse<Package>>('/packages', payload)
+    const res = await api.post<{ success: boolean; data: Package }>('/packages', payload)
     return res.data.data
   },
   getAll: async (options?: { signal?: AbortSignal }): Promise<Package[]> => {
-    const res = await api.get<ApiResponse<Package[]>>('/packages', {
+    const res = await api.get<{ success: boolean; data: Package[] }>('/packages', {
       signal: options?.signal,
     })
     return res.data.data

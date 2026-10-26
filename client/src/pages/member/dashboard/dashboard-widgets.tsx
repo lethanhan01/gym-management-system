@@ -7,8 +7,8 @@ import {
   ClipboardList,
   MessageSquareOff,
 } from 'lucide-react'
-import { type TrainingSession } from '@/services/training-session.service'
-import { type Feedback } from '@/services/feedback.service'
+import type { TrainingSession } from '@/types/training-session'
+import type { Feedback } from '@/types/feedback'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
 import { Alert, Skeleton } from '@/components/ui/feedback'

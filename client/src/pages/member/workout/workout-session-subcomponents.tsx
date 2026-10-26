@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/forms'
 import { Box, Flex } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import type { Exercise, WorkoutPlanExercise } from '@/services/workout.service'
+import type { Exercise, WorkoutPlanExercise } from '@/types/workout'
 
 export interface SetState {
   actualReps: string

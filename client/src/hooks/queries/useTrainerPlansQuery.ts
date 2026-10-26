@@ -1,5 +1,6 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
-import workoutService, { type WorkoutPlan } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutPlan } from '@/types/workout'
 import { queryKeys } from '@/lib/query-keys'
 
 export function useTrainerPlansQuery(): UseQueryResult<WorkoutPlan[], Error> {

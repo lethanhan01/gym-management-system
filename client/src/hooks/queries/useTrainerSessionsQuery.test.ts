@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { useTrainerSessionsQuery } from './useTrainerSessionsQuery'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 import { createQueryWrapper } from '@/test/query-test-utils'
 
 vi.mock('@/services/training-session.service', () => ({

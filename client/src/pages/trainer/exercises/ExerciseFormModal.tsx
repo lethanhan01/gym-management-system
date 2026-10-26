@@ -4,12 +4,7 @@ import { Plus, X } from 'lucide-react'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
 import { Modal } from '@/components/ui/overlay'
-import type {
-  Exercise,
-  ExerciseBodyPart,
-  ExerciseEquipment,
-  ExerciseMuscle,
-} from '@/services/workout.service'
+import type { Exercise, ExerciseBodyPart, ExerciseEquipment, ExerciseMuscle } from '@/types/workout'
 
 export interface InstructionStep {
   id: string

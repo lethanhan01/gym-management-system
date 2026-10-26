@@ -3,12 +3,8 @@ import { CalendarDays, Eye, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError, isApiConflict } from '@/lib/api-error'
 import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
-import {
-  type StaffPosition,
-  staffService,
-  type StaffProfile,
-  type ListStaffParams,
-} from '@/services/staff.service'
+import { staffService } from '@/services/staff.service'
+import type { StaffPosition, StaffProfile, ListStaffParams } from '@/types/staff'
 import { useAuthStore } from '@/stores/authStore'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'

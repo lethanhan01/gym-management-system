@@ -3,34 +3,7 @@ import { parseSubscriptionListResponse } from '@/utils/subscriptionResponse'
 
 export { InvalidSubscriptionResponseError } from '@/utils/subscriptionResponse'
 
-export interface SubscriptionRequestOptions {
-  timeout?: number
-  accessToken?: string
-  suppressAuthRedirect?: boolean
-}
-
-export interface Subscription {
-  subscriptionId: string
-  memberId: string
-  packageId: string
-  packageName: string | null
-  package: {
-    packageId: string
-    packageCode: string | null
-    name: string
-    durationDays: number
-    price: string
-    status: 'active' | 'inactive' | null
-  } | null
-  trainerId: string | null
-  trainerName: string | null
-  startDate: string
-  endDate: string
-  status: 'pending' | 'active' | 'expired' | 'cancelled'
-  daysLeft: number | null
-  cancelledAt: string | null
-  createdAt: string
-}
+import type { SubscriptionRequestOptions, Subscription } from '@/types/subscription'
 
 const subscriptionService = {
   getByMember: async (

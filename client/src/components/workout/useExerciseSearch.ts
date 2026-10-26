@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import workoutService, { type Exercise } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 
 export interface UseExerciseSearchParams {
   search: string

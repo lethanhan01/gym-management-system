@@ -17,12 +17,8 @@ import { cn } from '@/utils/cn'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd, formatVndCompact } from '@/utils/currency'
 import { todayInput } from '@/utils/date'
-import {
-  reportService,
-  type RevenueBreakdown,
-  type RenewalData,
-  type TopPackageItem,
-} from '@/services/report.service'
+import { reportService } from '@/services/report.service'
+import type { RevenueBreakdown, RenewalData, TopPackageItem } from '@/types/report'
 
 type FilterMode = 'week' | 'month' | 'quarter' | 'custom'
 

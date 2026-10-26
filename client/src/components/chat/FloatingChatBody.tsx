@@ -1,6 +1,6 @@
 import { Dumbbell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { ChatMessage, ConversationSummary } from '@/@types/chat'
+import type { ChatMessage, ConversationSummary } from '@/types/chat'
 import { EmptyState } from '@/components/ui/feedback'
 import { ChatInput } from './ChatInput'
 import { ChatWindow } from './ChatWindow'

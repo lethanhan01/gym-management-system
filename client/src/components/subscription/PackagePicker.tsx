@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Package } from '@/services/package.service'
+import type { Package } from '@/types/package'
 import { parsePackageBenefits } from '@/utils/package'
 import strengthImage from '@/assets/package-gallery/package-strength.jpg'
 import cardioImage from '@/assets/package-gallery/package-cardio.jpg'

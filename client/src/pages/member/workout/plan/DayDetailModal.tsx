@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Box, Flex, HStack, VStack } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 
 export interface DayDetailModalProps {
   detailDay: WorkoutPlanDay | null

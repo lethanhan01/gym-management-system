@@ -2,12 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from '@/lib/toast'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
-import {
-  trainingSessionService,
-  type MemberActivePlanBookingData,
-  type TrainerAvailabilityData,
-  type TrainerAvailabilitySlot,
-} from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { MemberActivePlanBookingData, TrainerAvailabilityData, TrainerAvailabilitySlot } from '@/types/training-session'
 import { getNext7Days } from './booking-utils'
 
 export function useBookPtSession(open: boolean, scheduledCount: number, onSuccess: () => void, onClose: () => void) {

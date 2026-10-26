@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Clock } from 'lucide-react'
-import type { AttendanceLog } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import { Badge, type BadgeTone, Card } from '@/components/ui/data-display'
 import { Skeleton } from '@/components/ui/feedback'
 import { DatePickerInput } from '@/components/ui/forms'

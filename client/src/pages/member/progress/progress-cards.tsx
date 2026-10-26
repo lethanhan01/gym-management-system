@@ -6,7 +6,7 @@ import { Card, StatCard } from '@/components/ui/data-display'
 import { Box, Flex, Grid, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
-import type { MemberProgress } from '@/services/member-progress.service'
+import type { MemberProgress } from '@/types/member-progress'
 import { cn } from '@/utils/cn'
 import { bmiLabel, bmiTone, BMI_TONE_CLASS, fmtDate } from './progress-utils'
 

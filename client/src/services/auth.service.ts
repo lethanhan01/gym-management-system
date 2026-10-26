@@ -1,29 +1,5 @@
 import api from './api'
-import type { AuthUser } from '@/stores/authStore'
-
-interface ServerLoginData {
-  accessToken: string
-  user: {
-    userId: string
-    email: string
-    fullName: string
-    roles: string[]
-    staffId?: string | null
-    memberId?: string | null
-  }
-}
-
-interface ServerMeData {
-  userId: string
-  email: string
-  fullName: string
-  roles: string[]
-  status?: string
-  phone?: string | null
-  staffId?: string | null
-  memberId?: string | null
-  lineLinked?: boolean
-}
+import type { AuthUser, ServerLoginData, ServerMeData } from '@/types/auth'
 
 export const authService = {
   login: async (email: string, password: string): Promise<{ user: AuthUser; token: string }> => {

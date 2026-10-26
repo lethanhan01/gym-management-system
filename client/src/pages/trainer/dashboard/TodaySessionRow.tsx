@@ -4,7 +4,7 @@ import { CheckCircle, Play } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { formatDateTime } from '@/utils/date'
-import type { TrainingSession } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 export type SessionStatusUpdate = 'in_progress' | 'completed'
 

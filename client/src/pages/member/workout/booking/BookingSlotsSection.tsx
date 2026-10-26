@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Clock } from 'lucide-react'
-import type { TrainerAvailabilitySlot } from '@/services/training-session.service'
+import type { TrainerAvailabilitySlot } from '@/types/training-session'
 import { Button } from '@/components/ui/actions'
 import { Skeleton } from '@/components/ui/feedback'
 import { Box, Grid, HStack } from '@/components/ui/layout'

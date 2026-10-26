@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Trash2 } from 'lucide-react'
-import type { PaymentAccount } from '@/services/paymentAccount.service'
+import type { PaymentAccount } from '@/types/payment-account'
 import {
   getPaymentMethodLabel,
   maskPaymentAccountRef,

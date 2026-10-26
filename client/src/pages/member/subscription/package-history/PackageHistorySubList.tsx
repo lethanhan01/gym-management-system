@@ -3,7 +3,7 @@ import { Badge, Card, CardTitle } from '@/components/ui/data-display'
 import { HStack, PageEmptyState, PageSkeleton, VStack } from '@/components/ui/layout'
 import { Pagination } from '@/components/ui/navigation'
 import { Text } from '@/components/ui/typography'
-import type { Subscription } from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 import { formatDate } from '@/utils/date'
 
 const SUB_STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' }> = {

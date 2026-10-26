@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { translateNotification } from '@/lib/notification-i18n'
-import type { NotificationItem } from '@/services/notification.service'
+import type { NotificationItem } from '@/types/notification'
 import { showRealtimeNotificationToast } from '@/components/shared/notification/notification-toast'
 import {
   toNumberId,

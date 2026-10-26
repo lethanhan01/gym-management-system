@@ -3,11 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from '@/lib/toast'
 import { getApiError, getApiErrorCode } from '@/lib/api-error'
-import workoutService, {
-  type Exercise,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 import { useAuthStore } from '@/stores/authStore'
 import { todayInput, type ExerciseTargets } from './plan-builder-utils'
 

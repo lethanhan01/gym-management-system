@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import type { AttendanceLog } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import type { BadgeTone } from '@/components/ui/data-display'
 
 export function toISODate(d: Date): string {

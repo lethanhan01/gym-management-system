@@ -1,5 +1,6 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 import { queryKeys } from '@/lib/query-keys'
 
 export interface TrainerSessionFilters {

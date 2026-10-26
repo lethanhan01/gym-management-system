@@ -1,34 +1,12 @@
 import api from './api'
+import type {
+  AttendanceLog,
+  QrTokenResponse,
+  ManualCheckInPayload,
+  ListAttendanceLogsParams,
+} from '@/types/attendance'
 
-export interface AttendanceLog {
-  attendanceId: string
-  memberId: string
-  memberCode: string
-  memberName: string
-  subscriptionId: string
-  sessionId: string | null
-  startTime: string
-  endTime: string | null
-  method: 'realtime' | 'manual' | 'qr'
-}
-
-export interface QrTokenResponse {
-  token: string
-  payload: { version: 'v1'; date: string }
-  validDate: string
-  expiresAt: string
-}
-
-function monthQuery(params: {
-  memberId?: string
-  sessionId?: string
-  method?: string
-  from?: string
-  to?: string
-  month?: string
-  page?: number
-  pageSize?: number
-}) {
+function monthQuery(params: ListAttendanceLogsParams) {
   const { month, ...rest } = params
   const query: Record<string, unknown> = { ...rest }
 
@@ -43,16 +21,9 @@ function monthQuery(params: {
 }
 
 export const attendanceService = {
-  getAttendance: async (params: {
-    memberId?: string
-    sessionId?: string
-    method?: string
-    from?: string
-    to?: string
-    month?: string
-    page?: number
-    pageSize?: number
-  }): Promise<{ data: AttendanceLog[]; total: number }> => {
+  getAttendance: async (
+    params: ListAttendanceLogsParams = {}
+  ): Promise<{ data: AttendanceLog[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: AttendanceLog[]
@@ -64,10 +35,13 @@ export const attendanceService = {
     }
   },
 
-  manualCheckin: async (data: {
-    memberCode: string
-    occurredAt: string
-  }): Promise<AttendanceLog> => {
+  getLogs: async (
+    params: ListAttendanceLogsParams = {}
+  ): Promise<{ data: AttendanceLog[]; total: number }> => {
+    return attendanceService.getAttendance(params)
+  },
+
+  manualCheckin: async (data: ManualCheckInPayload): Promise<AttendanceLog> => {
     const res = await api.post<{ success: boolean; data: AttendanceLog }>(
       '/attendance/manual-checkin',
       data

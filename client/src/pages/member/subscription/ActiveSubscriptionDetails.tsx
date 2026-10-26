@@ -6,9 +6,9 @@ import {
   XCircle,
   RefreshCw,
 } from 'lucide-react'
-import type { Subscription } from '@/services/subscription.service'
-import type { Package } from '@/services/package.service'
-import type { Payment } from '@/services/payment.service'
+import type { Subscription } from '@/types/subscription'
+import type { Package } from '@/types/package'
+import type { Payment } from '@/types/payment'
 import { Button } from '@/components/ui/actions'
 import { Badge, type BadgeTone, Card } from '@/components/ui/data-display'
 import { ProgressBar } from '@/components/ui/feedback'

@@ -5,10 +5,8 @@ import { useTrainerPlansQuery } from '@/hooks/queries/useTrainerPlansQuery'
 import { useTrainerStudentsQuery } from '@/hooks/queries/useTrainerStudentsQuery'
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/utils/date'
-import workoutService, {
-  type PlanAssignment,
-  type WorkoutPlan,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { PlanAssignment, WorkoutPlan } from '@/types/workout'
 import { toast } from '@/lib/toast'
 
 export type PlanAction = { type: 'archive' | 'delete'; plan: WorkoutPlan } | null

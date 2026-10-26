@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { toast } from 'sonner'
-import chatService, { type MemberChatEligibility } from '@/services/chat.service'
+import chatService from '@/services/chat.service'
+import type { MemberChatEligibility } from '@/types/chat'
 import { useAuthStore, onLogout } from './authStore'
 import type {
   ChatMessage,
@@ -9,7 +10,7 @@ import type {
   WsMessagesSeenPayload,
   WsTypingPayload,
   WsUserStopTypingPayload,
-} from '@/@types/chat'
+} from '@/types/chat'
 
 /**
  * Phát âm thanh chime nhẹ (Web Audio API Synthesizer) khi có tin nhắn mới

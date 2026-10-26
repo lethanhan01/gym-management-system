@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Clock } from 'lucide-react'
-import type { MemberActivePlanBookingData } from '@/services/training-session.service'
+import type { MemberActivePlanBookingData } from '@/types/training-session'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Skeleton } from '@/components/ui/feedback'

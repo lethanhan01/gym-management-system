@@ -6,13 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
 import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
-import {
-  type StaffPosition,
-  staffService,
-  type StaffProfile,
-  type StaffSchedule,
-  type CreateStaffDto,
-} from '@/services/staff.service'
+import { staffService } from '@/services/staff.service'
+import type { StaffPosition, StaffProfile, StaffSchedule, CreateStaffDto } from '@/types/staff'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Form, FormField, Input, Select } from '@/components/ui/forms'

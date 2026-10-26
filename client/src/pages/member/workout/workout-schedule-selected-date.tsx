@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { CalendarX, ChevronRight, MapPin, User } from 'lucide-react'
-import type { TrainingSession } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Box, HStack, VStack } from '@/components/ui/layout'

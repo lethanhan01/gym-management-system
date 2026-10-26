@@ -15,7 +15,8 @@ import { Badge, Card } from '@/components/ui/data-display'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import workoutService, { type WorkoutPlan } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutPlan } from '@/types/workout'
 
 export interface SavedPlanCardProps {
   plan: WorkoutPlan

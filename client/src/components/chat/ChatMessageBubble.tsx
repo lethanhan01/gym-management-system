@@ -1,7 +1,7 @@
 import { AlertCircle, CheckCheck, Clock, MoreVertical, RotateCcw, Trash2 } from 'lucide-react'
 import { format, isValid, parseISO } from 'date-fns'
 import { useTranslation } from 'react-i18next'
-import type { ChatMessage } from '@/@types/chat'
+import type { ChatMessage } from '@/types/chat'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Image } from '@/components/ui/data-display'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/overlay'

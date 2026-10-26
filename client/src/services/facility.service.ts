@@ -1,52 +1,13 @@
 import api from './api'
 
-export interface GymRoom {
-  roomId: string
-  roomCode: string
-  name: string
-  roomType: string | null
-  capacity: number
-  description: string | null
-}
-
-export interface Equipment {
-  equipmentId: string
-  equipmentCode: string
-  name: string
-  roomId: string | null
-  roomName: string | null
-  status: 'active' | 'repairing' | 'broken' | 'retired'
-  importDate: string | null
-  warrantyUntil: string | null
-}
-
-export interface MaintenanceLog {
-  maintenanceId: string
-  equipmentId: string
-  reportedByStaff: { staffId: string; staffCode: string; fullName: string } | null
-  description: string
-  status: 'reported' | 'repairing' | 'resolved' | 'failed'
-  reportedAt: string
-  resolvedAt: string | null
-}
-
-export interface CreateRoomDto {
-  name: string
-  roomType?: string
-  capacity: number
-  description?: string
-}
-
-export interface CreateEquipmentDto {
-  name: string
-  roomId?: string
-  importDate?: string
-  warrantyUntil?: string
-}
-
-export interface CreateMaintenanceLogDto {
-  description: string
-}
+import type {
+  GymRoom,
+  Equipment,
+  MaintenanceLog,
+  CreateRoomDto,
+  CreateEquipmentDto,
+  CreateMaintenanceLogDto,
+} from '@/types/facility'
 
 export const facilityService = {
   listRooms: async (params?: { search?: string; roomType?: string }): Promise<GymRoom[]> => {

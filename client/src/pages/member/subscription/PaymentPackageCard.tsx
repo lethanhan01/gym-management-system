@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Calendar, Check, UserCheck, UserX } from 'lucide-react'
-import { type Package } from '@/services/package.service'
+import type { Package } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { HStack } from '@/components/ui/layout'

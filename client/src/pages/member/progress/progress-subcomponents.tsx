@@ -8,7 +8,7 @@ import { Form, FormField, Input } from '@/components/ui/forms'
 import { Box, Flex, Grid, HStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { memberService } from '@/services/member.service'
-import type { WorkoutAssignmentSummary } from '@/services/workout.service'
+import type { WorkoutAssignmentSummary } from '@/types/workout'
 import { getApiError } from '@/lib/api-error'
 import {
   bmiLabel,

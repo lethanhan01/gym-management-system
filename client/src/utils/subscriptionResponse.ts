@@ -1,4 +1,4 @@
-import type { Subscription } from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 
 export class InvalidSubscriptionResponseError extends Error {
   constructor() {

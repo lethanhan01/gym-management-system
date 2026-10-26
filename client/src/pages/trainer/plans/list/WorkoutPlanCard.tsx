@@ -13,7 +13,7 @@ import {
 import { formatDate } from '@/utils/date'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card, StatusBadge } from '@/components/ui/data-display'
-import type { PlanAssignment, WorkoutPlan } from '@/services/workout.service'
+import type { PlanAssignment, WorkoutPlan } from '@/types/workout'
 
 function Metric({ value, label }: Readonly<{ value: string | number; label: string }>) {
   return (

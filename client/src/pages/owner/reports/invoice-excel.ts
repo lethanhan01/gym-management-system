@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import { formatDateTime } from '@/utils/date'
-import type { Payment, PaymentMethod, PaymentStatus } from '@/services/payment.service'
+import type { Payment, PaymentMethod, PaymentStatus } from '@/types/payment'
 
 type Translate = TFunction<'owner'>
 

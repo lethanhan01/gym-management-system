@@ -346,6 +346,7 @@ client/src/
 ├── stores/          ← Tầng Global Client State bằng Zustand (authStore, themeStore, feature-flag.store)
 ├── styles/          ← CSS Tokens, Reset, Utilities & Stylesheets 100% HEX
 ├── test/            ← Cấu hình môi trường kiểm thử Vitest & Test Utilities
+├── types/           ← Hệ thống TypeScript Types tập trung (21 domains, common.ts, index.ts, i18next.d.ts)
 └── utils/           ← Hàm tiện ích thuần túy & tính toán nghiệp vụ (cn, date, currency, formatters, domain calculators)
 ```
 
@@ -359,6 +360,7 @@ client/src/
 | `src/hooks/` | Custom Hooks 4 tầng & Query Hooks | Cấm fetch API bằng useEffect | [**Cẩm Nang Custom Hooks**](../src/hooks/README.md) |
 | `src/stores/` | 7 modules Zustand Stores | Chỉ quản lý Client State, cấm Server Cache | [**Kiến Trúc Zustand Stores**](../src/stores/README.md) |
 | `src/services/` | 22 modules Dịch vụ mạng & API Client | 100% nhận AbortSignal, dumb transport | [**Cẩm Nang RESTful Services**](../src/services/README.md) |
+| `src/types/` | 23 modules Quản trị TypeScript Types tập trung | Domain-first (@/types/[domain]) hoặc root (@/types) | [**Cẩm Nang Hệ Thống Types**](../src/types/README.md) |
 | `src/lib/` | 12 modules Hạ tầng nền tảng & Adapters | Cấm barrel imports, direct imports 100% | [**Hạ Tầng Thư Viện Lõi**](../src/lib/README.md) |
 | `src/utils/` | 15 modules Tiện ích & Domain Calculators | Hàm thuần túy, an toàn múi giờ UTC+7 | [**Tiện Ích & Calculators**](../src/utils/README.md) |
 

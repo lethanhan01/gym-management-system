@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  feedbackService,
-  type FeedbackOptions,
-  type FeedbackTrainerOption,
-  type FeedbackEquipmentOption,
-  type FeedbackSessionOption,
-} from '@/services/feedback.service'
+import { feedbackService } from '@/services/feedback.service'
+import type { FeedbackOptions, FeedbackTrainerOption, FeedbackEquipmentOption, FeedbackSessionOption } from '@/types/feedback'
 import { useAuthStore } from '@/stores/authStore'
 
 export type FeedbackTarget = 'staff' | 'facility'

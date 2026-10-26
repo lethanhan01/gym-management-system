@@ -2,13 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import i18n from '@/lib/i18n'
 import RevenuePage from './RevenuePage'
-import {
-  reportService,
-  type RevenueData,
-  type RenewalData,
-  type MemberData,
-  type TopPackageItem,
-} from '@/services/report.service'
+import { reportService } from '@/services/report.service'
+import type { RevenueData, RenewalData, MemberData, TopPackageItem } from '@/types/report'
 
 vi.mock('@/services/report.service', () => ({
   reportService: {

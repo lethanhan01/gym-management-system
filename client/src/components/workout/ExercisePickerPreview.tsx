@@ -1,6 +1,6 @@
 import { Dumbbell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 import { Image } from '@/components/ui/data-display'
 
 export interface ExercisePickerPreviewProps {

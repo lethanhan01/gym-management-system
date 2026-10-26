@@ -3,7 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import workoutService, { type WorkoutLog } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutLog } from '@/types/workout'
 import WorkoutHistoryPage from './WorkoutHistoryPage'
 
 const mockLogs: WorkoutLog[] = [

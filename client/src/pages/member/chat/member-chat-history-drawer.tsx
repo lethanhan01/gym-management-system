@@ -5,7 +5,7 @@ import { Avatar } from '@/components/ui/data-display'
 import { HStack, VStack } from '@/components/ui/layout'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import { type ConversationSummary } from '@/@types/chat'
+import { type ConversationSummary } from '@/types/chat'
 import { formatConversationDate } from './member-chat-utils'
 
 export interface MemberChatHistoryDrawerProps {

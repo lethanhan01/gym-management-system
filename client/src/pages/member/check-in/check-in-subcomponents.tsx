@@ -1,5 +1,5 @@
 import { CheckCircle2, History, Loader2, RefreshCcw } from 'lucide-react'
-import type { AttendanceLog } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card, DescriptionList } from '@/components/ui/data-display'
 import { Box, HStack, VStack } from '@/components/ui/layout'

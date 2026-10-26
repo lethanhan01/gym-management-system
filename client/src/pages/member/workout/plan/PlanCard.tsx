@@ -15,11 +15,8 @@ import { Badge, Card } from '@/components/ui/data-display'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 import { cn } from '@/utils/cn'
 import { DayDetailModal } from './DayDetailModal'
 

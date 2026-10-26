@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Select, type SelectOption } from '@/components/ui/forms'
-import type { TrainerStudentSummary } from '@/services/member.service'
+import type { TrainerStudentSummary } from '@/types/member'
 
 export interface StudentComboboxProps {
   students: TrainerStudentSummary[]

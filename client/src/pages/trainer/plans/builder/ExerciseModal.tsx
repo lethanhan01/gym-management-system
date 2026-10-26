@@ -5,7 +5,7 @@ import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Textarea } from '@/components/ui/forms'
 import { ExerciseTargetFields } from '@/components/workout/PlanBuilderUI'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
-import type { Exercise, WorkoutPlanDay, WorkoutPlanExercise } from '@/services/workout.service'
+import type { Exercise, WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 
 interface ExerciseModalProps {
   exerciseDay: WorkoutPlanDay | null

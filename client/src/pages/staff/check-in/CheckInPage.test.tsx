@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import CheckInPage from './CheckInPage'
-import { attendanceService, type AttendanceLog, type QrTokenResponse } from '@/services/attendance.service'
+import { attendanceService } from '@/services/attendance.service'
+import type { AttendanceLog, QrTokenResponse } from '@/types/attendance'
 
 vi.mock('@/services/attendance.service', () => ({
   attendanceService: {

@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Clock } from 'lucide-react'
-import type { WorkoutPlan } from '@/services/workout.service'
+import type { WorkoutPlan } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
 import { Box, HStack } from '@/components/ui/layout'

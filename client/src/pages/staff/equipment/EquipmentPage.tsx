@@ -4,12 +4,8 @@ import { AlertTriangle, Eye, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatDate } from '@/utils/date'
-import {
-  facilityService,
-  type Equipment,
-  type GymRoom,
-  type MaintenanceLog,
-} from '@/services/facility.service'
+import { facilityService } from '@/services/facility.service'
+import type { Equipment, GymRoom, MaintenanceLog } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
 import { Form, FormField, SearchToolbar, Select, Textarea } from '@/components/ui/forms'

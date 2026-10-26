@@ -1,7 +1,7 @@
 import { Building2, Dumbbell, Sparkles, User } from 'lucide-react'
 import { HStack } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
-import type { Feedback } from '@/services/feedback.service'
+import type { Feedback } from '@/types/feedback'
 
 export function getSubjectInfo(fb: Feedback, t: (key: string, defaultVal?: string) => string) {
   if (fb.feedbackType === 'staff') {

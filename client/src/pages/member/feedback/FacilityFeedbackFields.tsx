@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FormField, Select } from '@/components/ui/forms'
 import { VStack } from '@/components/ui/layout'
-import {
-  type FeedbackRoomOption,
-  type FeedbackEquipmentOption,
-} from '@/services/feedback.service'
+import type { FeedbackRoomOption, FeedbackEquipmentOption } from '@/types/feedback'
 
 interface FacilityFeedbackFieldsProps {
   rooms: FeedbackRoomOption[]

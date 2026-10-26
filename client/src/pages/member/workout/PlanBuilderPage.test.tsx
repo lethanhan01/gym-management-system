@@ -3,9 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MemberPlanBuilderPage from './PlanBuilderPage'
-import workoutService, {
-  type WorkoutPlan,
-} from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutPlan } from '@/types/workout'
 
 vi.mock('@/services/workout.service', () => ({
   default: {

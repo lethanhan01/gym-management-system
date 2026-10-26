@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import type { WorkoutPlanDay } from '@/types/workout'
 import { buildSessionTimeline, formatTimer } from './sessionTimer'
 
 const day: WorkoutPlanDay = {

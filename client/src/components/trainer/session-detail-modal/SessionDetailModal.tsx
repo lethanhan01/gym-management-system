@@ -2,8 +2,10 @@ import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { localDateTimeInputToIso, toDateTimeLocalInput } from '@/utils/date'
-import { facilityService, type GymRoom } from '@/services/facility.service'
-import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
+import { facilityService } from '@/services/facility.service'
+import type { GymRoom } from '@/types/facility'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSessionDetail } from '@/types/training-session'
 import { Modal } from '@/components/ui/overlay'
 import type {
   ModalMode,

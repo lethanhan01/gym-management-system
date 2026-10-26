@@ -1,5 +1,5 @@
 import type { Role } from '@/stores/authStore'
-import type { NotificationItem } from '@/services/notification.service'
+import type { NotificationItem } from '@/types/notification'
 
 export function toNumberId(id: string): number {
   const parsed = Number(id)

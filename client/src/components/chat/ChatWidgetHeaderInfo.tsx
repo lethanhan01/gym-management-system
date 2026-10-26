@@ -1,6 +1,6 @@
 import { Dumbbell, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 import { Avatar, Badge } from '@/components/ui/data-display'
 
 export interface ChatWidgetHeaderInfoProps {

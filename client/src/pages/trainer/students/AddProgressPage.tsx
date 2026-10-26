@@ -8,7 +8,8 @@ import { useTranslation } from 'react-i18next'
 
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/utils/date'
-import { memberService, type TrainerStudentDetail } from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerStudentDetail } from '@/types/member'
 import { toast } from '@/lib/toast'
 
 export default function AddProgressPage() {

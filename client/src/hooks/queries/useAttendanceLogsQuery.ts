@@ -1,5 +1,6 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
-import { attendanceService, type AttendanceLog } from '@/services/attendance.service'
+import { attendanceService } from '@/services/attendance.service'
+import type { AttendanceLog } from '@/types/attendance'
 import { queryKeys } from '@/lib/query-keys'
 
 export interface AttendanceLogsFilters {

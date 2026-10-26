@@ -1,5 +1,5 @@
 import { Check, Dumbbell } from 'lucide-react'
-import type { Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
 import { cn } from '@/utils/cn'

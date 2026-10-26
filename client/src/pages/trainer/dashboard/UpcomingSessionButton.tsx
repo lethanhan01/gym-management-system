@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { formatTime } from '@/utils/date'
-import type { TrainingSession } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 const DAY_MONTH_FORMATTER = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Ho_Chi_Minh',

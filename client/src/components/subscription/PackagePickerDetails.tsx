@@ -2,7 +2,7 @@ import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
-import type { Package } from '@/services/package.service'
+import type { Package } from '@/types/package'
 import { formatVnd } from '@/utils/currency'
 import { formatDate } from '@/utils/date'
 
