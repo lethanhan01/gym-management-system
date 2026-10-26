@@ -96,8 +96,8 @@ describe('ProgressPage Component', () => {
     vi.spyOn(memberService, 'recordSelfProgress').mockResolvedValue({
       progressId: 'p-new',
       memberId: '10',
-      weight: '70',
-      bmi: '22.9',
+      weight: 70,
+      bmi: 22.9,
       goal: null,
       notes: null,
       recordedAt: new Date().toISOString(),
