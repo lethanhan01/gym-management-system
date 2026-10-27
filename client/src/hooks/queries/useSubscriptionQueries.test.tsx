@@ -19,24 +19,32 @@ const activeSub: Subscription = {
   subscriptionId: 'sub-active',
   memberId: 'm-1',
   packageId: 'pkg-1',
+  packageName: 'Standard',
+  package: null,
   trainerId: null,
+  trainerName: null,
   status: 'active',
   startDate: '2026-10-01',
   endDate: '2026-12-31',
+  daysLeft: 60,
+  cancelledAt: null,
   createdAt: '2026-10-01T00:00:00Z',
-  updatedAt: '2026-10-01T00:00:00Z',
 }
 
 const expiredSub: Subscription = {
   subscriptionId: 'sub-expired',
   memberId: 'm-1',
   packageId: 'pkg-1',
+  packageName: 'Standard',
+  package: null,
   trainerId: null,
+  trainerName: null,
   status: 'expired',
   startDate: '2026-01-01',
   endDate: '2026-06-01',
+  daysLeft: 0,
+  cancelledAt: null,
   createdAt: '2026-01-01T00:00:00Z',
-  updatedAt: '2026-06-01T00:00:00Z',
 }
 
 describe('useSubscriptionQueries', () => {

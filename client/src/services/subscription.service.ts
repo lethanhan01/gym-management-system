@@ -18,6 +18,7 @@ const subscriptionService = {
       ...(options.accessToken
         ? { headers: { Authorization: `Bearer ${options.accessToken}` } }
         : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
     }
 
     const res = await api.get<{ success: boolean; data: Subscription[] }>(

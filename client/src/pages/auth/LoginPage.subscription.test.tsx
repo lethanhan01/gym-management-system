@@ -10,7 +10,7 @@ import { authService } from '@/services/auth.service'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
 import { makeSubscription } from '@/test/subscriptionFactory'
-import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
+import { renderWithQueryClient } from '@/test/query-test-utils'
 
 vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
 vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))

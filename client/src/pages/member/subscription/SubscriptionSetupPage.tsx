@@ -6,7 +6,6 @@ import type { Package } from '@/types/package'
 import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import trainerService from '@/services/trainer.service'
 import type { Trainer } from '@/types/trainer'
-import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Page } from '@/components/ui/layout'
@@ -15,7 +14,6 @@ import { TrainerPickerStep } from './TrainerPickerStep'
 
 export default function SubscriptionSetupPage() {
   const { t } = useTranslation('member')
-  const user = useAuthStore((state) => state.user)
   const [packages, setPackages] = useState<Package[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)

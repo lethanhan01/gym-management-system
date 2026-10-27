@@ -29,11 +29,9 @@ const sampleStaffLogs: StaffAttendanceLog[] = [
   {
     logId: 'log-1',
     staffId: 's-1',
-    staffName: 'Staff Member',
     checkIn: '2026-10-27T08:00:00Z',
     checkOut: null,
-    workShift: 'morning',
-    totalHours: null,
+    durationMinutes: null,
   },
 ]
 
@@ -64,11 +62,9 @@ describe('useStaffAttendanceQueries', () => {
     const newLog: StaffAttendanceLog = {
       logId: 'log-2',
       staffId: 's-1',
-      staffName: 'Staff Member',
       checkIn: '2026-10-27T13:00:00Z',
       checkOut: null,
-      workShift: 'afternoon',
-      totalHours: null,
+      durationMinutes: null,
     }
     vi.mocked(staffAttendanceService.checkIn).mockResolvedValue(newLog)
 
@@ -90,7 +86,7 @@ describe('useStaffAttendanceQueries', () => {
     const updatedLog: StaffAttendanceLog = {
       ...sampleStaffLogs[0],
       checkOut: '2026-10-27T12:00:00Z',
-      totalHours: 4,
+      durationMinutes: 240,
     }
     vi.mocked(staffAttendanceService.checkOut).mockResolvedValue(updatedLog)
 

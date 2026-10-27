@@ -8,7 +8,7 @@ import packageService from '@/services/package.service'
 import paymentService from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/actions'
-import { Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
 import { parsePackageBenefits } from '@/utils/package'
@@ -169,13 +169,13 @@ export default function CurrentPackagePage() {
   return (
     <Page>
       <PageHeader
-        eyebrow={t('subscription.current.eyebrow')}
-        title={t('subscription.current.title')}
-        description={t('subscription.current.subtitle')}
+        eyebrow="Gói tập"
+        title="Gói tập hiện tại"
+        description="Xem chi tiết và quản lý gói tập hiện tại của bạn."
         actions={
           subscription?.status === 'active' ? (
             <Button variant="secondary" onClick={() => setPkgModalOpen(true)}>
-              {t('subscription.current.buttonChangePackage')}
+              {t('subscription.current.actionAvailable', { defaultValue: 'Các gói hiện có' })}
             </Button>
           ) : undefined
         }
@@ -186,26 +186,24 @@ export default function CurrentPackagePage() {
       <ConfirmDialog
         open={Boolean(cancelTarget)}
         title={t('subscription.current.cancelDialog.title')}
-        confirmLabel={t('subscription.current.cancelDialog.buttonConfirmCancel')}
-        cancelLabel={t('subscription.current.cancelDialog.buttonKeep')}
-        destructive
-        isLoading={cancelling}
-        onConfirm={handleCancel}
-        onCancel={() => setCancelTarget(null)}
-      >
-        <VStack gap={2}>
-          <Text size="sm" tone="secondary">
+        description={
+          <Text size="sm" tone="muted">
             {cancelTarget?.status === 'pending'
               ? t('subscription.current.cancelDialog.bodyPending')
               : t('subscription.current.cancelDialog.bodyActive')}
           </Text>
-        </VStack>
-      </ConfirmDialog>
+        }
+        confirmLabel={t('subscription.current.cancelDialog.buttonConfirmCancel')}
+        cancelLabel={t('subscription.current.cancelDialog.buttonKeep')}
+        variant="danger"
+        loading={cancelling}
+        onConfirm={handleCancel}
+        onClose={() => setCancelTarget(null)}
+      />
 
       <AvailablePackagesModal
         open={pkgModalOpen}
-        onOpenChange={setPkgModalOpen}
-        currentPackageId={subscription?.packageId}
+        onClose={() => setPkgModalOpen(false)}
       />
     </Page>
   )
