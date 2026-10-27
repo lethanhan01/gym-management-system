@@ -4,13 +4,27 @@ import { useSubscriptionExpiry } from './useSubscriptionExpiry'
 import subscriptionService from '@/services/subscription.service'
 import type { Subscription } from '@/types/subscription'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { createQueryWrapper } from '@/test/query-test-utils'
 
 vi.mock('@/services/subscription.service', () => ({
   default: {
     getByMember: vi.fn(),
   },
+}))
+
+let mockHasActiveSub = true
+
+vi.mock('@/hooks/queries/useSubscriptionQueries', () => ({
+  useActiveSubscription: () => ({
+    hasActiveSub: mockHasActiveSub,
+    isLoading: false,
+    isSuccess: true,
+    isError: false,
+    subscriptions: [],
+    errorCode: null,
+    checkedMemberId: 'm1',
+    refetch: vi.fn(),
+  }),
 }))
 
 const sampleActiveSub: Subscription = {
@@ -48,6 +62,7 @@ describe('useSubscriptionExpiry', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    mockHasActiveSub = true
     useAuthStore.setState({
       user: {
         userId: 'u1',
@@ -56,11 +71,6 @@ describe('useSubscriptionExpiry', () => {
         fullName: 'Nguyễn Văn A',
         email: 'a@example.com',
       },
-    })
-    useSubscriptionStore.setState({
-      hasActiveSub: true,
-      checkedMemberId: 'm1',
-      setResolvedStatus: vi.fn(),
     })
   })
 
@@ -78,11 +88,8 @@ describe('useSubscriptionExpiry', () => {
     expect(onExpired).not.toHaveBeenCalled()
   })
 
-  it('triggers onExpired and sets resolved status to false when subscription expires', async () => {
+  it('triggers onExpired when subscription expires', async () => {
     vi.mocked(subscriptionService.getByMember).mockResolvedValue([sampleExpiredSub])
-
-    const setResolvedStatus = vi.fn()
-    useSubscriptionStore.setState({ setResolvedStatus, hasActiveSub: true })
 
     renderHook(() => useSubscriptionExpiry(onExpired), {
       wrapper: createQueryWrapper(),
@@ -91,12 +98,10 @@ describe('useSubscriptionExpiry', () => {
     await waitFor(() => {
       expect(onExpired).toHaveBeenCalledTimes(1)
     })
-
-    expect(setResolvedStatus).toHaveBeenCalledWith(false, 'm1')
   })
 
   it('does not trigger query if hasActiveSub is false', () => {
-    useSubscriptionStore.setState({ hasActiveSub: false })
+    mockHasActiveSub = false
 
     renderHook(() => useSubscriptionExpiry(onExpired), {
       wrapper: createQueryWrapper(),

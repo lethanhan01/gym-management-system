@@ -6,7 +6,6 @@ import { createTestQueryClient } from '@/test/query-test-utils'
 import CurrentPackagePage from './CurrentPackagePage'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import paymentService from '@/services/payment.service'
 import packageService from '@/services/package.service'
@@ -81,7 +80,6 @@ describe('CurrentPackagePage notification toasts', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('vi')
     vi.clearAllMocks()
-    useSubscriptionStore.getState().clear()
     useAuthStore.getState().clearAuth()
     mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
     mockedListByMember.mockResolvedValue([])

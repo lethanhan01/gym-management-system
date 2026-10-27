@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import paymentService from '@/services/payment.service'
 import type { PaymentMethod } from '@/types/payment'
 import paymentAccountService from '@/services/paymentAccount.service'
 import type { PaymentAccount } from '@/types/payment-account'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { queryKeys } from '@/lib/query-keys'
 import { toast } from '@/lib/toast'
 
 export interface PayState {
@@ -23,10 +24,10 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
   const state = location.state as PayState | null
 
   const user = useAuthStore((s) => s.user)
-  const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
 
   const [method, setMethod] = useState<PaymentMethod>('cash')
   const [bankName, setBankName] = useState('')
@@ -121,6 +122,9 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
           ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
         })
         await saveAccountIfNeeded()
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.subscription.member(user.memberId),
+        })
         navigate('/member/subscription/current', { state: { justActivated: true }, replace: true })
         return
       }
@@ -160,7 +164,9 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
         ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
       })
       await saveAccountIfNeeded()
-      setResolvedStatus(true, user.memberId)
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.subscription.member(user.memberId),
+      })
       navigate('/member', { replace: true })
     } catch (err) {
       const e = err as { response?: { status?: number; data?: { message?: string } } }

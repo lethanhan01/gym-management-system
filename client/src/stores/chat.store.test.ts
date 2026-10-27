@@ -34,9 +34,14 @@ vi.mock('@/services/chat.service', () => ({
   },
 }))
 
-// Mock sonner toast
-vi.mock('sonner', () => ({
-  toast: vi.fn(),
+// Mock @/lib/toast
+vi.mock('@/lib/toast', () => ({
+  toast: Object.assign(vi.fn(), {
+    info: vi.fn(),
+    success: vi.fn(),
+    error: vi.fn(),
+    warning: vi.fn(),
+  }),
 }))
 
 describe('chat.store (Zustand)', () => {

@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AxiosError, type AxiosResponse } from 'axios'
 import LiffEntryPage from './LiffEntryPage'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import i18n from '@/lib/i18n'
 
 const mocks = vi.hoisted(() => ({
@@ -66,7 +65,6 @@ describe('LiffEntryPage', () => {
     await i18n.changeLanguage('vi')
     localStorage.clear()
     useAuthStore.getState().clearAuth()
-    useSubscriptionStore.getState().clear()
     liff.isLoggedIn.mockReturnValue(true)
     liff.getDecodedIDToken.mockReturnValue({ exp: Math.floor(Date.now() / 1000) + 3_600 })
     liff.getIDToken.mockReturnValue('line-id-token')

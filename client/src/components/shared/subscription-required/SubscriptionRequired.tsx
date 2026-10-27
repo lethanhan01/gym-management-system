@@ -3,21 +3,23 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { PageErrorState } from '@/components/ui/layout'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { RETRYABLE_ERRORS } from './subscription-required.types'
 
 export function SubscriptionRequired() {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
   const clearAuth = useAuthStore((state) => state.clearAuth)
-  const status = useSubscriptionStore((state) => state.status)
-  const hasActiveSub = useSubscriptionStore((state) => state.hasActiveSub)
-  const errorCode = useSubscriptionStore((state) => state.errorCode)
-  const checkedMemberId = useSubscriptionStore((state) => state.checkedMemberId)
-  const retry = useSubscriptionStore((state) => state.retry)
-  const clearSubscription = useSubscriptionStore((state) => state.clear)
+  const {
+    hasActiveSub,
+    isLoading,
+    isError,
+    errorCode,
+    checkedMemberId,
+    refetch,
+  } = useActiveSubscription()
 
-  if (status === 'idle' || status === 'loading') {
+  if (isLoading) {
     return (
       <output
         className="flex min-h-[60vh] items-center justify-center"
@@ -28,7 +30,7 @@ export function SubscriptionRequired() {
     )
   }
 
-  if (status === 'error') {
+  if (isError) {
     const code = errorCode ?? 'unknown'
     const message = t(`subscription.access.errors.${code}`)
     const canRetry = RETRYABLE_ERRORS.has(code) && checkedMemberId !== null
@@ -38,7 +40,7 @@ export function SubscriptionRequired() {
       <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col justify-center gap-4">
         <PageErrorState
           message={message}
-          onRetry={canRetry ? () => void retry().catch(() => undefined) : undefined}
+          onRetry={canRetry ? () => void refetch() : undefined}
           retryLabel={t('subscription.access.retry')}
         />
         {requiresLogout && (
@@ -47,7 +49,6 @@ export function SubscriptionRequired() {
             variant="outline"
             className="self-center"
             onClick={() => {
-              clearSubscription()
               clearAuth()
               navigate('/login', { replace: true })
             }}

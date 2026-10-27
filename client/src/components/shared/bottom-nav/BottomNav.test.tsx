@@ -3,9 +3,17 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { useWorkoutSessionControlStore } from '@/stores/workoutSessionControlStore'
 import { BottomNav } from './BottomNav'
+
+vi.mock('@/hooks/queries/useSubscriptionQueries', () => ({
+  useActiveSubscription: vi.fn(() => ({
+    hasActiveSub: true,
+    isLoading: false,
+    isError: false,
+    subscription: null,
+  })),
+}))
 
 function renderBottomNav(path = '/member') {
   return render(
@@ -29,7 +37,6 @@ describe('BottomNav component', () => {
       },
       'token'
     )
-    useSubscriptionStore.setState({ hasActiveSub: true, status: 'success' })
     useWorkoutSessionControlStore.getState().setControls(null)
   })
 

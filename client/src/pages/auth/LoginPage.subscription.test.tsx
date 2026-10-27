@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import LoginPage from './LoginPage'
@@ -9,8 +9,8 @@ import { SubscriptionRequired } from '@/components/shared/subscription-required/
 import { authService } from '@/services/auth.service'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { makeSubscription } from '@/test/subscriptionFactory'
+import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
 
 vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
 vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))
@@ -45,7 +45,6 @@ function PaymentStateProbe() {
 describe('LoginPage subscription handoff', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    useSubscriptionStore.getState().clear()
     useAuthStore.getState().clearAuth()
   })
 
@@ -63,7 +62,7 @@ describe('LoginPage subscription handoff', () => {
     mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -81,7 +80,6 @@ describe('LoginPage subscription handoff', () => {
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await screen.findByText('Member destination')
-    await waitFor(() => expect(useSubscriptionStore.getState().status).toBe('success'))
     expect(mockedGetByMember).toHaveBeenCalledTimes(1)
   })
 
@@ -105,7 +103,7 @@ describe('LoginPage subscription handoff', () => {
     ])
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route element={<AuthLayout />}>
@@ -125,11 +123,6 @@ describe('LoginPage subscription handoff', () => {
 
     await screen.findByText('Subscription setup')
     expect(screen.queryByText('Member dashboard')).not.toBeInTheDocument()
-    expect(useSubscriptionStore.getState()).toMatchObject({
-      status: 'success',
-      hasActiveSub: false,
-      checkedMemberId: '15',
-    })
     expect(mockedGetByMember).toHaveBeenCalledTimes(1)
   })
 
@@ -157,7 +150,7 @@ describe('LoginPage subscription handoff', () => {
     mockedGetByMember.mockResolvedValue([makeSubscription({ memberId: '15', endDate: '2099-01-01' })])
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -204,7 +197,7 @@ describe('LoginPage subscription handoff', () => {
     })
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -220,7 +213,6 @@ describe('LoginPage subscription handoff', () => {
     await screen.findByText('Email hoặc mật khẩu không đúng.')
     expect(screen.queryByText('Member destination')).not.toBeInTheDocument()
     expect(useAuthStore.getState().user).toBeNull()
-    expect(useSubscriptionStore.getState().status).toBe('idle')
   })
 
   it('continues a pending subscription with package data at payment checkout', async () => {
@@ -252,7 +244,7 @@ describe('LoginPage subscription handoff', () => {
     ])
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -270,11 +262,6 @@ describe('LoginPage subscription handoff', () => {
     expect(screen.getByText(/"packageName":"Standard"/)).toBeVisible()
     expect(screen.getByText(/"price":500000/)).toBeVisible()
     expect(screen.getByText(/"subscriptionId":"44"/)).toBeVisible()
-    expect(useSubscriptionStore.getState()).toMatchObject({
-      status: 'success',
-      hasActiveSub: false,
-      checkedMemberId: '15',
-    })
   })
 
   it('hands a failed check to the error guard without issuing a second request', async () => {
@@ -291,7 +278,7 @@ describe('LoginPage subscription handoff', () => {
     mockedGetByMember.mockRejectedValue({ isAxiosError: true, response: { status: 403 } })
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -333,7 +320,7 @@ describe('LoginPage subscription handoff', () => {
     )
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -367,7 +354,7 @@ describe('LoginPage subscription handoff', () => {
     mockedGetByMember.mockRejectedValue({ isAxiosError: true })
     const user = userEvent.setup()
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter initialEntries={['/login']}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />

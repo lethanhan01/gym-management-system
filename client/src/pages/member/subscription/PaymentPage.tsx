@@ -7,7 +7,6 @@ import paymentService from '@/services/payment.service'
 import type { PaymentMethod } from '@/types/payment'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { queryKeys } from '@/lib/query-keys'
 import { useActivePackagesQuery } from '@/hooks/queries/useActivePackagesQuery'
 import { Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
@@ -27,7 +26,6 @@ export default function PaymentPage() {
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
-  const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
 
   function handleSelect(pkg: Package) {
     setSelected(pkg)
@@ -51,7 +49,6 @@ export default function PaymentPage() {
         method,
         amount: Number(selected.price),
       })
-      setResolvedStatus(true, user.memberId)
       await queryClient.invalidateQueries({
         queryKey: queryKeys.subscription.member(user.memberId),
       })

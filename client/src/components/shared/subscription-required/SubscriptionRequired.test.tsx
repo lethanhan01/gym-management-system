@@ -2,10 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { SubscriptionRequired } from './SubscriptionRequired'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { useAuthStore } from '@/stores/authStore'
 
-const originalRetry = useSubscriptionStore.getState().retry
+vi.mock('@/hooks/queries/useSubscriptionQueries', () => ({
+  useActiveSubscription: vi.fn(),
+}))
 
 function renderGuard() {
   return render(
@@ -24,13 +26,20 @@ function renderGuard() {
 describe('SubscriptionRequired', () => {
   beforeEach(() => {
     localStorage.setItem('gym-locale', 'vi')
-    useSubscriptionStore.setState({ retry: originalRetry })
-    useSubscriptionStore.getState().clear()
+    vi.clearAllMocks()
     useAuthStore.getState().clearAuth()
   })
 
   it('shows a labelled spinner only while access is unresolved', () => {
-    useSubscriptionStore.setState({ status: 'loading', checkedMemberId: '10' })
+    vi.mocked(useActiveSubscription).mockReturnValue({
+      subscriptions: [],
+      hasActiveSub: null,
+      isLoading: true,
+      isError: false,
+      errorCode: null,
+      checkedMemberId: '10',
+      refetch: vi.fn(),
+    })
     renderGuard()
 
     expect(screen.getByRole('status', { name: 'Đang kiểm tra quyền truy cập gói tập' })).toBeVisible()
@@ -38,37 +47,51 @@ describe('SubscriptionRequired', () => {
   })
 
   it('renders member content after a successful active result', () => {
-    useSubscriptionStore.setState({ status: 'success', hasActiveSub: true, checkedMemberId: '10' })
+    vi.mocked(useActiveSubscription).mockReturnValue({
+      subscriptions: [],
+      hasActiveSub: true,
+      isLoading: false,
+      isError: false,
+      errorCode: null,
+      checkedMemberId: '10',
+      refetch: vi.fn(),
+    })
     renderGuard()
 
     expect(screen.getByText('Member content')).toBeVisible()
   })
 
   it('redirects a resolved inactive member to setup', () => {
-    useSubscriptionStore.setState({ status: 'success', hasActiveSub: false, checkedMemberId: '10' })
+    vi.mocked(useActiveSubscription).mockReturnValue({
+      subscriptions: [],
+      hasActiveSub: false,
+      isLoading: false,
+      isError: false,
+      errorCode: null,
+      checkedMemberId: '10',
+      refetch: vi.fn(),
+    })
     renderGuard()
 
     expect(screen.getByText('Subscription setup')).toBeVisible()
   })
 
   it('shows a retryable terminal error instead of an endless spinner', () => {
-    const retry = vi.fn().mockImplementation(async () => {
-      useSubscriptionStore.setState({ status: 'success', hasActiveSub: true, errorCode: null })
-      return { subscriptions: [], hasActiveSub: true }
-    })
-    useSubscriptionStore.setState({
-      status: 'error',
+    const refetch = vi.fn()
+    vi.mocked(useActiveSubscription).mockReturnValue({
+      subscriptions: [],
       hasActiveSub: null,
+      isLoading: false,
+      isError: true,
       errorCode: 'network',
       checkedMemberId: '10',
-      retry,
+      refetch,
     })
     renderGuard()
 
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }))
-    expect(retry).toHaveBeenCalledTimes(1)
-    expect(screen.getByText('Member content')).toBeVisible()
+    expect(refetch).toHaveBeenCalledTimes(1)
   })
 
   it('offers logout when the member profile is missing', () => {
@@ -82,16 +105,19 @@ describe('SubscriptionRequired', () => {
       },
       'token'
     )
-    useSubscriptionStore.setState({
-      status: 'error',
+    vi.mocked(useActiveSubscription).mockReturnValue({
+      subscriptions: [],
+      hasActiveSub: false,
+      isLoading: false,
+      isError: true,
       errorCode: 'missing_member_profile',
       checkedMemberId: null,
+      refetch: vi.fn(),
     })
     renderGuard()
 
     fireEvent.click(screen.getByRole('button', { name: 'Đăng xuất' }))
     expect(screen.getByText('Login page')).toBeVisible()
     expect(useAuthStore.getState().user).toBeNull()
-    expect(useSubscriptionStore.getState().status).toBe('idle')
   })
 })

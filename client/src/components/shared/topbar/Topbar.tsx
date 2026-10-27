@@ -2,7 +2,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { ShoppingBag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { Button } from '@/components/ui/actions'
 import { ThemeToggle } from '@/components/ui/navigation'
 import { LanguageSwitcher } from '@/components/ui/typography'
@@ -18,7 +18,7 @@ export function Topbar({ className }: Readonly<TopbarProps> = {}) {
   const { t: tMember } = useTranslation('member')
 
   const role = user?.roles[0]
-  const hasActiveSub = useSubscriptionStore((s) => s.hasActiveSub)
+  const { hasActiveSub } = useActiveSubscription()
   const showSubCta = role === 'member' && hasActiveSub === false && pathname !== '/member/subscription/setup'
 
   return (

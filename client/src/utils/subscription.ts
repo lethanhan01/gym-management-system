@@ -1,4 +1,6 @@
+import axios from 'axios'
 import type { Subscription } from '@/types/subscription'
+import { InvalidSubscriptionResponseError } from '@/utils/subscriptionResponse'
 
 export const GYM_TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
@@ -41,8 +43,33 @@ export function isSubscriptionActive(
 }
 
 export function hasActiveSubscription(
-  subscriptions: SubscriptionAccessCandidate[],
+  subscriptions?: SubscriptionAccessCandidate[] | null,
   now = new Date()
 ): boolean {
+  if (!Array.isArray(subscriptions)) return false
   return subscriptions.some((subscription) => isSubscriptionActive(subscription, now))
+}
+
+export type SubscriptionCheckErrorCode =
+  | 'timeout'
+  | 'network'
+  | 'forbidden'
+  | 'service_unavailable'
+  | 'invalid_response'
+  | 'missing_member_profile'
+  | 'unknown'
+
+const TRANSIENT_HTTP_STATUSES = new Set([500, 502, 503, 504])
+
+export function classifySubscriptionCheckError(error: unknown): SubscriptionCheckErrorCode {
+  if (error instanceof InvalidSubscriptionResponseError) return 'invalid_response'
+  if (!axios.isAxiosError(error)) return 'unknown'
+
+  if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') return 'timeout'
+
+  const status = error.response?.status
+  if (status === 403) return 'forbidden'
+  if (status !== undefined && TRANSIENT_HTTP_STATUSES.has(status)) return 'service_unavailable'
+  if (!error.response) return 'network'
+  return 'unknown'
 }

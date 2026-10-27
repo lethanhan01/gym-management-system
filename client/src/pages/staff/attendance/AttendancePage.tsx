@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { CalendarX, ChevronLeft, ChevronRight, Clock, LogIn, LogOut, Timer } from 'lucide-react'
 import staffAttendanceService from '@/services/staffAttendance.service'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
-import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
+import {
+  useStaffAttendanceToday,
+  useStaffCheckIn,
+  useStaffCheckOut,
+} from '@/hooks/queries/useStaffAttendanceQueries'
 import { Button } from '@/components/ui/actions'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { getApiError } from '@/lib/api-error'
@@ -358,11 +362,15 @@ export default function StaffAttendancePage() {
   const { t } = useTranslation('staff')
 
   // Trạng thái chấm vào/ra + timer dùng chung với Dashboard.
-  const openLog = useStaffAttendanceStore((s) => s.openLog)
-  const actionLoading = useStaffAttendanceStore((s) => s.actionLoading)
-  const loadAttendance = useStaffAttendanceStore((s) => s.load)
-  const storeCheckIn = useStaffAttendanceStore((s) => s.checkIn)
-  const storeCheckOut = useStaffAttendanceStore((s) => s.checkOut)
+  const { data: attendanceData } = useStaffAttendanceToday()
+  const openLog = attendanceData?.openLog ?? null
+  const checkInMutation = useStaffCheckIn()
+  const checkOutMutation = useStaffCheckOut()
+  const actionLoading = checkInMutation.isPending || checkOutMutation.isPending
+
+
+
+
 
   const [calMonth, setCalMonth] = useState(() => {
     const d = new Date()
@@ -390,17 +398,17 @@ export default function StaffAttendancePage() {
     loadCalLogs()
   }, [loadCalLogs])
 
-  useEffect(() => {
-    void loadAttendance()
-  }, [loadAttendance])
+
+
+
 
   async function handleCheckIn() {
-    const log = await storeCheckIn()
+    const log = await checkInMutation.mutateAsync().catch(() => null)
     if (log) setCalLogs((prev) => [log, ...prev])
   }
 
   async function handleCheckOut() {
-    const updated = await storeCheckOut()
+    const updated = await checkOutMutation.mutateAsync().catch(() => null)
     if (updated) {
       setCalLogs((prev) => prev.map((l) => (l.logId === updated.logId ? updated : l)))
     } else {

@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { User, CreditCard, LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+
 import { Avatar } from '@/components/ui/data-display'
 import { ThemeSegmentedControl } from '@/components/ui/navigation'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay'
@@ -12,7 +12,6 @@ import { cn } from '@/utils/cn'
 export function TopbarAvatarDropdown() {
   const user = useAuthStore((state) => state.user)
   const clearAuth = useAuthStore((state) => state.clearAuth)
-  const clearSubscription = useSubscriptionStore((state) => state.clear)
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -37,7 +36,6 @@ export function TopbarAvatarDropdown() {
 
   function handleLogout() {
     setOpen(false)
-    clearSubscription()
     clearAuth()
     navigate('/login', { replace: true })
   }

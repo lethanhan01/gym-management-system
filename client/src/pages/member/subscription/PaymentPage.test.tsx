@@ -9,7 +9,6 @@ import type { Package } from '@/types/package'
 import paymentService from '@/services/payment.service'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 
 const mockNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {
@@ -82,7 +81,6 @@ describe('PaymentPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useAuthStore.getState().clearAuth()
-    useSubscriptionStore.getState().clear()
     vi.mocked(packageService.list).mockResolvedValue({
       data: samplePackages,
       meta: { page: 1, pageSize: 10, total: 2 },
@@ -252,8 +250,6 @@ describe('PaymentPage', () => {
         state: { paymentSuccess: true },
       })
     })
-
-    expect(useSubscriptionStore.getState().hasActiveSub).toBe(true)
   })
 
   it('TC-PM-08: handles 401 error during payment by redirecting to login', async () => {

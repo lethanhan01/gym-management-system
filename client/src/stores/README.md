@@ -1,8 +1,8 @@
 # RoGym Zustand Stores & Client State Architecture (README)
 
 > **Cẩm Nang Kiến Trúc Quản Lý Trạng Thái Client RoGym Frontend (`client/src/stores/`)**  
-> *Phiên bản:* 2.0.0 (React Enterprise Standard)  
-> *Cập nhật lần cuối:* 2026-10-23  
+> *Phiên bản:* 2.1.0 (React Enterprise Standard — Pure Client Stores & TanStack Query v5 Decoupling)  
+> *Cập nhật lần cuối:* 2026-10-27  
 > *Phạm vi áp dụng:* Toàn bộ lập trình viên frontend khi tạo mới, sử dụng, hoặc tái cấu trúc các kho trạng thái toàn cục (Global Client State), phiên đăng nhập, giao diện, và cờ tính năng trong RoGym Management System.  
 > *Tài liệu liên quan:* [Cổng Quy Chuẩn Master Frontend](../../FRONTEND_CONVENTIONS.md) | [Chuyên Đề 01: Kiến Trúc & Cấu Trúc Thư Mục](../../docs/01-architecture-and-structure.md) | [Chuyên Đề 02: Quản Lý Trạng Thái](../../docs/02-state-management.md) | [Chuyên Đề 10: Bảo Mật & Xác Thực](../../docs/10-frontend-security-and-auth.md) | [Hạ Tầng Thư Viện Lõi (`src/lib/README.md`)](../lib/README.md)
 
@@ -15,7 +15,7 @@
 3. [Chương 3: Cơ Chế Dọn Dẹp Tài Nguyên Tập Trung Với `onLogout` Listener Pattern](#chương-3-cơ-chế-dọn-dẹp-tài-nguyên-tập-trung-với-onlogout-listener-pattern)
 4. [Chương 4: Nhận Diện Anti-patterns & Cẩm Nang Tái Cấu Trúc (Refactoring Playbook)](#chương-4-nhận-diện-anti-patterns-cẩm-nang-tái-cấu-trúc-refactoring-playbook)
 5. [Chương 5: Cây Quyết Định Chọn Nơi Lưu Trữ Trạng Thái Trong 15 Giây (Decision Tree)](#chương-5-cây-quyết-định-chọn-nơi-lưu-trữ-trạng-thái-trong-15-giây-decision-tree)
-6. [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (7 Modules Stores)](#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores)
+6. [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (5 Modules Client Stores)](#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores)
 7. [Chương 7: Tiêu Chuẩn Kiểm Thử Zustand Stores Với Vitest (Unit Testing Standards)](#chương-7-tiêu-chuẩn-kiểm-thử-zustand-stores-với-vitest-unit-testing-standards)
 8. [Chương 8: Quy Chuẩn Nghiêm Cấm & Cảnh Báo Lạm Dụng (Anti-Abuse Directives & Severe System Consequences)](#chương-8-quy-chuẩn-nghiêm-cấm-cảnh-báo-lạm-dụng-anti-abuse-directives-severe-system-consequences)
 9. [Chương 9: Quy Định Bắt Buộc & Bảng Tra Cứu Nhanh 5 Giây (Quick Reference)](#chương-9-quy-định-bắt-buộc-bảng-tra-cứu-nhanh-5-giây-quick-reference)
@@ -79,24 +79,40 @@ const clearAuth = useAuthStore((s) => s.clearAuth)
 
 Khi sử dụng Atomic Selector, React Component chỉ re-render khi và chỉ khi giá trị mà selector trả về thực sự thay đổi (so sánh bằng `Object.is`).
 
-### 2.2 Đồng Bộ Đa Tab (Multi-Tab Synchronization)
+Để tiện dụng cho các components, các store export sẵn các atomic hooks tiện ích:
+- `useCurrentUser()` & `useIsAuthenticated()` (từ `authStore.ts`)
+- `useCurrentTheme()` & `useResolvedTheme()` (từ `themeStore.ts`)
+- `useFeatureFlag(flagKey)` (từ `feature-flag.store.ts`)
+- `useWorkoutControls()` (từ `workoutSessionControlStore.ts`)
+
+### 2.2 Đồng Bộ Đa Tab Bền Vững Với `CrossTabSyncManager`
 
 Khi người dùng mở ứng dụng trên nhiều tab trình duyệt:
 1. Nếu người dùng **Đăng xuất (Logout)** ở Tab A, Tab B phải lập tức xóa session và chuyển hướng về trang đăng nhập để bảo mật.
 2. Nếu người dùng **Đổi Theme** ở Tab A, Tab B phải lập tức cập nhật giao diện mà không cần reload trang.
 
-`authStore` và `themeStore` sử dụng middleware `persist` ghi dữ liệu vào `localStorage`. Để đồng bộ tức thì giữa các tab, một listener theo dõi sự kiện `storage` được kích hoạt:
+Hệ thống sử dụng lớp hạ tầng chuẩn hóa [`CrossTabSyncManager`](../lib/cross-tab-sync.ts) tích hợp kênh giao tiếp hai lớp:
+- **Lớp 1 (Ưu tiên):** `BroadcastChannel` cho tốc độ truyền tin tức thì (sub-millisecond) giữa các browser contexts cùng origin.
+- **Lớp 2 (Fallback):** Sự kiện `storage` trên `window` cho các trình duyệt hoặc môi trường iframe không hỗ trợ BroadcastChannel.
 
 ```typescript
-// Lắng nghe sự kiện đồng bộ từ các Tab khác
-if (typeof window !== 'undefined') {
-  window.addEventListener('storage', (event) => {
-    if (event.key === 'gym-auth' && !event.newValue) {
-      // Khi Tab khác xóa token, Tab hiện tại lập tức reset auth
-      useAuthStore.getState().clearAuth()
-    }
-  })
+// src/lib/cross-tab-sync.ts & src/stores/authStore.ts
+import { getCrossTabSyncManager } from '@/lib/cross-tab-sync'
+
+const syncManager = getCrossTabSyncManager()
+
+// Phát tín hiệu khi Tab A logout
+export function clearAuth() {
+  // ... clear local state
+  syncManager.broadcast({ type: 'AUTH_LOGOUT' })
 }
+
+// Tab B lắng nghe và tự động dọn dẹp phiên làm việc
+syncManager.subscribe((message) => {
+  if (message.type === 'AUTH_LOGOUT') {
+    useAuthStore.getState().clearAuth()
+  }
+})
 ```
 
 ---
@@ -166,34 +182,41 @@ export function notifyLogout(): void {
 
 ## CHƯƠNG 4: NHẬN DIỆN ANTI-PATTERNS & CẨM NANG TÁI CẤU TRÚC (REFACTORING PLAYBOOK)
 
-Trong mã nguồn hiện hữu, có một số store được xây dựng ở giai đoạn đầu chứa các anti-pattern cần được nhận diện rõ ràng và đưa vào lộ trình tái cấu trúc:
+Trong mã nguồn ban đầu, các anti-pattern dưới đây đã được nhận diện, cô lập và di dời thành công 100%:
 
-| Anti-pattern | Vị Trí Phát Hiện | Phân Tích Rủi Ro Kỹ Thuật | Phương Án Tái Cấu Trúc Mục Tiêu |
+| Anti-pattern | Vị Trí Ban Đầu | Phân Tích Rủi Ro Kỹ Thuật | Trạng Thái & Giải Pháp Đã Triển Khai |
 | :--- | :--- | :--- | :--- |
-| **Server Cache Trong Zustand** | [`subscriptionStore.ts`](subscriptionStore.ts) | Tự triển khai biến `inFlight`, `lastSuccessfulResult`, đếm thế hệ `generation`, và vòng lặp `retry` thủ công trong Zustand. Gây duplicate tính năng với TanStack Query. | Xóa bỏ `subscriptionStore`. Chuyển sang hook `useSubscriptionCheck(memberId)` sử dụng `useQuery`. |
-| **Lưu Records & Toast Trong Store** | [`staffAttendanceStore.ts`](staffAttendanceStore.ts) | Lưu mảng `todayLogs` của server, tự gọi `toast.success` trong action của Zustand thay vì để UI quản lý. | Chuyển sang hook `useStaffAttendanceLogs` (query) và `useStaffCheckIn` (mutation có `onSuccess`). |
-| **Ghi Log Thô `console.error`** | [`authStore.ts`](authStore.ts) | Dùng trực tiếp hàm `console.error` trong listener callback thay vì hệ thống logger chuẩn. | Thay bằng `logger.error` từ `@/lib/logger`. |
+| **Server Cache Trong Zustand** | `subscriptionStore.ts` | Tự triển khai biến `inFlight`, `lastSuccessfulResult`, đếm thế hệ `generation`, và vòng lặp `retry` thủ công trong Zustand. Gây duplicate tính năng với TanStack Query. | ✅ **Đã hoàn tất di dời:** Xóa bỏ `subscriptionStore.ts`. Chuyển sang [`useSubscriptionQueries.ts`](../hooks/queries/useSubscriptionQueries.ts) (`useSubscriptionCheck` & `useActiveSubscription`). |
+| **Lưu Records & Toast Trong Store** | `staffAttendanceStore.ts` | Lưu mảng `todayLogs` của server, tự gọi `toast.success` trong action của Zustand thay vì để UI quản lý. | ✅ **Đã hoàn tất di dời:** Xóa bỏ `staffAttendanceStore.ts`. Chuyển sang [`useStaffAttendanceQueries.ts`](../hooks/queries/useStaffAttendanceQueries.ts) (`useStaffAttendanceLogs` & `useStaffCheckIn`). |
+| **Ghi Log Thô `console.error`** | [`authStore.ts`](authStore.ts) | Dùng trực tiếp hàm `console.error` trong listener callback thay vì hệ thống logger chuẩn. | ✅ **Đã sửa:** Thay toàn diện bằng `logger.error` từ `@/lib/logger`. |
 
-### Kế Hoạch Chuyển Đổi Chi Tiết: Từ `subscriptionStore` Sang `useSubscriptionCheck`
+### Kế Hoạch Chuyển Đổi Thành Công: Từ `subscriptionStore` Sang `useSubscriptionQueries`
 
 ```typescript
-// ❌ CŨ: Quá phức tạp, 192 dòng mã tự quản lý retry & in-flight requests trong Zustand
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
-// Trong component:
-const { check, status, hasActiveSub } = useSubscriptionStore()
+// ❌ TRƯỚC REFACTOR: Quá phức tạp, 192 dòng mã tự quản lý retry & in-flight requests trong Zustand
+// import { useSubscriptionStore } from '@/stores/subscriptionStore'
+// const { check, status, hasActiveSub } = useSubscriptionStore()
 
-// ✅ MỚI (CHUẨN MỰC TƯƠNG LAI): Chỉ 15 dòng với TanStack Query v5
-export function useSubscriptionCheck(memberId: string) {
+// ✅ SAU REFACTOR (CHUẨN MỰC TANSTACK QUERY V5):
+// src/hooks/queries/useSubscriptionQueries.ts
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
+import subscriptionService from '@/services/subscription.service'
+import { hasActiveSubscription } from '@/utils/subscription'
+
+export function useSubscriptionCheck(memberId?: string | null) {
+  const normalizedId = memberId ? String(memberId).trim() : null
   return useQuery({
-    queryKey: queryKeys.subscriptions.byMember(memberId),
-    queryFn: ({ signal }) => subscriptionService.getByMember(memberId, { signal }),
-    enabled: Boolean(memberId),
-    select: (subs) => ({
-      subscriptions: subs,
-      hasActiveSub: hasActiveSubscription(subs),
-    }),
-    staleTime: 30_000,
-    retry: 1,
+    queryKey: queryKeys.subscription.member(normalizedId ?? undefined),
+    queryFn: async ({ signal }) => {
+      const subscriptions = await subscriptionService.getByMember(normalizedId!, { signal })
+      return {
+        subscriptions,
+        hasActiveSub: hasActiveSubscription(subscriptions),
+      }
+    },
+    enabled: Boolean(normalizedId),
+    staleTime: 60_000,
   })
 }
 ```
@@ -219,19 +242,23 @@ flowchart TD
 
 ---
 
-## CHƯƠNG 6: CATALOG TOÀN DIỆN 100% STORES TẠI `stores/` (7 MODULES STORES)
+## CHƯƠNG 6: CATALOG TOÀN DIỆN 100% STORES TẠI `stores/` (5 MODULES CLIENT STORES)
 
-Bảng tổng hợp chi tiết toàn bộ 7 files store trong thư mục `client/src/stores/`:
+Bảng tổng hợp chi tiết toàn bộ 5 files store client thuần túy trong thư mục `client/src/stores/`:
 
-| STT | File Store | Mục Đích Nghiệp Vụ | Trạng Thái Lưu Trữ Chính | Phân Loại Chuẩn |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | [`authStore.ts`](authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng. | `user`, `token`, `authProvider`, `isAuthenticated`. Persist `localStorage`. | ✅ Client Core |
-| 2 | [`themeStore.ts`](themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành. | `theme` ('dark'/'light'/'system'), `resolvedTheme`. Persist `localStorage`. | ✅ Client Core |
-| 3 | [`feature-flag.store.ts`](feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ. | `flags`: `enableVirtualTable`, `enableNewAuthFlow`, v.v. | ✅ Client Core |
-| 4 | [`chat.store.ts`](chat.store.ts) | Phiên nhắn tin thời gian thực và cửa sổ chat nổi. | `conversations`, `typingUsers`, `isFloatingOpen`, `soundEnabled`. | ✅ Client Core |
-| 5 | [`workoutSessionControlStore.ts`](workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp. | `controls`: `status`, `startTimer`, `pauseTimer`, `resumeTimer`. | ✅ Client Core |
-| 6 | [`subscriptionStore.ts`](subscriptionStore.ts) | Kiểm tra quyền truy cập hội viên theo hợp đồng. | `status`, `hasActiveSub`, `errorCode`, `inFlight` request tracking. | ⚠️ Cần Refactor |
-| 7 | [`staffAttendanceStore.ts`](staffAttendanceStore.ts) | Chấm công nhanh của nhân viên ca trực tại quầy. | `openLog`, `todayLogs`, `loadingToday`, `actionLoading`. | ⚠️ Cần Refactor |
+| STT | File Store | Mục Đích Nghiệp Vụ | Trạng Thái Lưu Trữ Chính | Quy Ước Tiêu Thụ & Atomic Hooks | Phân Loại Chuẩn |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| 1 | [`authStore.ts`](authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng. | `user`, `token`, `authProvider`, `isAuthenticated`. Persist `localStorage`. | `useAuthStore`, `useCurrentUser()`, `useIsAuthenticated()` | ✅ Client Core |
+| 2 | [`themeStore.ts`](themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành. | `theme` ('dark'/'light'/'system'), `resolvedTheme`. Persist `localStorage`. | `useThemeStore`, `useCurrentTheme()`, `useResolvedTheme()` | ✅ Client Core |
+| 3 | [`feature-flag.store.ts`](feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ. | `flags`: `enableVirtualTable`, `enableNewAuthFlow`, v.v. Bọc an toàn `localStorage`. | `useFeatureFlagStore`, `useFeatureFlag(key)` | ✅ Client Core |
+| 4 | [`chat.store.ts`](chat.store.ts) | Phiên nhắn tin thời gian thực và cửa sổ chat nổi (Slice Pattern: `messages`, `socket`, `audio`, `ui`). | `conversations`, `typingUsers`, `isFloatingOpen`, `soundEnabled`. | `useChatStore(s => s.activeConversationId)` | ✅ Client Core |
+| 5 | [`workoutSessionControlStore.ts`](workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp, tự dừng khi logout. | `status`, `elapsedSeconds`, `isPaused`, `startTimer`, `pauseTimer`. | `useWorkoutSessionControlStore`, `useWorkoutControls()` | ✅ Client Core |
+
+### 6.2 Lịch Sử Di Dời Server State Thành Công Sang TanStack Query v5
+
+Theo đúng nguyên tắc cốt lõi **`RULE_NO_SERVER_STATE_IN_ZUSTAND`**, toàn bộ server cache trước đây trong Zustand đã được di dời triệt để sang TanStack Query v5:
+1. **`subscriptionStore.ts`** ➔ Đã xóa hoàn toàn, thay thế bằng [`useSubscriptionQueries.ts`](../hooks/queries/useSubscriptionQueries.ts) cung cấp hook `useSubscriptionCheck(memberId)` và hook tiện ích `useActiveSubscription()`.
+2. **`staffAttendanceStore.ts`** ➔ Đã xóa hoàn toàn, thay thế bằng [`useStaffAttendanceQueries.ts`](../hooks/queries/useStaffAttendanceQueries.ts) cung cấp hook truy vấn `useStaffAttendanceLogs()` và hook mutation `useStaffCheckIn()`.
 
 ---
 
@@ -312,18 +339,20 @@ export const useSubscriptionStore = create((set, get) => ({
   }
 }))
 
-// ✅ SAU REFACTOR: Chỉ 15 dòng TanStack Query v5 hook, tự động dedup và refetch
-export function useSubscriptionCheck(memberId: string) {
+// ✅ SAU REFACTOR: TanStack Query v5 hook chuẩn mực (@/hooks/queries/useSubscriptionQueries.ts)
+export function useSubscriptionCheck(memberId?: string | null) {
+  const normalizedId = memberId ? String(memberId).trim() : null
   return useQuery({
-    queryKey: queryKeys.subscriptions.byMember(memberId),
-    queryFn: ({ signal }) => subscriptionService.getByMember(memberId, { signal }),
-    enabled: Boolean(memberId),
-    select: (subs) => ({
-      subscriptions: subs,
-      hasActiveSub: hasActiveSubscription(subs),
-    }),
-    staleTime: 30_000,
-    retry: 1,
+    queryKey: queryKeys.subscription.member(normalizedId ?? undefined),
+    queryFn: async ({ signal }) => {
+      const subscriptions = await subscriptionService.getByMember(normalizedId!, { signal })
+      return {
+        subscriptions,
+        hasActiveSub: hasActiveSubscription(subscriptions),
+      }
+    },
+    enabled: Boolean(normalizedId),
+    staleTime: 60_000,
   })
 }
 ```

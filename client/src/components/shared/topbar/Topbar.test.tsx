@@ -1,9 +1,12 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { Topbar } from './Topbar'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+
+vi.mock('@/hooks/queries/useSubscriptionQueries', () => ({
+  useActiveSubscription: vi.fn(() => ({ hasActiveSub: true, isLoading: false })),
+}))
 
 function renderTopbar() {
   return render(
@@ -17,7 +20,6 @@ describe('Topbar', () => {
   beforeEach(() => {
     localStorage.setItem('gym-locale', 'vi')
     useAuthStore.getState().clearAuth()
-    useSubscriptionStore.getState().clear()
   })
 
   it('renders memberCode for member role when avatar dropdown is opened', () => {

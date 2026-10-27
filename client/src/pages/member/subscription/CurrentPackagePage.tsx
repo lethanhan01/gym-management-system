@@ -7,7 +7,6 @@ import type { Subscription } from '@/types/subscription'
 import packageService from '@/services/package.service'
 import paymentService from '@/services/payment.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { Button } from '@/components/ui/actions'
 import { Page, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
@@ -31,7 +30,6 @@ export default function CurrentPackagePage() {
   const queryClient = useQueryClient()
   const user = useAuthStore((state) => state.user)
   const clearAuth = useAuthStore((state) => state.clearAuth)
-  const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
 
   useEffect(() => {
     if (location.state?.justActivated) {
@@ -72,12 +70,6 @@ export default function CurrentPackagePage() {
   })
 
   useEffect(() => {
-    if (memberId) {
-      setResolvedStatus(Boolean(activeSub), memberId)
-    }
-  }, [activeSub, memberId, setResolvedStatus])
-
-  useEffect(() => {
     if (subscriptionsQuery.isError) {
       const err = subscriptionsQuery.error as { response?: { status?: number } }
       if (err?.response?.status === 401) {
@@ -93,7 +85,6 @@ export default function CurrentPackagePage() {
     try {
       await subscriptionService.cancel(cancelTarget.subscriptionId)
       setCancelTarget(null)
-      setResolvedStatus(false, user.memberId)
       await queryClient.invalidateQueries({
         queryKey: queryKeys.subscription.member(user.memberId),
       })
@@ -149,68 +140,72 @@ export default function CurrentPackagePage() {
       <ActiveSubscriptionDetails
         subscription={subscription}
         pkg={pkg}
-        payments={payments}
-        isExpiring={isExpiring}
+        benefits={benefits}
+        progress={progress}
         daysLeft={daysLeft}
         daysUsed={daysUsed}
         totalDays={totalDays}
-        progress={progress}
         packageActive={packageActive}
-        benefits={benefits}
-        onOpenCancelDialog={setCancelTarget}
-        onNavigateRenew={() => navigate('/member/subscription/renew')}
-        onNavigateHistory={() => navigate('/member/subscription/history')}
+        isExpiring={isExpiring}
+        payments={payments}
+        onNavigateRenew={() =>
+          navigate('/member/subscription/renew', {
+            state: {
+              packageId: subscription.packageId,
+              packageName: subscription.packageName,
+              price: Number(pkg?.price ?? 0),
+              durationDays: Number(pkg?.durationDays ?? 30),
+              trainerId: subscription.trainerId,
+              subscriptionId: subscription.subscriptionId,
+            },
+          })
+        }
+        onNavigateHistory={() => navigate('/member/payment-history')}
+        onOpenCancelDialog={(sub) => setCancelTarget(sub)}
       />
     )
   }
 
   return (
     <Page>
-      {/* Cancel dialog */}
-      {cancelTarget && (
-        <ConfirmDialog
-          open={Boolean(cancelTarget)}
-          title={t('subscription.current.cancelDialog.title')}
-          variant="danger"
-          loading={cancelling}
-          onClose={() => setCancelTarget(null)}
-          onConfirm={handleCancel}
-          description={
-            <VStack gap={1}>
-              <Text weight="semibold" className="text-fg-primary">
-                {t('subscription.current.cancelDialog.titleWithName', {
-                  name: cancelTarget.packageName ?? t('subscription.current.packageFallback'),
-                })}
-              </Text>
-              <Text size="sm" tone="muted">
-                {cancelTarget.status === 'pending'
-                  ? t('subscription.current.cancelDialog.bodyPending')
-                  : t('subscription.current.cancelDialog.bodyActive')}
-              </Text>
-            </VStack>
-          }
-          cancelLabel={t('subscription.current.cancelDialog.buttonKeep')}
-          confirmLabel={t('subscription.current.cancelDialog.buttonConfirmCancel')}
-        />
-      )}
-
       <PageHeader
         eyebrow={t('subscription.current.eyebrow')}
         title={t('subscription.current.title')}
-        description={t('subscription.current.description')}
+        description={t('subscription.current.subtitle')}
         actions={
-          <Button onClick={() => setPkgModalOpen(true)} variant="outline-white">
-            {t('subscription.current.actionAvailable')}
-          </Button>
+          subscription?.status === 'active' ? (
+            <Button variant="secondary" onClick={() => setPkgModalOpen(true)}>
+              {t('subscription.current.buttonChangePackage')}
+            </Button>
+          ) : undefined
         }
       />
 
-      {renderBodyContent()}
+      <main>{renderBodyContent()}</main>
 
-      {/* Package list modal */}
+      <ConfirmDialog
+        open={Boolean(cancelTarget)}
+        title={t('subscription.current.cancelDialog.title')}
+        confirmLabel={t('subscription.current.cancelDialog.buttonConfirmCancel')}
+        cancelLabel={t('subscription.current.cancelDialog.buttonKeep')}
+        destructive
+        isLoading={cancelling}
+        onConfirm={handleCancel}
+        onCancel={() => setCancelTarget(null)}
+      >
+        <VStack gap={2}>
+          <Text size="sm" tone="secondary">
+            {cancelTarget?.status === 'pending'
+              ? t('subscription.current.cancelDialog.bodyPending')
+              : t('subscription.current.cancelDialog.bodyActive')}
+          </Text>
+        </VStack>
+      </ConfirmDialog>
+
       <AvailablePackagesModal
         open={pkgModalOpen}
-        onClose={() => setPkgModalOpen(false)}
+        onOpenChange={setPkgModalOpen}
+        currentPackageId={subscription?.packageId}
       />
     </Page>
   )

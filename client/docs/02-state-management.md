@@ -687,26 +687,29 @@ export function useActivePackages() {
 
 > [!IMPORTANT]
 > 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN ZUSTAND STORES & CLIENT STATE:**  
-> Toàn bộ kiến trúc Global Client State, cơ chế Atomic Selectors, đồng bộ đa tab, xử lý dọn dẹp logout và catalog 100% 7 store modules được quản trị tập trung tại:  
+> Toàn bộ kiến trúc Global Client State, cơ chế Atomic Selectors, đồng bộ đa tab qua CrossTabSyncManager, xử lý dọn dẹp logout và catalog 100% 5 store modules client thuần túy được quản trị tập trung tại:  
 > 👉 [**client/src/stores/README.md — Kiến Trúc Zustand Stores & Client State**](../src/stores/README.md)  
 >  
 > **Các chương mục chi tiết cần đọc:**  
 > - [Chương 1: Ranh Giới Bắt Buộc: Zustand = Client State ONLY](../src/stores/README.md#chương-1-kiến-trúc-quản-lý-trạng-thái-toàn-cục-ranh-giới-zustand-client-state-only-no-server-cache)  
 > - [Chương 2: Atomic Selectors & Đồng Bộ Đa Tab](../src/stores/README.md#chương-2-atomic-selectors-đồng-bộ-đa-tab-qua-broadcastchannel-storage)  
 > - [Chương 3: Cơ Chế Dọn Dẹp Tập Trung Với `onLogout` Listener Pattern](../src/stores/README.md#chương-3-cơ-chế-dọn-dẹp-tài-nguyên-tập-trung-với-onlogout-listener-pattern)  
-> - [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (7 Modules Stores)](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores)
+> - [Chương 6: Catalog Toàn Diện 100% Stores Tại `stores/` (5 Modules Client Stores)](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores)
 
-Bảng tổng hợp nhanh 7 modules Zustand Stores trong hệ thống:
+Bảng tổng hợp 5 modules Zustand Client Stores chuẩn mực trong hệ thống:
 
 | STT | File Store | Mục Đích Nghiệp Vụ | Cơ Chế Lưu Trữ & Persist | Quy Ước Tiêu Thụ Chuẩn | Link Chi Tiết Sang `src/stores/README.md` |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | [`authStore.ts`](../src/stores/authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng | Persist `localStorage` (`gym-auth`), hỗ trợ `onLogout` listener | Atomic Selector: `useAuthStore(s => s.user)` | [authStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
-| 2 | [`themeStore.ts`](../src/stores/themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành | Persist `localStorage` (`theme`), đồng bộ class `html` | Atomic Selector: `useThemeStore(s => s.theme)` | [themeStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
-| 3 | [`feature-flag.store.ts`](../src/stores/feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ | Client Memory (In-memory flags) | Atomic Selector: `useFeatureFlagStore(s => s.flags)` | [feature-flag Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
-| 4 | [`chat.store.ts`](../src/stores/chat.store.ts) | Phiên nhắn tin Socket.IO thời gian thực & cửa sổ nổi | Client Memory, đăng ký dọn dẹp `onLogout` | Atomic Selector: `useChatStore(s => s.conversations)` | [chat.store Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
-| 5 | [`workoutSessionControlStore.ts`](../src/stores/workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp | Client Memory, đăng ký dừng timer `onLogout` | Atomic Selector: `useWorkoutControl(s => s.status)` | [workoutSession Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-7-modules-stores) |
-| 6 | [`subscriptionStore.ts`](../src/stores/subscriptionStore.ts) | Kiểm tra quyền truy cập hội viên theo hợp đồng | Client Memory (Đang trong kế hoạch chuyển sang TanStack Query) | Kế hoạch refactor sang `useSubscriptionCheck` | [Cẩm Nang Refactor](../src/stores/README.md#chương-4-nhận-diện-anti-patterns-cẩm-nang-tái-cấu-trúc-refactoring-playbook) |
-| 7 | [`staffAttendanceStore.ts`](../src/stores/staffAttendanceStore.ts) | Chấm công nhanh của nhân viên ca trực tại quầy | Client Memory (Đang trong kế hoạch tách sang query hooks) | Kế hoạch refactor sang `useStaffAttendanceLogs` | [Cẩm Nang Refactor](../src/stores/README.md#chương-4-nhận-diện-anti-patterns-cẩm-nang-tái-cấu-trúc-refactoring-playbook) |
+| 1 | [`authStore.ts`](../src/stores/authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng | Persist `localStorage` (`gym-auth`), đồng bộ qua `CrossTabSyncManager`, hỗ trợ `onLogout` listener | Atomic Selector: `useAuthStore(s => s.user)` hoặc `useCurrentUser()`, `useIsAuthenticated()` | [authStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores) |
+| 2 | [`themeStore.ts`](../src/stores/themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành | Persist `localStorage` (`theme`), đồng bộ đa tab tức thì, đồng bộ class `html` | Atomic Selector: `useThemeStore(s => s.theme)` hoặc `useCurrentTheme()`, `useResolvedTheme()` | [themeStore.ts Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores) |
+| 3 | [`feature-flag.store.ts`](../src/stores/feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ | Client Memory (In-memory flags với an toàn localStorage) | Atomic Selector: `useFeatureFlagStore(s => s.flags)` hoặc `useFeatureFlag(key)` | [feature-flag Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores) |
+| 4 | [`chat.store.ts`](../src/stores/chat.store.ts) | Phiên nhắn tin Socket.IO thời gian thực & cửa sổ nổi | Client Memory (Slice Pattern: `messages`, `socket`, `audio`, `ui`), dọn dẹp `onLogout` | Atomic Selector: `useChatStore(s => s.conversations)` | [chat.store Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores) |
+| 5 | [`workoutSessionControlStore.ts`](../src/stores/workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp | Client Memory, đăng ký dừng timer `onLogout` | Atomic Selector: `useWorkoutSessionControlStore(s => s.status)` hoặc `useWorkoutControls()` | [workoutSession Catalog](../src/stores/README.md#chương-6-catalog-toàn-diện-100-stores-tại-stores-5-modules-client-stores) |
+
+> [!NOTE]
+> **Lịch sử di dời Server State thành công sang TanStack Query v5 (100% tuân thủ `RULE_NO_SERVER_STATE_IN_ZUSTAND`):**
+> - **`subscriptionStore.ts`** ➔ Đã xóa hoàn toàn, thay thế bằng [`useSubscriptionQueries.ts`](../src/hooks/queries/useSubscriptionQueries.ts) (`useSubscriptionCheck` và `useActiveSubscription`).
+> - **`staffAttendanceStore.ts`** ➔ Đã xóa hoàn toàn, thay thế bằng [`useStaffAttendanceQueries.ts`](../src/hooks/queries/useStaffAttendanceQueries.ts) (`useStaffAttendanceLogs` và `useStaffCheckIn`).
 
 ```typescript
 // Cú pháp tiêu thụ store chuẩn mực chống re-render diện rộng

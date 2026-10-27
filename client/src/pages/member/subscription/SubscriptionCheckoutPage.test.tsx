@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { createTestQueryClient } from '@/test/query-test-utils'
 import SubscriptionCheckoutPage from './SubscriptionCheckoutPage'
 import paymentAccountService from '@/services/paymentAccount.service'
 import type { PaymentAccount } from '@/types/payment-account'
@@ -84,12 +86,15 @@ describe('SubscriptionCheckoutPage', () => {
   })
 
   function renderWithState(mode: 'buy' | 'renew', state: Record<string, unknown> | null) {
+    const queryClient = createTestQueryClient()
     return render(
-      <MemoryRouter initialEntries={[{ pathname: '/checkout', state }]}>
-        <Routes>
-          <Route path="/checkout" element={<SubscriptionCheckoutPage mode={mode} />} />
-        </Routes>
-      </MemoryRouter>
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={[{ pathname: '/checkout', state }]}>
+          <Routes>
+            <Route path="/checkout" element={<SubscriptionCheckoutPage mode={mode} />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
     )
   }
 

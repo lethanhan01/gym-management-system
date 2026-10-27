@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { initLiff } from '@/lib/liff'
 import { authService } from '@/services/auth.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { getApiError } from '@/lib/api-error'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { LanguageSwitcher } from '@/components/ui/typography'
@@ -51,7 +50,6 @@ export default function LiffEntryPage() {
   const { t, i18n } = useTranslation(['auth', 'common'])
   const navigate = useNavigate()
   const setAuth = useAuthStore((s) => s.setAuth)
-  const clearSubscription = useSubscriptionStore((s) => s.clear)
   const [error, setError] = useState<string | null>(null)
   const [attemptCount, setAttemptCount] = useState(0)
   const attemptCountRef = useRef(0)
@@ -118,7 +116,6 @@ export default function LiffEntryPage() {
         if (cancelled) return
 
         setAuth(user, token, 'line')
-        clearSubscription()
 
         // Di chuyen toi redirect path tu sessionStorage (neu co), neu khong thi redirectPath tu URL
         const finalRedirectPath = redirectFromStorage || redirectPath
@@ -133,7 +130,7 @@ export default function LiffEntryPage() {
     return () => {
       cancelled = true
     }
-  }, [clearSubscription, i18n, navigate, setAuth, t])
+  }, [i18n, navigate, setAuth, t])
 
   return (
     <>

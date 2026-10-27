@@ -8,7 +8,6 @@ import { authService } from '@/services/auth.service'
 import { memberService } from '@/services/member.service'
 import type { MemberProfile } from '@/types/member'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { getCleanLiffRedirectUri } from '@/pages/liff/liff-redirect'
 import { isSyntheticLineEmail } from './profile-utils'
 
@@ -18,7 +17,6 @@ export function useMemberProfile() {
   const user = useAuthStore((state) => state.user)
   const setUser = useAuthStore((state) => state.setUser)
   const clearAuth = useAuthStore((state) => state.clearAuth)
-  const clearSubscription = useSubscriptionStore((state) => state.clear)
 
   const [profile, setProfile] = useState<MemberProfile | null>(null)
   const [loading, setLoading] = useState(true)
@@ -191,7 +189,6 @@ export function useMemberProfile() {
 
   function handleLogout() {
     setLogoutConfirmOpen(false)
-    clearSubscription()
     clearAuth()
     navigate('/login', { replace: true })
   }

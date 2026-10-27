@@ -76,7 +76,6 @@ export function Modal({
   if (!open) return null
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <dialog
       open
       aria-modal="true"
@@ -100,26 +99,23 @@ export function Modal({
       >
         <div className="flex items-center justify-between border-b border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
           <div className="min-w-0 pr-3">
-            <h2 id="modal-title" className="text-base sm:text-lg font-bold text-fg-primary truncate">
+            <h2
+              id="modal-title"
+              className="text-base sm:text-lg font-bold text-fg-primary truncate"
+            >
               {title}
             </h2>
-            {description && (
-              typeof description === 'string' ? (
+            {description &&
+              (typeof description === 'string' ? (
                 <p className="mt-0.5 text-xs text-fg-dim line-clamp-2">{description}</p>
               ) : (
                 <div className="mt-0.5 text-xs text-fg-dim line-clamp-2">{description}</div>
-              )
-            )}
+              ))}
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             {headerActions}
             {showCloseButton && (
-              <Button
-                variant="icon"
-                size="sm"
-                onClick={onClose}
-                aria-label={t('button.close')}
-              >
+              <Button variant="icon" size="sm" onClick={onClose} aria-label={t('button.close')}>
                 <X size={16} />
               </Button>
             )}
@@ -135,4 +131,3 @@ export function Modal({
     </dialog>
   )
 }
-

@@ -19,14 +19,14 @@ import {
   MessageSquare,
 } from 'lucide-react'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { useWorkoutSessionControlStore } from '@/stores/workoutSessionControlStore'
 import type { BottomNavItem } from './bottom-nav.types'
 
 export function useBottomNavItems(): { items: BottomNavItem[]; effectiveRole?: string } {
   const user = useAuthStore((s) => s.user)
   const { pathname } = useLocation()
-  const hasActiveSub = useSubscriptionStore((s) => s.hasActiveSub)
+  const { hasActiveSub } = useActiveSubscription()
   const controls = useWorkoutSessionControlStore((s) => s.controls)
   const { t: tCommon } = useTranslation('common')
   const { t: tMember } = useTranslation('member')

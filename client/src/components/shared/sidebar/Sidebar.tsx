@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Settings } from 'lucide-react'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { useChatStore } from '@/stores/chat.store'
 import roGymLogo from '@/assets/rogym_logo.svg'
 import { SidebarNav } from './SidebarNav'
@@ -19,7 +19,6 @@ export function Sidebar({
   const [expanded, setExpanded] = useState(false)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const user = useAuthStore((state) => state.user)
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   const { pathname } = useLocation()
   const navigate = useNavigate()
 
@@ -28,8 +27,7 @@ export function Sidebar({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  const hasActiveSub = useSubscriptionStore((s) => s.hasActiveSub)
-  const clearSubscription = useSubscriptionStore((s) => s.clear)
+  const { hasActiveSub } = useActiveSubscription()
   const unreadTotal = useChatStore((s) => s.unreadTotal)
   const { t: tMember } = useTranslation('member')
   const { t: tTrainer } = useTranslation('trainer')
@@ -37,10 +35,6 @@ export function Sidebar({
   const { t: tOwner } = useTranslation('owner')
   const { t: tCommon } = useTranslation('common')
   const { t: tChat } = useTranslation('chat')
-
-  useEffect(() => {
-    if (!isAuthenticated) clearSubscription()
-  }, [isAuthenticated, clearSubscription])
 
   useEffect(() => {
     return () => {

@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import DashboardLayout from './DashboardLayout'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import { authService } from '@/services/auth.service'
 import { makeSubscription } from '@/test/subscriptionFactory'
+import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
 
 vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
 vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))
@@ -40,8 +40,8 @@ vi.mock('@/services/auth.service', async () => {
 const mockedGetByMember = vi.mocked(subscriptionService.getByMember)
 const mockedMe = vi.mocked(authService.me)
 
-function renderLayout(initialEntry = '/member') {
-  return render(
+function renderLayout(initialEntry = '/member', queryClient = createTestQueryClient()) {
+  return renderWithQueryClient(
     <MemoryRouter initialEntries={[initialEntry]}>
       <Routes>
         <Route path="/member" element={<DashboardLayout />}>
@@ -51,7 +51,8 @@ function renderLayout(initialEntry = '/member') {
           <Route path="subscription/buy/payment" element={<div>Payment page</div>} />
         </Route>
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
+    { queryClient }
   )
 }
 
@@ -59,7 +60,6 @@ describe('DashboardLayout subscription orchestration', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     subscriptionExpiryCallbacks.length = 0
-    useSubscriptionStore.getState().clear()
     useAuthStore.getState().clearAuth()
   })
 
@@ -78,12 +78,12 @@ describe('DashboardLayout subscription orchestration', () => {
 
     renderLayout()
 
-    await waitFor(() => expect(useSubscriptionStore.getState().status).toBe('success'))
+    await waitFor(() => expect(screen.getByText('Member page')).toBeVisible())
     expect(mockedGetByMember).toHaveBeenCalledTimes(1)
     expect(mockedMe).not.toHaveBeenCalled()
   })
 
-  it('refreshes /auth/me once and exposes a missing-profile error', async () => {
+  it('refreshes /auth/me once when memberId is missing', async () => {
     const user = {
       userId: '1',
       email: 'member@example.com',
@@ -97,9 +97,8 @@ describe('DashboardLayout subscription orchestration', () => {
     renderLayout()
 
     await waitFor(() => {
-      expect(useSubscriptionStore.getState().errorCode).toBe('missing_member_profile')
+      expect(mockedMe).toHaveBeenCalledTimes(1)
     })
-    expect(mockedMe).toHaveBeenCalledTimes(1)
     expect(mockedGetByMember).not.toHaveBeenCalled()
   })
 
@@ -143,7 +142,7 @@ describe('DashboardLayout subscription orchestration', () => {
     await waitFor(() => expect(screen.getByText('Profile page')).toBeVisible())
   })
 
-  it('keeps subscription setup accessible for an expired member', () => {
+  it('keeps subscription setup accessible for an expired member', async () => {
     useAuthStore.getState().setAuth(
       {
         userId: '1',
@@ -154,20 +153,16 @@ describe('DashboardLayout subscription orchestration', () => {
       },
       'token'
     )
-    useSubscriptionStore.setState({
-      status: 'success',
-      hasActiveSub: false,
-      errorCode: null,
-      checkedMemberId: '10',
-    })
+    mockedGetByMember.mockResolvedValue([
+      makeSubscription({ status: 'expired', endDate: '2026-06-30' }),
+    ])
 
     renderLayout('/member/subscription/setup')
 
-    expect(screen.getByText('Setup page')).toBeVisible()
-    expect(mockedGetByMember).not.toHaveBeenCalled()
+    await waitFor(() => expect(screen.getByText('Setup page')).toBeVisible())
   })
 
-  it('notifies the member when the subscription expires', () => {
+  it('notifies the member when the subscription expires', async () => {
     useAuthStore.getState().setAuth(
       {
         userId: '1',
@@ -178,12 +173,7 @@ describe('DashboardLayout subscription orchestration', () => {
       },
       'token'
     )
-    useSubscriptionStore.setState({
-      status: 'success',
-      hasActiveSub: true,
-      errorCode: null,
-      checkedMemberId: '10',
-    })
+    mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
 
     renderLayout()
 
@@ -205,14 +195,11 @@ describe('DashboardLayout subscription orchestration', () => {
       },
       'token'
     )
-    useSubscriptionStore.setState({
-      status: 'success',
-      hasActiveSub: true,
-      errorCode: null,
-      checkedMemberId: '10',
-    })
+    mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
 
     renderLayout()
+
+    await waitFor(() => expect(screen.getByText('Sidebar')).toBeInTheDocument())
 
     // 1. Ban đầu backdrop chưa hiển thị
     expect(screen.queryByRole('button', { name: 'Đóng menu điều hướng' })).toBeNull()
@@ -236,4 +223,3 @@ describe('DashboardLayout subscription orchestration', () => {
     expect(screen.queryByRole('button', { name: 'Đóng menu điều hướng' })).toBeNull()
   })
 })
-

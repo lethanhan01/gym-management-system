@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { crossTabSync } from '@/lib/cross-tab-sync'
 
 export type Theme = 'dark' | 'light' | 'system'
 export type ResolvedTheme = 'dark' | 'light'
@@ -95,6 +96,7 @@ export const useThemeStore = create<ThemeState>()(
           set({ resolvedTheme: updatedResolved })
         })
         set({ theme: newTheme, resolvedTheme: resolved })
+        crossTabSync.broadcast('THEME_CHANGE', newTheme)
       },
 
       toggleTheme: () => {
@@ -119,6 +121,26 @@ export const useThemeStore = create<ThemeState>()(
   )
 )
 
+// Lắng nghe thay đổi theme từ các tab khác (Cross-Tab Synchronization)
+if (typeof window !== 'undefined') {
+  crossTabSync.subscribe('THEME_CHANGE', (payload) => {
+    const incomingTheme = payload.data as Theme
+    if (incomingTheme && incomingTheme !== useThemeStore.getState().theme) {
+      const resolved = applyTheme(incomingTheme)
+      setupSystemThemeListener(incomingTheme, (updatedResolved) => {
+        useThemeStore.setState({ resolvedTheme: updatedResolved })
+      })
+      useThemeStore.setState({ theme: incomingTheme, resolvedTheme: resolved })
+    }
+  })
+}
+
+/**
+ * Atomic Selector Hooks — Tiện ích truy xuất tối ưu tránh re-render thừa
+ */
+export const useCurrentTheme = (): Theme => useThemeStore((s) => s.theme)
+export const useResolvedTheme = (): ResolvedTheme => useThemeStore((s) => s.resolvedTheme)
+
 /**
  * Hook tiện ích chuẩn dùng trong React components
  */
@@ -138,3 +160,4 @@ export function useTheme() {
     isSystem: theme === 'system',
   }
 }
+

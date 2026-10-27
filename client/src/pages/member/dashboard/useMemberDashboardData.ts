@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import type { Subscription } from '@/types/subscription'
 import packageService from '@/services/package.service'
@@ -15,6 +15,7 @@ import { feedbackService } from '@/services/feedback.service'
 import type { Feedback } from '@/types/feedback'
 import api from '@/services/api'
 import { hasActiveSubscription, isSubscriptionActive } from '@/utils/subscription'
+import { queryKeys } from '@/lib/query-keys'
 import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import { todayYYYYMM } from './dashboard-utils'
@@ -23,9 +24,9 @@ export function useMemberDashboardData() {
   const { t } = useTranslation('member')
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
   const user = useAuthStore((state) => state.user)
   const clearAuth = useAuthStore((state) => state.clearAuth)
-  const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
 
   const [subscription, setSubscription] = useState<Subscription | null>(null)
   const [packageName, setPackageName] = useState('')
@@ -101,7 +102,10 @@ export function useMemberDashboardData() {
           const validActive = subs.find((s) => isSubscriptionActive(s))
           const active = validActive ?? subs.find((s) => s.status === 'active') ?? subs[0] ?? null
           setSubscription(active)
-          setResolvedStatus(hasActiveSubscription(subs), memberId)
+          queryClient.setQueryData(queryKeys.subscription.member(memberId), {
+            subscriptions: subs,
+            hasActiveSub: hasActiveSubscription(subs),
+          })
           activePackageId = active?.packageId ?? undefined
         } else {
           const err = subsR.reason
@@ -191,7 +195,7 @@ export function useMemberDashboardData() {
         }
       },
     )
-  }, [user?.memberId, clearAuth, navigate, setResolvedStatus, t])
+  }, [user?.memberId, clearAuth, navigate, queryClient, t])
 
   return {
     user,

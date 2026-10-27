@@ -9,10 +9,7 @@ import { PageLoader } from '@/components/shared/spinner/Spinner'
 import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
 import { Button } from '@/components/ui/actions'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  classifySubscriptionCheckError,
-  useSubscriptionStore,
-} from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { authService } from '@/services/auth.service'
 import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
 import { useChatNotifications } from '@/hooks/useChatNotifications'
@@ -38,11 +35,7 @@ function canExpiredMemberAccess(pathname: string): boolean {
 export default function DashboardLayout() {
   const user = useAuthStore((state) => state.user)
   const setUser = useAuthStore((state) => state.setUser)
-  const hasActiveSub = useSubscriptionStore((state) => state.hasActiveSub)
-  const subscriptionStatus = useSubscriptionStore((state) => state.status)
-  const checkedMemberId = useSubscriptionStore((state) => state.checkedMemberId)
-  const checkSubscription = useSubscriptionStore((state) => state.check)
-  const setSubscriptionError = useSubscriptionStore((state) => state.setError)
+  const { hasActiveSub, isSuccess } = useActiveSubscription()
   const navigate = useNavigate()
   const location = useLocation()
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -52,15 +45,7 @@ export default function DashboardLayout() {
 
   useEffect(() => {
     if (!isMember) return
-
-    const memberId = user?.memberId ? String(user.memberId) : null
-    if (memberId) {
-      if (checkedMemberId === memberId && subscriptionStatus !== 'idle') return
-      void checkSubscription(memberId).catch(() => {
-        // Store owns the terminal error state; the guard renders it with retry controls.
-      })
-      return
-    }
+    if (user?.memberId) return
 
     const userId = user?.userId
     if (!userId || refreshedUserIdRef.current === userId) return
@@ -72,36 +57,22 @@ export default function DashboardLayout() {
       .then((refreshedUser) => {
         if (cancelled) return
         setUser(refreshedUser)
-        if (refreshedUser.roles.includes('member') && !refreshedUser.memberId) {
-          setSubscriptionError('missing_member_profile')
-        }
       })
-      .catch((error: unknown) => {
-        if (cancelled) return
-        const code = classifySubscriptionCheckError(error)
-        setSubscriptionError(code === 'unknown' ? 'missing_member_profile' : code)
+      .catch(() => {
+        // Ignored, user will retry on subsequent action
       })
 
     return () => {
       cancelled = true
     }
-  }, [
-    checkSubscription,
-    checkedMemberId,
-    isMember,
-    setSubscriptionError,
-    setUser,
-    subscriptionStatus,
-    user?.memberId,
-    user?.userId,
-  ])
+  }, [isMember, setUser, user?.memberId, user?.userId])
 
   useEffect(() => {
-    if (!isMember || subscriptionStatus !== 'success' || hasActiveSub !== false) return
+    if (!isMember || !isSuccess || hasActiveSub !== false) return
     if (canExpiredMemberAccess(location.pathname)) return
 
     navigate(MEMBER_SUBSCRIPTION_SETUP_PATH, { replace: true })
-  }, [hasActiveSub, isMember, location.pathname, navigate, subscriptionStatus])
+  }, [hasActiveSub, isMember, isSuccess, location.pathname, navigate])
 
   useSubscriptionExpiry(() => {
     if (!isMember) return

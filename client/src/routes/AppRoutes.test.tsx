@@ -4,7 +4,10 @@ import { Suspense } from 'react'
 import { MemoryRouter, Outlet } from 'react-router-dom'
 import { AppRoutes } from './AppRoutes'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+
+import { createTestQueryClient } from '@/test/query-test-utils'
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
+import { queryKeys } from '@/lib/query-keys'
 
 // Mock các trang lazy-load bằng placeholder gọn nhẹ
 vi.mock('../pages/home/HomePage', () => ({
@@ -35,13 +38,16 @@ vi.mock('../layouts/DashboardLayout', () => ({
   ),
 }))
 
-function renderWithRouter(initialPath: string) {
+function renderWithRouter(initialPath: string, client?: QueryClient) {
+  const queryClient = client ?? createTestQueryClient()
   return render(
-    <MemoryRouter initialEntries={[initialPath]}>
-      <Suspense fallback={<div>Loading...</div>}>
-        <AppRoutes />
-      </Suspense>
-    </MemoryRouter>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[initialPath]}>
+        <Suspense fallback={<div>Loading...</div>}>
+          <AppRoutes />
+        </Suspense>
+      </MemoryRouter>
+    </QueryClientProvider>
   )
 }
 
@@ -53,11 +59,6 @@ describe('AppRoutes Modular Routing', () => {
       token: null,
       isAuthenticated: false,
       hasHydrated: true,
-    })
-    useSubscriptionStore.setState({
-      status: 'idle',
-      hasActiveSub: false,
-      checkedMemberId: null,
     })
   })
 
@@ -83,9 +84,16 @@ describe('AppRoutes Modular Routing', () => {
   })
 
   it('renders Member Dashboard for authenticated member with active subscription', async () => {
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(queryKeys.subscription.member('member-1'), {
+      subscriptions: [{ subscriptionId: 'sub-1', status: 'active', endDate: '2099-01-01' }],
+      hasActiveSub: true,
+    })
+
     useAuthStore.setState({
       user: {
         userId: 'member-1',
+        memberId: 'member-1',
         email: 'member@test.com',
         fullName: 'Test Member',
         roles: ['member'],
@@ -94,13 +102,8 @@ describe('AppRoutes Modular Routing', () => {
       isAuthenticated: true,
       hasHydrated: true,
     })
-    useSubscriptionStore.setState({
-      status: 'success',
-      hasActiveSub: true,
-      checkedMemberId: 'member-1',
-    })
 
-    renderWithRouter('/member')
+    renderWithRouter('/member', queryClient)
     expect(await screen.findByTestId('dashboard-layout')).toBeInTheDocument()
     expect(await screen.findByTestId('member-dashboard')).toBeInTheDocument()
   })

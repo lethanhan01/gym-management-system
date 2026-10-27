@@ -19,7 +19,11 @@ import type { StaffProfile } from '@/types/staff'
 import { attendanceService } from '@/services/attendance.service'
 import type { AttendanceLog } from '@/types/attendance'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
-import { useStaffAttendanceStore } from '@/stores/staffAttendanceStore'
+import {
+  useStaffAttendanceToday,
+  useStaffCheckIn,
+  useStaffCheckOut,
+} from '@/hooks/queries/useStaffAttendanceQueries'
 import { Button } from '@/components/ui/actions'
 import { StatCard, StatusBadge } from '@/components/ui/data-display'
 import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
@@ -202,18 +206,25 @@ export default function StaffDashboardPage() {
   const [error, setError] = useState<string | null>(null)
 
   // Staff own attendance — nguồn sự thật chung với màn Chấm công.
-  const openLog = useStaffAttendanceStore((s) => s.openLog)
-  const todayStaffLogs = useStaffAttendanceStore((s) => s.todayLogs)
-  const attendanceActionLoading = useStaffAttendanceStore((s) => s.actionLoading)
-  const loadAttendance = useStaffAttendanceStore((s) => s.load)
-  const handleCheckIn = useStaffAttendanceStore((s) => s.checkIn)
-  const handleCheckOut = useStaffAttendanceStore((s) => s.checkOut)
+  const { data: attendanceData } = useStaffAttendanceToday()
+  const openLog = attendanceData?.openLog ?? null
+  const todayStaffLogs = attendanceData?.todayLogs ?? []
+  const checkInMutation = useStaffCheckIn()
+  const checkOutMutation = useStaffCheckOut()
+  const attendanceActionLoading = checkInMutation.isPending || checkOutMutation.isPending
+  const handleCheckIn = () => checkInMutation.mutateAsync()
+  const handleCheckOut = () => checkOutMutation.mutateAsync()
+
+
+
+
+
 
   useEffect(() => {
     const today = todayInput()
     const from = startOfLocalDayIso(today)
     const to = endOfLocalDayIso(today)
-    void loadAttendance()
+
     Promise.all([
       staffService.getMe(),
 attendanceService.getAttendance({ from, to, pageSize: 20 }),
@@ -228,7 +239,7 @@ attendanceService.getAttendance({ from, to, pageSize: 20 }),
       })
       .catch((err) => setError(getApiError(err, 'Không thể tải tổng quan.')))
       .finally(() => setLoading(false))
-  }, [loadAttendance])
+  }, [])
 
   const pendingFeedback = useMemo(() => feedbacks.filter((f) => f.status === 'open'), [feedbacks])
   const visibleAttendance = useMemo(() => attendance.slice(0, 8), [attendance])

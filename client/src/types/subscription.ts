@@ -36,6 +36,7 @@ export interface SubscriptionRequestOptions {
   timeout?: number
   accessToken?: string
   suppressAuthRedirect?: boolean
+  signal?: AbortSignal
 }
 
 export interface CreateSubscriptionDto {

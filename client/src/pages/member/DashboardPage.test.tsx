@@ -1,9 +1,8 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MemberDashboardPage from './DashboardPage'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import packageService from '@/services/package.service'
 import { attendanceService } from '@/services/attendance.service'
@@ -13,6 +12,8 @@ import { memberService } from '@/services/member.service'
 import { feedbackService } from '@/services/feedback.service'
 import api from '@/services/api'
 import { makeSubscription } from '@/test/subscriptionFactory'
+import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
+import { queryKeys } from '@/lib/query-keys'
 
 const toastSuccessMock = vi.hoisted(() => vi.fn())
 
@@ -80,25 +81,27 @@ const mockedGetProfile = vi.mocked(memberService.getProfile)
 const mockedListFeedback = vi.mocked(feedbackService.list)
 const mockedApiGet = vi.mocked(api.get)
 
-function renderDashboard() {
-  return render(
+function renderDashboard(queryClient = createTestQueryClient()) {
+  return renderWithQueryClient(
     <MemoryRouter initialEntries={['/member']}>
       <Routes>
         <Route path="/member" element={<MemberDashboardPage />} />
         <Route path="/login" element={<div>Login page</div>} />
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
+    { queryClient }
   )
 }
 
-function renderDashboardWithPaymentSuccess() {
-  return render(
+function renderDashboardWithPaymentSuccess(queryClient = createTestQueryClient()) {
+  return renderWithQueryClient(
     <MemoryRouter initialEntries={[{ pathname: '/member', state: { paymentSuccess: true } }]}>
       <Routes>
         <Route path="/member" element={<MemberDashboardPage />} />
         <Route path="/login" element={<div>Login page</div>} />
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
+    { queryClient }
   )
 }
 
@@ -127,7 +130,6 @@ describe('MemberDashboardPage subscription access sync', () => {
     vi.setSystemTime(new Date('2026-07-18T08:00:00.000Z'))
     vi.clearAllMocks()
     localStorage.setItem('gym-locale', 'vi')
-    useSubscriptionStore.getState().clear()
     useAuthStore.getState().clearAuth()
     useAuthStore.getState().setAuth(
       {
@@ -188,12 +190,12 @@ describe('MemberDashboardPage subscription access sync', () => {
       }),
     ])
 
-    renderDashboard()
+    const { queryClient } = renderDashboard()
 
     await waitFor(() => {
-      expect(useSubscriptionStore.getState().hasActiveSub).toBe(true)
+      const data = queryClient.getQueryData(queryKeys.subscription.member('10')) as { hasActiveSub?: boolean } | undefined
+      expect(data?.hasActiveSub).toBe(true)
     })
-    expect(useSubscriptionStore.getState().checkedMemberId).toBe('10')
   })
 
   it('sends payment success through the shared toast API', async () => {

@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import packageService from '@/services/package.service'
 import type { Package } from '@/types/package'
-import subscriptionService from '@/services/subscription.service'
-import { hasActiveSubscription } from '@/utils/subscription'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import trainerService from '@/services/trainer.service'
 import type { Trainer } from '@/types/trainer'
 import { useAuthStore } from '@/stores/authStore'
@@ -21,7 +19,6 @@ export default function SubscriptionSetupPage() {
   const [packages, setPackages] = useState<Package[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [checkingSubscription, setCheckingSubscription] = useState(() => Boolean(user?.memberId))
   const [selectedId, setSelectedId] = useState('')
   const [step, setStep] = useState<'pick-package' | 'pick-trainer'>('pick-package')
   const [trainers, setTrainers] = useState<Trainer[]>([])
@@ -29,69 +26,30 @@ export default function SubscriptionSetupPage() {
   const [selectedTrainerId, setSelectedTrainerId] = useState('')
   const [retryCount, setRetryCount] = useState(0)
   const navigate = useNavigate()
-  const subscriptionStatus = useSubscriptionStore((state) => state.status)
-  const hasActiveSub = useSubscriptionStore((state) => state.hasActiveSub)
-  const checkedMemberId = useSubscriptionStore((state) => state.checkedMemberId)
-  const setResolvedStatus = useSubscriptionStore((state) => state.setResolvedStatus)
+
+  const { hasActiveSub, subscriptions, isLoading: checkingSubscription } = useActiveSubscription()
 
   useEffect(() => {
-    const memberId = user?.memberId ? String(user.memberId) : null
-    if (!memberId) return
-
-    if (subscriptionStatus === 'success' && checkedMemberId === memberId) {
-      if (hasActiveSub === true) {
-        navigate('/member', { replace: true })
-        return
-      }
-      setCheckingSubscription(false)
+    if (hasActiveSub === true) {
+      navigate('/member', { replace: true })
       return
     }
 
-    let cancelled = false
-    subscriptionService
-      .getByMember(memberId)
-      .then((subscriptions) => {
-        if (cancelled) return
-        const hasCurrentSubscription = hasActiveSubscription(subscriptions)
-        setResolvedStatus(hasCurrentSubscription, memberId)
-        if (hasCurrentSubscription) {
-          navigate('/member', { replace: true })
-          return
-        }
-        const pendingSub = subscriptions.find((item) => item.status === 'pending')
-        if (pendingSub?.package) {
-          navigate('/member/subscription/buy/payment', {
-            replace: true,
-            state: {
-              packageId: pendingSub.packageId,
-              packageName: pendingSub.package.name,
-              price: Number(pendingSub.package.price),
-              durationDays: pendingSub.package.durationDays,
-              trainerId: pendingSub.trainerId,
-              subscriptionId: pendingSub.subscriptionId,
-            },
-          })
-        }
+    const pendingSub = subscriptions.find((s) => s.status === 'pending' && s.package)
+    if (pendingSub?.package) {
+      navigate('/member/subscription/buy/payment', {
+        replace: true,
+        state: {
+          packageId: pendingSub.packageId,
+          packageName: pendingSub.package.name,
+          price: Number(pendingSub.package.price),
+          durationDays: pendingSub.package.durationDays,
+          trainerId: pendingSub.trainerId,
+          subscriptionId: pendingSub.subscriptionId,
+        },
       })
-      .catch(() => {
-        // Allow setup UI to render on error
-      })
-      .finally(() => {
-        if (!cancelled) setCheckingSubscription(false)
-      })
-
-    return () => {
-      cancelled = true
     }
-  }, [
-    checkedMemberId,
-    hasActiveSub,
-    navigate,
-    retryCount,
-    setResolvedStatus,
-    subscriptionStatus,
-    user?.memberId,
-  ])
+  }, [hasActiveSub, navigate, subscriptions])
 
   useEffect(() => {
     let cancelled = false
@@ -193,7 +151,6 @@ export default function SubscriptionSetupPage() {
             onClick={() => {
               setLoading(true)
               setLoadError(false)
-              setCheckingSubscription(true)
               setRetryCount((c) => c + 1)
             }}
           >

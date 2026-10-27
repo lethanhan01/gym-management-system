@@ -1,4 +1,4 @@
-import type { SubscriptionCheckErrorCode } from '@/stores/subscriptionStore'
+import type { SubscriptionCheckErrorCode } from '@/utils/subscription'
 
 export type { SubscriptionCheckErrorCode }
 
