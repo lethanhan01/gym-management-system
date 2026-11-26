@@ -4,6 +4,7 @@ import { KeyRound } from 'lucide-react'
 import { SubmitButton } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Form } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
 export interface TrainerPasswordCardProps {
@@ -31,17 +32,21 @@ export function TrainerPasswordCard({
 
   return (
     <Card as="article" className="p-6 rogym-card flex flex-col justify-between">
-      <div className="mb-5 flex items-center gap-3 border-b border-line-subtle pb-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-action-primary/10 text-action-accent">
+      <header className="mb-5 flex items-center gap-3 border-b border-line-subtle pb-3">
+        <Flex
+          align="center"
+          justify="center"
+          className="h-10 w-10 rounded-xl bg-action-primary/10 text-action-accent"
+        >
           <KeyRound size={20} />
-        </div>
+        </Flex>
         <h3 className="font-semibold text-fg-primary text-sm">
           {t('profile.changePassword.title')}
         </h3>
-      </div>
+      </header>
 
       <Form noValidate className="flex flex-col flex-1" onSubmit={changePassword}>
-        <div className="space-y-4">
+        <Box className="space-y-4">
           <ProfilePasswordField
             label={t('profile.changePassword.currentPassword')}
             value={currentPassword}
@@ -57,12 +62,12 @@ export function TrainerPasswordCard({
             value={confirmPassword}
             onChange={setConfirmPassword}
           />
-        </div>
-        <div className="mt-6 pt-2">
+        </Box>
+        <Box className="mt-6 pt-2">
           <SubmitButton loading={savingPassword}>
             <KeyRound size={16} /> {t('profile.changePassword.submit')}
           </SubmitButton>
-        </div>
+        </Box>
       </Form>
     </Card>
   )

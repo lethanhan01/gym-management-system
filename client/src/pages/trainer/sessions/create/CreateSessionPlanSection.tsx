@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Skeleton } from '@/components/ui/feedback'
 import { FormField, Select } from '@/components/ui/forms'
+import { Box, Flex, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 
 export type PlanDayOption = Pick<
@@ -46,20 +48,20 @@ export function CreateSessionPlanSection({
   const { t } = useTranslation(['trainer', 'common'])
   if (editing) {
     return (
-      <div className="grid gap-4 md:grid-cols-2">
+      <Grid mdCols={2} gap={4}>
         <FormField label={t('sessions.create.fieldWorkoutPlan')}>
-          <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+          <Flex align="center" className="gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
             <Dumbbell size={16} className="text-action-accent shrink-0" />
-            <span className="truncate">{linkedPlanName ?? t('sessions.create.notLinked')}</span>
-          </div>
+            <Text as="span" truncate>{linkedPlanName ?? t('sessions.create.notLinked')}</Text>
+          </Flex>
         </FormField>
         <FormField label={t('sessions.create.fieldPlanDay')}>
-          <div className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
+          <Flex align="center" className="gap-2.5 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 text-sm text-fg-primary">
             <CalendarIcon size={16} className="text-action-accent shrink-0" />
-            <span className="truncate">{linkedPlanDayName ?? t('sessions.create.noPlanDay')}</span>
-          </div>
+            <Text as="span" truncate>{linkedPlanDayName ?? t('sessions.create.noPlanDay')}</Text>
+          </Flex>
         </FormField>
-      </div>
+      </Grid>
     )
   }
 
@@ -68,7 +70,7 @@ export function CreateSessionPlanSection({
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-line-subtle bg-surface-sunken p-4">
+    <Box as="section" className="space-y-4 rounded-xl border border-line-subtle bg-surface-sunken p-4">
       <FormField
         label={t('sessions.create.fieldWorkoutPlan')}
         required={!activeAssignment?.plan}
@@ -81,24 +83,24 @@ export function CreateSessionPlanSection({
             padding="sm"
             className="border-line-accent-subtle bg-action-accent/5"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1 min-w-0 flex-1">
-                <div className="flex items-center gap-2">
+            <Flex align="start" justify="between" gap={3}>
+              <Box className="space-y-1 min-w-0 flex-1">
+                <Flex align="center" gap={2}>
                   <Dumbbell size={16} className="text-action-accent shrink-0" />
                   <p className="text-sm font-semibold text-fg-primary truncate">
                     {activeAssignment.plan.name}
                   </p>
-                </div>
+                </Flex>
                 {activeAssignment.plan.description && (
                   <p className="text-xs text-fg-secondary line-clamp-2">
                     {activeAssignment.plan.description}
                   </p>
                 )}
-              </div>
+              </Box>
               <Badge tone="accent" size="sm" className="shrink-0">
                 {t('sessions.create.assignedPlanBadge')}
               </Badge>
-            </div>
+            </Flex>
           </Card>
         )}
         {!assignmentLoading && !activeAssignment?.plan && (
@@ -154,6 +156,6 @@ export function CreateSessionPlanSection({
           />
         )}
       </FormField>
-    </div>
+    </Box>
   )
 }

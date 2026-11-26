@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { FormField, Textarea } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 import type { SessionCancelBodyProps } from './session-detail.types'
 
 export function SessionCancelBody({
@@ -10,11 +11,14 @@ export function SessionCancelBody({
   const { t } = useTranslation('trainer')
 
   return (
-    <div className="space-y-4">
+    <Box className="space-y-4">
       {error && (
-        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {error}
-        </div>
+        </p>
       )}
       <FormField label={t('sessionModal.cancelReasonLabel')} fullWidth>
         <Textarea
@@ -24,6 +28,6 @@ export function SessionCancelBody({
           onChange={(e) => setCancelReason(e.target.value)}
         />
       </FormField>
-    </div>
+    </Box>
   )
 }

@@ -10,7 +10,8 @@ import {
   TableRow,
 } from '@/components/ui/data-display'
 import { DatePickerInput, Select } from '@/components/ui/forms'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Flex, Grid, PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { StudentCombobox } from '@/components/trainer/StudentCombobox'
@@ -28,7 +29,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
     <section className="rogym-card rogym-card--compact p-5 space-y-4">
       <h2 className="text-base font-bold text-fg-primary">{t('sessions.calendar.list.title')}</h2>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <Grid gap={3} mdCols={2} className="xl:grid-cols-5">
         <StudentCombobox
           students={list.students}
           value={list.listMemberId}
@@ -70,7 +71,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
           value={list.listTo}
           onChange={list.onToChange}
         />
-      </div>
+      </Grid>
 
       {list.listLoading ? (
         <PageSkeleton rows={3} />
@@ -132,7 +133,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
             </Table>
           </TableContainer>
 
-          <div className="grid gap-4 md:hidden">
+          <Grid gap={4} className="md:hidden">
             {list.listData.map((session) => (
               <Button
                 variant="plain"
@@ -141,26 +142,26 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
                 onClick={() => onOpen(session.sessionId)}
                 className="rogym-card rogym-card--compact w-full p-5 text-left"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="font-semibold text-fg-primary">{session.memberName}</div>
-                    <div className="mt-1 text-sm text-fg-secondary">
+                <Text as="span" className="flex items-start justify-between gap-3">
+                  <Text as="span" className="block">
+                    <Text as="span" className="block font-semibold text-fg-primary">{session.memberName}</Text>
+                    <Text as="span" className="mt-1 block text-sm text-fg-secondary">
                       {formatDateTime(session.startTime)}
-                    </div>
-                  </div>
+                    </Text>
+                  </Text>
                   <Badge status={session.status} domain="session" />
-                </div>
-                <div className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
+                </Text>
+                <Text as="span" className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
                   <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}
-                </div>
+                </Text>
               </Button>
             ))}
-          </div>
+          </Grid>
         </>
       )}
 
       {list.listTotalPages > 1 && (
-        <div className="flex items-center justify-center gap-3">
+        <Flex as="nav" align="center" justify="center" gap={3}>
           <Button
             variant="outline-white"
             className="px-2"
@@ -170,12 +171,12 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
           >
             <ChevronLeft size={18} />
           </Button>
-          <span className="text-sm text-fg-secondary">
+          <Text as="span" size="sm" tone="muted">
             {t('sessions.calendar.list.page', {
               current: list.listPage,
               total: list.listTotalPages,
             })}
-          </span>
+          </Text>
           <Button
             variant="outline-white"
             className="px-2"
@@ -185,7 +186,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
           >
             <ChevronRight size={18} />
           </Button>
-        </div>
+        </Flex>
       )}
     </section>
   )

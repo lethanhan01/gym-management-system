@@ -17,10 +17,10 @@ export const ExpiringStudentLink = memo(function ExpiringStudentLink({
       to={`/trainer/students/${student.memberId}`}
       className="block rounded-xl border border-line-subtle bg-surface-sunken hover:bg-action-accent-soft p-4 transition-colors"
     >
-      <div className="font-semibold text-fg-primary">{student.fullName}</div>
-      <div className="mt-1 text-xs font-medium text-status-warning-fg">
+      <p className="font-semibold text-fg-primary">{student.fullName}</p>
+      <p className="mt-1 text-xs font-medium text-status-warning-fg">
         {t('dashboard.expiring.expiresOn', { date: formatDate(student.activeSubscription?.endDate) })}
-      </div>
+      </p>
     </Link>
   )
 })

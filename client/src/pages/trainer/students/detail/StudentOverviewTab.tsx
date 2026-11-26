@@ -13,6 +13,8 @@ import {
   TableRow,
 } from '@/components/ui/data-display'
 import { ProgressBar } from '@/components/ui/feedback'
+import { Box, Flex, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
 import { formatDate, formatDateTime } from '@/utils/date'
 import type {
@@ -39,10 +41,10 @@ interface StudentOverviewTabProps {
 
 function Info({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
-      <span className="text-sm text-fg-dim">{label}</span>
-      <span className="text-right text-sm font-medium text-fg-primary">{value}</span>
-    </div>
+    <Flex align="start" justify="between" gap={5} className="border-b border-line-subtle py-3 last:border-0">
+      <Text as="span" className="text-sm text-fg-dim">{label}</Text>
+      <Text as="span" className="text-right text-sm font-medium text-fg-primary">{value}</Text>
+    </Flex>
   )
 }
 
@@ -60,7 +62,7 @@ export function StudentOverviewTab({
   const { t } = useTranslation('trainer')
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <Grid lgCols={2} gap={5}>
       <Card as="section" variant="compact" padding="md">
         <CardTitle as="h2" size="md" className="mb-5">
           {t('students.detail.profile.title')}
@@ -117,7 +119,8 @@ export function StudentOverviewTab({
           padding="md"
           className="relative lg:col-span-2"
         >
-          <span
+          <Text
+            as="span"
             className={`absolute right-5 top-5 rounded-full border px-3 py-1 text-xs font-medium ${
               assignment.assignedByStaffId
                 ? 'border-action-accent-soft bg-action-accent-soft text-action-accent'
@@ -127,7 +130,7 @@ export function StudentOverviewTab({
             {assignment.assignedByStaffId
               ? t('students.detail.plan.ptAssigned')
               : t('students.detail.plan.personal')}
-          </span>
+          </Text>
           <CardTitle as="h2" size="md" className="mb-2 pr-28">
             {assignment.plan?.name ?? t('students.detail.plan.notFound')}
           </CardTitle>
@@ -136,7 +139,7 @@ export function StudentOverviewTab({
           </p>
 
           {assignment.progress && (
-            <div className="mb-4 rounded-xl border border-line-subtle bg-surface-sunken p-3.5">
+            <Box className="mb-4 rounded-xl border border-line-subtle bg-surface-sunken p-3.5">
               <ProgressBar
                 value={assignment.progress.percentage}
                 label={t('students.detail.plan.progressLabel')}
@@ -144,21 +147,21 @@ export function StudentOverviewTab({
                 tone="accent"
                 size="sm"
               />
-              <div className="mt-2 flex items-center justify-between text-[11px] text-fg-dim">
-                <span>
+              <Flex align="center" justify="between" className="mt-2 text-[11px] text-fg-dim">
+                <Text as="span">
                   {t('students.detail.plan.progressSets', {
                     completed: assignment.progress.completedSets,
                     total: assignment.progress.totalTargetSets,
                   })}
-                </span>
-                <span>
+                </Text>
+                <Text as="span">
                   {t('students.detail.plan.progressDays', {
                     completed: assignment.progress.completedDays,
                     total: assignment.progress.totalDays,
                   })}
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Flex>
+            </Box>
           )}
 
           <Button variant="text" className="text-xs" onClick={onOpenWorkoutTab}>
@@ -168,22 +171,22 @@ export function StudentOverviewTab({
       ))}
 
       <Card as="section" variant="compact" padding="md" className="lg:col-span-2">
-        <div className="mb-4 flex items-center justify-between">
+        <Flex as="header" align="center" justify="between" className="mb-4">
           <CardTitle as="h2" size="md">
             {t('students.detail.progress.title')}
           </CardTitle>
           <ButtonLink variant="primary" to={`/trainer/students/${id}/progress`}>
             <Plus size={15} /> {t('students.detail.progress.addNew')}
           </ButtonLink>
-        </div>
+        </Flex>
         {progress.length === 0 ? (
           <p className="text-sm text-fg-secondary">{t('students.detail.progress.noData')}</p>
         ) : (
-          <div className="h-64">
+          <Box className="h-64">
             <Suspense fallback={<PageLoader minHeight="100%" />}>
               <StudentProgressChart data={chartData} />
             </Suspense>
-          </div>
+          </Box>
         )}
       </Card>
 
@@ -192,7 +195,7 @@ export function StudentOverviewTab({
           <CardTitle as="h2" size="md" className="mb-4">
             {t('students.detail.progress.historyTitle')}
           </CardTitle>
-          <div className="overflow-x-auto">
+          <Box className="overflow-x-auto">
             <Table className="w-full text-sm">
               <TableHeader>
                 <TableRow className="border-b border-line-subtle">
@@ -238,9 +241,9 @@ export function StudentOverviewTab({
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Box>
         </Card>
       )}
-    </div>
+    </Grid>
   )
 }

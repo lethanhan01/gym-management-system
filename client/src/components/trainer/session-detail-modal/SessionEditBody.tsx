@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Clock3 } from 'lucide-react'
 import { toDateTimeLocalInput } from '@/utils/date'
 import { Form, FormField, DateTimePickerInput, NumberInput, Select } from '@/components/ui/forms'
+import { Box, Flex, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { SessionEditBodyProps } from './session-detail.types'
 
 export function SessionEditBody({
@@ -25,9 +27,12 @@ export function SessionEditBody({
       className="space-y-4"
     >
       {error && (
-        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {error}
-        </div>
+        </p>
       )}
 
       <FormField label={t('sessionModal.fieldRoom')} required fullWidth>
@@ -47,15 +52,15 @@ export function SessionEditBody({
         />
       </FormField>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <span className="block rogym-field-label">{t('sessionModal.fieldStartTime')}</span>
+      <Grid smCols={2} gap={4}>
+        <Box className="space-y-2">
+          <Text as="span" className="block rogym-field-label">{t('sessionModal.fieldStartTime')}</Text>
           <DateTimePickerInput
             value={editStartTime}
             onChange={setEditStartTime}
             aria-label={t('sessionModal.fieldStartTime')}
           />
-        </div>
+        </Box>
         <FormField label={t('sessionModal.fieldDuration')} fullWidth>
           <NumberInput
             min={15}
@@ -67,13 +72,17 @@ export function SessionEditBody({
             aria-label={t('sessionModal.fieldDuration')}
           />
         </FormField>
-      </div>
+      </Grid>
 
-      <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
+      <Flex
+        align="center"
+        gap={2}
+        className="rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary"
+      >
         <Clock3 size={15} className="shrink-0 text-action-accent" aria-hidden="true" />
         {t('sessionModal.endTimePrefix')}{' '}
         {editEndTime ? toDateTimeLocalInput(editEndTime).replace('T', ' ') : t('sessionModal.endTimeUnknown')}
-      </div>
+      </Flex>
     </Form>
   )
 }

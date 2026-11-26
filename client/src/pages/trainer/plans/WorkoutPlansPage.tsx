@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { FilterDropdown, SearchToolbar, Select } from '@/components/ui/forms'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { WorkoutPlanCard } from './list/WorkoutPlanCard'
 import { CreatePlanModal } from './list/CreatePlanModal'
@@ -92,7 +92,7 @@ export default function WorkoutPlansPage() {
             }}
             title={t('plans.workout.filterTitle', 'Bộ lọc')}
           >
-            <div>
+            <Box>
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-secondary">
                 {t('plans.workout.fieldStatus', 'Trạng thái')}
               </p>
@@ -106,7 +106,7 @@ export default function WorkoutPlansPage() {
                   { value: 'archived', label: t('plans.workout.statusArchived') },
                 ]}
               />
-            </div>
+            </Box>
           </FilterDropdown>
         }
       />
@@ -126,7 +126,7 @@ export default function WorkoutPlansPage() {
           }
         />
       ) : (
-        <div className="flex flex-col gap-4">
+        <Flex direction="column" gap={4}>
           {plans.map((plan) => (
             <WorkoutPlanCard
               key={plan.planId}
@@ -145,7 +145,7 @@ export default function WorkoutPlansPage() {
               onUnassignTarget={setUnassignTarget}
             />
           ))}
-        </div>
+        </Flex>
       )}
 
       {/* Create plan modal */}

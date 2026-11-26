@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
-import { PageEmptyState } from '@/components/ui/layout'
+import { Box, Flex, PageEmptyState } from '@/components/ui/layout'
 import { PlanDayCard } from './PlanDayCard'
 import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 
@@ -34,14 +34,14 @@ export function PlanWeeksList({
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
+      <header className="flex items-center justify-between gap-4">
         <h2 className="text-xl font-bold text-fg-primary">{t('plans.builder.structureTitle')}</h2>
         {!readonly && (
           <Button variant="primary" onClick={onOpenCreateDay}>
             <Plus size={16} /> {t('plans.builder.addDay')}
           </Button>
         )}
-      </div>
+      </header>
 
       {!days.length ? (
         <PageEmptyState
@@ -59,22 +59,26 @@ export function PlanWeeksList({
           }
         />
       ) : (
-        <div className="space-y-7">
+        <Box className="space-y-7">
           {groupedWeeks.map(({ week, days: weekDays }) => (
-            <div key={week} className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-action-accent-soft font-bold text-action-accent">
+            <section key={week} className="space-y-4">
+              <header className="flex items-center gap-3">
+                <Flex
+                  align="center"
+                  justify="center"
+                  className="h-9 w-9 rounded-xl bg-action-accent-soft font-bold text-action-accent"
+                >
                   {week}
-                </div>
-                <div>
+                </Flex>
+                <Box>
                   <h2 className="text-lg font-bold text-fg-primary">
                     {t('plans.builder.weekLabel', { number: week })}
                   </h2>
                   <p className="text-xs text-fg-dim">
                     {t('plans.builder.dayScheduled', { count: weekDays.length })}
                   </p>
-                </div>
-              </div>
+                </Box>
+              </header>
               {weekDays.map((day) => (
                 <PlanDayCard
                   key={day.planDayId}
@@ -88,9 +92,9 @@ export function PlanWeeksList({
                   onDeleteExercise={onDeleteExercise}
                 />
               ))}
-            </div>
+            </section>
           ))}
-        </div>
+        </Box>
       )}
     </>
   )

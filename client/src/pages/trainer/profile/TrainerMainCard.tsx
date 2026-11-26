@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Edit3, LoaderCircle, LogOut, Save, UserRound, X } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
 import type { StaffProfile } from '@/types/staff'
 import { TrainerAvatarSection } from './TrainerAvatarSection'
 import { TrainerBasicInfoFields } from './TrainerBasicInfoFields'
@@ -72,20 +73,24 @@ export function TrainerMainCard({
   return (
     <Card as="article" className="p-6 rogym-card flex flex-col justify-between">
       {/* Card Header & Edit toggle */}
-      <div className="mb-6 flex items-center justify-between gap-3 border-b border-line-subtle pb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-action-primary/10 text-action-accent">
+      <header className="mb-6 flex items-center justify-between gap-3 border-b border-line-subtle pb-4">
+        <Flex align="center" gap={3}>
+          <Flex
+            align="center"
+            justify="center"
+            className="h-11 w-11 rounded-xl bg-action-primary/10 text-action-accent"
+          >
             <UserRound size={22} />
-          </div>
-          <div>
+          </Flex>
+          <Box>
             <h2 className="font-bold text-fg-primary text-base tracking-wide">
               {t('profile.personalInfo.title')}
             </h2>
             <p className="text-xs text-fg-muted">
               {profile?.staffCode ? `#${profile.staffCode}` : '--'}
             </p>
-          </div>
-        </div>
+          </Box>
+        </Flex>
 
         {!isEditing ? (
           <Button
@@ -97,7 +102,7 @@ export function TrainerMainCard({
             {t('profile.actions.edit')}
           </Button>
         ) : (
-          <div className="flex items-center gap-2">
+          <Flex align="center" gap={2}>
             <Button
               variant="outline-white"
               size="sm"
@@ -122,9 +127,9 @@ export function TrainerMainCard({
             >
               {t('profile.actions.save')}
             </Button>
-          </div>
+          </Flex>
         )}
-      </div>
+      </header>
 
       <TrainerAvatarSection
         avatarSrc={avatarSrc}
@@ -135,7 +140,7 @@ export function TrainerMainCard({
         setAvatarRemoveOpen={setAvatarRemoveOpen}
       />
 
-      <div className="space-y-3">
+      <Box className="space-y-3">
         <TrainerBasicInfoFields
           isEditing={isEditing}
           profile={profile}
@@ -146,7 +151,7 @@ export function TrainerMainCard({
           editPhone={editPhone}
           setEditPhone={setEditPhone}
         />
-      </div>
+      </Box>
       <TrainerProfessionalFields
         isEditing={isEditing}
         editSpecialty={editSpecialty}
@@ -161,7 +166,7 @@ export function TrainerMainCard({
       />
 
       {/* Action Buttons (Bottom) */}
-      <div className="mt-8 pt-5 border-t border-line-subtle flex gap-3">
+      <footer className="mt-8 pt-5 border-t border-line-subtle flex gap-3">
         {isEditing ? (
           <>
             <Button
@@ -196,7 +201,7 @@ export function TrainerMainCard({
             </Button>
           </>
         )}
-      </div>
+      </footer>
     </Card>
   )
 }

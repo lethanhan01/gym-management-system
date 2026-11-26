@@ -4,6 +4,8 @@ import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Badge } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import type { ConversationSummary } from '@/types/chat'
 
@@ -36,7 +38,7 @@ export const TrainerConversationItem = memo(function TrainerConversationItem({
 
   let statusBadge: ReactNode = null
   if (timeAgo) {
-    statusBadge = <span className="text-[10px] text-fg-dim shrink-0">{timeAgo}</span>
+    statusBadge = <time className="text-[10px] text-fg-dim shrink-0">{timeAgo}</time>
   } else if (isNewConversation) {
     statusBadge = (
       <Badge tone="accent" size="xs" className="text-[9px] px-1 py-0 h-4">
@@ -72,24 +74,24 @@ export const TrainerConversationItem = memo(function TrainerConversationItem({
         size="md"
         className="shrink-0"
       />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-1">
+      <Box className="min-w-0 flex-1">
+        <Flex align="center" justify="between" gap={1}>
           <h4 className="text-sm font-semibold truncate text-fg-primary">
             {conv.participant.fullName}
           </h4>
           {statusBadge}
-        </div>
-        <div className="flex items-center justify-between gap-2 mt-0.5">
+        </Flex>
+        <Flex align="center" justify="between" gap={2} className="mt-0.5">
           <p className={cn('text-xs truncate', messageTextClass)}>
             {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
           </p>
           {conv.unreadCount > 0 && (
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0 shadow-xs">
+            <Text className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0 shadow-xs">
               {conv.unreadCount}
-            </span>
+            </Text>
           )}
-        </div>
-      </div>
+        </Flex>
+      </Box>
     </Button>
   )
 })

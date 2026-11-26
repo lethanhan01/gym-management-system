@@ -4,6 +4,7 @@ import { Camera, LoaderCircle, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Avatar } from '@/components/ui/data-display'
 import { Input } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 
 interface TrainerAvatarSectionProps {
   avatarSrc: string | null
@@ -24,8 +25,8 @@ export function TrainerAvatarSection({
 }: Readonly<TrainerAvatarSectionProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <div className="mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-surface-sunken border border-line-subtle">
-      <div className="relative group">
+    <section className="mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-2xl bg-surface-sunken border border-line-subtle">
+      <Box className="relative group">
         <Avatar
           src={avatarSrc}
           name={liveFullName}
@@ -35,14 +36,21 @@ export function TrainerAvatarSection({
           className="ring-2 ring-action-accent/30 shadow-lg"
         />
         {avatarUploading && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-full bg-surface-overlay backdrop-blur-xs">
+          <Flex
+            align="center"
+            justify="center"
+            className="absolute inset-0 rounded-full bg-surface-overlay backdrop-blur-xs"
+          >
             <LoaderCircle size={22} className="animate-spin text-action-accent" />
-          </div>
+          </Flex>
         )}
-      </div>
+      </Box>
 
-      <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
-        <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+      <Flex
+        direction="column"
+        className="flex-1 items-center sm:items-start text-center sm:text-left space-y-2"
+      >
+        <Flex align="center" gap={2} wrap="wrap" className="justify-center sm:justify-start">
           <Input
             id="trainer-avatar-upload"
             aria-label={t('profile.avatar.change')}
@@ -74,9 +82,9 @@ export function TrainerAvatarSection({
               {t('profile.avatar.remove')}
             </Button>
           )}
-        </div>
+        </Flex>
         <p className="text-[11px] text-fg-muted leading-relaxed">{t('profile.avatar.hint')}</p>
-      </div>
-    </div>
+      </Flex>
+    </section>
   )
 }

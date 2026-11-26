@@ -1,6 +1,8 @@
 import { Award, Clock, Eye, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Avatar, Badge, Card } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 
 export interface TrainerPreviewCardProps {
@@ -28,21 +30,24 @@ export function TrainerPreviewCard({
 
   return (
     <Card as="article" className="p-6 rogym-card flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2 border-b border-line-subtle pb-3">
-        <div className="flex items-center gap-2">
+      <header className="flex items-center justify-between gap-2 border-b border-line-subtle pb-3">
+        <Flex align="center" gap={2}>
           <Eye size={18} className="text-action-accent" />
           <h3 className="font-semibold text-fg-primary text-sm">{t('profile.preview.title')}</h3>
-        </div>
+        </Flex>
         <Badge tone="success" size="xs">
           {t('profile.preview.badge')}
         </Badge>
-      </div>
+      </header>
 
       <p className="text-xs text-fg-muted">{t('profile.preview.description')}</p>
 
       {/* Preview Card Body (phỏng theo thẻ chọn PT của học viên) */}
-      <div className="p-5 rounded-2xl bg-surface-sunken border border-line-subtle shadow-lg flex flex-col items-center text-center gap-3 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-action-accent/5 rounded-full blur-2xl pointer-events-none" />
+      <section className="p-5 rounded-2xl bg-surface-sunken border border-line-subtle shadow-lg flex flex-col items-center text-center gap-3 relative overflow-hidden">
+        <Box
+          aria-hidden="true"
+          className="absolute top-0 right-0 w-32 h-32 bg-action-accent/5 rounded-full blur-2xl pointer-events-none"
+        />
 
         <Avatar
           src={avatarSrc}
@@ -53,51 +58,54 @@ export function TrainerPreviewCard({
           className="shadow-md ring-2 ring-action-accent/40"
         />
 
-        <div className="space-y-1 w-full">
-          <div className="flex items-center justify-center gap-1.5 flex-wrap">
+        <Box className="space-y-1 w-full">
+          <Flex align="center" justify="center" wrap="wrap" className="gap-1.5">
             <h4 className="text-sm font-bold text-fg-primary tracking-wide">
               {liveFullName || '--'}
             </h4>
             {isEditing && (
-              <span className="inline-flex items-center text-[10px] text-status-warning-fg font-mono bg-status-warning-bg px-1.5 py-0.5 rounded-sm border border-status-warning-border">
+              <Text className="inline-flex items-center text-[10px] text-status-warning-fg font-mono bg-status-warning-bg px-1.5 py-0.5 rounded-sm border border-status-warning-border">
                 Live Preview
-              </span>
+              </Text>
             )}
-          </div>
+          </Flex>
 
           {liveExperience !== '' && Number(liveExperience) > 0 ? (
-            <div className="flex items-center justify-center gap-1.5 flex-wrap">
-              <span className="text-[11px] text-fg-secondary flex items-center gap-0.5">
+            <Flex align="center" justify="center" wrap="wrap" className="gap-1.5">
+              <Text className="text-[11px] text-fg-secondary flex items-center gap-0.5">
                 <Clock size={11} />
                 {liveExperience} {t('profile.professionalInfo.years')}
-              </span>
-            </div>
+              </Text>
+            </Flex>
           ) : null}
 
           {liveSpecialty && (
             <p className="text-xs text-action-accent font-medium flex items-center justify-center gap-1 pt-0.5">
               <Award size={12} />
-              <span>{localizeSpecialty(liveSpecialty)}</span>
+              <Text>{localizeSpecialty(liveSpecialty)}</Text>
             </p>
           )}
-        </div>
+        </Box>
 
         {/* Rating & Review summary block */}
-        <div className="w-full pt-1 flex flex-col items-center gap-1.5">
+        <Flex direction="column" align="center" className="w-full pt-1 gap-1.5">
           {ratingAverage != null && ratingAverage > 0 ? (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg text-xs font-semibold">
+            <Flex
+              align="center"
+              className="gap-1.5 px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg text-xs font-semibold"
+            >
               <Star size={13} className="fill-status-warning-fg text-status-warning-fg" />
-              <span>{ratingAverage.toFixed(1)}</span>
-              <span className="text-fg-muted text-[11px] font-normal">
+              <Text>{ratingAverage.toFixed(1)}</Text>
+              <Text className="text-fg-muted text-[11px] font-normal">
                 ({t('profile.preview.reviewsCount', { count: totalReviews })})
-              </span>
-            </div>
+              </Text>
+            </Flex>
           ) : (
             <Badge tone="neutral" size="xs">
               {t('profile.preview.newBadge')}
             </Badge>
           )}
-        </div>
+        </Flex>
 
         {/* Bio snippet on card */}
         {liveBio ? (
@@ -109,7 +117,7 @@ export function TrainerPreviewCard({
             {t('profile.professionalInfo.noBio')}
           </p>
         )}
-      </div>
+      </section>
     </Card>
   )
 }

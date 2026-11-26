@@ -1,7 +1,7 @@
 import { Fragment, lazy, Suspense } from 'react'
 import { ButtonLink } from '@/components/ui/actions'
 import { StatCard } from '@/components/ui/data-display'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, Separator } from '@/components/ui/layout'
+import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton, Separator } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { CalendarDays, CheckCircle2, Clock3, Users } from 'lucide-react'
 import { formatDateTime } from '@/utils/date'
@@ -53,7 +53,7 @@ export default function TrainerDashboardPage() {
       ) : (
         <>
           {/* Mobile: 1 cột stat cards; desktop: 4 cột */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
+          <Grid cols={1} lgCols={4} gap={4}>
             <StatCard
               icon={<Users size={20} />}
               label={t('dashboard.stats.managedStudents')}
@@ -74,28 +74,28 @@ export default function TrainerDashboardPage() {
               label={t('dashboard.stats.nextSession')}
               value={upcoming[0] ? formatDateTime(upcoming[0].startTime) : t('dashboard.stats.noUpcoming')}
             />
-          </div>
+          </Grid>
 
           {/* Today's schedule — attendance panel */}
           <section className="rogym-card rogym-card--compact p-6">
-            <div className="mb-5 flex items-start justify-between gap-3">
-              <div className="min-w-0">
+            <header className="mb-5 flex items-start justify-between gap-3">
+              <Box className="min-w-0">
                 <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.todaySchedule.title')}</h2>
                 <p className="mt-0.5 text-sm text-fg-dim">
                   {t('dashboard.todaySchedule.description')}
                 </p>
-              </div>
+              </Box>
               <ButtonLink variant="link" tone="accent" className="shrink-0 whitespace-nowrap text-sm" to="/trainer/sessions">
                 {t('dashboard.todaySchedule.allSessions')}
               </ButtonLink>
-            </div>
+            </header>
             {todaySessions.length === 0 ? (
               <PageEmptyState
                 title={t('dashboard.todaySchedule.noSessions')}
                 description={t('dashboard.todaySchedule.noSessionsDesc')}
               />
             ) : (
-              <div className="space-y-3">
+              <Box className="space-y-3">
                 {todaySessions.map((session) => (
                   <TodaySessionRow
                     key={session.sessionId}
@@ -105,22 +105,22 @@ export default function TrainerDashboardPage() {
                     onUpdateStatus={handleUpdateStatus}
                   />
                 ))}
-              </div>
+              </Box>
             )}
           </section>
 
-          <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+          <Grid className="gap-5 xl:grid-cols-[1.4fr_1fr]">
             <section className="rogym-card rogym-card--compact p-6">
-              <div className="mb-5 flex items-center justify-between">
+              <header className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.upcoming.title')}</h2>
                 <ButtonLink variant="link" tone="accent" to="/trainer/sessions">
                   {t('dashboard.upcoming.viewAll')}
                 </ButtonLink>
-              </div>
+              </header>
               {upcoming.length === 0 ? (
                 <PageEmptyState title={t('dashboard.upcoming.noUpcoming')} />
               ) : (
-                <div>
+                <Box>
                   {groupedUpcoming.map((group, groupIdx) => (
                     <Fragment key={group.date}>
                       {groupIdx > 0 && <Separator className="my-1" />}
@@ -133,28 +133,28 @@ export default function TrainerDashboardPage() {
                       ))}
                     </Fragment>
                   ))}
-                </div>
+                </Box>
               )}
             </section>
 
             <section className="rogym-card rogym-card--compact p-6">
-              <div className="mb-5 flex items-center justify-between">
+              <header className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.expiring.title')}</h2>
                 <ButtonLink variant="link" tone="accent" to="/trainer/students">
                   {t('dashboard.expiring.students')}
                 </ButtonLink>
-              </div>
+              </header>
               {expiringStudents.length === 0 ? (
                 <PageEmptyState title={t('dashboard.expiring.noExpiring')} />
               ) : (
-                <div className="space-y-3">
+                <Box className="space-y-3">
                   {visibleExpiringStudents.map((student) => (
                     <ExpiringStudentLink key={student.memberId} student={student} />
                   ))}
-                </div>
+                </Box>
               )}
             </section>
-          </div>
+          </Grid>
         </>
       )}
 

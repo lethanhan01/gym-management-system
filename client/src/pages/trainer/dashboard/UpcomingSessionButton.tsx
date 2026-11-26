@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
+import { Box } from '@/components/ui/layout'
 import { formatTime } from '@/utils/date'
 import type { TrainingSession } from '@/types/training-session'
 
@@ -30,16 +31,16 @@ export const UpcomingSessionButton = memo(function UpcomingSessionButton({
       onClick={() => onOpen(session.sessionId)}
       className="flex w-full items-center gap-3 rounded-xl border border-line-subtle bg-surface-sunken hover:bg-action-accent-soft px-3 py-2.5 text-left transition-colors"
     >
-      <span className="w-11 shrink-0 font-mono text-xs text-fg-dim">
+      <time className="w-11 shrink-0 font-mono text-xs text-fg-dim">
         {formatDayMonth(session.startTime)}
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="truncate font-semibold text-fg-primary">{session.memberName}</div>
-        <div className="text-xs text-fg-muted">
+      </time>
+      <Box className="min-w-0 flex-1">
+        <p className="truncate font-semibold text-fg-primary">{session.memberName}</p>
+        <p className="text-xs text-fg-muted">
           {formatTime(session.startTime)}
           {session.roomName ? ` · ${session.roomName}` : ''}
-        </div>
-      </div>
+        </p>
+      </Box>
       <Badge status={session.status} domain="session" />
     </Button>
   )

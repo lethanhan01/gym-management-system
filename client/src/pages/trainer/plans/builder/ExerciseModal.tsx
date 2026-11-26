@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Modal } from '@/components/ui/overlay'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Textarea } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { ExerciseTargetFields } from '@/components/workout/PlanBuilderUI'
 import { ExerciseSearchPicker } from '@/components/workout/ExerciseSearchPicker'
 import type { Exercise, WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
@@ -83,13 +85,13 @@ export function ExerciseModal({
         }
       >
         <Form id="plan-exercise-form" className="space-y-4" noValidate onSubmit={onAddExercise}>
-          <div className="space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.exerciseModal.fieldExercise')}</span>
+          <Box className="space-y-2">
+            <Text className="rogym-field-label">{t('plans.builder.exerciseModal.fieldExercise')}</Text>
             <ExerciseSearchPicker
               selectedExercise={selectedExercise}
               onSelectExercise={setSelectedExercise}
             />
-          </div>
+          </Box>
 
           <ExerciseTargetFields
             isCardio={selectedExercise?.bodyPart?.name?.toLowerCase() === 'cardio'}

@@ -1,5 +1,7 @@
 import { LoaderCircle } from 'lucide-react'
 import { Badge } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { ResolveModalPartsParams } from './session-detail.types'
 import { SessionCancelBody } from './SessionCancelBody'
 import { SessionEditBody } from './SessionEditBody'
@@ -17,9 +19,9 @@ export function resolveModalParts(p: ResolveModalPartsParams) {
     return {
       title: p.fetchLoading ? p.t('sessionModal.titleLoading') : (p.error ?? p.t('sessionModal.titleError')),
       body: p.fetchLoading ? (
-        <div className="flex justify-center py-10">
+        <Flex justify="center" className="py-10">
           <LoaderCircle size={26} className="animate-spin text-action-accent" aria-hidden="true" />
-        </div>
+        </Flex>
       ) : (
         <p className="text-sm text-fg-secondary">{p.error}</p>
       ),
@@ -104,10 +106,10 @@ export function resolveModalParts(p: ResolveModalPartsParams) {
 
   return {
     title: (
-      <span className="flex flex-wrap items-center gap-2">
+      <Text as="span" className="flex flex-wrap items-center gap-2">
         {p.session.memberName}
         <Badge status={p.session.status} domain="session" />
-      </span>
+      </Text>
     ),
     body: <SessionViewBody session={p.session} error={p.error} />,
     footer: (

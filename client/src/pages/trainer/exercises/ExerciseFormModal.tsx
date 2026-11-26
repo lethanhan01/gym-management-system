@@ -1,6 +1,8 @@
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { Box, Flex, Grid } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { Plus, X } from 'lucide-react'
 import type { useTrainerExercises } from './useTrainerExercises'
 
@@ -71,9 +73,9 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
           />
         </FormField>
         <label htmlFor="exercise-body-part" className="block space-y-2">
-          <span className="rogym-field-label">
+          <Text className="rogym-field-label">
             {tm('workout.exercises.fieldBodyPart', 'Body Part')}
-          </span>
+          </Text>
           <Select
             id="exercise-body-part"
             ariaLabel={tm('workout.exercises.fieldBodyPart', 'Body Part')}
@@ -85,11 +87,11 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
             ]}
           />
         </label>
-        <div className="grid gap-4 md:grid-cols-2">
+        <Grid gap={4} mdCols={2}>
           <label htmlFor="exercise-target-muscle" className="block space-y-2">
-            <span className="rogym-field-label">
+            <Text className="rogym-field-label">
               {tm('workout.exercises.fieldTargetMuscle', 'Target Muscle')}
-            </span>
+            </Text>
             <Select
               id="exercise-target-muscle"
               ariaLabel={tm('workout.exercises.fieldTargetMuscle', 'Target Muscle')}
@@ -102,9 +104,9 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
             />
           </label>
           <label htmlFor="exercise-equipment" className="block space-y-2">
-            <span className="rogym-field-label">
+            <Text className="rogym-field-label">
               {tm('workout.exercises.fieldEquipment', 'Equipment')}
-            </span>
+            </Text>
             <Select
               id="exercise-equipment"
               ariaLabel={tm('workout.exercises.fieldEquipment', 'Equipment')}
@@ -119,7 +121,7 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
               ]}
             />
           </label>
-        </div>
+        </Grid>
         <FormField
           label={t('exercises.modal.fieldDescription')}
           htmlFor="exercise-description"
@@ -132,13 +134,13 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
             onChange={(event) => setDescription(event.target.value)}
           />
         </FormField>
-        <div className="block space-y-2">
-          <span className="rogym-field-label">
+        <Box className="block space-y-2">
+          <Text className="rogym-field-label">
             {tm('workout.exercises.fieldInstructions', 'Instructions')}
-          </span>
-          <div className="space-y-2">
+          </Text>
+          <Box className="space-y-2">
             {instructions.map((step, idx) => (
-              <div key={step.id} className="flex gap-2">
+              <Flex key={step.id} gap={2}>
                 <Input
                   aria-label={`${tm('workout.exercises.fieldInstructions', 'Instructions')} ${idx + 1}`}
                   className="flex-1"
@@ -160,9 +162,9 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
                 >
                   <X size={15} />
                 </Button>
-              </div>
+              </Flex>
             ))}
-          </div>
+          </Box>
           <Button
             variant="outline-white"
             size="sm"
@@ -174,7 +176,7 @@ export function ExerciseFormModal({ ex }: Readonly<ExerciseFormModalProps>) {
           >
             Add Step
           </Button>
-        </div>
+        </Box>
         <FormField
           label={t('exercises.modal.fieldImageUrl', 'Image URL')}
           htmlFor="exercise-image-url"

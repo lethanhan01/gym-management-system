@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { FormField, Input } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import type { StaffProfile } from '@/types/staff'
 
@@ -26,9 +27,9 @@ export function TrainerBasicInfoFields({
 }: Readonly<TrainerBasicInfoFieldsProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <div className="space-y-3">
+    <Box className="space-y-3">
       {isEditing ? (
-        <div className="border-b border-line-subtle py-3">
+        <Box className="border-b border-line-subtle py-3">
           <FormField
             label={t('profile.personalInfo.fullName')}
             htmlFor="trainer-full-name"
@@ -44,13 +45,13 @@ export function TrainerBasicInfoFields({
               required
             />
           </FormField>
-        </div>
+        </Box>
       ) : (
         <ProfileInfoRow label={t('profile.personalInfo.fullName')} value={liveFullName} />
       )}
 
       {isEditing ? (
-        <div className="border-b border-line-subtle py-3">
+        <Box className="border-b border-line-subtle py-3">
           <FormField label={t('profile.personalInfo.phone')} htmlFor="trainer-phone" fullWidth>
             <Input
               id="trainer-phone"
@@ -60,7 +61,7 @@ export function TrainerBasicInfoFields({
               placeholder="0901234567"
             />
           </FormField>
-        </div>
+        </Box>
       ) : (
         <ProfileInfoRow
           label={t('profile.personalInfo.phone')}
@@ -76,11 +77,11 @@ export function TrainerBasicInfoFields({
       <ProfileInfoRow
         label={t('profile.personalInfo.staffCode')}
         value={
-          <span className="font-mono text-sm px-2 py-0.5 rounded-sm bg-surface-elevated border border-line-subtle text-fg-primary">
+          <code className="font-mono text-sm px-2 py-0.5 rounded-sm bg-surface-elevated border border-line-subtle text-fg-primary">
             {profile?.staffCode ?? '--'}
-          </span>
+          </code>
         }
       />
-    </div>
+    </Box>
   )
 }

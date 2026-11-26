@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ButtonLink, SubmitButton } from '@/components/ui/actions'
 import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui/forms'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -101,7 +101,7 @@ export default function AddProgressPage() {
         <PageErrorState message={error} />
       ) : (
         <Form className="rounded-2xl border border-border-default bg-surface-card space-y-5 p-6" noValidate onSubmit={handleSubmit}>
-          <div className="grid gap-5 md:grid-cols-2">
+          <Grid mdCols={2} gap={5}>
             <FormField label={t('students.addProgress.fieldDate')} fullWidth>
               <DatePickerInput
                 value={recordedAt}
@@ -132,18 +132,18 @@ export default function AddProgressPage() {
                 onChange={(event) => setHeight(event.target.value)}
               />
             </FormField>
-            <div className="rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4">
-              <div className="flex items-center gap-2 text-sm text-fg-secondary">
+            <Box as="aside" className="rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4">
+              <Flex align="center" gap={2} className="text-sm text-fg-secondary">
                 <Calculator size={16} className="text-action-accent" /> {t('students.addProgress.bmiLabel')}
-              </div>
-              <div className="mt-2 text-2xl font-bold text-fg-primary">
+              </Flex>
+              <p className="mt-2 text-2xl font-bold text-fg-primary">
                 {bmi ? bmi.toFixed(2) : '--'}
-              </div>
-              <div className="mt-1 text-xs text-fg-dim">
+              </p>
+              <p className="mt-1 text-xs text-fg-dim">
                 {t('students.addProgress.bmiNote')}
-              </div>
-            </div>
-          </div>
+              </p>
+            </Box>
+          </Grid>
           <FormField label={t('students.addProgress.fieldGoal')} htmlFor="progress-goal" fullWidth>
             <Input
               id="progress-goal"
@@ -162,7 +162,7 @@ export default function AddProgressPage() {
               onChange={(event) => setNotes(event.target.value)}
             />
           </FormField>
-          <div className="flex justify-end gap-3">
+          <Flex justify="end" gap={3}>
             <ButtonLink
               variant="outline-white"
               to={`/trainer/students/${id}?tab=progress`}
@@ -170,7 +170,7 @@ export default function AddProgressPage() {
               {t('students.addProgress.cancel')}
             </ButtonLink>
             <SubmitButton loading={saving}>{t('students.addProgress.submit')}</SubmitButton>
-          </div>
+          </Flex>
         </Form>
       )}
     </Page>

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 import { EmptyState } from '@/components/ui/feedback'
+import { Flex } from '@/components/ui/layout'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
 import { cn } from '@/utils/cn'
@@ -105,7 +106,7 @@ export default function TrainerChatPage() {
     : {}
 
   return (
-    <div className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass">
+    <section className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass">
       <StudentConversationsSidebar
         conversations={conversations}
         filteredConversations={filteredConversations}
@@ -119,7 +120,7 @@ export default function TrainerChatPage() {
         isJa={isJa}
       />
 
-      <div
+      <section
         className={cn(
           'flex-1 flex flex-col bg-surface-base/30 overflow-hidden',
           !isMobileChatOpen && !currentConversation ? 'hidden md:flex' : 'flex'
@@ -149,7 +150,7 @@ export default function TrainerChatPage() {
               }
             />
 
-            <div className="p-3 sm:p-4 border-t border-line-subtle bg-surface-card">
+            <footer className="p-3 sm:p-4 border-t border-line-subtle bg-surface-card">
               <ChatInput
                 conversationId={currentConversation.conversationId}
                 isUploading={isUploading}
@@ -163,10 +164,10 @@ export default function TrainerChatPage() {
                   sendTyping(currentConversation.conversationId, isTyping)
                 }
               />
-            </div>
+            </footer>
           </>
         ) : (
-          <div className="flex h-full items-center justify-center p-4 sm:p-8">
+          <Flex align="center" justify="center" className="h-full p-4 sm:p-8">
             <EmptyState
               icon={<MessageSquare size={40} />}
               title={t('selectStudent', 'Chọn học viên để bắt đầu trò chuyện')}
@@ -176,9 +177,9 @@ export default function TrainerChatPage() {
               )}
               size="lg"
             />
-          </div>
+          </Flex>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   )
 }

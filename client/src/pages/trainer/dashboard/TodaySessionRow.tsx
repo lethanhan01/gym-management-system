@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CheckCircle, Play } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
 import { formatDateTime } from '@/utils/date'
 import type { TrainingSession } from '@/types/training-session'
 
@@ -27,22 +28,22 @@ export const TodaySessionRow = memo(function TodaySessionRow({
   const isDone = session.status === 'completed' || session.status === 'cancelled'
 
   return (
-    <div className="flex flex-col items-stretch gap-3 rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4 transition-colors">
-      <div className="flex items-center gap-2">
+    <article className="flex flex-col items-stretch gap-3 rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4 transition-colors">
+      <Flex align="center" gap={2}>
         <p className="min-w-0 flex-1 truncate font-semibold text-fg-primary">
           {session.memberName}
         </p>
-        <span className="shrink-0">
+        <Box className="shrink-0">
           <Badge status={session.status} domain="session" />
-        </span>
-      </div>
+        </Box>
+      </Flex>
 
       <p className="text-xs text-fg-muted">
         {formatDateTime(session.startTime)}
         {session.roomName ? ` · ${session.roomName}` : ''}
       </p>
 
-      <div className="flex items-center gap-2 flex-wrap">
+      <Flex align="center" gap={2} wrap="wrap">
         {!isDone && (
           <>
             {canStart && (
@@ -87,7 +88,7 @@ export const TodaySessionRow = memo(function TodaySessionRow({
         >
           {t('dashboard.actions.detail')}
         </Button>
-      </div>
-    </div>
+      </Flex>
+    </article>
   )
 })

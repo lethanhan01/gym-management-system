@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Award, Clock, Quote } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input, Textarea } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 import { localizeSpecialty } from '@/pages/member/feedback/feedback-i18n'
 
@@ -42,14 +44,14 @@ export function TrainerProfessionalFields({
 }: Readonly<TrainerProfessionalFieldsProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <div className="mt-6 pt-5 border-t border-line-subtle space-y-4">
-      <div className="flex items-center gap-2 text-fg-primary font-semibold text-sm">
+    <section className="mt-6 pt-5 border-t border-line-subtle space-y-4">
+      <Flex align="center" gap={2} className="text-fg-primary font-semibold text-sm">
         <Award size={16} className="text-action-accent" />
-        <span>{t('profile.professionalInfo.title')}</span>
-      </div>
+        <Text>{t('profile.professionalInfo.title')}</Text>
+      </Flex>
 
       {isEditing ? (
-        <div className="border-b border-line-subtle pb-3">
+        <Box className="border-b border-line-subtle pb-3">
           <FormField
             label={t('profile.professionalInfo.specialty')}
             htmlFor="trainer-specialty"
@@ -65,11 +67,11 @@ export function TrainerProfessionalFields({
               maxLength={100}
             />
           </FormField>
-          <div className="space-y-1.5">
-            <span className="text-[11px] text-fg-muted">
+          <Box className="space-y-1.5">
+            <p className="text-[11px] text-fg-muted">
               {t('profile.professionalInfo.specialtySuggestions')}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
+            </p>
+            <Flex wrap="wrap" className="gap-1.5">
               {SPECIALTY_SUGGESTIONS.map((item) => (
                 <Button
                   key={item}
@@ -85,17 +87,17 @@ export function TrainerProfessionalFields({
                   {localizeSpecialty(item)}
                 </Button>
               ))}
-            </div>
-          </div>
-        </div>
+            </Flex>
+          </Box>
+        </Box>
       ) : (
         <ProfileInfoRow
           label={t('profile.professionalInfo.specialty')}
           value={
             liveSpecialty ? (
-              <span className="text-action-accent font-medium">
+              <Text className="text-action-accent font-medium">
                 {localizeSpecialty(liveSpecialty)}
-              </span>
+              </Text>
             ) : (
               t('profile.professionalInfo.noSpecialty')
             )
@@ -104,13 +106,13 @@ export function TrainerProfessionalFields({
       )}
 
       {isEditing ? (
-        <div className="border-b border-line-subtle pb-3">
+        <Box className="border-b border-line-subtle pb-3">
           <FormField
             label={`${t('profile.professionalInfo.experienceYears')} (0 - 50)`}
             htmlFor="trainer-experience-years"
             fullWidth
           >
-            <div className="relative max-w-xs">
+            <Box className="relative max-w-xs">
               <Input
                 id="trainer-experience-years"
                 type="number"
@@ -125,23 +127,23 @@ export function TrainerProfessionalFields({
                 }
                 placeholder={t('profile.professionalInfo.experienceYearsPlaceholder')}
               />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted pointer-events-none">
+              <Text className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-fg-muted pointer-events-none">
                 {t('profile.professionalInfo.years')}
-              </span>
-            </div>
+              </Text>
+            </Box>
           </FormField>
-        </div>
+        </Box>
       ) : (
         <ProfileInfoRow
           label={t('profile.professionalInfo.experienceYears')}
           value={
             liveExperience !== '' && Number(liveExperience) > 0 ? (
-              <span className="flex items-center gap-1.5">
+              <Flex align="center" className="gap-1.5">
                 <Clock size={14} className="text-fg-muted" />
-                <span>
+                <Text>
                   {liveExperience} {t('profile.professionalInfo.years')}
-                </span>
-              </span>
+                </Text>
+              </Flex>
             ) : (
               '--'
             )
@@ -150,7 +152,7 @@ export function TrainerProfessionalFields({
       )}
 
       {isEditing ? (
-        <div className="pt-2">
+        <Box className="pt-2">
           <FormField
             label={t('profile.professionalInfo.bio')}
             htmlFor="trainer-bio"
@@ -167,22 +169,22 @@ export function TrainerProfessionalFields({
               maxLength={1000}
             />
           </FormField>
-        </div>
+        </Box>
       ) : (
-        <div className="pt-2 space-y-1.5">
-          <span className="text-xs text-fg-secondary block">
+        <Box className="pt-2 space-y-1.5">
+          <p className="text-xs text-fg-secondary">
             {t('profile.professionalInfo.bio')}
-          </span>
+          </p>
           {liveBio ? (
-            <div className="p-3.5 rounded-xl bg-surface-sunken border border-line-subtle text-xs sm:text-sm text-fg-secondary leading-relaxed italic relative">
+            <blockquote className="p-3.5 rounded-xl bg-surface-sunken border border-line-subtle text-xs sm:text-sm text-fg-secondary leading-relaxed italic relative">
               <Quote size={14} className="inline mr-1.5 text-fg-muted -mt-1" />
               {liveBio}
-            </div>
+            </blockquote>
           ) : (
             <p className="text-xs text-fg-muted italic">{t('profile.professionalInfo.noBio')}</p>
           )}
-        </div>
+        </Box>
       )}
-    </div>
+    </section>
   )
 }

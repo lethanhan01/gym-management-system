@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Modal } from '@/components/ui/overlay'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { NumberField } from '@/components/workout/PlanBuilderUI'
 import type { WorkoutPlanDay } from '@/types/workout'
 
@@ -67,10 +69,10 @@ export function DayModal({
       }
     >
       <Form id="plan-day-form" className="space-y-4" noValidate onSubmit={onSubmit}>
-        <div className="grid gap-4 md:grid-cols-3">
+        <Grid gap={4} mdCols={3}>
           <NumberField label={t('plans.builder.dayModal.fieldWeek')} min={1} value={weekNumber} onChange={setWeekNumber} />
           <label className="block space-y-2">
-            <span className="rogym-field-label">{t('plans.builder.dayModal.fieldDayOfWeek')}</span>
+            <Text className="rogym-field-label">{t('plans.builder.dayModal.fieldDayOfWeek')}</Text>
             <Select
               aria-label={t('plans.builder.dayModal.fieldDayOfWeek')}
               value={String(dayOfWeek)}
@@ -82,7 +84,7 @@ export function DayModal({
             />
           </label>
           <NumberField label={t('plans.builder.dayModal.fieldDayNumber')} min={1} value={dayNumber} onChange={setDayNumber} />
-        </div>
+        </Grid>
         <FormField label={t('plans.builder.dayModal.fieldName')} fullWidth required>
           <Input
             aria-label={t('plans.builder.dayModal.fieldName')}

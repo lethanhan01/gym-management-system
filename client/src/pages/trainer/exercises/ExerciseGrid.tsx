@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/actions'
-import { PageEmptyState, PageSkeleton } from '@/components/ui/layout'
+import { Grid, PageEmptyState, PageSkeleton } from '@/components/ui/layout'
 import { Pencil } from 'lucide-react'
 import { ExerciseCard } from '@/components/workout/ExerciseUI'
 import type { useTrainerExercises } from './useTrainerExercises'
@@ -17,7 +17,7 @@ export function ExerciseGrid({ ex }: Readonly<ExerciseGridProps>) {
       ) : filtered.length === 0 ? (
         <PageEmptyState title={t('exercises.notFound')} description={t('exercises.notFoundDesc')} />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <Grid gap={4} smCols={2} lgCols={3} xlCols={4}>
           {filtered.map((exercise) => (
             <ExerciseCard
               key={exercise.exerciseId}
@@ -35,7 +35,7 @@ export function ExerciseGrid({ ex }: Readonly<ExerciseGridProps>) {
               }
             />
           ))}
-        </div>
+        </Grid>
       )}
     </>
   )

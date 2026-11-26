@@ -9,7 +9,8 @@ import type { TrainerStudentSummary } from '@/types/member'
 import { ButtonLink } from '@/components/ui/actions'
 import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
 import { FilterDropdown, SearchToolbar, Select } from '@/components/ui/forms'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Flex, Page, PageHeader } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export default function StudentsListPage() {
   const { t } = useTranslation('trainer')
@@ -56,28 +57,28 @@ export default function StudentsListPage() {
       key: 'student',
       header: t('students.list.colStudent'),
       render: (student) => (
-        <div>
-          <div className="font-semibold text-fg-primary">{student.fullName}</div>
-          <div className="mt-1 text-xs text-fg-dim">{student.memberCode}</div>
-        </div>
+        <Box>
+          <p className="font-semibold text-fg-primary">{student.fullName}</p>
+          <p className="mt-1 text-xs text-fg-dim">{student.memberCode}</p>
+        </Box>
       ),
     },
     {
       key: 'package',
       header: t('students.list.colPackage'),
       render: (student) => (
-        <span className="text-fg-secondary">
+        <Text as="span" className="text-fg-secondary">
           {student.activeSubscription?.packageName ?? t('students.list.noPackage')}
-        </span>
+        </Text>
       ),
     },
     {
       key: 'expiry',
       header: t('students.list.colExpiry'),
       render: (student) => (
-        <span className="text-fg-secondary">
+        <Text as="span" className="text-fg-secondary">
           {formatDate(student.activeSubscription?.endDate)}
-        </span>
+        </Text>
       ),
     },
     {
@@ -92,7 +93,7 @@ export default function StudentsListPage() {
       header: t('students.list.colAction'),
       align: 'right',
       render: (student) => (
-        <div className="flex justify-end gap-3">
+        <Flex justify="end" gap={3}>
           <ButtonLink
             variant="link"
             tone="accent"
@@ -108,7 +109,7 @@ export default function StudentsListPage() {
           >
             {t('students.list.actionProgress')}
           </ButtonLink>
-        </div>
+        </Flex>
       ),
     },
   ]
@@ -144,7 +145,7 @@ export default function StudentsListPage() {
             }}
             title={t('students.list.filterTitle', 'Bộ lọc')}
           >
-            <div>
+            <Box>
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-secondary">
                 {t('students.list.colStatus')}
               </p>
@@ -160,7 +161,7 @@ export default function StudentsListPage() {
                   { value: 'locked', label: t('students.list.statusLocked') },
                 ]}
               />
-            </div>
+            </Box>
           </FilterDropdown>
         }
       />
@@ -176,22 +177,26 @@ export default function StudentsListPage() {
         emptyDescription={t('students.list.notFoundDesc')}
         renderMobileCard={(student) => (
           <Card variant="compact">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-accent-soft text-action-accent">
+            <Flex align="start" justify="between" gap={3}>
+              <Flex gap={3}>
+                <Flex
+                  align="center"
+                  justify="center"
+                  className="h-10 w-10 shrink-0 rounded-xl bg-action-accent-soft text-action-accent"
+                >
                   <UserRound size={19} />
-                </div>
-                <div>
-                  <div className="font-semibold text-fg-primary">{student.fullName}</div>
-                  <div className="text-xs text-fg-dim">{student.memberCode}</div>
-                </div>
-              </div>
+                </Flex>
+                <Box>
+                  <p className="font-semibold text-fg-primary">{student.fullName}</p>
+                  <p className="text-xs text-fg-dim">{student.memberCode}</p>
+                </Box>
+              </Flex>
               <StatusBadge status={student.activeSubscription?.status ?? 'inactive'} />
-            </div>
-            <div className="mt-4 text-sm text-fg-secondary">
+            </Flex>
+            <p className="mt-4 text-sm text-fg-secondary">
               {student.activeSubscription?.packageName ?? t('students.list.noPackageActive')}
-            </div>
-            <div className="mt-4 flex gap-3">
+            </p>
+            <Flex gap={3} className="mt-4">
               <ButtonLink
                 variant="outline"
                 className="flex-1"
@@ -206,7 +211,7 @@ export default function StudentsListPage() {
               >
                 <TrendingUp size={15} /> {t('students.list.progressLink')}
               </ButtonLink>
-            </div>
+            </Flex>
           </Card>
         )}
         pagination={

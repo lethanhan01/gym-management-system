@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Alert, Skeleton } from '@/components/ui/feedback'
 import { DatePickerInput, DateTimePickerInput, FormField, Input } from '@/components/ui/forms'
+import { Box, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 
 export type Slot = {
@@ -62,7 +64,7 @@ export function CreateSessionTimeSection({
   const { t } = useTranslation(['trainer', 'common'])
   if (editing) {
     return (
-      <div className="grid gap-4 md:grid-cols-2">
+      <Grid mdCols={2} gap={4}>
         <FormField
           label={t('sessions.create.fieldStartTime')}
           required
@@ -92,13 +94,13 @@ export function CreateSessionTimeSection({
             disabled={editBlocked}
             required
             trailingIcon={
-              <span className="text-xs text-fg-muted">
+              <Text as="span" size="xs" tone="neutral">
                 {t('sessions.create.minutesUnit')}
-              </span>
+              </Text>
             }
           />
         </FormField>
-      </div>
+      </Grid>
     )
   }
 
@@ -115,7 +117,7 @@ export function CreateSessionTimeSection({
     })
 
   return (
-    <div className="space-y-4">
+    <Box className="space-y-4">
       <FormField
         label={t('sessions.create.fieldStartTime')}
         required
@@ -130,22 +132,25 @@ export function CreateSessionTimeSection({
         />
       </FormField>
 
-      <div className="space-y-2">
-        <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-primary select-none">
-          <span>{t('sessions.create.availableSlots')}</span>
-          <span className="text-status-danger-fg font-bold" aria-hidden="true">*</span>
-        </span>
+      <Box className="space-y-2">
+        <Text
+          as="p"
+          className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-fg-primary select-none"
+        >
+          <Text as="span">{t('sessions.create.availableSlots')}</Text>
+          <Text as="span" tone="danger" weight="bold" aria-hidden="true">*</Text>
+        </Text>
 
         {slotsLoading && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 py-1">
+          <Grid cols={2} smCols={3} className="gap-2.5 py-1">
             {SKELETON_SLOT_KEYS.map((key) => (
               <Skeleton key={key} className="h-14 rounded-xl" />
             ))}
-          </div>
+          </Grid>
         )}
 
         {!slotsLoading && availabilitySlots.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <Grid cols={2} smCols={3} className="gap-2.5">
             {availabilitySlots.map((slot) => {
               const isSelected =
                 selectedSlot?.startTime === slot.startTime &&
@@ -162,9 +167,9 @@ export function CreateSessionTimeSection({
                     getSessionSlotButtonClassName(Boolean(isSelected), slot.available)
                   )}
                 >
-                  <span>
+                  <Text as="span">
                     {formatIsoTime(slot.startTime)} - {formatIsoTime(slot.endTime)}
-                  </span>
+                  </Text>
                   {!slot.available && (
                     <Badge
                       tone={slot.reason === 'PAST_TIME' ? 'neutral' : 'danger'}
@@ -179,7 +184,7 @@ export function CreateSessionTimeSection({
                 </Button>
               )
             })}
-          </div>
+          </Grid>
         )}
 
         {!slotsLoading && availabilitySlots.length === 0 && (
@@ -190,7 +195,7 @@ export function CreateSessionTimeSection({
             description={t('sessions.create.noSlots')}
           />
         )}
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }

@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/actions'
+import { Flex } from '@/components/ui/layout'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatDate } from '@/utils/date'
@@ -20,9 +21,9 @@ export function CalendarToolbar({
 }: Readonly<CalendarToolbarProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <div className="rogym-card rogym-card--compact flex flex-col gap-2 p-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
+    <Flex as="section" direction="column" gap={2} className="rogym-card rogym-card--compact p-4">
+      <Flex direction="column" gap={2} className="sm:flex-row sm:items-center sm:justify-between">
+        <Flex align="center" gap={2}>
           <Button
             variant="icon"
             onClick={() => moveCalendar(-1)}
@@ -44,8 +45,8 @@ export function CalendarToolbar({
           >
             <ChevronRight size={18} />
           </Button>
-        </div>
-        <div className="flex rounded-full bg-surface-sunken border border-line-subtle p-0.5 self-start sm:self-auto">
+        </Flex>
+        <Flex className="rounded-full bg-surface-sunken border border-line-subtle p-0.5 self-start sm:self-auto">
           <Button
             variant="plain"
             type="button"
@@ -70,12 +71,12 @@ export function CalendarToolbar({
           >
             {t('sessions.calendar.weekView')}
           </Button>
-        </div>
-      </div>
-      <span className="text-sm font-semibold text-fg-primary">
+        </Flex>
+      </Flex>
+      <p className="text-sm font-semibold text-fg-primary">
         {formatDate(calRange.from)}
         {calView === 'week' ? ` – ${formatDate(new Date(calRange.to.getTime() - 1))}` : ''}
-      </span>
-    </div>
+      </p>
+    </Flex>
   )
 }

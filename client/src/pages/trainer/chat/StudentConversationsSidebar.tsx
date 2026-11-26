@@ -3,6 +3,7 @@ import { Search, Users } from 'lucide-react'
 import { Badge } from '@/components/ui/data-display'
 import { EmptyState, Skeleton } from '@/components/ui/feedback'
 import { SearchInput } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 import type { ConversationSummary } from '@/types/chat'
 import { TrainerConversationItem } from './TrainerConversationItem'
@@ -43,25 +44,25 @@ export function StudentConversationsSidebar({
   const { t } = useTranslation('chat')
 
   return (
-    <div
+    <aside
       className={cn(
         'w-full md:w-80 lg:w-96 flex flex-col border-r border-line-subtle bg-surface-card/90 backdrop-blur-md shrink-0 transition-all',
         isMobileChatOpen && hasSelectedConversation ? 'hidden md:flex' : 'flex'
       )}
     >
       {/* Header danh sách học viên */}
-      <div className="p-4 border-b border-line-subtle space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+      <header className="p-4 border-b border-line-subtle space-y-3">
+        <Flex align="center" justify="between">
+          <Flex align="center" gap={2}>
             <Users size={18} className="text-action-accent" />
             <h2 className="text-base font-bold text-fg-primary">
               {t('studentMessages', 'Tin nhắn học viên')}
             </h2>
-          </div>
+          </Flex>
           <Badge tone="accent" size="xs">
             {conversations.length}
           </Badge>
-        </div>
+        </Flex>
 
         {/* Thanh tìm kiếm học viên */}
         <SearchInput
@@ -71,26 +72,26 @@ export function StudentConversationsSidebar({
           placeholder={t('searchStudents', 'Tìm theo tên, mã học viên...')}
           size="sm"
         />
-      </div>
+      </header>
 
       {/* Danh sách các cuộc trò chuyện */}
-      <div className="flex-1 overflow-y-auto p-2 space-y-1">
+      <Box className="flex-1 overflow-y-auto p-2 space-y-1">
         {isLoadingConversations && conversations.length === 0 && (
-          <div className="space-y-2 p-2">
+          <Box className="space-y-2 p-2">
             {SKELETON_CHAT_KEYS.map((key) => (
-              <div key={key} className="flex items-center gap-3 p-2.5">
+              <Flex key={key} align="center" gap={3} className="p-2.5">
                 <Skeleton className="h-11 w-11 rounded-full shrink-0" />
-                <div className="space-y-1.5 flex-1">
+                <Box className="space-y-1.5 flex-1">
                   <Skeleton className="h-4 w-32" />
                   <Skeleton className="h-3 w-44" />
-                </div>
-              </div>
+                </Box>
+              </Flex>
             ))}
-          </div>
+          </Box>
         )}
 
         {(!isLoadingConversations || conversations.length > 0) && filteredConversations.length === 0 && (
-          <div className="flex h-full items-center justify-center p-4">
+          <Flex align="center" justify="center" className="h-full p-4">
             <EmptyState
               icon={<Search size={28} />}
               title={
@@ -111,7 +112,7 @@ export function StudentConversationsSidebar({
               }
               size="sm"
             />
-          </div>
+          </Flex>
         )}
 
         {(!isLoadingConversations || conversations.length > 0) &&
@@ -125,7 +126,7 @@ export function StudentConversationsSidebar({
               isJa={isJa}
             />
           ))}
-      </div>
-    </div>
+      </Box>
+    </aside>
   )
 }

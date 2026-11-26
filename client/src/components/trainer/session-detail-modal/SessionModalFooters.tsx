@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { CheckCircle, LoaderCircle, Pencil, Play, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
+import { Flex } from '@/components/ui/layout'
 import type {
   CancelFooterProps,
   EditFooterProps,
@@ -106,7 +107,7 @@ export function ViewFooter({
   const { t } = useTranslation('trainer')
   if (!editable && !canStart && !canComplete) return null
   return (
-    <div className="flex flex-wrap gap-2">
+    <Flex wrap="wrap" gap={2}>
       {canStart && (
         <Button type="button" variant="outline-white" onClick={onStart}>
           <Play size={14} aria-hidden="true" /> {t('sessionModal.btnStart')}
@@ -127,6 +128,6 @@ export function ViewFooter({
           <XCircle size={14} aria-hidden="true" /> {t('sessionModal.btnCancelSession')}
         </Button>
       )}
-    </div>
+    </Flex>
   )
 }

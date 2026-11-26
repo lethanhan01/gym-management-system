@@ -1,4 +1,4 @@
-import { Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Grid, Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { useTrainerProfileForm } from './profile/useTrainerProfileForm'
 import { TrainerMainCard } from './profile/TrainerMainCard'
@@ -21,7 +21,7 @@ export default function TrainerProfilePage() {
       {loading ? (
         <PageSkeleton rows={6} />
       ) : (
-        <div className="grid gap-6 xl:grid-cols-12">
+        <Grid gap={6} xlCols={12}>
           {/* CỘT TRÁI (7 cols): Card Hồ sơ Huấn luyện viên */}
           <section className="xl:col-span-7 flex flex-col gap-6">
             <TrainerMainCard
@@ -81,7 +81,7 @@ export default function TrainerProfilePage() {
 
             <ProfileAppearanceCard />
           </section>
-        </div>
+        </Grid>
       )}
 
       {/* Modal Xác nhận gỡ ảnh đại diện */}

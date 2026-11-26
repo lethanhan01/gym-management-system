@@ -1,6 +1,7 @@
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { StatusBadge } from '@/components/ui/data-display'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { Archive, ArrowLeft, Lock, Zap } from 'lucide-react'
 import { PlanMetadataForm } from './builder/PlanMetadataForm'
 import { PlanWeeksList } from './builder/PlanWeeksList'
@@ -127,21 +128,21 @@ export default function TrainerPlanBuilderPage() {
         }
       />
 
-      <div className="flex items-center gap-3">
+      <Flex align="center" gap={3}>
         <StatusBadge status={plan.status} />
-        <span className="text-sm text-fg-dim">
+        <Text className="text-sm text-fg-dim">
           {t('plans.builder.weekSummary', {
             weeks: groupedWeeks.length,
             days: plan.days?.length ?? 0,
             exercises: exerciseCount,
           })}
-        </span>
-      </div>
+        </Text>
+      </Flex>
 
       {readonly && (
-        <div className="flex items-center gap-3 rounded-2xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-fg">
+        <aside className="flex items-center gap-3 rounded-2xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-fg">
           <Lock size={18} /> {t('plans.builder.readonlyBanner')}
-        </div>
+        </aside>
       )}
 
       <PlanMetadataForm
@@ -218,11 +219,11 @@ export default function TrainerPlanBuilderPage() {
         onConfirm={confirmDelete}
       />
 
-      <div className="text-right">
+      <footer className="text-right">
         <ButtonLink variant="link" tone="accent" to="/trainer/exercises">
           {t('plans.builder.openExerciseLib')}
         </ButtonLink>
-      </div>
+      </footer>
     </Page>
   )
 }

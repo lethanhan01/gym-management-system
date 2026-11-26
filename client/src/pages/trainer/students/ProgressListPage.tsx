@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
@@ -130,17 +130,17 @@ export default function ProgressListPage() {
             </TableBody>
           </Table>
         </TableContainer>
-        <div className="grid gap-4 md:hidden">
+        <Grid gap={4} className="md:hidden">
           {progress.map((item) => (
             <article key={item.progressId} className="rounded-2xl border border-border-default bg-surface-card p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="font-semibold text-fg-primary">{formatDate(item.recordedAt)}</div>
-                  <div className="mt-1 text-sm text-fg-secondary">
+              <Flex align="start" justify="between" gap={3}>
+                <Box>
+                  <p className="font-semibold text-fg-primary">{formatDate(item.recordedAt)}</p>
+                  <p className="mt-1 text-sm text-fg-secondary">
                     {item.weight ? `${Number(item.weight).toFixed(1)} kg` : '--'} · BMI{' '}
                     {item.bmi ? Number(item.bmi).toFixed(2) : '--'}
-                  </div>
-                </div>
+                  </p>
+                </Box>
                 {canDelete(item) && (
                   <Button
                     variant="icon"
@@ -150,16 +150,16 @@ export default function ProgressListPage() {
                     <Trash2 size={15} />
                   </Button>
                 )}
-              </div>
-              <div className="mt-4 text-sm text-fg-primary">
+              </Flex>
+              <p className="mt-4 text-sm text-fg-primary">
                 {item.goal ?? t('students.progressList.noGoal')}
-              </div>
+              </p>
               <p className="mt-2 text-sm text-fg-dim">
                 {item.notes ?? t('students.progressList.noNotes')}
               </p>
             </article>
           ))}
-        </div>
+        </Grid>
       </>
     )
   }

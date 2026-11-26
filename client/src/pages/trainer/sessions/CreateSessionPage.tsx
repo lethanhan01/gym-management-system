@@ -5,6 +5,7 @@ import { Card, CardContent, CardFooter } from '@/components/ui/data-display'
 import { Alert } from '@/components/ui/feedback'
 import { Form, FormField, Select } from '@/components/ui/forms'
 import { Page, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { CreateSessionPlanSection } from './create/CreateSessionPlanSection'
 import { CreateSessionTimeSection } from './create/CreateSessionTimeSection'
 import { useCreateSession } from './create/useCreateSession'
@@ -170,11 +171,11 @@ export default function CreateSessionPage() {
               title={t('sessions.create.summaryTitle')}
               description={
                 computedEndTime ? (
-                  <span className="font-medium text-fg-primary">
+                  <Text as="span" className="font-medium text-fg-primary">
                     {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''} &rarr;{' '}
                     {formatDisplayDateTime(computedEndTime)} ({effectiveDuration}{' '}
                     {t('sessions.create.minutesUnit')})
-                  </span>
+                  </Text>
                 ) : (
                   t('sessions.create.endUnknown')
                 )

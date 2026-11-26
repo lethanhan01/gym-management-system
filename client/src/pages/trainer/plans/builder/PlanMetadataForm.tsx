@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Form, FormField, Input } from '@/components/ui/forms'
 import { SubmitButton } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
 
 interface PlanMetadataFormProps {
   name: string
@@ -49,11 +50,11 @@ export function PlanMetadataForm({
         />
       </FormField>
       {!readonly && (
-        <div className="self-end">
+        <Box className="self-end">
           <SubmitButton loading={submitting} disabled={!name.trim()}>
             {t('plans.builder.metadata.save')}
           </SubmitButton>
-        </div>
+        </Box>
       )}
     </Form>
   )

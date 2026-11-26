@@ -13,14 +13,16 @@ import {
 import { formatDate } from '@/utils/date'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card, StatusBadge } from '@/components/ui/data-display'
+import { Box, Flex, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { PlanAssignment, WorkoutPlan } from '@/types/workout'
 
 function Metric({ value, label }: Readonly<{ value: string | number; label: string }>) {
   return (
-    <div className="min-w-0">
-      <div className="truncate text-sm font-semibold text-fg-primary">{value}</div>
-      <div className="mt-1 text-xs text-fg-dim">{label}</div>
-    </div>
+    <Box className="min-w-0">
+      <p className="truncate text-sm font-semibold text-fg-primary">{value}</p>
+      <p className="mt-1 text-xs text-fg-dim">{label}</p>
+    </Box>
   )
 }
 
@@ -54,27 +56,31 @@ export function WorkoutPlanCard({
 
   return (
     <Card variant="compact" className="p-4 sm:p-6">
-      <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
-        <div className="min-w-0">
+      <header className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+        <Box className="min-w-0">
           <h2 className="break-words text-lg font-bold text-fg-primary">{plan.name}</h2>
           <p className="mt-2 text-sm leading-6 text-fg-secondary">
             {plan.description ?? t('plans.workout.noDescription')}
           </p>
-        </div>
-        <div className="shrink-0">
+        </Box>
+        <Box className="shrink-0">
           <StatusBadge status={plan.status} />
-        </div>
-      </div>
+        </Box>
+      </header>
 
-      <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-center sm:gap-3 sm:p-4 md:grid-cols-4">
+      <Grid
+        cols={2}
+        mdCols={4}
+        className="mt-5 gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-3 text-center sm:gap-3 sm:p-4"
+      >
         <Metric value={plan.days?.length ?? 0} label={t('plans.workout.metrics.days')} />
         <Metric value={exerciseCount} label={t('plans.workout.metrics.exercises')} />
         <Metric value={plan._count?.assignments ?? 0} label={t('plans.workout.metrics.students')} />
         <Metric value={formatDate(plan.createdAt)} label={t('plans.workout.metrics.createdAt')} />
-      </div>
+      </Grid>
 
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="contents sm:flex sm:items-center sm:gap-2">
+      <Box className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
+        <Box className="contents sm:flex sm:items-center sm:gap-2">
           {plan.status === 'active' && (
             <Button
               variant="primary"
@@ -97,14 +103,18 @@ export function WorkoutPlanCard({
             data-no-sweep
           >
             {isLoadingExpand ? (
-              <span className="h-4 w-4 animate-spin rounded-full border border-fg-muted/30 border-t-fg-primary" />
+              <Text
+                as="span"
+                aria-hidden="true"
+                className="inline-block h-4 w-4 animate-spin rounded-full border border-fg-muted/30 border-t-fg-primary"
+              />
             ) : (
               expandIcon
             )}
           </Button>
-        </div>
+        </Box>
 
-        <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <Box className="col-span-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <ButtonLink
             variant="outline-white"
             size="compact"
@@ -148,39 +158,39 @@ export function WorkoutPlanCard({
           >
             <Trash2 size={15} /> {t('plans.workout.actions.delete')}
           </Button>
-        </div>
-      </div>
+        </Box>
+      </Box>
 
       {isExpanded && (
-        <div className="mt-4 border-t border-line-subtle pt-4">
+        <section className="mt-4 border-t border-line-subtle pt-4">
           {assignments.length === 0 ? (
             <p className="py-3 text-center text-sm text-fg-dim">
               {t('plans.workout.assignments.noStudents')}
             </p>
           ) : (
-            <div className="space-y-2">
+            <Box className="space-y-2">
               {assignments.map((a) => (
-                <div
+                <article
                   key={a.assignmentId}
                   className="flex flex-col gap-3 rounded-xl border border-line-subtle bg-surface-sunken px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
-                  <div className="min-w-0 w-full flex-1">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="min-w-0 truncate font-semibold text-fg-primary">
+                  <Box className="min-w-0 w-full flex-1">
+                    <Flex align="center" gap={2} className="min-w-0">
+                      <Text className="min-w-0 truncate font-semibold text-fg-primary">
                         {a.memberName}
-                      </span>
-                      <span className="shrink-0">
+                      </Text>
+                      <Box className="shrink-0">
                         <StatusBadge status={a.status} />
-                      </span>
-                    </div>
-                    <div className="mt-0.5 text-xs text-fg-muted">
+                      </Box>
+                    </Flex>
+                    <p className="mt-0.5 text-xs text-fg-muted">
                       {t('plans.workout.assignments.startedOn', {
                         date: formatDate(a.startDate),
                       })}
                       {a.notes ? ` · ${a.notes}` : ''}
-                    </div>
-                  </div>
-                  <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:items-center">
+                    </p>
+                  </Box>
+                  <Box className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:items-center">
                     <ButtonLink
                       variant="outline-white"
                       size="compact"
@@ -206,12 +216,12 @@ export function WorkoutPlanCard({
                         <UserMinus size={12} /> {t('plans.workout.assignments.unassign')}
                       </Button>
                     )}
-                  </div>
-                </div>
+                  </Box>
+                </article>
               ))}
-            </div>
+            </Box>
           )}
-        </div>
+        </section>
       )}
     </Card>
   )
