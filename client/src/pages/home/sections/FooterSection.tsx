@@ -13,7 +13,7 @@ const SOCIAL_LINKS: [LucideIcon, string][] = [
 const FOOTER_PROGRAM_LINKS = ['Powerlifting', 'HIIT Training', 'Yoga', 'Boxing', 'Strength']
 
 /* ── Footer ── */
-export const Footer = memo(function Footer() {
+export const FooterSection = memo(function FooterSection() {
   const { t } = useTranslation('home')
 
   const footerColumns = [

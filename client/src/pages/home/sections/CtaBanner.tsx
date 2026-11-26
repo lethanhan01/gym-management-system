@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ButtonLink } from '@/components/ui/actions'
 
 /* ── CTA Banner ── */
-export const CTABanner = memo(function CTABanner() {
+export const CtaBanner = memo(function CtaBanner() {
   const { t } = useTranslation('home')
   return (
     <section className="w-full py-28 relative overflow-hidden bg-surface-sunken">
