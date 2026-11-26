@@ -32,14 +32,18 @@ describe('TrainerDashboardPage', () => {
   })
 
   it('renders dashboard with stats and empty session state when no sessions', async () => {
-    vi.mocked(memberService.list).mockResolvedValue({
+    const emptyMembers: Awaited<ReturnType<typeof memberService.list>> = {
       data: [],
-      meta: { total: 0, page: 1, limit: 10, totalPages: 0 },
-    } as any)
-    vi.mocked(trainingSessionService.getSessions).mockResolvedValue({
+      total: 0,
+      page: 1,
+      totalPages: 0,
+    }
+    const emptySessions: Awaited<ReturnType<typeof trainingSessionService.getSessions>> = {
       data: [],
-      meta: { total: 0, page: 1, limit: 10, totalPages: 0 },
-    } as any)
+      total: 0,
+    }
+    vi.mocked(memberService.list).mockResolvedValue(emptyMembers)
+    vi.mocked(trainingSessionService.getSessions).mockResolvedValue(emptySessions)
 
     render(
       <QueryClientProvider client={queryClient}>

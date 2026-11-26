@@ -1,7 +1,4 @@
 {
-  "src/components/trainer/session-detail-modal/SessionDetailModal.tsx": {
-    "NO_TS_ANY": 1
-  },
   "src/pages/auth/_authui.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
@@ -60,8 +57,7 @@
     "FILE_SIZE_LIMIT": 1
   },
   "src/pages/staff/members/MemberRegisterPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_UNLOCKED_TIMEZONE": 1
+    "FILE_SIZE_LIMIT": 1
   },
   "src/pages/staff/ProfilePage.tsx": {
     "FILE_SIZE_LIMIT": 1
@@ -137,8 +133,5 @@
   },
   "src/services/workout.service.ts": {
     "NO_BYPASS_ABORT_SIGNAL": 10
-  },
-  "src/utils/cn.ts": {
-    "NO_BARREL_IMPORT_UTILS": 1
   }
 }

@@ -11,9 +11,6 @@
   "src/pages/member/workout/WorkoutSchedulePage.tsx": {
     "NO_EFFECT_DERIVED_STATE": 2
   },
-  "src/pages/owner/DashboardPage.tsx": {
-    "NO_EFFECT_FETCH": 1
-  },
   "src/pages/owner/packages/PackagesPage.tsx": {
     "NO_EFFECT_DERIVED_STATE": 1
   },
@@ -21,25 +18,12 @@
     "NO_EFFECT_DERIVED_STATE": 1
   },
   "src/pages/staff/DashboardPage.tsx": {
-    "NO_EFFECT_DERIVED_STATE": 1,
-    "NO_EFFECT_FETCH": 2
-  },
-  "src/pages/staff/equipment/EquipmentPage.tsx": {
-    "NO_EFFECT_FETCH": 1
+    "NO_EFFECT_DERIVED_STATE": 1
   },
   "src/pages/staff/renewal/RenewalPage.tsx": {
     "NO_EFFECT_DERIVED_STATE": 1
   },
   "src/pages/trainer/sessions/create/useCreateSession.ts": {
     "NO_EFFECT_DERIVED_STATE": 12
-  },
-  "src/stores/chat-slices/chat.types.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
-  },
-  "src/stores/chat-slices/messages.slice.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
-  },
-  "src/stores/chat-slices/socket.slice.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
   }
 }

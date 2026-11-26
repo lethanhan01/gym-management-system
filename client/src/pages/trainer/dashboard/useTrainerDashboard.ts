@@ -49,8 +49,8 @@ export function useTrainerDashboard() {
     queryFn: () => trainingSessionService.getSessions(sessionParams),
   })
 
-  const students = studentsQuery.data?.data ?? []
-  const sessions = sessionsQuery.data?.data ?? []
+  const students = useMemo(() => studentsQuery.data?.data ?? [], [studentsQuery.data?.data])
+  const sessions = useMemo(() => sessionsQuery.data?.data ?? [], [sessionsQuery.data?.data])
   const loading = studentsQuery.isLoading || sessionsQuery.isLoading
   let error: string | null = null
   if (studentsQuery.error) {
@@ -66,7 +66,7 @@ export function useTrainerDashboard() {
       setActionLoadingId(sessionId)
     },
     onSuccess: (_, variables) => {
-      void void queryClient.invalidateQueries({ queryKey: queryKeys.sessions.all })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.sessions.all })
       toast.success(
         variables.status === 'completed'
           ? t('dashboard.success.completed', { defaultValue: 'Đã hoàn thành buổi tập' })

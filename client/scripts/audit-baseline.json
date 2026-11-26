@@ -105,9 +105,6 @@
   "src/components/trainer/session-detail-modal/SessionCancelBody.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
   },
-  "src/components/trainer/session-detail-modal/SessionDetailModal.tsx": {
-    "NO_TS_ANY": 1
-  },
   "src/components/trainer/session-detail-modal/SessionEditBody.tsx": {
     "NO_NONSEMANTIC_TAGS": 5
   },
@@ -342,7 +339,6 @@
   },
   "src/pages/owner/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_EFFECT_FETCH": 1,
     "NO_NONSEMANTIC_TAGS": 29
   },
   "src/pages/owner/equipment/EquipmentPage.tsx": {
@@ -426,14 +422,12 @@
   "src/pages/staff/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "NO_EFFECT_DERIVED_STATE": 1,
-    "NO_EFFECT_FETCH": 2,
     "NO_NONSEMANTIC_TAGS": 31
   },
   "src/pages/staff/equipment/EquipmentPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 3,
-    "NO_EFFECT_FETCH": 1,
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 25
   },
   "src/pages/staff/facility/FacilityPage.tsx": {
     "FORMS_LABEL_ASSOC": 4,
@@ -451,8 +445,7 @@
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 7,
     "NO_DECORATIVE_BORDER_OVERLOAD": 1,
-    "NO_NONSEMANTIC_TAGS": 36,
-    "NO_UNLOCKED_TIMEZONE": 1
+    "NO_NONSEMANTIC_TAGS": 33
   },
   "src/pages/staff/members/MembersPage.tsx": {
     "FORMS_LABEL_ASSOC": 2,
@@ -635,17 +628,5 @@
   },
   "src/services/workout.service.ts": {
     "NO_BYPASS_ABORT_SIGNAL": 10
-  },
-  "src/stores/chat-slices/chat.types.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
-  },
-  "src/stores/chat-slices/messages.slice.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
-  },
-  "src/stores/chat-slices/socket.slice.ts": {
-    "NO_UNREGISTERED_LOGOUT_CLEANUP": 1
-  },
-  "src/utils/cn.ts": {
-    "NO_BARREL_IMPORT_UTILS": 1
   }
 }

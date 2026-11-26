@@ -194,11 +194,9 @@ export {
   type AccordionTriggerProps,
   type AccordionContentProps,
 }
-export {
-  useAccordionContext,
-  useAccordionItemContext,
-  type AccordionType,
-  type AccordionVariant,
-  type AccordionContextValue,
-  type AccordionItemContextValue,
+export type {
+  AccordionType,
+  AccordionVariant,
+  AccordionContextValue,
+  AccordionItemContextValue,
 } from './accordion-utils'

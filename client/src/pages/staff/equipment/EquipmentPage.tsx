@@ -1,11 +1,13 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react'
+import { FormEvent, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { AlertTriangle, Eye, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
+import { queryKeys } from '@/lib/query-keys'
 import { formatDate } from '@/utils/date'
 import { facilityService } from '@/services/facility.service'
-import type { Equipment, GymRoom, MaintenanceLog } from '@/types/facility'
+import type { Equipment, MaintenanceLog } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
 import { Form, FormField, SearchToolbar, Select, Textarea } from '@/components/ui/forms'
@@ -35,17 +37,32 @@ export default function EquipmentPage() {
   const roomId = searchParams.get('roomId') ?? ''
   const page = Number(searchParams.get('page') ?? 1)
 
-  const [data, setData] = useState<Equipment[]>([])
-  const [total, setTotal] = useState(0)
-  const [totalPages, setTotalPages] = useState(1)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+  const search = searchParams.get('search') ?? undefined
+  const equipmentParams = {
+    status: statusFilter || undefined,
+    roomId: roomId || undefined,
+    search,
+    page,
+    pageSize: 15,
+  }
 
-  const [rooms, setRooms] = useState<GymRoom[]>([])
+  const roomsQuery = useQuery({
+    queryKey: queryKeys.facilities.list(),
+    queryFn: () => facilityService.listRooms(),
+  })
 
-  useEffect(() => {
-    facilityService.listRooms().then(setRooms).catch(() => {})
-  }, [])
+  const equipmentQuery = useQuery({
+    queryKey: queryKeys.equipment.list(equipmentParams),
+    queryFn: () => facilityService.listEquipment(equipmentParams),
+  })
+
+  const rooms = roomsQuery.data ?? []
+  const data = equipmentQuery.data?.data ?? []
+  const total = equipmentQuery.data?.total ?? 0
+  const totalPages = equipmentQuery.data?.totalPages ?? 1
+  const loading = equipmentQuery.isLoading
+  const error = equipmentQuery.error ? getApiError(equipmentQuery.error, t('equipment.loadFailed')) : null
 
   const [selected, setSelected] = useState<Equipment | null>(null)
   const [logs, setLogs] = useState<MaintenanceLog[]>([])
@@ -55,29 +72,9 @@ export default function EquipmentPage() {
   const [reportDesc, setReportDesc] = useState('')
   const [reporting, setReporting] = useState(false)
 
-  const load = useCallback(() => {
-    setLoading(true)
-    setError(null)
-    facilityService
-      .listEquipment({
-        status: statusFilter || undefined,
-        roomId: roomId || undefined,
-        search: searchParams.get('search') ?? undefined,
-        page,
-        pageSize: 15,
-      })
-      .then((result) => {
-        setData(result.data)
-        setTotal(result.total)
-        setTotalPages(result.totalPages)
-      })
-      .catch((err) => setError(getApiError(err, t('equipment.loadFailed'))))
-      .finally(() => setLoading(false))
-  }, [statusFilter, roomId, page, searchParams, t])
-
-  useEffect(() => {
-    load()
-  }, [load])
+  const load = () => {
+    void queryClient.invalidateQueries({ queryKey: queryKeys.equipment.all })
+  }
 
   async function openDetail(eq: Equipment) {
     setSelected(eq)

@@ -1,9 +1,11 @@
 import { memo, useEffect, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Clock, LogIn, LogOut, MessageSquare, Timer, Users } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
+import { queryKeys } from '@/lib/query-keys'
 import {
   formatDate,
   formatTime,
@@ -15,7 +17,6 @@ import { feedbackService } from '@/services/feedback.service'
 import type { Feedback } from '@/types/feedback'
 import { memberService } from '@/services/member.service'
 import { staffService } from '@/services/staff.service'
-import type { StaffProfile } from '@/types/staff'
 import { attendanceService } from '@/services/attendance.service'
 import type { AttendanceLog } from '@/types/attendance'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
@@ -198,12 +199,7 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
 
 export default function StaffDashboardPage() {
   const { t } = useTranslation('staff')
-  const [profile, setProfile] = useState<StaffProfile | null>(null)
-  const [attendance, setAttendance] = useState<AttendanceLog[]>([])
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>([])
-  const [memberTotal, setMemberTotal] = useState(0)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { t: tCommon } = useTranslation('common')
 
   // Staff own attendance — nguồn sự thật chung với màn Chấm công.
   const { data: attendanceData } = useStaffAttendanceToday()
@@ -215,31 +211,33 @@ export default function StaffDashboardPage() {
   const handleCheckIn = () => checkInMutation.mutateAsync()
   const handleCheckOut = () => checkOutMutation.mutateAsync()
 
+  const today = todayInput()
+  const overviewQuery = useQuery({
+    queryKey: [...queryKeys.attendance.all, 'staff-dashboard', today] as const,
+    queryFn: async () => {
+      const from = startOfLocalDayIso(today)
+      const to = endOfLocalDayIso(today)
+      const [profileData, attendanceResult, feedbackResult, memberResult] = await Promise.all([
+        staffService.getMe(),
+        attendanceService.getAttendance({ from, to, pageSize: 20 }),
+        feedbackService.list({ status: 'open', pageSize: 20 }),
+        memberService.list({ pageSize: 1 }),
+      ])
+      return {
+        profile: profileData,
+        attendance: attendanceResult.data,
+        feedbacks: feedbackResult.data,
+        memberTotal: memberResult.total,
+      }
+    },
+  })
 
-
-
-
-
-  useEffect(() => {
-    const today = todayInput()
-    const from = startOfLocalDayIso(today)
-    const to = endOfLocalDayIso(today)
-
-    Promise.all([
-      staffService.getMe(),
-attendanceService.getAttendance({ from, to, pageSize: 20 }),
-      feedbackService.list({ status: 'open', pageSize: 20 }),
-      memberService.list({ pageSize: 1 }),
-    ])
-      .then(([profileData, attendanceResult, feedbackResult, memberResult]) => {
-        setProfile(profileData)
-        setAttendance(attendanceResult.data)
-        setFeedbacks(feedbackResult.data)
-        setMemberTotal(memberResult.total)
-      })
-      .catch((err) => setError(getApiError(err, 'Không thể tải tổng quan.')))
-      .finally(() => setLoading(false))
-  }, [])
+  const profile = overviewQuery.data?.profile ?? null
+  const attendance = useMemo(() => overviewQuery.data?.attendance ?? [], [overviewQuery.data?.attendance])
+  const feedbacks = useMemo(() => overviewQuery.data?.feedbacks ?? [], [overviewQuery.data?.feedbacks])
+  const memberTotal = overviewQuery.data?.memberTotal ?? 0
+  const loading = overviewQuery.isLoading
+  const error = overviewQuery.error ? getApiError(overviewQuery.error, tCommon('error.loadFailed')) : null
 
   const pendingFeedback = useMemo(() => feedbacks.filter((f) => f.status === 'open'), [feedbacks])
   const visibleAttendance = useMemo(() => attendance.slice(0, 8), [attendance])

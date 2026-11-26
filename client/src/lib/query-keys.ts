@@ -56,6 +56,7 @@ export const queryKeys = {
     all: ['workouts'] as const,
     plans: () => ['workouts', 'plans'] as const,
     planDetail: (id: string) => ['workouts', 'plans', id] as const,
+    metadata: () => ['workouts', 'metadata'] as const,
   },
   sessions: {
     all: ['sessions'] as const,

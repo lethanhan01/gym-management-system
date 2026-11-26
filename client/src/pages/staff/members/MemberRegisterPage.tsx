@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Check, ChevronRight, Dumbbell, User, CreditCard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
+import { todayInput } from '@/utils/date'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import type { Package } from '@/types/package'
@@ -169,7 +170,7 @@ function Step1({
             <DatePickerInput
               value={data.dateOfBirth}
               onChange={(v) => set('dateOfBirth', v)}
-              max={new Date().toISOString().split('T')[0]}
+              max={todayInput()}
               required
               aria-label={t('members.register.dateOfBirth')}
             />

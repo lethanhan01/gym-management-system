@@ -14,7 +14,6 @@ import {
 } from './radio-group-subcomponents'
 
 export type { RadioSize, RadioOrientation } from './radio-group-utils'
-export { useRadioGroupContext } from './radio-group-utils'
 export {
   RadioIndicator,
   RadioLabel,

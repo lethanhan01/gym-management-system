@@ -1,4 +1,5 @@
 import type { FormEvent } from 'react'
+import type { TFunction } from 'i18next'
 import type { GymRoom } from '@/types/facility'
 import type { TrainingSessionDetail } from '@/types/training-session'
 
@@ -70,7 +71,7 @@ export interface ViewFooterProps {
 }
 
 export interface ResolveModalPartsParams {
-  t: (key: string, options?: unknown) => string
+  t: TFunction<'trainer'>
   mode: ModalMode
   session: TrainingSessionDetail | null
   fetchLoading: boolean

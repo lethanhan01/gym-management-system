@@ -13,10 +13,10 @@ import { Text } from '@/components/ui/typography'
 import type { WorkoutPlanDay } from '@/types/workout'
 import type { SessionTimerRuntime } from './sessionDraft'
 import { WorkoutCelebrationModal } from './WorkoutCelebrationModal'
+import { parseInstructions } from './workout-segment-helpers'
 import {
   ActiveExerciseSegmentDisplay,
   ExerciseInstructionsCard,
-  parseInstructions,
   RestSegmentDisplay,
 } from './WorkoutSegmentViews'
 

@@ -747,6 +747,11 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
           const content = 'export const useUserStore = create(() => ({ memberId: "123" }))'
           expect(rule.checkFile(content, 'src/stores/userStore.ts', content.split('\n'), isExempt)).toEqual([])
         })
+        it('FILTER: skips *.slice.ts and *.types.ts while scanning *.store.ts', () => {
+          expect(rule.filter('src/stores/chat-slices/messages.slice.ts')).toBe(false)
+          expect(rule.filter('src/stores/chat-slices/chat.types.ts')).toBe(false)
+          expect(rule.filter('src/stores/chat.store.ts')).toBe(true)
+        })
       })
 
       describe('NO_BULK_STORE_DESTRUCTURING', () => {

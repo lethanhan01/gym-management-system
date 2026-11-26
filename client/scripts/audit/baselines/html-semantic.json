@@ -225,7 +225,7 @@
     "NO_NONSEMANTIC_TAGS": 31
   },
   "src/pages/staff/equipment/EquipmentPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 25
   },
   "src/pages/staff/facility/FacilityPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 9
@@ -237,7 +237,7 @@
     "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/staff/members/MemberRegisterPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 36
+    "NO_NONSEMANTIC_TAGS": 33
   },
   "src/pages/staff/members/MembersPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 16

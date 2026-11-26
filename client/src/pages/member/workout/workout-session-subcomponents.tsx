@@ -10,21 +10,9 @@ import { Modal } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
 import type { Exercise, WorkoutPlanExercise } from '@/types/workout'
 
-export interface SetState {
-  actualReps: string
-  actualWeightKg: string
-  actualDurationSec: string
-  completed: boolean
-}
+import type { SetState } from './workout-session-helpers'
 
-export function makeDefaultSets(ex: WorkoutPlanExercise): SetState[] {
-  return Array.from({ length: ex.targetSets }, () => ({
-    actualReps: ex.targetReps ? String(ex.targetReps) : '',
-    actualWeightKg: ex.targetWeightKg ? String(Number(ex.targetWeightKg)) : '',
-    actualDurationSec: ex.targetDurationSec ? String(ex.targetDurationSec) : '',
-    completed: false,
-  }))
-}
+export type { SetState } from './workout-session-helpers'
 
 export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
   ex, exIdx, exerciseSets, updateSet, setInfoModalExercise,

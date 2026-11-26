@@ -170,9 +170,8 @@ export {
   type TabsTriggerProps,
   type TabsContentProps,
 }
-export {
-  useTabsContext,
-  type TabsVariant,
-  type TabsSize,
-  type TabsContextValue,
+export type {
+  TabsVariant,
+  TabsSize,
+  TabsContextValue,
 } from './tabs-utils'

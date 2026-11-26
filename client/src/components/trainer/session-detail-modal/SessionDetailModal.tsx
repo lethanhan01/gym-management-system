@@ -143,7 +143,7 @@ export function SessionDetailModal({
   const canComplete = session?.status === 'scheduled' || session?.status === 'in_progress'
 
   const { title, body, footer } = resolveModalParts({
-    t: (k, opt) => t(k as any, opt as any),
+    t,
     mode,
     session,
     fetchLoading,

@@ -8,13 +8,12 @@ import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/component
 import workoutService from '@/services/workout.service'
 import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay, Exercise } from '@/types/workout'
 import { useAuthStore } from '@/stores/authStore'
+import { makeDefaultSets, type SetState } from './workout-session-helpers'
 import {
   ExerciseInfoModal,
-  makeDefaultSets,
   WorkoutSessionDoneView,
   WorkoutSessionExercise,
   WorkoutSessionFinishBar,
-  type SetState,
 } from './workout-session-subcomponents'
 
 export default function WorkoutSessionPage() {

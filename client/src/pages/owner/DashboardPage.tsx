@@ -1,4 +1,5 @@
-import { memo, useEffect, useState, type ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import {
@@ -11,6 +12,7 @@ import {
   Shield,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
+import { queryKeys } from '@/lib/query-keys'
 import { formatDate } from '@/utils/date'
 import { FEEDBACK_SEVERITY_TONE } from '@/lib/owner-constants'
 import { useAuthStore } from '@/stores/authStore'
@@ -148,35 +150,35 @@ export default function OwnerDashboardPage() {
     { to: '/owner/revenue', label: t('dashboard.reports'), icon: <TrendingUp size={16} /> },
   ]
 
-  const [memberTotal, setMemberTotal] = useState(0)
-  const [openFeedbacks, setOpenFeedbacks] = useState<Feedback[]>([])
-  const [openFeedbackCount, setOpenFeedbackCount] = useState(0)
-  const [totalPackages, setTotalPackages] = useState(0)
-  const [equipmentBroken, setEquipmentBroken] = useState(0)
-  const [equipmentRepairing, setEquipmentRepairing] = useState(0)
+  const dashboardQuery = useQuery({
+    queryKey: [...queryKeys.members.all, 'owner-dashboard'] as const,
+    queryFn: async () => {
+      const [members, feedbacks, packages, brokenEq, repairingEq] = await Promise.all([
+        memberService.list({ pageSize: 1 }),
+        feedbackService.list({ status: 'open', pageSize: 100 }),
+        packageService.list({ pageSize: 1, status: 'active' }),
+        facilityService.listEquipment({ status: 'broken', pageSize: 1 }),
+        facilityService.listEquipment({ status: 'repairing', pageSize: 1 }),
+      ])
+      return {
+        memberTotal: members.total,
+        openFeedbacks: feedbacks.data.slice(0, 5),
+        openFeedbackCount: feedbacks.total,
+        totalPackages: packages.meta?.total ?? 0,
+        equipmentBroken: brokenEq.total,
+        equipmentRepairing: repairingEq.total,
+      }
+    },
+  })
 
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    Promise.all([
-      memberService.list({ pageSize: 1 }),
-      feedbackService.list({ status: 'open', pageSize: 100 }),
-      packageService.list({ pageSize: 1, status: 'active' }),
-      facilityService.listEquipment({ status: 'broken', pageSize: 1 }),
-      facilityService.listEquipment({ status: 'repairing', pageSize: 1 }),
-    ])
-      .then(([members, feedbacks, packages, brokenEq, repairingEq]) => {
-        setMemberTotal(members.total)
-        setOpenFeedbacks(feedbacks.data.slice(0, 5))
-        setOpenFeedbackCount(feedbacks.total)
-        setTotalPackages(packages.meta?.total ?? 0)
-        setEquipmentBroken(brokenEq.total)
-        setEquipmentRepairing(repairingEq.total)
-      })
-      .catch((err) => setError(getApiError(err, tCommon('error.loadFailed'))))
-      .finally(() => setLoading(false))
-  }, [tCommon])
+  const memberTotal = dashboardQuery.data?.memberTotal ?? 0
+  const openFeedbacks = dashboardQuery.data?.openFeedbacks ?? []
+  const openFeedbackCount = dashboardQuery.data?.openFeedbackCount ?? 0
+  const totalPackages = dashboardQuery.data?.totalPackages ?? 0
+  const equipmentBroken = dashboardQuery.data?.equipmentBroken ?? 0
+  const equipmentRepairing = dashboardQuery.data?.equipmentRepairing ?? 0
+  const loading = dashboardQuery.isLoading
+  const error = dashboardQuery.error ? getApiError(dashboardQuery.error, tCommon('error.loadFailed')) : null
 
   let content: ReactNode
   if (loading) {
