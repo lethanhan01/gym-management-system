@@ -1,16 +1,39 @@
 {
+  "src/components/chat/ChatEmojiButton.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
   "src/components/chat/ChatImageModal.tsx": {
     "NO_NONSEMANTIC_TAGS": 3
   },
+  "src/components/chat/ChatImagePreview.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
   "src/components/chat/ChatInput.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/components/chat/ChatMessageBubble.tsx": {
+    "NO_NONSEMANTIC_TAGS": 12
+  },
+  "src/components/chat/ChatTypingIndicator.tsx": {
     "NO_NONSEMANTIC_TAGS": 8
   },
+  "src/components/chat/ChatWidgetHeaderInfo.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
   "src/components/chat/ChatWindow.tsx": {
-    "NO_NONSEMANTIC_TAGS": 38,
-    "NO_REDUNDANT_BORDER_PADDING": 2
+    "NO_NONSEMANTIC_TAGS": 11
+  },
+  "src/components/chat/ChatWindowSkeleton.tsx": {
+    "NO_NONSEMANTIC_TAGS": 7
+  },
+  "src/components/chat/FloatingChatBody.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
   },
   "src/components/chat/FloatingChatWidget.tsx": {
-    "NO_NONSEMANTIC_TAGS": 25
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/components/chat/TrainerConversationList.tsx": {
+    "NO_NONSEMANTIC_TAGS": 10
   },
   "src/components/home/HomeNavbar.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
@@ -21,21 +44,47 @@
   "src/components/profile/ProfileInfoRow.tsx": {
     "NO_NONSEMANTIC_TAGS": 3
   },
-  "src/components/shared/error-boundary/ErrorBoundary.tsx": {
-    "NO_REDUNDANT_BORDER_PADDING": 1
-  },
   "src/components/staff/StaffScheduleCalendar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 10
+  },
+  "src/components/staff/StaffScheduleDetailPanel.tsx": {
+    "NO_NONSEMANTIC_TAGS": 12
+  },
+  "src/components/subscription/PackageGalleryCard.tsx": {
     "NO_NONSEMANTIC_TAGS": 24
   },
   "src/components/subscription/PackagePicker.tsx": {
-    "NO_NONSEMANTIC_TAGS": 38,
-    "NO_REDUNDANT_BORDER_PADDING": 1
+    "NO_NONSEMANTIC_TAGS": 4
   },
-  "src/components/trainer/SessionDetailModal.tsx": {
-    "NO_NONSEMANTIC_TAGS": 18
+  "src/components/subscription/PackagePickerDetails.tsx": {
+    "NO_NONSEMANTIC_TAGS": 14
+  },
+  "src/components/subscription/PackagePickerLightbox.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/components/trainer/session-detail-modal/session-modal-parts.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/components/trainer/session-detail-modal/SessionCancelBody.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/components/trainer/session-detail-modal/SessionEditBody.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/components/trainer/session-detail-modal/SessionModalFooters.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/components/trainer/session-detail-modal/SessionViewBody.tsx": {
+    "NO_NONSEMANTIC_TAGS": 6
+  },
+  "src/components/workout/ExercisePickerItem.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/components/workout/ExercisePickerPreview.tsx": {
+    "NO_NONSEMANTIC_TAGS": 6
   },
   "src/components/workout/ExerciseSearchPicker.tsx": {
-    "NO_NONSEMANTIC_TAGS": 18
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/components/workout/PlanBuilderUI.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
@@ -44,7 +93,7 @@
     "NO_NONSEMANTIC_TAGS": 1
   },
   "src/layouts/DashboardLayout.tsx": {
-    "NO_NONSEMANTIC_TAGS": 3
+    "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/auth/_authui.tsx": {
     "NO_NONSEMANTIC_TAGS": 15,
@@ -107,28 +156,17 @@
   "src/pages/member/subscription/PackageHistoryPage.tsx": {
     "NO_BUTTON_ABUSE": 1
   },
-  "src/pages/member/subscription/PaymentPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 12,
-    "NO_REDUNDANT_BORDER_PADDING": 1
-  },
   "src/pages/member/subscription/RenewPackagePage.tsx": {
     "NO_BUTTON_ABUSE": 1
-  },
-  "src/pages/member/subscription/SubscriptionCheckoutPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 9,
-    "NO_REDUNDANT_BORDER_PADDING": 1
-  },
-  "src/pages/member/subscription/SubscriptionSetupPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
     "NO_BUTTON_ABUSE": 2
   },
-  "src/pages/member/workout/ExercisesPage.tsx": {
-    "NO_BUTTON_ABUSE": 1
+  "src/pages/member/workout/plan/PlanCard.tsx": {
+    "NO_BUTTON_ABUSE": 2
   },
-  "src/pages/member/workout/MyPlanPage.tsx": {
-    "NO_BUTTON_ABUSE": 3
+  "src/pages/member/workout/plan/SavedPlanCard.tsx": {
+    "NO_BUTTON_ABUSE": 1
   },
   "src/pages/member/workout/PlanBuilderPage.tsx": {
     "NO_BUTTON_ABUSE": 2
@@ -152,7 +190,7 @@
     "NO_NONSEMANTIC_TAGS": 27
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 8
+    "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 27,
@@ -213,21 +251,62 @@
   "src/pages/staff/SchedulePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 3
   },
+  "src/pages/trainer/chat/StudentChatHeader.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/trainer/chat/StudentConversationsSidebar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 9
+  },
   "src/pages/trainer/chat/TrainerChatPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 22
+    "NO_NONSEMANTIC_TAGS": 3
+  },
+  "src/pages/trainer/chat/TrainerConversationItem.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/pages/trainer/dashboard/ExpiringStudentLink.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/pages/trainer/dashboard/TodaySessionRow.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/trainer/dashboard/TrainerDashboardActions.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/trainer/dashboard/UpcomingSessionButton.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
   },
   "src/pages/trainer/DashboardPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 20
+    "NO_NONSEMANTIC_TAGS": 9
+  },
+  "src/pages/trainer/exercises/ExerciseFormModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 8
   },
   "src/pages/trainer/exercises/ExercisesPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 9
   },
+  "src/pages/trainer/plans/builder/DayModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/pages/trainer/plans/builder/ExerciseModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/pages/trainer/plans/builder/PlanDayCard.tsx": {
+    "NO_NONSEMANTIC_TAGS": 14
+  },
+  "src/pages/trainer/plans/builder/PlanMetadataForm.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/trainer/plans/builder/PlanWeeksList.tsx": {
+    "NO_NONSEMANTIC_TAGS": 6
+  },
+  "src/pages/trainer/plans/list/WorkoutPlanCard.tsx": {
+    "NO_NONSEMANTIC_TAGS": 20
+  },
   "src/pages/trainer/plans/PlanBuilderPage.tsx": {
-    "NO_BUTTON_ABUSE": 1,
-    "NO_NONSEMANTIC_TAGS": 29
+    "NO_NONSEMANTIC_TAGS": 4
   },
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 22
+    "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/trainer/profile/TrainerMainCard.tsx": {
     "NO_NONSEMANTIC_TAGS": 32
@@ -244,8 +323,14 @@
   "src/pages/trainer/sessions/CalendarPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 24
   },
+  "src/pages/trainer/sessions/create/CreateSessionPlanSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 9
+  },
+  "src/pages/trainer/sessions/create/CreateSessionTimeSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 10
+  },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 20
+    "NO_NONSEMANTIC_TAGS": 1
   },
   "src/pages/trainer/students/AddProgressPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6

@@ -76,7 +76,6 @@ export const rules = {
       rel.startsWith('src/stores/') &&
       !rel.endsWith('authStore.ts') &&
       !rel.endsWith('themeStore.ts') &&
-      !rel.endsWith('feature-flag.store.ts') &&
       !isTestFile(rel),
     checkFile: (content, rel, lines, isExempt) => {
       if (isExempt('NO_UNREGISTERED_LOGOUT_CLEANUP')) return []

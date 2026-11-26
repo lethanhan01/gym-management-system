@@ -82,7 +82,6 @@ Khi sử dụng Atomic Selector, React Component chỉ re-render khi và chỉ k
 Để tiện dụng cho các components, các store export sẵn các atomic hooks tiện ích:
 - `useCurrentUser()` & `useIsAuthenticated()` (từ `authStore.ts`)
 - `useCurrentTheme()` & `useResolvedTheme()` (từ `themeStore.ts`)
-- `useFeatureFlag(flagKey)` (từ `feature-flag.store.ts`)
 - `useWorkoutControls()` (từ `workoutSessionControlStore.ts`)
 
 ### 2.2 Đồng Bộ Đa Tab Bền Vững Với `CrossTabSyncManager`
@@ -250,9 +249,8 @@ Bảng tổng hợp chi tiết toàn bộ 5 files store client thuần túy tron
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | 1 | [`authStore.ts`](authStore.ts) | Quản lý phiên xác thực, token và quyền người dùng. | `user`, `token`, `authProvider`, `isAuthenticated`. Persist `localStorage`. | `useAuthStore`, `useCurrentUser()`, `useIsAuthenticated()` | ✅ Client Core |
 | 2 | [`themeStore.ts`](themeStore.ts) | Quản lý giao diện sáng/tối và đồng bộ hệ điều hành. | `theme` ('dark'/'light'/'system'), `resolvedTheme`. Persist `localStorage`. | `useThemeStore`, `useCurrentTheme()`, `useResolvedTheme()` | ✅ Client Core |
-| 3 | [`feature-flag.store.ts`](feature-flag.store.ts) | Bật/tắt tính năng thử nghiệm nội bộ. | `flags`: `enableVirtualTable`, `enableNewAuthFlow`, v.v. Bọc an toàn `localStorage`. | `useFeatureFlagStore`, `useFeatureFlag(key)` | ✅ Client Core |
-| 4 | [`chat.store.ts`](chat.store.ts) | Phiên nhắn tin thời gian thực và cửa sổ chat nổi (Slice Pattern: `messages`, `socket`, `audio`, `ui`). | `conversations`, `typingUsers`, `isFloatingOpen`, `soundEnabled`. | `useChatStore(s => s.activeConversationId)` | ✅ Client Core |
-| 5 | [`workoutSessionControlStore.ts`](workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp, tự dừng khi logout. | `status`, `elapsedSeconds`, `isPaused`, `startTimer`, `pauseTimer`. | `useWorkoutSessionControlStore`, `useWorkoutControls()` | ✅ Client Core |
+| 3 | [`chat.store.ts`](chat.store.ts) | Phiên nhắn tin thời gian thực và cửa sổ chat nổi (Slice Pattern: `messages`, `socket`, `audio`, `ui`). | `conversations`, `typingUsers`, `isFloatingOpen`, `soundEnabled`. | `useChatStore(s => s.activeConversationId)` | ✅ Client Core |
+| 4 | [`workoutSessionControlStore.ts`](workoutSessionControlStore.ts) | Bộ điều khiển đếm giờ buổi tập luyện trực tiếp, tự dừng khi logout. | `status`, `elapsedSeconds`, `isPaused`, `startTimer`, `pauseTimer`. | `useWorkoutSessionControlStore`, `useWorkoutControls()` | ✅ Client Core |
 
 ### 6.2 Lịch Sử Di Dời Server State Thành Công Sang TanStack Query v5
 

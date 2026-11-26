@@ -55,13 +55,18 @@ flowchart LR
 >    - Chỉ nạp tệp cần thiết cho bước hiện tại, cô lập các phần việc tách rời qua subagent khi phù hợp, bỏ qua log nhiễu, và duy trì tóm tắt trạng thái `[Mục tiêu] - [Đã xong] - [Đang làm] - [Vướng mắc]` cuối mỗi Wave.
 > 7. **Cổng kiểm duyệt UI/UX bằng Screenshot (`client/src/pages/`):**
 >    - Khởi chạy đồng thời cả **server + client local**, đăng nhập bằng bộ tài khoản test đã chuẩn bị trong [`MOCK_DATA.md`](../../MOCK_DATA.md).
->    - Sau khi hoàn thành thay đổi của **từng trang (file)** trong `client/src/pages/`, bắt buộc chụp **screenshot toàn màn hình (full-page)** để kiểm tra lỗi UI/UX:
->      - **Desktop (`1440×900`):** Bắt buộc cho **mọi trang** bị sửa.
+>    - **Nhịp chụp theo mốc tác động UI:** Wave P0 & Wave 1 chụp các trang thay đổi data/i18n cốt lõi; từ **Wave 2, Wave 3, Wave 4, Wave 5** chụp đủ **screenshot toàn màn hình (full-page)** cho mọi trang bị sửa ở cuối mỗi Wave/sub-batch:
+>      - **Desktop (`1440×900`):** Bắt buộc cho **mọi trang** bị sửa truy cập trực tiếp được sau khi đăng nhập.
 >      - **Mobile (`375×812`):** Bổ sung bắt buộc cho các trang mobile-first / responsive trọng điểm (`Home`, `Auth`, `LIFF`, `Member`, `RevenuePage`).
+>    - **Trang cần ngữ cảnh động:** Nhóm trang yêu cầu ID động, token URL hoặc LINE LIFF (`StudentDetailPage`, `UserDetailPage`, `WorkoutSessionPage`, `NewPasswordPage`, `LiffEntryPage`...) được kiểm chứng qua unit test & DOM audit.
+>    - **Xử lý sự cố môi trường:** Nếu `server` local hoặc tài khoản trong `MOCK_DATA.md` lỗi khi chụp screenshot, dừng báo ngay để người dùng khắc phục (không tự ý mock/bypass login).
 >    - Chỉ xác nhận hoàn thành trang khi **không phát hiện bất kỳ vi phạm UI/UX nào** trên ảnh chụp; nếu có lỗi phải khắc phục và chụp lại ngay.
 > 8. **Git Workflow & Baseline Ratchet:**
 >    - Tự động tạo **git commit độc lập** cho từng Wave (và từng sub-batch ở Wave 4 & Wave 5) ngay trên nhánh `feat/tailwind-v4` sau khi pass đủ 6 cổng kiểm tra và chạy `audit:update-baseline`.
 >    - Giữ nguyên, không stage hay chỉnh sửa các file đang có sẵn trên working tree ngoài phạm vi Wave.
+> 9. **Chính Sách Refactor Wave 4 & Wave 5:**
+>    - **Wave 4 (`_authui.tsx` & Test):** Giữ `_authui.tsx` làm barrel re-export mỏng (≤ 30 dòng) từ `AuthShell` & `AuthFormPrimitives`; giữ nguyên test cấp Page hiện có và chỉ bổ sung test mới khi tách custom hook có logic phức tạp.
+>    - **Wave 5 (`NO_NONSEMANTIC_TAGS`):** Ưu tiên đổi sang thẻ HTML5 ngữ nghĩa và UI Primitives có sẵn (`Card`, `Flex`, `Grid`, `Box`, `Text`, `Heading`, `Badge`); chỉ gắn `{/* rogym-convention-exempt: NO_NONSEMANTIC_TAGS ... until: 2026-12-31 */}` cho container thư viện thứ 3 (Recharts, Radix, VirtualDataTable) hoặc layout đặc thù — giữ tỷ lệ exempt tối thiểu (< 15%).
 
 > [!WARNING]
 > **Nguyên Tắc Ratchet & Cô Lập Rủi Ro:**

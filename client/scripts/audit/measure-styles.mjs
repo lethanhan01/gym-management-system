@@ -132,7 +132,6 @@ const MODULE_PREFIX_MAP = [
   ['src/pages/auth/', 'pages/auth'],
   ['src/pages/home/', 'pages/home'],
   ['src/pages/liff/', 'pages/liff'],
-  ['src/pages/dev/', 'pages/dev'],
 ]
 
 function getFileModule(relPath) {
@@ -321,7 +320,6 @@ const MODULE_ORDER = [
   'pages/auth',
   'pages/home',
   'pages/liff',
-  'pages/dev',
   'other',
 ]
 
@@ -351,14 +349,11 @@ let statusMd = `# Báo Cáo Tiến Độ Migrate CSS & Tokens (Phase 5 Ratchet T
 for (const modName of MODULE_ORDER) {
   const m = moduleMap[modName] || { files: 0, hex: 0, rawPalette: 0, rogymRefs: 0, rogymSx: 0 }
   const isDone = m.hex === 0 && m.rawPalette === 0 && m.rogymRefs === 0 && m.rogymSx === 0
-  let statusBadge = isDone ? '✅ Hoàn tất' : '⏳ Chưa migrate'
-  if (modName === 'pages/dev') {
-    statusBadge = '🛡️ Miễn trừ có thời hạn (P5-14)'
-  }
+  const statusBadge = isDone ? '✅ Hoàn tất' : '⏳ Chưa migrate'
   statusMd += `| **\`${modName}\`** | ${m.files} | ${m.rawPalette} | ${m.hex} | ${m.rogymRefs} | ${m.rogymSx} | ${statusBadge} |\n`
 }
 
-statusMd += `\n---\n\n## 3. Ghi Chú Tiến Độ Phase 5\n- **Trạng thái:** Toàn bộ Sub-phases P5-01 đến P5-14 đã hoàn tất 100%.\n- **Kết quả:** Đã khử sạch \`rogym-sx-*\` (0 class), giải thể vĩnh viễn \`generated.css\`, 100% các phân hệ nghiệp vụ chính (Auth, Home, Member, Trainer, Staff, Owner, Components) sạch bóng HEX và Raw Palette. Phân hệ \`pages/dev\` được cách ly và áp dụng miễn trừ có thời hạn (STD-EXEMPT-001) an toàn.\n`
+statusMd += `\n---\n\n## 3. Ghi Chú Tiến Độ Phase 5\n- **Trạng thái:** Toàn bộ Sub-phases P5-01 đến P5-14 đã hoàn tất 100%.\n- **Kết quả:** Đã khử sạch \`rogym-sx-*\` (0 class), giải thể vĩnh viễn \`generated.css\`, 100% các phân hệ nghiệp vụ chính (Auth, Home, Member, Trainer, Staff, Owner, Components) sạch bóng HEX và Raw Palette.\n`
 
 const statusMdPath = path.join(reportsDir, 'migration-status.md')
 fs.writeFileSync(statusMdPath, statusMd, 'utf-8')

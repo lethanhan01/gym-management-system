@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 import { Route } from 'react-router-dom'
-import { isLiffMockEnabled } from '@/lib/liff'
 
 // Home
 const HomePage = lazy(() => import('../pages/home/HomePage'))
@@ -11,14 +10,6 @@ const ContactPage = lazy(() => import('../pages/home/ContactPage'))
 
 // LINE LIFF
 const LiffEntryPage = lazy(() => import('../pages/liff/LiffEntryPage'))
-const LineMockInboxPage = isLiffMockEnabled
-  ? lazy(() => import('../pages/dev/LineMockInboxPage'))
-  : null
-
-// Dev & Showcase
-const DesignSystemShowcasePage = lazy(
-  () => import('../pages/dev/DesignSystemShowcasePage')
-)
 
 export const publicRoutes = (
   <>
@@ -31,7 +22,5 @@ export const publicRoutes = (
 
     {/* LIFF — LINE entry point (public) */}
     <Route path="/liff" element={<LiffEntryPage />} />
-    <Route path="/dev/ui-showcase" element={<DesignSystemShowcasePage />} />
-    {LineMockInboxPage && <Route path="/dev/line-mock" element={<LineMockInboxPage />} />}
   </>
 )
