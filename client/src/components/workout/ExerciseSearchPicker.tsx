@@ -5,6 +5,7 @@ import type { Exercise } from '@/types/workout'
 import { useExerciseMetadataQuery } from '@/hooks/queries/useExerciseMetadataQuery'
 import { Button } from '@/components/ui/actions'
 import { SearchToolbar } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { ExerciseFilterDropdown } from '@/components/workout/ExerciseUI'
 import { cn } from '@/utils/cn'
 import { ExercisePickerItem } from './ExercisePickerItem'
@@ -68,23 +69,23 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
   const renderExerciseListContent = () => {
     if (loading && exercises.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center py-8 text-center text-xs text-fg-subtle">
+        <Flex direction="column" align="center" justify="center" className="py-8 text-center text-xs text-fg-subtle">
           <Loader2 className="mb-2 h-5 w-5 animate-spin text-[var(--rogym-teal)]" aria-hidden="true" />
           <p>{t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })}</p>
-        </div>
+        </Flex>
       )
     }
 
     if (exercises.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center py-8 text-center text-xs text-fg-subtle">
+        <Flex direction="column" align="center" justify="center" className="py-8 text-center text-xs text-fg-subtle">
           <Dumbbell className="mb-2 h-7 w-7 opacity-40" aria-hidden="true" />
           <p>
             {t('plans.builder.exerciseModal.notFound', {
               defaultValue: 'Không tìm thấy bài tập phù hợp',
             })}
           </p>
-        </div>
+        </Flex>
       )
     }
 
@@ -100,7 +101,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
         ))}
 
         {page < totalPages && (
-          <div className="pt-2 text-center">
+          <Box className="pt-2 text-center">
             <Button
               type="button"
               variant="outline-white"
@@ -123,14 +124,14 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
                 })
               )}
             </Button>
-          </div>
+          </Box>
         )}
       </>
     )
   }
 
   return (
-    <div className={cn('space-y-3', className)}>
+    <section className={cn('space-y-3', className)}>
       <SearchToolbar
         variant="plain"
         layout="row"
@@ -176,8 +177,8 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
         }
       />
 
-      <div className="flex items-center justify-between px-1 text-xs text-fg-subtle">
-        <span>
+      <Flex align="center" justify="between" className="px-1 text-xs text-fg-subtle">
+        <p>
           {loading
             ? t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })
             : t('plans.builder.exerciseModal.resultsCount', {
@@ -185,7 +186,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
                 count: exercises.length,
                 total: totalCount,
               })}
-        </span>
+        </p>
         {activeFilterCount > 0 && (
           <Button
             type="button"
@@ -201,20 +202,20 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
             {t('button.clearFilter', { defaultValue: 'Xóa bộ lọc' })}
           </Button>
         )}
-      </div>
+      </Flex>
 
-      <div
+      <Box
         className={cn(
           'space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-white/[0.02] p-2',
           listMaxHeight
         )}
       >
         {renderExerciseListContent()}
-      </div>
+      </Box>
 
       {showPreview && selectedExercise && (
         <ExercisePickerPreview selectedExercise={selectedExercise} />
       )}
-    </div>
+    </section>
   )
 })

@@ -10,6 +10,8 @@ import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { ChatWidgetHeaderInfo } from './ChatWidgetHeaderInfo'
 import { FloatingChatBody } from './FloatingChatBody'
 
@@ -93,8 +95,8 @@ export function FloatingChatWidget() {
   return (
     <>
       {!isFloatingOpen && (
-        <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
-          <div className="relative group transition-transform duration-300 hover:scale-110 active:scale-95">
+        <aside className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
+          <Box className="relative group transition-transform duration-300 hover:scale-110 active:scale-95">
             <Button
               type="button"
               variant="icon"
@@ -112,24 +114,31 @@ export function FloatingChatWidget() {
             </Button>
 
             {unreadTotal > 0 && (
-              <span
+              <Text
                 data-testid="chat-widget-unread-badge"
                 className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-error-solid border border-surface-base px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
                 aria-hidden="true"
               >
                 {unreadTotal > 99 ? '99+' : unreadTotal}
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Box>
+        </aside>
       )}
 
       {isFloatingOpen && (
-        <div
+        <Flex
+          as="aside"
+          direction="column"
           data-testid="floating-chat-card"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-120 sm:h-128 max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-96 flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-2xl animate-in zoom-in-95 duration-200"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 h-120 sm:h-128 max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-96 overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-2xl animate-in zoom-in-95 duration-200"
         >
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-surface-card/90 backdrop-blur-md">
+          <Flex
+            as="header"
+            align="center"
+            justify="between"
+            className="border-b border-white/10 px-4 py-3 bg-surface-card/90 backdrop-blur-md"
+          >
             {isTrainer && !isTrainerListView && (
               <Button
                 variant="icon"
@@ -145,7 +154,7 @@ export function FloatingChatWidget() {
               </Button>
             )}
 
-            <div className="flex items-center gap-2.5 min-w-0 flex-1 pl-1">
+            <Flex align="center" className="gap-2.5 min-w-0 flex-1 pl-1">
               <ChatWidgetHeaderInfo
                 isMember={isMember}
                 isTrainer={isTrainer}
@@ -153,9 +162,9 @@ export function FloatingChatWidget() {
                 currentConversation={currentConversation}
                 unreadTotal={unreadTotal}
               />
-            </div>
+            </Flex>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <Flex align="center" gap={1} className="shrink-0">
               <Button
                 variant="icon"
                 size="sm"
@@ -176,8 +185,8 @@ export function FloatingChatWidget() {
               >
                 <X size={16} aria-hidden="true" />
               </Button>
-            </div>
-          </div>
+            </Flex>
+          </Flex>
 
           <FloatingChatBody
             isMember={isMember}
@@ -207,7 +216,7 @@ export function FloatingChatWidget() {
               navigate('/member/choose-trainer')
             }}
           />
-        </div>
+        </Flex>
       )}
     </>
   )

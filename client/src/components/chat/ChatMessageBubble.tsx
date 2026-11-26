@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next'
 import type { ChatMessage } from '@/types/chat'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Image } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 
 export interface ChatMessageBubbleProps {
@@ -46,10 +48,12 @@ export function ChatMessageBubble({
   const isSending = msg.deliveryStatus === 'sending'
 
   return (
-    <div
-      key={msg.messageId || msg.tempId}
+    <Flex
+      as="article"
+      align="end"
+      gap={2}
       className={cn(
-        'group relative flex items-end gap-2 text-sm',
+        'group relative text-sm',
         isMine ? 'justify-end' : 'justify-start'
       )}
     >
@@ -63,7 +67,7 @@ export function ChatMessageBubble({
       )}
 
       {isMine && !isSending && !isFailed && (
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center mb-1">
+        <Flex align="center" className="opacity-0 group-hover:opacity-100 transition-opacity mb-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -83,15 +87,14 @@ export function ChatMessageBubble({
                 className="text-xs gap-2"
               >
                 <Trash2 size={13} aria-hidden="true" />
-                <span>{t('deleteMessage', 'Thu hồi tin nhắn')}</span>
+                <Text className="text-xs text-current">{t('deleteMessage', 'Thu hồi tin nhắn')}</Text>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
+        </Flex>
       )}
 
-      {/* rogym-convention-exempt: NO_REDUNDANT_BORDER_PADDING [Speech bubble layout styling] */}
-      <div
+      <Box
         className={cn(
           'relative max-w-[78%] sm:max-w-[70%] rounded-2xl p-3 shadow-md transition-all',
           isMine
@@ -100,13 +103,13 @@ export function ChatMessageBubble({
         )}
       >
         {!isMine && (
-          <div className="mb-1 text-xs font-semibold text-[var(--rogym-teal)]">
+          <p className="mb-1 text-xs font-semibold text-[var(--rogym-teal)]">
             {msg.senderName || conversationParticipant?.fullName || t('sender', 'Người gửi')}
-          </div>
+          </p>
         )}
 
         {msg.messageType === 'image' && msg.attachmentUrl ? (
-          <div className="space-y-1">
+          <Box className="space-y-1">
             <Button
               type="button"
               variant="plain"
@@ -121,45 +124,51 @@ export function ChatMessageBubble({
                 className="w-full h-auto transition-transform duration-200 group-hover/img:scale-105"
                 containerClassName="w-full"
               />
-              <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium">
+              <Flex
+                align="center"
+                justify="center"
+                className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity text-white text-xs font-medium"
+              >
                 {t('viewImage', 'Xem ảnh')}
-              </div>
+              </Flex>
             </Button>
             {msg.content && msg.content !== '[Hình ảnh]' && msg.content !== '[画像]' && (
               <p className="text-sm whitespace-pre-wrap break-words mt-1 leading-relaxed">
                 {msg.content}
               </p>
             )}
-          </div>
+          </Box>
         ) : (
           <p className="text-sm whitespace-pre-wrap break-words leading-relaxed">
             {msg.content}
           </p>
         )}
 
-        <div
+        <Flex
+          as="footer"
+          align="center"
           className={cn(
-            'mt-1.5 flex items-center gap-1.5 text-[10px]',
+            'mt-1.5 gap-1.5 text-[10px]',
             isMine ? 'justify-end text-fg-secondary' : 'text-fg-subtle'
           )}
         >
-          <span>{timeStr}</span>
+          <time dateTime={msg.createdAt}>{timeStr}</time>
           {isMine && (
-            <span>
+            <Text className="inline-flex items-center text-[10px] text-current">
               {isSending && <Clock size={11} className="text-status-warning-fg animate-spin" aria-hidden="true" />}
               {isFailed && (
-                <span className="flex items-center gap-1 text-status-error-fg">
+                <Text className="inline-flex items-center gap-1 text-[10px] text-status-error-fg">
                   <AlertCircle size={11} aria-hidden="true" />
-                  <span>{t('sendFailed', 'Lỗi')}</span>
-                </span>
+                  {t('sendFailed', 'Lỗi')}
+                </Text>
               )}
               {!isSending && !isFailed && (
                 <CheckCheck size={13} className="text-[var(--rogym-teal)]" aria-hidden="true" />
               )}
-            </span>
+            </Text>
           )}
-        </div>
-      </div>
+        </Flex>
+      </Box>
 
       {isFailed && msg.tempId && onRetryMessage && (
         <Button
@@ -173,6 +182,6 @@ export function ChatMessageBubble({
           {t('retry', 'Thử lại')}
         </Button>
       )}
-    </div>
+    </Flex>
   )
 }

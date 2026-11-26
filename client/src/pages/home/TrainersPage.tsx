@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, CardDescription, CardTitle } from '@/components/ui/data-display'
+import { Box, Container, Flex, Grid } from '@/components/ui/layout'
 
 export default function TrainersPage() {
   const { t } = useTranslation('home')
@@ -25,22 +26,23 @@ export default function TrainersPage() {
   ]
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
+    <Box className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
       <HomeNavbar />
-      <div className="max-w-[1280px] mx-auto px-10 py-28">
-        <div className="mb-10">
+      <Container as="main" padding="none" className="max-w-[1280px] px-10 py-28">
+        <header className="mb-10">
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('trainers.pageTitle')}
           </h1>
           <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('trainers.pageSubtitle')}
           </p>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Grid cols={1} mdCols={3} gap={6}>
           {trainers.map((c) => (
             <Card
               key={c.n}
+              as="article"
               variant="compact"
               padding="lg"
               className="rounded-[40px] border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
@@ -48,19 +50,19 @@ export default function TrainersPage() {
               <CardTitle size="lg" className="font-bold text-fg-primary tracking-wide">
                 {c.n}
               </CardTitle>
-              <div className="mt-2.5">
+              <Box className="mt-2.5">
                 <Badge tone="accent" size="sm" className="font-bold tracking-widest uppercase">
                   {c.r}
                 </Badge>
-              </div>
+              </Box>
               <CardDescription className="mt-4 text-fg-secondary leading-relaxed text-sm">
                 {c.b}
               </CardDescription>
             </Card>
           ))}
-        </div>
+        </Grid>
 
-        <div className="mt-12 flex gap-4 flex-wrap">
+        <Flex gap={4} wrap="wrap" className="mt-12">
           <ButtonLink
             to="/member/choose-trainer"
             variant="primary"
@@ -75,9 +77,8 @@ export default function TrainersPage() {
           >
             {t('trainers.contactBtn')}
           </ButtonLink>
-        </div>
-      </div>
-    </div>
+        </Flex>
+      </Container>
+    </Box>
   )
 }
-

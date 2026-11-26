@@ -55,9 +55,12 @@ export function ChatEmojiButton({
         {isOpen && (
           <Suspense
             fallback={
-              <div className="flex h-84 w-72 sm:w-80 items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl">
+              <output
+                aria-label={t('loadingEmojiPicker', 'Đang tải biểu tượng cảm xúc')}
+                className="flex h-84 w-72 sm:w-80 items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl"
+              >
                 <Loader2 className="h-6 w-6 animate-spin text-[var(--rogym-teal)]" aria-hidden="true" />
-              </div>
+              </output>
             }
           >
             <LazyEmojiPicker onEmojiClick={onEmojiSelect} />

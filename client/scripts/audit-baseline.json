@@ -1,46 +1,4 @@
 {
-  "src/components/chat/ChatEmojiButton.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/components/chat/ChatImageModal.tsx": {
-    "NO_NONSEMANTIC_TAGS": 3
-  },
-  "src/components/chat/ChatImagePreview.tsx": {
-    "NO_NONSEMANTIC_TAGS": 5
-  },
-  "src/components/chat/ChatInput.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/components/chat/ChatMessageBubble.tsx": {
-    "NO_NONSEMANTIC_TAGS": 12
-  },
-  "src/components/chat/ChatTypingIndicator.tsx": {
-    "NO_NONSEMANTIC_TAGS": 8
-  },
-  "src/components/chat/ChatWidgetHeaderInfo.tsx": {
-    "NO_NONSEMANTIC_TAGS": 4
-  },
-  "src/components/chat/ChatWindow.tsx": {
-    "NO_NONSEMANTIC_TAGS": 11
-  },
-  "src/components/chat/ChatWindowSkeleton.tsx": {
-    "NO_NONSEMANTIC_TAGS": 7
-  },
-  "src/components/chat/FloatingChatBody.tsx": {
-    "NO_NONSEMANTIC_TAGS": 5
-  },
-  "src/components/chat/FloatingChatWidget.tsx": {
-    "NO_NONSEMANTIC_TAGS": 5
-  },
-  "src/components/chat/LazyEmojiPicker.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/components/chat/TrainerConversationList.tsx": {
-    "NO_NONSEMANTIC_TAGS": 10
-  },
-  "src/components/home/HomeNavbar.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
-  },
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "NO_NONSEMANTIC_TAGS": 10
   },
@@ -60,55 +18,6 @@
     "NO_NONSEMANTIC_TAGS": 1
   },
   "src/components/trainer/session-detail-modal/SessionViewBody.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/components/workout/ExercisePickerItem.tsx": {
-    "NO_NONSEMANTIC_TAGS": 5
-  },
-  "src/components/workout/ExercisePickerPreview.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6,
-    "NO_REDUNDANT_BORDER_PADDING": 1
-  },
-  "src/components/workout/ExerciseSearchPicker.tsx": {
-    "NO_NONSEMANTIC_TAGS": 7
-  },
-  "src/components/workout/PlanBuilderUI.tsx": {
-    "NO_NONSEMANTIC_TAGS": 2
-  },
-  "src/pages/home/ContactPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 30
-  },
-  "src/pages/home/HomePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/pages/home/PackagesPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 14
-  },
-  "src/pages/home/ProgramsPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/pages/home/sections/CtaBanner.tsx": {
-    "NO_NONSEMANTIC_TAGS": 4
-  },
-  "src/pages/home/sections/FeatureBar.tsx": {
-    "NO_NONSEMANTIC_TAGS": 4
-  },
-  "src/pages/home/sections/FooterSection.tsx": {
-    "NO_NONSEMANTIC_TAGS": 13
-  },
-  "src/pages/home/sections/HeroSection.tsx": {
-    "NO_NONSEMANTIC_TAGS": 15
-  },
-  "src/pages/home/sections/PricingPreviewSection.tsx": {
-    "NO_NONSEMANTIC_TAGS": 13
-  },
-  "src/pages/home/sections/ProgramsPreviewSection.tsx": {
-    "NO_NONSEMANTIC_TAGS": 15
-  },
-  "src/pages/home/sections/TrainersPreviewSection.tsx": {
-    "NO_NONSEMANTIC_TAGS": 13
-  },
-  "src/pages/home/TrainersPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/owner/dashboard/OwnerAlertsSection.tsx": {

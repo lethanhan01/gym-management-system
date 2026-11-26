@@ -2,6 +2,7 @@ import { ImageIcon, Send, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Input, Textarea } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 import { Tooltip } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 import { ChatEmojiButton } from './ChatEmojiButton'
@@ -55,9 +56,11 @@ export function ChatInput({
   })
 
   return (
-    <div
+    <Flex
+      as="section"
+      direction="column"
       className={cn(
-        'relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:p-2 transition-all shadow-xs focus-within:border-[var(--rogym-teal)]/40 focus-within:bg-white/[0.06]',
+        'relative rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:p-2 transition-all shadow-xs focus-within:border-[var(--rogym-teal)]/40 focus-within:bg-white/[0.06]',
         disabled ? 'opacity-60 pointer-events-none' : '',
         className
       )}
@@ -70,7 +73,7 @@ export function ChatInput({
         />
       )}
 
-      <div className="flex items-end gap-1 sm:gap-1.5">
+      <Flex align="end" className="gap-1 sm:gap-1.5">
         <Input
           ref={fileInputRef}
           aria-label="Tệp ảnh đính kèm"
@@ -136,7 +139,7 @@ export function ChatInput({
             )}
           </Button>
         </Tooltip>
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   )
 }

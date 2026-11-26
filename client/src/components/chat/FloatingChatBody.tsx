@@ -2,6 +2,7 @@ import { Dumbbell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { ChatMessage, ConversationSummary } from '@/types/chat'
 import { EmptyState } from '@/components/ui/feedback'
+import { Box, Flex } from '@/components/ui/layout'
 import { ChatInput } from './ChatInput'
 import { ChatWindow } from './ChatWindow'
 import { TrainerConversationList } from './TrainerConversationList'
@@ -54,7 +55,7 @@ export function FloatingChatBody({
   const { t } = useTranslation('chat')
 
   return (
-    <div className="flex-1 overflow-hidden flex flex-col">
+    <Flex as="section" direction="column" className="flex-1 overflow-hidden">
       {isMember && (
         <>
           {currentConversation ? (
@@ -76,7 +77,7 @@ export function FloatingChatBody({
                 }
               />
               {currentConversation.status === 'active' && (
-                <div className="p-2 border-t border-white/5 bg-surface-card">
+                <footer className="p-2 border-t border-white/5 bg-surface-card">
                   <ChatInput
                     conversationId={currentConversation.conversationId}
                     isUploading={isUploading}
@@ -90,11 +91,11 @@ export function FloatingChatBody({
                       onSendTyping(currentConversation.conversationId, isTyping)
                     }
                   />
-                </div>
+                </footer>
               )}
             </>
           ) : (
-            <div className="flex h-full items-center justify-center p-4">
+            <Flex align="center" justify="center" className="h-full p-4">
               <EmptyState
                 icon={<Dumbbell size={32} aria-hidden="true" />}
                 title={t('noActiveTrainer', 'Chưa có Huấn luyện viên')}
@@ -106,7 +107,7 @@ export function FloatingChatBody({
                 onAction={onChooseTrainer}
                 size="sm"
               />
-            </div>
+            </Flex>
           )}
         </>
       )}
@@ -114,13 +115,13 @@ export function FloatingChatBody({
       {isTrainer && (
         <>
           {isTrainerListView || !currentConversation ? (
-            <div className="flex-1 overflow-y-auto p-2 space-y-1">
+            <Box className="flex-1 overflow-y-auto p-2 space-y-1">
               <TrainerConversationList
                 isLoadingConversations={isLoadingConversations}
                 conversations={conversations}
                 onSelectConversation={onSelectConversation}
               />
-            </div>
+            </Box>
           ) : (
             <>
               <ChatWindow
@@ -140,7 +141,7 @@ export function FloatingChatBody({
                 }
               />
               {currentConversation.status === 'active' && (
-                <div className="p-2 border-t border-white/5 bg-surface-card">
+                <footer className="p-2 border-t border-white/5 bg-surface-card">
                   <ChatInput
                     conversationId={currentConversation.conversationId}
                     isUploading={isUploading}
@@ -154,12 +155,12 @@ export function FloatingChatBody({
                       onSendTyping(currentConversation.conversationId, isTyping)
                     }
                   />
-                </div>
+                </footer>
               )}
             </>
           )}
         </>
       )}
-    </div>
+    </Flex>
   )
 }

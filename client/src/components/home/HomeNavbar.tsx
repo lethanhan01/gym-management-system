@@ -4,8 +4,9 @@ import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
+import { Container, Flex } from '@/components/ui/layout'
 import { ThemeToggle } from '@/components/ui/navigation'
-import { LanguageSwitcher } from '@/components/ui/typography'
+import { LanguageSwitcher, Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import roGymLogo from '@/assets/rogym_logo.svg'
 
@@ -38,25 +39,30 @@ export default function HomeNavbar() {
           : 'bg-transparent border-b border-transparent'
       )}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <Container
+        size="xl"
+        padding="lg"
+        className="max-w-7xl h-16 flex items-center justify-between"
+      >
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <Image src={roGymLogo} alt="ROGYM" fit="contain" className="w-11 h-11" containerClassName="w-11 h-11 shrink-0" />
-          <span className="font-['Anton'] text-2xl tracking-wider text-fg-primary">ROGYM</span>
+          <Text className="font-['Anton'] text-2xl tracking-wider text-fg-primary">ROGYM</Text>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="rogym-text-link rogym-text-link--nav text-sm font-medium"
-            >
-              {l.label}
-            </Link>
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                className="rogym-text-link rogym-text-link--nav text-sm font-medium"
+              >
+                {l.label}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="hidden md:flex items-center gap-3">
+        <Flex align="center" gap={3} className="hidden md:flex">
           <ThemeToggle />
           <LanguageSwitcher />
           <ButtonLink to="/login" variant="primary" size="nav">
@@ -65,7 +71,7 @@ export default function HomeNavbar() {
           <ButtonLink to="/member/register" variant="outline-white" size="nav">
             {tHome('nav.register')}
           </ButtonLink>
-        </div>
+        </Flex>
 
         <Button
           variant="icon"
@@ -75,10 +81,14 @@ export default function HomeNavbar() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </Button>
-      </div>
+      </Container>
 
       {open && (
-        <div className="md:hidden px-10 pb-6 flex flex-col gap-1 border-b border-line-subtle bg-surface-glass backdrop-blur-xl">
+        <Flex
+          direction="column"
+          gap={1}
+          className="md:hidden px-10 pb-6 border-b border-line-subtle bg-surface-glass backdrop-blur-xl"
+        >
           {navLinks.map((l) => (
             <Link
               key={l.to}
@@ -89,7 +99,7 @@ export default function HomeNavbar() {
               {l.label}
             </Link>
           ))}
-          <div className="flex items-center gap-3 mt-2">
+          <Flex align="center" gap={3} className="mt-2">
             <ThemeToggle />
             <LanguageSwitcher />
             <ButtonLink to="/login" variant="primary" size="nav" className="flex-1">
@@ -98,8 +108,8 @@ export default function HomeNavbar() {
             <ButtonLink to="/member/register" variant="outline-white" size="nav" className="flex-1">
               {tHome('nav.register')}
             </ButtonLink>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
       )}
     </nav>
   )

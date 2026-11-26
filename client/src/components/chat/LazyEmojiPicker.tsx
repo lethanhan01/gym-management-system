@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import type { EmojiClickData, Theme } from 'emoji-picker-react'
 import { Loader2 } from 'lucide-react'
+import { Box } from '@/components/ui/layout'
 
 // Dynamic import bên trong sub-component để giải phóng ChatInput khỏi runtime bundle của emoji-picker-react
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
@@ -25,7 +26,7 @@ export function LazyEmojiPicker({ onEmojiClick }: Readonly<LazyEmojiPickerProps>
         </output>
       }
     >
-      <div className="w-72 max-w-80">
+      <Box className="w-72 max-w-80">
         <EmojiPicker
           theme={'dark' as unknown as Theme}
           onEmojiClick={onEmojiClick}
@@ -34,7 +35,7 @@ export function LazyEmojiPicker({ onEmojiClick }: Readonly<LazyEmojiPickerProps>
           height={340}
           width="100%"
         />
-      </div>
+      </Box>
     </Suspense>
   )
 }

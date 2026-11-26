@@ -2,6 +2,8 @@ import { Dumbbell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Exercise } from '@/types/workout'
 import { Image } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export interface ExercisePickerPreviewProps {
   selectedExercise: Exercise
@@ -13,9 +15,17 @@ export function ExercisePickerPreview({
   const { t } = useTranslation(['trainer', 'member', 'common'])
 
   return (
-    <div className="flex items-center gap-3.5 rounded-xl border border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.04] p-3 text-xs">
+    <Flex
+      as="article"
+      align="center"
+      className="gap-3.5 rounded-xl border border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.04] p-3 text-xs"
+    >
       {selectedExercise.gifUrl || selectedExercise.imageUrl ? (
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-card p-1 flex items-center justify-center border border-white/10">
+        <Flex
+          align="center"
+          justify="center"
+          className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-card p-1 border border-white/10"
+        >
           <Image
             src={selectedExercise.gifUrl || selectedExercise.imageUrl}
             alt={selectedExercise.name}
@@ -25,20 +35,24 @@ export function ExercisePickerPreview({
             containerClassName="h-full w-full"
             fallbackIcon={<Dumbbell size={24} className="text-fg-subtle" />}
           />
-        </div>
+        </Flex>
       ) : (
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10">
+        <Flex
+          align="center"
+          justify="center"
+          className="h-16 w-16 shrink-0 rounded-lg bg-white/5 border border-white/10"
+        >
           <Dumbbell size={24} className="text-fg-subtle" aria-hidden="true" />
-        </div>
+        </Flex>
       )}
 
-      <div className="min-w-0 flex-1 space-y-1">
-        <div className="flex items-center justify-between gap-2">
+      <Box className="min-w-0 flex-1 space-y-1">
+        <Flex align="center" justify="between" gap={2}>
           <p className="font-bold text-white truncate">{selectedExercise.name}</p>
-          <span className="shrink-0 rounded-md bg-[var(--rogym-teal)]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--rogym-teal)]">
+          <Text className="shrink-0 rounded-md bg-[var(--rogym-teal)]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--rogym-teal)]">
             {t('plans.builder.exerciseModal.selected', { defaultValue: 'Đã chọn' })}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         <p className="text-[11px] text-fg-subtle">
           {selectedExercise.targetMuscle?.name ?? '—'} ·{' '}
           {selectedExercise.bodyPart?.name ?? '—'} ·{' '}
@@ -50,7 +64,7 @@ export function ExercisePickerPreview({
             {selectedExercise.description}
           </p>
         )}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   )
 }

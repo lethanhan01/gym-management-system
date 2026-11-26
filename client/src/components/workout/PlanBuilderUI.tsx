@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
 import { FormField, Input, NumberInput } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 
 export type ExerciseTargetValues = {
   sets: number
@@ -77,8 +78,8 @@ export function ExerciseTargetFields({
   )
 
   return (
-    <div className={cn(restOutsideGrid && 'space-y-3')}>
-      <div className={gridClassName}>
+    <Box className={cn(restOutsideGrid && 'space-y-3')}>
+      <Box className={gridClassName}>
         <NumberField
           label={t('workout.planBuilder.fieldSets')}
           min={1}
@@ -116,8 +117,8 @@ export function ExerciseTargetFields({
           />
         </FormField>
         {!restOutsideGrid && restField}
-      </div>
+      </Box>
       {restOutsideGrid && restField}
-    </div>
+    </Box>
   )
 }

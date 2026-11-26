@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import type { ChatMessage, ConversationSummary } from '@/types/chat'
 import { Button } from '@/components/ui/actions'
 import { EmptyState } from '@/components/ui/feedback'
+import { Box, Flex } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 import { ChatImageModal } from './ChatImageModal'
@@ -47,8 +48,8 @@ export function ChatWindow({
 }: Readonly<ChatWindowProps>) {
   const { t, i18n } = useTranslation('chat')
   const isJa = i18n.language.startsWith('ja')
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
-  const bottomAnchorRef = useRef<HTMLDivElement | null>(null)
+  const scrollContainerRef = useRef<HTMLElement | null>(null)
+  const bottomAnchorRef = useRef<HTMLElement | null>(null)
 
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const [deletingMessageId, setDeletingMessageId] = useState<string | null>(null)
@@ -122,7 +123,7 @@ export function ChatWindow({
 
   if (!conversation) {
     return (
-      <div className={cn('flex h-full w-full items-center justify-center p-6', className)}>
+      <Flex as="section" align="center" justify="center" className={cn('h-full w-full p-6', className)}>
         <EmptyState
           icon={<MessageSquare size={36} />}
           title={t('selectStudent', 'Chọn cuộc trò chuyện để bắt đầu')}
@@ -132,27 +133,33 @@ export function ChatWindow({
           )}
           size="lg"
         />
-      </div>
+      </Flex>
     )
   }
 
   const isArchived = conversation.status === 'archived'
 
   return (
-    <div className={cn('relative flex h-full flex-col overflow-hidden bg-black/20', className)}>
+    <Flex as="section" direction="column" className={cn('relative h-full overflow-hidden bg-black/20', className)}>
       {isArchived && (
-        <div className="flex items-center justify-center gap-2 border-b border-status-warning-border bg-status-warning-bg py-2.5 px-4 text-xs font-medium text-status-warning-fg">
+        <Flex
+          as="aside"
+          align="center"
+          justify="center"
+          gap={2}
+          className="border-b border-status-warning-border bg-status-warning-bg py-2.5 px-4 text-xs font-medium text-status-warning-fg"
+        >
           <Lock size={14} className="shrink-0" />
-          <span>{t('archivedNotice', 'Cuộc trò chuyện đã lưu trữ (chế độ chỉ đọc).')}</span>
-        </div>
+          <p>{t('archivedNotice', 'Cuộc trò chuyện đã lưu trữ (chế độ chỉ đọc).')}</p>
+        </Flex>
       )}
 
-      <div
+      <Box
         ref={scrollContainerRef}
         className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth"
       >
         {hasMore && (
-          <div className="flex justify-center pt-1 pb-2">
+          <Flex justify="center" className="pt-1 pb-2">
             <Button
               variant="outline-white"
               size="xs"
@@ -163,30 +170,33 @@ export function ChatWindow({
             >
               {t('loadMore', 'Tải thêm tin nhắn cũ')}
             </Button>
-          </div>
+          </Flex>
         )}
 
         {isLoading && messages.length === 0 && <ChatWindowSkeleton />}
 
         {!isLoading && messages.length === 0 && (
-          <div className="flex h-full min-h-64 items-center justify-center">
+          <Flex align="center" justify="center" className="h-full min-h-64">
             <EmptyState
               icon={<Sparkles size={28} />}
               title={t('noMessages', 'Chưa có tin nhắn nào')}
               description={t('noMessagesDesc', 'Hãy gửi lời chào đầu tiên để bắt đầu trao đổi!')}
               size="sm"
             />
-          </div>
+          </Flex>
         )}
 
         {groupedMessages.map((group) => (
-          <div key={group.dateKey} className="space-y-3">
+          <section key={group.dateKey} className="space-y-3">
             {group.dateKey !== 'unknown' && (
-              <div className="flex items-center justify-center my-4">
-                <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-fg-secondary shadow-xs">
+              <Flex align="center" justify="center" className="my-4">
+                <time
+                  dateTime={group.dateKey}
+                  className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-fg-secondary shadow-xs"
+                >
                   {formatDateSeparator(group.dateKey)}
-                </span>
-              </div>
+                </time>
+              </Flex>
             )}
 
             {group.messages.map((msg) => (
@@ -200,13 +210,13 @@ export function ChatWindow({
                 onRetryMessage={onRetryMessage}
               />
             ))}
-          </div>
+          </section>
         ))}
 
         <ChatTypingIndicator activeTypers={activeTypers} />
 
-        <div ref={bottomAnchorRef} />
-      </div>
+        <Box ref={bottomAnchorRef} />
+      </Box>
 
       <ChatImageModal
         open={Boolean(selectedImage)}
@@ -228,6 +238,6 @@ export function ChatWindow({
         variant="danger"
         loading={isDeleting}
       />
-    </div>
+    </Flex>
   )
 }

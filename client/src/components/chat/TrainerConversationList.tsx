@@ -6,6 +6,8 @@ import type { ConversationSummary } from '@/types/chat'
 import { Button } from '@/components/ui/actions'
 import { Avatar } from '@/components/ui/data-display'
 import { EmptyState, Skeleton } from '@/components/ui/feedback'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export interface TrainerConversationListProps {
   isLoadingConversations: boolean
@@ -25,23 +27,23 @@ export function TrainerConversationList({
 
   if (isLoadingConversations && conversations.length === 0) {
     return (
-      <div className="space-y-2 p-2">
+      <Box className="space-y-2 p-2">
         {SKELETON_KEYS.map((key) => (
-          <div key={key} className="flex items-center gap-3 p-2">
+          <Flex key={key} align="center" gap={3} className="p-2">
             <Skeleton className="h-10 w-10 rounded-full" />
-            <div className="space-y-1.5 flex-1">
+            <Box className="space-y-1.5 flex-1">
               <Skeleton className="h-3.5 w-28" />
               <Skeleton className="h-3 w-40" />
-            </div>
-          </div>
+            </Box>
+          </Flex>
         ))}
-      </div>
+      </Box>
     )
   }
 
   if (conversations.length === 0) {
     return (
-      <div className="flex h-full items-center justify-center p-4">
+      <Flex align="center" justify="center" className="h-full p-4">
         <EmptyState
           icon={<Users size={32} />}
           title={t('noConversations', 'Chưa có cuộc trò chuyện nào')}
@@ -51,7 +53,7 @@ export function TrainerConversationList({
           )}
           size="sm"
         />
-      </div>
+      </Flex>
     )
   }
 
@@ -86,28 +88,31 @@ export function TrainerConversationList({
               name={conv.participant?.fullName || t('student', 'Học viên')}
               size="md"
             />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-sm font-medium text-white truncate">
+            <Box className="min-w-0 flex-1">
+              <Flex align="center" justify="between" gap={1}>
+                <Text className="text-sm font-medium text-white truncate">
                   {conv.participant?.fullName || t('student', 'Học viên')}
-                </span>
+                </Text>
                 {timeAgo && (
-                  <span className="text-[10px] text-fg-subtle shrink-0">
+                  <time
+                    dateTime={conv.lastMessageAt ?? undefined}
+                    className="text-[10px] text-fg-subtle shrink-0"
+                  >
                     {timeAgo}
-                  </span>
+                  </time>
                 )}
-              </div>
-              <div className="flex items-center justify-between gap-2 mt-0.5">
+              </Flex>
+              <Flex align="center" justify="between" gap={2} className="mt-0.5">
                 <p className="text-xs text-fg-secondary truncate max-w-48">
                   {conv.lastMessageContent || t('noMessagesYet', 'Chưa có tin nhắn')}
                 </p>
                 {conv.unreadCount > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-error-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0">
+                  <Text className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-error-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0">
                     {conv.unreadCount}
-                  </span>
+                  </Text>
                 )}
-              </div>
-            </div>
+              </Flex>
+            </Box>
           </Button>
         )
       })}

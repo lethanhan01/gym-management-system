@@ -2,6 +2,7 @@ import { Check, Dumbbell } from 'lucide-react'
 import type { Exercise } from '@/types/workout'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 
 export interface ExercisePickerItemProps {
@@ -29,7 +30,11 @@ export function ExercisePickerItem({
           : 'border border-transparent text-white/90 hover:border-white/10 hover:bg-white/[0.05]'
       )}
     >
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
+      <Flex
+        align="center"
+        justify="center"
+        className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40"
+      >
         {mediaSrc ? (
           <Image
             src={mediaSrc}
@@ -43,9 +48,9 @@ export function ExercisePickerItem({
         ) : (
           <Dumbbell size={18} className="text-fg-subtle" aria-hidden="true" />
         )}
-      </div>
+      </Flex>
 
-      <div className="min-w-0 flex-1">
+      <Box className="min-w-0 flex-1">
         <p
           className={cn(
             'truncate text-xs font-semibold capitalize',
@@ -55,15 +60,15 @@ export function ExercisePickerItem({
           {item.name}
         </p>
         <p className="mt-0.5 truncate text-[11px] text-fg-subtle">
-          <span>{item.targetMuscle?.name ?? item.bodyPart?.name ?? '—'}</span>
-          {item.equipment?.name && <span> · {item.equipment.name}</span>}
+          {item.targetMuscle?.name ?? item.bodyPart?.name ?? '—'}
+          {item.equipment?.name ? ` · ${item.equipment.name}` : null}
         </p>
-      </div>
+      </Box>
 
       {isSelected && (
-        <div className="flex shrink-0 items-center gap-1 text-[var(--rogym-teal)]">
+        <Flex align="center" gap={1} className="shrink-0 text-[var(--rogym-teal)]">
           <Check size={16} aria-hidden="true" />
-        </div>
+        </Flex>
       )}
     </Button>
   )
