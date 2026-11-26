@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 import type { UsersOverviewTab } from './useUsersOverview'
 
 interface UsersOverviewFiltersProps {
@@ -34,7 +35,7 @@ export function UsersOverviewFilters({
       }
       filters={
         tab === 'members' ? (
-          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <Flex direction="column" align="stretch" gap={3} className="sm:flex-row sm:items-center">
             <Select
               id="users-overview-member-status"
               className="w-full sm:w-45"
@@ -63,7 +64,7 @@ export function UsersOverviewFilters({
                 { value: 'expired', label: t('usersOverview.packageStatus.expired') },
               ]}
             />
-          </div>
+          </Flex>
         ) : (
           <Select
             id="users-overview-staff-position"

@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { RevenueDayGrid } from './revenue/RevenueDayGrid'
 import { RevenueFiltersBar } from './revenue/RevenueFiltersBar'
 import { RevenueKpiRow } from './revenue/RevenueKpiRow'
@@ -22,15 +23,15 @@ export default function RevenuePage() {
     }
     if (!report.loadedDisplay) return null
     return (
-      <div className="rogym-card rogym-card--compact p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <section className="rogym-card rogym-card--compact p-6 space-y-4">
+        <header className="flex flex-wrap items-start justify-between gap-3">
           <h2 className="text-base font-bold text-fg-primary">
             {t('reports.revenue.chartTitle')}
           </h2>
           {report.isPartial && (
-            <div className="flex items-center gap-1.5 rounded-xl bg-status-warning-bg border border-status-warning-border px-3 py-1.5">
+            <aside className="flex items-center gap-1.5 rounded-xl bg-status-warning-bg border border-status-warning-border px-3 py-1.5">
               <Info size={13} className="text-status-warning-fg shrink-0" />
-              <span className="text-xs text-status-warning-fg">
+              <Text className="text-xs text-status-warning-fg">
                 {t('reports.revenue.partialNote', {
                   from: new Date(report.loadedDisplay.from + 'T00:00:00').toLocaleDateString(
                     'vi-VN',
@@ -42,10 +43,10 @@ export default function RevenuePage() {
                     year: 'numeric',
                   }),
                 })}
-              </span>
-            </div>
+              </Text>
+            </aside>
           )}
-        </div>
+        </header>
         <RevenueDayGrid
           data={report.data}
           displayFrom={report.loadedDisplay.from}
@@ -53,7 +54,7 @@ export default function RevenuePage() {
           mode={report.mode}
           todayStr={report.todayStr}
         />
-      </div>
+      </section>
     )
   }
 

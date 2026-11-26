@@ -5,6 +5,8 @@ import { formatVnd } from '@/utils/currency'
 import type { Package } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 function getPackageStatusLabel(pkg: Package, t: TFunction<'owner'>): string {
   if (pkg.deletedAt) return t('packages.deleted')
@@ -50,30 +52,30 @@ export function PackagesTable({
       key: 'code',
       header: t('packages.table.code'),
       render: (pkg) => (
-        <span className="font-mono text-xs text-content-muted">{pkg.packageCode}</span>
+        <code className="font-mono text-xs text-content-muted">{pkg.packageCode}</code>
       ),
     },
     {
       key: 'name',
       header: t('packages.table.name'),
-      render: (pkg) => <span className="font-semibold text-content-primary">{pkg.name}</span>,
+      render: (pkg) => <strong className="font-semibold text-content-primary">{pkg.name}</strong>,
     },
     {
       key: 'duration',
       header: t('packages.table.duration'),
       render: (pkg) => (
-        <span className="text-content-secondary">
+        <Text className="text-content-secondary">
           {t('packages.daysCount', { days: pkg.durationDays })}
-        </span>
+        </Text>
       ),
     },
     {
       key: 'price',
       header: t('packages.table.price'),
       render: (pkg) => (
-        <span className="font-semibold text-brand-secondary">
+        <strong className="font-semibold text-brand-secondary">
           {formatVnd(Number(pkg.price))}
-        </span>
+        </strong>
       ),
     },
     {
@@ -91,9 +93,9 @@ export function PackagesTable({
       header: t('packages.table.actions'),
       align: 'right',
       render: (pkg) => (
-        <div className="flex items-center justify-end gap-2">
+        <Flex align="center" justify="end" gap={2}>
           {pkg.deletedAt ? (
-            <span className="text-xs text-content-muted">{t('packages.noActions')}</span>
+            <Text className="text-xs text-content-muted">{t('packages.noActions')}</Text>
           ) : (
             <>
               <Button
@@ -118,7 +120,7 @@ export function PackagesTable({
               </Button>
             </>
           )}
-        </div>
+        </Flex>
       ),
     },
   ]

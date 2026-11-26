@@ -8,7 +8,8 @@ import type { Feedback } from '@/types/feedback'
 import { ButtonLink } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Alert } from '@/components/ui/feedback'
-import { PageEmptyState } from '@/components/ui/layout'
+import { Box, Flex, PageEmptyState } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export const EquipmentAlert = memo(function EquipmentAlert({
   equipmentBroken,
@@ -20,15 +21,15 @@ export const EquipmentAlert = memo(function EquipmentAlert({
   const { t } = useTranslation('owner')
   return (
     <Alert tone="danger">
-      <div className="flex-1 text-sm">
-        <span className="font-semibold">{t('dashboard.equipmentAlert')}: </span>
+      <p className="flex-1 text-sm">
+        <strong className="font-semibold">{t('dashboard.equipmentAlert')}: </strong>
         {equipmentBroken > 0 && (
-          <span>{t('dashboard.brokenCount', { count: equipmentBroken })} </span>
+          <Text>{t('dashboard.brokenCount', { count: equipmentBroken })} </Text>
         )}
         {equipmentRepairing > 0 && (
-          <span>{t('dashboard.repairingCount', { count: equipmentRepairing })}</span>
+          <Text>{t('dashboard.repairingCount', { count: equipmentRepairing })}</Text>
         )}
-      </div>
+      </p>
     </Alert>
   )
 })
@@ -43,44 +44,52 @@ export const MemberPackageSummary = memo(function MemberPackageSummary({
   const { t } = useTranslation('owner')
   return (
     <section className="rogym-card rogym-card--compact p-6">
-      <div className="mb-5 flex items-center justify-between">
+      <header className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold text-content-primary">
           {t('dashboard.membersAndPackages')}
         </h2>
         <Link className="text-sm font-medium text-brand-secondary hover:underline" to="/owner/staff">
           {t('dashboard.viewDetail')}
         </Link>
-      </div>
-      <div className="space-y-3">
-        <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+      </header>
+      <ul className="space-y-3">
+        <li className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
+          <Flex align="center" gap={3}>
+            <Flex
+              align="center"
+              justify="center"
+              className="h-9 w-9 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+            >
               <Users size={18} />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-content-primary">
+            </Flex>
+            <Box>
+              <p className="text-sm font-semibold text-content-primary">
                 {t('dashboard.totalMembers')}
-              </div>
-              <div className="text-xs text-content-muted">{t('dashboard.systemWide')}</div>
-            </div>
-          </div>
-          <div className="text-xl font-bold text-content-primary">{memberTotal}</div>
-        </div>
-        <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+              </p>
+              <p className="text-xs text-content-muted">{t('dashboard.systemWide')}</p>
+            </Box>
+          </Flex>
+          <strong className="text-xl font-bold text-content-primary">{memberTotal}</strong>
+        </li>
+        <li className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-4">
+          <Flex align="center" gap={3}>
+            <Flex
+              align="center"
+              justify="center"
+              className="h-9 w-9 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+            >
               <Package size={18} />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-content-primary">
+            </Flex>
+            <Box>
+              <p className="text-sm font-semibold text-content-primary">
                 {t('dashboard.activePackages')}
-              </div>
-              <div className="text-xs text-content-muted">{t('dashboard.activeStatus')}</div>
-            </div>
-          </div>
-          <div className="text-xl font-bold text-content-primary">{totalPackages}</div>
-        </div>
-      </div>
+              </p>
+              <p className="text-xs text-content-muted">{t('dashboard.activeStatus')}</p>
+            </Box>
+          </Flex>
+          <strong className="text-xl font-bold text-content-primary">{totalPackages}</strong>
+        </li>
+      </ul>
     </section>
   )
 })
@@ -100,19 +109,20 @@ const OpenFeedbackItem = memo(function OpenFeedbackItem({ feedback }: { feedback
   }
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-surface-subtle p-3">
-      <div className="flex items-start justify-between gap-3">
-        <div className="line-clamp-2 flex-1 text-sm font-medium text-content-primary">
+    <li className="rounded-xl border border-border-subtle bg-surface-subtle p-3">
+      <Flex align="start" justify="between" gap={3}>
+        <p className="line-clamp-2 flex-1 text-sm font-medium text-content-primary">
           {feedback.content}
-        </div>
+        </p>
         <Badge tone={FEEDBACK_SEVERITY_TONE[feedback.severity] ?? 'neutral'} size="xs">
           {severityLabel[feedback.severity]}
         </Badge>
-      </div>
-      <div className="mt-1 text-xs text-content-muted">
-        {formatDate(feedback.createdAt)} · {feedbackTypeLabel[feedback.feedbackType]}
-      </div>
-    </div>
+      </Flex>
+      <p className="mt-1 text-xs text-content-muted">
+        <time dateTime={feedback.createdAt}>{formatDate(feedback.createdAt)}</time> ·{' '}
+        {feedbackTypeLabel[feedback.feedbackType]}
+      </p>
+    </li>
   )
 })
 
@@ -124,7 +134,7 @@ export const OpenFeedbackSection = memo(function OpenFeedbackSection({
   const { t } = useTranslation('owner')
   return (
     <section className="rogym-card rogym-card--compact p-6">
-      <div className="mb-5 flex items-center justify-between">
+      <header className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold text-content-primary">{t('dashboard.pendingFeedback')}</h2>
         <Link
           className="text-sm font-medium text-brand-secondary hover:underline"
@@ -132,15 +142,15 @@ export const OpenFeedbackSection = memo(function OpenFeedbackSection({
         >
           {t('dashboard.allFeedback')}
         </Link>
-      </div>
+      </header>
       {openFeedbacks.length === 0 ? (
         <PageEmptyState title={t('dashboard.noNewFeedback')} />
       ) : (
-        <div className="space-y-2">
+        <ul className="space-y-2">
           {openFeedbacks.map((fb) => (
             <OpenFeedbackItem key={fb.feedbackId} feedback={fb} />
           ))}
-        </div>
+        </ul>
       )}
     </section>
   )
@@ -163,9 +173,9 @@ const QuickLink = memo(function QuickLink({
       className="justify-between py-4"
       to={to}
     >
-      <span className="flex items-center gap-2 whitespace-nowrap">
+      <Text className="flex items-center gap-2 whitespace-nowrap">
         {icon} {label}
-      </span>
+      </Text>
     </ButtonLink>
   )
 })

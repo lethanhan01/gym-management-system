@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import { formatVnd } from '@/utils/currency'
 import type { RevenueBreakdown } from '@/types/report'
@@ -20,21 +22,21 @@ function renderWeekCellAmount(
   emptyLabel: string
 ) {
   if (isFuture) {
-    return <span className="text-[10px] text-fg-dim">—</span>
+    return <Text className="text-[10px] text-fg-dim">—</Text>
   }
   if (hasRevenue) {
     return (
-      <span className="text-xs font-semibold text-action-primary leading-tight text-center">
+      <Text className="text-xs font-semibold text-action-primary leading-tight text-center">
         {formatVndShort(amount)}
-      </span>
+      </Text>
     )
   }
-  return <span className="text-[10px] text-fg-dim">{emptyLabel}</span>
+  return <Text className="text-[10px] text-fg-dim">{emptyLabel}</Text>
 }
 
 function GridTooltip({ date, amount }: Readonly<{ date: string; amount: number }>) {
   return (
-    <div className="pointer-events-none absolute right-2 top-2 z-50 rounded-xl border border-line-accent-subtle bg-surface-elevated px-3 py-2 text-sm shadow-xl">
+    <aside className="pointer-events-none absolute right-2 top-2 z-50 rounded-xl border border-line-accent-subtle bg-surface-elevated px-3 py-2 text-sm shadow-xl">
       <p className="text-xs text-fg-dim">
         {new Date(date + 'T00:00:00').toLocaleDateString('vi-VN', {
           day: 'numeric',
@@ -43,7 +45,7 @@ function GridTooltip({ date, amount }: Readonly<{ date: string; amount: number }
         })}
       </p>
       <p className="font-bold text-action-primary">{formatVnd(amount)}</p>
-    </div>
+    </aside>
   )
 }
 
@@ -79,16 +81,16 @@ export function RevenueDayGrid({
   if (mode === 'week') {
     const days = weeks[0] ?? []
     return (
-      <div className="relative" onMouseLeave={() => setTip(null)}>
-        <div className="overflow-x-auto -mx-1 px-1">
-          <div className="grid grid-cols-7 gap-2 min-w-80">
+      <Box className="relative" onMouseLeave={() => setTip(null)}>
+        <Box className="overflow-x-auto -mx-1 px-1">
+          <Box className="grid grid-cols-7 gap-2 min-w-80">
             {days.map((date, di) => {
               const isFuture = date ? date > todayStr : false
               const amount = date ? (amountMap.get(date) ?? 0) : 0
               const d = date ? new Date(date + 'T00:00:00') : null
               const hasRevenue = !isFuture && amount > 0
               return (
-                <div
+                <Box
                   key={date ? `rev-day-${date}` : `empty-day-${di}`}
                   className={cn(
                     'rounded-xl border border-line-subtle flex flex-col items-center justify-center gap-1 min-h-20 px-1 py-3 transition-colors',
@@ -98,10 +100,10 @@ export function RevenueDayGrid({
                 >
                   {date && (
                     <>
-                      <span className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</span>
-                      <span className="text-sm font-bold text-fg-primary">
+                      <Text className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</Text>
+                      <Text className="text-sm font-bold text-fg-primary">
                         {d!.getDate()}/{d!.getMonth() + 1}
-                      </span>
+                      </Text>
                       {renderWeekCellAmount(
                         isFuture,
                         hasRevenue,
@@ -110,13 +112,13 @@ export function RevenueDayGrid({
                       )}
                     </>
                   )}
-                </div>
+                </Box>
               )
             })}
-          </div>
-        </div>
+          </Box>
+        </Box>
         {tip && <GridTooltip {...tip} />}
-      </div>
+      </Box>
     )
   }
 
@@ -129,17 +131,17 @@ export function RevenueDayGrid({
   let prevMonth = -1
 
   return (
-    <div className="relative" onMouseLeave={() => setTip(null)}>
-      <div className="overflow-x-auto -mx-1 px-1">
-        <div className={`grid grid-cols-7 ${gap} mb-1 min-w-80`}>
+    <Box className="relative" onMouseLeave={() => setTip(null)}>
+      <Box className="overflow-x-auto -mx-1 px-1">
+        <Box className={`grid grid-cols-7 ${gap} mb-1 min-w-80`}>
           {DOW_HEADERS.map((h) => (
-            <div key={h} className="text-center text-[10px] font-semibold text-fg-dim py-1">
+            <Box key={h} className="text-center text-[10px] font-semibold text-fg-dim py-1">
               {h}
-            </div>
+            </Box>
           ))}
-        </div>
+        </Box>
 
-        <div className="space-y-1 min-w-80">
+        <Box className="space-y-1 min-w-80">
           {weeks.map((week, wi) => {
             const firstReal = week.find((d) => d !== null)
             const firstRealMonth = firstReal ? new Date(firstReal + 'T00:00:00').getMonth() : -1
@@ -147,7 +149,7 @@ export function RevenueDayGrid({
             if (showMonthLabel) prevMonth = firstRealMonth
 
             return (
-              <div key={firstReal ? `rev-week-${firstReal}` : `week-${wi}`}>
+              <Box key={firstReal ? `rev-week-${firstReal}` : `week-${wi}`}>
                 {showMonthLabel && firstReal && (
                   <p className="text-[10px] font-semibold text-fg-dim pt-2 pb-0.5 pl-0.5">
                     {t('reports.revenue.monthLabel', {
@@ -155,14 +157,14 @@ export function RevenueDayGrid({
                     })}
                   </p>
                 )}
-                <div className={`grid grid-cols-7 ${gap}`}>
+                <Box className={`grid grid-cols-7 ${gap}`}>
                   {week.map((date, di) => {
                     const isFuture = date ? date > todayStr : false
                     const amount = date ? (amountMap.get(date) ?? 0) : 0
                     const d = date ? new Date(date + 'T00:00:00') : null
                     const hasRevenue = !isFuture && amount > 0
                     return (
-                      <div
+                      <Box
                         key={date ? `rev-cell-${date}` : `empty-cell-${wi}-${di}`}
                         className={cn(
                           'rounded-lg flex flex-col items-center justify-center gap-0.5 px-1',
@@ -175,41 +177,45 @@ export function RevenueDayGrid({
                       >
                         {date && (
                           <>
-                            <span
+                            <Text
                               className={`${dateSize} font-medium leading-tight ${
                                 isFuture ? 'text-fg-dim opacity-40' : 'text-fg-dim'
                               }`}
                             >
                               {d!.getDate()}
-                            </span>
+                            </Text>
                             {hasRevenue && (
-                              <span
+                              <Text
                                 className={`${amtSize} font-semibold text-fg-primary leading-tight text-center`}
                               >
                                 {formatVndShort(amount)}
-                              </span>
+                              </Text>
                             )}
                           </>
                         )}
-                      </div>
+                      </Box>
                     )
                   })}
-                </div>
-              </div>
+                </Box>
+              </Box>
             )
           })}
-        </div>
-      </div>
+        </Box>
+      </Box>
 
-      <div className="flex items-center gap-1.5 mt-4">
-        <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.less')}</span>
+      <Flex align="center" className="gap-1.5 mt-4">
+        <Text className="text-[10px] text-fg-dim">{t('reports.revenue.legend.less')}</Text>
         {LEGEND_SWATCH_CLASSES.map((swatchClass) => (
-          <div key={swatchClass} className={cn('w-3 h-3 rounded-[3px]', swatchClass)} />
+          <Box
+            key={swatchClass}
+            aria-hidden="true"
+            className={cn('w-3 h-3 rounded-[3px]', swatchClass)}
+          />
         ))}
-        <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.more')}</span>
-      </div>
+        <Text className="text-[10px] text-fg-dim">{t('reports.revenue.legend.more')}</Text>
+      </Flex>
 
       {tip && <GridTooltip {...tip} />}
-    </div>
+    </Box>
   )
 }

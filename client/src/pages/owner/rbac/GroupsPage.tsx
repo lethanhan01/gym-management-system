@@ -33,7 +33,7 @@ export default function GroupsPage() {
     }
     return (
       <>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rbac.groups.map((group) => (
             <GroupCard
               key={group.groupId}
@@ -47,7 +47,7 @@ export default function GroupsPage() {
               }}
             />
           ))}
-        </div>
+        </section>
 
         <Pagination page={rbac.page} totalPages={rbac.totalPages} onPageChange={rbac.setPage} />
       </>
@@ -69,15 +69,21 @@ export default function GroupsPage() {
       />
 
       {rbac.deleteError && (
-        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {rbac.deleteError}
-        </div>
+        </p>
       )}
 
       {rbac.permissionsError && (
-        <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {rbac.permissionsError}
-        </div>
+        </p>
       )}
 
       {renderContent()}

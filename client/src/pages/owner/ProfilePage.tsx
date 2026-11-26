@@ -9,7 +9,7 @@ import type { OwnerProfile } from '@/types/owner'
 import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/actions'
 import { Form } from '@/components/ui/forms'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 import { OwnerProfileInfoCard } from './profile/OwnerProfileInfoCard'
@@ -98,32 +98,42 @@ export default function OwnerProfilePage() {
         description={t('profile.subtitle')}
       />
 
-      <div className="grid gap-5 xl:grid-cols-2">
+      <Grid gap={5} xlCols={2}>
         <OwnerProfileInfoCard
           profile={profile}
           onSaveLocalProfile={handleSaveLocalProfile}
           onLogout={handleLogout}
         />
 
-        <div className="flex flex-col gap-6">
+        <Flex direction="column" gap={6}>
           <ProfileAppearanceCard />
-          <div className="rogym-card rogym-card--compact flex flex-col p-6">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+          <section className="rogym-card rogym-card--compact flex flex-col p-6">
+            <header className="mb-5 flex items-center gap-3">
+              <Flex
+                align="center"
+                justify="center"
+                className="h-12 w-12 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+              >
                 <KeyRound size={22} />
-              </div>
+              </Flex>
               <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
-            </div>
+            </header>
 
             {pwError && (
-              <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+              <p
+                role="alert"
+                className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+              >
                 {pwError}
-              </div>
+              </p>
             )}
             {pwSuccess && (
-              <div className="mb-4 rounded-xl border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-fg">
+              <p
+                role="status"
+                className="mb-4 rounded-xl border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-fg"
+              >
                 {t('profile.changePasswordSuccess')}
-              </div>
+              </p>
             )}
 
             <Form
@@ -132,7 +142,7 @@ export default function OwnerProfilePage() {
               }}
               className="flex flex-1 flex-col"
             >
-              <div className="space-y-4">
+              <Box className="space-y-4">
                 <ProfilePasswordField
                   label={t('profile.currentPassword')}
                   value={currentPw}
@@ -148,16 +158,16 @@ export default function OwnerProfilePage() {
                   value={confirmPw}
                   onChange={setConfirmPw}
                 />
-              </div>
-              <div className="mt-auto pt-4">
+              </Box>
+              <Box className="mt-auto pt-4">
                 <Button type="submit" variant="primary" className="w-full" loading={pwSaving}>
                   {t('profile.changePasswordBtn')}
                 </Button>
-              </div>
+              </Box>
             </Form>
-          </div>
-        </div>
-      </div>
+          </section>
+        </Flex>
+      </Grid>
     </Page>
   )
 }

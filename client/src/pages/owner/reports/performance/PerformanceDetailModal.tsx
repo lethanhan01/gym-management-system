@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
-import { PageSkeleton } from '@/components/ui/layout'
+import { Box, PageSkeleton } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { formatTime } from '@/utils/date'
 import type { EmployeePerformanceDetail } from '@/types/report'
 import { minutesToHours } from './performance-helpers'
@@ -44,7 +45,7 @@ export function PerformanceDetailModal({
       ) : error ? (
         <p className="text-sm text-status-danger-fg">{error}</p>
       ) : detailData ? (
-        <div className="space-y-6">
+        <Box className="space-y-6">
           <section>
             <h3 className="mb-3 text-sm font-semibold text-fg-primary">
               {t('reports.performance.attendanceSectionTitle')}
@@ -52,7 +53,7 @@ export function PerformanceDetailModal({
             {detailData.attendanceLogs.length === 0 ? (
               <p className="text-xs text-fg-dim">{t('reports.performance.noAttendance')}</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-line-subtle">
+              <Box className="overflow-x-auto rounded-xl border border-line-subtle">
                 <Table variant="compact" className="w-full text-xs">
                   <TableHeader>
                     <TableRow className="border-b border-line-subtle text-left text-fg-dim">
@@ -81,21 +82,21 @@ export function PerformanceDetailModal({
                           {log.checkOut ? (
                             formatTime(log.checkOut)
                           ) : (
-                            <span className="text-fg-dim">—</span>
+                            <Text className="text-fg-dim">—</Text>
                           )}
                         </TableCell>
                         <TableCell className="px-4 py-2.5 text-right text-fg-primary">
                           {log.durationMinutes != null ? (
                             minutesToHours(log.durationMinutes)
                           ) : (
-                            <span className="text-fg-dim">—</span>
+                            <Text className="text-fg-dim">—</Text>
                           )}
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
-              </div>
+              </Box>
             )}
           </section>
 
@@ -106,7 +107,7 @@ export function PerformanceDetailModal({
             {detailData.schedules.length === 0 ? (
               <p className="text-xs text-fg-dim">{t('reports.performance.noSchedule')}</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-line-subtle">
+              <Box className="overflow-x-auto rounded-xl border border-line-subtle">
                 <Table variant="compact" className="w-full text-xs">
                   <TableHeader>
                     <TableRow className="border-b border-line-subtle text-left text-fg-dim">
@@ -129,10 +130,10 @@ export function PerformanceDetailModal({
                     ))}
                   </TableBody>
                 </Table>
-              </div>
+              </Box>
             )}
           </section>
-        </div>
+        </Box>
       ) : null}
     </Modal>
   )

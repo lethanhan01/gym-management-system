@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input, Select } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 import { todayInput } from '@/utils/date'
 import { getPerformanceTabLabel, YEARS, type FilterMode } from './performance-helpers'
@@ -53,8 +54,8 @@ export function PerformanceFiltersBar({
   ]
 
   return (
-    <div className="rogym-card rogym-card--compact space-y-4 p-5">
-      <div className="flex gap-1 rounded-xl bg-surface-sunken p-1 w-fit">
+    <section className="rogym-card rogym-card--compact space-y-4 p-5">
+      <Flex gap={1} className="rounded-xl bg-surface-sunken p-1 w-fit">
         {(['month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
           <Button
             key={m}
@@ -72,9 +73,9 @@ export function PerformanceFiltersBar({
             {getPerformanceTabLabel(m, t)}
           </Button>
         ))}
-      </div>
+      </Flex>
 
-      <div className="flex flex-wrap items-end gap-4">
+      <Flex wrap="wrap" align="end" gap={4}>
         {(mode === 'month' || mode === 'quarter') && (
           <>
             <FormField htmlFor="perf-filter-year" label={t('reports.performance.filter.year')}>
@@ -142,7 +143,7 @@ export function PerformanceFiltersBar({
             </Button>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </section>
   )
 }

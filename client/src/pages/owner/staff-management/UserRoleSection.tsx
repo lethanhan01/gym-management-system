@@ -4,6 +4,8 @@ import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import type { StaffProfile } from '@/types/staff'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface UserRoleSectionProps {
   staff: StaffProfile
@@ -42,20 +44,24 @@ export function UserRoleSection({
   return (
     <aside className="space-y-5">
       <Card variant="compact">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-brand-secondary/30 bg-brand-secondary/10">
-          <span className="font-display text-2xl text-brand-secondary">{initials}</span>
-        </div>
+        <Flex
+          align="center"
+          justify="center"
+          className="mb-4 h-14 w-14 rounded-full border border-brand-secondary/30 bg-brand-secondary/10"
+        >
+          <Text className="font-display text-2xl text-brand-secondary">{initials}</Text>
+        </Flex>
         <h3 className="text-lg font-bold text-content-primary">{staff.fullName}</h3>
         <p className="text-sm text-content-secondary">{staff.email}</p>
         {staff.phone && <p className="text-sm text-content-muted">{staff.phone}</p>}
-        <div className="mt-3 flex flex-wrap gap-2">
+        <Flex wrap="wrap" gap={2} className="mt-3">
           <Badge tone={STAFF_POSITION_TONE[staff.position] ?? 'neutral'}>
             {positionLabel[staff.position] ?? staff.position}
           </Badge>
           <Badge tone={USER_STATUS_TONE[staff.status] ?? 'neutral'}>
             {userStatusLabel[staff.status] ?? staff.status}
           </Badge>
-        </div>
+        </Flex>
       </Card>
 
       {canTerminate && (

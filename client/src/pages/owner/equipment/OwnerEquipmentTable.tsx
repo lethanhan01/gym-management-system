@@ -4,6 +4,8 @@ import { formatDate } from '@/utils/date'
 import type { Equipment } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface OwnerEquipmentTableProps {
   readonly data: Equipment[]
@@ -40,35 +42,35 @@ export function OwnerEquipmentTable({
       key: 'code',
       header: t('equipment.table.code'),
       render: (eq) => (
-        <span className="font-mono text-xs text-content-muted">{eq.equipmentCode}</span>
+        <code className="font-mono text-xs text-content-muted">{eq.equipmentCode}</code>
       ),
     },
     {
       key: 'name',
       header: t('equipment.table.name'),
-      render: (eq) => <span className="font-semibold text-content-primary">{eq.name}</span>,
+      render: (eq) => <strong className="font-semibold text-content-primary">{eq.name}</strong>,
     },
     {
       key: 'room',
       header: t('equipment.table.room'),
       render: (eq) => (
-        <span className="text-content-secondary">
-          {eq.roomName ?? <span className="italic text-content-muted">{t('equipment.noRoom')}</span>}
-        </span>
+        <Text className="text-content-secondary">
+          {eq.roomName ?? <em className="italic text-content-muted">{t('equipment.noRoom')}</em>}
+        </Text>
       ),
     },
     {
       key: 'importDate',
       header: t('equipment.table.importDate'),
       render: (eq) => (
-        <span className="text-content-secondary">{formatDate(eq.importDate)}</span>
+        <time className="text-content-secondary">{formatDate(eq.importDate)}</time>
       ),
     },
     {
       key: 'warrantyUntil',
       header: t('equipment.table.warrantyUntil'),
       render: (eq) => (
-        <span className="text-content-secondary">{formatDate(eq.warrantyUntil)}</span>
+        <time className="text-content-secondary">{formatDate(eq.warrantyUntil)}</time>
       ),
     },
     {
@@ -81,7 +83,7 @@ export function OwnerEquipmentTable({
       header: t('equipment.table.actions'),
       align: 'right',
       render: (eq) => (
-        <div className="flex items-center justify-end gap-2">
+        <Flex align="center" justify="end" gap={2}>
           <Button
             variant="icon"
             size="compact"
@@ -98,7 +100,7 @@ export function OwnerEquipmentTable({
           >
             <Trash2 size={15} />
           </Button>
-        </div>
+        </Flex>
       ),
     },
   ]

@@ -4,7 +4,15 @@ import { useAuthStore } from '@/stores/authStore'
 import { formatDate } from '@/utils/date'
 import { ButtonLink } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import {
+  Box,
+  Grid,
+  Page,
+  PageEmptyState,
+  PageErrorState,
+  PageHeader,
+  PageSkeleton,
+} from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { useOwnerUserDetail } from './useOwnerUserDetail'
 import { UserAccountForm } from './UserAccountForm'
@@ -79,8 +87,8 @@ export default function UserDetailPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
+      <Grid gap={6} className="lg:grid-cols-[1fr_340px]">
+        <Box className="space-y-6">
           <UserAccountForm
             isNew={isNew}
             form={form}
@@ -92,35 +100,35 @@ export default function UserDetailPage() {
 
           {!isNew && (
             <Card variant="compact">
-              <div className="mb-4 flex items-center justify-between">
+              <header className="mb-4 flex items-center justify-between">
                 <h2 className="text-base font-bold text-content-primary">
                   {t('staffManagement.detail.scheduleTitle')}
                 </h2>
-              </div>
+              </header>
               {schedules.length === 0 ? (
                 <PageEmptyState title={t('staffManagement.detail.noSchedule')} description="" />
               ) : (
-                <div className="space-y-2">
+                <ul className="space-y-2">
                   {schedules.map((s) => (
-                    <div
+                    <li
                       key={s.scheduleId}
                       className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle px-4 py-3"
                     >
-                      <div>
-                        <div className="text-sm font-semibold text-content-primary">
-                          {formatDate(s.workDate)}
-                        </div>
-                        <div className="text-xs text-content-muted">
+                      <Box>
+                        <p className="text-sm font-semibold text-content-primary">
+                          <time dateTime={s.workDate}>{formatDate(s.workDate)}</time>
+                        </p>
+                        <p className="text-xs text-content-muted">
                           {shiftLabel[s.shift] ?? s.shift}
-                        </div>
-                      </div>
-                    </div>
+                        </p>
+                      </Box>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </Card>
           )}
-        </div>
+        </Box>
 
         {!isNew && staff && (
           <UserRoleSection
@@ -129,7 +137,7 @@ export default function UserDetailPage() {
             onRequestTerminate={() => setShowDeleteConfirm(true)}
           />
         )}
-      </div>
+      </Grid>
 
       {showDeleteConfirm && (
         <ConfirmDialog

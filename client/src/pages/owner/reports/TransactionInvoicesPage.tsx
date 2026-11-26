@@ -37,7 +37,7 @@ export default function TransactionInvoicesPage() {
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-3">
         <StatCard
           icon={<ReceiptText size={18} />}
           label={t('reports.invoices.kpi.totalTransactions')}
@@ -57,7 +57,7 @@ export default function TransactionInvoicesPage() {
           value={String(invoices.refundableCount)}
           hint={t('reports.invoices.successInPage')}
         />
-      </div>
+      </section>
 
       <InvoiceFiltersBar
         from={invoices.from}
@@ -80,12 +80,12 @@ export default function TransactionInvoicesPage() {
       />
 
       {invoices.exportError && (
-        <div
+        <p
           className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
           role="alert"
         >
           {invoices.exportError}
-        </div>
+        </p>
       )}
 
       {invoices.loading && invoices.payments.length === 0 ? (

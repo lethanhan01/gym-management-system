@@ -4,6 +4,7 @@ import { LogOut, User } from 'lucide-react'
 import type { OwnerProfile } from '@/types/owner'
 import { Button } from '@/components/ui/actions'
 import { Form, FormField, Input } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 
 interface OwnerProfileInfoCardProps {
@@ -56,23 +57,30 @@ export function OwnerProfileInfoCard({
   }
 
   return (
-    <div className="rogym-card rogym-card--compact flex flex-col p-6">
-      <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+    <section className="rogym-card rogym-card--compact flex flex-col p-6">
+      <header className="mb-5 flex items-center gap-3">
+        <Flex
+          align="center"
+          justify="center"
+          className="h-12 w-12 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+        >
           <User size={22} />
-        </div>
+        </Flex>
         <h2 className="rogym-eyebrow">{t('profile.personalInfo')}</h2>
-      </div>
+      </header>
 
       {saveError && (
-        <div className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="mb-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {saveError}
-        </div>
+        </p>
       )}
 
       {isEditing ? (
         <Form onSubmit={handleSave} className="flex flex-1 flex-col">
-          <div className="space-y-4">
+          <Box className="space-y-4">
             <FormField htmlFor="owner-profile-full-name" label={t('profile.fullName')} fullWidth>
               <Input
                 id="owner-profile-full-name"
@@ -91,8 +99,8 @@ export function OwnerProfileInfoCard({
                 placeholder="0901234567"
               />
             </FormField>
-          </div>
-          <div className="mt-auto flex gap-3 pt-6">
+          </Box>
+          <Flex gap={3} className="mt-auto pt-6">
             <Button
               type="button"
               variant="outline-white"
@@ -104,7 +112,7 @@ export function OwnerProfileInfoCard({
             <Button type="submit" variant="primary" className="flex-1">
               {tCommon('button.save')}
             </Button>
-          </div>
+          </Flex>
         </Form>
       ) : (
         <>
@@ -112,7 +120,7 @@ export function OwnerProfileInfoCard({
           <ProfileInfoRow label={t('profile.email')} value={profile?.email ?? '—'} />
           <ProfileInfoRow label={t('profile.phone')} value={profile?.phone ?? '—'} />
           <ProfileInfoRow label={t('profile.role')} value={t('profile.roleOwner')} />
-          <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
+          <Flex direction="column" gap={3} className="mt-auto pt-6 sm:flex-row">
             <Button
               type="button"
               variant="outline-white"
@@ -129,9 +137,9 @@ export function OwnerProfileInfoCard({
             >
               <LogOut size={16} /> {tCommon('nav.logout')}
             </Button>
-          </div>
+          </Flex>
         </>
       )}
-    </div>
+    </section>
   )
 }

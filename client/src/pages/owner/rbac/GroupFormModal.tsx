@@ -68,9 +68,12 @@ export function GroupFormModal({ group, onClose, onUpdated }: Readonly<GroupForm
         className="space-y-5"
       >
         {error && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          <p
+            role="alert"
+            className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+          >
             {error}
-          </div>
+          </p>
         )}
         <FormField id="edit-group-name" label={t('rbac.groups.editModal.groupName')} fullWidth>
           <Input id="edit-group-name" type="text" value={group.name} disabled />

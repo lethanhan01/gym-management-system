@@ -1,6 +1,7 @@
 import { DollarSign, RefreshCw, TrendingDown, TrendingUp, UserPlus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { StatCard } from '@/components/ui/data-display'
+import { Text } from '@/components/ui/typography'
 import { formatVndCompact } from '@/utils/currency'
 import type { RenewalData } from '@/types/report'
 import { formatGrowthValue } from './revenue-helpers'
@@ -27,7 +28,7 @@ export function RevenueKpiRow({
   const { t, i18n } = useTranslation('owner')
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+    <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
       <StatCard
         icon={<DollarSign size={18} />}
         label={t('reports.revenue.kpi.totalRevenue')}
@@ -58,9 +59,9 @@ export function RevenueKpiRow({
       />
       <StatCard
         icon={
-          <span className={!isPositive ? 'text-status-danger-fg' : ''}>
+          <Text className={!isPositive ? 'text-status-danger-fg' : ''}>
             {isPositive ? <TrendingUp size={18} /> : <TrendingDown size={18} />}
-          </span>
+          </Text>
         }
         label={t('reports.revenue.kpi.vsLastPeriod')}
         value={formatGrowthValue(growth)}
@@ -69,6 +70,6 @@ export function RevenueKpiRow({
         })}
         tone={isPositive ? 'accent' : 'neutral'}
       />
-    </div>
+    </section>
   )
 }

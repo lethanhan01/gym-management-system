@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input, Select } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 import { getRevenueTabLabel, WEEKS, YEARS, type FilterMode } from './revenue-helpers'
 
@@ -67,9 +68,9 @@ export function RevenueFiltersBar({
   ]
 
   return (
-    <div className="rogym-card rogym-card--compact space-y-4 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-xl bg-surface-sunken p-1">
+    <section className="rogym-card rogym-card--compact space-y-4 p-5">
+      <Flex wrap="wrap" align="center" justify="between" gap={3}>
+        <Flex gap={1} className="rounded-xl bg-surface-sunken p-1">
           {(['week', 'month', 'quarter', 'custom'] as FilterMode[]).map((m) => (
             <Button
               key={m}
@@ -87,7 +88,7 @@ export function RevenueFiltersBar({
               {getRevenueTabLabel(m, t)}
             </Button>
           ))}
-        </div>
+        </Flex>
         <Select
           id="revenue-payment-method"
           value={paymentMethod}
@@ -95,11 +96,11 @@ export function RevenueFiltersBar({
           ariaLabel={t('reports.revenue.filter.method')}
           options={paymentMethodOptions}
         />
-      </div>
+      </Flex>
 
-      <div className="flex flex-wrap items-end gap-4">
+      <Flex wrap="wrap" align="end" gap={4}>
         {(mode === 'week' || mode === 'month' || mode === 'quarter') && (
-          <div className="flex flex-col gap-1.5">
+          <Flex direction="column" className="gap-1.5">
             <label htmlFor="revenue-filter-year" className="text-xs font-medium text-fg-dim">
               {t('reports.revenue.filter.year')}
             </label>
@@ -110,11 +111,11 @@ export function RevenueFiltersBar({
               ariaLabel={t('reports.revenue.filter.year')}
               options={YEARS.map((y) => ({ value: String(y), label: String(y) }))}
             />
-          </div>
+          </Flex>
         )}
 
         {mode === 'week' && (
-          <div className="flex flex-col gap-1.5">
+          <Flex direction="column" className="gap-1.5">
             <label htmlFor="revenue-filter-week" className="text-xs font-medium text-fg-dim">
               {t('reports.revenue.filter.week')}
             </label>
@@ -128,11 +129,11 @@ export function RevenueFiltersBar({
                 label: `${t('reports.revenue.filter.week')} ${w}`,
               }))}
             />
-          </div>
+          </Flex>
         )}
 
         {mode === 'month' && (
-          <div className="flex flex-col gap-1.5">
+          <Flex direction="column" className="gap-1.5">
             <label htmlFor="revenue-filter-month" className="text-xs font-medium text-fg-dim">
               {t('reports.revenue.filter.month')}
             </label>
@@ -143,11 +144,11 @@ export function RevenueFiltersBar({
               ariaLabel={t('reports.revenue.filter.month')}
               options={monthOptions}
             />
-          </div>
+          </Flex>
         )}
 
         {mode === 'quarter' && (
-          <div className="flex flex-col gap-1.5">
+          <Flex direction="column" className="gap-1.5">
             <label htmlFor="revenue-filter-quarter" className="text-xs font-medium text-fg-dim">
               {t('reports.revenue.filter.quarter')}
             </label>
@@ -158,7 +159,7 @@ export function RevenueFiltersBar({
               ariaLabel={t('reports.revenue.filter.quarter')}
               options={quarterOptions}
             />
-          </div>
+          </Flex>
         )}
 
         {mode === 'custom' && (
@@ -194,7 +195,7 @@ export function RevenueFiltersBar({
             </Button>
           </>
         )}
-      </div>
-    </div>
+      </Flex>
+    </section>
   )
 }

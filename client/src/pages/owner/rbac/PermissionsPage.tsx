@@ -3,7 +3,8 @@ import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Badge, type BadgeTone } from '@/components/ui/data-display'
 import { SearchToolbar, Select } from '@/components/ui/forms'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { rbacService } from '@/services/rbac.service'
 import type { Permission } from '@/types/rbac'
 
@@ -127,36 +128,38 @@ export default function PermissionsPage() {
       ) : error ? (
         <PageErrorState message={error} onRetry={() => window.location.reload()} />
       ) : (
-        <div className="space-y-4 md:space-y-8">
+        <Box className="space-y-4 md:space-y-8">
           {Object.entries(grouped).map(([res, perms]) => (
-            <div key={res}>
-              <div className="mb-3 flex items-center gap-3">
+            <section key={res}>
+              <header className="mb-3 flex items-center gap-3">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-action-accent">
                   {RESOURCES.find((r) => r.value === res)?.label ?? res}
                 </h2>
-                <div className="h-px flex-1 border-t border-line-subtle" />
-                <span className="text-xs text-fg-dim">{t('rbac.permissions.sectionCount', { count: perms.length })}</span>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <hr aria-hidden="true" className="h-px flex-1 border-0 border-t border-line-subtle" />
+                <Text className="text-xs text-fg-dim">
+                  {t('rbac.permissions.sectionCount', { count: perms.length })}
+                </Text>
+              </header>
+              <Grid cols={1} smCols={2} lgCols={3} gap={2}>
                 {perms.map((p) => (
-                  <div
+                  <article
                     key={p.permissionId}
                     className="rounded-xl border border-line-subtle bg-surface-sunken p-4"
                   >
-                    <div className="mb-2 flex items-start justify-between gap-2">
+                    <header className="mb-2 flex items-start justify-between gap-2">
                       <code className="text-xs font-mono text-action-accent">{p.code}</code>
                       <Badge size="xs" tone={getActionTone(p.code)} className="uppercase">
                         {getAction(p.code)}
                       </Badge>
-                    </div>
+                    </header>
                     <p className="text-sm font-medium text-fg-primary">{p.name}</p>
                     {p.description && (
                       <p className="mt-1 text-xs text-fg-dim">{p.description}</p>
                     )}
-                  </div>
+                  </article>
                 ))}
-              </div>
-            </div>
+              </Grid>
+            </section>
           ))}
           {Object.keys(grouped).length === 0 && (
             <PageEmptyState
@@ -164,13 +167,13 @@ export default function PermissionsPage() {
               description={t('rbac.permissions.notFoundDesc')}
             />
           )}
-        </div>
+        </Box>
       )}
 
-      <div className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-4 text-xs text-fg-dim">
+      <aside className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-4 text-xs text-fg-dim">
         <Lock size={14} />
         {t('rbac.permissions.readonlyNote')}
-      </div>
+      </aside>
     </Page>
   )
 }

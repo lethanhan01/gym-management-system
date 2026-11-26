@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { formatVnd } from '@/utils/currency'
 import { formatDateTime } from '@/utils/date'
@@ -18,10 +19,10 @@ import {
 
 function DetailItem({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-border-subtle bg-surface-subtle p-3">
-      <span className="text-xs font-medium text-content-muted">{label}</span>
-      <span className="text-sm font-semibold text-content-primary">{value}</span>
-    </div>
+    <Box className="flex flex-col gap-1 rounded-xl border border-border-subtle bg-surface-subtle p-3">
+      <dt className="text-xs font-medium text-content-muted">{label}</dt>
+      <dd className="text-sm font-semibold text-content-primary">{value}</dd>
+    </Box>
   )
 }
 
@@ -48,7 +49,7 @@ export function InvoiceDetailModal({ payment, onClose }: Readonly<InvoiceDetailM
       }
     >
       {payment && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <DetailItem
             label={t('reports.invoices.table.date')}
             value={formatDateTime(payment.paidAt)}
@@ -79,7 +80,7 @@ export function InvoiceDetailModal({ payment, onClose }: Readonly<InvoiceDetailM
             label={t('reports.invoices.subscriptionLabel')}
             value={`#${payment.service?.subscriptionId ?? payment.subscriptionId}`}
           />
-        </div>
+        </dl>
       )}
     </Modal>
   )

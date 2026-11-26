@@ -6,7 +6,9 @@ import { cn } from '@/utils/cn'
 import { rbacService } from '@/services/rbac.service'
 import type { GroupDetail, Permission } from '@/types/rbac'
 import { Button } from '@/components/ui/actions'
+import { Box, Grid } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 
 interface GroupPermissionsMatrixProps {
   group: GroupDetail
@@ -93,18 +95,21 @@ export function GroupPermissionsMatrix({
       }
     >
       {error && (
-        <div className="mx-6 mt-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+        <p
+          role="alert"
+          className="mx-6 mt-4 rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+        >
           {error}
-        </div>
+        </p>
       )}
 
-      <div className="space-y-6 p-6">
+      <Box className="space-y-6 p-6">
         {Object.entries(grouped).map(([resource, perms]) => (
-          <div key={resource}>
+          <section key={resource}>
             <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-action-accent">
               {resource}
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <Grid cols={1} smCols={2} gap={2}>
               {perms.map((p) => {
                 const isOn = selected.has(p.permissionId)
                 return (
@@ -119,25 +124,25 @@ export function GroupPermissionsMatrix({
                       isOn && 'is-active'
                     )}
                   >
-                    <span
+                    <Text
                       className={cn(
                         'flex h-5 w-5 shrink-0 items-center justify-center rounded-md',
                         isOn ? 'bg-action-primary' : 'bg-surface-card'
                       )}
                     >
                       {isOn && <Check size={12} className="text-action-primary-fg" />}
-                    </span>
-                    <span className="block">
-                      <span className="block font-medium">{p.code}</span>
-                      <span className="block text-xs opacity-70">{p.name}</span>
-                    </span>
+                    </Text>
+                    <Text className="block">
+                      <Text className="block font-medium">{p.code}</Text>
+                      <Text className="block text-xs opacity-70">{p.name}</Text>
+                    </Text>
                   </Button>
                 )
               })}
-            </div>
-          </div>
+            </Grid>
+          </section>
         ))}
-      </div>
+      </Box>
     </Modal>
   )
 }

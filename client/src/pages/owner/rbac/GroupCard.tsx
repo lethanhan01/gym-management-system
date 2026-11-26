@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import type { Group } from '@/types/rbac'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { SYSTEM_GROUPS } from './useRbacGroups'
 
 interface GroupCardProps {
@@ -24,60 +26,60 @@ export function GroupCard({
 
   return (
     <Card as="article" variant="compact" padding="sm" className="flex flex-col gap-4">
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3">
-          <div>
-            <div className="flex items-center gap-2">
+      <header className="flex items-start justify-between">
+        <Flex align="center" gap={3}>
+          <Box>
+            <Flex align="center" gap={2}>
               <h3 className="font-bold text-fg-primary">{group.name}</h3>
               {isSystem && (
-                <span className="rounded-sm border border-line-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-fg-dim">
+                <Text className="rounded-sm border border-line-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-fg-dim">
                   {t('rbac.groups.systemBadge')}
-                </span>
+                </Text>
               )}
-            </div>
+            </Flex>
             <p className="mt-0.5 text-xs text-fg-dim line-clamp-1">{group.description}</p>
-          </div>
-        </div>
-      </div>
+          </Box>
+        </Flex>
+      </header>
 
-      <div className="flex gap-4 text-sm text-fg-secondary">
-        <span className="flex items-center gap-1">
+      <Flex gap={4} className="text-sm text-fg-secondary">
+        <Text className="inline-flex items-center gap-1">
           <Users size={13} /> {t('rbac.groups.memberCount', { count: group.memberCount })}
-        </span>
-        <span>{t('rbac.groups.permissionCount', { count: group.permissionCount })}</span>
-      </div>
+        </Text>
+        <Text>{t('rbac.groups.permissionCount', { count: group.permissionCount })}</Text>
+      </Flex>
 
-      <div className="mb-1 min-h-22 rounded-xl border border-line-subtle bg-surface-sunken p-3">
-        <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
+      <section className="mb-1 min-h-22 rounded-xl border border-line-subtle bg-surface-sunken p-3">
+        <h4 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
           {t('rbac.groups.assignedPermissions')}
-        </div>
+        </h4>
         {group.permissions && group.permissions.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
+          <ul className="flex flex-wrap gap-1.5">
             {group.permissions.slice(0, 6).map((permission) => (
-              <span
+              <li
                 key={permission.permissionId}
                 className="max-w-full truncate rounded-lg border border-action-primary-soft-border bg-action-primary-soft px-2 py-1 text-[11px] font-medium text-action-accent"
                 title={`${permission.code} - ${permission.name}`}
               >
                 {permission.code}
-              </span>
+              </li>
             ))}
             {group.permissions.length > 6 && (
-              <span className="rounded-lg border border-line-subtle bg-surface-sunken px-2 py-1 text-[11px] font-medium text-fg-secondary">
+              <li className="rounded-lg border border-line-subtle bg-surface-sunken px-2 py-1 text-[11px] font-medium text-fg-secondary">
                 {t('rbac.groups.morePermissions', { count: group.permissions.length - 6 })}
-              </span>
+              </li>
             )}
-          </div>
+          </ul>
         ) : (
           <p className="text-xs text-fg-dim">{t('rbac.groups.noPermissions')}</p>
         )}
-      </div>
+      </section>
 
-      <div className="mt-auto flex gap-2 pt-2">
+      <footer className="mt-auto flex gap-2 pt-2">
         {group.name === 'owner' ? (
-          <div className="flex-1 rounded-xl border border-status-warning-border bg-status-warning-bg px-3 py-2 text-xs font-medium text-status-warning-fg">
+          <p className="flex-1 rounded-xl border border-status-warning-border bg-status-warning-bg px-3 py-2 text-xs font-medium text-status-warning-fg">
             {t('rbac.groups.ownerNote')}
-          </div>
+          </p>
         ) : (
           <Button
             variant="outline-white"
@@ -97,7 +99,7 @@ export function GroupCard({
             {tCommon('button.delete')}
           </Button>
         )}
-      </div>
+      </footer>
     </Card>
   )
 }

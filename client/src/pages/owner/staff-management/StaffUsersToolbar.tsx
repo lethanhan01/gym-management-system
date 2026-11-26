@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 
 interface StaffUsersToolbarProps {
   search: string
@@ -26,7 +27,7 @@ export function StaffUsersToolbar({
       onChange={onSearchChange}
       placeholder={t('staffManagement.users.searchPlaceholder')}
       filters={
-        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+        <Flex direction="column" align="stretch" gap={3} className="sm:flex-row sm:items-center">
           <Select
             id="staff-users-position-filter"
             ariaLabel={t('staffManagement.users.positions.all')}
@@ -58,7 +59,7 @@ export function StaffUsersToolbar({
               { value: 'deleted', label: t('usersOverview.userStatus.deleted') },
             ]}
           />
-        </div>
+        </Flex>
       }
     />
   )

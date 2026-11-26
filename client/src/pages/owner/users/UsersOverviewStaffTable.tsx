@@ -3,6 +3,8 @@ import { UserRound } from 'lucide-react'
 import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import type { StaffProfile } from '@/types/staff'
 import { Badge, Card, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface UsersOverviewStaffTableProps {
   readonly staffList: StaffProfile[]
@@ -43,10 +45,10 @@ export function UsersOverviewStaffTable({
       key: 'name',
       header: t('usersOverview.staffTable.name'),
       render: (s) => (
-        <div>
-          <div className="font-semibold text-content-primary">{s.fullName}</div>
-          <div className="mt-1 text-xs text-content-muted">{s.staffCode}</div>
-        </div>
+        <Box>
+          <p className="font-semibold text-content-primary">{s.fullName}</p>
+          <p className="mt-1 text-xs text-content-muted">{s.staffCode}</p>
+        </Box>
       ),
     },
     {
@@ -62,10 +64,10 @@ export function UsersOverviewStaffTable({
       key: 'contact',
       header: t('usersOverview.staffTable.contact'),
       render: (s) => (
-        <div className="text-content-secondary">
-          <div>{s.email}</div>
-          {s.phone && <div className="text-xs text-content-muted">{s.phone}</div>}
-        </div>
+        <Box className="text-content-secondary">
+          <p>{s.email}</p>
+          {s.phone && <p className="text-xs text-content-muted">{s.phone}</p>}
+        </Box>
       ),
     },
     {
@@ -90,24 +92,28 @@ export function UsersOverviewStaffTable({
       emptyDescription={t('usersOverview.notFoundDesc')}
       renderMobileCard={(s) => (
         <Card variant="compact">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+          <Flex align="start" justify="between" gap={3}>
+            <Flex gap={3}>
+              <Flex
+                align="center"
+                justify="center"
+                className="h-10 w-10 shrink-0 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+              >
                 <UserRound size={19} />
-              </div>
-              <div>
-                <div className="font-semibold text-content-primary">{s.fullName}</div>
-                <div className="text-xs text-content-muted">{s.staffCode}</div>
-              </div>
-            </div>
+              </Flex>
+              <Box>
+                <p className="font-semibold text-content-primary">{s.fullName}</p>
+                <p className="text-xs text-content-muted">{s.staffCode}</p>
+              </Box>
+            </Flex>
             <Badge tone={STAFF_POSITION_TONE[s.position] ?? 'neutral'}>
               {positionLabel[s.position] ?? s.position}
             </Badge>
-          </div>
-          <div className="mt-3 text-sm text-content-secondary">
+          </Flex>
+          <p className="mt-3 text-sm text-content-secondary">
             {s.email}
-            {s.phone && <span className="ml-2 text-xs text-content-muted">· {s.phone}</span>}
-          </div>
+            {s.phone && <Text className="ml-2 text-xs text-content-muted">· {s.phone}</Text>}
+          </p>
         </Card>
       )}
       pagination={

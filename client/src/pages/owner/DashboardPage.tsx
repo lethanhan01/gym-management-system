@@ -10,7 +10,7 @@ import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import { facilityService } from '@/services/facility.service'
 import { ButtonLink } from '@/components/ui/actions'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Grid, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { OwnerKpiGrid } from './dashboard/OwnerKpiGrid'
 import {
   EquipmentAlert,
@@ -88,10 +88,10 @@ export default function OwnerDashboardPage() {
           />
         )}
 
-        <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+        <Grid gap={5} className="xl:grid-cols-[1.4fr_1fr]">
           <MemberPackageSummary memberTotal={memberTotal} totalPackages={totalPackages} />
           <OpenFeedbackSection openFeedbacks={openFeedbacks} />
-        </div>
+        </Grid>
 
         <OwnerQuickLinks />
       </>

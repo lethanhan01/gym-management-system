@@ -5,6 +5,7 @@ import type { CreateStaffDto, StaffPosition } from '@/types/staff'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Form, FormField, Input, Select } from '@/components/ui/forms'
+import { Flex, Grid } from '@/components/ui/layout'
 
 interface UserAccountFormProps {
   isNew: boolean
@@ -40,7 +41,7 @@ export function UserAccountForm({
             : t('staffManagement.detail.editInfoTitle')}
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <Grid gap={4} smCols={2}>
           <FormField
             htmlFor="staff-full-name"
             label={t('staffManagement.detail.form.name')}
@@ -102,9 +103,9 @@ export function UserAccountForm({
               ]}
             />
           </FormField>
-        </div>
+        </Grid>
 
-        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+        <Flex direction="column" gap={3} className="pt-2 sm:flex-row sm:justify-end">
           {isNew ? (
             <ButtonLink
               variant="outline-white"
@@ -123,7 +124,7 @@ export function UserAccountForm({
             <Save size={16} />{' '}
             {isNew ? t('staffManagement.detail.createBtn') : tCommon('button.save')}
           </Button>
-        </div>
+        </Flex>
       </Form>
     </Card>
   )

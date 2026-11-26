@@ -6,7 +6,7 @@ import { staffService } from '@/services/staff.service'
 import type { ListStaffParams, StaffPosition, StaffProfile } from '@/types/staff'
 import { useAuthStore } from '@/stores/authStore'
 import { ButtonLink } from '@/components/ui/actions'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Flex, Page, PageHeader } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 import { StaffUsersToolbar } from './StaffUsersToolbar'
@@ -97,14 +97,14 @@ export default function UsersPage() {
         title={t('staffManagement.users.title')}
         description={t('staffManagement.users.totalCount', { total })}
         actions={
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <Flex direction="column" gap={2} className="sm:flex-row">
             <ButtonLink variant="outline-white" to="/owner/staff/schedules">
               <CalendarDays size={16} /> {t('staffManagement.users.scheduleBtn')}
             </ButtonLink>
             <ButtonLink variant="primary" to="/owner/staff/new">
               <Plus size={16} /> {t('staffManagement.users.addBtn')}
             </ButtonLink>
-          </div>
+          </Flex>
         }
       />
 

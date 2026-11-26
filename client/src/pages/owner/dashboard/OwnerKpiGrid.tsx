@@ -22,7 +22,7 @@ export const OwnerKpiGrid = memo(function OwnerKpiGrid({
   const equipmentIssues = equipmentBroken + equipmentRepairing
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard
         icon={<Users size={20} />}
         label={t('dashboard.totalMembers')}
@@ -61,6 +61,6 @@ export const OwnerKpiGrid = memo(function OwnerKpiGrid({
         tone={equipmentIssues > 0 ? 'accent' : 'neutral'}
         to="/owner/equipment"
       />
-    </div>
+    </section>
   )
 })

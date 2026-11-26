@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Equipment, GymRoom } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { DatePickerInput, Form, FormField, Input, Select } from '@/components/ui/forms'
+import { Grid } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import type { EquipmentFormState } from './useOwnerEquipment'
 
@@ -63,9 +64,12 @@ export function OwnerEquipmentFormModal({
     >
       <Form id="equipment-form" className="space-y-4" onSubmit={onSubmit}>
         {formError && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          <p
+            role="alert"
+            className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+          >
             {formError}
-          </div>
+          </p>
         )}
 
         <FormField htmlFor="equipment-name" label={t('equipment.form.name')} required>
@@ -91,7 +95,7 @@ export function OwnerEquipmentFormModal({
           />
         </FormField>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Grid cols={1} smCols={2} gap={4}>
           <FormField label={t('equipment.form.importDate')}>
             <DatePickerInput
               value={form.importDate}
@@ -106,7 +110,7 @@ export function OwnerEquipmentFormModal({
               aria-label={t('equipment.form.warrantyUntil')}
             />
           </FormField>
-        </div>
+        </Grid>
 
         {editing && (
           <FormField htmlFor="equipment-status" label={t('equipment.form.status')} required>

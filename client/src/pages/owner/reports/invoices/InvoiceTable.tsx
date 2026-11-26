@@ -12,6 +12,8 @@ import {
   TableRow,
 } from '@/components/ui/data-display'
 import { PaymentMethodIcon } from '@/components/payment/payment-methods'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { formatVnd } from '@/utils/currency'
 import { formatDateTime } from '@/utils/date'
 import type { Payment } from '@/types/payment'
@@ -81,39 +83,39 @@ export function InvoiceTable({ payments, onSelectPayment }: Readonly<InvoiceTabl
               className="border-b border-line-subtle hover:bg-surface-card-hover transition-colors last:border-b-0"
             >
               <TableCell className="p-3.5 text-left align-top">
-                <span className="block text-fg-primary font-semibold">
+                <time dateTime={payment.paidAt} className="block text-fg-primary font-semibold">
                   {formatDateTime(payment.paidAt)}
-                </span>
+                </time>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
-                <span className="block text-fg-muted font-mono text-xs">
+                <code className="block text-fg-muted font-mono text-xs">
                   {transactionCode(payment)}
-                </span>
+                </code>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
-                <span className="block text-fg-primary font-semibold">
+                <Text className="block text-fg-primary font-semibold">
                   {memberName(payment, translate)}
-                </span>
-                <span className="block mt-1 text-fg-muted text-xs">{memberCode(payment)}</span>
+                </Text>
+                <Text className="block mt-1 text-fg-muted text-xs">{memberCode(payment)}</Text>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
-                <span className="block text-fg-primary font-semibold">{serviceName(payment)}</span>
-                <span className="block mt-1 text-fg-muted text-xs">
+                <Text className="block text-fg-primary font-semibold">{serviceName(payment)}</Text>
+                <Text className="block mt-1 text-fg-muted text-xs">
                   {t('reports.invoices.packageReference', {
                     code: payment.service?.packageCode ?? payment.subscriptionId,
                   })}
-                </span>
+                </Text>
               </TableCell>
               <TableCell className="p-3.5 text-right align-top">
-                <span className="block text-fg-primary font-bold whitespace-nowrap">
+                <Text className="block text-fg-primary font-bold whitespace-nowrap">
                   {formatVnd(payment.amount)}
-                </span>
+                </Text>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
-                <span className="inline-flex items-center gap-1.5 text-xs text-content-secondary">
+                <Text className="inline-flex items-center gap-1.5 text-xs text-content-secondary">
                   <PaymentMethodIcon method={payment.method} size={15} />
                   {paymentMethodLabel(payment.method, translate)}
-                </span>
+                </Text>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
                 <Badge tone={paymentStatusTone(payment.status)} size="xs">
@@ -121,13 +123,13 @@ export function InvoiceTable({ payments, onSelectPayment }: Readonly<InvoiceTabl
                 </Badge>
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
-                <span className="block text-fg-primary font-semibold">
+                <Text className="block text-fg-primary font-semibold">
                   {staffName(payment, translate)}
-                </span>
-                <span className="block mt-1 text-fg-muted text-xs">{staffCode(payment)}</span>
+                </Text>
+                <Text className="block mt-1 text-fg-muted text-xs">{staffCode(payment)}</Text>
               </TableCell>
               <TableCell className="p-3.5 text-right align-top">
-                <div className="flex justify-end gap-2 whitespace-nowrap">
+                <Flex justify="end" gap={2} className="whitespace-nowrap">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -139,7 +141,7 @@ export function InvoiceTable({ payments, onSelectPayment }: Readonly<InvoiceTabl
                   >
                     <Eye size={16} />
                   </Button>
-                </div>
+                </Flex>
               </TableCell>
             </TableRow>
           ))}

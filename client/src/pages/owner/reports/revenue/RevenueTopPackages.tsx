@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { ProgressBar } from '@/components/ui/feedback'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { formatVnd } from '@/utils/currency'
 import type { TopPackageItem } from '@/types/report'
 
@@ -20,8 +22,8 @@ export function RevenueTopPackages({
   if (topPackages.length === 0) return null
 
   return (
-    <div className="rogym-card rogym-card--compact p-6 space-y-4">
-      <div className="flex items-center justify-between gap-3">
+    <section className="rogym-card rogym-card--compact p-6 space-y-4">
+      <header className="flex items-center justify-between gap-3">
         <h2 className="text-base font-bold text-fg-primary">
           {t('reports.revenue.topPackages')}
         </h2>
@@ -37,27 +39,27 @@ export function RevenueTopPackages({
               : t('reports.revenue.showMore', { count: topPackages.length - 3 })}
           </Button>
         )}
-      </div>
-      <div className="space-y-3">
+      </header>
+      <ol className="space-y-3">
         {(showAllPackages ? topPackages : topPackages.slice(0, 3)).map((pkg, index) => {
           const maxCount = topPackages[0].count
           const barOpacityClass =
             index === 0 ? 'opacity-100' : index === 1 ? 'opacity-75' : 'opacity-60'
           return (
-            <div key={pkg.packageId} className="flex items-center gap-4">
-              <span className="w-5 shrink-0 text-center text-sm font-bold text-fg-dim">
+            <li key={pkg.packageId} className="flex items-center gap-4">
+              <Text className="w-5 shrink-0 text-center text-sm font-bold text-fg-dim">
                 {index + 1}
-              </span>
-              <div className="flex-1 min-w-0 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm font-semibold text-fg-primary">
+              </Text>
+              <Box className="flex-1 min-w-0 space-y-1">
+                <Flex align="center" justify="between" gap={2}>
+                  <Text className="truncate text-sm font-semibold text-fg-primary">
                     {pkg.name}
-                  </span>
-                  <span className="shrink-0 text-xs text-fg-dim">
+                  </Text>
+                  <Text className="shrink-0 text-xs text-fg-dim">
                     {t('reports.revenue.packageSalesCount', { count: pkg.count })}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
+                  </Text>
+                </Flex>
+                <Flex align="center" gap={3}>
                   <ProgressBar
                     value={pkg.count}
                     max={maxCount > 0 ? maxCount : 1}
@@ -67,18 +69,18 @@ export function RevenueTopPackages({
                     barClassName={barOpacityClass}
                     aria-label={pkg.name}
                   />
-                  <span className="shrink-0 text-xs text-fg-secondary">
+                  <Text className="shrink-0 text-xs text-fg-secondary">
                     {t('reports.revenue.packageDurationPrice', {
                       days: pkg.durationDays,
                       price: formatVnd(Number(pkg.price)),
                     })}
-                  </span>
-                </div>
-              </div>
-            </div>
+                  </Text>
+                </Flex>
+              </Box>
+            </li>
           )
         })}
-      </div>
-    </div>
+      </ol>
+    </section>
   )
 }

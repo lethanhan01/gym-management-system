@@ -78,9 +78,12 @@ export function OwnerShiftModal({
         }}
       >
         {addError && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          <p
+            role="alert"
+            className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+          >
             {addError}
-          </div>
+          </p>
         )}
         {availableStaff.length === 0 ? (
           <p className="text-sm text-content-muted">{t('staffManagement.schedule.allAssigned')}</p>

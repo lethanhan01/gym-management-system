@@ -2,6 +2,8 @@ import { Cell, Label, Pie, PieChart, Tooltip } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { EmployeePerformanceItem } from '@/types/report'
 import { scoreLabel, scoreTone } from '@/utils/score-utils'
 import { SEMANTIC_TOKEN_COLORS } from '@/styles/token-values'
@@ -22,15 +24,15 @@ function PerfTooltipContent({
     <Card as="section" padding="none" className="rounded-xl px-3 py-2 text-xs shadow-xl">
       <p className="text-fg-secondary">
         {t('reports.performance.actual')}{' '}
-        <span className="font-semibold text-fg-primary">
+        <strong className="font-semibold text-fg-primary">
           {t('reports.performance.hoursValue', { hours: minutesToHours(actualMinutes) })}
-        </span>
+        </strong>
       </p>
       <p className="text-fg-secondary">
         {t('reports.performance.expected')}{' '}
-        <span className="font-semibold text-fg-primary">
+        <strong className="font-semibold text-fg-primary">
           {t('reports.performance.hoursValue', { hours: minutesToHours(expectedMinutes) })}
-        </span>
+        </strong>
       </p>
     </Card>
   )
@@ -51,12 +53,12 @@ export function PerformancePieCard({
   ]
 
   return (
-    <div className="rogym-card flex flex-col items-center gap-3 p-5 text-center">
-      <div>
+    <article className="rogym-card flex flex-col items-center gap-3 p-5 text-center">
+      <header>
         <p className="font-mono text-xs text-fg-dim">{emp.staffCode}</p>
         <p className="mt-0.5 font-semibold text-fg-primary leading-tight">{emp.fullName}</p>
         <p className="text-xs text-fg-secondary capitalize">{emp.position}</p>
-      </div>
+      </header>
 
       <PieChart width={140} height={140}>
         <Pie
@@ -89,26 +91,29 @@ export function PerformancePieCard({
         />
       </PieChart>
 
-      <div className="text-xs text-fg-dim space-y-0.5">
+      <Box className="text-xs text-fg-dim space-y-0.5">
         <p>
           {t('reports.performance.actual')}{' '}
-          <span className="text-fg-primary font-medium">
+          <strong className="text-fg-primary font-medium">
             {t('reports.performance.hoursValue', { hours: minutesToHours(emp.actualMinutes) })}
-          </span>
+          </strong>
         </p>
         <p>
           {t('reports.performance.expected')}{' '}
-          <span className="text-fg-primary font-medium">
+          <strong className="text-fg-primary font-medium">
             {t('reports.performance.hoursValue', { hours: minutesToHours(emp.expectedMinutes) })}
-          </span>
+          </strong>
         </p>
-      </div>
+      </Box>
 
       {emp.avgRating != null ? (
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-xs font-semibold text-status-warning-fg">
-          <span>⭐ {emp.avgRating}/5</span>
-          <span className="text-[10px] text-fg-dim font-normal">({emp.totalRatings ?? 0} lượt)</span>
-        </div>
+        <Flex
+          align="center"
+          className="gap-1.5 px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-xs font-semibold text-status-warning-fg"
+        >
+          <Text>⭐ {emp.avgRating}/5</Text>
+          <Text className="text-[10px] text-fg-dim font-normal">({emp.totalRatings ?? 0} lượt)</Text>
+        </Flex>
       ) : (
         <Badge tone={scoreTone(emp.avgFeedbackSeverityScore)} size="sm">
           {scoreLabel(emp.avgFeedbackSeverityScore)}
@@ -123,6 +128,6 @@ export function PerformancePieCard({
       >
         {t('reports.performance.viewDetail')}
       </Button>
-    </div>
+    </article>
   )
 }

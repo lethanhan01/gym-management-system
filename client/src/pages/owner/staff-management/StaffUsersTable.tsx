@@ -4,6 +4,8 @@ import { STAFF_POSITION_TONE, USER_STATUS_TONE } from '@/lib/owner-constants'
 import type { StaffProfile } from '@/types/staff'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface StaffUsersTableProps {
   staffList: StaffProfile[]
@@ -53,20 +55,20 @@ export function StaffUsersTable({
       key: 'code',
       header: t('staffManagement.users.table.code'),
       render: (staff) => (
-        <span className="font-mono text-xs text-content-muted">{staff.staffCode}</span>
+        <code className="font-mono text-xs text-content-muted">{staff.staffCode}</code>
       ),
     },
     {
       key: 'name',
       header: t('staffManagement.users.table.name'),
       render: (staff) => (
-        <span className="font-semibold text-content-primary">{staff.fullName}</span>
+        <strong className="font-semibold text-content-primary">{staff.fullName}</strong>
       ),
     },
     {
       key: 'email',
       header: t('staffManagement.users.table.email'),
-      render: (staff) => <span className="text-content-secondary">{staff.email}</span>,
+      render: (staff) => <Text className="text-content-secondary">{staff.email}</Text>,
     },
     {
       key: 'position',
@@ -92,7 +94,7 @@ export function StaffUsersTable({
       header: t('staffManagement.users.table.actions'),
       align: 'right',
       render: (staff) => (
-        <div className="flex items-center justify-end gap-2">
+        <Flex align="center" justify="end" gap={2}>
           <ButtonLink
             to={`/owner/staff/${staff.staffId}`}
             variant="icon"
@@ -111,7 +113,7 @@ export function StaffUsersTable({
               <Trash2 size={14} />
             </Button>
           )}
-        </div>
+        </Flex>
       ),
     },
   ]

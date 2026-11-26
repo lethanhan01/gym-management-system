@@ -5,6 +5,7 @@ import packageService from '@/services/package.service'
 import type { CreatePackageDto, Package, UpdatePackageDto } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { Box, Flex, Grid } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 
 interface PackageFormModalProps {
@@ -82,19 +83,22 @@ export function PackageFormModal({ pkg, onClose, onSaved }: PackageFormModalProp
     >
       <Form id="pkg-form" onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
+          <p
+            role="alert"
+            className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg"
+          >
             {error}
-          </div>
+          </p>
         )}
 
-        <div>
+        <Box>
           <p
             id="pkg-includes-pt-label"
             className="mb-2 block text-xs font-semibold uppercase tracking-wider text-content-secondary"
           >
             {t('packages.form.includesPt')}
           </p>
-          <div className="flex gap-3" role="group" aria-labelledby="pkg-includes-pt-label">
+          <Flex gap={3} role="group" aria-labelledby="pkg-includes-pt-label">
             <Button
               type="button"
               variant={form.includesPt ? 'primary' : 'outline-white'}
@@ -109,8 +113,8 @@ export function PackageFormModal({ pkg, onClose, onSaved }: PackageFormModalProp
             >
               {t('packages.form.withoutPt')}
             </Button>
-          </div>
-        </div>
+          </Flex>
+        </Box>
 
         <FormField htmlFor="pkg-name" label={t('packages.form.name')} required>
           <Input
@@ -122,7 +126,7 @@ export function PackageFormModal({ pkg, onClose, onSaved }: PackageFormModalProp
           />
         </FormField>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Grid cols={1} smCols={2} gap={4}>
           <FormField htmlFor="pkg-duration" label={t('packages.form.duration')} required>
             <Input
               id="pkg-duration"
@@ -144,7 +148,7 @@ export function PackageFormModal({ pkg, onClose, onSaved }: PackageFormModalProp
               required
             />
           </FormField>
-        </div>
+        </Grid>
 
         <FormField htmlFor="pkg-benefits" label={t('packages.form.benefits')}>
           <Textarea

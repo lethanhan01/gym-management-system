@@ -4,6 +4,8 @@ import { formatDate } from '@/utils/date'
 import type { TrainerStudentSummary } from '@/types/member'
 import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface UsersOverviewMembersTableProps {
   readonly members: TrainerStudentSummary[]
@@ -32,30 +34,30 @@ export function UsersOverviewMembersTable({
       key: 'name',
       header: t('usersOverview.memberTable.name'),
       render: (member) => (
-        <div>
-          <div className="font-semibold text-content-primary">{member.fullName}</div>
-          <div className="mt-1 text-xs text-content-muted">
+        <Box>
+          <p className="font-semibold text-content-primary">{member.fullName}</p>
+          <p className="mt-1 text-xs text-content-muted">
             {member.memberCode} · {member.email}
-          </div>
-        </div>
+          </p>
+        </Box>
       ),
     },
     {
       key: 'package',
       header: t('usersOverview.memberTable.package'),
       render: (member) => (
-        <span className="text-content-secondary">
+        <Text className="text-content-secondary">
           {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}
-        </span>
+        </Text>
       ),
     },
     {
       key: 'expiry',
       header: t('usersOverview.memberTable.expiry'),
       render: (member) => (
-        <span className="text-content-secondary">
+        <time className="text-content-secondary">
           {formatDate(member.activeSubscription?.endDate)}
-        </span>
+        </time>
       ),
     },
     {
@@ -92,34 +94,38 @@ export function UsersOverviewMembersTable({
       emptyDescription={t('usersOverview.notFoundDesc')}
       renderMobileCard={(member) => (
         <Card variant="compact">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-secondary/15 text-brand-secondary">
+          <Flex align="start" justify="between" gap={3}>
+            <Flex gap={3}>
+              <Flex
+                align="center"
+                justify="center"
+                className="h-10 w-10 shrink-0 rounded-xl bg-brand-secondary/15 text-brand-secondary"
+              >
                 <UserRound size={19} />
-              </div>
-              <div>
-                <div className="font-semibold text-content-primary">{member.fullName}</div>
-                <div className="text-xs text-content-muted">{member.memberCode}</div>
-              </div>
-            </div>
+              </Flex>
+              <Box>
+                <p className="font-semibold text-content-primary">{member.fullName}</p>
+                <p className="text-xs text-content-muted">{member.memberCode}</p>
+              </Box>
+            </Flex>
             <Badge status={member.activeSubscription?.status ?? member.status} domain="member" />
-          </div>
-          <div className="mt-3 text-sm text-content-secondary">
+          </Flex>
+          <p className="mt-3 text-sm text-content-secondary">
             {member.activeSubscription?.packageName ?? t('usersOverview.noPackage')}
             {member.activeSubscription?.endDate && (
-              <span className="ml-2 text-xs text-content-muted">
+              <Text className="ml-2 text-xs text-content-muted">
                 ·{' '}
                 {t('usersOverview.expiresOn', {
                   date: formatDate(member.activeSubscription.endDate),
                 })}
-              </span>
+              </Text>
             )}
-          </div>
-          <div className="mt-4">
+          </p>
+          <Box className="mt-4">
             <ButtonLink variant="secondary" mobileFull to={`/staff/members/${member.memberId}`}>
               {tCommon('button.viewDetail')}
             </ButtonLink>
-          </div>
+          </Box>
         </Card>
       )}
       pagination={

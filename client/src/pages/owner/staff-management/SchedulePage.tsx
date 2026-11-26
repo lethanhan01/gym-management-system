@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { staffService } from '@/services/staff.service'
 import type { ScheduleWithStaff, StaffProfile } from '@/types/staff'
 import { Button } from '@/components/ui/actions'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
 import { getScheduleMonthRange, type StaffScheduleShift } from '@/utils/staff-schedule-calendar'
@@ -162,13 +162,20 @@ export default function OwnerSchedulePage() {
           </Button>
         }
         renderEntry={(schedule) => (
-          <div className="group flex items-center justify-between gap-2 rounded-lg bg-brand-secondary/15 px-3 py-2">
-            <div>
-              <span className="text-sm font-medium text-content-primary">{schedule.fullName}</span>
+          <Flex
+            align="center"
+            justify="between"
+            gap={2}
+            className="group rounded-lg bg-brand-secondary/15 px-3 py-2"
+          >
+            <Box>
+              <strong className="text-sm font-medium text-content-primary">
+                {schedule.fullName}
+              </strong>
               {schedule.staffCode && (
-                <span className="ml-2 text-xs text-content-muted">{schedule.staffCode}</span>
+                <code className="ml-2 text-xs text-content-muted">{schedule.staffCode}</code>
               )}
-            </div>
+            </Box>
             <Button
               variant="plain"
               type="button"
@@ -183,7 +190,7 @@ export default function OwnerSchedulePage() {
             >
               <X size={13} />
             </Button>
-          </div>
+          </Flex>
         )}
       />
 
