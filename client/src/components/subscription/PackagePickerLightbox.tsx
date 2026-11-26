@@ -68,7 +68,7 @@ export function PackagePickerLightbox({
           }
         }}
       >
-        <div className="relative grid w-[min(92vw,1000px)] max-h-[90dvh] place-items-center animate-in zoom-in-95 duration-200">
+        <figure className="relative grid w-[min(92vw,1000px)] max-h-[90dvh] place-items-center animate-in zoom-in-95 duration-200">
           <Button
             ref={closeButtonRef}
             type="button"
@@ -109,10 +109,10 @@ export function PackagePickerLightbox({
           >
             <ArrowRight size={22} />
           </Button>
-          <p className="absolute bottom-3 left-1/2 -translate-x-1/2 m-0 rounded-full px-2.5 py-1 bg-surface-overlay text-fg-primary text-xs">
+          <figcaption className="absolute bottom-3 left-1/2 -translate-x-1/2 m-0 rounded-full px-2.5 py-1 bg-surface-overlay text-fg-primary text-xs">
             {t('packagePicker.lightbox.counter', { current: displayedIndex + 1, total: images.length })}
-          </p>
-        </div>
+          </figcaption>
+        </figure>
       </dialog>
     </Portal.Root>
   )

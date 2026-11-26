@@ -3,6 +3,8 @@ import type { LucideIcon } from 'lucide-react'
 import { Eye, EyeOff } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { FormField, Input } from '@/components/ui/forms'
+import { Flex, Separator } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 /* ── Pill sweep — primary (green) ── */
 export function BtnPrimary({
@@ -27,7 +29,7 @@ export function BtnPrimary({
       size="wide"
       className={className}
     >
-      <span className="flex items-center justify-center gap-2">{children}</span>
+      {children}
     </Button>
   )
 }
@@ -52,7 +54,7 @@ export function BtnOutlineWhite({
       variant="outline-white"
       size="wide"
     >
-      <span className="flex items-center justify-center gap-2">{children}</span>
+      {children}
     </Button>
   )
 }
@@ -208,10 +210,10 @@ export function ErrorMsg({ message }: Readonly<{ message: string }>) {
 /* ── Divider ── */
 export function Divider({ label }: Readonly<{ label: string }>) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex-1 h-px bg-line-subtle" />
-      <span className="text-xs text-fg-muted">{label}</span>
-      <div className="flex-1 h-px bg-line-subtle" />
-    </div>
+    <Flex align="center" gap={3}>
+      <Separator className="my-0 flex-1" />
+      <Text size="xs" tone="neutral">{label}</Text>
+      <Separator className="my-0 flex-1" />
+    </Flex>
   )
 }

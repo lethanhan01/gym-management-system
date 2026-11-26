@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
+import { Flex } from '@/components/ui/layout'
 import { ThemeToggle } from '@/components/ui/navigation'
 import { LanguageSwitcher } from '@/components/ui/typography'
 import { FullScreenLoader } from '@/components/shared/spinner/Spinner'
@@ -30,10 +31,10 @@ export default function AuthLayout() {
 
   return (
     <>
-      <div className="fixed top-4 right-5 z-50 flex items-center gap-2.5">
+      <Flex align="center" className="fixed top-4 right-5 z-50 gap-2.5">
         <ThemeToggle />
         <LanguageSwitcher />
-      </div>
+      </Flex>
       <Suspense fallback={<FullScreenLoader />}>
         <ErrorBoundary resetKeys={[location.pathname]}>
           <Outlet />

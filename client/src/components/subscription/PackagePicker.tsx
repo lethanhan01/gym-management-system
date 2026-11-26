@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Box, Grid } from '@/components/ui/layout'
 import type { Package } from '@/types/package'
 import { parsePackageBenefits } from '@/utils/package'
 import strengthImage from '@/assets/package-gallery/package-strength.jpg'
@@ -17,14 +18,14 @@ type CarouselScrollBehavior = 'auto' | 'smooth'
 
 export function PackagePickerSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <Grid cols={2} mdCols={4} gap={4}>
       {[0, 1, 2, 3].map((item) => (
-        <div
+        <Box
           key={item}
           className="h-[220px] animate-pulse rounded-2xl bg-card/60"
         />
       ))}
-    </div>
+    </Grid>
   )
 }
 
@@ -180,8 +181,8 @@ export function PackagePicker({
   }, [])
 
   return (
-    <div className="space-y-5">
-      <div className="min-w-0 max-w-full">
+    <section className="space-y-5">
+      <Box className="min-w-0 max-w-full">
         <ul
           ref={galleryRef}
           className="flex gap-3 overflow-x-auto box-border max-w-full py-0.5 px-[11%] scroll-px-[11%] snap-x snap-mandatory [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:p-0 sm:scroll-px-0 sm:snap-none lg:grid-cols-4"
@@ -210,7 +211,7 @@ export function PackagePicker({
             />
           ))}
         </ul>
-      </div>
+      </Box>
 
       <PackagePickerDetails
         selectedPackage={selectedPackage}
@@ -228,6 +229,6 @@ export function PackagePicker({
         onPrevious={() => moveLightbox(-1)}
         onNext={() => moveLightbox(1)}
       />
-    </div>
+    </section>
   )
 }

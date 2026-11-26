@@ -2,6 +2,8 @@ import { Calendar, Check, Expand, UserCheck, UserX } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { Package } from '@/types/package'
 import { cn } from '@/utils/cn'
 import { formatVnd } from '@/utils/currency'
@@ -16,6 +18,73 @@ export interface PackageGalleryCardProps {
   cardRef?: (node: HTMLElement | null) => void
   onViewImage: (index: number) => void
   onSelectPackage: (packageId: string) => void
+}
+
+function PackageCardBody({
+  item,
+  isSelected,
+  isCurrent,
+}: Readonly<{
+  item: Package
+  isSelected: boolean
+  isCurrent: boolean
+}>) {
+  const { t } = useTranslation('member')
+
+  return (
+    <>
+      <Text as="span" className="flex min-w-0 items-start justify-between gap-2">
+        <Text as="span" className="min-w-0">
+          <Text
+            as="span"
+            className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap"
+          >
+            {item.name}
+          </Text>
+          <Text as="span" className="flex items-center gap-1 mt-1 text-fg-secondary text-[11px]">
+            <Calendar size={12} aria-hidden="true" />{' '}
+            {t('packagePicker.days', { count: item.durationDays })}
+          </Text>
+        </Text>
+        <Text as="span" className="shrink-0 text-action-accent font-display text-[15px]">
+          {formatVnd(item.price)}
+        </Text>
+      </Text>
+      <Text as="span" className="flex flex-wrap gap-1.5">
+        {item.includesPt ? (
+          <Text
+            as="span"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"
+          >
+            <UserCheck size={11} aria-hidden="true" /> {t('packagePicker.withPt')}
+          </Text>
+        ) : (
+          <Text
+            as="span"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-surface-card text-fg-secondary text-[10px] font-semibold"
+          >
+            <UserX size={11} aria-hidden="true" /> {t('packagePicker.selfTrain')}
+          </Text>
+        )}
+        {isCurrent && (
+          <Text
+            as="span"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-primary text-[10px] font-semibold"
+          >
+            {t('packagePicker.currentBadge')}
+          </Text>
+        )}
+        {isSelected && (
+          <Text
+            as="span"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold"
+          >
+            <Check size={13} aria-hidden="true" /> {t('packagePicker.selected')}
+          </Text>
+        )}
+      </Text>
+    </>
+  )
 }
 
 export function PackageGalleryCard({
@@ -49,7 +118,7 @@ export function PackageGalleryCard({
     >
       {isClone ? (
         <>
-          <div className="group relative block w-full aspect-[3/2] overflow-hidden border-0 bg-surface-card-inset cursor-zoom-in">
+          <Box className="group relative block w-full aspect-[3/2] overflow-hidden border-0 bg-surface-card-inset cursor-zoom-in">
             <Image
               src={image.src}
               alt=""
@@ -57,50 +126,21 @@ export function PackageGalleryCard({
               className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105"
               containerClassName="w-full h-full"
             />
-            <span
+            <Text
+              as="span"
               className="absolute right-2 bottom-2 grid h-7.5 w-7.5 place-items-center rounded-full bg-surface-overlay text-fg-primary"
               aria-hidden="true"
             >
               <Expand size={16} />
-            </span>
-          </div>
-          <div className="flex w-full min-h-28 flex-col justify-between gap-2.5 p-3 sm:p-3.5 border-0 bg-transparent text-inherit text-left">
-            <span className="flex min-w-0 items-start justify-between gap-2">
-              <span className="min-w-0">
-                <span className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap">
-                  {item.name}
-                </span>
-                <span className="flex items-center gap-1 mt-1 text-fg-secondary text-[11px]">
-                  <Calendar size={12} aria-hidden="true" />{' '}
-                  {t('packagePicker.days', { count: item.durationDays })}
-                </span>
-              </span>
-              <span className="shrink-0 text-action-accent font-display text-[15px]">
-                {formatVnd(item.price)}
-              </span>
-            </span>
-            <span className="flex flex-wrap gap-1.5">
-              {item.includesPt ? (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold">
-                  <UserCheck size={11} aria-hidden="true" /> {t('packagePicker.withPt')}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-surface-card text-fg-secondary text-[10px] font-semibold">
-                  <UserX size={11} aria-hidden="true" /> {t('packagePicker.selfTrain')}
-                </span>
-              )}
-              {isCurrent && (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-primary text-[10px] font-semibold">
-                  {t('packagePicker.currentBadge')}
-                </span>
-              )}
-              {isSelected && (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold">
-                  <Check size={13} aria-hidden="true" /> {t('packagePicker.selected')}
-                </span>
-              )}
-            </span>
-          </div>
+            </Text>
+          </Box>
+          <Flex
+            direction="column"
+            justify="between"
+            className="w-full min-h-28 gap-2.5 p-3 sm:p-3.5 border-0 bg-transparent text-inherit text-left"
+          >
+            <PackageCardBody item={item} isSelected={isSelected} isCurrent={isCurrent} />
+          </Flex>
         </>
       ) : (
         <>
@@ -118,12 +158,13 @@ export function PackageGalleryCard({
               className="w-full h-full object-cover transition-transform duration-220 group-hover:scale-105 group-focus-visible:scale-105"
               containerClassName="w-full h-full"
             />
-            <span
+            <Text
+              as="span"
               className="absolute right-2 bottom-2 grid h-7.5 w-7.5 place-items-center rounded-full bg-surface-overlay text-fg-primary"
               aria-hidden="true"
             >
               <Expand size={16} />
-            </span>
+            </Text>
           </Button>
           <Button
             type="button"
@@ -132,41 +173,7 @@ export function PackageGalleryCard({
             aria-pressed={isSelected}
             onClick={() => onSelectPackage(item.packageId)}
           >
-            <span className="flex min-w-0 items-start justify-between gap-2">
-              <span className="min-w-0">
-                <span className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap">
-                  {item.name}
-                </span>
-                <span className="flex items-center gap-1 mt-1 text-fg-secondary text-[11px]">
-                  <Calendar size={12} aria-hidden="true" />{' '}
-                  {t('packagePicker.days', { count: item.durationDays })}
-                </span>
-              </span>
-              <span className="shrink-0 text-action-accent font-display text-[15px]">
-                {formatVnd(item.price)}
-              </span>
-            </span>
-            <span className="flex flex-wrap gap-1.5">
-              {item.includesPt ? (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold">
-                  <UserCheck size={11} aria-hidden="true" /> {t('packagePicker.withPt')}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-surface-card text-fg-secondary text-[10px] font-semibold">
-                  <UserX size={11} aria-hidden="true" /> {t('packagePicker.selfTrain')}
-                </span>
-              )}
-              {isCurrent && (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-primary text-[10px] font-semibold">
-                  {t('packagePicker.currentBadge')}
-                </span>
-              )}
-              {isSelected && (
-                <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-action-accent-soft text-action-accent text-[10px] font-semibold">
-                  <Check size={13} aria-hidden="true" /> {t('packagePicker.selected')}
-                </span>
-              )}
-            </span>
+            <PackageCardBody item={item} isSelected={isSelected} isCurrent={isCurrent} />
           </Button>
         </>
       )}

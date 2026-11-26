@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
 import { Form } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { AuthShell, BtnPrimary, ErrorMsg } from "./_authui";
 import { OtpInput, OTP_LENGTH, ResendOtpButton } from "./OtpInput";
 
@@ -48,11 +50,27 @@ export default function ResetPasswordPage() {
     }
   }
 
-  return <AuthShell backTo="/forgot-password" backLabel={t("resetPassword.backLabel")}><Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-    <div className="flex flex-col items-center text-center gap-3"><div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-action-accent-soft border border-line-accent-subtle"><Mail size={24} className="text-action-accent" strokeWidth={1.5} /></div><div><h1 className="text-xl sm:text-2xl font-bold text-fg-primary mb-1.5">{t("resetPassword.title")}</h1><p className="text-sm text-fg-muted leading-relaxed">{t("resetPassword.subtitle")}</p><p className="mt-0.5 text-sm font-semibold text-action-accent font-body">{email}</p></div></div>
-    <OtpInput value={digits} onChange={setDigits} />
-    {error && <ErrorMsg message={error} />}
-    <BtnPrimary type="submit" disabled={!isFull || loading}>{loading ? t("resetPassword.verifying") : t("resetPassword.verifyOtp")}</BtnPrimary>
-    <div className="flex items-center justify-center gap-1.5"><span className="text-xs text-fg-muted">{t("resetPassword.noCode")} </span><ResendOtpButton onResend={handleResend} /></div>
-  </Form></AuthShell>;
+  return (
+    <AuthShell backTo="/forgot-password" backLabel={t("resetPassword.backLabel")}>
+      <Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+        <Flex as="header" direction="column" align="center" gap={3} className="text-center">
+          <Flex align="center" justify="center" className="w-14 h-14 rounded-2xl bg-action-accent-soft border border-line-accent-subtle">
+            <Mail size={24} className="text-action-accent" strokeWidth={1.5} />
+          </Flex>
+          <Box>
+            <h1 className="text-xl sm:text-2xl font-bold text-fg-primary mb-1.5">{t("resetPassword.title")}</h1>
+            <p className="text-sm text-fg-muted leading-relaxed">{t("resetPassword.subtitle")}</p>
+            <p className="mt-0.5 text-sm font-semibold text-action-accent font-body">{email}</p>
+          </Box>
+        </Flex>
+        <OtpInput value={digits} onChange={setDigits} />
+        {error && <ErrorMsg message={error} />}
+        <BtnPrimary type="submit" disabled={!isFull || loading}>{loading ? t("resetPassword.verifying") : t("resetPassword.verifyOtp")}</BtnPrimary>
+        <Flex align="center" justify="center" className="gap-1.5">
+          <Text size="xs" tone="neutral">{t("resetPassword.noCode")} </Text>
+          <ResendOtpButton onResend={handleResend} />
+        </Flex>
+      </Form>
+    </AuthShell>
+  );
 }

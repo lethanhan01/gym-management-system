@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Palette } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
 import { ThemeSegmentedControl } from '@/components/ui/navigation'
 
 export function ProfileAppearanceCard({ className }: Readonly<{ className?: string }>) {
@@ -12,9 +13,13 @@ export function ProfileAppearanceCard({ className }: Readonly<{ className?: stri
         <CardHeader
           responsive={false}
           icon={
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-action-primary-soft text-action-primary border border-action-primary-soft-border">
+            <Flex
+              align="center"
+              justify="center"
+              className="h-10 w-10 rounded-xl bg-action-primary-soft text-action-primary border border-action-primary-soft-border"
+            >
               <Palette size={20} />
-            </div>
+            </Flex>
           }
         >
           <CardTitle size="md">{t('theme.appearanceTitle')}</CardTitle>

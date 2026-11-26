@@ -41,29 +41,11 @@
   "src/components/home/HomeNavbar.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
   },
-  "src/components/profile/ProfileAppearanceCard.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/components/profile/ProfileInfoRow.tsx": {
-    "NO_NONSEMANTIC_TAGS": 3
-  },
   "src/components/staff/StaffScheduleCalendar.tsx": {
     "NO_NONSEMANTIC_TAGS": 10
   },
   "src/components/staff/StaffScheduleDetailPanel.tsx": {
     "NO_NONSEMANTIC_TAGS": 12
-  },
-  "src/components/subscription/PackageGalleryCard.tsx": {
-    "NO_NONSEMANTIC_TAGS": 24
-  },
-  "src/components/subscription/PackagePicker.tsx": {
-    "NO_NONSEMANTIC_TAGS": 4
-  },
-  "src/components/subscription/PackagePickerDetails.tsx": {
-    "NO_NONSEMANTIC_TAGS": 14
-  },
-  "src/components/subscription/PackagePickerLightbox.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
   },
   "src/components/trainer/session-detail-modal/session-modal-parts.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
@@ -91,33 +73,6 @@
     "NO_NONSEMANTIC_TAGS": 7
   },
   "src/components/workout/PlanBuilderUI.tsx": {
-    "NO_NONSEMANTIC_TAGS": 2
-  },
-  "src/layouts/AuthLayout.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/layouts/DashboardLayout.tsx": {
-    "NO_NONSEMANTIC_TAGS": 2
-  },
-  "src/pages/auth/AuthFormPrimitives.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/pages/auth/AuthShell.tsx": {
-    "NO_NONSEMANTIC_TAGS": 8
-  },
-  "src/pages/auth/ForgotPasswordPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/pages/auth/LoginPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 8
-  },
-  "src/pages/auth/NewPasswordPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 4
-  },
-  "src/pages/auth/OtpInput.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/pages/auth/ResetPasswordPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/home/ContactPage.tsx": {
@@ -155,15 +110,6 @@
   },
   "src/pages/home/TrainersPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/pages/liff/LiffEntryPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 5
-  },
-  "src/pages/member/attendance/AttendancePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 1
-  },
-  "src/pages/member/subscription/AvailablePackagesModal.tsx": {
-    "NO_NONSEMANTIC_TAGS": 15
   },
   "src/pages/owner/dashboard/OwnerAlertsSection.tsx": {
     "NO_NONSEMANTIC_TAGS": 27

@@ -5,6 +5,7 @@ import { authService } from "@/services/auth.service";
 import { getApiError, isNetworkError } from "@/lib/api-error";
 import { ButtonLink } from '@/components/ui/actions'
 import { Form } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 import { AuthShell, BtnPrimary, ErrorMsg, PasswordField, TextLink } from "./_authui";
 
 export default function NewPasswordPage() {
@@ -43,22 +44,22 @@ export default function NewPasswordPage() {
   if (done) {
     return (
       <AuthShell>
-        <div className="flex flex-col gap-5 items-center text-center">
-          <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-action-primary-soft border border-action-primary-soft-border">
+        <Flex as="section" direction="column" align="center" gap={5} className="text-center">
+          <Flex align="center" justify="center" className="w-16 h-16 rounded-2xl bg-action-primary-soft border border-action-primary-soft-border">
             <Check size={28} className="text-action-primary" strokeWidth={2.5} />
-          </div>
-          <div>
+          </Flex>
+          <header>
             <h2 className="text-xl sm:text-2xl font-bold text-fg-primary mb-2">
               {t("resetPassword.successTitle")}
             </h2>
             <p className="text-sm text-fg-secondary leading-relaxed">
               {t("resetPassword.successBody")}
             </p>
-          </div>
+          </header>
           <ButtonLink to="/login" variant="primary" size="wide">
             {t("resetPassword.loginNow")}
           </ButtonLink>
-        </div>
+        </Flex>
       </AuthShell>
     );
   }
@@ -66,14 +67,14 @@ export default function NewPasswordPage() {
   return (
     <AuthShell backTo="/forgot-password" backLabel={t("resetPassword.backLabel")}>
       <Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-        <div className="text-center mb-1">
+        <header className="text-center mb-1">
           <h1 className="text-xl sm:text-2xl font-bold text-fg-primary mb-1.5">
             {t("resetPassword.newPasswordTitle")}
           </h1>
           <p className="text-sm text-fg-muted leading-relaxed">
             {t("resetPassword.newPasswordSubtitle")}
           </p>
-        </div>
+        </header>
         <PasswordField
           label={t("resetPassword.newPassword")}
           placeholder={t("resetPassword.newPasswordPlaceholder")}

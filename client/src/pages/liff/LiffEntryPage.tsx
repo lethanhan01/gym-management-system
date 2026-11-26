@@ -6,6 +6,7 @@ import { authService } from '@/services/auth.service'
 import { useAuthStore } from '@/stores/authStore'
 import { getApiError } from '@/lib/api-error'
 import { Button, ButtonLink } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
 import { LanguageSwitcher } from '@/components/ui/typography'
 import { Spinner } from '@/components/shared/spinner/Spinner'
 
@@ -138,14 +139,14 @@ export default function LiffEntryPage() {
 
   return (
     <>
-      <div className="fixed top-4 right-5 z-50">
+      <Box className="fixed top-4 right-5 z-50">
         <LanguageSwitcher />
-      </div>
-      <div className="flex min-h-screen items-center justify-center bg-background">
+      </Box>
+      <main className="flex min-h-screen items-center justify-center bg-background">
         {displayError ? (
-          <div className="text-center">
+          <section className="text-center">
             <p className="text-error mb-4">{displayError}</p>
-            <div className="space-x-2">
+            <Box className="space-x-2">
               <Button
                 type="button"
                 variant="primary"
@@ -156,18 +157,18 @@ export default function LiffEntryPage() {
               <ButtonLink to="/login" variant="secondary">
                 {t('liff.backToLogin')}
               </ButtonLink>
-            </div>
-          </div>
+            </Box>
+          </section>
         ) : (
-          <div className="text-center">
+          <section className="text-center">
             <Spinner size={40} className="mb-4 text-action-primary mx-auto block" />
             <p className="text-on-surface-variant text-sm">{t('liff.loggingIn')}</p>
             <p className="text-on-surface-variant text-xs mt-2 opacity-70">
               Loading {attemptCount}/{MAX_ATTEMPTS}
             </p>
-          </div>
+          </section>
         )}
-      </div>
+      </main>
     </>
   )
 }

@@ -8,6 +8,7 @@ import { toast } from '@/lib/toast'
 import { PageLoader } from '@/components/shared/spinner/Spinner'
 import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
 import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
 import { useAuthStore } from '@/stores/authStore'
 import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { authService } from '@/services/auth.service'
@@ -107,7 +108,7 @@ export default function DashboardLayout() {
   }
 
   return (
-    <div
+    <Box
       className={`rogym-dashboard-layout min-h-screen bg-background ${showSidebar ? 'has-sidebar' : ''}`}
     >
       {showSidebar && (
@@ -124,7 +125,7 @@ export default function DashboardLayout() {
           <Sidebar isMobileOpen={isSidebarOpen} onCloseMobile={() => setIsSidebarOpen(false)} />
         </>
       )}
-      <div className="flex flex-col min-h-screen">
+      <Flex direction="column" className="min-h-screen">
         {/* Mobile Header Bar */}
         <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
           {showSidebar ? (
@@ -137,7 +138,7 @@ export default function DashboardLayout() {
               <Menu size={20} />
             </Button>
           ) : (
-            <div className="w-10" />
+            <Box className="w-10" aria-hidden="true" />
           )}
         </header>
 
@@ -154,9 +155,9 @@ export default function DashboardLayout() {
             </ErrorBoundary>
           </Suspense>
         </main>
-      </div>
+      </Flex>
       <BottomNav />
       <FloatingChatWidget />
-    </div>
+    </Box>
   )
 }

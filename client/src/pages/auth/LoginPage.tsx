@@ -10,7 +10,8 @@ import { useAuthStore, type AuthUser } from '@/stores/authStore'
 import { queryKeys } from '@/lib/query-keys'
 import { getApiError, isApiUnauthorized, isNetworkError } from '@/lib/api-error'
 import { Form } from '@/components/ui/forms'
-import { LineIcon } from '@/components/ui/typography'
+import { Box, Flex, Separator } from '@/components/ui/layout'
+import { LineIcon, Text } from '@/components/ui/typography'
 import { Spinner } from '@/components/shared/spinner/Spinner'
 import { AuthShell, BtnPrimary, TextLink, MutedLink, Field, PasswordField, ErrorMsg } from './_authui'
 
@@ -160,12 +161,12 @@ export default function LoginPage() {
   return (
     <AuthShell>
       <Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-        <div className="text-center space-y-1.5">
+        <header className="text-center space-y-1.5">
           <h1 className="text-2xl font-bold text-white">{t('login.title')}</h1>
           <p className="text-sm text-white/70">{t('login.subtitle')}</p>
-        </div>
+        </header>
 
-        <div className="space-y-4">
+        <Box className="space-y-4">
           <Field
             label={t('login.email')}
             type="email"
@@ -185,11 +186,11 @@ export default function LoginPage() {
             onChange={setPass}
             icon={Lock}
           />
-        </div>
+        </Box>
 
-        <div className="flex justify-end">
+        <Flex justify="end">
           <MutedLink to="/forgot-password">{t('login.forgotPassword')}</MutedLink>
-        </div>
+        </Flex>
 
         {error && <ErrorMsg message={error} />}
 
@@ -197,14 +198,11 @@ export default function LoginPage() {
           {loading ? t('login.submitting') : t('login.submit')}
         </BtnPrimary>
 
-        <div className="relative my-4">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-line-subtle" />
-          </div>
-          <div className="relative flex justify-center text-xs">
-            <span className="bg-surface-deep px-2 text-fg-muted">{t('login.or')}</span>
-          </div>
-        </div>
+        <Flex align="center" gap={3} className="my-4">
+          <Separator className="my-0 flex-1" />
+          <Text size="xs" tone="neutral">{t('login.or')}</Text>
+          <Separator className="my-0 flex-1" />
+        </Flex>
 
         <BtnPrimary 
           type="button" 

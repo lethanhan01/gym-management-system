@@ -6,7 +6,9 @@ import type { Package } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { SearchToolbar } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { Spinner } from '@/components/shared/spinner/Spinner'
 import { formatVnd } from '@/utils/currency'
 import { parsePackageBenefits } from '@/utils/package'
@@ -27,22 +29,22 @@ const NEXT_PT_FILTER: Record<PtFilterOption, PtFilterOption> = {
 function renderPtFilterButtonContent(filter: PtFilterOption) {
   if (filter === 'pt') {
     return (
-      <span className="flex items-center gap-1">
+      <>
         <Users size={12} /> Có PT
-      </span>
+      </>
     )
   }
   if (filter === 'no-pt') {
     return (
-      <span className="flex items-center gap-1">
+      <>
         <UserX size={12} /> Không PT
-      </span>
+      </>
     )
   }
   return (
-    <span className="flex items-center gap-1">
+    <>
       <ArrowUpDown size={12} /> Lọc PT
-    </span>
+    </>
   )
 }
 
@@ -92,9 +94,9 @@ export function AvailablePackagesModal({
   function renderListContent() {
     if (loading) {
       return (
-        <div className="flex justify-center py-10">
+        <Flex justify="center" className="py-10">
           <Spinner size={20} className="text-action-accent" />
-        </div>
+        </Flex>
       )
     }
 
@@ -107,29 +109,29 @@ export function AvailablePackagesModal({
     }
 
     return (
-      <div className="space-y-3">
+      <Box className="space-y-3">
         {filteredPackages.map((p) => {
           const bens = parsePackageBenefits(p.benefits)
           return (
             <Card key={p.packageId} variant="compact">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+              <Flex align="start" justify="between" gap={3}>
+                <Box className="min-w-0 flex-1">
+                  <Flex align="center" gap={2}>
                     <h3 className="break-words font-bold text-fg-primary">{p.name}</h3>
                     {p.includesPt && (
                       <Badge tone="accent" size="sm">
                         {t('subscription.current.packageDetail.withPt')}
                       </Badge>
                     )}
-                  </div>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-fg-secondary">
-                    <span>{t('subscription.current.packageDetail.days', { count: p.durationDays })}</span>
-                    <span className="font-semibold text-action-accent">
+                  </Flex>
+                  <Flex align="center" gap={3} className="mt-1 text-xs text-fg-secondary">
+                    <Text size="xs" tone="muted">{t('subscription.current.packageDetail.days', { count: p.durationDays })}</Text>
+                    <Text size="xs" weight="semibold" tone="accent">
                       {formatVnd(p.price)}
-                    </span>
-                  </div>
-                </div>
-              </div>
+                    </Text>
+                  </Flex>
+                </Box>
+              </Flex>
               {bens.length > 0 && (
                 <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {bens.map((b) => (
@@ -149,7 +151,7 @@ export function AvailablePackagesModal({
             </Card>
           )
         })}
-      </div>
+      </Box>
     )
   }
 
@@ -160,7 +162,7 @@ export function AvailablePackagesModal({
       onClose={onClose}
       size="lg"
     >
-      <div className="space-y-4">
+      <Box className="space-y-4">
         {/* Search + PT toggle */}
         <SearchToolbar
           variant="plain"
@@ -181,8 +183,8 @@ export function AvailablePackagesModal({
         />
 
         {/* Sort row */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-fg-muted">{t('subscription.current.packageModal.sortLabel')}</span>
+        <Flex align="center" gap={2}>
+          <Text size="xs" tone="neutral">{t('subscription.current.packageModal.sortLabel')}</Text>
           <Button
             variant="outline-white"
             size="compact"
@@ -193,13 +195,13 @@ export function AvailablePackagesModal({
               ? t('subscription.current.packageModal.sortAZ')
               : t('subscription.current.packageModal.sortZA')}
           </Button>
-        </div>
+        </Flex>
 
         {/* List */}
-        <div className="max-h-[50vh] overflow-y-auto space-y-3 pr-1">
+        <Box as="section" className="max-h-[50vh] overflow-y-auto space-y-3 pr-1">
           {renderListContent()}
-        </div>
-      </div>
+        </Box>
+      </Box>
     </Modal>
   )
 }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAttendanceLogsQuery } from '@/hooks/queries/useAttendanceLogsQuery'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Page, PageHeader } from '@/components/ui/layout'
 import { getApiError } from '@/lib/api-error'
 import { useAuthStore } from '@/stores/authStore'
 import { toISODate } from './attendance-utils'
@@ -101,7 +101,7 @@ export default function AttendancePage() {
           )}
         </section>
 
-        <div className="hidden lg:block">
+        <Box className="hidden lg:block">
           <AttendanceListSidebar
             logs={listLogs}
             from={from}
@@ -111,7 +111,7 @@ export default function AttendancePage() {
             loading={listLoading}
             error={listError}
           />
-        </div>
+        </Box>
       </main>
     </Page>
   )
