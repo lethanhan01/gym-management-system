@@ -35,6 +35,8 @@ const TARGET_FILES = [
   path.resolve(CLIENT_DIR, 'src/lib/README.md'),
   path.resolve(CLIENT_DIR, 'src/services/README.md'),
   path.resolve(CLIENT_DIR, 'src/stores/README.md'),
+  path.resolve(CLIENT_DIR, 'src/styles/README.md'),
+  path.resolve(CLIENT_DIR, 'src/types/README.md'),
   path.resolve(CLIENT_DIR, 'src/utils/README.md'),
 ];
 
@@ -60,6 +62,7 @@ function getExtendedMarkdownFiles() {
     path.join(CLIENT_DIR, 'src'),
     path.join(REPO_ROOT, '.agents', 'rules'),
     path.join(REPO_ROOT, '.agents', 'skills', 'rogym-frontend-conventions'),
+    path.join(REPO_ROOT, '.agents', 'skills', 'supabase'),
   ];
   const standalone = [
     path.join(CLIENT_DIR, 'FRONTEND_CONVENTIONS.md'),
@@ -171,6 +174,12 @@ const REQUIRED_KEYWORDS_BY_FILE = {
   ],
   'src/stores/README.md': [
     'Zustand', 'Client State', 'onLogout', 'Atomic Selectors', 'Vitest'
+  ],
+  'src/styles/README.md': [
+    'Design Tokens', '100% HEX', 'Semantic Tokens'
+  ],
+  'src/types/README.md': [
+    'TypeScript', 'SSOT', 'Services'
   ],
   'src/utils/README.md': [
     'Pure Functions', 'UTC+7', 'cn', 'pii-masker', 'Vitest'
@@ -615,6 +624,10 @@ function checkMarkdownCodeBlocks(targetFiles) {
               console.error(`❌ [${fileName}:${actualLineNumber}] Import lỗi thời "@\/lib\/pii-masker". Bắt buộc đổi sang "@\/utils\/pii-masker"!`);
               errors++;
             }
+            if (/from\s+['"]@\/lib\/date['"]/.test(trimmed)) {
+              console.error(`❌ [${fileName}:${actualLineNumber}] Import lỗi thời "@\/lib\/date". Bắt buộc đổi sang "@\/utils\/date"!`);
+              errors++;
+            }
             if (/(?:text|bg|border|ring)-slate-\d+/.test(trimmed)) {
               if (!trimmed.includes('rogym-convention-exempt') && !trimmed.includes('//')) {
                 console.error(`❌ [${fileName}:${actualLineNumber}] Sử dụng màu thô Slate ("${trimmed}"). Bắt buộc dùng Semantic Tokens (text-muted-foreground, bg-card, border-border)!`);
@@ -639,6 +652,58 @@ function checkMarkdownCodeBlocks(targetFiles) {
   }
 
   console.log(`✅ [Code Block Linter] Đã kiểm tra ${codeBlocksCount} khối mã nguồn (${errors} lỗi).`);
+  return errors;
+}
+
+function checkRuleIdTwoWaySync() {
+  console.log('\n🔍 Đối soát 2 chiều Core Rule IDs giữa QUICK_REFERENCE.md và 17 chuyên đề (01..17)...');
+  const quickRefPath = path.resolve(DOCS_DIR, 'QUICK_REFERENCE.md');
+  if (!fs.existsSync(quickRefPath)) {
+    console.error(`❌ Không tìm thấy ${quickRefPath}`);
+    return 1;
+  }
+
+  const qrContent = fs.readFileSync(quickRefPath, 'utf-8');
+  const qrRuleRegex = /\[\s*`((?:STD|SEM|A11Y|SEC|PERF|OBS|API|I18N|OPS|MOTION|MOB)-(?:[A-Z]+-)?\d{3})`\s*\]\(\.\/\d{2}-[^)]+#([^)]+)\)/g;
+  const qrRuleIds = new Set();
+  let match;
+  while ((match = qrRuleRegex.exec(qrContent)) !== null) {
+    qrRuleIds.add(match[1].toUpperCase());
+  }
+
+  const topicFiles = fs
+    .readdirSync(DOCS_DIR)
+    .filter((f) => /^\d{2}-.*\.md$/.test(f))
+    .map((f) => path.join(DOCS_DIR, f));
+
+  const anchorRegex = /<a\s+id=["']((?:std|sem|a11y|sec|perf|obs|api|i18n|ops|motion|mob)-(?:[a-z]+-)?\d{3})["']/gi;
+  const docRuleIds = new Set();
+  for (const tf of topicFiles) {
+    const content = fs.readFileSync(tf, 'utf-8');
+    let m;
+    while ((m = anchorRegex.exec(content)) !== null) {
+      docRuleIds.add(m[1].toUpperCase());
+    }
+  }
+
+  let errors = 0;
+  const missingInDocs = [...qrRuleIds].filter((id) => !docRuleIds.has(id)).sort();
+  const missingInQr = [...docRuleIds].filter((id) => !qrRuleIds.has(id)).sort();
+
+  if (missingInDocs.length > 0) {
+    console.error(`❌ [2-Way Rule ID Sync] ${missingInDocs.length} Rule ID có trong QUICK_REFERENCE.md nhưng thiếu anchor <a id="..."> trong docs/01..17:`);
+    missingInDocs.forEach((id) => console.error(`   - ${id}`));
+    errors += missingInDocs.length;
+  }
+  if (missingInQr.length > 0) {
+    console.error(`❌ [2-Way Rule ID Sync] ${missingInQr.length} Rule ID có anchor trong docs/01..17 nhưng thiếu trong QUICK_REFERENCE.md:`);
+    missingInQr.forEach((id) => console.error(`   - ${id}`));
+    errors += missingInQr.length;
+  }
+
+  if (errors === 0) {
+    console.log(`✅ [2-Way Rule ID Sync] 100% (${qrRuleIds.size}/${docRuleIds.size}) Core Rule IDs đồng bộ 2 chiều giữa QUICK_REFERENCE.md và 17 chuyên đề.`);
+  }
   return errors;
 }
 
@@ -683,6 +748,8 @@ function verifyFiles() {
   const appendixResult = checkAppendixBSync(TARGET_FILES);
   totalErrors += appendixResult.errors;
   totalWarnings += appendixResult.warnings;
+
+  totalErrors += checkRuleIdTwoWaySync();
 
   console.log('\n📊 Thống kê cấu trúc hiện tại (Core Docs):');
   console.table(fileStats);

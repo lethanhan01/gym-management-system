@@ -1,7 +1,8 @@
 # RoGym Styles & Design Tokens Architecture
 
 > **Tài liệu chuẩn kiến trúc CSS & Hệ thống Design Tokens cho RoGym Frontend (`client/src/styles`)**  
-> Tuân thủ nghiêm ngặt chuẩn Semantic HTML & Design Tokens 2 tầng, kỷ luật 100% HEX trong primitives, 100% Semantic Tokens trong components và tương phản WCAG 2.1 AA.  
+> **Phiên bản:** 1.0 (Enterprise Strict Quality Standard)  
+> Tuân thủ nghiêm ngặt chuẩn Semantic HTML & Design Tokens 2 tầng, kỷ luật 100% HEX trong primitives, 100% Semantic Tokens trong components và tương phản WCAG 2.2 AA.  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../../FRONTEND_CONVENTIONS.md) | [**Kiến Trúc UI Components** (`src/components/README.md`)](../components/README.md) | [**Chuyên Đề 06: Styling & Design Tokens** (`docs/06-styling-and-design-tokens.md`)](../../docs/06-styling-and-design-tokens.md) | [**Chuyên Đề 08: Hệ Thống Thiết Kế Ngữ Nghĩa** (`docs/08-semantic-design-system.md`)](../../docs/08-semantic-design-system.md)
 
 ---

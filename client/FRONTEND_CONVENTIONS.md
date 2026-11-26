@@ -1,11 +1,15 @@
 # Quy Chuẩn Lập Trình Frontend Doanh Nghiệp (Enterprise Frontend Conventions Blueprint)
 
 > **Dự án:** Khung Tiêu Chuẩn Doanh Nghiệp & Hồ Sơ Dự Án RoGym  
-> **Phạm vi kỹ thuật:** Frontend SPA (`client/`) — React 18.3 & React 19 Ready, TypeScript 5.4, Vite 5.2, Tailwind CSS 3.4, TanStack Query 5.35, Zustand 4.5, Radix UI, Vitest 2.1  
-> **Cổng vào tài liệu chuyên sâu:** [Bản Đồ Tài Liệu & 4 Lộ Trình Đọc](./docs/README.md)  
+> **Phạm vi kỹ thuật:** Frontend SPA (`client/`) — React 19.0, TypeScript 5.4, Vite 5.2, Tailwind CSS 4.3, TanStack Query 5.35, Zustand 4.5, Zod 4.6, Radix UI 1.4, Vitest 2.1  
+> **Cổng vào tài liệu chuyên sâu:** [Bản Đồ Tài Liệu & 4 Lộ Trình Đọc](./docs/README.md) | [Feature Implementation Specs](./docs/features/README.md)  
 > **Cơ sở tham chiếu quốc tế:** [React.dev](https://react.dev), [Bulletproof React](https://github.com/alan2207/bulletproof-react), [TkDodo's Practical React Query](https://tkdodo.eu/blog), [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/), [OWASP](https://owasp.org), [Web.dev Core Web Vitals](https://web.dev/vitals/), [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807), [Vercel React Best Practices](https://vercel.com)  
-> **Phiên bản:** 8.0 (Enterprise Quality Standard — 17 Spokes & Universal Decoupling)  
+> **Phiên bản:** 8.1 (Enterprise Quality Standard — 17 Spokes, Verified Stack & Feature Contracts)  
 > **Trạng thái:** Bắt buộc tuân thủ 100% đối với toàn bộ kỹ sư, AI Assistant và quy trình Code Review / CI Scan
+
+> [!NOTE]
+> **Quy ước Trạng thái Thư viện (`[Active]` vs `[Target]`):**
+> Toàn bộ phiên bản cài đặt thật được chốt tại [`client/AGENTS.md`](./AGENTS.md#1-verified-project-stack-clientpackagejson-anti-hallucination). Các thư viện thuộc chuẩn doanh nghiệp mục tiêu nhưng **chưa cài** trong `client/package.json` (`react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook`) được gắn nhãn `[Target]` — kỹ sư và AI không tự ý import khi chưa cài đặt.
 
 > [!TIP]
 > 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  
@@ -173,7 +177,7 @@ flowchart TD
 | **02** | **Quản Trị Ngoại Lệ Có Cấu Trúc**            | `STRICT` | Comment bắt buộc `{/* rogym-convention-exempt: RULE_ID [Lý do] */}`.                    | Script tĩnh (Rule 2, 7)       |
 | **03** | **Primitive Boundary Enforcement**           | `STRICT` | Chỉ `ui/` và `shared/` được chứa native `<button>`, `<a>`, `<form>`.                    | Script tĩnh (Rule 2)          |
 | **04** | **Memoization & Performance Tỉnh Táo**       | `STRICT` | Cấm premature `useMemo`/`useCallback` cho chuỗi/boolean đơn giản.                       | Code Review + DoD             |
-| **05** | **Server State qua TanStack Query v5**       | `STRICT` | Bắt buộc dùng `queryKeys` factory từ `@/lib/query-keys.ts` (10 domains).                | Code Review + Test            |
+| **05** | **Server State qua TanStack Query v5**       | `STRICT` | Bắt buộc dùng `queryKeys` factory từ `@/lib/query-keys.ts` (13 domains).                | Code Review + Test            |
 | **06** | **Global State qua Zustand Tối Giản**        | `STRICT` | Dùng Atomic Selectors; cấm lấy cả store; dùng `useShallow`.                             | Code Review                   |
 | **07** | **URL State First cho Phân Trang/Lọc**       | `STRICT` | Đồng bộ 2 chiều pagination, filter, search vào `useSearchParams`.                       | Code Review + UX Test         |
 | **08** | **Design Tokens & 100% CSS HEX**             | `STRICT` | 100% mã màu trong `styles/` dùng HEX (6/8-digit); cấm `rgba`, `color-mix`, `#fff`.      | Script tĩnh (Rule 1)          |
@@ -312,7 +316,7 @@ Trước khi commit mã nguồn hoặc tạo Pull Request, mọi kỹ sư bắt 
 
 - [ ] **1. Tháp Ngữ Nghĩa:** Trang của tôi có chứa thẻ `<button>`, `<a>`, `<form>` native nào không? (Nếu có ➔ thay bằng `Button`, `ButtonLink`, `Form`).
 - [ ] **2. Thẻ Non-semantic & Ngoại Lệ:** Có thẻ `<div>` hoặc `<span>` nào thiếu comment `{/* rogym-convention-exempt: ... */}` không?
-- [ ] **3. Phân Tầng State:** Dữ liệu API có được quản lý bằng TanStack Query v5 với đúng `queryKeys` factory (10 domains) không?
+- [ ] **3. Phân Tầng State:** Dữ liệu API có được quản lý bằng TanStack Query v5 với đúng `queryKeys` factory (13 domains) không?
 - [ ] **4. Khử useEffect Thừa & Falsy Leakage:** Tôi có đang dùng `useEffect` để đồng bộ state phụ không? Conditional render có dùng `items.length > 0 ? ... : null` không?
 - [ ] **5. Zustand Selector:** Khi dùng Zustand Store, tôi đã dùng atomic selector (`useStore(s => s.prop)`) chưa?
 - [ ] **6. URL Params:** Trạng thái trang (trang hiện tại, bộ lọc, tab) đã được đẩy lên URL search params chưa?

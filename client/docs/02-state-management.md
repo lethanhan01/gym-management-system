@@ -48,7 +48,7 @@
    - 8.2. [Quy tắc định lượng: Render trực tiếp vs useMemo](#82-quy-tắc-định-lượng-render-trực-tiếp-vs-usememo)
    - 8.3. [Kỹ thuật reset state tự nhiên bằng React Key](#83-kỹ-thuật-reset-state-tự-nhiên-bằng-react-key)
 9. [TẦNG 2: RoGym Implementation Profile — Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State](#9-tầng-2-rogym-implementation-profile-đặc-tả-triển-khai-chuyên-sâu-từng-lớp-state)
-   - 9.1. [Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains](#91-lớp-1-server-state-với-tanstack-query-v5-query-key-factory-10-domains)
+   - 9.1. [Lớp 1: Server State với TanStack Query v5 & Query Key Factory 13 Domains](#91-lớp-1-server-state-với-tanstack-query-v5-query-key-factory-13-domains)
    - 9.2. [Lớp 2: Global Client State với Zustand & Atomic Selectors](#92-lớp-2-global-client-state-với-zustand-atomic-selectors)
    - 9.3. [Lớp 3: URL State với useSearchParams](#93-lớp-3-url-state-với-usesearchparams)
    - 9.4. [Lớp 4: Local UI State với Primitive Boundaries](#94-lớp-4-local-ui-state-với-primitive-boundaries)
@@ -639,7 +639,7 @@ Khi một màn hình chuyển đổi giữa các thực thể khác nhau (ví d�
 ## 9. TẦNG 2: RoGym Implementation Profile — Đặc Tả Triển Khai Chuyên Sâu Từng Lớp State
 
 <a id="server-state"></a>
-### 9.1. Lớp 1: Server State với TanStack Query v5 & Query Key Factory 10 Domains
+### 9.1. Lớp 1: Server State với TanStack Query v5 & Query Key Factory 13 Domains
 
 > [!IMPORTANT]
 > 🧭 **ĐIỀU HƯỚNG TÀI LIỆU CHUYÊN SÂU — DOMAIN HOOKS & SERVER STATE QUERIES:**  
@@ -652,7 +652,7 @@ Khi một màn hình chuyển đổi giữa các thực thể khác nhau (ví d�
 > - [Chương 4: Cẩm Nang Tái Cấu Trúc & 5 Anti-patterns Điển Hình](../src/hooks/README.md#chương-4-cẩm-nang-tái-cấu-trúc-5-anti-patterns-điển-hình-refactoring-playbook)  
 > - [Chương 6: Catalog Toàn Diện 100% Hooks (`hooks/` & `hooks/queries/`)](../src/hooks/README.md#chương-6-catalog-toàn-diện-100-hooks-hooks-hooksqueries)
 
-Toàn bộ các API queries trong `client/src` bắt buộc gọi khóa truy vấn thông qua tệp tập trung [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) bao phủ đủ 10 domains cốt lõi:
+Toàn bộ các API queries trong `client/src` bắt buộc gọi khóa truy vấn thông qua tệp tập trung [`client/src/lib/query-keys.ts`](../src/lib/query-keys.ts) bao phủ đủ 13 domains cốt lõi:
 
 | STT | Domain Key | Phạm Vi Dữ Liệu | Thời Gian Fresh (`staleTime`) | Cơ Chế Invalidation | Link Chi Tiết Sang `src/hooks/README.md` |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -1073,7 +1073,7 @@ Bảng tiêu chuẩn phục vụ Developer tự kiểm tra và Tech Lead / Revie
 | :---: | :--- | :---: | :--- | :--- | :---: |
 | **1** | **Phân tầng chuẩn xác** | Tiêu chuẩn 02 | Dữ liệu thuộc đúng 1 trong 4 tầng (Server, Global, URL, Local UI) theo State Decision Tree. | Code Review & Kiến trúc luồng | Bắt buộc |
 | **2** | **100% Server State qua React Query** | Tiêu chuẩn 05 | Không lưu bất kỳ dữ liệu API nào trong Zustand hay `useState`. | Code Review data ownership | Bắt buộc |
-| **3** | **Query Key Factory tập trung** | Tiêu chuẩn 05 | 100% query keys gọi từ `@/lib/query-keys.ts` (10 domains); tuyệt đối không có key trần. | `grep -rn "queryKey:" client/src/pages` | Bắt buộc |
+| **3** | **Query Key Factory tập trung** | Tiêu chuẩn 05 | 100% query keys gọi từ `@/lib/query-keys.ts` (13 domains); tuyệt đối không có key trần. | `grep -rn "queryKey:" client/src/pages` | Bắt buộc |
 | **4** | **Stale Time có chủ đích** | Tiêu chuẩn 05 | Query danh mục ít biến động cấu hình `staleTime: 5 * 60 * 1000`; không để 0 vô lý gây spam request. | Code Review query config | Bắt buộc |
 | **5** | **Invalidation chuẩn xác** | Tiêu chuẩn 05 | Sau mutation, gọi `invalidateQueries` đúng namespace của query key factory. | Code Review mutation hooks | Bắt buộc |
 | **6** | **Zustand Atomic Selectors** | Tiêu chuẩn 06 | 100% lệnh đọc store dùng `useStore(s => s.field)` hoặc `useShallow`; cấm destructure root store. | `grep -rn "useAuthStore()" client/src` | Bắt buộc |

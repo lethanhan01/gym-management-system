@@ -110,11 +110,12 @@ flowchart TD
 
 ## 2. Bối Cảnh Kỹ Thuật Dự Án RoGym Frontend
 
-RoGym là nền tảng quản lý phòng tập thể hình quy mô doanh nghiệp với kiến trúc Single Page Application (SPA). Toàn bộ hệ thống frontend được xây dựng trên stack công nghệ hiện đại:
-- **Ngôn ngữ & Runtime:** React 18.3, TypeScript 5.4, Vite 5.2.
-- **Quản lý Dữ liệu & State:** TanStack Query v5.35 (Server Cache), Zustand 4.5 (Client Session), React Router DOM (URL State).
-- **Giao diện & Styling:** Tailwind CSS 3.4 kết hợp CSS Design Tokens thuần 100% HEX, Radix UI Primitives, Lucide React Icons.
-- **Kiểm thử tự động:** Vitest 2.1 runner, React Testing Library, jsdom environment, tích hợp CI GitHub Actions và script kiểm toán tĩnh `audit-conventions.mjs`.
+RoGym là nền tảng quản lý phòng tập thể hình quy mô doanh nghiệp với kiến trúc Single Page Application (SPA). Toàn bộ hệ thống frontend được xây dựng trên stack công nghệ xác minh theo `client/package.json`:
+- **Ngôn ngữ & Runtime (`[Active]`):** React 19.0, TypeScript 5.4, Vite 5.2.
+- **Quản lý Dữ liệu, Validation & State (`[Active]`):** TanStack Query v5.35 (Server Cache, 13 domains `queryKeys`), `@tanstack/react-virtual` 3.14, Zustand 4.5 (5 Client Stores), Zod 4.6, React Router DOM 6.23, Socket.IO Client 4.8.
+- **Giao diện, i18n, Bảo mật & Mobile (`[Active]`):** Tailwind CSS 4.3 (`@tailwindcss/vite`) kết hợp CSS Design Tokens thuần 100% HEX, Radix UI 1.4, Lucide React Icons, Sonner Toast, `i18next`/`react-i18next`, `dompurify`, `@line/liff` 2.29, `@vercel/analytics`.
+- **Kiểm thử & Kiểm toán (`[Active]`):** Vitest 2.1, React Testing Library 16, `@line/liff-mock`, `audit-conventions.mjs`, `verify-docs-integrity.mjs`.
+- **Công cụ mở rộng trên lộ trình (`[Target]` — chưa cài trong `client/package.json`):** `react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook` (xem chi tiết tại [`client/AGENTS.md`](../AGENTS.md#1-verified-project-stack-clientpackagejson-anti-hallucination)).
 
 ---
 
@@ -154,7 +155,20 @@ Bên cạnh 17 chuyên đề nghiệp vụ, mỗi thư mục chức năng trong 
 | `src/services/` | [`../src/services/README.md`](../src/services/README.md) | 28 RESTful API services, giao thức AbortSignal bắt buộc, xử lý lỗi RFC 7807/9457. |
 | `src/stores/` | [`../src/stores/README.md`](../src/stores/README.md) | Quản lý Client State bằng Zustand, ranh giới cấm Server Cache, atomic selectors & đa tab. |
 | `src/styles/` | [`../src/styles/README.md`](../src/styles/README.md) | Hệ thống Design Tokens 2 tầng 100% HEX, Dark mode chống FOUC, Container Queries. |
+| `src/types/` | [`../src/types/README.md`](../src/types/README.md) | 23 modules TypeScript Types tập trung (SSOT cho DTOs, Enums, API contracts). |
 | `src/utils/` | [`../src/utils/README.md`](../src/utils/README.md) | Generic Formatters, PII Masker, và Domain Business Calculators (subscription, shift, package). |
+
+### 3.2. Danh Mục Hợp Đồng Triển Khai Theo Tính Năng (`docs/features/`)
+
+Để triển khai tính năng nhanh, đúng API contract và tránh sai lệch edge-case, mỗi phân hệ nghiệp vụ trọng yếu có một Feature Spec cô đọng (< 80 dòng):
+
+| Phân hệ | Tài liệu Spec | Phạm vi nghiệp vụ |
+| :--- | :--- | :--- |
+| **Index & Quy ước** | [`./features/README.md`](./features/README.md) | Bản đồ Feature Specs & quy tắc As-Built Living Docs |
+| **Template chuẩn** | [`./features/TEMPLATE.md`](./features/TEMPLATE.md) | Khung 5 phần bắt buộc khi tạo spec tính năng mới |
+| **Auth, RBAC & LIFF** | [`./features/auth-rbac-liff.md`](./features/auth-rbac-liff.md) | Đăng nhập, OTP Reset, RBAC 5 vai trò & LINE LIFF |
+| **Booking & Schedule** | [`./features/booking-schedule.md`](./features/booking-schedule.md) | Đặt lịch PT, lịch dạy HLV & quản lý ca tập |
+| **Subscription & Payment** | [`./features/subscription-payment.md`](./features/subscription-payment.md) | Gói tập, hợp đồng hội viên, gia hạn & thanh toán |
 
 ---
 

@@ -12,11 +12,11 @@
 2. [Checklist Nghiệm Thu PR 12 Tiêu Chí Vàng (Definition of Done)](#2-checklist-nghiệm-thu-pr-12-tiêu-chí-vàng-definition-of-done)
 3. [Top 4 Công Thức Viết Mã Cốt Lõi (Cheat-Recipes)](#3-top-4-công-thức-viết-mã-cốt-lõi-cheat-recipes)
    - [Recipe 1: Tạo Component Mới Chuẩn CVA & Primitive Boundary](#recipe-1-tạo-component-mới-chuẩn-cva-primitive-boundary)
-   - [Recipe 2: Tạo Biểu Mẫu Chuẩn Type-Safe Với Zod & Form Primitives](#recipe-2-tạo-biểu-mẫu-chuẩn-type-safe-với-zod-form-primitives)
+   - [Recipe 2: Tạo Biểu Mẫu Chuẩn Type-Safe Với Zod v4 & Form Primitives](#recipe-2-tạo-biểu-mẫu-chuẩn-type-safe-với-zod-v4-form-primitives)
    - [Recipe 3: Tạo Data-Fetching Hook Chuẩn TanStack Query & AbortController](#recipe-3-tạo-data-fetching-hook-chuẩn-tanstack-query-abortcontroller)
    - [Recipe 4: Viết Unit Test Chuẩn Vitest + React Testing Library](#recipe-4-viết-unit-test-chuẩn-vitest-react-testing-library)
 4. [Bảng Tổng Hợp 11 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp](#4-bảng-tổng-hợp-11-nhóm-tiền-tố-quy-chuẩn-doanh-nghiệp)
-5. [Phụ Lục Tra Cứu Toàn Diện 106 Mã Quy Chuẩn (106 Rule ID Matrix)](#5-phụ-lục-tra-cứu-toàn-diện-106-mã-quy-chuẩn-106-rule-id-matrix)
+5. [Phụ Lục Tra Cứu Toàn Diện 139 Mã Quy Chuẩn (139 Core Rule ID Matrix)](#5-phụ-lục-tra-cứu-toàn-diện-139-mã-quy-chuẩn-139-core-rule-id-matrix)
 6. [Các Lệnh CLI Hàng Ngày Cho Kỹ Sư](#6-các-lệnh-cli-hàng-ngày-cho-kỹ-sư)
 
 ---
@@ -130,68 +130,87 @@ Card.displayName = 'Card';
 ---
 
 <a id="recipe-2"></a>
-### Recipe 2: Tạo Biểu Mẫu Chuẩn Type-Safe Với Zod & Form Primitives
-Áp dụng cho mọi màn hình nhập liệu thông tin.
+### Recipe 2: Tạo Biểu Mẫu Chuẩn Type-Safe Với Zod v4 & Form Primitives
+Áp dụng cho mọi màn hình nhập liệu thông tin (100% khớp `client/package.json` đang cài; `[Target]` `react-hook-form` cho form Wizard phức tạp xem tại [`05-forms-and-validation.md`](./05-forms-and-validation.md)).
 
-* ❌ **Lỗi Thường Gặp (Anti-Pattern):** Dùng thẻ `<form>`, `<input>`, `<button>` native trần, tự quản lý lỗi bằng chuỗi string và `useState`.
-* ✅ **Chuẩn Doanh Nghiệp (Bộ Ba Form Primitives + Zod):**
+* ❌ **Lỗi Thường Gặp (Anti-Pattern):** Dùng thẻ `<form>`, `<input>`, `<button>` native trần, tự quản lý lỗi mà không xóa lỗi khi gõ, hoặc import `react-hook-form` chưa cài.
+* ✅ **Chuẩn Doanh Nghiệp (Bộ Ba Form Primitives + Zod v4 + On-input Error Clearing):**
 
 ```tsx
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useState, type FormEvent } from 'react';
 import { z } from 'zod';
-import { SubmitButton } from '@/components/ui/actions'
-import { Form, FormField } from '@/components/ui/forms'
+import { useTranslation } from 'react-i18next';
+import { SubmitButton } from '@/components/ui/actions';
+import { Form, FormField, Input } from '@/components/ui/forms';
 
 const userProfileSchema = z.object({
-  fullName: z.string().min(2, 'Họ và tên phải có ít nhất 2 ký tự'),
-  email: z.string().email('Địa chỉ email không hợp lệ'),
-  role: z.enum(['admin', 'member', 'guest'], { required_error: 'Vui lòng chọn vai trò' }),
+  fullName: z.string().trim().min(2),
+  email: z.string().email(),
 });
 
 type UserProfileFormValues = z.infer<typeof userProfileSchema>;
+type FieldErrors = Partial<Record<keyof UserProfileFormValues, string>>;
 
-export const UserProfileForm: React.FC<{ onSubmit: (data: UserProfileFormValues) => Promise<void> }> = ({ onSubmit }) => {
-  const form = useForm<UserProfileFormValues>({
-    resolver: zodResolver(userProfileSchema),
-    defaultValues: { fullName: '', email: '', role: 'member' },
-    mode: 'onTouched',
-  });
+export function UserProfileForm({
+  onSubmit,
+}: {
+  onSubmit: (data: UserProfileFormValues) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [values, setValues] = useState<UserProfileFormValues>({ fullName: '', email: '' });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (values: UserProfileFormValues) => {
-    await onSubmit(values);
+  const handleChange = (field: keyof UserProfileFormValues, value: string) => {
+    setValues((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const parsed = userProfileSchema.safeParse(values);
+    if (!parsed.success) {
+      const nextErrors: FieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as keyof UserProfileFormValues | undefined;
+        if (key && !nextErrors[key]) nextErrors[key] = issue.message;
+      }
+      setErrors(nextErrors);
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      await onSubmit(parsed.data);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <Form form={form} onSubmit={handleSubmit} className="space-y-4">
-      <FormField
-        control={form.control}
-        name="fullName"
-        label="Họ và tên"
-        placeholder="Nguyễn Văn A"
-        required
-      />
+    <Form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <FormField label={t('profile.fullName')} required error={errors.fullName}>
+        <Input
+          value={values.fullName}
+          placeholder={t('profile.fullNamePlaceholder')}
+          onChange={(e) => handleChange('fullName', e.target.value)}
+        />
+      </FormField>
 
-      <FormField
-        control={form.control}
-        name="email"
-        label="Địa chỉ Email"
-        type="email"
-        placeholder="user@example.com"
-        required
-      />
+      <FormField label={t('profile.email')} required error={errors.email}>
+        <Input
+          type="email"
+          value={values.email}
+          placeholder="user@example.com"
+          onChange={(e) => handleChange('email', e.target.value)}
+        />
+      </FormField>
 
-      <SubmitButton
-        isLoading={form.formState.isSubmitting}
-        tone="accent"
-        emphasis="solid"
-      >
-        Lưu Thông Tin
+      <SubmitButton isLoading={isSubmitting} tone="accent" emphasis="solid">
+        {t('common.save')}
       </SubmitButton>
     </Form>
   );
-};
+}
 ```
 
 ---
@@ -287,17 +306,17 @@ describe('Card Component (Unit)', () => {
 
 ## 4. Bảng Tổng Hợp 11 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp
 
-Toàn bộ **135+ Quy chuẩn kỹ thuật** của hệ thống được phân loại theo 11 miền tiền tố quy chuẩn:
+Toàn bộ **139 Core Rule IDs** (được đối soát 2 chiều tự động qua `npm run verify:docs`) phân loại theo 11 miền tiền tố quy chuẩn:
 
 | Tiền Tố | Lĩnh Vực Chuyên Môn | Số Lượng Quy Tắc | Mức Độ Nghiêm Ngặt | Tài Liệu SSOT Chuyên Trách |
 | :---: | :--- | :---: | :---: | :--- |
-| **`STD-*`** | Coding Standards, TypeScript Strict, React 19 & JS Performance | 19 Quy tắc | 🔴 ERROR / 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
-| **`SEM-*`** | Semantic Design System, Tokens, CVA & Governance | 23 Quy tắc | 🔴 ERROR / 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
+| **`STD-*`** | Coding Standards, TypeScript Strict, React 19 & JS Performance | 18 Quy tắc | 🔴 ERROR / 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
+| **`SEM-*`** | Semantic Design System, Tokens, CVA & Governance | 25 Quy tắc | 🔴 ERROR / 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | **`A11Y-*`**| W3C Accessibility WCAG 2.2 Level AA & Focus Ring | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | **`SEC-*`** | Frontend Security, OWASP, PII Masking & CSP | 11 Quy tắc | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
 | **`PERF-*`**| Core Web Vitals, Virtualization, Bundle Budget & Content-Visibility | 13 Quy tắc | 🔴 ERROR / 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
 | **`OBS-*`** | Observability, Structured Logging, Trace Context & Vercel RUM | 9 Quy tắc | 🔴 ERROR / 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
-| **`API-*`** | API Resilience, RFC 7807, Backoff, Parallel Fetch & MSW | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
+| **`API-*`** | API Resilience, RFC 7807, Backoff, Parallel Fetch & MSW `[Target]` | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | **`I18N-*`**| Internationalization, CLDR, Intl Formats & Hoisting | 9 Quy tắc | 🔴 ERROR / 🟡 WARN | [`14-internationalization-and-localization.md`](./14-internationalization-and-localization.md) |
 | **`OPS-*`** | Multi-stage Docker, Nginx Hardening, SWR Edge & DevOps | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`15-release-engineering-and-devops.md`](./15-release-engineering-and-devops.md) |
 | **`MOTION-*`** | W3C View Transitions, Micro-interactions & Reduced Motion | 8 Quy tắc | 🔴 ERROR / 🟡 WARN | [`16-view-transitions-and-motion.md`](./16-view-transitions-and-motion.md) |
@@ -306,7 +325,8 @@ Toàn bộ **135+ Quy chuẩn kỹ thuật** của hệ thống được phân l
 ---
 
 <a id="5-phụ-lục-tra-cứu-toàn-diện-102-mã-quy-chuẩn-102-rule-id-matrix"></a>
-## 5. Phụ Lục Tra Cứu Toàn Diện 106 Mã Quy Chuẩn (106 Rule ID Matrix)
+<a id="5-phụ-lục-tra-cứu-toàn-diện-106-mã-quy-chuẩn-106-rule-id-matrix"></a>
+## 5. Phụ Lục Tra Cứu Toàn Diện 139 Mã Quy Chuẩn (139 Core Rule ID Matrix)
 
 Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật để đối soát nhanh:
 
@@ -329,6 +349,8 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`STD-PURE-001`](./03-coding-standards.md#std-pure-001) | Đảm bảo tính thuần khiết (Pure Rendering) và bất biến của state | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-NAME-001`](./03-coding-standards.md#std-name-001) | Quy ước đặt tên đối xứng: boolean `is/has`, event handler `handle/on` | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
 | [`STD-VCL-001`](./03-coding-standards.md#std-vcl-001) | Toán tử điều kiện JSX: ternary `? : null` thay vì `&&` `[rendering-conditional-render]` | 🔴 ERROR | [`03-coding-standards.md`](./03-coding-standards.md) |
+| [`STD-JS-001`](./03-coding-standards.md#std-js-001) | Bộ 14 chuẩn mực hiệu năng JavaScript Vercel (`js-early-exit`, `Set`/`Map`, `toSorted`) | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
+| [`STD-ADV-001`](./03-coding-standards.md#std-adv-001) | Bộ chuẩn mực Advanced React Patterns (`useEffectEvent`, `useRef` handlers, `init-once`) | 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
 
 ### 5.2. Nhóm Semantic Design System & CVA (`SEM-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -356,6 +378,8 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`SEM-PROPS-012`](./08-semantic-design-system.md#sem-props-012) | Cấm rò rỉ số 0 ra giao diện qua toán tử `count && <Component />` | 🔴 ERROR | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-PROPS-013`](./08-semantic-design-system.md#sem-props-013) | Cấm nhúng thẻ `<svg>` raw trực tiếp trên trang | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-GOV-001`](./08-semantic-design-system.md#sem-gov-001) | Ngoại lệ bắt buộc có lý do kỹ thuật và hạn sử dụng `until` | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
+| [`SEM-GOV-002`](./08-semantic-design-system.md#sem-gov-002) | Tính toàn vẹn hệ thống tài liệu & duy nhất `SEM-*` (`verify-docs-integrity.mjs`) | 🔴 ERROR | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
+| [`SEM-GOV-003`](./08-semantic-design-system.md#sem-gov-003) | Quy tắc không hồi quy Baseline Snapshot (`audit:strict` Boy Scout Rule) | 🔴 ERROR | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 
 ### 5.3. Nhóm Accessibility WCAG 2.2 AA (`A11Y-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -371,7 +395,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`A11Y-009`](./09-accessibility.md#a11y-009) | ARIA Live Regions (`polite` / `assertive`) cho nội dung động | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-010`](./09-accessibility.md#a11y-010) | Hỗ trợ triệt tiêu hoạt họa qua `prefers-reduced-motion` | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | [`A11Y-011`](./09-accessibility.md#a11y-011) | Cấm dùng màu sắc làm phương tiện duy nhất để biểu đạt trạng thái | 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
-| [`A11Y-012`](./09-accessibility.md#a11y-012) | Kiểm thử tự động qua `vitest-axe` với kết quả 0 violations | 🔴 ERROR | [`09-accessibility.md`](./09-accessibility.md) |
+| [`A11Y-012`](./09-accessibility.md#a11y-012) | Kiểm thử tự động qua `vitest-axe` `[Target]` với kết quả 0 violations | 🔴 ERROR | [`09-accessibility.md`](./09-accessibility.md) |
 
 ### 5.4. Nhóm Frontend Security & Auth (`SEC-*`)
 | Mã Quy Chuẩn | Tên Ngắn & Trọng Tâm | Mức Độ | Tài Liệu SSOT |
@@ -410,7 +434,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | :---: | :--- | :---: | :--- |
 | [`OBS-001`](./12-observability-and-telemetry.md#obs-001) | Bắt lỗi tập trung toàn cục (Unhandled Rejections + React Errors) | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-002`](./12-observability-and-telemetry.md#obs-002) | Gắn header chuẩn W3C TraceContext (`traceparent`) vào 100% API | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
-| [`OBS-003`](./12-observability-and-telemetry.md#obs-003) | Cấu hình Sentry phân cấp môi trường (Production/Staging sampling) | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
+| [`OBS-003`](./12-observability-and-telemetry.md#obs-003) | Cấu hình Sentry `[Target]` phân cấp môi trường (Production/Staging sampling) | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-004`](./12-observability-and-telemetry.md#obs-004) | Bộ lọc làm sạch PII (`beforeSend`) trước khi gửi telemetry log | 🔴 ERROR | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-005`](./12-observability-and-telemetry.md#obs-005) | Ghi log qua `EnterpriseLogger` phân cấp chuẩn RFC 5424 | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
 | [`OBS-006`](./12-observability-and-telemetry.md#obs-006) | Thu thập chỉ số trải nghiệm người dùng thực (RUM) qua `sendBeacon` | 🟡 WARN | [`12-observability-and-telemetry.md`](./12-observability-and-telemetry.md) |
@@ -430,7 +454,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`API-007`](./13-api-contracts-and-resilience.md#api-007) | Cấm hardcode endpoint URL trong components (qua Service Layer) | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-008`](./13-api-contracts-and-resilience.md#api-008) | Xác thực dữ liệu phản hồi API bằng Zod schema tại Service | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-009`](./13-api-contracts-and-resilience.md#api-009) | Phân tầng cấu hình `staleTime` theo đặc thù dữ liệu nghiệp vụ | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
-| [`API-010`](./13-api-contracts-and-resilience.md#api-010) | Chuẩn hóa Mock Service Worker (MSW 2.0) chặn ở tầng mạng | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
+| [`API-010`](./13-api-contracts-and-resilience.md#api-010) | Chuẩn hóa Mock Service Worker (MSW 2.0) `[Target]` chặn ở tầng mạng | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-011`](./13-api-contracts-and-resilience.md#api-011) / `API-VCL-001` | Triệt tiêu thác nước qua parallel fetching `[server-parallel-fetching]` | 🔴 ERROR | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 | [`API-012`](./13-api-contracts-and-resilience.md#api-012) / `API-VCL-002` | Khử trùng lặp request tại client `[client-swr-deduping]` | 🟡 WARN | [`13-api-contracts-and-resilience.md`](./13-api-contracts-and-resilience.md) |
 

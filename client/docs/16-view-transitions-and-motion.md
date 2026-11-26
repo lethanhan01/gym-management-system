@@ -199,7 +199,7 @@ export function GoodModal({ isOpen, children }: { isOpen: boolean; children: Rea
 
 <a id="motion-007"></a>
 #### `MOTION-007`: Triển Khai Kép Tương Thích (Dual-Track Implementation)
-- Nhằm đảm bảo tương thích tuyệt đối giữa phiên bản React 18 hiện tại và React 19 Stable, RoGym cung cấp helper tiêu chuẩn `executeViewTransition`:
+- Nhằm đảm bảo tương thích ổn định trên React 19 hiện tại (kèm fallback an toàn cho trình duyệt chưa hỗ trợ native View Transitions), RoGym cung cấp helper tiêu chuẩn `executeViewTransition`:
 
 ```typescript
 // File: client/src/lib/view-transition.ts
