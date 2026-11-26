@@ -143,56 +143,116 @@
   "src/pages/member/subscription/AvailablePackagesModal.tsx": {
     "NO_NONSEMANTIC_TAGS": 15
   },
+  "src/pages/owner/dashboard/OwnerAlertsSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 27
+  },
+  "src/pages/owner/dashboard/OwnerKpiGrid.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
   "src/pages/owner/DashboardPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 29
+    "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/owner/equipment/EquipmentPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 9
+  "src/pages/owner/equipment/OwnerEquipmentFormModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
   },
-  "src/pages/owner/packages/PackagesPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 10
+  "src/pages/owner/equipment/OwnerEquipmentTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 7
+  },
+  "src/pages/owner/packages/PackageFormModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/owner/packages/PackagesTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 6
+  },
+  "src/pages/owner/profile/OwnerProfileInfoCard.tsx": {
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/owner/ProfilePage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 16
+    "NO_NONSEMANTIC_TAGS": 9
+  },
+  "src/pages/owner/rbac/GroupCard.tsx": {
+    "NO_NONSEMANTIC_TAGS": 14
+  },
+  "src/pages/owner/rbac/GroupFormModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/owner/rbac/GroupPermissionsMatrix.tsx": {
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/owner/rbac/GroupsPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 27
+    "NO_NONSEMANTIC_TAGS": 3
   },
   "src/pages/owner/rbac/PermissionsPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 26
+    "NO_NONSEMANTIC_TAGS": 8
+  },
+  "src/pages/owner/reports/invoices/InvoiceDetailModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/owner/reports/invoices/InvoiceTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 11
+  },
+  "src/pages/owner/reports/performance/PerformanceDetailModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/pages/owner/reports/performance/PerformanceFiltersBar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 3
+  },
+  "src/pages/owner/reports/performance/PerformancePieCard.tsx": {
+    "NO_NONSEMANTIC_TAGS": 10
+  },
+  "src/pages/owner/reports/revenue/RevenueDayGrid.tsx": {
+    "NO_NONSEMANTIC_TAGS": 20
+  },
+  "src/pages/owner/reports/revenue/RevenueFiltersBar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 8
+  },
+  "src/pages/owner/reports/revenue/RevenueKpiRow.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
+  },
+  "src/pages/owner/reports/revenue/RevenueTopPackages.tsx": {
+    "NO_NONSEMANTIC_TAGS": 11
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 49
+    "NO_NONSEMANTIC_TAGS": 4
   },
   "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 17
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/owner/staff-management/OwnerShiftModal.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
   },
   "src/pages/owner/staff-management/SchedulePage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 7
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/owner/staff-management/StaffUsersTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/owner/staff-management/StaffUsersToolbar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/owner/staff-management/UserAccountForm.tsx": {
+    "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/owner/staff-management/UserDetailPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 13
+    "NO_NONSEMANTIC_TAGS": 7
+  },
+  "src/pages/owner/staff-management/UserRoleSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 3
   },
   "src/pages/owner/staff-management/UsersPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 6
+    "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/owner/users/UsersOverviewPage.tsx": {
-    "FILE_SIZE_LIMIT": 1,
-    "NO_NONSEMANTIC_TAGS": 29
+  "src/pages/owner/users/UsersOverviewFilters.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
+  "src/pages/owner/users/UsersOverviewMembersTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 14
+  },
+  "src/pages/owner/users/UsersOverviewStaffTable.tsx": {
+    "NO_NONSEMANTIC_TAGS": 14
   },
   "src/pages/staff/attendance/AttendanceCalendarView.tsx": {
     "NO_NONSEMANTIC_TAGS": 13

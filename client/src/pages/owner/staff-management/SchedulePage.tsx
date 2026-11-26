@@ -4,20 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { staffService } from '@/services/staff.service'
 import type { ScheduleWithStaff, StaffProfile } from '@/types/staff'
 import { Button } from '@/components/ui/actions'
-import { Form, Select } from '@/components/ui/forms'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
-import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
-import {
-  getScheduleMonthRange,
-  STAFF_SCHEDULE_SHIFTS,
-  type StaffScheduleShift,
-} from '@/utils/staff-schedule-calendar'
+import { getScheduleMonthRange, type StaffScheduleShift } from '@/utils/staff-schedule-calendar'
 import { getApiError } from '@/lib/api-error'
+import { OwnerShiftModal } from './OwnerShiftModal'
 
 export default function OwnerSchedulePage() {
-  const { t, i18n } = useTranslation('owner')
+  const { t } = useTranslation('owner')
   const { t: tCommon } = useTranslation('common')
   const [monthOffset, setMonthOffset] = useState(0)
   const [schedules, setSchedules] = useState<ScheduleWithStaff[]>([])
@@ -192,95 +187,19 @@ export default function OwnerSchedulePage() {
         )}
       />
 
-      <Modal
+      <OwnerShiftModal
         open={addOpen}
-        title={(() => {
-          if (!selectedDate) return t('staffManagement.schedule.addStaffBtn')
-          const locale = i18n.language === 'ja' ? 'ja-JP' : 'vi-VN'
-          const dateStr = new Date(`${selectedDate}T00:00:00`).toLocaleDateString(locale, {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-          })
-          return t('staffManagement.schedule.modalTitle', { date: dateStr })
-        })()}
+        selectedDate={selectedDate}
+        addShift={addShift}
+        addStaffId={addStaffId}
+        adding={adding}
+        addError={addError}
+        availableStaff={availableStaff}
+        onShiftChange={setAddShift}
+        onStaffChange={setAddStaffId}
         onClose={() => setAddOpen(false)}
-        size="md"
-        footer={
-          <>
-            <Button
-              type="button"
-              variant="outline-white"
-              onClick={() => setAddOpen(false)}
-            >
-              {tCommon('button.cancel')}
-            </Button>
-            <Button
-              type="submit"
-              form="add-schedule-form"
-              variant="primary"
-              loading={adding}
-              disabled={!addStaffId}
-            >
-              {tCommon('button.add')}
-            </Button>
-          </>
-        }
-      >
-        <Form
-          id="add-schedule-form"
-          className="space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            void handleAdd()
-          }}
-        >
-          {addError && (
-            <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg">
-              {addError}
-            </div>
-          )}
-          {availableStaff.length === 0 ? (
-            <p className="text-sm text-content-muted">{t('staffManagement.schedule.allAssigned')}</p>
-          ) : (
-            <>
-              <label htmlFor="schedule-add-shift" className="block space-y-2">
-                <span className="text-xs font-medium text-content-secondary">
-                  {t('staffManagement.schedule.shiftLabel')}
-                </span>
-                <Select
-                  id="schedule-add-shift"
-                  value={addShift}
-                  onValueChange={(value) => setAddShift(value as StaffScheduleShift)}
-                  required
-                  options={STAFF_SCHEDULE_SHIFTS.map((shift) => ({
-                    value: shift,
-                    label: tCommon(`shift.${shift}` as const),
-                  }))}
-                />
-              </label>
-              <label htmlFor="schedule-add-staff" className="block space-y-2">
-                <span className="text-xs font-medium text-content-secondary">
-                  {t('staffManagement.schedule.staffLabel')}
-                </span>
-                <Select
-                  id="schedule-add-staff"
-                  value={addStaffId}
-                  onValueChange={setAddStaffId}
-                  required
-                  options={[
-                    { value: '', label: t('staffManagement.schedule.selectStaff') },
-                    ...availableStaff.map((staff) => ({
-                      value: staff.staffId,
-                      label: `${staff.fullName} (${staff.staffCode})`,
-                    })),
-                  ]}
-                />
-              </label>
-            </>
-          )}
-        </Form>
-      </Modal>
+        onSubmit={handleAdd}
+      />
     </Page>
   )
 }

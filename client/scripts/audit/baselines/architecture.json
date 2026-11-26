@@ -5,42 +5,6 @@
   "src/pages/home/HomePage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/owner/DashboardPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/equipment/EquipmentPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/packages/PackagesPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/ProfilePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/rbac/GroupsPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/reports/RevenuePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/staff-management/SchedulePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/staff-management/UserDetailPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/staff-management/UsersPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/owner/users/UsersOverviewPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/trainer/exercises/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
