@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
@@ -189,9 +189,11 @@ export function Field({
   autoComplete?: string
   name?: string
 }>) {
+  const fieldId = useId()
   return (
-    <FormField label={label} fullWidth>
+    <FormField label={label} htmlFor={fieldId} fullWidth>
       <Input
+        id={fieldId}
         type={type}
         placeholder={placeholder}
         value={value}

@@ -188,8 +188,9 @@ export default function FacilityPage() {
         }
       >
         <Form id="room-form" className="space-y-4" noValidate onSubmit={handleSubmit}>
-          <FormField label={t('facility.roomName')} required>
+          <FormField label={t('facility.roomName')} htmlFor="facility-room-name" required>
             <Input
+              id="facility-room-name"
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               required
@@ -197,16 +198,18 @@ export default function FacilityPage() {
             />
           </FormField>
 
-          <FormField label={t('facility.roomTypeLabel')}>
+          <FormField label={t('facility.roomTypeLabel')} htmlFor="facility-room-type">
             <Input
+              id="facility-room-type"
               value={formType}
               onChange={(e) => setFormType(e.target.value)}
               placeholder={t('facility.roomTypePlaceholder')}
             />
           </FormField>
 
-          <FormField label={t('facility.capacityLabel')} required>
+          <FormField label={t('facility.capacityLabel')} htmlFor="facility-room-capacity" required>
             <Input
+              id="facility-room-capacity"
               type="number"
               min={1}
               value={formCapacity}
@@ -215,8 +218,9 @@ export default function FacilityPage() {
             />
           </FormField>
 
-          <FormField label={t('facility.description')}>
+          <FormField label={t('facility.description')} htmlFor="facility-room-description">
             <Textarea
+              id="facility-room-description"
               rows={3}
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}

@@ -244,11 +244,12 @@ export default function OwnerSchedulePage() {
             <p className="text-sm text-content-muted">{t('staffManagement.schedule.allAssigned')}</p>
           ) : (
             <>
-              <label className="block space-y-2">
+              <label htmlFor="schedule-add-shift" className="block space-y-2">
                 <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.shiftLabel')}
                 </span>
                 <Select
+                  id="schedule-add-shift"
                   value={addShift}
                   onValueChange={(value) => setAddShift(value as StaffScheduleShift)}
                   required
@@ -258,11 +259,12 @@ export default function OwnerSchedulePage() {
                   }))}
                 />
               </label>
-              <label className="block space-y-2">
+              <label htmlFor="schedule-add-staff" className="block space-y-2">
                 <span className="text-xs font-medium text-content-secondary">
                   {t('staffManagement.schedule.staffLabel')}
                 </span>
                 <Select
+                  id="schedule-add-staff"
                   value={addStaffId}
                   onValueChange={setAddStaffId}
                   required

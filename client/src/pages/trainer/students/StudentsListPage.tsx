@@ -149,6 +149,8 @@ export default function StudentsListPage() {
                 {t('students.list.colStatus')}
               </p>
               <Select
+                id="trainer-students-status-filter"
+                ariaLabel={t('students.list.colStatus')}
                 value={draftStatus}
                 onValueChange={setDraftStatus}
                 options={[

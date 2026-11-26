@@ -104,8 +104,9 @@ export function AddDayForm({
       <Text size="sm" weight="semibold">
         {t('workout.planBuilder.addDayForm.title')}
       </Text>
-      <FormField label={t('workout.planBuilder.addDayForm.fieldName')} fullWidth required>
+      <FormField label={t('workout.planBuilder.addDayForm.fieldName')} htmlFor="plan-builder-day-name" fullWidth required>
         <Input
+          id="plan-builder-day-name"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={100}

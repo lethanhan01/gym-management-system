@@ -135,6 +135,7 @@ export default function MembersPage() {
         filters={
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Select
+              id="staff-members-filter-status"
               className="w-full sm:w-[180px]"
               value={memberStatus}
               onValueChange={(v) => updateParam('status', v)}
@@ -147,6 +148,7 @@ export default function MembersPage() {
               ]}
             />
             <Select
+              id="staff-members-filter-sub-status"
               className="w-full sm:w-[180px]"
               value={memberSubStatus}
               onValueChange={(v) => updateParam('subStatus', v)}

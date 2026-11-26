@@ -268,8 +268,9 @@ export default function TransactionInvoicesPage() {
             aria-label={t('reports.invoices.filter.to')}
           />
         </FormField>
-        <FormField label={t('reports.invoices.filter.method')}>
+        <FormField htmlFor="invoices-filter-method" label={t('reports.invoices.filter.method')}>
           <Select
+            id="invoices-filter-method"
             value={method}
             onValueChange={(value) => {
               setMethod(value as '' | PaymentMethod)
@@ -279,8 +280,9 @@ export default function TransactionInvoicesPage() {
             options={PAYMENT_METHOD_OPTIONS}
           />
         </FormField>
-        <FormField label={t('reports.invoices.filter.status')}>
+        <FormField htmlFor="invoices-filter-status" label={t('reports.invoices.filter.status')}>
           <Select
+            id="invoices-filter-status"
             value={status}
             onValueChange={(value) => {
               setStatus(value as '' | PaymentStatus)
@@ -290,8 +292,9 @@ export default function TransactionInvoicesPage() {
             options={PAYMENT_STATUS_OPTIONS}
           />
         </FormField>
-        <FormField label={t('reports.invoices.filter.sort')}>
+        <FormField htmlFor="invoices-filter-sort" label={t('reports.invoices.filter.sort')}>
           <Select
+            id="invoices-filter-sort"
             value={sort}
             onValueChange={(value) => {
               setSort(value)

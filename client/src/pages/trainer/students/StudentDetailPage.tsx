@@ -587,8 +587,9 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
         }
       >
         <Form id="assign-plan-form" className="space-y-4" noValidate onSubmit={handleAssign}>
-          <FormField label={t('students.detail.assignModal.fieldPlan')} required>
+          <FormField label={t('students.detail.assignModal.fieldPlan')} htmlFor="assign-plan-select" required>
             <Select
+              id="assign-plan-select"
               value={assignPlanId}
               onValueChange={setAssignPlanId}
               required
@@ -604,8 +605,9 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
           <FormField label={t('students.detail.assignModal.fieldStartDate')}>
             <DatePickerInput value={assignDate} onChange={(value) => setAssignDate(value)} />
           </FormField>
-          <FormField label={t('students.detail.assignModal.fieldNotes')}>
+          <FormField label={t('students.detail.assignModal.fieldNotes')} htmlFor="assign-plan-notes">
             <Textarea
+              id="assign-plan-notes"
               className="min-h-24"
               value={assignNotes}
               onChange={(event) => setAssignNotes(event.target.value)}

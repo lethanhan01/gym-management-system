@@ -69,13 +69,14 @@ function TrainerAvatarSection({
       <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
           <Input
+            id="trainer-avatar-upload"
+            aria-label={t('profile.avatar.change')}
             type="file"
             ref={fileInputRef}
             className="hidden"
             accept="image/jpeg,image/png,image/webp"
             onChange={handleAvatarFileChange}
             disabled={avatarUploading}
-            aria-label="Upload avatar"
           />
           <Button
             variant="outline-white"
@@ -153,8 +154,9 @@ function TrainerProfileFields({
       <div className="space-y-3">
         {isEditing ? (
           <div className="border-b border-line-subtle py-3">
-            <FormField label={t('profile.personalInfo.fullName')} fullWidth required>
+            <FormField label={t('profile.personalInfo.fullName')} htmlFor="trainer-full-name" fullWidth required>
               <Input
+                id="trainer-full-name"
                 type="text"
                 value={editFullName}
                 onChange={(e) => setEditFullName(e.target.value)}
@@ -172,8 +174,9 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle py-3">
-            <FormField label={t('profile.personalInfo.phone')} fullWidth>
+            <FormField label={t('profile.personalInfo.phone')} htmlFor="trainer-phone" fullWidth>
               <Input
+                id="trainer-phone"
                 type="tel"
                 value={editPhone}
                 onChange={(e) => setEditPhone(e.target.value)}
@@ -212,8 +215,9 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle pb-3">
-            <FormField label={t('profile.professionalInfo.specialty')} fullWidth>
+            <FormField label={t('profile.professionalInfo.specialty')} htmlFor="trainer-specialty" fullWidth>
               <Input
+                id="trainer-specialty"
                 type="text"
                 className="mb-2"
                 value={editSpecialty}
@@ -262,9 +266,10 @@ function TrainerProfileFields({
 
         {isEditing ? (
           <div className="border-b border-line-subtle pb-3">
-            <FormField label={`${t('profile.professionalInfo.experienceYears')} (0 - 50)`} fullWidth>
+            <FormField label={`${t('profile.professionalInfo.experienceYears')} (0 - 50)`} htmlFor="trainer-experience-years" fullWidth>
               <div className="relative max-w-xs">
                 <Input
+                  id="trainer-experience-years"
                   type="number"
                   min={0}
                   max={50}
@@ -305,10 +310,12 @@ function TrainerProfileFields({
           <div className="pt-2">
             <FormField
               label={t('profile.professionalInfo.bio')}
+              htmlFor="trainer-bio"
               hint={`${editBio.length} / 1000`}
               fullWidth
             >
               <Textarea
+                id="trainer-bio"
                 rows={4}
                 className="resize-y py-2 text-sm leading-relaxed"
                 value={editBio}

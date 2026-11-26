@@ -17,7 +17,7 @@ export function BottomNav({ className }: Readonly<BottomNavProps> = {}) {
       aria-label="Điều hướng chính"
     >
       {items.map((item, index) => (
-        <BottomNavItemRenderer key={item.to ?? `action-${index}`} item={item} index={index} />
+        <BottomNavItemRenderer key={item.to ?? item.label} item={item} index={index} />
       ))}
     </nav>
   )

@@ -69,8 +69,9 @@ export function PlanBuilderNameView({
         aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')}
         className="space-y-4 rounded-2xl border border-action-accent/10 bg-bg-surface p-6"
       >
-        <FormField label={t('workout.planBuilder.fieldName')} fullWidth required>
+        <FormField label={t('workout.planBuilder.fieldName')} htmlFor="plan-builder-name" fullWidth required>
           <Input
+            id="plan-builder-name"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
             maxLength={100}
@@ -79,8 +80,9 @@ export function PlanBuilderNameView({
             placeholder={t('workout.planBuilder.fieldNamePlaceholder2')}
           />
         </FormField>
-        <FormField label={t('workout.planBuilder.fieldDesc')} fullWidth>
+        <FormField label={t('workout.planBuilder.fieldDesc')} htmlFor="plan-builder-description" fullWidth>
           <Textarea
+            id="plan-builder-description"
             className="min-h-20"
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}

@@ -339,6 +339,8 @@ export default function TrainerSessionsPage() {
             onChange={setListFilter(setListMemberId)}
           />
           <Select
+            id="trainer-sessions-room-filter"
+            ariaLabel={t('sessions.calendar.list.allRooms')}
             value={listRoomId}
             onValueChange={setListFilter(setListRoomId)}
             options={[
@@ -350,6 +352,8 @@ export default function TrainerSessionsPage() {
             ]}
           />
           <Select
+            id="trainer-sessions-status-filter"
+            ariaLabel={t('sessions.calendar.list.allStatuses')}
             value={listStatus}
             onValueChange={setListFilter(setListStatus)}
             options={[

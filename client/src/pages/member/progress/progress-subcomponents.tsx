@@ -68,8 +68,9 @@ export function SelfReportForm({
         className="flex flex-col gap-4"
       >
         <Grid cols={1} gap={3} className="sm:grid-cols-2">
-          <FormField label={t('progress.form.fieldWeight')} required>
+          <FormField label={t('progress.form.fieldWeight')} htmlFor="self-progress-weight" required>
             <Input
+              id="self-progress-weight"
               type="number"
               step="0.1"
               min="1"
@@ -80,8 +81,9 @@ export function SelfReportForm({
               required
             />
           </FormField>
-          <FormField label={t('progress.form.fieldHeight')}>
+          <FormField label={t('progress.form.fieldHeight')} htmlFor="self-progress-height">
             <Input
+              id="self-progress-height"
               type="number"
               step="0.1"
               min="50"

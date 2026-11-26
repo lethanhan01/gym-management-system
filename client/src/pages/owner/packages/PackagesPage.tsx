@@ -130,8 +130,9 @@ function PackageModal({
           </div>
         </div>
 
-        <FormField label={t('packages.form.name')} required>
+        <FormField htmlFor="pkg-name" label={t('packages.form.name')} required>
           <Input
+            id="pkg-name"
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
             placeholder={t('packages.form.namePlaceholder')}
@@ -140,8 +141,9 @@ function PackageModal({
         </FormField>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <FormField label={t('packages.form.duration')} required>
+          <FormField htmlFor="pkg-duration" label={t('packages.form.duration')} required>
             <Input
+              id="pkg-duration"
               type="number"
               value={form.durationDays}
               onChange={(e) => setForm((f) => ({ ...f, durationDays: Number(e.target.value) }))}
@@ -150,8 +152,9 @@ function PackageModal({
               required
             />
           </FormField>
-          <FormField label={t('packages.form.price')} required>
+          <FormField htmlFor="pkg-price" label={t('packages.form.price')} required>
             <Input
+              id="pkg-price"
               type="number"
               value={form.price}
               onChange={(e) => setForm((f) => ({ ...f, price: Number(e.target.value) }))}
@@ -161,8 +164,9 @@ function PackageModal({
           </FormField>
         </div>
 
-        <FormField label={t('packages.form.benefits')}>
+        <FormField htmlFor="pkg-benefits" label={t('packages.form.benefits')}>
           <Textarea
+            id="pkg-benefits"
             rows={3}
             value={form.benefits ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, benefits: e.target.value }))}
@@ -171,8 +175,9 @@ function PackageModal({
         </FormField>
 
         {isEdit && (
-          <FormField label={t('packages.form.status')} required>
+          <FormField htmlFor="pkg-status" label={t('packages.form.status')} required>
             <Select
+              id="pkg-status"
               value={form.status ?? 'active'}
               onValueChange={(v) => setForm((f) => ({ ...f, status: v as 'active' | 'inactive' }))}
               required
@@ -370,6 +375,8 @@ export default function PackagesPage() {
         placeholder={t('packages.searchPlaceholder')}
         filters={
           <Select
+            id="packages-status-filter"
+            ariaLabel={t('packages.table.status')}
             value={statusFilter ?? 'active'}
             onValueChange={(value) => {
               setStatusFilter(value as ListPackagesParams['status'])

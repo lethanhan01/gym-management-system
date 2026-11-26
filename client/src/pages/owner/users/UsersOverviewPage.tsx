@@ -246,6 +246,7 @@ export default function UsersOverviewPage() {
           tab === 'members' ? (
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Select
+                id="users-overview-member-status"
                 className="w-full sm:w-[180px]"
                 value={memberStatus}
                 onValueChange={(v) => updateParam('status', v)}
@@ -258,6 +259,7 @@ export default function UsersOverviewPage() {
                 ]}
               />
               <Select
+                id="users-overview-member-sub-status"
                 className="w-full sm:w-[180px]"
                 value={memberSubStatus}
                 onValueChange={(v) => updateParam('subStatus', v)}
@@ -271,6 +273,7 @@ export default function UsersOverviewPage() {
             </div>
           ) : (
             <Select
+              id="users-overview-staff-position"
               className="w-full sm:w-[180px]"
               value={staffPosition}
               onValueChange={(v) => updateParam('position', v)}

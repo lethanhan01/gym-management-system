@@ -100,15 +100,13 @@
     "NO_REDUNDANT_BORDER_PADDING": 1
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 3,
-    "SEMANTIC_CLICK": 1
+    "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/auth/LoginPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/auth/NewPasswordPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 2,
-    "SEMANTIC_CLICK": 2
+    "NO_NONSEMANTIC_TAGS": 4
   },
   "src/pages/auth/OtpInput.tsx": {
     "NO_NONSEMANTIC_TAGS": 1

@@ -112,6 +112,8 @@ export default function PermissionsPage() {
         placeholder={t('rbac.permissions.searchPlaceholder')}
         filters={
           <Select
+            id="permissions-resource-filter"
+            ariaLabel={t('rbac.permissions.resources.all')}
             value={resource}
             onValueChange={setResource}
             className="w-full sm:w-[160px]"

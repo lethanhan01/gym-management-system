@@ -283,6 +283,7 @@ export default function StaffFeedbackPage() {
 
       <div className="rogym-card rogym-card--compact flex flex-wrap gap-3 p-4">
         <Select
+          id="staff-feedback-filter-status"
           value={status}
           onValueChange={(value) => updateParam('status', value)}
           ariaLabel={t('feedback.filterByStatus')}
@@ -290,6 +291,7 @@ export default function StaffFeedbackPage() {
         />
 
         <Select
+          id="staff-feedback-filter-type"
           value={feedbackType}
           onValueChange={(value) => updateParam('type', value)}
           ariaLabel={t('feedback.filterByType')}
@@ -302,6 +304,7 @@ export default function StaffFeedbackPage() {
         />
 
         <Select
+          id="staff-feedback-filter-rating"
           value={rating}
           onValueChange={(value) => updateParam('rating', value)}
           ariaLabel={t('feedback.filterByRating')}
@@ -484,17 +487,19 @@ export default function StaffFeedbackPage() {
 
             {NEXT_STATUS_OPTIONS[selected.status] && (
               <Form id="feedback-handle-form" className="space-y-4" onSubmit={handleUpdate}>
-                <label className="block space-y-2">
+                <label htmlFor="staff-feedback-next-status" className="block space-y-2">
                   <span className="rogym-field-label">{t('feedback.action')}</span>
                   <Select
+                    id="staff-feedback-next-status"
                     value={nextStatus}
                     onValueChange={setNextStatus}
                     required
                     options={NEXT_STATUS_OPTIONS[selected.status]}
                   />
                 </label>
-                <FormField label={t('feedback.responseContent')} fullWidth>
+                <FormField label={t('feedback.responseContent')} htmlFor="staff-feedback-response" fullWidth>
                   <Textarea
+                    id="staff-feedback-response"
                     className="min-h-24"
                     value={response}
                     onChange={(event) => setResponse(event.target.value)}

@@ -256,8 +256,9 @@ export default function ExercisesPage() {
         }
       >
         <Form id="exercise-form" className="space-y-4" noValidate onSubmit={submit}>
-          <FormField label={t('exercises.modal.fieldName')} fullWidth required>
+          <FormField label={t('exercises.modal.fieldName')} htmlFor="exercise-name" fullWidth required>
             <Input
+              id="exercise-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               minLength={1}
@@ -266,9 +267,11 @@ export default function ExercisesPage() {
               autoFocus
             />
           </FormField>
-          <label className="block space-y-2">
+          <label htmlFor="exercise-body-part" className="block space-y-2">
             <span className="rogym-field-label">{tm('workout.exercises.fieldBodyPart', 'Body Part')}</span>
             <Select
+              id="exercise-body-part"
+              ariaLabel={tm('workout.exercises.fieldBodyPart', 'Body Part')}
               value={String(formBodyPartId)}
               onValueChange={(val) => setFormBodyPartId(val ? Number(val) : '')}
               options={[
@@ -278,9 +281,11 @@ export default function ExercisesPage() {
             />
           </label>
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="block space-y-2">
+            <label htmlFor="exercise-target-muscle" className="block space-y-2">
               <span className="rogym-field-label">{tm('workout.exercises.fieldTargetMuscle', 'Target Muscle')}</span>
               <Select
+                id="exercise-target-muscle"
+                ariaLabel={tm('workout.exercises.fieldTargetMuscle', 'Target Muscle')}
                 value={String(formTargetMuscleId)}
                 onValueChange={(val) => setFormTargetMuscleId(val ? Number(val) : '')}
                 options={[
@@ -289,9 +294,11 @@ export default function ExercisesPage() {
                 ]}
               />
             </label>
-            <label className="block space-y-2">
+            <label htmlFor="exercise-equipment" className="block space-y-2">
               <span className="rogym-field-label">{tm('workout.exercises.fieldEquipment', 'Equipment')}</span>
               <Select
+                id="exercise-equipment"
+                ariaLabel={tm('workout.exercises.fieldEquipment', 'Equipment')}
                 value={String(formEquipmentId)}
                 onValueChange={(val) => setFormEquipmentId(val ? Number(val) : '')}
                 options={[
@@ -301,8 +308,9 @@ export default function ExercisesPage() {
               />
             </label>
           </div>
-          <FormField label={t('exercises.modal.fieldDescription')} fullWidth>
+          <FormField label={t('exercises.modal.fieldDescription')} htmlFor="exercise-description" fullWidth>
             <Textarea
+              id="exercise-description"
               className="min-h-28"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
@@ -314,6 +322,7 @@ export default function ExercisesPage() {
               {instructions.map((step, idx) => (
                 <div key={step.id} className="flex gap-2">
                   <Input
+                    aria-label={`${tm('workout.exercises.fieldInstructions', 'Instructions')} ${idx + 1}`}
                     className="flex-1"
                     value={step.text}
                     onChange={(e) => {
@@ -322,7 +331,6 @@ export default function ExercisesPage() {
                       setInstructions(newInst)
                     }}
                     placeholder={`Step ${idx + 1}`}
-                    aria-label={`Step ${idx + 1}`}
                   />
                   <Button
                     variant="outline-white"
@@ -347,16 +355,18 @@ export default function ExercisesPage() {
               Add Step
             </Button>
           </div>
-          <FormField label={t('exercises.modal.fieldImageUrl', 'Image URL')} fullWidth>
+          <FormField label={t('exercises.modal.fieldImageUrl', 'Image URL')} htmlFor="exercise-image-url" fullWidth>
             <Input
+              id="exercise-image-url"
               value={imageUrl}
               onChange={(event) => setImageUrl(event.target.value)}
               maxLength={1000}
               placeholder="https://example.com/images/squat.jpg"
             />
           </FormField>
-          <FormField label={t('exercises.modal.fieldGifUrl')} fullWidth>
+          <FormField label={t('exercises.modal.fieldGifUrl')} htmlFor="exercise-gif-url" fullWidth>
             <Input
+              id="exercise-gif-url"
               value={gifUrl}
               onChange={(event) => setGifUrl(event.target.value)}
               maxLength={1000}

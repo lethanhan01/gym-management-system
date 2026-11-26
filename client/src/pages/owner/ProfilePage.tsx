@@ -133,16 +133,18 @@ export default function OwnerProfilePage() {
           {isEditing ? (
             <Form onSubmit={handleSave} className="flex flex-col flex-1">
               <div className="space-y-4">
-                <FormField label={t('profile.fullName')} fullWidth>
+                <FormField htmlFor="owner-profile-full-name" label={t('profile.fullName')} fullWidth>
                   <Input
+                    id="owner-profile-full-name"
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     required
                   />
                 </FormField>
-                <FormField label={t('profile.phone')} fullWidth>
+                <FormField htmlFor="owner-profile-phone" label={t('profile.phone')} fullWidth>
                   <Input
+                    id="owner-profile-phone"
                     type="tel"
                     value={editPhone}
                     onChange={(e) => setEditPhone(e.target.value)}

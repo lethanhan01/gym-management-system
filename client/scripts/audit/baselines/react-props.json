@@ -1,14 +1,1 @@
-{
-  "src/components/shared/bottom-nav/BottomNav.tsx": {
-    "NO_UNSTABLE_KEY": 1
-  },
-  "src/components/subscription/PackagePickerLightbox.tsx": {
-    "NO_BYPASS_PORTAL_OVERLAYS": 1
-  },
-  "src/pages/auth/ForgotPasswordPage.tsx": {
-    "NO_RAW_SVG_IN_JSX": 1
-  },
-  "src/pages/owner/reports/RevenuePage.tsx": {
-    "NO_UNSTABLE_KEY": 1
-  }
-}
+{}

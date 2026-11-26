@@ -862,8 +862,9 @@ function PaymentStep({
         </div>
 
         {method !== 'cash' && (
-          <FormField label={t('renewal.transactionRef')}>
+          <FormField label={t('renewal.transactionRef')} htmlFor="renewal-transaction-ref">
             <Input
+              id="renewal-transaction-ref"
               value={txRef}
               onChange={(e) => setTxRef(e.target.value)}
               placeholder={t('renewal.transactionRefPlaceholder')}

@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { Portal } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
-import { cn } from '@/utils/cn'
-
-const CLOSE_DURATION_MS = 180
 
 export type GalleryImage = {
   src: string
@@ -27,73 +25,58 @@ export function PackagePickerLightbox({
   onPrevious,
   onNext,
 }: Readonly<PackagePickerLightboxProps>) {
-  // rogym-convention-exempt: NO_BYPASS_PORTAL_OVERLAYS native HTML5 dialog element uses native top-layer via showModal
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [isClosing, setIsClosing] = useState(false)
-  const finishClose = useCallback(() => {
-    const dialog = dialogRef.current
-    if (dialog?.open) {
-      dialog.close()
-      return
-    }
-    setIsClosing(false)
-    onClose()
-  }, [onClose])
-
-  const requestClose = useCallback(() => {
-    if (activeIndex === null || isClosing) return
-    setIsClosing(true)
-    window.setTimeout(finishClose, CLOSE_DURATION_MS)
-  }, [activeIndex, isClosing, finishClose])
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (activeIndex === null || !dialog) return
-    if (!dialog.open) {
-      dialog.showModal()
-    }
-    const handleClick = (event: MouseEvent) => {
-      if (event.target === dialog) requestClose()
-    }
-    dialog.addEventListener('click', handleClick)
-    return () => {
-      dialog.removeEventListener('click', handleClick)
-    }
-  }, [activeIndex, requestClose])
-
-  function handleNativeClose() {
-    if (!isClosing) onClose()
-    setIsClosing(false)
-  }
-
+  const { t } = useTranslation('member')
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const isOpen = activeIndex !== null
   const image = activeIndex === null ? null : images[activeIndex]
   const displayedIndex = activeIndex ?? 0
-  const { t } = useTranslation('member')
+
+  useEffect(() => {
+    if (!isOpen) return
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    closeButtonRef.current?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previouslyFocused?.focus()
+    }
+  }, [isOpen, onClose])
+
+  if (!isOpen || !image) return null
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-modal="true"
-      aria-label={t('packagePicker.lightbox.dialogLabel')}
-      className={cn(
-        'fixed inset-0 m-auto max-w-none w-[min(92vw,1000px)] max-h-[90dvh] overflow-visible border-0 bg-transparent p-0 transition-all duration-200 backdrop:bg-surface-overlay backdrop:backdrop-blur-sm',
-        isClosing ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
-      )}
-      onCancel={(event) => {
-        event.preventDefault()
-        requestClose()
-      }}
-      onClose={handleNativeClose}
-    >
-      {image && (
-        <div className="relative grid max-h-[90dvh] place-items-center">
+    <Portal.Root>
+      <dialog
+        open
+        aria-modal="true"
+        aria-label={t('packagePicker.lightbox.dialogLabel')}
+        className="fixed inset-0 z-modal m-0 flex h-full w-full max-h-none max-w-none items-center justify-center border-0 bg-surface-overlay p-4 backdrop-blur-sm animate-in fade-in duration-200"
+        onCancel={(event) => {
+          event.preventDefault()
+          onClose()
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            onClose()
+          }
+        }}
+      >
+        <div className="relative grid w-[min(92vw,1000px)] max-h-[90dvh] place-items-center animate-in zoom-in-95 duration-200">
           <Button
+            ref={closeButtonRef}
             type="button"
             variant="icon"
             size="compact"
             className="absolute top-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface-overlay text-fg-primary cursor-pointer hover:bg-surface-elevated transition-colors p-0"
             aria-label={t('packagePicker.lightbox.close')}
-            onClick={requestClose}
+            onClick={onClose}
           >
             <X size={20} />
           </Button>
@@ -130,7 +113,7 @@ export function PackagePickerLightbox({
             {t('packagePicker.lightbox.counter', { current: displayedIndex + 1, total: images.length })}
           </p>
         </div>
-      )}
-    </dialog>
+      </dialog>
+    </Portal.Root>
   )
 }

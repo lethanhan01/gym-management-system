@@ -265,6 +265,7 @@ export default function EquipmentPage() {
         filters={
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Select
+              id="staff-equipment-filter-status"
               className="w-full sm:w-[180px]"
               value={statusFilter}
               onValueChange={(value) => updateParam('status', value)}
@@ -272,6 +273,7 @@ export default function EquipmentPage() {
               options={STATUS_OPTIONS}
             />
             <Select
+              id="staff-equipment-filter-room"
               className="w-full sm:w-[180px]"
               value={roomId}
               onValueChange={(value) => updateParam('roomId', value)}
@@ -453,8 +455,9 @@ export default function EquipmentPage() {
         }
       >
         <Form id="report-form" className="space-y-4" onSubmit={handleReport}>
-          <FormField label={t('equipment.incidentDesc')} required>
+          <FormField label={t('equipment.incidentDesc')} htmlFor="equipment-incident-desc" required>
             <Textarea
+              id="equipment-incident-desc"
               rows={4}
               value={reportDesc}
               onChange={(event) => setReportDesc(event.target.value)}

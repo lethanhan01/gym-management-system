@@ -281,6 +281,7 @@ export default function EquipmentPage() {
         placeholder={t('equipment.searchPlaceholder')}
         filters={
           <Select
+            id="equipment-status-filter"
             className="w-full sm:w-[200px]"
             value={statusFilter}
             onValueChange={(value) => updateParam('status', value)}
@@ -350,8 +351,9 @@ export default function EquipmentPage() {
             </div>
           )}
 
-          <FormField label={t('equipment.form.name')} required>
+          <FormField htmlFor="equipment-name" label={t('equipment.form.name')} required>
             <Input
+              id="equipment-name"
               value={form.name}
               onChange={(e) => setField('name', e.target.value)}
               placeholder={t('equipment.form.namePlaceholder')}
@@ -359,8 +361,9 @@ export default function EquipmentPage() {
             />
           </FormField>
 
-          <FormField label={t('equipment.form.room')} required>
+          <FormField htmlFor="equipment-room" label={t('equipment.form.room')} required>
             <Select
+              id="equipment-room"
               value={form.roomId}
               onValueChange={(v) => setField('roomId', v)}
               required
@@ -389,8 +392,9 @@ export default function EquipmentPage() {
           </div>
 
           {editing && (
-            <FormField label={t('equipment.form.status')} required>
+            <FormField htmlFor="equipment-status" label={t('equipment.form.status')} required>
               <Select
+                id="equipment-status"
                 value={form.status}
                 onValueChange={(v) => setField('status', v)}
                 required

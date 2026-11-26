@@ -203,6 +203,8 @@ export default function UsersPage() {
         filters={
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Select
+              id="staff-users-position-filter"
+              ariaLabel={t('staffManagement.users.positions.all')}
               className="w-full sm:w-[180px]"
               value={position}
               onValueChange={handleFilterChange(setPosition)}
@@ -214,6 +216,8 @@ export default function UsersPage() {
               ]}
             />
             <Select
+              id="staff-users-status-filter"
+              ariaLabel={t('staffManagement.users.statusFilter.all')}
               className="w-full sm:w-[180px]"
               value={status}
               onValueChange={handleFilterChange(setStatus)}

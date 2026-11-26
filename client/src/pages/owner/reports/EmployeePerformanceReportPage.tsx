@@ -340,8 +340,9 @@ export default function EmployeePerformanceReportPage() {
         <div className="flex flex-wrap items-end gap-4">
           {(mode === 'month' || mode === 'quarter') && (
             <>
-              <FormField label={t('reports.performance.filter.year')}>
+              <FormField htmlFor="perf-filter-year" label={t('reports.performance.filter.year')}>
                 <Select
+                  id="perf-filter-year"
                   value={String(selectedYear)}
                   onValueChange={handleYearChange}
                   ariaLabel={t('reports.performance.filter.year')}
@@ -350,8 +351,9 @@ export default function EmployeePerformanceReportPage() {
               </FormField>
 
               {mode === 'month' && (
-                <FormField label={t('reports.performance.filter.month')}>
+                <FormField htmlFor="perf-filter-month" label={t('reports.performance.filter.month')}>
                   <Select
+                    id="perf-filter-month"
                     value={String(month)}
                     onValueChange={(v) => setMonth(Number(v))}
                     ariaLabel={t('reports.performance.filter.month')}
@@ -364,8 +366,9 @@ export default function EmployeePerformanceReportPage() {
               )}
 
               {mode === 'quarter' && (
-                <FormField label={t('reports.performance.filter.quarter')}>
+                <FormField htmlFor="perf-filter-quarter" label={t('reports.performance.filter.quarter')}>
                   <Select
+                    id="perf-filter-quarter"
                     value={String(quarter)}
                     onValueChange={(v) => setQuarter(Number(v))}
                     ariaLabel={t('reports.performance.filter.quarter')}
@@ -381,16 +384,18 @@ export default function EmployeePerformanceReportPage() {
 
           {mode === 'custom' && (
             <>
-              <FormField label={t('reports.performance.filter.from')}>
+              <FormField htmlFor="perf-custom-from" label={t('reports.performance.filter.from')}>
                 <Input
+                  id="perf-custom-from"
                   type="date"
                   value={customFrom}
                   max={customTo}
                   onChange={(e) => setCustomFrom(e.target.value)}
                 />
               </FormField>
-              <FormField label={t('reports.performance.filter.to')}>
+              <FormField htmlFor="perf-custom-to" label={t('reports.performance.filter.to')}>
                 <Input
+                  id="perf-custom-to"
                   type="date"
                   value={customTo}
                   min={customFrom}

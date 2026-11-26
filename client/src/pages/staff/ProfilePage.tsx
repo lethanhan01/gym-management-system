@@ -129,8 +129,9 @@ export default function StaffProfilePage() {
 
           {isEditing ? (
             <div className="border-b border-line-subtle py-3">
-              <FormField label={t('profile.fullName')} error={nameError} fullWidth>
+              <FormField label={t('profile.fullName')} htmlFor="staff-profile-full-name" error={nameError} fullWidth>
                 <Input
+                  id="staff-profile-full-name"
                   type="text"
                   value={editFullName}
                   onChange={(e) => setEditFullName(e.target.value)}
@@ -147,8 +148,9 @@ export default function StaffProfilePage() {
 
           {isEditing ? (
             <div className="border-b border-line-subtle py-3">
-              <FormField label={t('profile.phone')} fullWidth>
+              <FormField label={t('profile.phone')} htmlFor="staff-profile-phone" fullWidth>
                 <Input
+                  id="staff-profile-phone"
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}

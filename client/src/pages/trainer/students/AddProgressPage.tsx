@@ -109,8 +109,9 @@ export default function AddProgressPage() {
                 max={todayInput()}
               />
             </FormField>
-            <FormField label={t('students.addProgress.fieldWeight')} fullWidth required>
+            <FormField label={t('students.addProgress.fieldWeight')} htmlFor="progress-weight" fullWidth required>
               <Input
+                id="progress-weight"
                 type="number"
                 min="0.1"
                 max="500"
@@ -120,8 +121,9 @@ export default function AddProgressPage() {
                 required
               />
             </FormField>
-            <FormField label={t('students.addProgress.fieldHeight')} fullWidth>
+            <FormField label={t('students.addProgress.fieldHeight')} htmlFor="progress-height" fullWidth>
               <Input
+                id="progress-height"
                 type="number"
                 min="80"
                 max="250"
@@ -142,16 +144,18 @@ export default function AddProgressPage() {
               </div>
             </div>
           </div>
-          <FormField label={t('students.addProgress.fieldGoal')} fullWidth>
+          <FormField label={t('students.addProgress.fieldGoal')} htmlFor="progress-goal" fullWidth>
             <Input
+              id="progress-goal"
               value={goal}
               maxLength={255}
               onChange={(event) => setGoal(event.target.value)}
               placeholder={t('students.addProgress.goalPlaceholder')}
             />
           </FormField>
-          <FormField label={t('students.addProgress.fieldNotes')} fullWidth>
+          <FormField label={t('students.addProgress.fieldNotes')} htmlFor="progress-notes" fullWidth>
             <Textarea
+              id="progress-notes"
               className="min-h-32 resize-y"
               value={notes}
               maxLength={2000}

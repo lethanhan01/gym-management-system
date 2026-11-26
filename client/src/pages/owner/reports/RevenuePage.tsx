@@ -396,9 +396,9 @@ function RevenueDayGrid({
       {/* Color legend */}
       <div className="flex items-center gap-1.5 mt-4">
         <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.less')}</span>
-        {[0, 0.18, 0.38, 0.6, 0.82].map((op, i) => (
+        {[0, 0.18, 0.38, 0.6, 0.82].map((op) => (
           <div
-            key={i}
+            key={op}
             className="w-3 h-3 rounded-[3px]"
             style={{
               backgroundColor:
@@ -749,6 +749,7 @@ export default function RevenuePage() {
             ))}
           </div>
           <Select
+            id="revenue-payment-method"
             value={paymentMethod}
             onValueChange={setPaymentMethod}
             ariaLabel={t('reports.revenue.filter.method')}
@@ -759,10 +760,11 @@ export default function RevenuePage() {
         <div className="flex flex-wrap items-end gap-4">
           {(mode === 'week' || mode === 'month' || mode === 'quarter') && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-fg-dim">
+              <label htmlFor="revenue-filter-year" className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.year')}
               </label>
               <Select
+                id="revenue-filter-year"
                 value={String(year)}
                 onValueChange={(v) => setYear(Number(v))}
                 ariaLabel={t('reports.revenue.filter.year')}
@@ -773,10 +775,11 @@ export default function RevenuePage() {
 
           {mode === 'week' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-fg-dim">
+              <label htmlFor="revenue-filter-week" className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.week')}
               </label>
               <Select
+                id="revenue-filter-week"
                 value={String(week)}
                 onValueChange={(v) => setWeek(Number(v))}
                 ariaLabel={t('reports.revenue.filter.week')}
@@ -790,10 +793,11 @@ export default function RevenuePage() {
 
           {mode === 'month' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-fg-dim">
+              <label htmlFor="revenue-filter-month" className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.month')}
               </label>
               <Select
+                id="revenue-filter-month"
                 value={String(month)}
                 onValueChange={(v) => setMonth(Number(v))}
                 ariaLabel={t('reports.revenue.filter.month')}
@@ -807,10 +811,11 @@ export default function RevenuePage() {
 
           {mode === 'quarter' && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-fg-dim">
+              <label htmlFor="revenue-filter-quarter" className="text-xs font-medium text-fg-dim">
                 {t('reports.revenue.filter.quarter')}
               </label>
               <Select
+                id="revenue-filter-quarter"
                 value={String(quarter)}
                 onValueChange={(v) => setQuarter(Number(v))}
                 ariaLabel={t('reports.revenue.filter.quarter')}
@@ -824,16 +829,18 @@ export default function RevenuePage() {
 
           {mode === 'custom' && (
             <>
-              <FormField label={t('reports.revenue.filter.from')} className="min-w-[140px]">
+              <FormField htmlFor="revenue-custom-from" label={t('reports.revenue.filter.from')} className="min-w-[140px]">
                 <Input
+                  id="revenue-custom-from"
                   type="date"
                   value={customFrom}
                   max={customTo}
                   onChange={(e) => setCustomFrom(e.target.value)}
                 />
               </FormField>
-              <FormField label={t('reports.revenue.filter.to')} className="min-w-[140px]">
+              <FormField htmlFor="revenue-custom-to" label={t('reports.revenue.filter.to')} className="min-w-[140px]">
                 <Input
+                  id="revenue-custom-to"
                   type="date"
                   value={customTo}
                   min={customFrom}

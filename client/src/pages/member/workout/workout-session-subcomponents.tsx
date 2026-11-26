@@ -78,6 +78,7 @@ export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                 {setIdx + 1}
               </Text>
               <Input
+                aria-label={`Set ${setIdx + 1} ${isCardio ? t('workout.session.unitSeconds') : 'reps'}`}
                 type="number"
                 size="sm"
                 min={0}
@@ -91,9 +92,9 @@ export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                   )
                 }
                 placeholder={isCardio ? t('workout.session.unitSeconds') : 'reps'}
-                aria-label={`Set ${setIdx + 1} ${isCardio ? t('workout.session.unitSeconds') : 'reps'}`}
               />
               <Input
+                aria-label={`Set ${setIdx + 1} kg`}
                 type="number"
                 size="sm"
                 min={0}
@@ -103,7 +104,6 @@ export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
                   updateSet(exIdx, setIdx, 'actualWeightKg', e.target.value)
                 }
                 placeholder="kg"
-                aria-label={`Set ${setIdx + 1} kg`}
               />
               <Button
                 variant="plain"

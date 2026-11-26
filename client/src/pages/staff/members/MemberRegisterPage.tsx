@@ -138,8 +138,9 @@ function Step1({
 
       <Card variant="compact" className="space-y-4 p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField label={t('members.register.fullName')} required>
+          <FormField label={t('members.register.fullName')} htmlFor="member-register-full-name" required>
             <Input
+              id="member-register-full-name"
               value={data.fullName}
               onChange={(e) => set('fullName', e.target.value)}
               placeholder={t('members.register.fullNamePlaceholder')}
@@ -147,8 +148,9 @@ function Step1({
             />
           </FormField>
 
-          <FormField label={t('members.register.email')} required>
+          <FormField label={t('members.register.email')} htmlFor="member-register-email" required>
             <Input
+              id="member-register-email"
               type="email"
               value={data.email}
               onChange={(e) => set('email', e.target.value)}
@@ -157,8 +159,9 @@ function Step1({
             />
           </FormField>
 
-          <FormField label={t('members.register.phone')} required>
+          <FormField label={t('members.register.phone')} htmlFor="member-register-phone" required>
             <Input
+              id="member-register-phone"
               type="tel"
               value={data.phone}
               onChange={(e) => set('phone', e.target.value)}
@@ -177,16 +180,18 @@ function Step1({
             />
           </FormField>
 
-          <FormField label={t('members.register.address')} className="col-span-full">
+          <FormField label={t('members.register.address')} htmlFor="member-register-address" className="col-span-full">
             <Input
+              id="member-register-address"
               value={data.address}
               onChange={(e) => set('address', e.target.value)}
               placeholder={t('members.register.addressPlaceholder')}
             />
           </FormField>
 
-          <FormField label={t('members.register.password')} required>
+          <FormField label={t('members.register.password')} htmlFor="member-register-password" required>
             <Input
+              id="member-register-password"
               type="password"
               showPasswordToggle
               value={data.password}
@@ -197,8 +202,9 @@ function Step1({
             />
           </FormField>
 
-          <FormField label={t('members.register.confirmPassword')} required>
+          <FormField label={t('members.register.confirmPassword')} htmlFor="member-register-confirm-password" required>
             <Input
+              id="member-register-confirm-password"
               type="password"
               showPasswordToggle
               value={data.confirmPassword}
@@ -391,8 +397,9 @@ function Step3({
         </div>
 
         {needsRef && (
-          <FormField label={t('members.register.transactionRef')}>
+          <FormField label={t('members.register.transactionRef')} htmlFor="member-register-transaction-ref">
             <Input
+              id="member-register-transaction-ref"
               value={data.transactionReference}
               onChange={(e) => onChange({ ...data, transactionReference: e.target.value })}
               placeholder={t('members.register.transactionRefPlaceholder')}

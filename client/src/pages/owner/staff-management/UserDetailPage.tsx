@@ -192,11 +192,13 @@ export default function UserDetailPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
+                  htmlFor="staff-full-name"
                   label={t('staffManagement.detail.form.name')}
                   required
                   error={formErrors.fullName}
                 >
                   <Input
+                    id="staff-full-name"
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
                     placeholder={t('staffManagement.detail.form.namePlaceholder')}
@@ -205,11 +207,13 @@ export default function UserDetailPage() {
                 </FormField>
 
                 <FormField
+                  htmlFor="staff-email"
                   label={t('staffManagement.detail.form.email')}
                   required
                   error={formErrors.email}
                 >
                   <Input
+                    id="staff-email"
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
@@ -219,8 +223,9 @@ export default function UserDetailPage() {
                   />
                 </FormField>
 
-                <FormField label={t('staffManagement.detail.form.phone')}>
+                <FormField htmlFor="staff-phone" label={t('staffManagement.detail.form.phone')}>
                   <Input
+                    id="staff-phone"
                     type="tel"
                     value={form.phone ?? ''}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
@@ -228,8 +233,9 @@ export default function UserDetailPage() {
                   />
                 </FormField>
 
-                <FormField label={t('staffManagement.detail.form.position')} required>
+                <FormField htmlFor="staff-position" label={t('staffManagement.detail.form.position')} required>
                   <Select
+                    id="staff-position"
                     value={form.position}
                     onValueChange={(value) =>
                       setForm((f) => ({ ...f, position: value as StaffPosition }))

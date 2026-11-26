@@ -119,9 +119,11 @@ export function CancelPtBookingModal({
           /* Reason input */
           <FormField
             label={t('workout.schedule.booking.cancelReasonPrompt')}
+            htmlFor="cancel-pt-booking-reason"
             required
           >
             <Textarea
+              id="cancel-pt-booking-reason"
               rows={3}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
