@@ -5,7 +5,7 @@ import { QrCode, RefreshCcw } from 'lucide-react'
 import { formatDate } from '@/utils/date'
 import type { QrTokenResponse } from '@/types/attendance'
 import { Button } from '@/components/ui/actions'
-import { PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, PageErrorState, PageSkeleton } from '@/components/ui/layout'
 
 interface CheckInQrCardProps {
   readonly qrToken: QrTokenResponse | null
@@ -44,38 +44,38 @@ export function CheckInQrCard({
     qrContent = <PageErrorState message={error} onRetry={onRefresh} />
   } else if (qrToken) {
     qrContent = (
-      <div className="space-y-4">
-        <div className="flex justify-center">
-          <div className="inline-flex rounded-2xl bg-[var(--primitive-white)] p-4 shadow-sm">
+      <Box className="space-y-4">
+        <Flex justify="center">
+          <Box className="inline-flex rounded-2xl bg-[var(--primitive-white)] p-4 shadow-sm">
             <QRCodeCanvas value={qrToken.token} size={256} className="block h-64 w-64" />
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
-            <div className="text-fg-dim">{t('checkIn.qrValidDate')}</div>
-            <div className="mt-1 font-semibold text-fg-primary">
+          </Box>
+        </Flex>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <dt className="text-fg-dim">{t('checkIn.qrValidDate')}</dt>
+            <dd className="mt-1 font-semibold text-fg-primary">
               {formatDate(`${qrToken.validDate}T00:00:00+07:00`)}
-            </div>
-          </div>
-          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
-            <div className="text-fg-dim">{t('checkIn.qrExpiresIn')}</div>
-            <div className="mt-1 font-semibold text-fg-primary">{getCountdown()}</div>
-          </div>
-        </div>
-      </div>
+            </dd>
+          </Box>
+          <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <dt className="text-fg-dim">{t('checkIn.qrExpiresIn')}</dt>
+            <dd className="mt-1 font-semibold text-fg-primary">{getCountdown()}</dd>
+          </Box>
+        </dl>
+      </Box>
     )
   }
 
   return (
     <section className="rogym-card rogym-card--compact p-6">
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <div>
+      <header className="mb-5 flex items-center justify-between gap-4">
+        <Box>
           <h2 className="flex items-center gap-2 text-base font-bold text-fg-primary">
             <QrCode size={18} />
             {t('checkIn.qrTitle')}
           </h2>
           <p className="mt-1 text-sm text-fg-dim">{t('checkIn.qrDescription')}</p>
-        </div>
+        </Box>
         <Button
           type="button"
           variant="icon"
@@ -88,7 +88,7 @@ export function CheckInQrCard({
         >
           <RefreshCcw size={17} className={loading ? 'animate-spin' : ''} />
         </Button>
-      </div>
+      </header>
 
       {qrContent}
     </section>

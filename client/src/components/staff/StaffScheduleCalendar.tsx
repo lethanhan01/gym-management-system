@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import {
   STAFF_SCHEDULE_SHIFTS,
   type StaffScheduleCalendarEntry,
@@ -140,9 +142,9 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
   }
 
   return (
-    <div className={cn('grid gap-5 lg:grid-cols-[1fr_340px]', className)}>
-      <div className="rogym-card rogym-card--compact p-5">
-        <div className="mb-5 flex items-center justify-between">
+    <Box className={cn('grid gap-5 lg:grid-cols-[1fr_340px]', className)}>
+      <section className="rogym-card rogym-card--compact p-5">
+        <header className="mb-5 flex items-center justify-between">
           <Button
             type="button"
             variant="icon"
@@ -153,9 +155,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
           >
             <ChevronLeft size={16} className="text-fg-muted" aria-hidden="true" />
           </Button>
-          <span className="text-sm font-bold text-fg-primary">
-            {monthLabel}
-          </span>
+          <Text className="text-sm font-bold text-fg-primary">{monthLabel}</Text>
           <Button
             type="button"
             variant="icon"
@@ -166,25 +166,25 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
           >
             <ChevronRight size={16} className="text-fg-muted" aria-hidden="true" />
           </Button>
-        </div>
+        </header>
 
-        <div className="mb-1 grid grid-cols-7">
+        <Box className="mb-1 grid grid-cols-7">
           {DOW_LABELS.map((label) => (
-            <div
+            <Box
               key={label}
               className="py-1 text-center text-[11px] font-bold uppercase text-fg-dim"
             >
               {label}
-            </div>
+            </Box>
           ))}
-        </div>
+        </Box>
 
-        <div className="space-y-1">
+        <Box className="space-y-1">
           {grid.map((row, rowIndex) => (
-            <div key={`cal-row-${targetYear}-${targetMonth}-${rowIndex}`} className="grid grid-cols-7 gap-1">
+            <Box key={`cal-row-${targetYear}-${targetMonth}-${rowIndex}`} className="grid grid-cols-7 gap-1">
               {row.map((day, columnIndex) => {
                 if (day === null) {
-                  return <div key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-13 rounded-xl" />
+                  return <Box key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-13 rounded-xl" />
                 }
 
                 const date = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(
@@ -205,9 +205,9 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                       getDateCellTheme(selected, todayCell)
                     )}
                   >
-                    <span className="text-xs font-semibold leading-none">{day}</span>
+                    <Text className="text-xs font-semibold leading-none">{day}</Text>
                     {count > 0 ? (
-                      <span
+                      <Text
                         className={cn(
                           'rounded-full px-1.5 py-0 text-[10px] font-bold leading-5',
                           selected
@@ -216,17 +216,17 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                         )}
                       >
                         {count}
-                      </span>
+                      </Text>
                     ) : (
-                      <span className="h-5" />
+                      <Text className="h-5" />
                     )}
                   </Button>
                 )
               })}
-            </div>
+            </Box>
           ))}
-        </div>
-      </div>
+        </Box>
+      </section>
 
       <StaffScheduleDetailPanel
         selectedDate={selectedDate}
@@ -241,6 +241,6 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
         emptyDayAction={emptyDayAction}
         emptyShiftMessage={emptyShiftMessage}
       />
-    </div>
+    </Box>
   )
 }

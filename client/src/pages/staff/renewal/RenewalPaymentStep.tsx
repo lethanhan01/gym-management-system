@@ -10,7 +10,8 @@ import type { Package } from '@/types/package'
 import type { Trainer } from '@/types/trainer'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input } from '@/components/ui/forms'
-import { PageErrorState } from '@/components/ui/layout'
+import { Box, Flex, PageErrorState } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import type { PaymentMethod, WizardMode } from './renewal.types'
 
 export function RenewalPaymentStep({
@@ -96,44 +97,44 @@ export function RenewalPaymentStep({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rogym-card rogym-card--compact p-5 space-y-3">
+    <section className="space-y-4">
+      <section className="rogym-card rogym-card--compact p-5 space-y-3">
         <h3 className="text-sm font-bold text-fg-primary mb-1">
           {mode === 'renew' ? t('renewal.confirmRenew') : t('renewal.confirmNew')}
         </h3>
-        <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
-            <div className="text-xs text-fg-dim mb-1">{t('renewal.summaryMember')}</div>
-            <div className="font-medium text-fg-primary">{member.fullName}</div>
-            <div className="text-xs text-fg-dim">{member.memberCode}</div>
-          </div>
-          <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
-            <div className="text-xs text-fg-dim mb-1">
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <dt className="text-xs text-fg-dim mb-1">{t('renewal.summaryMember')}</dt>
+            <dd className="font-medium text-fg-primary">{member.fullName}</dd>
+            <dd className="text-xs text-fg-dim">{member.memberCode}</dd>
+          </Box>
+          <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+            <dt className="text-xs text-fg-dim mb-1">
               {mode === 'renew' ? t('renewal.summaryPackageRenew') : t('renewal.summaryPackageNew')}
-            </div>
-            <div className="font-medium text-fg-primary">{displayName}</div>
-            <div className="text-xs text-fg-dim">
+            </dt>
+            <dd className="font-medium text-fg-primary">{displayName}</dd>
+            <dd className="text-xs text-fg-dim">
               {t('renewal.addDays', { days: durationDays })}
-            </div>
-          </div>
+            </dd>
+          </Box>
           {selectedTrainer && (
-            <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3 col-span-2">
-              <div className="text-xs text-fg-dim mb-1">{t('renewal.summaryTrainer')}</div>
-              <div className="font-medium text-fg-primary">{selectedTrainer.fullName}</div>
-              <div className="text-xs text-fg-dim capitalize">{selectedTrainer.position}</div>
-            </div>
+            <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3 col-span-2">
+              <dt className="text-xs text-fg-dim mb-1">{t('renewal.summaryTrainer')}</dt>
+              <dd className="font-medium text-fg-primary">{selectedTrainer.fullName}</dd>
+              <dd className="text-xs text-fg-dim capitalize">{selectedTrainer.position}</dd>
+            </Box>
           )}
-        </div>
-        <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
-          <span className="text-fg-secondary font-medium">{t('renewal.totalPayment')}</span>
-          <span className="text-lg font-bold text-action-accent">{formatVnd(price)}</span>
-        </div>
-      </div>
+        </dl>
+        <Flex align="center" justify="between" className="rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
+          <Text as="span" className="text-fg-secondary font-medium">{t('renewal.totalPayment')}</Text>
+          <Text as="span" className="text-lg font-bold text-action-accent">{formatVnd(price)}</Text>
+        </Flex>
+      </section>
 
-      <div className="rogym-card rogym-card--compact p-5 space-y-4">
+      <section className="rogym-card rogym-card--compact p-5 space-y-4">
         <h3 className="text-sm font-bold text-fg-primary">{t('renewal.paymentMethod')}</h3>
 
-        <div className="flex gap-3 flex-wrap">
+        <Flex gap={3} wrap="wrap">
           {PAYMENT_METHODS.map((m) => (
             <Button
               key={m.value}
@@ -145,7 +146,7 @@ export function RenewalPaymentStep({
               {m.label}
             </Button>
           ))}
-        </div>
+        </Flex>
 
         {method !== 'cash' && (
           <FormField label={t('renewal.transactionRef')} htmlFor="renewal-transaction-ref">
@@ -157,18 +158,18 @@ export function RenewalPaymentStep({
             />
           </FormField>
         )}
-      </div>
+      </section>
 
       {error && <PageErrorState message={error} />}
 
-      <div className="flex justify-between">
+      <footer className="flex justify-between">
         <Button type="button" variant="outline" onClick={onBack} disabled={submitting}>
           {t('renewal.back')}
         </Button>
         <Button type="button" variant="primary" onClick={handleConfirm} disabled={submitting}>
           {confirmBtnText}
         </Button>
-      </div>
-    </div>
+      </footer>
+    </section>
   )
 }

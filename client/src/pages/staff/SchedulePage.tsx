@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StaffScheduleCalendar } from '@/components/staff/StaffScheduleCalendar'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { getApiError } from '@/lib/api-error'
 import { getScheduleMonthRange } from '@/utils/staff-schedule-calendar'
 import { staffService } from '@/services/staff.service'
@@ -59,12 +60,12 @@ export default function StaffSchedulePage() {
         emptyDayMessage={t('schedule.emptyDayMessage')}
         emptyShiftMessage={t('schedule.emptyShiftMessage')}
         renderEntry={() => (
-          <div className="rounded-lg bg-primary/10 border border-primary/20 px-3 py-2">
-            <span className="text-sm font-medium text-fg-primary">{t('schedule.myShift')}</span>
+          <Box className="rounded-lg bg-primary/10 border border-primary/20 px-3 py-2">
+            <Text className="text-sm font-medium text-fg-primary">{t('schedule.myShift')}</Text>
             {profile?.staffCode && (
-              <span className="ml-2 text-xs text-fg-dim">{profile.staffCode}</span>
+              <Text className="ml-2 text-xs text-fg-dim">{profile.staffCode}</Text>
             )}
-          </div>
+          </Box>
         )}
       />
     )

@@ -7,7 +7,8 @@ import trainerService from '@/services/trainer.service'
 import type { Trainer } from '@/types/trainer'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export function RenewalTrainerStep({
   member,
@@ -45,7 +46,7 @@ export function RenewalTrainerStep({
     )
   } else {
     trainersContent = (
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <Grid gap={3} smCols={2} lgCols={3}>
         {trainers.map((trainer) => {
           const isSelected = selected?.staffId === trainer.staffId
           return (
@@ -58,44 +59,44 @@ export function RenewalTrainerStep({
                 isSelected ? 'border-primary bg-primary/10' : '',
               ].join(' ')}
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="font-bold text-fg-primary">{trainer.fullName}</div>
+              <Flex align="center" justify="between" gap={2}>
+                <p className="font-bold text-fg-primary">{trainer.fullName}</p>
                 {isSelected && (
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary">
+                  <Flex align="center" justify="center" className="h-5 w-5 shrink-0 rounded-full bg-action-primary">
                     <Check size={12} className="text-action-primary-fg" strokeWidth={2.5} />
-                  </div>
+                  </Flex>
                 )}
-              </div>
-              <div className="text-sm text-fg-secondary capitalize">{trainer.position}</div>
+              </Flex>
+              <p className="text-sm text-fg-secondary capitalize">{trainer.position}</p>
             </Card>
           )
         })}
-      </div>
+      </Grid>
     )
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+    <section className="space-y-4">
+      <header className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
+        <Flex align="center" justify="center" className="h-12 w-12 shrink-0 rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
-        </div>
-        <div className="flex-1">
-          <div className="font-bold text-fg-primary">{member.fullName}</div>
-          <div className="text-sm text-fg-dim">
+        </Flex>
+        <Box className="flex-1">
+          <p className="font-bold text-fg-primary">{member.fullName}</p>
+          <p className="text-sm text-fg-dim">
             {t('renewal.packageLabel', { name: selectedPackage.name })}
-          </div>
-        </div>
-        <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
+          </p>
+        </Box>
+        <Text as="span" className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
           {t('renewal.hasPt')}
-        </span>
-      </div>
+        </Text>
+      </header>
 
       <p className="text-sm text-fg-secondary px-1">{t('renewal.ptRequired')}</p>
 
       {trainersContent}
 
-      <div className="flex justify-between">
+      <footer className="flex justify-between">
         <Button type="button" variant="outline" onClick={onBack}>
           {t('renewal.back')}
         </Button>
@@ -108,7 +109,7 @@ export function RenewalTrainerStep({
         >
           {t('renewal.proceedPayment')} <ChevronRight size={16} />
         </Button>
-      </div>
-    </div>
+      </footer>
+    </section>
   )
 }

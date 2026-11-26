@@ -8,7 +8,7 @@ import { memberService } from '@/services/member.service'
 import type { TrainerStudentDetail } from '@/types/member'
 import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, CardTitle, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 
 export default function MemberDetailPage() {
   const { t } = useTranslation('staff')
@@ -67,33 +67,37 @@ export default function MemberDetailPage() {
       />
       {error && <PageErrorState message={error} onRetry={load} />}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <Grid lgCols={2} gap={5}>
         <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.personalInfo')}</CardTitle>
-          <Info label={t('members.detail.memberCode')} value={member.memberCode} />
-          <Info label={t('members.detail.email')} value={member.email} />
-          <Info label={t('members.detail.phone')} value={member.phone ?? t('members.detail.phoneNotUpdated')} />
-          <Info label={t('members.detail.dateOfBirth')} value={formatDate(member.dateOfBirth)} />
-          <Info label={t('members.detail.address')} value={member.address ?? t('members.detail.addressNotUpdated')} />
-          <Info
-            label={t('members.detail.trainer')}
-            value={member.primaryTrainer?.fullName ?? t('members.detail.trainerNotAssigned')}
-          />
-          <Info label={t('members.detail.joinedAt')} value={formatDate(member.createdAt)} />
+          <dl>
+            <Info label={t('members.detail.memberCode')} value={member.memberCode} />
+            <Info label={t('members.detail.email')} value={member.email} />
+            <Info label={t('members.detail.phone')} value={member.phone ?? t('members.detail.phoneNotUpdated')} />
+            <Info label={t('members.detail.dateOfBirth')} value={formatDate(member.dateOfBirth)} />
+            <Info label={t('members.detail.address')} value={member.address ?? t('members.detail.addressNotUpdated')} />
+            <Info
+              label={t('members.detail.trainer')}
+              value={member.primaryTrainer?.fullName ?? t('members.detail.trainerNotAssigned')}
+            />
+            <Info label={t('members.detail.joinedAt')} value={formatDate(member.createdAt)} />
+          </dl>
         </Card>
 
         <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.currentPackage')}</CardTitle>
           {activeSubscription ? (
-            <>
+            <dl>
               <Info label={t('members.detail.package')} value={activeSubscription.packageName} />
               <Info label={t('members.detail.startDate')} value={formatDate(activeSubscription.startDate)} />
               <Info label={t('members.detail.endDate')} value={formatDate(activeSubscription.endDate)} />
-              <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
-                <span className="text-sm text-fg-dim">{t('members.detail.status')}</span>
-                <Badge status={activeSubscription.status} domain="subscription" />
-              </div>
-            </>
+              <Flex align="start" justify="between" gap={5} className="border-b border-line-subtle py-3 last:border-0">
+                <dt className="text-sm text-fg-dim">{t('members.detail.status')}</dt>
+                <dd>
+                  <Badge status={activeSubscription.status} domain="subscription" />
+                </dd>
+              </Flex>
+            </dl>
           ) : (
             <PageEmptyState
               title={t('members.detail.noActivePackage')}
@@ -101,12 +105,12 @@ export default function MemberDetailPage() {
             />
           )}
         </Card>
-      </div>
+      </Grid>
 
       {subscriptionHistory.length > 0 && (
         <Card as="section" variant="compact" padding="md">
           <CardTitle as="h2" size="md" className="mb-5">{t('members.detail.packageHistory')}</CardTitle>
-          <div className="overflow-x-auto">
+          <Box className="overflow-x-auto">
             <Table className="w-full border-collapse text-left text-sm">
               <TableHeader className="border-b border-line-subtle text-xs uppercase tracking-wider text-fg-dim">
                 <TableRow>
@@ -137,7 +141,7 @@ export default function MemberDetailPage() {
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Box>
         </Card>
       )}
     </Page>
@@ -146,9 +150,9 @@ export default function MemberDetailPage() {
 
 function Info({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="flex items-start justify-between gap-5 border-b border-line-subtle py-3 last:border-0">
-      <span className="text-sm text-fg-dim">{label}</span>
-      <span className="text-right text-sm font-medium text-fg-primary">{value}</span>
-    </div>
+    <Flex align="start" justify="between" gap={5} className="border-b border-line-subtle py-3 last:border-0">
+      <dt className="text-sm text-fg-dim">{label}</dt>
+      <dd className="text-right text-sm font-medium text-fg-primary">{value}</dd>
+    </Flex>
   )
 }

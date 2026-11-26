@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { GymRoom } from '@/types/facility'
 import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Flex } from '@/components/ui/layout'
 
 interface EquipmentFiltersBarProps {
   searchValue: string
@@ -29,7 +30,7 @@ export function EquipmentFiltersBar({
       onChange={onSearchChange}
       placeholder={t('equipment.searchPlaceholder')}
       filters={
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <Flex direction="column" align="stretch" gap={3} className="sm:flex-row sm:items-center">
           <Select
             id="staff-equipment-filter-status"
             className="w-full sm:w-[180px]"
@@ -49,7 +50,7 @@ export function EquipmentFiltersBar({
               ...rooms.map((r) => ({ value: r.roomId, label: r.name })),
             ]}
           />
-        </div>
+        </Flex>
       }
     />
   )

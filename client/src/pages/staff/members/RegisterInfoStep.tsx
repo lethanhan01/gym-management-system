@@ -5,7 +5,7 @@ import { todayInput } from '@/utils/date'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { DatePickerInput, Form, FormField, Input } from '@/components/ui/forms'
-import { PageErrorState } from '@/components/ui/layout'
+import { Flex, Grid, PageErrorState } from '@/components/ui/layout'
 import { type MemberFormData, validateMemberForm } from './useMemberRegister'
 
 export function RegisterInfoStep({
@@ -40,7 +40,7 @@ export function RegisterInfoStep({
       {error && <PageErrorState message={error} />}
 
       <Card variant="compact" className="space-y-4 p-6">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Grid cols={1} mdCols={2} gap={4}>
           <FormField label={t('members.register.fullName')} htmlFor="member-register-full-name" required>
             <Input
               id="member-register-full-name"
@@ -116,14 +116,14 @@ export function RegisterInfoStep({
               required
             />
           </FormField>
-        </div>
+        </Grid>
       </Card>
 
-      <div className="flex justify-end">
+      <Flex justify="end">
         <Button type="submit" variant="primary" className="flex items-center gap-2">
           {t('members.register.next')} <ChevronRight size={16} />
         </Button>
-      </div>
+      </Flex>
     </Form>
   )
 }

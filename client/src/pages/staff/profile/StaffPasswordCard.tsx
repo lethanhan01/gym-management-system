@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { KeyRound } from 'lucide-react'
 import { SubmitButton } from '@/components/ui/actions'
 import { Form } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 
 interface StaffPasswordCardProps {
@@ -30,14 +31,14 @@ export function StaffPasswordCard({
 
   return (
     <section className="rogym-card rogym-card--compact p-6 flex flex-col">
-      <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <header className="mb-5 flex items-center gap-3">
+        <Flex align="center" justify="center" className="h-12 w-12 rounded-xl bg-primary/10 text-primary">
           <KeyRound size={22} />
-        </div>
+        </Flex>
         <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
-      </div>
+      </header>
       <Form className="flex flex-col flex-1" noValidate onSubmit={onSubmit}>
-        <div className="space-y-4">
+        <Box className="space-y-4">
           <ProfilePasswordField
             label={t('profile.currentPassword')}
             value={currentPassword}
@@ -53,12 +54,12 @@ export function StaffPasswordCard({
             value={confirmPassword}
             onChange={onChangeConfirmPassword}
           />
-        </div>
-        <div className="mt-auto pt-4">
+        </Box>
+        <Box className="mt-auto pt-4">
           <SubmitButton loading={saving}>
             <KeyRound size={16} /> {t('profile.updatePassword')}
           </SubmitButton>
-        </div>
+        </Box>
       </Form>
     </section>
   )

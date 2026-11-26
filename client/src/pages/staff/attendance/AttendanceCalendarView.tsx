@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { CalendarX, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
 import { Button } from '@/components/ui/actions'
-import { PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import { DOW_LABELS, dateKey, fmtMonthYear, fmtTime, todayKey } from './attendance.utils'
 
@@ -25,27 +26,27 @@ function AttendanceTooltip({
   }
 
   return (
-    <div
+    <Box
       className={cn(
         'pointer-events-none absolute top-full z-30 mt-1 min-w-36 rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
         align === 'right' ? 'right-0 left-auto' : 'left-0'
       )}
     >
-      <div className="text-xs text-fg-secondary">
-        <div className="flex items-center gap-1.5">
+      <Box className="text-xs text-fg-secondary">
+        <Flex align="center" className="gap-1.5">
           <Clock size={11} className="text-action-accent" />
-          <span className="text-fg-primary">
+          <Text className="text-fg-primary">
             {fmtTime(log.checkIn)}
             {log.checkOut ? ` → ${fmtTime(log.checkOut)}` : ''}
-          </span>
-        </div>
+          </Text>
+        </Flex>
         {log.durationMinutes !== null && (
-          <div className="mt-1 text-[10px] text-fg-muted">
+          <p className="mt-1 text-[10px] text-fg-muted">
             {fmtDuration(log.durationMinutes)}
-          </div>
+          </p>
         )}
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
 
@@ -57,15 +58,15 @@ const AttendanceCalendarItem = memo(function AttendanceCalendarItem({
   align: 'left' | 'right'
 }) {
   return (
-    <div className="group relative">
-      <div
+    <Box className="group relative">
+      <Box
         className="cursor-default truncate rounded-md bg-surface-card text-fg-muted px-1.5 py-0.5 text-[10px] font-semibold leading-tight"
         data-status="completed"
       >
         {fmtTime(log.checkIn)}
-      </div>
+      </Box>
       <AttendanceTooltip log={log} align={align} />
-    </div>
+    </Box>
   )
 })
 
@@ -123,8 +124,8 @@ export function AttendanceCalendarView({
   const today = todayKey()
 
   return (
-    <div className="rogym-card rogym-card--compact p-5">
-      <div className="mb-4 flex items-center justify-between">
+    <section className="rogym-card rogym-card--compact p-5">
+      <header className="mb-4 flex items-center justify-between">
         <Button
           type="button"
           variant="icon"
@@ -146,33 +147,33 @@ export function AttendanceCalendarView({
         >
           <ChevronRight size={16} />
         </Button>
-      </div>
+      </header>
 
-      <div className="overflow-x-auto -mx-1 px-1">
-        <div className="mb-1 grid grid-cols-7 min-w-80">
+      <Box className="overflow-x-auto -mx-1 px-1">
+        <Box className="mb-1 grid grid-cols-7 min-w-80">
           {DOW_LABELS.map((d) => (
-            <div
+            <Box
               key={d}
               className="py-1 text-center text-[11px] font-bold uppercase tracking-wider text-fg-dim"
             >
               {d}
-            </div>
+            </Box>
           ))}
-        </div>
+        </Box>
 
         {loading ? (
           <PageSkeleton rows={5} />
         ) : error ? (
           <PageErrorState message={error} onRetry={onRetry} />
         ) : (
-          <div className="space-y-0.5 min-w-80">
+          <Box className="space-y-0.5 min-w-80">
             {grid.map((row, ri) => (
-              <div key={`cal-row-${fmtMonthYear(month)}-${ri}`} className="grid grid-cols-7">
+              <Box key={`cal-row-${fmtMonthYear(month)}-${ri}`} className="grid grid-cols-7">
                 {row.map((cell, ci) => {
                   const isToday = cell.key === today
                   const cellLogs = cell.key ? (byDate.get(cell.key) ?? []) : []
                   return (
-                    <div
+                    <Box
                       key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
                       className={`relative min-h-18 rounded-[10px] border p-1 transition-all ${
                         isToday
@@ -182,7 +183,7 @@ export function AttendanceCalendarView({
                     >
                       {cell.date && (
                         <>
-                          <span
+                          <Text
                             className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
                               isToday
                                 ? 'bg-action-accent text-status-success-on-solid'
@@ -190,8 +191,8 @@ export function AttendanceCalendarView({
                             }`}
                           >
                             {cell.date.getDate()}
-                          </span>
-                          <div className="mt-0.5 space-y-0.5">
+                          </Text>
+                          <Box className="mt-0.5 space-y-0.5">
                             {cellLogs.map((log) => (
                               <AttendanceCalendarItem
                                 key={log.logId}
@@ -199,24 +200,24 @@ export function AttendanceCalendarView({
                                 align={ci >= 4 ? 'right' : 'left'}
                               />
                             ))}
-                          </div>
+                          </Box>
                         </>
                       )}
-                    </div>
+                    </Box>
                   )
                 })}
-              </div>
+              </Box>
             ))}
-          </div>
+          </Box>
         )}
 
         {!loading && !error && logs.length === 0 && (
-          <div className="flex flex-col items-center gap-2 py-6">
+          <Flex direction="column" align="center" className="gap-2 py-6">
             <CalendarX size={28} className="text-fg-dim" />
             <p className="text-sm text-fg-muted">{t('attendance.noLogsThisMonth')}</p>
-          </div>
+          </Flex>
         )}
-      </div>
-    </div>
+      </Box>
+    </section>
   )
 }

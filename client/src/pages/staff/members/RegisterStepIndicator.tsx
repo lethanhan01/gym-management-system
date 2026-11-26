@@ -1,5 +1,7 @@
 import { Check, CreditCard, Dumbbell, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 
 export function RegisterStepIndicator({ current }: Readonly<{ current: number }>) {
@@ -12,16 +14,18 @@ export function RegisterStepIndicator({ current }: Readonly<{ current: number }>
   ]
 
   return (
-    <div className="mb-8 flex items-center gap-0">
+    <Flex as="ol" align="center" gap={0} className="mb-8">
       {steps.map((s, i) => {
         const done = current > s.n
         const active = current === s.n
         return (
-          <div key={s.n} className="flex flex-1 items-center last:flex-none">
-            <div className="flex flex-col items-center gap-1.5">
-              <div
+          <Flex key={s.n} as="li" align="center" className="flex-1 last:flex-none">
+            <Flex direction="column" align="center" className="gap-1.5">
+              <Flex
+                align="center"
+                justify="center"
                 className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition-colors',
+                  'h-9 w-9 rounded-full text-sm font-bold transition-colors',
                   done
                     ? 'bg-action-primary text-action-primary-fg'
                     : active
@@ -30,27 +34,30 @@ export function RegisterStepIndicator({ current }: Readonly<{ current: number }>
                 )}
               >
                 {done ? <Check size={16} strokeWidth={2.5} /> : s.n}
-              </div>
-              <span
+              </Flex>
+              <Text
+                size="xs"
+                weight="medium"
                 className={cn(
-                  'whitespace-nowrap text-xs font-medium',
+                  'whitespace-nowrap',
                   active ? 'text-action-accent' : done ? 'text-fg-secondary' : 'text-fg-dim'
                 )}
               >
                 {s.label}
-              </span>
-            </div>
+              </Text>
+            </Flex>
             {i < steps.length - 1 && (
-              <div
+              <Box
+                aria-hidden="true"
                 className={cn(
                   'mx-3 mb-5 h-px flex-1',
                   done ? 'bg-action-primary' : 'bg-line-subtle'
                 )}
               />
             )}
-          </div>
+          </Flex>
         )
       })}
-    </div>
+    </Flex>
   )
 }

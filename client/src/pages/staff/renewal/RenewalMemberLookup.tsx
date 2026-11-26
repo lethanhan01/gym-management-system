@@ -6,7 +6,8 @@ import type { TrainerStudentSummary } from '@/types/member'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card, Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
 import { SearchToolbar } from '@/components/ui/forms'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { useRenewalMemberLookup } from './useRenewalMemberLookup'
 
 export function RenewalMemberLookup({
@@ -62,14 +63,14 @@ export function RenewalMemberLookup({
               {members.map((m) => (
                 <TableRow key={m.memberId} className="border-t border-line-subtle bg-surface-card">
                   <TableCell className="px-5 py-4">
-                    <div className="font-semibold text-fg-primary">{m.fullName}</div>
-                    <div className="mt-0.5 text-xs text-fg-dim">
+                    <p className="font-semibold text-fg-primary">{m.fullName}</p>
+                    <p className="mt-0.5 text-xs text-fg-dim">
                       {m.memberCode} · {m.email}
-                    </div>
+                    </p>
                   </TableCell>
                   <TableCell className="px-5 py-4 text-fg-secondary">
                     {m.activeSubscription?.packageName ?? (
-                      <span className="text-fg-dim italic">{t('renewal.noPackage')}</span>
+                      <Text as="span" className="text-fg-dim italic">{t('renewal.noPackage')}</Text>
                     )}
                   </TableCell>
                   <TableCell className="px-5 py-4 text-fg-secondary">
@@ -93,7 +94,7 @@ export function RenewalMemberLookup({
           </Table>
         </TableContainer>
 
-        <div className="grid gap-3 md:hidden">
+        <Grid gap={3} className="md:hidden">
           {members.map((m) => (
             <Card
               key={m.memberId}
@@ -101,43 +102,43 @@ export function RenewalMemberLookup({
               className="w-full p-5 text-left"
               onClick={() => onSelect(m)}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Flex align="start" justify="between" gap={3}>
+                <Flex gap={3}>
+                  <Flex align="center" justify="center" className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-primary">
                     <UserRound size={19} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-fg-primary">{m.fullName}</div>
-                    <div className="text-xs text-fg-dim">{m.memberCode}</div>
-                  </div>
-                </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{m.fullName}</p>
+                    <p className="text-xs text-fg-dim">{m.memberCode}</p>
+                  </Box>
+                </Flex>
                 <Badge status={m.activeSubscription?.status} domain="subscription" className="shrink-0" />
-              </div>
-              <div className="mt-2.5 text-sm text-fg-secondary">
+              </Flex>
+              <p className="mt-2.5 text-sm text-fg-secondary">
                 {m.activeSubscription?.packageName ?? t('renewal.noPackage')}
                 {m.activeSubscription?.endDate && (
-                  <span className="ml-1.5 text-xs text-fg-dim">
+                  <Text as="span" className="ml-1.5 text-xs text-fg-dim">
                     · {t('renewal.expiryUntil', { date: formatDate(m.activeSubscription.endDate) })}
-                  </span>
+                  </Text>
                 )}
-              </div>
-              <div className="mt-3 flex justify-end">
-                <span className="text-action-accent hover:underline text-sm font-medium">
+              </p>
+              <Flex justify="end" className="mt-3">
+                <Text as="span" className="text-action-accent hover:underline text-sm font-medium">
                   {t('renewal.selectArrow')}
-                </span>
-              </div>
+                </Text>
+              </Flex>
             </Card>
           ))}
-        </div>
+        </Grid>
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3">
+          <nav aria-label="Pagination" className="flex items-center justify-center gap-3">
             <Button type="button" variant="outline-white" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
               {t('renewal.prevPage')}
             </Button>
-            <span className="text-sm text-fg-secondary">
+            <Text as="span" className="text-sm text-fg-secondary">
               {page}/{totalPages}
-            </span>
+            </Text>
             <Button
               type="button"
               variant="outline-white"
@@ -146,21 +147,21 @@ export function RenewalMemberLookup({
             >
               {t('renewal.nextPage')}
             </Button>
-          </div>
+          </nav>
         )}
       </>
     )
   }
 
   return (
-    <div className="space-y-4">
+    <section className="space-y-4">
       <SearchToolbar
         value={search}
         onChange={setSearch}
         onSearch={applySearch}
         placeholder={t('renewal.searchPlaceholder')}
         filters={
-          <div className="flex items-center gap-1.5 flex-wrap">
+          <Flex align="center" wrap="wrap" className="gap-1.5">
             {STATUS_FILTERS.map((f) => (
               <Button
                 key={f.value}
@@ -172,7 +173,7 @@ export function RenewalMemberLookup({
                 {f.label}
               </Button>
             ))}
-          </div>
+          </Flex>
         }
         actions={
           <Button type="button" variant="primary" className="h-11 px-4 text-sm" onClick={applySearch}>
@@ -182,6 +183,6 @@ export function RenewalMemberLookup({
       />
 
       {memberListContent}
-    </div>
+    </section>
   )
 }

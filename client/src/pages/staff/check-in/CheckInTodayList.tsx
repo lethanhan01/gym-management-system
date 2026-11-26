@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { formatTime } from '@/utils/date'
 import type { AttendanceLog } from '@/types/attendance'
 import { Button } from '@/components/ui/actions'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 interface CheckInTodayListProps {
   readonly logs: AttendanceLog[]
@@ -23,13 +24,13 @@ export function CheckInTodayList({
 
   return (
     <section className="rogym-card rogym-card--compact p-6">
-      <div className="mb-5 flex items-center justify-between">
+      <header className="mb-5 flex items-center justify-between">
         <h2 className="text-base font-bold text-fg-primary">
           {t('checkIn.todayCheckins')}
           {total > 0 && (
-            <span className="ml-2 text-sm font-normal text-fg-dim">
+            <Text className="ml-2 text-sm font-normal text-fg-dim">
               ({total})
-            </span>
+            </Text>
           )}
         </h2>
         <Button
@@ -40,7 +41,7 @@ export function CheckInTodayList({
         >
           {t('checkIn.refresh')}
         </Button>
-      </div>
+      </header>
 
       {loading ? (
         <PageSkeleton rows={5} />
@@ -49,29 +50,29 @@ export function CheckInTodayList({
       ) : logs.length === 0 ? (
         <PageEmptyState title={t('checkIn.noCheckIns')} />
       ) : (
-        <div className="space-y-2">
+        <ul className="space-y-2">
           {logs.map((log) => (
-            <div
+            <li
               key={log.attendanceId}
               className="flex items-center justify-between gap-4 rounded-xl border border-line-subtle bg-surface-sunken p-3"
             >
-              <div>
-                <div className="text-sm font-semibold text-fg-primary">{log.memberName}</div>
-                <div className="mt-0.5 text-xs text-fg-dim">
+              <Box>
+                <p className="text-sm font-semibold text-fg-primary">{log.memberName}</p>
+                <p className="mt-0.5 text-xs text-fg-dim">
                   {log.memberCode}
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-sm text-fg-primary">{formatTime(log.startTime)}</div>
+                </p>
+              </Box>
+              <Box className="text-right">
+                <p className="text-sm text-fg-primary">{formatTime(log.startTime)}</p>
                 {log.endTime && (
-                  <div className="text-xs text-fg-dim">
+                  <p className="text-xs text-fg-dim">
                     → {formatTime(log.endTime)}
-                  </div>
+                  </p>
                 )}
-              </div>
-            </div>
+              </Box>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   )

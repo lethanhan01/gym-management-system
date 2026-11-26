@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { LogIn, LogOut, Timer } from 'lucide-react'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
 import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { fmtTime } from './attendance.utils'
 
 interface ShiftClockCardProps {
@@ -45,23 +47,23 @@ export function ShiftClockCard({
       <h2 className="text-base font-bold text-fg-primary">{t('attendance.title')}</h2>
 
       {openLog ? (
-        <div className="space-y-4">
-          <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
-            <div className="flex items-center gap-2 text-action-accent">
-              <div className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" />
-              <span className="text-sm font-semibold">{t('attendance.working')}</span>
-            </div>
-            <div className="flex items-center gap-2 text-fg-dim text-sm">
+        <Box className="space-y-4">
+          <Box className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
+            <Flex align="center" className="gap-2 text-action-accent">
+              <Box className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" aria-hidden="true" />
+              <Text className="text-sm font-semibold">{t('attendance.working')}</Text>
+            </Flex>
+            <Flex align="center" className="gap-2 text-fg-dim text-sm">
               <LogIn size={14} />
-              <span>{t('attendance.checkedInAt', { time: fmtTime(openLog.checkIn) })}</span>
-            </div>
+              <Text>{t('attendance.checkedInAt', { time: fmtTime(openLog.checkIn) })}</Text>
+            </Flex>
             {elapsed && (
-              <div className="flex items-center gap-2 text-sm text-fg-primary">
+              <Flex align="center" className="gap-2 text-sm text-fg-primary">
                 <Timer size={14} className="text-action-accent" />
-                <span className="font-mono font-semibold">{elapsed}</span>
-              </div>
+                <time className="font-mono font-semibold">{elapsed}</time>
+              </Flex>
             )}
-          </div>
+          </Box>
 
           <Button
             type="button"
@@ -74,15 +76,15 @@ export function ShiftClockCard({
           >
             {t('attendance.clockOut')}
           </Button>
-        </div>
+        </Box>
       ) : (
-        <div className="space-y-4">
-          <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
-            <div className="flex items-center gap-2 text-fg-dim">
-              <div className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="text-sm">{t('attendance.notCheckedIn')}</span>
-            </div>
-          </div>
+        <Box className="space-y-4">
+          <Box className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
+            <Flex align="center" className="gap-2 text-fg-dim">
+              <Box className="h-2 w-2 rounded-full bg-line-strong" aria-hidden="true" />
+              <Text className="text-sm">{t('attendance.notCheckedIn')}</Text>
+            </Flex>
+          </Box>
 
           <Button
             type="button"
@@ -95,7 +97,7 @@ export function ShiftClockCard({
           >
             {t('attendance.clockIn')}
           </Button>
-        </div>
+        </Box>
       )}
     </section>
   )

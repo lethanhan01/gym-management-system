@@ -1,5 +1,7 @@
 import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { stepToNumber, type WizardMode, type WizardStep } from './renewal.types'
 
 export function RenewalStepper({
@@ -14,7 +16,7 @@ export function RenewalStepper({
     { n: 3, label: t('renewal.step3Label') },
   ]
   return (
-    <div className="flex items-center gap-0 mb-8">
+    <ol className="flex items-center gap-0 mb-8">
       {steps.map((s, i) => {
         const done = current > s.n
         const active = current === s.n
@@ -33,31 +35,34 @@ export function RenewalStepper({
         }
 
         return (
-          <div key={s.n} className="flex items-center flex-1 last:flex-none">
-            <div className="flex flex-col items-center gap-1.5">
-              <div
+          <li key={s.n} className="flex items-center flex-1 last:flex-none">
+            <Flex direction="column" align="center" className="gap-1.5">
+              <Flex
+                align="center"
+                justify="center"
                 className={[
-                  'flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition-colors',
+                  'h-9 w-9 rounded-full text-sm font-bold transition-colors',
                   circleClass,
                 ].join(' ')}
               >
                 {done ? <Check size={16} strokeWidth={2.5} /> : s.n}
-              </div>
-              <span className={['text-xs font-medium whitespace-nowrap', labelClass].join(' ')}>
+              </Flex>
+              <Text as="span" className={['text-xs font-medium whitespace-nowrap', labelClass].join(' ')}>
                 {s.label}
-              </span>
-            </div>
+              </Text>
+            </Flex>
             {i < steps.length - 1 && (
-              <div
+              <Box
+                aria-hidden="true"
                 className={[
                   'flex-1 h-px mx-3 mb-5',
                   done ? 'bg-action-primary' : 'bg-line-subtle',
                 ].join(' ')}
               />
             )}
-          </div>
+          </li>
         )
       })}
-    </div>
+    </ol>
   )
 }

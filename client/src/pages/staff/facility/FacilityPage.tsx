@@ -7,7 +7,7 @@ import type { GymRoom } from '@/types/facility'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Form, FormField, Input, Textarea } from '@/components/ui/forms'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 
@@ -124,26 +124,26 @@ export default function FacilityPage() {
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Grid smCols={2} lgCols={3} gap={4}>
           {rooms.map((room) => (
-            <Card key={room.roomId} variant="compact">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Card key={room.roomId} as="article" variant="compact">
+              <Flex align="center" justify="center" className="mb-4 h-10 w-10 rounded-xl bg-primary/10 text-primary">
                 <Building2 size={20} />
-              </div>
-              <div className="font-semibold text-fg-primary">{room.name}</div>
+              </Flex>
+              <h2 className="font-semibold text-fg-primary">{room.name}</h2>
               {room.roomCode && (
-                <div className="mt-0.5 text-xs text-fg-dim">{room.roomCode}</div>
+                <p className="mt-0.5 text-xs text-fg-dim">{room.roomCode}</p>
               )}
-              <div className="mt-3 space-y-1 text-sm text-fg-secondary">
-                {room.roomType && <div>{t('facility.roomType', { type: room.roomType })}</div>}
-                <div>{t('facility.capacity', { n: room.capacity })}</div>
+              <Box className="mt-3 space-y-1 text-sm text-fg-secondary">
+                {room.roomType && <p>{t('facility.roomType', { type: room.roomType })}</p>}
+                <p>{t('facility.capacity', { n: room.capacity })}</p>
                 {room.description && (
-                  <div className="text-xs text-fg-dim line-clamp-2">
+                  <p className="text-xs text-fg-dim line-clamp-2">
                     {room.description}
-                  </div>
+                  </p>
                 )}
-              </div>
-              <div className="mt-5 flex gap-3">
+              </Box>
+              <Flex gap={3} className="mt-5">
                 <Button
                   variant="outline-white"
                   size="compact"
@@ -160,10 +160,10 @@ export default function FacilityPage() {
                 >
                   <Wrench size={14} /> {t('facility.equipment')}
                 </ButtonLink>
-              </div>
+              </Flex>
             </Card>
           ))}
-        </div>
+        </Grid>
       )}
 
       <Modal

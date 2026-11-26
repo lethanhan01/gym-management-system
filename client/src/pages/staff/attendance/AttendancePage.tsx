@@ -7,7 +7,7 @@ import {
   useStaffCheckIn,
   useStaffCheckOut,
 } from '@/hooks/queries/useStaffAttendanceQueries'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Page, PageHeader } from '@/components/ui/layout'
 import { getApiError } from '@/lib/api-error'
 import { toISODate } from './attendance.utils'
 import { ShiftClockCard } from './ShiftClockCard'
@@ -80,7 +80,7 @@ export default function StaffAttendancePage() {
         description={t('attendance.description')}
       />
 
-      <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
+      <Box className="grid gap-5 lg:grid-cols-[320px_1fr]">
         <ShiftClockCard
           openLog={openLog}
           loading={actionLoading}
@@ -97,7 +97,7 @@ export default function StaffAttendancePage() {
           error={calError}
           onRetry={loadCalLogs}
         />
-      </div>
+      </Box>
     </Page>
   )
 }

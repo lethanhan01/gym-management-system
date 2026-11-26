@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CalendarDays } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Box, Flex } from '@/components/ui/layout'
 import type {
   StaffScheduleCalendarEntry,
   StaffScheduleShift,
@@ -36,38 +37,38 @@ export function StaffScheduleDetailPanel<TSchedule extends StaffScheduleCalendar
   const { t } = useTranslation('common')
 
   return (
-    <div className="rogym-card rogym-card--compact p-5">
+    <aside className="rogym-card rogym-card--compact p-5">
       {selectedDate === null ? (
-        <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-fg-dim">
+        <Flex direction="column" align="center" justify="center" className="h-full py-10 text-center">
+          <Flex align="center" justify="center" className="mb-3 h-11 w-11 rounded-full bg-surface-sunken text-fg-dim">
             <CalendarDays size={20} aria-hidden="true" />
-          </div>
+          </Flex>
           <p className="text-sm font-medium text-fg-primary">
             {emptySelectionTitle ?? t('calendar.emptySelectionTitle')}
           </p>
           <p className="mt-1 text-xs text-fg-dim">
             {emptySelectionDescription ?? t('calendar.emptySelectionDescription')}
           </p>
-        </div>
+        </Flex>
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
+        <Box className="space-y-4">
+          <header className="flex items-center justify-between gap-3">
+            <Box>
               <p className="text-xs text-fg-dim">{detailEyebrow}</p>
               <p className="text-sm font-bold text-fg-primary">{formatSelectedDate(selectedDate)}</p>
-            </div>
+            </Box>
             {headerAction}
-          </div>
+          </header>
 
           {selectedDaySchedules?.every((shift) => shift.entries.length === 0) ? (
-            <div className="rounded-xl border border-line-subtle bg-surface-sunken p-6 text-center">
+            <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-6 text-center">
               <p className="text-sm text-fg-dim">{emptyDayMessage ?? t('calendar.emptyDayMessage')}</p>
-              {emptyDayAction && <div className="mt-3">{emptyDayAction}</div>}
-            </div>
+              {emptyDayAction && <Box className="mt-3">{emptyDayAction}</Box>}
+            </Box>
           ) : (
-            <div className="space-y-3">
+            <Box className="space-y-3">
               {selectedDaySchedules?.map(({ shift, entries }) => (
-                <div key={shift}>
+                <section key={shift}>
                   <p className="mb-1.5 text-xs font-bold uppercase text-fg-dim">
                     {t(`shift.${shift}` as const)}
                   </p>
@@ -76,18 +77,18 @@ export function StaffScheduleDetailPanel<TSchedule extends StaffScheduleCalendar
                       {emptyShiftMessage ?? t('calendar.emptyShiftMessage')}
                     </p>
                   ) : (
-                    <div className="space-y-1">
+                    <ul className="space-y-1">
                       {entries.map((entry) => (
-                        <div key={entry.scheduleId}>{renderEntry(entry)}</div>
+                        <li key={entry.scheduleId}>{renderEntry(entry)}</li>
                       ))}
-                    </div>
+                    </ul>
                   )}
-                </div>
+                </section>
               ))}
-            </div>
+            </Box>
           )}
-        </div>
+        </Box>
       )}
-    </div>
+    </aside>
   )
 }

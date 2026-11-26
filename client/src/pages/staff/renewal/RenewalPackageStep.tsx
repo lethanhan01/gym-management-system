@@ -7,7 +7,8 @@ import packageService from '@/services/package.service'
 import type { Package } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
-import { PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, PageEmptyState, PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export function RenewalPackageStep({
   member,
@@ -43,7 +44,7 @@ export function RenewalPackageStep({
     )
   } else {
     packagesContent = (
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <Grid gap={3} smCols={2} lgCols={3}>
         {packages.map((pkg) => {
           const isSelected = selected?.packageId === pkg.packageId
           return (
@@ -56,54 +57,54 @@ export function RenewalPackageStep({
                 isSelected ? 'border-primary bg-primary/10' : '',
               ].join(' ')}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="font-bold text-fg-primary">{pkg.name}</div>
+              <Flex align="start" justify="between" gap={2}>
+                <p className="font-bold text-fg-primary">{pkg.name}</p>
                 {isSelected && (
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary">
+                  <Flex align="center" justify="center" className="h-5 w-5 shrink-0 rounded-full bg-action-primary">
                     <Check size={12} className="text-action-primary-fg" strokeWidth={2.5} />
-                  </div>
+                  </Flex>
                 )}
                 {!isSelected && pkg.includesPt && (
-                  <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
+                  <Text as="span" className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border border-action-accent text-action-accent">
                     {t('renewal.hasPt')}
-                  </span>
+                  </Text>
                 )}
-              </div>
-              <div className="text-xl font-bold text-action-accent">
+              </Flex>
+              <p className="text-xl font-bold text-action-accent">
                 {formatVnd(Number(pkg.price))}
-              </div>
-              <div className="text-sm text-fg-secondary">
+              </p>
+              <p className="text-sm text-fg-secondary">
                 {t('renewal.durationDays', { days: pkg.durationDays })}
                 {pkg.includesPt ? ` · ${t('renewal.withPt')}` : ''}
-              </div>
+              </p>
               {pkg.benefits && (
                 <p className="text-xs text-fg-dim line-clamp-2">{pkg.benefits}</p>
               )}
             </Card>
           )
         })}
-      </div>
+      </Grid>
     )
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+    <section className="space-y-4">
+      <header className="rogym-card rogym-card--compact p-5 flex items-center gap-4">
+        <Flex align="center" justify="center" className="h-12 w-12 shrink-0 rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
-        </div>
-        <div className="flex-1">
-          <div className="font-bold text-fg-primary">{member.fullName}</div>
-          <div className="text-sm text-fg-dim">
+        </Flex>
+        <Box className="flex-1">
+          <p className="font-bold text-fg-primary">{member.fullName}</p>
+          <p className="text-sm text-fg-dim">
             {member.memberCode} · {member.email}
-          </div>
-        </div>
+          </p>
+        </Box>
         <Badge tone="neutral">{t('renewal.noPackageBadge')}</Badge>
-      </div>
+      </header>
 
       {packagesContent}
 
-      <div className="flex justify-between">
+      <footer className="flex justify-between">
         <Button type="button" variant="outline" onClick={onBack}>
           {t('renewal.back')}
         </Button>
@@ -116,7 +117,7 @@ export function RenewalPackageStep({
         >
           {t('renewal.proceedPayment')} <ChevronRight size={16} />
         </Button>
-      </div>
-    </div>
+      </footer>
+    </section>
   )
 }

@@ -4,14 +4,15 @@ import { formatDate } from '@/utils/date'
 import type { Equipment, MaintenanceLog } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { StatusBadge } from '@/components/ui/data-display'
+import { Box, Flex } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 
 function InfoPair({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
-      <div className="text-xs text-fg-dim">{label}</div>
-      <div className="mt-1 text-sm font-medium text-fg-primary">{value}</div>
-    </div>
+    <Box className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+      <dt className="text-xs text-fg-dim">{label}</dt>
+      <dd className="mt-1 text-sm font-medium text-fg-primary">{value}</dd>
+    </Box>
   )
 }
 
@@ -95,8 +96,8 @@ export function EquipmentDetailModal({
       }
     >
       {selected && (
-        <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-3 text-sm">
+        <Box className="space-y-5">
+          <dl className="grid grid-cols-2 gap-3 text-sm">
             <InfoPair label={t('equipment.deviceCode')} value={selected.equipmentCode} />
             <InfoPair
               label={t('equipment.room')}
@@ -107,43 +108,49 @@ export function EquipmentDetailModal({
               label={t('equipment.warrantyUntil')}
               value={formatDate(selected.warrantyUntil)}
             />
-            <div className="col-span-2 flex items-center justify-between rounded-xl border border-line-subtle bg-surface-sunken p-3">
-              <span className="text-fg-dim">{t('equipment.colStatus')}</span>
-              <StatusBadge status={selected.status} label={equipmentStatusLabel(selected.status)} />
-            </div>
-          </div>
+            <Flex
+              align="center"
+              justify="between"
+              className="col-span-2 rounded-xl border border-line-subtle bg-surface-sunken p-3"
+            >
+              <dt className="text-fg-dim">{t('equipment.colStatus')}</dt>
+              <dd>
+                <StatusBadge status={selected.status} label={equipmentStatusLabel(selected.status)} />
+              </dd>
+            </Flex>
+          </dl>
 
-          <div>
+          <section>
             <h3 className="mb-3 text-sm font-bold text-fg-primary">
               {t('equipment.maintenanceHistory')}
             </h3>
             {logsLoading ? (
-              <div className="h-16 animate-pulse rounded-xl bg-surface-sunken" />
+              <Box className="h-16 animate-pulse rounded-xl bg-surface-sunken" />
             ) : logs.length === 0 ? (
               <p className="text-sm text-fg-dim">{t('equipment.noMaintenance')}</p>
             ) : (
-              <div className="space-y-2">
+              <ul className="space-y-2">
                 {logs.map((log) => (
-                  <div
+                  <li
                     key={log.maintenanceId}
                     className="rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="font-medium text-fg-primary">{log.description}</div>
+                    <Flex align="start" justify="between" gap={3}>
+                      <p className="font-medium text-fg-primary">{log.description}</p>
                       <StatusBadge status={log.status} />
-                    </div>
-                    <div className="mt-1 text-xs text-fg-dim">
+                    </Flex>
+                    <p className="mt-1 text-xs text-fg-dim">
                       {formatDate(log.reportedAt)} ·{' '}
                       {log.reportedByStaff?.fullName ?? t('equipment.unknownStaff')}
                       {log.resolvedAt &&
                         ` · ${t('equipment.resolvedAt', { date: formatDate(log.resolvedAt) })}`}
-                    </div>
-                  </div>
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </div>
-        </div>
+          </section>
+        </Box>
       )}
     </Modal>
   )

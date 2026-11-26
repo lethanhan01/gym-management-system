@@ -6,7 +6,7 @@ import { authService } from '@/services/auth.service'
 import { staffService } from '@/services/staff.service'
 import type { StaffProfile } from '@/types/staff'
 import { useAuthStore } from '@/stores/authStore'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
 import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
 import { StaffProfileInfoCard } from './profile/StaffProfileInfoCard'
@@ -115,7 +115,7 @@ export default function StaffProfilePage() {
     profileContent = <PageErrorState message={error} />
   } else {
     profileContent = (
-      <div className="grid gap-5 xl:grid-cols-2">
+      <Box className="grid gap-5 xl:grid-cols-2">
         <StaffProfileInfoCard
           profile={profile}
           fallbackFullName={user?.fullName}
@@ -133,7 +133,7 @@ export default function StaffProfilePage() {
           onLogout={logout}
         />
 
-        <div className="flex flex-col gap-5">
+        <Flex direction="column" className="gap-5">
           <ProfileAppearanceCard />
           <StaffPasswordCard
             currentPassword={currentPassword}
@@ -145,8 +145,8 @@ export default function StaffProfilePage() {
             onChangeConfirmPassword={setConfirmPassword}
             onSubmit={changePassword}
           />
-        </div>
-      </div>
+        </Flex>
+      </Box>
     )
   }
 

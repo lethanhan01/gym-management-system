@@ -7,7 +7,8 @@ import { attendanceService } from '@/services/attendance.service'
 import type { AttendanceLog, QrTokenResponse } from '@/types/attendance'
 import { SubmitButton } from '@/components/ui/actions'
 import { Form, SearchInput } from '@/components/ui/forms'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Page, PageHeader } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { toast } from '@/lib/toast'
 import { CheckInQrCard } from './CheckInQrCard'
 import { CheckInResultCard } from './CheckInResultCard'
@@ -100,13 +101,13 @@ export default function CheckInPage() {
         description={t('checkIn.description')}
       />
 
-      <div className="grid gap-5 xl:grid-cols-[420px_1fr]">
-        <div className="space-y-5">
+      <Box className="grid gap-5 xl:grid-cols-[420px_1fr]">
+        <Box className="space-y-5">
           <section className="rogym-card rogym-card--compact p-6">
             <h2 className="mb-5 text-base font-bold text-fg-primary">{t('checkIn.enterCode')}</h2>
             <Form className="space-y-4" noValidate onSubmit={handleCheckin}>
               <label className="block space-y-2">
-                <span className="rogym-field-label">{t('checkIn.memberCode')}</span>
+                <Text className="rogym-field-label">{t('checkIn.memberCode')}</Text>
                 <SearchInput
                   value={memberCode}
                   onChange={(val) => setMemberCode(val.toUpperCase())}
@@ -129,7 +130,7 @@ export default function CheckInPage() {
           />
 
           {lastCheckedIn && <CheckInResultCard log={lastCheckedIn} />}
-        </div>
+        </Box>
 
         <CheckInTodayList
           logs={todayLogs}
@@ -138,7 +139,7 @@ export default function CheckInPage() {
           error={logsError}
           onRefresh={loadTodayLogs}
         />
-      </div>
+      </Box>
     </Page>
   )
 }

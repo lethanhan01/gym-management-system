@@ -6,7 +6,7 @@ import packageService from '@/services/package.service'
 import type { Package } from '@/types/package'
 import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
-import { PageErrorState, PageSkeleton } from '@/components/ui/layout'
+import { Box, Flex, Grid, PageErrorState, PageSkeleton } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
 
 export function RegisterPackageStep({
@@ -34,13 +34,13 @@ export function RegisterPackageStep({
   }, [t])
 
   return (
-    <div className="space-y-4">
+    <Box as="section" className="space-y-4">
       {loading ? (
         <PageSkeleton rows={3} />
       ) : error ? (
         <PageErrorState message={error} />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <Grid mdCols={2} lgCols={3} gap={3}>
           {packages.map((pkg) => {
             const isSelected = selected?.packageId === pkg.packageId
             return (
@@ -50,34 +50,38 @@ export function RegisterPackageStep({
                 onClick={() => onSelect(pkg)}
                 className={cn(isSelected && 'border-primary bg-primary/10 ring-1 ring-primary')}
               >
-                <div className="mb-3 flex items-start justify-between gap-3">
+                <Flex align="start" justify="between" gap={3} className="mb-3">
                   <h3 className="font-bold text-fg-primary">{pkg.name}</h3>
                   {isSelected && (
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action-primary text-action-primary-fg">
+                    <Flex
+                      align="center"
+                      justify="center"
+                      className="h-5 w-5 shrink-0 rounded-full bg-action-primary text-action-primary-fg"
+                    >
                       <Check size={12} strokeWidth={3} />
-                    </span>
+                    </Flex>
                   )}
-                </div>
+                </Flex>
 
-                <div className="space-y-1 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="text-fg-dim">{t('members.register.duration')}</span>
-                    <span className="font-medium text-fg-secondary">
+                <dl className="space-y-1 text-sm">
+                  <Flex align="center" justify="between">
+                    <dt className="text-fg-dim">{t('members.register.duration')}</dt>
+                    <dd className="font-medium text-fg-secondary">
                       {t('members.register.durationDays', { days: pkg.durationDays })}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-fg-dim">{t('members.register.price')}</span>
-                    <span className="font-bold text-action-accent">{formatVnd(pkg.price)}</span>
-                  </div>
-                  {pkg.includesPt && (
-                    <div className="mt-2">
-                      <Badge tone="accent" size="sm">
-                        {t('members.register.includesPt')}
-                      </Badge>
-                    </div>
-                  )}
-                </div>
+                    </dd>
+                  </Flex>
+                  <Flex align="center" justify="between">
+                    <dt className="text-fg-dim">{t('members.register.price')}</dt>
+                    <dd className="font-bold text-action-accent">{formatVnd(pkg.price)}</dd>
+                  </Flex>
+                </dl>
+                {pkg.includesPt && (
+                  <Box className="mt-2">
+                    <Badge tone="accent" size="sm">
+                      {t('members.register.includesPt')}
+                    </Badge>
+                  </Box>
+                )}
 
                 {pkg.benefits && (
                   <p className="mt-3 border-t border-line-subtle pt-3 text-xs text-fg-dim">
@@ -87,10 +91,10 @@ export function RegisterPackageStep({
               </Card>
             )
           })}
-        </div>
+        </Grid>
       )}
 
-      <div className="flex justify-between">
+      <Flex justify="between">
         <Button variant="outline-white" onClick={onBack}>
           {t('members.register.back')}
         </Button>
@@ -102,7 +106,7 @@ export function RegisterPackageStep({
         >
           {t('members.register.next')} <ChevronRight size={16} />
         </Button>
-      </div>
-    </div>
+      </Flex>
+    </Box>
   )
 }

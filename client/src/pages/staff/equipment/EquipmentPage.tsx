@@ -4,7 +4,8 @@ import { formatDate } from '@/utils/date'
 import type { Equipment } from '@/types/facility'
 import { Button } from '@/components/ui/actions'
 import { Card, type ColumnDef, ResponsiveTable, StatusBadge } from '@/components/ui/data-display'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Flex, Page, PageHeader } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
 import { EquipmentDetailModal } from './EquipmentDetailModal'
 import { EquipmentFiltersBar } from './EquipmentFiltersBar'
@@ -54,26 +55,26 @@ export default function EquipmentPage() {
       key: 'device',
       header: t('equipment.colDevice'),
       render: (eq) => (
-        <div>
-          <div className="font-semibold text-fg-primary">{eq.name}</div>
-          <div className="text-xs text-fg-dim">{eq.equipmentCode}</div>
-        </div>
+        <Box>
+          <p className="font-semibold text-fg-primary">{eq.name}</p>
+          <p className="text-xs text-fg-dim">{eq.equipmentCode}</p>
+        </Box>
       ),
     },
     {
       key: 'room',
       header: t('equipment.colRoom'),
       render: (eq) => (
-        <span className="text-fg-secondary">
+        <Text tone="muted">
           {eq.roomName ?? t('equipment.notAssignedRoom')}
-        </span>
+        </Text>
       ),
     },
     {
       key: 'warranty',
       header: t('equipment.colWarranty'),
       render: (eq) => (
-        <span className="text-fg-secondary">{formatDate(eq.warrantyUntil)}</span>
+        <Text tone="muted">{formatDate(eq.warrantyUntil)}</Text>
       ),
     },
     {
@@ -129,28 +130,30 @@ export default function EquipmentPage() {
         emptyDescription={t('equipment.noEquipmentDesc')}
         renderMobileCard={(eq) => (
           <Card variant="interactive" onClick={() => openDetail(eq)}>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex gap-3">
-                <div
+            <Flex align="start" justify="between" gap={3}>
+              <Flex gap={3}>
+                <Flex
+                  align="center"
+                  justify="center"
                   className={cn(
-                    'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+                    'h-10 w-10 shrink-0 rounded-xl',
                     eq.status === 'broken'
                       ? 'bg-status-danger-bg text-status-danger-fg'
                       : 'bg-primary/10 text-primary'
                   )}
                 >
                   <Wrench size={19} />
-                </div>
-                <div>
-                  <div className="font-semibold text-fg-primary">{eq.name}</div>
-                  <div className="text-xs text-fg-dim">{eq.equipmentCode}</div>
-                </div>
-              </div>
+                </Flex>
+                <Box>
+                  <p className="font-semibold text-fg-primary">{eq.name}</p>
+                  <p className="text-xs text-fg-dim">{eq.equipmentCode}</p>
+                </Box>
+              </Flex>
               <StatusBadge status={eq.status} label={equipmentStatusLabel(eq.status)} />
-            </div>
-            <div className="mt-2 text-sm text-fg-secondary">
+            </Flex>
+            <p className="mt-2 text-sm text-fg-secondary">
               {eq.roomName ?? t('equipment.notAssignedRoom')}
-            </div>
+            </p>
           </Card>
         )}
         pagination={

@@ -22,7 +22,7 @@ export function FeedbackFiltersBar({
   const { t } = useTranslation('staff')
 
   return (
-    <div className="rogym-card rogym-card--compact flex flex-wrap gap-3 p-4">
+    <section className="rogym-card rogym-card--compact flex flex-wrap gap-3 p-4">
       <Select
         id="staff-feedback-filter-status"
         value={status}
@@ -46,6 +46,6 @@ export function FeedbackFiltersBar({
         ariaLabel={t('feedback.filterByRating')}
         options={getRatingFilterOptions(t)}
       />
-    </div>
+    </section>
   )
 }

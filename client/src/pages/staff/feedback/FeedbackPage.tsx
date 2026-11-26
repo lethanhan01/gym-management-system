@@ -3,8 +3,9 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
-import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Flex, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { FeedbackDetailModal } from './FeedbackDetailModal'
 import { FeedbackFiltersBar } from './FeedbackFiltersBar'
 import { FeedbackListCard } from './FeedbackListCard'
@@ -51,11 +52,11 @@ export default function StaffFeedbackPage() {
     )
   } else {
     feedbackContent = (
-      <div className="grid gap-3">
+      <Grid gap={3}>
         {data.map((fb) => (
           <FeedbackListCard key={fb.feedbackId} feedback={fb} onSelect={openDetail} />
         ))}
-      </div>
+      </Grid>
     )
   }
 
@@ -81,7 +82,7 @@ export default function StaffFeedbackPage() {
       {feedbackContent}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-3 mt-4">
+        <nav aria-label="Pagination" className="flex items-center justify-center gap-3 mt-4">
           <Button
             type="button"
             variant="icon"
@@ -91,9 +92,9 @@ export default function StaffFeedbackPage() {
           >
             <ChevronLeft size={17} />
           </Button>
-          <span className="text-sm text-fg-secondary">
+          <Text as="span" className="text-sm text-fg-secondary">
             {t('feedback.page', { page, total: totalPages })}
-          </span>
+          </Text>
           <Button
             type="button"
             variant="icon"
@@ -103,7 +104,7 @@ export default function StaffFeedbackPage() {
           >
             <ChevronRight size={17} />
           </Button>
-        </div>
+        </nav>
       )}
 
       <FeedbackDetailModal
@@ -127,7 +128,7 @@ export default function StaffFeedbackPage() {
         contentClassName="bg-surface-card border-line-default p-3"
       >
         {previewImage && (
-          <div className="flex items-center justify-center p-2">
+          <Flex align="center" justify="center" className="p-2">
             <Image
               src={previewImage}
               alt="full preview"
@@ -136,7 +137,7 @@ export default function StaffFeedbackPage() {
               className="max-h-[75vh] w-auto"
               containerClassName="max-h-[75vh] w-auto"
             />
-          </div>
+          </Flex>
         )}
       </Modal>
     </Page>

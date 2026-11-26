@@ -15,7 +15,7 @@ import {
   useStaffCheckOut,
 } from '@/hooks/queries/useStaffAttendanceQueries'
 import { StatCard } from '@/components/ui/data-display'
-import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { StaffShiftCard } from './dashboard/StaffShiftCard'
 import { StaffAttendanceFeed } from './dashboard/StaffAttendanceFeed'
 import { StaffFeedbackQueue } from './dashboard/StaffFeedbackQueue'
@@ -87,7 +87,7 @@ export default function StaffDashboardPage() {
       ) : (
         <>
           {/* Top row: 3 stat cards + attendance widget — 2 cột từ mobile, 4 cột ở desktop */}
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-[1fr_1fr_1fr_1.5fr]">
+          <Box className="grid grid-cols-2 gap-4 xl:grid-cols-[1fr_1fr_1fr_1.5fr]">
             <StatCard
               icon={<Users size={20} />}
               label={t('dashboard.totalMembers')}
@@ -119,13 +119,13 @@ export default function StaffDashboardPage() {
               onCheckIn={handleCheckIn}
               onCheckOut={handleCheckOut}
             />
-          </div>
+          </Box>
 
           {/* Bottom row: check-in list + feedback list */}
-          <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+          <Box className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
             <StaffAttendanceFeed attendance={attendance} />
             <StaffFeedbackQueue pendingFeedback={pendingFeedback} />
-          </div>
+          </Box>
         </>
       )}
     </Page>

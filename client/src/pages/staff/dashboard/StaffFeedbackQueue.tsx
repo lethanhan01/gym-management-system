@@ -5,7 +5,7 @@ import type { TFunction } from 'i18next'
 import type { Feedback } from '@/types/feedback'
 import { formatDate } from '@/utils/date'
 import { StatusBadge } from '@/components/ui/data-display'
-import { PageEmptyState } from '@/components/ui/layout'
+import { Flex, PageEmptyState } from '@/components/ui/layout'
 
 function feedbackTypeLabel(type: string, t: TFunction<'staff'>) {
   if (type === 'staff') return t('feedback.staff')
@@ -16,9 +16,9 @@ function feedbackTypeLabel(type: string, t: TFunction<'staff'>) {
 const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feedback: Feedback }) {
   const { t } = useTranslation('staff')
   return (
-    <div className="rounded-xl border border-line-subtle p-3">
-      <div className="flex items-start justify-between gap-3">
-        <div className="text-sm font-medium text-fg-primary line-clamp-2">{feedback.content}</div>
+    <li className="rounded-xl border border-line-subtle p-3">
+      <Flex align="start" justify="between" className="gap-3">
+        <p className="text-sm font-medium text-fg-primary line-clamp-2">{feedback.content}</p>
         <StatusBadge
           status={feedback.severity}
           tone={
@@ -29,11 +29,11 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
                 : 'neutral'
           }
         />
-      </div>
-      <div className="mt-1 text-xs text-fg-dim">
+      </Flex>
+      <p className="mt-1 text-xs text-fg-dim">
         {formatDate(feedback.createdAt)} · {feedbackTypeLabel(feedback.feedbackType, t)}
-      </div>
-    </div>
+      </p>
+    </li>
   )
 })
 
@@ -47,20 +47,20 @@ export function StaffFeedbackQueue({ pendingFeedback }: StaffFeedbackQueueProps)
 
   return (
     <section className="rogym-card rogym-card--compact p-6">
-      <div className="mb-5 flex items-center justify-between">
+      <header className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold text-fg-primary">{t('dashboard.pendingFeedbackSection')}</h2>
         <Link className="text-action-accent hover:underline text-sm" to="/staff/feedback">
           {t('dashboard.viewAll')}
         </Link>
-      </div>
+      </header>
       {pendingFeedback.length === 0 ? (
         <PageEmptyState title={t('dashboard.noFeedback')} />
       ) : (
-        <div className="space-y-2">
+        <ul className="space-y-2">
           {visiblePendingFeedback.map((fb) => (
             <PendingFeedbackRow key={fb.feedbackId} feedback={fb} />
           ))}
-        </div>
+        </ul>
       )}
     </section>
   )

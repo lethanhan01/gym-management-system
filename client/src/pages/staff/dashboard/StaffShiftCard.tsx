@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Clock, LogIn, LogOut, Timer } from 'lucide-react'
 import type { StaffAttendanceLog } from '@/types/staff-attendance'
 import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import { fmtTime } from '../attendance/attendance.utils'
 
 interface StaffShiftCardProps {
@@ -53,52 +55,52 @@ export const StaffShiftCard = memo(function StaffShiftCard({
 
   return (
     <section className="rogym-card rogym-card--compact p-5 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <header className="flex items-center justify-between">
         <h2 className="text-base font-bold text-fg-primary">{t('dashboard.attendanceToday')}</h2>
         <Link to="/staff/attendance" className="text-action-accent hover:underline text-xs">
           {t('dashboard.viewDetail')}
         </Link>
-      </div>
+      </header>
 
       {openLog ? (
-        <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
-          <div className="flex items-center gap-2 text-action-accent">
-            <div className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" />
-            <span className="text-sm font-semibold">{t('dashboard.working')}</span>
-          </div>
-          <div className="flex items-center gap-2 text-fg-dim text-xs">
+        <Box className="rounded-xl bg-surface-sunken border border-line-subtle p-4 space-y-2">
+          <Flex align="center" className="gap-2 text-action-accent">
+            <Box className="h-2 w-2 rounded-full bg-status-success-solid animate-pulse" aria-hidden="true" />
+            <Text className="text-sm font-semibold">{t('dashboard.working')}</Text>
+          </Flex>
+          <Flex align="center" className="gap-2 text-fg-dim text-xs">
             <LogIn size={12} />
-            <span>{t('dashboard.checkedInAt', { time: fmtTime(openLog.checkIn) })}</span>
-          </div>
+            <Text>{t('dashboard.checkedInAt', { time: fmtTime(openLog.checkIn) })}</Text>
+          </Flex>
           {elapsed && (
-            <div className="flex items-center gap-2 text-sm text-fg-primary">
+            <Flex align="center" className="gap-2 text-sm text-fg-primary">
               <Timer size={13} className="text-action-accent" />
-              <span className="font-mono font-semibold">{elapsed}</span>
-            </div>
+              <time className="font-mono font-semibold">{elapsed}</time>
+            </Flex>
           )}
-        </div>
+        </Box>
       ) : (
-        <div className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
-          <div className="flex items-center gap-2 text-fg-dim text-sm">
-            <div className="h-2 w-2 rounded-full bg-line-strong" />
-            <span>{t('dashboard.notCheckedIn')}</span>
-          </div>
-        </div>
+        <Box className="rounded-xl bg-surface-sunken border border-line-subtle p-4">
+          <Flex align="center" className="gap-2 text-fg-dim text-sm">
+            <Box className="h-2 w-2 rounded-full bg-line-strong" aria-hidden="true" />
+            <Text>{t('dashboard.notCheckedIn')}</Text>
+          </Flex>
+        </Box>
       )}
 
       {totalMinutes > 0 && (
-        <div className="flex items-center gap-2 text-xs text-fg-dim">
+        <Flex align="center" className="gap-2 text-xs text-fg-dim">
           <Clock size={12} />
-          <span>
+          <Text>
             {t('dashboard.workedTime', {
               hours: Math.floor(totalMinutes / 60),
               minutes: totalMinutes % 60,
             })}
-          </span>
-        </div>
+          </Text>
+        </Flex>
       )}
 
-      <div className="grid grid-cols-2 gap-2 mt-auto">
+      <Box className="grid grid-cols-2 gap-2 mt-auto">
         <Button
           type="button"
           variant="primary"
@@ -123,7 +125,7 @@ export const StaffShiftCard = memo(function StaffShiftCard({
         >
           {t('dashboard.clockOut')}
         </Button>
-      </div>
+      </Box>
     </section>
   )
 })

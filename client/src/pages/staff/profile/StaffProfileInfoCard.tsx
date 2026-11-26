@@ -3,6 +3,7 @@ import { LogOut, Save, UserRound } from 'lucide-react'
 import type { StaffProfile } from '@/types/staff'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input } from '@/components/ui/forms'
+import { Box, Flex } from '@/components/ui/layout'
 import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
 
 interface StaffProfileInfoCardProps {
@@ -42,15 +43,15 @@ export function StaffProfileInfoCard({
 
   return (
     <section className="rogym-card rogym-card--compact p-6 flex flex-col">
-      <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <header className="mb-5 flex items-center gap-3">
+        <Flex align="center" justify="center" className="h-12 w-12 rounded-xl bg-primary/10 text-primary">
           <UserRound size={22} />
-        </div>
+        </Flex>
         <h2 className="rogym-eyebrow">{t('profile.personalInfo')}</h2>
-      </div>
+      </header>
 
       {isEditing ? (
-        <div className="border-b border-line-subtle py-3">
+        <Box className="border-b border-line-subtle py-3">
           <FormField
             label={t('profile.fullName')}
             htmlFor="staff-profile-full-name"
@@ -65,7 +66,7 @@ export function StaffProfileInfoCard({
               required
             />
           </FormField>
-        </div>
+        </Box>
       ) : (
         <ProfileInfoRow
           label={t('profile.fullName')}
@@ -80,7 +81,7 @@ export function StaffProfileInfoCard({
       />
 
       {isEditing ? (
-        <div className="border-b border-line-subtle py-3">
+        <Box className="border-b border-line-subtle py-3">
           <FormField label={t('profile.phone')} htmlFor="staff-profile-phone" fullWidth>
             <Input
               id="staff-profile-phone"
@@ -90,7 +91,7 @@ export function StaffProfileInfoCard({
               placeholder="0901234567"
             />
           </FormField>
-        </div>
+        </Box>
       ) : (
         <ProfileInfoRow
           label={t('profile.phone')}
@@ -100,7 +101,7 @@ export function StaffProfileInfoCard({
 
       <ProfileInfoRow label={t('profile.position')} value={profile?.position ?? 'staff'} />
 
-      <div className="mt-auto pt-6 flex gap-3">
+      <footer className="mt-auto pt-6 flex gap-3">
         {isEditing ? (
           <>
             <Button
@@ -145,7 +146,7 @@ export function StaffProfileInfoCard({
             </Button>
           </>
         )}
-      </div>
+      </footer>
     </section>
   )
 }

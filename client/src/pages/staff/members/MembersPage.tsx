@@ -10,7 +10,8 @@ import { useAuthStore } from '@/stores/authStore'
 import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, type ColumnDef, ResponsiveTable } from '@/components/ui/data-display'
 import { SearchToolbar, Select } from '@/components/ui/forms'
-import { Page, PageHeader } from '@/components/ui/layout'
+import { Box, Flex, Page, PageHeader } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export default function MembersPage() {
   const { t } = useTranslation('staff')
@@ -68,30 +69,30 @@ export default function MembersPage() {
       key: 'member',
       header: t('members.list.colMember'),
       render: (member) => (
-        <div>
-          <div className="font-semibold text-fg-primary">{member.fullName}</div>
-          <div className="mt-1 text-xs text-fg-dim">
+        <Box>
+          <p className="font-semibold text-fg-primary">{member.fullName}</p>
+          <p className="mt-1 text-xs text-fg-dim">
             {member.memberCode} · {member.email}
-          </div>
-        </div>
+          </p>
+        </Box>
       ),
     },
     {
       key: 'package',
       header: t('members.list.colPackage'),
       render: (member) => (
-        <span className="text-fg-secondary">
+        <Text tone="muted">
           {member.activeSubscription?.packageName ?? t('members.list.noPackage')}
-        </span>
+        </Text>
       ),
     },
     {
       key: 'expiry',
       header: t('members.list.colExpiry'),
       render: (member) => (
-        <span className="text-fg-secondary">
+        <Text tone="muted">
           {formatDate(member.activeSubscription?.endDate)}
-        </span>
+        </Text>
       ),
     },
     {
@@ -108,7 +109,7 @@ export default function MembersPage() {
       render: (member) => {
         const isSelf = member.userId === currentUser?.userId
         if (isSelf) {
-          return <span className="text-xs text-fg-dim">{t('members.list.you')}</span>
+          return <Text size="xs" tone="dim">{t('members.list.you')}</Text>
         }
         return (
           <ButtonLink
@@ -133,7 +134,7 @@ export default function MembersPage() {
         onChange={handleSearchChange}
         placeholder={t('members.list.searchPlaceholder')}
         filters={
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <Flex direction="column" align="stretch" gap={3} className="sm:flex-row sm:items-center">
             <Select
               id="staff-members-filter-status"
               className="w-full sm:w-[180px]"
@@ -159,7 +160,7 @@ export default function MembersPage() {
                 { value: 'expired', label: t('members.list.subStatusExpired') },
               ]}
             />
-          </div>
+          </Flex>
         }
       />
 
@@ -176,28 +177,28 @@ export default function MembersPage() {
           const isSelf = member.userId === currentUser?.userId
           return (
             <Card variant="compact">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Flex align="start" justify="between" gap={3}>
+                <Flex gap={3}>
+                  <Flex align="center" justify="center" className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-primary">
                     <UserRound size={19} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-fg-primary">{member.fullName}</div>
-                    <div className="text-xs text-fg-dim">{member.memberCode}</div>
-                  </div>
-                </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{member.fullName}</p>
+                    <p className="text-xs text-fg-dim">{member.memberCode}</p>
+                  </Box>
+                </Flex>
                 <Badge status={member.activeSubscription?.status ?? 'inactive'} domain="member" />
-              </div>
-              <div className="mt-3 text-sm text-fg-secondary">
+              </Flex>
+              <p className="mt-3 text-sm text-fg-secondary">
                 {member.activeSubscription?.packageName ?? t('members.list.noActivePackage')}
                 {member.activeSubscription?.endDate && (
-                  <span className="ml-2 text-xs text-fg-dim">
+                  <Text size="xs" tone="dim" className="ml-2">
                     · {t('members.list.expiry', { date: formatDate(member.activeSubscription.endDate) })}
-                  </span>
+                  </Text>
                 )}
-              </div>
+              </p>
               {!isSelf && (
-                <div className="mt-4">
+                <Box className="mt-4">
                   <ButtonLink
                     variant="secondary"
                     mobileFull
@@ -205,7 +206,7 @@ export default function MembersPage() {
                   >
                     {t('members.list.viewDetailFull')}
                   </ButtonLink>
-                </div>
+                </Box>
               )}
             </Card>
           )
