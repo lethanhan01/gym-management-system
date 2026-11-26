@@ -56,7 +56,7 @@ export function usePlanBuilder() {
     setLoading(true)
     setError(null)
     try {
-      const planData = await workoutService.getPlan(id)
+      const planData = await workoutService.getPlan({ id })
       setPlan(planData)
       if (planData.status === 'archived') setWriteBlocked(true)
     } catch (err) {

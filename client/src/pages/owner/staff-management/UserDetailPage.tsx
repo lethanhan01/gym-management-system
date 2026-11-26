@@ -67,7 +67,7 @@ export default function UserDetailPage() {
     setLoading(true)
     setError(null)
     staffService
-      .get(id!)
+      .get({ staffId: id! })
       .then((s) => {
         setStaff(s)
         setForm({
@@ -81,7 +81,7 @@ export default function UserDetailPage() {
       .finally(() => setLoading(false))
 
     staffService
-      .getSchedules(id!)
+      .getSchedules({ staffId: id! })
       .then(setSchedules)
       .catch(() => {})
   }, [id, isNew, t])

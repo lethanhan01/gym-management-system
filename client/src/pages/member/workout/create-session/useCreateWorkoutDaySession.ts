@@ -73,20 +73,20 @@ export function useCreateWorkoutDaySession() {
     setLoading(true)
     setError(null)
     try {
-      const assignments = await workoutService.getAssignments(memberId)
+      const assignments = await workoutService.getAssignments({ memberId })
       const assignment = assignments.find((item) => item.assignmentId === assignmentId && item.status === 'active')
       if (!assignment) {
         setError(t('workout.createSession.invalidDayLink'))
         return
       }
       if (sessionId) {
-        const session = await trainingSessionService.getSession(sessionId)
+        const session = await trainingSessionService.getSession({ id: sessionId })
         if (session.assignmentId !== assignmentId || session.planDayId !== planDayId) {
           setError(t('workout.createSession.invalidDayLink'))
           return
         }
       }
-      const plan = await workoutService.getPlan(assignment.planId)
+      const plan = await workoutService.getPlan({ id: assignment.planId })
       const day = plan.days?.find((item) => item.planDayId === planDayId)
       if (!day) {
         setError(t('workout.createSession.invalidDayLink'))
@@ -319,10 +319,7 @@ export function useCreateWorkoutDaySession() {
   }, [persistRuntime, saveLog])
 
   useEffect(() => {
-    if (!loaded) {
-      setControls(null)
-      return
-    }
+    if (!loaded) return
     setControls({
       status,
       startTimer,

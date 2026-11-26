@@ -62,9 +62,16 @@ const subscriptionService = {
     return res.data.data
   },
 
-  get: async (subscriptionId: string): Promise<Subscription> => {
+  get: async ({
+    subscriptionId,
+    signal,
+  }: {
+    subscriptionId: string
+    signal?: AbortSignal
+  }): Promise<Subscription> => {
     const res = await api.get<{ success: boolean; data: Subscription }>(
-      `/subscriptions/${subscriptionId}`
+      `/subscriptions/${subscriptionId}`,
+      { signal }
     )
     return res.data.data
   },

@@ -52,7 +52,7 @@ export default function PackageHistoryPage() {
 
     setLoadingPays(true)
     paymentService
-      .listByMember(memberId)
+      .listByMember({ memberId })
       .then((res) => setPayments(res ?? []))
       .catch(() => setPayments([]))
       .finally(() => setLoadingPays(false))

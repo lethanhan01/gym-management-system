@@ -493,11 +493,11 @@ export default function RevenuePage() {
       const prevRange = getPreviousRange(from, effectiveTo)
       const method = paymentMethod || undefined
       Promise.all([
-        reportService.getRevenue(from, effectiveTo, method),
-        reportService.getRevenue(prevRange.from, prevRange.to, method),
-        reportService.getRenewals(from, effectiveTo),
-        reportService.getMembers(from, effectiveTo),
-        reportService.getTopPackages(from, effectiveTo),
+        reportService.getRevenue({ from, to: effectiveTo, method }),
+        reportService.getRevenue({ from: prevRange.from, to: prevRange.to, method }),
+        reportService.getRenewals({ from, to: effectiveTo }),
+        reportService.getMembers({ from, to: effectiveTo }),
+        reportService.getTopPackages({ from, to: effectiveTo }),
       ])
         .then(([current, prev, renewalResult, memberResult, topPkgResult]) => {
           setData(current.breakdown)

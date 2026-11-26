@@ -6,7 +6,7 @@ import { queryKeys } from '@/lib/query-keys'
 export function useAvailableTrainersQuery(): UseQueryResult<TrainerSummary[], Error> {
   return useQuery({
     queryKey: queryKeys.trainers.available(),
-    queryFn: () => memberService.getAvailableTrainers(),
+    queryFn: ({ signal }) => memberService.getAvailableTrainers({ signal }),
     staleTime: 1000 * 60 * 5,
   })
 }

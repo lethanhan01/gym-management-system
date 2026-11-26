@@ -85,7 +85,7 @@ describe('CreateWorkoutSessionPage', () => {
   it('redirects a valid scheduled-session deep link to the associated child route', async () => {
     renderPage('/member/workout/create-session?sessionId=555')
     expect(await screen.findByTestId('location')).toHaveTextContent('/member/workout/create-session/day/11?assignmentId=101&sessionId=555')
-    expect(trainingSessionService.getSession).toHaveBeenCalledWith('555')
+    expect(trainingSessionService.getSession).toHaveBeenCalledWith({ id: '555' })
   })
 
   it('keeps manual selection available when the session has no linked plan', async () => {

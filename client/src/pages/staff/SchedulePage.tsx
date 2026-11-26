@@ -25,7 +25,7 @@ export default function StaffSchedulePage() {
       .getMe()
       .then(async (currentProfile) => {
         setProfile(currentProfile)
-        const ownSchedules = await staffService.getSchedules(currentProfile.staffId)
+        const ownSchedules = await staffService.getSchedules({ staffId: currentProfile.staffId })
         setSchedules(
           ownSchedules.filter((schedule) => schedule.staffId === currentProfile.staffId)
         )

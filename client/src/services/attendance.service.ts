@@ -22,13 +22,13 @@ function monthQuery(params: ListAttendanceLogsParams) {
 
 export const attendanceService = {
   getAttendance: async (
-    params: ListAttendanceLogsParams = {}
+    { signal, ...params }: ListAttendanceLogsParams & { signal?: AbortSignal } = {}
   ): Promise<{ data: AttendanceLog[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: AttendanceLog[]
       meta?: { totalItems: number }
-    }>('/attendance-logs', { params: monthQuery(params) })
+    }>('/attendance-logs', { params: monthQuery(params), ...(signal ? { signal } : {}) })
     return {
       data: res.data.data,
       total: res.data.meta?.totalItems ?? res.data.data.length,
@@ -36,7 +36,7 @@ export const attendanceService = {
   },
 
   getLogs: async (
-    params: ListAttendanceLogsParams = {}
+    params: ListAttendanceLogsParams & { signal?: AbortSignal } = {}
   ): Promise<{ data: AttendanceLog[]; total: number }> => {
     return attendanceService.getAttendance(params)
   },
@@ -49,8 +49,10 @@ export const attendanceService = {
     return res.data.data
   },
 
-  getQrToken: async (): Promise<QrTokenResponse> => {
-    const res = await api.get<{ success: boolean; data: QrTokenResponse }>('/attendance/qr-token')
+  getQrToken: async ({ signal }: { signal?: AbortSignal } = {}): Promise<QrTokenResponse> => {
+    const res = await api.get<{ success: boolean; data: QrTokenResponse }>('/attendance/qr-token', {
+      signal,
+    })
     return res.data.data
   },
 

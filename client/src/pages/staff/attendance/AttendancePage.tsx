@@ -273,20 +273,17 @@ function CheckInCard({
   onCheckOut: () => void
 }>) {
   const { t } = useTranslation('staff')
-  const [elapsed, setElapsed] = useState('')
+  const [tickElapsed, setTickElapsed] = useState('')
 
   useEffect(() => {
-    if (!openLog) {
-      setElapsed('')
-      return
-    }
+    if (!openLog) return
+    const checkInMs = new Date(openLog.checkIn).getTime()
     function update() {
-      if (!openLog) return
-      const diff = Math.floor((Date.now() - new Date(openLog.checkIn).getTime()) / 1000)
+      const diff = Math.max(0, Math.floor((Date.now() - checkInMs) / 1000))
       const h = Math.floor(diff / 3600)
       const m = Math.floor((diff % 3600) / 60)
       const s = diff % 60
-      setElapsed(
+      setTickElapsed(
         `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
       )
     }
@@ -294,6 +291,8 @@ function CheckInCard({
     const id = setInterval(update, 1000)
     return () => clearInterval(id)
   }, [openLog])
+
+  const elapsed = openLog ? tickElapsed : ''
 
   return (
     <section className="rogym-card rogym-card--compact p-6 space-y-5">

@@ -54,7 +54,10 @@ describe('useTrainerSessionsQuery', () => {
       data: sampleSessions,
       total: 1,
     })
-    expect(trainingSessionService.getSessions).toHaveBeenCalledWith(filters)
+    expect(trainingSessionService.getSessions).toHaveBeenCalledWith({
+      ...filters,
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles error when fetching training sessions fails', async () => {

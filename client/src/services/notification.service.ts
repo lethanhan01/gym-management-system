@@ -7,20 +7,29 @@ import type {
 } from '@/types/notification'
 
 export const notificationService = {
-  async list(params: ListNotificationsParams = {}) {
-    const res = await api.get<NotificationListResponse>('/notifications', { params })
+  async list({ signal, ...params }: ListNotificationsParams & { signal?: AbortSignal } = {}) {
+    const res = await api.get<NotificationListResponse>('/notifications', { params, signal })
     return res.data
   },
 
-  async listNew(afterId: string, limit = 20) {
+  async listNew({
+    afterId,
+    limit = 20,
+    signal,
+  }: {
+    afterId: string
+    limit?: number
+    signal?: AbortSignal
+  }) {
     const res = await api.get<NotificationListResponse>('/notifications/new', {
       params: { afterId, limit },
+      signal,
     })
     return res.data.data
   },
 
-  async unreadCount() {
-    const res = await api.get<NotificationCountResponse>('/notifications/unread-count')
+  async unreadCount({ signal }: { signal?: AbortSignal } = {}) {
+    const res = await api.get<NotificationCountResponse>('/notifications/unread-count', { signal })
     return res.data.data.count
   },
 

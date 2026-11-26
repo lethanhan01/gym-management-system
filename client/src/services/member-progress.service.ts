@@ -8,13 +8,20 @@ function toNullableNumber(value: number | string | null): number | null {
 }
 
 export const memberProgressService = {
-  listProgress: async (
-    memberId: string,
-    params?: { from?: string; to?: string; limit?: string }
-  ): Promise<MemberProgress[]> => {
+  listProgress: async ({
+    memberId,
+    signal,
+    ...params
+  }: {
+    memberId: string
+    from?: string
+    to?: string
+    limit?: string
+    signal?: AbortSignal
+  }): Promise<MemberProgress[]> => {
     const res = await api.get<{ success: boolean; data: MemberProgressResponse[] }>(
       `/members/${memberId}/progress`,
-      { params }
+      { params: Object.keys(params).length > 0 ? params : undefined, signal }
     )
     return res.data.data.map((progress) => ({
       ...progress,

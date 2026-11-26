@@ -20,7 +20,7 @@ export function useTrainerSessionsQuery(
 ): UseQueryResult<{ data: TrainingSession[]; total: number }, Error> {
   return useQuery({
     queryKey: queryKeys.sessions.list(filters as Record<string, unknown>),
-    queryFn: () => trainingSessionService.getSessions(filters),
+    queryFn: ({ signal }) => trainingSessionService.getSessions({ ...filters, signal }),
     staleTime: 1000 * 60 * 3,
   })
 }

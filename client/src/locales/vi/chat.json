@@ -30,6 +30,8 @@
   "uploadError": "Tải ảnh lên thất bại. Vui lòng thử lại.",
   "imageAttachment": "[Hình ảnh]",
   "viewImage": "Xem ảnh",
+  "imageDetail": "Chi tiết hình ảnh",
+  "openInNewTab": "Mở tab mới",
   "typing": "{{name}} đang nhập...",
   "someoneTyping": "đang nhập...",
   "status": {

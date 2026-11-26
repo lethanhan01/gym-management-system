@@ -57,7 +57,10 @@ describe('useTrainerStudentsQuery', () => {
       page: 1,
       totalPages: 1,
     })
-    expect(memberService.list).toHaveBeenCalledWith(params)
+    expect(memberService.list).toHaveBeenCalledWith({
+      ...params,
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles error when fetching trainer students fails', async () => {

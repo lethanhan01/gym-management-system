@@ -89,7 +89,7 @@ describe('MyPlanPage', () => {
       },
     ])
     vi.mocked(workoutService.getPlans).mockResolvedValue([])
-    vi.mocked(workoutService.getPlan).mockImplementation(async (id) => ({
+    vi.mocked(workoutService.getPlan).mockImplementation(async ({ id }) => ({
       planId: id,
       creatorStaffId: id === 'plan-pt-1' ? 'staff-1' : null,
       creatorMemberId: id === 'plan-pt-1' ? null : '101',

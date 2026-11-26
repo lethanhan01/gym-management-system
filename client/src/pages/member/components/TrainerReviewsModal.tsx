@@ -67,7 +67,8 @@ export default function TrainerReviewsModal({
       setError(null)
 
       try {
-        const res = await memberService.getTrainerReviews(staffId, {
+        const res = await memberService.getTrainerReviews({
+          staffId,
           page,
           pageSize: 5,
           rating: selectedRating ?? undefined,

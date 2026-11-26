@@ -152,13 +152,13 @@ export default function OwnerDashboardPage() {
 
   const dashboardQuery = useQuery({
     queryKey: [...queryKeys.members.all, 'owner-dashboard'] as const,
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const [members, feedbacks, packages, brokenEq, repairingEq] = await Promise.all([
-        memberService.list({ pageSize: 1 }),
-        feedbackService.list({ status: 'open', pageSize: 100 }),
-        packageService.list({ pageSize: 1, status: 'active' }),
-        facilityService.listEquipment({ status: 'broken', pageSize: 1 }),
-        facilityService.listEquipment({ status: 'repairing', pageSize: 1 }),
+        memberService.list({ pageSize: 1, signal }),
+        feedbackService.list({ status: 'open', pageSize: 100, signal }),
+        packageService.list({ pageSize: 1, status: 'active', signal }),
+        facilityService.listEquipment({ status: 'broken', pageSize: 1, signal }),
+        facilityService.listEquipment({ status: 'repairing', pageSize: 1, signal }),
       ])
       return {
         memberTotal: members.total,

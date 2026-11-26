@@ -299,7 +299,7 @@ export default function GroupsPage() {
     if (group.name === 'owner') return
     setPermissionsError(null)
     try {
-      const detail = await rbacService.getGroup(group.groupId)
+      const detail = await rbacService.getGroup({ id: group.groupId })
       setPermissionsGroup(detail)
     } catch (err) {
       setPermissionsError(getApiError(err, t('rbac.groups.permissionsLoadFailed')))

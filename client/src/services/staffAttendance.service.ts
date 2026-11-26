@@ -16,10 +16,16 @@ const staffAttendanceService = {
     return res.data.data
   },
 
-  async getMyAttendance(params: GetMyStaffAttendanceParams): Promise<{ data: StaffAttendanceLog[]; total: number }> {
+  async getMyAttendance({
+    signal,
+    ...params
+  }: GetMyStaffAttendanceParams & { signal?: AbortSignal }): Promise<{
+    data: StaffAttendanceLog[]
+    total: number
+  }> {
     const res = await api.get<{ success: boolean; data: { data: StaffAttendanceLog[]; total: number } }>(
       '/staff/me/attendance',
-      { params }
+      { params, signal }
     )
     return res.data.data
   },

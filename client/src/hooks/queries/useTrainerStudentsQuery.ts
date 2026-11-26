@@ -22,7 +22,7 @@ export function useTrainerStudentsQuery(
 ): UseQueryResult<TrainerStudentsResponse, Error> {
   return useQuery({
     queryKey: queryKeys.members.list(params as Record<string, unknown>),
-    queryFn: () => memberService.list(params),
+    queryFn: ({ signal }) => memberService.list({ ...params, signal }),
     staleTime: 1000 * 60 * 5,
   })
 }

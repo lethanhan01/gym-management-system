@@ -236,7 +236,6 @@
   },
   "src/pages/liff/LiffEntryPage.tsx": {
     "NO_DECORATIVE_BORDER_OVERLOAD": 1,
-    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/member/attendance/attendance-calendar.tsx": {
@@ -286,14 +285,10 @@
     "NO_BUTTON_ABUSE": 1
   },
   "src/pages/member/workout/CancelPtBookingModal.tsx": {
-    "FORMS_LABEL_ASSOC": 1,
-    "NO_EFFECT_DERIVED_STATE": 1
+    "FORMS_LABEL_ASSOC": 1
   },
   "src/pages/member/workout/create-session/RestSegmentDisplay.tsx": {
     "NO_INLINE_STYLE": 1
-  },
-  "src/pages/member/workout/create-session/useCreateWorkoutDaySession.ts": {
-    "NO_EFFECT_DERIVED_STATE": 1
   },
   "src/pages/member/workout/create-session/WorkoutCelebrationModal.tsx": {
     "NO_INLINE_STYLE": 1
@@ -331,9 +326,6 @@
   "src/pages/member/workout/workout-session-subcomponents.tsx": {
     "FORMS_LABEL_ASSOC": 2
   },
-  "src/pages/member/workout/WorkoutSchedulePage.tsx": {
-    "NO_EFFECT_DERIVED_STATE": 2
-  },
   "src/pages/member/workout/WorkoutSessionPage.tsx": {
     "NO_BUTTON_ABUSE": 1
   },
@@ -349,7 +341,6 @@
   "src/pages/owner/packages/PackagesPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 6,
-    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_NONSEMANTIC_TAGS": 10
   },
   "src/pages/owner/ProfilePage.tsx": {
@@ -410,7 +401,6 @@
   },
   "src/pages/staff/attendance/AttendancePage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_MAGIC_DIMENSIONS": 4,
     "NO_NONSEMANTIC_TAGS": 33
   },
@@ -421,7 +411,6 @@
   },
   "src/pages/staff/DashboardPage.tsx": {
     "FILE_SIZE_LIMIT": 1,
-    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_NONSEMANTIC_TAGS": 31
   },
   "src/pages/staff/equipment/EquipmentPage.tsx": {
@@ -460,7 +449,6 @@
     "FILE_SIZE_LIMIT": 1,
     "FORMS_LABEL_ASSOC": 1,
     "NO_DECORATIVE_BORDER_OVERLOAD": 1,
-    "NO_EFFECT_DERIVED_STATE": 1,
     "NO_NONSEMANTIC_TAGS": 95
   },
   "src/pages/staff/SchedulePage.tsx": {
@@ -550,9 +538,6 @@
   "src/pages/trainer/sessions/create/CreateSessionTimeSection.tsx": {
     "NO_NONSEMANTIC_TAGS": 10
   },
-  "src/pages/trainer/sessions/create/useCreateSession.ts": {
-    "NO_EFFECT_DERIVED_STATE": 12
-  },
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
@@ -571,62 +556,5 @@
   "src/pages/trainer/students/StudentsListPage.tsx": {
     "FORMS_LABEL_ASSOC": 1,
     "NO_NONSEMANTIC_TAGS": 15
-  },
-  "src/services/attendance.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/auth.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/facility.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 4
-  },
-  "src/services/feedback.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 3
-  },
-  "src/services/member-progress.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/member.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 5
-  },
-  "src/services/notification.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 3
-  },
-  "src/services/owner.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/package.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 2
-  },
-  "src/services/payment.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/paymentAccount.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/rbac.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 3
-  },
-  "src/services/report.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 7
-  },
-  "src/services/staff.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 4
-  },
-  "src/services/staffAttendance.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/subscription.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/trainer.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 1
-  },
-  "src/services/training-session.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 3
-  },
-  "src/services/workout.service.ts": {
-    "NO_BYPASS_ABORT_SIGNAL": 10
   }
 }

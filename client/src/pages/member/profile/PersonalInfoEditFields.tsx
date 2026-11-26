@@ -35,7 +35,7 @@ export function PersonalInfoEditFields({
             type="text"
             value={editFullName}
             onChange={(e) => setEditFullName(e.target.value)}
-            placeholder="Nhập họ và tên"
+            placeholder={t('profile.placeholderName')}
             className="mt-1"
           />
         </FormField>
@@ -73,7 +73,7 @@ export function PersonalInfoEditFields({
             type="text"
             value={editAddress}
             onChange={(e) => setEditAddress(e.target.value)}
-            placeholder="Số nhà, đường, quận, thành phố"
+            placeholder={t('profile.placeholderAddress')}
             className="mt-1"
           />
         </FormField>

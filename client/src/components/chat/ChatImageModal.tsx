@@ -11,7 +11,7 @@ export interface ChatImageModalProps {
   onClose: () => void
 }
 
-export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ảnh', onClose }: Readonly<ChatImageModalProps>) {
+export function ChatImageModal({ open, imageUrl, altText, onClose }: Readonly<ChatImageModalProps>) {
   const { t } = useTranslation('chat')
 
   if (!imageUrl) return null
@@ -57,7 +57,7 @@ export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ả
               onClick={() => window.open(imageUrl, '_blank')}
               leftIcon={<ExternalLink size={15} />}
             >
-              Mở tab mới
+              {t('openInNewTab', 'Mở tab mới')}
             </Button>
             <Button variant="primary" size="sm" onClick={onClose}>
               {t('cancel', 'Đóng')}
@@ -69,7 +69,7 @@ export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ả
       <div className="flex items-center justify-center min-h-[300px] max-h-[70vh] overflow-hidden rounded-xl bg-black/60 p-2">
         <Image
           src={imageUrl}
-          alt={altText}
+          alt={altText ?? t('imageDetail')}
           fit="contain"
           radius="lg"
           className="max-h-[68vh] w-auto max-w-full shadow-2xl transition-all"

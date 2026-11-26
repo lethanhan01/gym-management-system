@@ -45,7 +45,7 @@ export function useMemberProfile() {
   useEffect(() => {
     setProfileError(null)
     memberService
-      .getProfile(memberId)
+      .getProfile({ memberId })
       .then((data) => setProfile(data))
       .catch((err) => setProfileError(getApiError(err, t('profile.errorLoad'))))
       .finally(() => setLoading(false))
@@ -55,7 +55,7 @@ export function useMemberProfile() {
     setLoading(true)
     setProfileError(null)
     memberService
-      .getProfile(memberId)
+      .getProfile({ memberId })
       .then((data) => setProfile(data))
       .catch((err) => setProfileError(getApiError(err, t('profile.errorLoad'))))
       .finally(() => setLoading(false))

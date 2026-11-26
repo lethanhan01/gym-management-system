@@ -80,7 +80,7 @@ export default function EquipmentPage() {
     setSelected(eq)
     setLogsLoading(true)
     try {
-      const logsData = await facilityService.listMaintenanceLogs(eq.equipmentId)
+      const logsData = await facilityService.listMaintenanceLogs({ equipmentId: eq.equipmentId })
       setLogs(logsData)
     } catch {
       setLogs([])
@@ -105,8 +105,8 @@ export default function EquipmentPage() {
 
   async function refreshDetail(equipmentId: string) {
     const [logsData, eq] = await Promise.all([
-      facilityService.listMaintenanceLogs(equipmentId),
-      facilityService.getEquipment(equipmentId),
+      facilityService.listMaintenanceLogs({ equipmentId }),
+      facilityService.getEquipment({ equipmentId }),
     ])
     setLogs(logsData)
     setSelected(eq)

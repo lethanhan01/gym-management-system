@@ -42,17 +42,6 @@ function PackageModal({
     includesPt: pkg?.includesPt ?? false,
   })
 
-  useEffect(() => {
-    setForm({
-      name: pkg?.name ?? '',
-      durationDays: pkg?.durationDays ?? 30,
-      price: pkg ? Number(pkg.price) : 500000,
-      benefits: pkg?.benefits ?? '',
-      status: pkg?.status ?? 'active',
-      includesPt: pkg?.includesPt ?? false,
-    })
-  }, [pkg])
-
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -427,6 +416,7 @@ export default function PackagesPage() {
 
       {(showCreate || editingPkg) && (
         <PackageModal
+          key={editingPkg?.packageId ?? 'new'}
           pkg={editingPkg}
           onClose={() => {
             setShowCreate(false)

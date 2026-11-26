@@ -10,24 +10,32 @@ import type {
 } from '@/types/facility'
 
 export const facilityService = {
-  listRooms: async (params?: { search?: string; roomType?: string }): Promise<GymRoom[]> => {
+  listRooms: async ({
+    signal,
+    ...params
+  }: { search?: string; roomType?: string; signal?: AbortSignal } = {}): Promise<GymRoom[]> => {
     const res = await api.get<{ success: boolean; data: GymRoom[] }>('/rooms/lookup', {
       params: { ...params, pageSize: 100 },
+      signal,
     })
     return res.data.data
   },
 
-  listRoomsPaged: async (params?: {
+  listRoomsPaged: async ({
+    signal,
+    ...params
+  }: {
     search?: string
     roomType?: string
     page?: number
     pageSize?: number
-  }): Promise<{ data: GymRoom[]; total: number; totalPages: number }> => {
+    signal?: AbortSignal
+  } = {}): Promise<{ data: GymRoom[]; total: number; totalPages: number }> => {
     const res = await api.get<{
       success: boolean
       data: GymRoom[]
       meta?: { totalItems: number; totalPages: number; page: number }
-    }>('/rooms', { params })
+    }>('/rooms', { params, ...(signal ? { signal } : {}) })
     return {
       data: res.data.data,
       total: res.data.meta?.totalItems ?? res.data.data.length,
@@ -35,8 +43,8 @@ export const facilityService = {
     }
   },
 
-  getRoom: async (roomId: string): Promise<GymRoom> => {
-    const res = await api.get<{ success: boolean; data: GymRoom }>(`/rooms/${roomId}`)
+  getRoom: async ({ roomId, signal }: { roomId: string; signal?: AbortSignal }): Promise<GymRoom> => {
+    const res = await api.get<{ success: boolean; data: GymRoom }>(`/rooms/${roomId}`, { signal })
     return res.data.data
   },
 
@@ -54,18 +62,22 @@ export const facilityService = {
     await api.delete(`/rooms/${roomId}`)
   },
 
-  listEquipment: async (params?: {
+  listEquipment: async ({
+    signal,
+    ...params
+  }: {
     roomId?: string
     status?: string
     search?: string
     page?: number
     pageSize?: number
-  }): Promise<{ data: Equipment[]; total: number; totalPages: number }> => {
+    signal?: AbortSignal
+  } = {}): Promise<{ data: Equipment[]; total: number; totalPages: number }> => {
     const res = await api.get<{
       success: boolean
       data: Equipment[]
       meta?: { totalItems: number; totalPages: number }
-    }>('/equipment', { params })
+    }>('/equipment', { params, ...(signal ? { signal } : {}) })
     return {
       data: res.data.data,
       total: res.data.meta?.totalItems ?? res.data.data.length,
@@ -73,8 +85,16 @@ export const facilityService = {
     }
   },
 
-  getEquipment: async (equipmentId: string): Promise<Equipment> => {
-    const res = await api.get<{ success: boolean; data: Equipment }>(`/equipment/${equipmentId}`)
+  getEquipment: async ({
+    equipmentId,
+    signal,
+  }: {
+    equipmentId: string
+    signal?: AbortSignal
+  }): Promise<Equipment> => {
+    const res = await api.get<{ success: boolean; data: Equipment }>(`/equipment/${equipmentId}`, {
+      signal,
+    })
     return res.data.data
   },
 
@@ -98,9 +118,16 @@ export const facilityService = {
     await api.delete(`/equipment/${equipmentId}`)
   },
 
-  listMaintenanceLogs: async (equipmentId: string): Promise<MaintenanceLog[]> => {
+  listMaintenanceLogs: async ({
+    equipmentId,
+    signal,
+  }: {
+    equipmentId: string
+    signal?: AbortSignal
+  }): Promise<MaintenanceLog[]> => {
     const res = await api.get<{ success: boolean; data: MaintenanceLog[] }>(
-      `/equipment/${equipmentId}/maintenance-logs`
+      `/equipment/${equipmentId}/maintenance-logs`,
+      { signal }
     )
     return res.data.data
   },

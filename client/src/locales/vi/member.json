@@ -149,7 +149,9 @@
     "buttonChoosePt": "Chọn PT",
     "buttonChangePt": "Đổi PT",
     "errorFullNameInvalid": "Họ và tên phải từ 2 đến 100 ký tự.",
-    "errorBirthdayInvalid": "Ngày sinh không hợp lệ."
+    "errorBirthdayInvalid": "Ngày sinh không hợp lệ.",
+    "placeholderName": "Nhập họ và tên",
+    "placeholderAddress": "Số nhà, đường, quận, thành phố"
   },
   "chooseTrainer": {
     "title": "Chọn huấn luyện viên",
@@ -232,6 +234,7 @@
     "fieldWallet": "Ví điện tử",
     "fieldPhone": "Số điện thoại",
     "fieldDisplayName": "Tên hiển thị (tuỳ chọn)",
+    "placeholderDisplayName": "VD: Thẻ chính, Ví cá nhân...",
     "checkboxDefault": "Đặt làm tài khoản mặc định",
     "submitError": "Có lỗi xảy ra. Vui lòng thử lại.",
     "submitSuccess": "Tài khoản đã được thêm.",
@@ -308,7 +311,8 @@
       "toastActivated": "Gói tập đã được kích hoạt thành công!",
       "toastCancelled": "Đã hủy gói tập thành công.",
       "cancelledNote": "Gói tập này đã ngừng bán và không còn khả dụng cho đăng ký mới.",
-      "packageFallback": "Gói tập"
+      "packageFallback": "Gói tập",
+      "errorGeneric": "Có lỗi xảy ra. Vui lòng thử lại."
     },
     "history": {
       "title": "Lịch sử gói tập",
@@ -686,7 +690,10 @@
       "unitSeconds": "giây",
       "buttonDayDetail": "Chi tiết",
       "buttonDayDetailAria": "Xem chi tiết {{name}}",
-      "exerciseFallback": "Bài tập"
+      "exerciseFallback": "Bài tập",
+      "actionCreateSession": "Tạo buổi tập",
+      "actionEditPlan": "Sửa plan",
+      "actionDeletePlan": "Xóa plan"
     },
     "history": {
       "title": "Lịch sử tập luyện",
@@ -704,6 +711,9 @@
       "defaultSessionName": "Buổi tập",
       "noSetData": "Không có dữ liệu set.",
       "columnActual": "Thực tế",
+      "columnActualKg": "KG thực",
+      "setsCompletedAria": "{{pct}}% set hoàn thành",
+      "viewSessionDetailAria": "Xem chi tiết buổi tập {{name}}",
       "notes": "Ghi chú: {{notes}}",
       "errorLoad": "Không thể tải lịch sử tập luyện.",
       "unitSeconds": "giây",

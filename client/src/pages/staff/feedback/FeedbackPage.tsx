@@ -27,12 +27,12 @@ export default function StaffFeedbackPage() {
   ]
 
   const RATING_FILTER_OPTIONS = [
-    { value: '', label: 'Tất cả mức sao' },
-    { value: '5', label: '⭐⭐⭐⭐⭐ 5 sao' },
-    { value: '4', label: '⭐⭐⭐⭐ 4 sao' },
-    { value: '3', label: '⭐⭐⭐ 3 sao' },
-    { value: '2', label: '⭐⭐ 2 sao' },
-    { value: '1', label: '⭐ 1 sao' },
+    { value: '', label: t('feedback.ratingAll') },
+    { value: '5', label: t('feedback.ratingOption', { stars: '⭐⭐⭐⭐⭐', count: 5 }) },
+    { value: '4', label: t('feedback.ratingOption', { stars: '⭐⭐⭐⭐', count: 4 }) },
+    { value: '3', label: t('feedback.ratingOption', { stars: '⭐⭐⭐', count: 3 }) },
+    { value: '2', label: t('feedback.ratingOption', { stars: '⭐⭐', count: 2 }) },
+    { value: '1', label: t('feedback.ratingOption', { stars: '⭐', count: 1 }) },
   ]
 
   const NEXT_STATUS_OPTIONS: Record<string, Array<{ value: string; label: string }>> = {
@@ -45,7 +45,7 @@ export default function StaffFeedbackPage() {
       { value: 'rejected', label: t('feedback.actionReject') },
     ],
     resolved: [
-      { value: 'resolved', label: 'Gửi phản hồi / Lời cảm ơn' },
+      { value: 'resolved', label: t('feedback.actionSendResponse') },
     ],
   }
 
@@ -189,12 +189,12 @@ export default function StaffFeedbackPage() {
                       {fb.isAnonymous && (
                         <span className="flex items-center gap-1 text-[11px] text-fg-muted font-medium px-2 py-0.5 rounded-sm bg-surface-sunken">
                           <EyeOff size={11} />
-                          Ẩn danh
+                          {t('feedback.anonymous')}
                         </span>
                       )}
 
                       <span className="text-xs text-fg-muted font-medium">
-                        {fb.member?.fullName || 'Hội viên'}
+                        {fb.member?.fullName || t('feedback.memberFallback')}
                       </span>
                     </div>
 
@@ -221,7 +221,7 @@ export default function StaffFeedbackPage() {
                           <span>·</span>
                           <span className="text-status-success-fg font-medium flex items-center gap-1">
                             <User size={12} />
-                            HLV: {fb.subjectStaffName}
+                            {t('feedback.trainerPrefix', { name: fb.subjectStaffName })}
                           </span>
                         </>
                       )}
@@ -239,7 +239,7 @@ export default function StaffFeedbackPage() {
                       {fb.imageUrls && fb.imageUrls.length > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-status-info-fg font-medium">📷 {fb.imageUrls.length} ảnh</span>
+                          <span className="text-status-info-fg font-medium">📷 {t('feedback.imageCount', { count: fb.imageUrls.length })}</span>
                         </>
                       )}
                     </div>
@@ -304,7 +304,7 @@ export default function StaffFeedbackPage() {
         <Select
           value={rating}
           onValueChange={(value) => updateParam('rating', value)}
-          ariaLabel="Lọc theo mức sao"
+          ariaLabel={t('feedback.filterByRating')}
           options={RATING_FILTER_OPTIONS}
         />
       </div>
@@ -374,7 +374,7 @@ export default function StaffFeedbackPage() {
 
                 <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg font-bold text-xs">
                   <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
-                  <span>{selected.rating ?? 5}/5 sao</span>
+                  <span>{t('feedback.ratingOutOfFive', { rating: selected.rating ?? 5 })}</span>
                 </div>
 
                 <Badge
@@ -390,7 +390,7 @@ export default function StaffFeedbackPage() {
                 {selected.isAnonymous && (
                   <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-md bg-surface-sunken text-fg-secondary">
                     <EyeOff size={13} />
-                    Ẩn danh với HLV
+                    {t('feedback.anonymousToTrainer')}
                   </span>
                 )}
               </div>
@@ -398,29 +398,29 @@ export default function StaffFeedbackPage() {
               {/* Subject details in modal */}
               <div className="flex flex-wrap gap-3 text-xs text-fg-secondary bg-surface-sunken p-3 rounded-lg border border-line-subtle">
                 <div>
-                  <span className="text-fg-muted">Người gửi: </span>
+                  <span className="text-fg-muted">{t('feedback.senderLabel')} </span>
                   <span className="font-semibold text-fg-primary">
-                    {selected.member?.fullName || 'Hội viên'} ({selected.member?.memberCode || 'N/A'})
+                    {selected.member?.fullName || t('feedback.memberFallback')} ({selected.member?.memberCode || 'N/A'})
                   </span>
                 </div>
 
                 {selected.subjectStaffName && (
                   <div>
-                    <span className="text-fg-muted">HLV liên quan: </span>
+                    <span className="text-fg-muted">{t('feedback.relatedTrainerLabel')} </span>
                     <span className="font-semibold text-status-success-fg">{selected.subjectStaffName}</span>
                   </div>
                 )}
 
                 {selected.subjectRoomName && (
                   <div>
-                    <span className="text-fg-muted">Phòng tập: </span>
+                    <span className="text-fg-muted">{t('feedback.roomLabel')} </span>
                     <span className="font-semibold text-fg-primary">{selected.subjectRoomName}</span>
                   </div>
                 )}
 
                 {selected.subjectEquipmentName && (
                   <div>
-                    <span className="text-fg-muted">Thiết bị: </span>
+                    <span className="text-fg-muted">{t('feedback.equipmentLabel')} </span>
                     <span className="font-semibold text-fg-primary">{selected.subjectEquipmentName}</span>
                   </div>
                 )}
@@ -446,7 +446,7 @@ export default function StaffFeedbackPage() {
               {selected.imageUrls && selected.imageUrls.length > 0 && (
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-fg-muted block mb-2">
-                    Hình ảnh minh chứng ({selected.imageUrls.length})
+                    {t('feedback.evidenceImages', { count: selected.imageUrls.length })}
                   </span>
                   <div className="flex flex-wrap gap-2.5">
                     {selected.imageUrls.map((img) => (
@@ -512,7 +512,7 @@ export default function StaffFeedbackPage() {
       <Modal
         open={Boolean(previewImage)}
         onClose={() => setPreviewImage(null)}
-        title={t('feedback.previewImageTitle', { defaultValue: 'Xem ảnh đính kèm' })}
+        title={t('feedback.previewImageTitle')}
         size="2xl"
         contentClassName="bg-surface-card border-line-default p-3"
       >

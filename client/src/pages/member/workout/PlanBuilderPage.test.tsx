@@ -215,7 +215,7 @@ describe('MemberPlanBuilderPage', () => {
     renderPlanBuilder('/member/workout/plans/builder/plan-123')
 
     await waitFor(() => {
-      expect(workoutService.getPlan).toHaveBeenCalledWith('plan-123')
+      expect(workoutService.getPlan).toHaveBeenCalledWith({ id: 'plan-123' })
     })
 
     expect(await screen.findByText('Giáo án cá nhân 2026')).toBeInTheDocument()

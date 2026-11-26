@@ -48,7 +48,7 @@ export function SessionDetailModal({
     setCancelReason('')
     setStatusTarget(null)
     try {
-      const data = await trainingSessionService.getSession(sessionId)
+      const data = await trainingSessionService.getSession({ id: sessionId })
       setSession(data)
     } catch (err) {
       setError(getApiError(err, t('sessionModal.error.loadFailed')))

@@ -21,7 +21,7 @@ export default function MemberDetailPage() {
     setLoading(true)
     setError(null)
     try {
-      const data = await memberService.getById(id)
+      const data = await memberService.getById({ memberId: id })
       setMember(data)
     } catch (err) {
       setError(getApiError(err, t('members.detail.loadFailed')))

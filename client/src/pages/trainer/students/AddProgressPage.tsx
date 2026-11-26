@@ -28,7 +28,7 @@ export default function AddProgressPage() {
 
   useEffect(() => {
     memberService
-      .getById(id)
+      .getById({ memberId: id })
       .then(setStudent)
       .catch((err) => setError(getApiError(err, t('students.addProgress.error.loadFailed'))))
       .finally(() => setLoading(false))

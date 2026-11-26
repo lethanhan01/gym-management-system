@@ -58,7 +58,7 @@ export function useMemberDashboardData() {
     try {
       await memberService.selfAssignTrainer(null)
       if (user?.memberId) {
-        const updatedProfile = await memberService.getProfile(user.memberId)
+        const updatedProfile = await memberService.getProfile({ memberId: user.memberId })
         setProfile(updatedProfile)
       }
       toast.success(t('dashboard.pt.success.removedTrainer', { defaultValue: 'Đã hủy PT thành công' }))
@@ -85,13 +85,13 @@ export function useMemberDashboardData() {
     void Promise.allSettled([
       subscriptionService.getByMember(memberId),
       trainingSessionService.getSessions({ status: 'scheduled', from: nowIso, pageSize: 3, sort: 'start_time:asc' }),
-      memberService.getProgress(memberId, { limit: 1 }),
+      memberService.getProgress({ memberId, limit: 1 }),
       attendanceService.getAttendance({ memberId, month: todayYYYYMM() }),
       api.get(`/workout-plans/members/${memberId}/assignments`, {
         params: { status: 'active', limit: 1 },
       }),
       feedbackService.list({ pageSize: 2, sort: 'created_at:desc' }),
-      memberService.getProfile(memberId),
+      memberService.getProfile({ memberId }),
     ]).then(
       async ([subsR, sessionsR, progressR, attendanceR, workoutR, feedbackR, profileR]) => {
         let activePackageId: string | undefined
@@ -185,7 +185,7 @@ export function useMemberDashboardData() {
         /* Package detail */
         if (activePackageId) {
           try {
-            const pkg = await packageService.get(activePackageId)
+            const pkg = await packageService.get({ id: activePackageId })
             setPackageName(pkg.name)
             setDurationDays(pkg.durationDays)
             setActivePlanIncludesPt(pkg.includesPt ?? false)

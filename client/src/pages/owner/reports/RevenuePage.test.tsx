@@ -61,7 +61,7 @@ const mockTopPackages: TopPackageItem[] = [
 ]
 
 function setupServiceSuccess() {
-  vi.mocked(reportService.getRevenue).mockImplementation((_from, to) => {
+  vi.mocked(reportService.getRevenue).mockImplementation(({ to }) => {
     if (to && to < '2026-10-01') {
       return Promise.resolve(mockRevenuePrev)
     }
@@ -138,11 +138,11 @@ describe('Owner RevenuePage', () => {
     await screen.findByText(tOwner('reports.revenue.title'))
 
     // Initially called with undefined payment method
-    expect(reportService.getRevenue).toHaveBeenCalledWith(
-      expect.any(String),
-      expect.any(String),
-      undefined
-    )
+    expect(reportService.getRevenue).toHaveBeenCalledWith({
+      from: expect.any(String),
+      to: expect.any(String),
+      method: undefined,
+    })
 
     // Open Payment Method Radix select trigger
     const selectTrigger = screen.getByRole('combobox', {
@@ -158,11 +158,11 @@ describe('Owner RevenuePage', () => {
 
     // Verify reportService called with bank_card method
     await waitFor(() => {
-      expect(reportService.getRevenue).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.any(String),
-        'bank_card'
-      )
+      expect(reportService.getRevenue).toHaveBeenCalledWith({
+        from: expect.any(String),
+        to: expect.any(String),
+        method: 'bank_card',
+      })
     })
   })
 

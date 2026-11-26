@@ -110,8 +110,8 @@ export function PlanCard({
             variant="icon"
             size="sm"
             onClick={() => navigate('/member/workout/create-session')}
-            aria-label="Tạo buổi tập"
-            title="Tạo buổi tập"
+            aria-label={t('workout.myPlan.actionCreateSession')}
+            title={t('workout.myPlan.actionCreateSession')}
           >
             <Play size={14} />
           </Button>
@@ -120,8 +120,8 @@ export function PlanCard({
               variant="icon"
               size="sm"
               onClick={() => navigate(`/member/workout/builder/${assignment.planId}`)}
-              aria-label="Sửa plan"
-              title="Sửa plan"
+              aria-label={t('workout.myPlan.actionEditPlan')}
+              title={t('workout.myPlan.actionEditPlan')}
             >
               <Pencil size={14} />
             </Button>
@@ -131,8 +131,8 @@ export function PlanCard({
               variant="icon"
               size="sm"
               onClick={() => setDeleteConfirm(true)}
-              aria-label="Xóa plan"
-              title="Xóa plan"
+              aria-label={t('workout.myPlan.actionDeletePlan')}
+              title={t('workout.myPlan.actionDeletePlan')}
             >
               <Trash2 size={14} />
             </Button>

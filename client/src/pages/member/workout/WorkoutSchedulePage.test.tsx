@@ -80,7 +80,7 @@ describe('WorkoutSchedulePage', () => {
 
     renderPage()
 
-    await waitFor(() => expect(trainingSessionService.getSession).toHaveBeenCalledWith('123'))
+    await waitFor(() => expect(trainingSessionService.getSession).toHaveBeenCalledWith({ id: '123' }))
     expect(await screen.findByText('Chi tiết buổi tập')).toBeVisible()
     expect(screen.getByText('Trainer A')).toBeVisible()
     expect(screen.getByText('Room A')).toBeVisible()
@@ -97,7 +97,7 @@ describe('WorkoutSchedulePage', () => {
 
     renderPage()
 
-    await waitFor(() => expect(trainingSessionService.getSession).toHaveBeenCalledWith('123'))
+    await waitFor(() => expect(trainingSessionService.getSession).toHaveBeenCalledWith({ id: '123' }))
     expect(await screen.findByText('Chi tiết buổi tập')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Hủy lịch hẹn' })).not.toBeInTheDocument()
     expect(screen.getByText(/Buổi tập diễn ra trong vòng 2 giờ tới/i)).toBeVisible()
@@ -167,5 +167,20 @@ describe('WorkoutSchedulePage', () => {
     expect(screen.getAllByText('Later Trainer', { exact: false }).length).toBeGreaterThan(0)
     expect(screen.queryByText('Past Trainer')).not.toBeInTheDocument()
     expect(screen.queryByText('Past Progress Trainer')).not.toBeInTheDocument()
+  })
+
+  it('closes the deep-linked session modal and clears sessionId without reopening', async () => {
+    vi.mocked(trainingSessionService.getSessions).mockResolvedValue({ data: [], total: 0 })
+    vi.mocked(trainingSessionService.getSession).mockResolvedValue(sessionDetail)
+
+    renderPage('/member/workout/sessions?sessionId=123')
+
+    expect(await screen.findByText('Chi tiết buổi tập')).toBeVisible()
+    const closeButtons = screen.getAllByRole('button', { name: /Đóng/i })
+    closeButtons[0].click()
+
+    await waitFor(() => {
+      expect(screen.queryByText('Chi tiết buổi tập')).not.toBeInTheDocument()
+    })
   })
 })

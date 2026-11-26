@@ -19,7 +19,7 @@ export function useAttendanceLogsQuery(
 ): UseQueryResult<{ data: AttendanceLog[]; total: number }, Error> {
   return useQuery({
     queryKey: queryKeys.attendance.list(filters as Record<string, unknown>),
-    queryFn: () => attendanceService.getAttendance(filters),
+    queryFn: ({ signal }) => attendanceService.getAttendance({ ...filters, signal }),
     enabled: Boolean(filters.memberId),
     staleTime: 1000 * 60 * 3,
   })

@@ -70,7 +70,7 @@ describe('SessionDetailModal Component', () => {
   it('renders loading initially and displays session detail on success', async () => {
     render(<SessionDetailModal sessionId="sess-100" onClose={onClose} onUpdate={onUpdate} />)
 
-    expect(trainingSessionService.getSession).toHaveBeenCalledWith('sess-100')
+    expect(trainingSessionService.getSession).toHaveBeenCalledWith({ id: 'sess-100' })
 
     await waitFor(() => {
       expect(screen.getAllByText('Nguyễn Văn A').length).toBeGreaterThanOrEqual(1)

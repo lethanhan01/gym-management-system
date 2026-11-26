@@ -42,13 +42,13 @@ export function useCreateWorkoutSession(sessionIdValue?: string | null) {
     setError(null)
     setPreselectionNotice(null)
     try {
-      const all = await workoutService.getAssignments(memberId)
+      const all = await workoutService.getAssignments({ memberId })
       const active = all.filter((assignment) => assignment.status === 'active')
       setAssignments(active)
       const pairs = await Promise.all(
         active.map(async (assignment) => {
           try {
-            const plan = await workoutService.getPlan(assignment.planId)
+            const plan = await workoutService.getPlan({ id: assignment.planId })
             return [assignment.planId, plan] as const
           } catch {
             return null
@@ -63,7 +63,7 @@ export function useCreateWorkoutSession(sessionIdValue?: string | null) {
 
       if (sessionId) {
         try {
-const session = await trainingSessionService.getSession(sessionId)
+          const session = await trainingSessionService.getSession({ id: sessionId })
           if (!session.assignmentId || !session.planDayId) {
             setPreselectionNotice(t('workout.createSession.noLinkedPlan'))
           } else {

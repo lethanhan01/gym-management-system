@@ -9,13 +9,22 @@ import type {
 } from '@/types/package'
 
 const packageService = {
-  async list(params?: ListPackagesParams): Promise<{ data: Package[]; meta: PackageMeta }> {
-    const res = await api.get<{ success: boolean; data: Package[]; meta: PackageMeta }>('/packages', { params })
+  async list({
+    signal,
+    ...params
+  }: ListPackagesParams & { signal?: AbortSignal } = {}): Promise<{
+    data: Package[]
+    meta: PackageMeta
+  }> {
+    const res = await api.get<{ success: boolean; data: Package[]; meta: PackageMeta }>('/packages', {
+      params,
+      signal,
+    })
     return { data: res.data.data, meta: res.data.meta }
   },
 
-  async get(id: string): Promise<Package> {
-    const res = await api.get<{ success: boolean; data: Package }>(`/packages/${id}`)
+  async get({ id, signal }: { id: string; signal?: AbortSignal }): Promise<Package> {
+    const res = await api.get<{ success: boolean; data: Package }>(`/packages/${id}`, { signal })
     return res.data.data
   },
 

@@ -43,7 +43,8 @@ export default function WorkoutSessionPage() {
     setLoading(true)
     setError(null)
     try {
-      const assignments = await workoutService.getAssignments(memberId, {
+      const assignments = await workoutService.getAssignments({
+        memberId,
         status: 'active',
         limit: requestedAssignmentId ? 10 : 1,
       })
@@ -59,7 +60,7 @@ export default function WorkoutSessionPage() {
         return
       }
       setAssignment(active)
-      const fullPlan = await workoutService.getPlan(active.planId)
+      const fullPlan = await workoutService.getPlan({ id: active.planId })
       setPlan(fullPlan)
       const found = fullPlan.days?.find((d) => d.planDayId === planDayId) ?? null
       setDay(found)

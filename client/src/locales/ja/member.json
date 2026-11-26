@@ -149,7 +149,9 @@
     "buttonChoosePt": "PTを選択",
     "buttonChangePt": "PTを変更",
     "errorFullNameInvalid": "氏名は2〜100文字で入力してください。",
-    "errorBirthdayInvalid": "生年月日が無効です。"
+    "errorBirthdayInvalid": "生年月日が無効です。",
+    "placeholderName": "氏名を入力してください",
+    "placeholderAddress": "番地、通り、区/市、都道府県"
   },
   "chooseTrainer": {
     "title": "トレーナーを選択",
@@ -232,6 +234,7 @@
     "fieldWallet": "電子ウォレット",
     "fieldPhone": "電話番号",
     "fieldDisplayName": "表示名（任意）",
+    "placeholderDisplayName": "例：メインカード、個人ウォレット...",
     "checkboxDefault": "デフォルトアカウントとして設定",
     "submitError": "エラーが発生しました。再試行してください。",
     "submitSuccess": "アカウントが追加されました。",
@@ -308,7 +311,8 @@
       "toastActivated": "プランが正常に有効化されました！",
       "toastCancelled": "プランがキャンセルされました。",
       "cancelledNote": "このプランは販売終了となり、新規登録はできません。",
-      "packageFallback": "プラン"
+      "packageFallback": "プラン",
+      "errorGeneric": "エラーが発生しました。もう一度お試しください。"
     },
     "history": {
       "title": "プラン履歴",
@@ -712,7 +716,10 @@
       "unitSeconds": "秒",
       "buttonDayDetail": "詳細",
       "buttonDayDetailAria": "{{name}} の詳細を見る",
-      "exerciseFallback": "エクササイズ"
+      "exerciseFallback": "エクササイズ",
+      "actionCreateSession": "セッションを作成",
+      "actionEditPlan": "プランを編集",
+      "actionDeletePlan": "プランを削除"
     },
     "history": {
       "title": "トレーニング履歴",
@@ -730,6 +737,9 @@
       "defaultSessionName": "セッション",
       "noSetData": "セットデータがありません。",
       "columnActual": "実績",
+      "columnActualKg": "実績KG",
+      "setsCompletedAria": "{{pct}}% セット完了",
+      "viewSessionDetailAria": "{{name}} のトレーニング詳細を見る",
       "notes": "メモ: {{notes}}",
       "errorLoad": "トレーニング履歴を読み込めません。",
       "unitSeconds": "秒",

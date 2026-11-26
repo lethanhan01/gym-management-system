@@ -64,12 +64,13 @@ describe('attendanceService contract', () => {
     expect(api.post).toHaveBeenCalledWith('/attendance/manual-checkin', payload)
   })
 
-  it('gets a QR token', async () => {
+  it('gets a QR token and forwards AbortSignal', async () => {
+    const controller = new AbortController()
     const token = { token: 'abc' } as QrTokenResponse
     vi.mocked(api.get).mockResolvedValue({ data: { success: true, data: token } } as never)
 
-    await expect(attendanceService.getQrToken()).resolves.toEqual(token)
-    expect(api.get).toHaveBeenCalledWith('/attendance/qr-token')
+    await expect(attendanceService.getQrToken({ signal: controller.signal })).resolves.toEqual(token)
+    expect(api.get).toHaveBeenCalledWith('/attendance/qr-token', { signal: controller.signal })
   })
 
   it('posts a QR check-in', async () => {

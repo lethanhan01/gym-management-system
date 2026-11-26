@@ -37,8 +37,8 @@ export const authService = {
     return res.data
   },
 
-  me: async (): Promise<AuthUser> => {
-    const res = await api.get<{ success: boolean; data: ServerMeData }>('/auth/me')
+  me: async ({ signal }: { signal?: AbortSignal } = {}): Promise<AuthUser> => {
+    const res = await api.get<{ success: boolean; data: ServerMeData }>('/auth/me', { signal })
     return res.data.data as AuthUser
   },
 

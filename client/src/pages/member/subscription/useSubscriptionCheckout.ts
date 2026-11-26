@@ -53,7 +53,7 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
   useEffect(() => {
     if (!user?.memberId) return
     paymentAccountService
-      .list(user.memberId)
+      .list({ memberId: user.memberId })
       .then((accts) => {
         setAccounts(accts)
         const def = accts.find((a) => a.isDefault)

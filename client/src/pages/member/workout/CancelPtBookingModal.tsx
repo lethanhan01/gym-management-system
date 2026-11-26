@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
@@ -29,12 +29,16 @@ export function CancelPtBookingModal({
   const locale = i18n.language
   const [reason, setReason] = useState('')
   const [loading, setLoading] = useState(false)
+  const [prevOpen, setPrevOpen] = useState(open)
+  const [prevSessionId, setPrevSessionId] = useState(session?.sessionId)
 
-  useEffect(() => {
+  if (open !== prevOpen || session?.sessionId !== prevSessionId) {
+    setPrevOpen(open)
+    setPrevSessionId(session?.sessionId)
     if (open) {
       setReason('')
     }
-  }, [open])
+  }
 
   if (!session) return null
 

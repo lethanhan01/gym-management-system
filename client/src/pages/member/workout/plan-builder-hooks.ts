@@ -37,7 +37,7 @@ export function useMemberPlanBuilder() {
   const [existingSelfPlan, setExistingSelfPlan] = useState<{ name: string } | null>(null)
 
   const loadPlan = useCallback(async (planId: string) => {
-    const updated = await workoutService.getPlan(planId)
+    const updated = await workoutService.getPlan({ id: planId })
     setPlan(updated)
     if (updated.status === 'archived') setWriteBlocked(true)
   }, [])
@@ -64,7 +64,7 @@ export function useMemberPlanBuilder() {
   useEffect(() => {
     if (!memberId) return
     workoutService
-      .getAssignments(memberId, { status: 'active' })
+      .getAssignments({ memberId, status: 'active' })
       .then((assignments) => {
         const self = assignments.find((a) => !a.assignedByStaffId)
         const hasPt = assignments.some((a) => Boolean(a.assignedByStaffId))

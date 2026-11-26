@@ -43,7 +43,9 @@ describe('useAvailableTrainersQuery', () => {
     })
 
     expect(result.current.data).toEqual(sampleTrainers)
-    expect(memberService.getAvailableTrainers).toHaveBeenCalled()
+    expect(memberService.getAvailableTrainers).toHaveBeenCalledWith({
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles query error when memberService fails', async () => {

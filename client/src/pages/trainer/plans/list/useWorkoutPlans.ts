@@ -143,7 +143,7 @@ export function useWorkoutPlans() {
     }
     setLoadingExpand(planId)
     try {
-      const fetched = await workoutService.getPlanAssignments(planId)
+      const fetched = await workoutService.getPlanAssignments({ planId })
       setPlanAssignments((prev) => ({ ...prev, [planId]: fetched }))
       setExpandedPlan(planId)
     } catch (err) {

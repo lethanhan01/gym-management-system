@@ -147,7 +147,7 @@ describe('ChooseTrainerPage', () => {
     fireEvent.click(viewReviewButtons[0])
 
     await waitFor(() => {
-      expect(memberService.getTrainerReviews).toHaveBeenCalledWith('1', expect.anything())
+      expect(memberService.getTrainerReviews).toHaveBeenCalledWith(expect.objectContaining({ staffId: '1' }))
       expect(screen.getByText('Thầy dạy rất có tâm!')).toBeInTheDocument()
       expect(screen.getByText('Học viên A')).toBeInTheDocument()
     })

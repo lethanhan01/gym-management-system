@@ -12,11 +12,11 @@ export interface ExerciseMetadata {
 export function useExerciseMetadataQuery() {
   return useQuery<ExerciseMetadata>({
     queryKey: queryKeys.workouts.metadata(),
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const [bodyParts, muscles, equipments] = await Promise.all([
-        workoutService.getBodyParts(),
-        workoutService.getMuscles(),
-        workoutService.getEquipments(),
+        workoutService.getBodyParts({ signal }),
+        workoutService.getMuscles({ signal }),
+        workoutService.getEquipments({ signal }),
       ])
       return { bodyParts, muscles, equipments }
     },

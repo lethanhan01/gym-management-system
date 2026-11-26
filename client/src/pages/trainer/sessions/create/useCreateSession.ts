@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { FormEvent, useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -23,24 +23,17 @@ export function useCreateSession() {
   const navigate = useNavigate()
   const editing = Boolean(id)
 
-  const [activeAssignment, setActiveAssignment] = useState<WorkoutAssignmentSummary | null>(null)
-  const [assignmentLoading, setAssignmentLoading] = useState(false)
-  const [assignmentError, setAssignmentError] = useState<string | null>(null)
-  const [memberId, setMemberId] = useState(searchParams.get('memberId') ?? '')
+  const [memberId, setMemberIdState] = useState(searchParams.get('memberId') ?? '')
   const [roomId, setRoomId] = useState('')
   const [selectedPlanId, setSelectedPlanId] = useState('')
   const [selectedPlanDayId, setSelectedPlanDayId] = useState('')
-  const [linkedPlanName, setLinkedPlanName] = useState<string | null>(null)
-  const [linkedPlanDayName, setLinkedPlanDayName] = useState<string | null>(null)
   const [startTime, setStartTime] = useState('')
   const [duration, setDuration] = useState(60)
-  const [selectedDate, setSelectedDate] = useState(() => todayInput())
-  const [availabilitySlots, setAvailabilitySlots] = useState<Slot[]>([])
+  const [selectedDate, setSelectedDateState] = useState(() => todayInput())
   const [selectedSlot, setSelectedSlot] = useState<{ startTime: string; endTime: string } | null>(null)
-  const [slotsLoading, setSlotsLoading] = useState(false)
-  const [editBlocked, setEditBlocked] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [syncedSessionKey, setSyncedSessionKey] = useState<string | null>(null)
 
   const currentLocale = i18n.language === 'ja' ? 'ja-JP' : 'vi-VN'
 
@@ -51,35 +44,47 @@ export function useCreateSession() {
 
   const roomsQuery = useQuery({
     queryKey: queryKeys.facilities.list(),
-    queryFn: () => facilityService.listRooms(),
+    queryFn: ({ signal }) => facilityService.listRooms({ signal }),
   })
 
   const plansQuery = useQuery({
     queryKey: queryKeys.workouts.plans(),
-    queryFn: () => workoutService.getPlans(),
+    queryFn: ({ signal }) => workoutService.getPlans({ signal }),
   })
 
   const sessionQuery = useQuery({
     queryKey: queryKeys.sessions.detail(id ?? ''),
-    queryFn: () => trainingSessionService.getSession(id!),
+    queryFn: ({ signal }) => trainingSessionService.getSession({ id: id!, signal }),
     enabled: Boolean(id),
   })
 
-  const students = membersQuery.data?.data ?? []
-  const rooms = roomsQuery.data ?? []
-  const plans = (plansQuery.data ?? []).filter((p) => p.status === 'active')
-  const loading = membersQuery.isLoading || roomsQuery.isLoading || plansQuery.isLoading || (editing && sessionQuery.isLoading)
-  const loadError = membersQuery.error || roomsQuery.error || plansQuery.error || sessionQuery.error
-  const error = submitError || (loadError ? getApiError(loadError, t('sessions.create.error.loadFailed')) : null)
+  const assignmentQuery = useQuery({
+    queryKey: [...queryKeys.workouts.all, 'active-assignment', memberId] as const,
+    queryFn: () => workoutService.getAssignments({ memberId, status: 'active', limit: 1 }),
+    enabled: !editing && Boolean(memberId),
+  })
 
-  useEffect(() => {
-    const existingSession = sessionQuery.data
-    if (!existingSession) return
-    setMemberId(existingSession.memberId)
+  const availabilityQuery = useQuery({
+    queryKey: [...queryKeys.sessions.all, 'trainer-availability', memberId, selectedDate] as const,
+    queryFn: () =>
+      trainingSessionService.getTrainerAvailabilityForTrainer({
+        date: selectedDate,
+        trainerStaffId: '',
+        memberId,
+      }),
+    enabled: !editing && Boolean(memberId),
+  })
+
+  const existingSession = sessionQuery.data
+  const existingSessionKey = existingSession
+    ? `${existingSession.sessionId}:${existingSession.startTime}:${existingSession.endTime}:${existingSession.roomId ?? ''}:${existingSession.planDayId ?? ''}`
+    : null
+
+  if (existingSession && existingSessionKey !== syncedSessionKey) {
+    setSyncedSessionKey(existingSessionKey)
+    setMemberIdState(existingSession.memberId)
     setRoomId(existingSession.roomId ?? '')
     setSelectedPlanDayId(existingSession.planDayId ?? '')
-    setLinkedPlanName(existingSession.workoutPlan?.name ?? null)
-    setLinkedPlanDayName(existingSession.planDay?.name ?? null)
     setStartTime(toDateTimeLocalInput(existingSession.startTime))
     setDuration(
       Math.max(
@@ -89,79 +94,51 @@ export function useCreateSession() {
         )
       )
     )
-    if (existingSession.status !== 'scheduled' || new Date(existingSession.startTime) <= new Date()) {
-      setEditBlocked(true)
-      setSubmitError(t('sessions.create.error.editBlocked'))
-    }
-  }, [sessionQuery.data, t])
+  }
 
-  useEffect(() => {
-    if (editing || !memberId) {
-      setActiveAssignment(null)
-      setAssignmentError(null)
-      setAssignmentLoading(false)
-      if (!editing) {
-        setSelectedPlanId('')
-        setSelectedPlanDayId('')
-      }
-      return
-    }
-
-    let active = true
-    setAssignmentLoading(true)
-    setAssignmentError(null)
-    setActiveAssignment(null)
-    setSelectedPlanId('')
-    setSelectedPlanDayId('')
-
-    workoutService
-      .getAssignments(memberId, { status: 'active', limit: 1 })
-      .then((assignments) => {
-        if (!active) return
-        setActiveAssignment(assignments[0] ?? null)
-      })
-      .catch((err) => {
-        if (!active) return
-        setAssignmentError(getApiError(err, t('sessions.create.error.loadPlanFailed')))
-      })
-      .finally(() => {
-        if (active) setAssignmentLoading(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [editing, memberId, t])
-
-  useEffect(() => {
-    if (editing || !memberId) {
-      setAvailabilitySlots([])
+  function setMemberId(nextMemberId: string) {
+    setMemberIdState(nextMemberId)
+    if (!editing) {
+      setSelectedPlanId('')
+      setSelectedPlanDayId('')
       setSelectedSlot(null)
-      return
     }
+  }
 
-    let active = true
-    setSlotsLoading(true)
+  function setSelectedDate(nextDate: string) {
+    setSelectedDateState(nextDate)
     setSelectedSlot(null)
+  }
 
-    trainingSessionService
-      .getTrainerAvailabilityForTrainer(selectedDate, '', memberId)
-      .then((data) => {
-        if (!active) return
-        setAvailabilitySlots(data.slots)
-      })
-      .catch(() => {
-        if (!active) return
-        setAvailabilitySlots([])
-      })
-      .finally(() => {
-        if (active) setSlotsLoading(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [editing, memberId, selectedDate])
+  const students = membersQuery.data?.data ?? []
+  const rooms = roomsQuery.data ?? []
+  const plans = (plansQuery.data ?? []).filter((p) => p.status === 'active')
+  const activeAssignment: WorkoutAssignmentSummary | null =
+    !editing && memberId ? (assignmentQuery.data?.[0] ?? null) : null
+  const assignmentLoading = !editing && Boolean(memberId) && assignmentQuery.isLoading
+  const assignmentError =
+    !editing && memberId && assignmentQuery.error
+      ? getApiError(assignmentQuery.error, t('sessions.create.error.loadPlanFailed'))
+      : null
+  const availabilitySlots: Slot[] =
+    !editing && memberId ? (availabilityQuery.data?.slots ?? []) : []
+  const slotsLoading = !editing && Boolean(memberId) && availabilityQuery.isLoading
+  const linkedPlanName = existingSession?.workoutPlan?.name ?? null
+  const linkedPlanDayName = existingSession?.planDay?.name ?? null
+  const editBlocked = Boolean(
+    existingSession &&
+      (existingSession.status !== 'scheduled' || new Date(existingSession.startTime) <= new Date())
+  )
+  const loading =
+    membersQuery.isLoading ||
+    roomsQuery.isLoading ||
+    plansQuery.isLoading ||
+    (editing && sessionQuery.isLoading)
+  const loadError = membersQuery.error || roomsQuery.error || plansQuery.error || sessionQuery.error
+  const error =
+    submitError ||
+    (editBlocked ? t('sessions.create.error.editBlocked') : null) ||
+    (loadError ? getApiError(loadError, t('sessions.create.error.loadFailed')) : null)
 
   function formatPlanDayOption(day: PlanDayOption) {
     const dayKey = DAY_KEYS[day.dayOfWeek]

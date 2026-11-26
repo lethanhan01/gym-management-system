@@ -9,7 +9,10 @@ import type {
 } from '@/types/training-session'
 
 export const trainingSessionService = {
-  getSessions: async (params: {
+  getSessions: async ({
+    signal,
+    ...params
+  }: {
     memberId?: string
     trainerStaffId?: string
     roomId?: string
@@ -19,21 +22,29 @@ export const trainingSessionService = {
     sort?: string
     page?: number
     pageSize?: number
-  }): Promise<{ data: TrainingSession[]; total: number }> => {
+    signal?: AbortSignal
+  } = {}): Promise<{ data: TrainingSession[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: TrainingSession[]
       meta?: { totalItems: number }
-    }>('/training-sessions', { params })
+    }>('/training-sessions', { params, ...(signal ? { signal } : {}) })
     return {
       data: res.data.data,
       total: res.data.meta?.totalItems ?? res.data.data.length,
     }
   },
 
-  getSession: async (id: string): Promise<TrainingSessionDetail> => {
+  getSession: async ({
+    id,
+    signal,
+  }: {
+    id: string
+    signal?: AbortSignal
+  }): Promise<TrainingSessionDetail> => {
     const res = await api.get<{ success: boolean; data: TrainingSessionDetail }>(
-      `/training-sessions/${id}`
+      `/training-sessions/${id}`,
+      { signal }
     )
     return res.data.data
   },
@@ -82,23 +93,33 @@ export const trainingSessionService = {
     return (res.data?.data ?? res.data) as TrainerAvailabilityData
   },
 
-  getTrainerAvailabilityForTrainer: async (
-    date: string,
-    trainerStaffId: string,
+  getTrainerAvailabilityForTrainer: async ({
+    date,
+    trainerStaffId,
+    memberId,
+    signal,
+  }: {
+    date: string
+    trainerStaffId: string
     memberId?: string
-  ): Promise<TrainerAvailabilityData> => {
+    signal?: AbortSignal
+  }): Promise<TrainerAvailabilityData> => {
     const params = new URLSearchParams({ date })
     if (trainerStaffId) params.set('trainerStaffId', trainerStaffId)
     if (memberId) params.set('memberId', memberId)
     const res = await api.get<TrainerAvailabilityData>(
-      `/training-sessions/trainer-availability-for-trainer?${params.toString()}`
+      `/training-sessions/trainer-availability-for-trainer?${params.toString()}`,
+      { signal }
     )
     return res.data
   },
 
-  getActivePlanDaysForBooking: async (): Promise<MemberActivePlanBookingData> => {
+  getActivePlanDaysForBooking: async ({
+    signal,
+  }: { signal?: AbortSignal } = {}): Promise<MemberActivePlanBookingData> => {
     const res = await api.get<{ success: boolean; data: MemberActivePlanBookingData }>(
-      '/training-sessions/member-booking/plan-days'
+      '/training-sessions/member-booking/plan-days',
+      { signal }
     )
     return res.data.data
   },

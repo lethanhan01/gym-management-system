@@ -90,7 +90,7 @@ describe('OwnerSchedulePage', () => {
     render(<OwnerSchedulePage />)
 
     expect(await screen.findByText(tOwner('staffManagement.schedule.title'))).toBeInTheDocument()
-    expect(staffService.getAllSchedules).toHaveBeenCalledWith(monthStart, monthEnd)
+    expect(staffService.getAllSchedules).toHaveBeenCalledWith({ from: monthStart, to: monthEnd })
     expect(staffService.list).toHaveBeenCalledWith({ pageSize: 200, position: 'staff' })
 
     // Click today

@@ -11,8 +11,8 @@ import type {
 } from '@/types/staff'
 
 export const staffService = {
-  getMe: async (): Promise<StaffProfile> => {
-    const res = await api.get<{ success: boolean; data: StaffProfile }>('/staff/me')
+  getMe: async ({ signal }: { signal?: AbortSignal } = {}): Promise<StaffProfile> => {
+    const res = await api.get<{ success: boolean; data: StaffProfile }>('/staff/me', { signal })
     return res.data.data
   },
 
@@ -40,20 +40,24 @@ export const staffService = {
   },
 
 
-  list: async (params: ListStaffParams = {}): Promise<{ data: StaffProfile[]; total: number }> => {
+  list: async (
+    { signal, ...params }: ListStaffParams & { signal?: AbortSignal } = {}
+  ): Promise<{ data: StaffProfile[]; total: number }> => {
     // Backend returns: { success, data: { data: [...], meta: { totalItems } } }
     const res = await api.get<{
       success: boolean
       data: { data: StaffProfile[]; meta: { totalItems: number } }
-    }>('/staff', { params })
+    }>('/staff', { params, ...(signal ? { signal } : {}) })
     return {
       data: res.data.data.data,
       total: res.data.data.meta.totalItems,
     }
   },
 
-  get: async (staffId: string): Promise<StaffProfile> => {
-    const res = await api.get<{ success: boolean; data: StaffProfile }>(`/staff/${staffId}`)
+  get: async ({ staffId, signal }: { staffId: string; signal?: AbortSignal }): Promise<StaffProfile> => {
+    const res = await api.get<{ success: boolean; data: StaffProfile }>(`/staff/${staffId}`, {
+      signal,
+    })
     return res.data.data
   },
 
@@ -70,9 +74,16 @@ export const staffService = {
   delete: async (staffId: string): Promise<void> => {
     await api.delete(`/staff/${staffId}`)
   },
-  getSchedules: async (staffId: string): Promise<StaffSchedule[]> => {
+  getSchedules: async ({
+    staffId,
+    signal,
+  }: {
+    staffId: string
+    signal?: AbortSignal
+  }): Promise<StaffSchedule[]> => {
     const res = await api.get<{ success: boolean; data: StaffSchedule[] }>(
-      `/staff/${staffId}/schedules`
+      `/staff/${staffId}/schedules`,
+      { signal }
     )
     return res.data.data
   },
@@ -92,10 +103,18 @@ export const staffService = {
     await api.delete(`/staff/${staffId}/schedules/${scheduleId}`)
   },
 
-  getAllSchedules: async (from: string, to: string): Promise<ScheduleWithStaff[]> => {
+  getAllSchedules: async ({
+    from,
+    to,
+    signal,
+  }: {
+    from: string
+    to: string
+    signal?: AbortSignal
+  }): Promise<ScheduleWithStaff[]> => {
     const res = await api.get<{ success: boolean; data: ScheduleWithStaff[] }>(
       '/staff/schedules/range',
-      { params: { from, to } }
+      { params: { from, to }, signal }
     )
     return res.data.data
   },

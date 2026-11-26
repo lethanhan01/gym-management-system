@@ -24,12 +24,14 @@ export default function WorkoutSchedulePage() {
   const [all, setAll] = useState<TrainingSession[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null)
+  const [manualSessionId, setManualSessionId] = useState<string | null>(null)
+  const selectedSessionId = manualSessionId ?? deepLinkSessionId
   const [sessionDetail, setSessionDetail] = useState<TrainingSessionDetail | null>(null)
   const [detailLoading, setDetailLoading] = useState(false)
   const [detailError, setDetailError] = useState<string | null>(null)
 
-  const [bookModalOpen, setBookModalOpen] = useState(false)
+  const [isBookModalOpen, setIsBookModalOpen] = useState(false)
+  const bookModalOpen = isBookModalOpen || searchParams.get('book') === '1'
   const [sessionToCancel, setSessionToCancel] = useState<TrainingSession | null>(null)
 
   const loadSessions = useCallback(() => {
@@ -60,20 +62,8 @@ export default function WorkoutSchedulePage() {
     loadSessions()
   }, [loadSessions])
 
-  useEffect(() => {
-    if (deepLinkSessionId && selectedSessionId !== deepLinkSessionId) {
-      setSelectedSessionId(deepLinkSessionId)
-    }
-  }, [deepLinkSessionId, selectedSessionId])
-
-  useEffect(() => {
-    if (searchParams.get('book') === '1') {
-      setBookModalOpen(true)
-    }
-  }, [searchParams])
-
   const handleCloseBookModal = useCallback(() => {
-    setBookModalOpen(false)
+    setIsBookModalOpen(false)
     if (!searchParams.has('book')) return
 
     const next = new URLSearchParams(searchParams)
@@ -93,7 +83,7 @@ export default function WorkoutSchedulePage() {
     setDetailLoading(true)
     setDetailError(null)
     trainingSessionService
-      .getSession(selectedSessionId)
+      .getSession({ id: selectedSessionId })
       .then((session) => {
         if (active) setSessionDetail(session)
       })
@@ -110,11 +100,11 @@ export default function WorkoutSchedulePage() {
   }, [selectedSessionId, t])
 
   const handleSelectSession = useCallback((session: TrainingSession) => {
-    setSelectedSessionId(session.sessionId)
+    setManualSessionId(session.sessionId)
   }, [])
 
   const handleCloseSession = useCallback(() => {
-    setSelectedSessionId(null)
+    setManualSessionId(null)
     if (!searchParams.has('sessionId')) return
 
     const next = new URLSearchParams(searchParams)
@@ -154,7 +144,7 @@ export default function WorkoutSchedulePage() {
         actions={
           <Button
             variant="primary"
-            onClick={() => setBookModalOpen(true)}
+            onClick={() => setIsBookModalOpen(true)}
             leftIcon={<CalendarPlus size={16} />}
           >
             {t('workout.schedule.booking.btnBook')}
@@ -189,7 +179,7 @@ export default function WorkoutSchedulePage() {
         session={sessionToCancel}
         onClose={() => setSessionToCancel(null)}
         onSuccess={() => {
-          setSelectedSessionId(null)
+          handleCloseSession()
           loadSessions()
         }}
       />

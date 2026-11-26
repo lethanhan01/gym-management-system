@@ -13,16 +13,25 @@ const paymentService = {
     return res.data
   },
 
-  list: async (params: ListPaymentsParams = {}): Promise<PaymentsListResult> => {
+  list: async ({
+    signal,
+    ...params
+  }: ListPaymentsParams & { signal?: AbortSignal } = {}): Promise<PaymentsListResult> => {
     const res = await api.get<{ success: boolean; data: Payment[]; meta: PaymentsMeta }>(
       '/payments',
-      { params },
+      { params, signal },
     )
     return { data: res.data.data, meta: res.data.meta }
   },
 
-  listByMember: async (memberId: string): Promise<Payment[]> => {
-    const res = await paymentService.list({ memberId, pageSize: 100 })
+  listByMember: async ({
+    memberId,
+    signal,
+  }: {
+    memberId: string
+    signal?: AbortSignal
+  }): Promise<Payment[]> => {
+    const res = await paymentService.list({ memberId, pageSize: 100, signal })
     return res.data
   },
 }

@@ -59,4 +59,15 @@ describe('subscriptionService.getByMember', () => {
       InvalidSubscriptionResponseError
     )
   })
+
+  it('forwards AbortSignal in subscriptionService.get', async () => {
+    const controller = new AbortController()
+    const subscription = makeSubscription()
+    mockedGet.mockResolvedValue({ data: { success: true, data: subscription } })
+
+    await expect(
+      subscriptionService.get({ subscriptionId: 'sub-1', signal: controller.signal })
+    ).resolves.toEqual(subscription)
+    expect(mockedGet).toHaveBeenCalledWith('/subscriptions/sub-1', { signal: controller.signal })
+  })
 })

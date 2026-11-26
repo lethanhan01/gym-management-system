@@ -141,8 +141,8 @@ export function SavedPlanCard({
               variant="icon"
               size="sm"
               onClick={() => navigate(`/member/workout/builder/${plan.planId}`)}
-              aria-label="Sửa plan"
-              title="Sửa plan"
+              aria-label={t('workout.myPlan.actionEditPlan')}
+              title={t('workout.myPlan.actionEditPlan')}
             >
               <Pencil size={14} />
             </Button>

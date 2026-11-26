@@ -42,7 +42,7 @@ describe('useTrainerPlansQuery', () => {
     })
 
     expect(result.current.data).toEqual(samplePlans)
-    expect(workoutService.getPlans).toHaveBeenCalledTimes(1)
+    expect(workoutService.getPlans).toHaveBeenCalledWith({ signal: expect.any(AbortSignal) })
   })
 
   it('handles error when fetching workout plans fails', async () => {

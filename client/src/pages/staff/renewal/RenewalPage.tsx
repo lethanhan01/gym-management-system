@@ -337,40 +337,40 @@ function ReviewSubscriptionStep({
   onProceedNew: () => void
 }>) {
   const { t } = useTranslation('staff')
-  const [subscription, setSubscription] = useState<Subscription | null>(null)
-  const [loading, setLoading] = useState(true)
+  const subId = member.activeSubscription?.subscriptionId
+  const [rawSubscription, setRawSubscription] = useState<Subscription | null>(null)
+  const [loading, setLoading] = useState(Boolean(subId))
   const [error, setError] = useState<string | null>(null)
-  const [noRenewable, setNoRenewable] = useState(false)
-  const [packageInactive, setPackageInactive] = useState(false)
 
   useEffect(() => {
-    setLoading(true)
-    setError(null)
-
-    const subId = member.activeSubscription?.subscriptionId
-    if (!subId) {
-      setNoRenewable(true)
-      setLoading(false)
-      return
-    }
+    if (!subId) return
+    let active = true
 
     subscriptionService
-      .get(subId)
+      .get({ subscriptionId: subId })
       .then((sub) => {
-        const statusOk = sub.status === 'active' || sub.status === 'expired'
-        const pkgOk = sub.package?.status === 'active'
-        if (!statusOk) {
-          setNoRenewable(true)
-        } else if (!pkgOk) {
-          setPackageInactive(true)
-          setSubscription(sub)
-        } else {
-          setSubscription(sub)
-        }
+        if (!active) return
+        setRawSubscription(sub)
       })
-      .catch(() => setError(t('renewal.loadSubFailed')))
-      .finally(() => setLoading(false))
-  }, [member, t])
+      .catch(() => {
+        if (active) setError(t('renewal.loadSubFailed'))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [subId, t])
+
+  const statusOk = rawSubscription
+    ? rawSubscription.status === 'active' || rawSubscription.status === 'expired'
+    : false
+  const noRenewable = !subId || (rawSubscription !== null && !statusOk)
+  const packageInactive =
+    rawSubscription !== null && statusOk && rawSubscription.package?.status !== 'active'
+  const subscription = rawSubscription && statusOk ? rawSubscription : null
 
   if (loading) {
     return (
@@ -1030,6 +1030,7 @@ export default function RenewalPage() {
 
       {step === 'review-sub' && selectedMember && (
         <ReviewSubscriptionStep
+          key={selectedMember.memberId}
           member={selectedMember}
           onBack={() => setStep('select-member')}
           onProceed={handleProceedToPayment}

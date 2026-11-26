@@ -65,7 +65,6 @@ export default function LiffEntryPage() {
       if (attemptCountRef.current >= MAX_ATTEMPTS) {
         const timeSinceLastAttempt = Date.now() - lastAttemptTimeRef.current
         if (timeSinceLastAttempt < CIRCUIT_BREAKER_DELAY) {
-          setError(t('liff.circuitBreakerError'))
           return
         }
       }
@@ -132,15 +131,19 @@ export default function LiffEntryPage() {
     }
   }, [i18n, navigate, setAuth, t])
 
+  const circuitBreakerError =
+    attemptCount >= MAX_ATTEMPTS ? t('liff.circuitBreakerError') : null
+  const displayError = error ?? circuitBreakerError
+
   return (
     <>
       <div className="fixed top-4 right-5 z-50">
         <LanguageSwitcher />
       </div>
       <div className="flex min-h-screen items-center justify-center bg-background">
-        {error ? (
+        {displayError ? (
           <div className="text-center">
-            <p className="text-error mb-4">{error}</p>
+            <p className="text-error mb-4">{displayError}</p>
             <div className="space-x-2">
               <Button
                 type="button"

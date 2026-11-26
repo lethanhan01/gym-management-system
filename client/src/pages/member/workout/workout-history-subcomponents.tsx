@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next'
+import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Dumbbell } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Card, StatCard } from '@/components/ui/data-display'
@@ -17,6 +18,7 @@ import {
 } from './workout-history-utils'
 
 export function MiniProgressBar({ done, total }: Readonly<{ done: number; total: number }>) {
+  const { t } = useTranslation('member')
   const pct = total > 0 ? Math.round((done / total) * 100) : 0
   return (
     <ProgressBar
@@ -24,7 +26,7 @@ export function MiniProgressBar({ done, total }: Readonly<{ done: number; total:
       tone="accent"
       size="xs"
       className="mt-1 w-20"
-      aria-label={`${pct}% set hoàn thành`}
+      aria-label={t('workout.history.setsCompletedAria', { pct })}
     />
   )
 }
@@ -120,7 +122,7 @@ export function WorkoutHistoryCard({
         size="compact"
         type="button"
         aria-expanded={expanded}
-        aria-label={`Xem chi tiết buổi tập ${log.planDay?.name ?? ''}`}
+        aria-label={t('workout.history.viewSessionDetailAria', { name: log.planDay?.name ?? '' }).trim()}
         className="w-full flex cursor-pointer items-center justify-between p-4 text-left"
         onClick={onToggle}
       >
@@ -170,7 +172,7 @@ export function WorkoutHistoryCard({
                   <Text size="xs" tone="muted" weight="medium">Target</Text>
                   <Text size="xs" tone="muted" weight="medium">{t('workout.history.columnActual')}</Text>
                   <Text size="xs" tone="muted" weight="medium">KG target</Text>
-                  <Text size="xs" tone="muted" weight="medium">KG thực</Text>
+                  <Text size="xs" tone="muted" weight="medium">{t('workout.history.columnActualKg')}</Text>
                   <Box />
                 </Box>
                 {group.sets.map((s) => (

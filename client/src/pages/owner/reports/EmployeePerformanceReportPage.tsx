@@ -255,7 +255,7 @@ export default function EmployeePerformanceReportPage() {
       setLoading(true)
       setError(null)
       reportService
-        .getEmployeePerformance(from, to)
+        .getEmployeePerformance({ from, to })
         .then((result) => {
           setData(result)
           setCurrentRange({ from, to })
@@ -296,7 +296,7 @@ export default function EmployeePerformanceReportPage() {
     setDetailLoading(true)
     setDetailError(null)
     reportService
-      .getEmployeePerformanceDetail(staffId, currentRange.from, currentRange.to)
+      .getEmployeePerformanceDetail({ staffId, from: currentRange.from, to: currentRange.to })
       .then(setDetailData)
       .catch((err) => setDetailError(getApiError(err)))
       .finally(() => setDetailLoading(false))

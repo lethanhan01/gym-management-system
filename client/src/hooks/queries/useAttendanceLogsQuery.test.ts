@@ -49,7 +49,10 @@ describe('useAttendanceLogsQuery', () => {
       data: sampleLogs,
       total: 1,
     })
-    expect(attendanceService.getAttendance).toHaveBeenCalledWith(filters)
+    expect(attendanceService.getAttendance).toHaveBeenCalledWith({
+      ...filters,
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('does not trigger query when memberId is empty', () => {

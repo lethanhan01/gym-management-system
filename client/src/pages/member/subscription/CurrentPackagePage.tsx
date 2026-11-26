@@ -42,13 +42,13 @@ export default function CurrentPackagePage() {
 
   const subscriptionsQuery = useQuery({
     queryKey: queryKeys.subscription.member(memberId),
-    queryFn: () => (memberId ? subscriptionService.getByMember(memberId) : Promise.resolve([])),
+    queryFn: ({ signal }) => (memberId ? subscriptionService.getByMember(memberId, { signal }) : Promise.resolve([])),
     enabled: Boolean(memberId),
   })
 
   const paymentsQuery = useQuery({
     queryKey: queryKeys.payments.history(memberId),
-    queryFn: () => (memberId ? paymentService.listByMember(memberId) : Promise.resolve([])),
+    queryFn: ({ signal }) => (memberId ? paymentService.listByMember({ memberId, signal }) : Promise.resolve([])),
     enabled: Boolean(memberId),
   })
 
@@ -65,7 +65,7 @@ export default function CurrentPackagePage() {
 
   const packageQuery = useQuery({
     queryKey: queryKeys.packages.detail(subscription?.packageId ?? ''),
-    queryFn: () => packageService.get(subscription!.packageId),
+    queryFn: ({ signal }) => packageService.get({ id: subscription!.packageId, signal }),
     enabled: Boolean(subscription?.packageId),
   })
 
@@ -96,7 +96,7 @@ export default function CurrentPackagePage() {
         clearAuth()
         navigate('/login')
       } else {
-        toast.error(e?.response?.data?.message || 'Có lỗi xảy ra. Vui lòng thử lại.')
+        toast.error(e?.response?.data?.message || t('subscription.current.errorGeneric'))
       }
     } finally {
       setCancelling(false)
@@ -169,9 +169,9 @@ export default function CurrentPackagePage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Gói tập"
-        title="Gói tập hiện tại"
-        description="Xem chi tiết và quản lý gói tập hiện tại của bạn."
+        eyebrow={t('subscription.current.eyebrow')}
+        title={t('subscription.current.title')}
+        description={t('subscription.current.description')}
         actions={
           subscription?.status === 'active' ? (
             <Button variant="secondary" onClick={() => setPkgModalOpen(true)}>

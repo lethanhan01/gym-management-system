@@ -29,8 +29,8 @@ export default function ProgressListPage() {
     setError(null)
     try {
       const [studentData, progressData] = await Promise.all([
-        memberService.getById(id),
-        memberService.getProgress(id, { limit: 100 }),
+        memberService.getById({ memberId: id }),
+        memberService.getProgress({ memberId: id, limit: 100 }),
       ])
       setStudent(studentData)
       setProgress(progressData)

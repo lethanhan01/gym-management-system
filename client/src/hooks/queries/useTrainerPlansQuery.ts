@@ -6,7 +6,7 @@ import { queryKeys } from '@/lib/query-keys'
 export function useTrainerPlansQuery(): UseQueryResult<WorkoutPlan[], Error> {
   return useQuery({
     queryKey: queryKeys.workouts.plans(),
-    queryFn: () => workoutService.getPlans(),
+    queryFn: ({ signal }) => workoutService.getPlans({ signal }),
     staleTime: 1000 * 60 * 5,
   })
 }

@@ -4,6 +4,7 @@ import { Check, ChevronRight, Dumbbell, User, CreditCard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { todayInput } from '@/utils/date'
+import { formatVnd } from '@/utils/currency'
 import { memberService } from '@/services/member.service'
 import packageService from '@/services/package.service'
 import type { Package } from '@/types/package'
@@ -112,7 +113,7 @@ function Step1({
     }
     const phone = data.phone.replace(/[.\s()-]/g, '')
     if (!/^(?:0\d{9}|\+84\d{9})$/.test(phone)) {
-      setError('Số điện thoại không hợp lệ')
+      setError(t('members.register.invalidPhone'))
       return
     }
     const birth = new Date(`${data.dateOfBirth}T00:00:00`)
@@ -124,7 +125,7 @@ function Step1({
     )
       age--
     if (!data.dateOfBirth || Number.isNaN(birth.getTime()) || age < 14 || age > 120) {
-      setError('Ngày sinh phải tương ứng tuổi từ 14 đến 120')
+      setError(t('members.register.invalidAge'))
       return
     }
     setError(null)
@@ -141,7 +142,7 @@ function Step1({
             <Input
               value={data.fullName}
               onChange={(e) => set('fullName', e.target.value)}
-              placeholder="Nguyễn Văn A"
+              placeholder={t('members.register.fullNamePlaceholder')}
               required
             />
           </FormField>
@@ -242,10 +243,6 @@ function Step2({
       .finally(() => setLoading(false))
   }, [t])
 
-  function formatPrice(price: string) {
-    return Number(price).toLocaleString('vi-VN') + 'đ'
-  }
-
   return (
     <div className="space-y-4">
       {loading ? (
@@ -284,7 +281,7 @@ function Step2({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-fg-dim">{t('members.register.price')}</span>
-                    <span className="font-bold text-action-accent">{formatPrice(pkg.price)}</span>
+                    <span className="font-bold text-action-accent">{formatVnd(pkg.price)}</span>
                   </div>
                   {pkg.includesPt && (
                     <div className="mt-2">
@@ -348,10 +345,6 @@ function Step3({
     { value: 'ewallet', label: t('members.register.ewallet') },
   ]
 
-  function formatPrice(price: string) {
-    return Number(price).toLocaleString('vi-VN') + 'đ'
-  }
-
   const needsRef = data.paymentMethod !== 'cash'
 
   return (
@@ -375,7 +368,7 @@ function Step3({
         </div>
         <div className="flex items-center justify-between rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
           <span className="font-medium text-fg-secondary">{t('members.register.totalPayment')}</span>
-          <span className="text-lg font-bold text-action-accent">{formatPrice(pkg.price)}</span>
+          <span className="text-lg font-bold text-action-accent">{formatVnd(pkg.price)}</span>
         </div>
       </Card>
 

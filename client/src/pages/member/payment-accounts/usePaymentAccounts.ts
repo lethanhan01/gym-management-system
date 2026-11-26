@@ -15,7 +15,7 @@ export function usePaymentAccounts() {
     isError,
   } = useQuery({
     queryKey: queryKeys.payments.accounts(memberId),
-    queryFn: () => (memberId ? paymentAccountService.list(memberId) : Promise.resolve([])),
+    queryFn: ({ signal }) => (memberId ? paymentAccountService.list({ memberId, signal }) : Promise.resolve([])),
     enabled: Boolean(memberId),
   })
 

@@ -50,8 +50,8 @@ export default function ProgressPage() {
     setError(null)
     try {
       const [progressData, assignmentData] = await Promise.all([
-        memberProgressService.listProgress(String(memberId)),
-        workoutService.getAssignments(String(memberId), { status: 'active' }).catch(() => []),
+        memberProgressService.listProgress({ memberId: String(memberId) }),
+        workoutService.getAssignments({ memberId: String(memberId), status: 'active' }).catch(() => []),
       ])
       setData(progressData)
       const ptAssigned = assignmentData.find((a) => a.status === 'active' && Boolean(a.assignedByStaffId))

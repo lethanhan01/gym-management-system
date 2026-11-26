@@ -130,7 +130,7 @@ export function PaymentAccountForm({ onSave, isSaving }: PaymentAccountFormProps
         <FormField label={t('paymentAccounts.fieldDisplayName')}>
           <Input
             aria-label={t('paymentAccounts.fieldDisplayName')}
-            placeholder="VD: Thẻ chính, Ví cá nhân..."
+            placeholder={t('paymentAccounts.placeholderDisplayName')}
             value={label}
             onChange={(e) => setLabel(e.target.value)}
           />

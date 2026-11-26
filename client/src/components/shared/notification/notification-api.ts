@@ -10,7 +10,7 @@ export async function fetchUnreadCount(): Promise<number> {
 }
 
 export async function pollNewNotifications(afterId: string, limit = 20): Promise<NotificationItem[]> {
-  return notificationService.listNew(afterId, limit)
+  return notificationService.listNew({ afterId, limit })
 }
 
 export async function markNotificationAsRead(id: string): Promise<number> {

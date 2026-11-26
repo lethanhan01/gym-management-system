@@ -47,7 +47,10 @@ describe('useActivePackagesQuery', () => {
     })
 
     expect(result.current.data).toEqual(samplePackages)
-    expect(packageService.list).toHaveBeenCalledWith({ status: 'active' })
+    expect(packageService.list).toHaveBeenCalledWith({
+      status: 'active',
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles query error when packageService fails', async () => {

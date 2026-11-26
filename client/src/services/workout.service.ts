@@ -27,30 +27,45 @@ import type {
 
 const workoutService = {
   // Exercises
-  async getExercises(params?: {
+  async getExercises({
+    signal,
+    ...params
+  }: {
     bodyPartId?: number
     targetMuscleId?: number
     equipmentId?: number
     q?: string
     page?: number
     pageSize?: number
-  }): Promise<ExerciseCatalogPage> {
-    const res = await api.get<{ success: boolean } & ExerciseCatalogPage>('/exercises', { params })
+    signal?: AbortSignal
+  } = {}): Promise<ExerciseCatalogPage> {
+    const res = await api.get<{ success: boolean } & ExerciseCatalogPage>('/exercises', {
+      params,
+      signal,
+    })
     return { data: res.data.data, meta: res.data.meta }
   },
 
-  async getBodyParts(): Promise<ExerciseBodyPart[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseBodyPart[] }>('/exercises/body-parts')
+  async getBodyParts({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseBodyPart[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseBodyPart[] }>(
+      '/exercises/body-parts',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getEquipments(): Promise<ExerciseEquipment[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseEquipment[] }>('/exercises/equipments')
+  async getEquipments({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseEquipment[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseEquipment[] }>(
+      '/exercises/equipments',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getMuscles(): Promise<ExerciseMuscle[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseMuscle[] }>('/exercises/muscles')
+  async getMuscles({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseMuscle[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseMuscle[] }>('/exercises/muscles', {
+      signal,
+    })
     return res.data.data
   },
 
@@ -68,9 +83,16 @@ const workoutService = {
     await api.delete(`/exercises/${id}`)
   },
 
-  async getPlanAssignments(planId: string): Promise<PlanAssignment[]> {
+  async getPlanAssignments({
+    planId,
+    signal,
+  }: {
+    planId: string
+    signal?: AbortSignal
+  }): Promise<PlanAssignment[]> {
     const res = await api.get<{ success: boolean; data: PlanAssignment[] }>(
-      `/workout-plans/${planId}/assignments`
+      `/workout-plans/${planId}/assignments`,
+      { signal }
     )
     return res.data.data
   },
@@ -80,18 +102,25 @@ const workoutService = {
   },
 
   // Workout Plans
-  async getPlans(): Promise<WorkoutPlan[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans')
+  async getPlans({ signal }: { signal?: AbortSignal } = {}): Promise<WorkoutPlan[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans', {
+      signal,
+    })
     return res.data.data
   },
 
-  async getSuggestedPlans(): Promise<WorkoutPlan[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans/suggested')
+  async getSuggestedPlans({ signal }: { signal?: AbortSignal } = {}): Promise<WorkoutPlan[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>(
+      '/workout-plans/suggested',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getPlan(id: string): Promise<WorkoutPlan> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan }>(`/workout-plans/${id}`)
+  async getPlan({ id, signal }: { id: string; signal?: AbortSignal }): Promise<WorkoutPlan> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan }>(`/workout-plans/${id}`, {
+      signal,
+    })
     return res.data.data
   },
 
@@ -173,26 +202,39 @@ const workoutService = {
     return res.data.data
   },
 
-  async getAssignments(
-    memberId: string,
-    params?: { status?: WorkoutAssignmentStatus; limit?: number }
-  ): Promise<WorkoutAssignmentSummary[]> {
+  async getAssignments({
+    memberId,
+    signal,
+    ...params
+  }: {
+    memberId: string
+    status?: WorkoutAssignmentStatus
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<WorkoutAssignmentSummary[]> {
     const res = await api.get<{ success: boolean; data: WorkoutAssignmentSummary[] }>(
       `/workout-plans/members/${memberId}/assignments`,
-      { params }
+      { params: Object.keys(params).length > 0 ? params : undefined, signal }
     )
     return res.data.data
   },
 
   // Workout Logs
-  async getLogs(params?: {
+  async getLogs({
+    signal,
+    ...params
+  }: {
     assignmentId?: string
     planDayId?: string
     limit?: number
     page?: number
     pageSize?: number
-  }): Promise<WorkoutLog[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutLog[] }>('/workout-logs', { params })
+    signal?: AbortSignal
+  } = {}): Promise<WorkoutLog[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutLog[] }>('/workout-logs', {
+      params,
+      signal,
+    })
     return res.data.data
   },
 

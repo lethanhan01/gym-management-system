@@ -25,7 +25,7 @@ export function useMyPlan() {
     setError(null)
     try {
       const [all, ownPlans] = await Promise.all([
-        workoutService.getAssignments(memberId),
+        workoutService.getAssignments({ memberId }),
         workoutService.getPlans(),
       ])
       setAssignments(all)
@@ -35,7 +35,7 @@ export function useMyPlan() {
       const pairs = await Promise.all(
         active.map(async (a) => {
           try {
-            const plan = await workoutService.getPlan(a.planId)
+            const plan = await workoutService.getPlan({ id: a.planId })
             return [a.planId, plan] as const
           } catch {
             return null

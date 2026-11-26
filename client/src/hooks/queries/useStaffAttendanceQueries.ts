@@ -21,8 +21,8 @@ export function useStaffAttendanceToday() {
 
   return useQuery({
     queryKey: queryKeys.attendance.list({ today, staffOwn: true }),
-    queryFn: async () => {
-      const res = await staffAttendanceService.getMyAttendance({ from, to, pageSize: 50 })
+    queryFn: async ({ signal }) => {
+      const res = await staffAttendanceService.getMyAttendance({ from, to, pageSize: 50, signal })
       return res.data
     },
     select: (logs: StaffAttendanceLog[]): StaffAttendanceTodayResult => {

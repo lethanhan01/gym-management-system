@@ -39,7 +39,7 @@ export default function OwnerSchedulePage() {
     setLoading(true)
     setError(null)
     staffService
-      .getAllSchedules(monthStart, monthEnd)
+      .getAllSchedules({ from: monthStart, to: monthEnd })
       .then(setSchedules)
       .catch((err) => setError(getApiError(err, t('staffManagement.schedule.loadFailed'))))
       .finally(() => setLoading(false))

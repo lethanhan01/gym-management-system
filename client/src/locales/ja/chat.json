@@ -30,6 +30,8 @@
   "uploadError": "画像のアップロードに失敗しました。もう一度お試しください。",
   "imageAttachment": "[画像]",
   "viewImage": "画像を表示",
+  "imageDetail": "画像の詳細",
+  "openInNewTab": "新しいタブで開く",
   "typing": "{{name}} が入力中...",
   "someoneTyping": "が入力中...",
   "status": {

@@ -54,10 +54,10 @@ export default function StudentDetailPage() {
     try {
       const [studentData, sessionResult, progressData, assignmentData, planData] =
         await Promise.all([
-          memberService.getById(id),
+          memberService.getById({ memberId: id }),
 trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_time:desc' }),
-          memberService.getProgress(id, { limit: 100 }),
-          workoutService.getAssignments(id, { limit: 20 }),
+          memberService.getProgress({ memberId: id, limit: 100 }),
+          workoutService.getAssignments({ memberId: id, limit: 20 }),
           workoutService.getPlans(),
         ])
       setStudent(studentData)
@@ -66,7 +66,7 @@ trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_t
       setAssignments(assignmentData)
       setPlans(planData.filter((plan) => plan.status === 'active'))
       const firstActive = assignmentData.find((item) => item.status === 'active')
-      setActivePlan(firstActive ? await workoutService.getPlan(firstActive.planId) : null)
+      setActivePlan(firstActive ? await workoutService.getPlan({ id: firstActive.planId }) : null)
     } catch (err) {
       setError(getApiError(err, t('students.detail.error.loadFailed')))
     } finally {
