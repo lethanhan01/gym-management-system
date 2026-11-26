@@ -71,10 +71,7 @@ export default function CreateSessionPage() {
         title={editing ? t('sessions.create.titleEdit') : t('sessions.create.title')}
         description={t('sessions.create.description')}
         actions={
-          <ButtonLink
-            variant="outline"
-            to={id ? `/trainer/sessions/${id}` : '/trainer/sessions'}
-          >
+          <ButtonLink variant="outline" to={id ? `/trainer/sessions/${id}` : '/trainer/sessions'}>
             <ArrowLeft size={16} /> {t('sessions.create.back')}
           </ButtonLink>
         }
@@ -103,11 +100,7 @@ export default function CreateSessionPage() {
         <Form noValidate onSubmit={handleSubmit}>
           <CardContent noPaddingTop className="p-6 space-y-6">
             {/* 1. Member Selection */}
-            <FormField
-              label={t('sessions.create.fieldStudent')}
-              required
-              fullWidth
-            >
+            <FormField label={t('sessions.create.fieldStudent')} required fullWidth>
               <StudentCombobox
                 students={students}
                 value={memberId}
@@ -135,10 +128,7 @@ export default function CreateSessionPage() {
             />
 
             {/* 3. Room Selection */}
-            <FormField
-              label={t('sessions.create.fieldRoom')}
-              required
-            >
+            <FormField label={t('sessions.create.fieldRoom')} required>
               <Select
                 aria-label={t('sessions.create.fieldRoom')}
                 value={roomId}
@@ -181,9 +171,9 @@ export default function CreateSessionPage() {
               description={
                 computedEndTime ? (
                   <span className="font-medium text-fg-primary">
-                    {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''}{' '}
-                    &rarr; {formatDisplayDateTime(computedEndTime)}{' '}
-                    ({effectiveDuration} {t('sessions.create.minutesUnit')})
+                    {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''} &rarr;{' '}
+                    {formatDisplayDateTime(computedEndTime)} ({effectiveDuration}{' '}
+                    {t('sessions.create.minutesUnit')})
                   </span>
                 ) : (
                   t('sessions.create.endUnknown')

@@ -99,8 +99,11 @@
   "src/layouts/DashboardLayout.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
   },
-  "src/pages/auth/_authui.tsx": {
-    "NO_NONSEMANTIC_TAGS": 14
+  "src/pages/auth/AuthFormPrimitives.tsx": {
+    "NO_NONSEMANTIC_TAGS": 6
+  },
+  "src/pages/auth/AuthShell.tsx": {
+    "NO_NONSEMANTIC_TAGS": 8
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
@@ -121,13 +124,34 @@
     "NO_NONSEMANTIC_TAGS": 30
   },
   "src/pages/home/HomePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 78
+    "NO_NONSEMANTIC_TAGS": 1
   },
   "src/pages/home/PackagesPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 14
   },
   "src/pages/home/ProgramsPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
+  },
+  "src/pages/home/sections/CtaBanner.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/home/sections/FeatureBar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/home/sections/FooterSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 13
+  },
+  "src/pages/home/sections/HeroSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 15
+  },
+  "src/pages/home/sections/PricingPreviewSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 13
+  },
+  "src/pages/home/sections/ProgramsPreviewSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 15
+  },
+  "src/pages/home/sections/TrainersPreviewSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 13
   },
   "src/pages/home/TrainersPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
@@ -390,8 +414,8 @@
   "src/pages/trainer/exercises/ExerciseFormModal.tsx": {
     "NO_NONSEMANTIC_TAGS": 8
   },
-  "src/pages/trainer/exercises/ExercisesPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 9
+  "src/pages/trainer/exercises/ExerciseGrid.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
   },
   "src/pages/trainer/plans/builder/DayModal.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
@@ -417,8 +441,14 @@
   "src/pages/trainer/plans/WorkoutPlansPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 2
   },
+  "src/pages/trainer/profile/TrainerAvatarSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
+  },
+  "src/pages/trainer/profile/TrainerBasicInfoFields.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
   "src/pages/trainer/profile/TrainerMainCard.tsx": {
-    "NO_NONSEMANTIC_TAGS": 32
+    "NO_NONSEMANTIC_TAGS": 7
   },
   "src/pages/trainer/profile/TrainerPasswordCard.tsx": {
     "NO_NONSEMANTIC_TAGS": 4
@@ -426,11 +456,17 @@
   "src/pages/trainer/profile/TrainerPreviewCard.tsx": {
     "NO_NONSEMANTIC_TAGS": 14
   },
+  "src/pages/trainer/profile/TrainerProfessionalFields.tsx": {
+    "NO_NONSEMANTIC_TAGS": 17
+  },
   "src/pages/trainer/ProfilePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/trainer/sessions/CalendarPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 24
+  "src/pages/trainer/sessions/CalendarGridView.tsx": {
+    "NO_NONSEMANTIC_TAGS": 8
+  },
+  "src/pages/trainer/sessions/CalendarToolbar.tsx": {
+    "NO_NONSEMANTIC_TAGS": 5
   },
   "src/pages/trainer/sessions/create/CreateSessionPlanSection.tsx": {
     "NO_NONSEMANTIC_TAGS": 9
@@ -441,14 +477,23 @@
   "src/pages/trainer/sessions/CreateSessionPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
+  "src/pages/trainer/sessions/SessionListSection.tsx": {
+    "NO_NONSEMANTIC_TAGS": 9
+  },
   "src/pages/trainer/students/AddProgressPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
   },
+  "src/pages/trainer/students/detail/StudentOverviewTab.tsx": {
+    "NO_NONSEMANTIC_TAGS": 11
+  },
+  "src/pages/trainer/students/detail/StudentSessionsTab.tsx": {
+    "NO_NONSEMANTIC_TAGS": 4
+  },
+  "src/pages/trainer/students/detail/StudentWorkoutTab.tsx": {
+    "NO_NONSEMANTIC_TAGS": 20
+  },
   "src/pages/trainer/students/ProgressListPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
-  },
-  "src/pages/trainer/students/StudentDetailPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 41
   },
   "src/pages/trainer/students/StudentsListPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 15

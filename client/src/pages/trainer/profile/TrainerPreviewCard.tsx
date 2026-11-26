@@ -31,18 +31,14 @@ export function TrainerPreviewCard({
       <div className="flex items-center justify-between gap-2 border-b border-line-subtle pb-3">
         <div className="flex items-center gap-2">
           <Eye size={18} className="text-action-accent" />
-          <h3 className="font-semibold text-fg-primary text-sm">
-            {t('profile.preview.title')}
-          </h3>
+          <h3 className="font-semibold text-fg-primary text-sm">{t('profile.preview.title')}</h3>
         </div>
         <Badge tone="success" size="xs">
           {t('profile.preview.badge')}
         </Badge>
       </div>
 
-      <p className="text-xs text-fg-muted">
-        {t('profile.preview.description')}
-      </p>
+      <p className="text-xs text-fg-muted">{t('profile.preview.description')}</p>
 
       {/* Preview Card Body (phỏng theo thẻ chọn PT của học viên) */}
       <div className="p-5 rounded-2xl bg-surface-sunken border border-line-subtle shadow-lg flex flex-col items-center text-center gap-3 relative overflow-hidden">
