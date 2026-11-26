@@ -1,27 +1,24 @@
-import { FormEvent, useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { KeyRound, LogOut, Save, UserRound } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { authService } from '@/services/auth.service'
 import { staffService } from '@/services/staff.service'
 import type { StaffProfile } from '@/types/staff'
 import { useAuthStore } from '@/stores/authStore'
-import { Button, SubmitButton } from '@/components/ui/actions'
-import { Form, FormField, Input } from '@/components/ui/forms'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { toast } from '@/lib/toast'
-import { ProfileInfoRow } from '@/components/profile/ProfileInfoRow'
-import { ProfilePasswordField } from '@/components/profile/ProfilePasswordField'
 import { ProfileAppearanceCard } from '@/components/profile/ProfileAppearanceCard'
+import { StaffProfileInfoCard } from './profile/StaffProfileInfoCard'
+import { StaffPasswordCard } from './profile/StaffPasswordCard'
 
 export default function StaffProfilePage() {
   const { t } = useTranslation('staff')
   const navigate = useNavigate()
-  const user = useAuthStore(state => state.user)
-  const clearAuth = useAuthStore(state => state.clearAuth)
-  const setAuth = useAuthStore(state => state.setAuth)
-  const token = useAuthStore(state => state.token)
+  const user = useAuthStore((state) => state.user)
+  const clearAuth = useAuthStore((state) => state.clearAuth)
+  const setAuth = useAuthStore((state) => state.setAuth)
+  const token = useAuthStore((state) => state.token)
   const [profile, setProfile] = useState<StaffProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -119,133 +116,35 @@ export default function StaffProfilePage() {
   } else {
     profileContent = (
       <div className="grid gap-5 xl:grid-cols-2">
-        <section className="rogym-card rogym-card--compact p-6 flex flex-col">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <UserRound size={22} />
-            </div>
-            <h2 className="rogym-eyebrow">{t('profile.personalInfo')}</h2>
-          </div>
-
-          {isEditing ? (
-            <div className="border-b border-line-subtle py-3">
-              <FormField label={t('profile.fullName')} htmlFor="staff-profile-full-name" error={nameError} fullWidth>
-                <Input
-                  id="staff-profile-full-name"
-                  type="text"
-                  value={editFullName}
-                  onChange={(e) => setEditFullName(e.target.value)}
-                  required
-                />
-              </FormField>
-            </div>
-          ) : (
-            <ProfileInfoRow label={t('profile.fullName')} value={profile?.fullName ?? user?.fullName ?? '--'} />
-          )}
-
-          <ProfileInfoRow label={t('profile.staffCode')} value={profile?.staffCode ?? '--'} />
-          <ProfileInfoRow label={t('profile.email')} value={profile?.email ?? user?.email ?? '--'} />
-
-          {isEditing ? (
-            <div className="border-b border-line-subtle py-3">
-              <FormField label={t('profile.phone')} htmlFor="staff-profile-phone" fullWidth>
-                <Input
-                  id="staff-profile-phone"
-                  type="tel"
-                  value={editPhone}
-                  onChange={(e) => setEditPhone(e.target.value)}
-                  placeholder="0901234567"
-                />
-              </FormField>
-            </div>
-          ) : (
-            <ProfileInfoRow label={t('profile.phone')} value={profile?.phone ?? t('profile.phoneNotSet')} />
-          )}
-
-          <ProfileInfoRow label={t('profile.position')} value={profile?.position ?? 'staff'} />
-
-          <div className="mt-auto pt-6 flex gap-3">
-            {isEditing ? (
-              <>
-                <Button
-                  type="button"
-                  variant="outline-white"
-                  className="flex-1"
-                  onClick={cancelEdit}
-                  disabled={profileSaving}
-                >
-                  {t('profile.cancel')}
-                </Button>
-                <Button
-                  type="button"
-                  variant="primary"
-                  className="flex-1"
-                  onClick={handleSaveProfile}
-                  disabled={profileSaving}
-                  loading={profileSaving}
-                  leftIcon={<Save size={16} />}
-                >
-                  {t('profile.save')}
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  type="button"
-                  variant="outline-white"
-                  className="flex-1"
-                  onClick={startEdit}
-                >
-                  {t('profile.edit')}
-                </Button>
-                <Button
-                  type="button"
-                  variant="danger"
-                  className="flex-1"
-                  onClick={logout}
-                  leftIcon={<LogOut size={16} />}
-                >
-                  {t('profile.logout')}
-                </Button>
-              </>
-            )}
-          </div>
-        </section>
+        <StaffProfileInfoCard
+          profile={profile}
+          fallbackFullName={user?.fullName}
+          fallbackEmail={user?.email}
+          isEditing={isEditing}
+          editFullName={editFullName}
+          editPhone={editPhone}
+          nameError={nameError}
+          profileSaving={profileSaving}
+          onChangeFullName={setEditFullName}
+          onChangePhone={setEditPhone}
+          onStartEdit={startEdit}
+          onCancelEdit={cancelEdit}
+          onSave={handleSaveProfile}
+          onLogout={logout}
+        />
 
         <div className="flex flex-col gap-5">
           <ProfileAppearanceCard />
-          <section className="rogym-card rogym-card--compact p-6 flex flex-col">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <KeyRound size={22} />
-              </div>
-              <h2 className="rogym-eyebrow">{t('profile.changePassword')}</h2>
-            </div>
-            <Form className="flex flex-col flex-1" noValidate onSubmit={changePassword}>
-              <div className="space-y-4">
-                <ProfilePasswordField
-                  label={t('profile.currentPassword')}
-                  value={currentPassword}
-                  onChange={setCurrentPassword}
-                />
-                <ProfilePasswordField
-                  label={t('profile.newPassword')}
-                  value={newPassword}
-                  onChange={setNewPassword}
-                />
-                <ProfilePasswordField
-                  label={t('profile.confirmPassword')}
-                  value={confirmPassword}
-                  onChange={setConfirmPassword}
-                />
-              </div>
-              <div className="mt-auto pt-4">
-                <SubmitButton loading={saving}>
-                  <KeyRound size={16} /> {t('profile.updatePassword')}
-                </SubmitButton>
-              </div>
-            </Form>
-          </section>
+          <StaffPasswordCard
+            currentPassword={currentPassword}
+            newPassword={newPassword}
+            confirmPassword={confirmPassword}
+            saving={saving}
+            onChangeCurrentPassword={setCurrentPassword}
+            onChangeNewPassword={setNewPassword}
+            onChangeConfirmPassword={setConfirmPassword}
+            onSubmit={changePassword}
+          />
         </div>
       </div>
     )

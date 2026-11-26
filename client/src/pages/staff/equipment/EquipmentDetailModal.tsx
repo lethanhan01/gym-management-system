@@ -1,0 +1,150 @@
+import { AlertTriangle } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { formatDate } from '@/utils/date'
+import type { Equipment, MaintenanceLog } from '@/types/facility'
+import { Button } from '@/components/ui/actions'
+import { StatusBadge } from '@/components/ui/data-display'
+import { Modal } from '@/components/ui/overlay'
+
+function InfoPair({ label, value }: Readonly<{ label: string; value: string }>) {
+  return (
+    <div className="rounded-xl border border-line-subtle bg-surface-sunken p-3">
+      <div className="text-xs text-fg-dim">{label}</div>
+      <div className="mt-1 text-sm font-medium text-fg-primary">{value}</div>
+    </div>
+  )
+}
+
+interface EquipmentDetailModalProps {
+  selected: Equipment | null
+  logs: MaintenanceLog[]
+  logsLoading: boolean
+  updatingLogId: string | null
+  updatingStatus: boolean
+  equipmentStatusLabel: (status: string) => string
+  onClose: () => void
+  onOpenReport: () => void
+  onStartRepair: () => void
+  onFinishRepair: () => void
+  onRetireFromRepairing: () => void
+}
+
+export function EquipmentDetailModal({
+  selected,
+  logs,
+  logsLoading,
+  updatingLogId,
+  updatingStatus,
+  equipmentStatusLabel,
+  onClose,
+  onOpenReport,
+  onStartRepair,
+  onFinishRepair,
+  onRetireFromRepairing,
+}: Readonly<EquipmentDetailModalProps>) {
+  const { t } = useTranslation('staff')
+
+  return (
+    <Modal
+      open={!!selected}
+      title={selected?.name ?? t('equipment.detailTitle')}
+      onClose={onClose}
+      footer={
+        selected ? (
+          <>
+            <Button variant="outline-white" onClick={onClose}>
+              {t('equipment.close')}
+            </Button>
+
+            {selected.status === 'active' && (
+              <Button variant="danger" onClick={onOpenReport}>
+                <AlertTriangle size={15} /> {t('equipment.reportIncident')}
+              </Button>
+            )}
+
+            {selected.status === 'broken' && (
+              <Button
+                variant="outline-white"
+                disabled={!!updatingLogId || logsLoading}
+                onClick={onStartRepair}
+              >
+                {updatingLogId ? t('equipment.processing') : t('equipment.startRepair')}
+              </Button>
+            )}
+
+            {selected.status === 'repairing' && (
+              <>
+                <Button
+                  variant="outline-white"
+                  disabled={updatingStatus || logsLoading}
+                  onClick={onRetireFromRepairing}
+                >
+                  {updatingStatus ? t('equipment.processing') : t('equipment.retire')}
+                </Button>
+                <Button
+                  variant="primary"
+                  disabled={!!updatingLogId || logsLoading}
+                  onClick={onFinishRepair}
+                >
+                  {updatingLogId ? t('equipment.processing') : t('equipment.finishRepair')}
+                </Button>
+              </>
+            )}
+          </>
+        ) : null
+      }
+    >
+      {selected && (
+        <div className="space-y-5">
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <InfoPair label={t('equipment.deviceCode')} value={selected.equipmentCode} />
+            <InfoPair
+              label={t('equipment.room')}
+              value={selected.roomName ?? t('equipment.notAssigned')}
+            />
+            <InfoPair label={t('equipment.importDate')} value={formatDate(selected.importDate)} />
+            <InfoPair
+              label={t('equipment.warrantyUntil')}
+              value={formatDate(selected.warrantyUntil)}
+            />
+            <div className="col-span-2 flex items-center justify-between rounded-xl border border-line-subtle bg-surface-sunken p-3">
+              <span className="text-fg-dim">{t('equipment.colStatus')}</span>
+              <StatusBadge status={selected.status} label={equipmentStatusLabel(selected.status)} />
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-bold text-fg-primary">
+              {t('equipment.maintenanceHistory')}
+            </h3>
+            {logsLoading ? (
+              <div className="h-16 animate-pulse rounded-xl bg-surface-sunken" />
+            ) : logs.length === 0 ? (
+              <p className="text-sm text-fg-dim">{t('equipment.noMaintenance')}</p>
+            ) : (
+              <div className="space-y-2">
+                {logs.map((log) => (
+                  <div
+                    key={log.maintenanceId}
+                    className="rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="font-medium text-fg-primary">{log.description}</div>
+                      <StatusBadge status={log.status} />
+                    </div>
+                    <div className="mt-1 text-xs text-fg-dim">
+                      {formatDate(log.reportedAt)} ·{' '}
+                      {log.reportedByStaff?.fullName ?? t('equipment.unknownStaff')}
+                      {log.resolvedAt &&
+                        ` · ${t('equipment.resolvedAt', { date: formatDate(log.resolvedAt) })}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </Modal>
+  )
+}

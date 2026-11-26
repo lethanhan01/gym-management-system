@@ -41,30 +41,6 @@
   "src/pages/owner/users/UsersOverviewPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
-  "src/pages/staff/attendance/AttendancePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/check-in/CheckInPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/DashboardPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/equipment/EquipmentPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/feedback/FeedbackPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/members/MemberRegisterPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/ProfilePage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
-  "src/pages/staff/renewal/RenewalPage.tsx": {
-    "FILE_SIZE_LIMIT": 1
-  },
   "src/pages/trainer/exercises/ExercisesPage.tsx": {
     "FILE_SIZE_LIMIT": 1
   },
