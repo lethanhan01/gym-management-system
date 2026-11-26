@@ -144,7 +144,7 @@ export const TableEmpty = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTML
         <td
           ref={ref}
           colSpan={colSpan}
-          className={cn('p-8 text-center text-sm text-fg-dim', className)}
+          className={cn('p-4 sm:p-8 text-center text-sm text-fg-dim', className)}
           {...props}
         >
           {children}

@@ -1,5 +1,4 @@
 import { memo } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Calendar,
@@ -9,7 +8,7 @@ import {
 } from 'lucide-react'
 import type { TrainingSession } from '@/types/training-session'
 import type { Feedback } from '@/types/feedback'
-import { Button } from '@/components/ui/actions'
+import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
 import { Alert, Skeleton } from '@/components/ui/feedback'
 import { HStack, VStack } from '@/components/ui/layout'
@@ -31,7 +30,6 @@ export const SessionsWidget = memo(function SessionsWidget({
   error: boolean
 }) {
   const { t, i18n } = useTranslation('member')
-  const navigate = useNavigate()
 
   if (loading) return <Skeleton height={120} rounded="2xl" />
   if (error) {
@@ -50,13 +48,13 @@ export const SessionsWidget = memo(function SessionsWidget({
         <Text size="md" weight="bold" className="text-fg-primary">
           {t('dashboard.sessions.widgetTitle')}
         </Text>
-        <Button
+        <ButtonLink
           variant="text-accent"
           className="text-xs"
-          onClick={() => navigate('/member/workout/sessions')}
+          to="/member/workout/sessions"
         >
           {t('dashboard.viewAll')}
-        </Button>
+        </ButtonLink>
       </HStack>
       {sessions.length === 0 ? (
         <VStack align="center" gap={2} className="py-6">
@@ -66,13 +64,12 @@ export const SessionsWidget = memo(function SessionsWidget({
       ) : (
         <VStack gap={2}>
           {sessions.map((s) => (
-            <Button
+            <ButtonLink
               variant="plain"
               size="compact"
-              type="button"
               key={s.sessionId}
               className="w-full text-left flex items-center justify-between py-2.5 px-3 rounded-xl bg-bg-surface/50 hover:bg-bg-elevated transition-colors border border-border-subtle/50"
-              onClick={() => navigate(`/member/workout/sessions?sessionId=${s.sessionId}`)}
+              to={`/member/workout/sessions?sessionId=${s.sessionId}`}
             >
               <HStack align="center" gap={3}>
                 <Calendar size={14} className="text-action-accent shrink-0" />
@@ -93,7 +90,7 @@ export const SessionsWidget = memo(function SessionsWidget({
                 label={t('dashboard.sessionStatusLabel.' + s.status, s.status)}
                 tone={SESSION_STATUS_TONE[s.status]}
               />
-            </Button>
+            </ButtonLink>
           ))}
         </VStack>
       )}
@@ -111,7 +108,6 @@ export const WorkoutWidget = memo(function WorkoutWidget({
   error: boolean
 }) {
   const { t } = useTranslation('member')
-  const navigate = useNavigate()
 
   if (loading) return <Skeleton height={100} rounded="2xl" />
   if (error) {
@@ -130,13 +126,13 @@ export const WorkoutWidget = memo(function WorkoutWidget({
         <Text size="md" weight="bold" className="text-fg-primary">
           {t('dashboard.workoutPlan.widgetTitle')}
         </Text>
-        <Button
+        <ButtonLink
           variant="text-accent"
           className="text-xs"
-          onClick={() => navigate('/member/workout/plan')}
+          to="/member/workout/plan"
         >
           {t('dashboard.viewDetail')}
-        </Button>
+        </ButtonLink>
       </HStack>
       {plan ? (
         <VStack gap={1}>
@@ -163,7 +159,6 @@ export const FeedbackWidget = memo(function FeedbackWidget({
   error: boolean
 }) {
   const { t } = useTranslation('member')
-  const navigate = useNavigate()
 
   if (loading) return <Skeleton height={100} rounded="2xl" />
   if (error) {
@@ -182,13 +177,13 @@ export const FeedbackWidget = memo(function FeedbackWidget({
         <Text size="md" weight="bold" className="text-fg-primary">
           {t('dashboard.feedbackWidget.widgetTitle')}
         </Text>
-        <Button
+        <ButtonLink
           variant="text-accent"
           className="text-xs"
-          onClick={() => navigate('/member/feedback')}
+          to="/member/feedback"
         >
           {t('dashboard.viewAll')}
-        </Button>
+        </ButtonLink>
       </HStack>
       {feedbacks.length === 0 ? (
         <HStack align="center" gap={2} className="py-2">

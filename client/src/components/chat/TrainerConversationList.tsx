@@ -98,7 +98,7 @@ export function TrainerConversationList({
                 )}
               </div>
               <div className="flex items-center justify-between gap-2 mt-0.5">
-                <p className="text-xs text-fg-secondary truncate max-w-[200px]">
+                <p className="text-xs text-fg-secondary truncate max-w-48">
                   {conv.lastMessageContent || t('noMessagesYet', 'Chưa có tin nhắn')}
                 </p>
                 {conv.unreadCount > 0 && (

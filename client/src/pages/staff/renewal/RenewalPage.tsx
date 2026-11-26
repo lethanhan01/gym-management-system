@@ -52,7 +52,7 @@ function StepIndicator({ step, mode }: Readonly<{ step: WizardStep; mode: Wizard
         if (done) {
           circleClass = 'bg-action-primary text-action-primary-fg'
         } else if (active) {
-          circleClass = 'border-2 border-action-primary text-action-primary'
+          circleClass = 'ring-2 ring-action-primary text-action-primary'
         }
 
         let labelClass = 'text-fg-dim'

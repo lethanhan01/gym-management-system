@@ -19,21 +19,22 @@ export function LazyEmojiPicker({ onEmojiClick }: Readonly<LazyEmojiPickerProps>
       fallback={
         <output
           aria-label="Loading emoji picker"
-          className="flex h-[340px] w-[280px] sm:w-[320px] items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl"
+          className="flex h-84 w-72 sm:w-80 items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl"
         >
           <Loader2 className="h-6 w-6 animate-spin text-[var(--rogym-teal)]" />
         </output>
       }
     >
-      <EmojiPicker
-        theme={'dark' as unknown as Theme}
-        onEmojiClick={onEmojiClick}
-        lazyLoadEmojis
-        previewConfig={{ showPreview: false }}
-        height={340}
-        width="100%"
-        style={{ maxWidth: '320px', width: '280px' }}
-      />
+      <div className="w-72 max-w-80">
+        <EmojiPicker
+          theme={'dark' as unknown as Theme}
+          onEmojiClick={onEmojiClick}
+          lazyLoadEmojis
+          previewConfig={{ showPreview: false }}
+          height={340}
+          width="100%"
+        />
+      </div>
     </Suspense>
   )
 }

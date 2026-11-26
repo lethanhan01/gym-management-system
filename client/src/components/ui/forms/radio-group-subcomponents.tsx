@@ -131,7 +131,7 @@ export const RadioItem = React.forwardRef<HTMLInputElement, RadioItemProps>(
       <label
         htmlFor={effectiveId}
         className={cn(
-          'group inline-flex min-h-[44px] items-start gap-3 select-none py-1 touch-manipulation',
+          'group inline-flex min-h-11 items-start gap-3 select-none py-1 touch-manipulation',
           isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
           className
         )}

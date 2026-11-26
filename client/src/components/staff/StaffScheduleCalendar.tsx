@@ -184,7 +184,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
             <div key={`cal-row-${targetYear}-${targetMonth}-${rowIndex}`} className="grid grid-cols-7 gap-1">
               {row.map((day, columnIndex) => {
                 if (day === null) {
-                  return <div key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-[52px] rounded-xl" />
+                  return <div key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-13 rounded-xl" />
                 }
 
                 const date = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(
@@ -201,7 +201,7 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                     variant="plain"
                     onClick={() => onSelectedDateChange(selected ? null : date)}
                     className={cn(
-                      'flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-sm transition-colors',
+                      'flex h-13 flex-col items-center justify-center gap-0.5 rounded-xl text-sm transition-colors',
                       getDateCellTheme(selected, todayCell)
                     )}
                   >

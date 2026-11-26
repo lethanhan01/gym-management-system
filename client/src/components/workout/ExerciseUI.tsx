@@ -64,7 +64,7 @@ export const ExerciseCard = memo(function ExerciseCard({
             : '1/1'
         }
         objectFit="contain"
-        className={activeMediaSrc ? 'bg-white' : undefined}
+        className={activeMediaSrc ? 'bg-surface-card' : undefined}
       >
         {!activeMediaSrc ? (
           <Box className="flex h-full items-center justify-center text-fg-subtle">

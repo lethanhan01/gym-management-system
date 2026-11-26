@@ -33,7 +33,7 @@ export function CheckInViewfinder({
 }: Readonly<CheckInViewfinderProps>) {
   return (
     <Card as="article" variant="compact" padding="none" className="overflow-hidden">
-      <Box className="relative aspect-[4/3] min-h-[280px] overflow-hidden bg-surface-base">
+      <Box className="relative aspect-[4/3] min-h-70 overflow-hidden bg-surface-base">
         <video
           ref={setVideoRef}
           className="absolute inset-0 h-full w-full object-cover"
@@ -42,7 +42,7 @@ export function CheckInViewfinder({
           aria-label={cameraLabel}
         />
         <Box className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <Box className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] border-2 border-accent shadow-[0_0_0_9999px_var(--primitive-black-overlay)]" />
+          <Box className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] ring-2 ring-action-accent shadow-[0_0_0_9999px_var(--primitive-black-overlay)]" />
         </Box>
         <Text
           size="xs"

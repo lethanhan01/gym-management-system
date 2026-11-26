@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import subscriptionService from '@/services/subscription.service'
 import type { Subscription } from '@/types/subscription'
 import paymentService from '@/services/payment.service'
 import type { Payment } from '@/types/payment'
 import { useAuthStore } from '@/stores/authStore'
-import { Button } from '@/components/ui/actions'
+import { ButtonLink } from '@/components/ui/actions'
 import { Box, Page, PageHeader } from '@/components/ui/layout'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/navigation'
 import { PackageHistorySubList } from './package-history/PackageHistorySubList'
@@ -16,7 +15,6 @@ const PAGE_SIZE = 5
 
 export default function PackageHistoryPage() {
   const { t } = useTranslation('member')
-  const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const memberId = user?.memberId ? String(user.memberId) : ''
 
@@ -83,13 +81,13 @@ export default function PackageHistoryPage() {
         title={t('subscription.history.title')}
         description={t('subscription.history.description')}
         actions={
-          <Button
+          <ButtonLink
             variant="outline-white"
             size="sm"
-            onClick={() => navigate('/member/subscription/current')}
+            to="/member/subscription/current"
           >
             {t('subscription.history.backToCurrent')}
-          </Button>
+          </ButtonLink>
         }
       />
 

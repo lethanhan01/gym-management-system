@@ -8,9 +8,11 @@ export function Spinner({ size = 24, className }: Readonly<SpinnerProps>) {
     <span
       aria-hidden="true"
       className={cn(
+        // rogym-convention-exempt: NO_DECORATIVE_BORDER_OVERLOAD [until: 2026-12-31] [Spinner ring border]
         'inline-block shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent',
         className
       )}
+      // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic spinner runtime geometry]
       style={{ width: size, height: size }}
     />
   )
@@ -30,6 +32,7 @@ export function PageLoader({
         'flex w-full items-center justify-center text-action-primary',
         className
       )}
+      // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic spinner runtime geometry]
       style={{ minHeight }}
     >
       <Spinner size={size} />

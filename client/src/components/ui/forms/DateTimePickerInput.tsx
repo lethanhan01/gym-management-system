@@ -125,7 +125,7 @@ export function DateTimePickerInput({
           disabled={disabled}
           aria-label={ariaLabel}
           className={cn(
-            'flex items-center justify-between gap-2 text-left min-h-[44px] w-full font-normal',
+            'flex items-center justify-between gap-2 text-left min-h-11 w-full font-normal',
             !displayValue && 'text-fg-disabled',
             error && 'border-status-danger-border focus:border-status-danger-fg focus:ring-1 focus:ring-status-danger-border',
             className
@@ -187,7 +187,7 @@ export function DateTimePickerInput({
                 aria-label={t('common:time.hour', 'Giờ (HH)')}
                 value={selectedHour ?? ''}
                 onChange={(e) => handleHourSelect(Number(e.target.value))}
-                className="w-16 text-center font-mono min-h-[44px]"
+                className="w-16 text-center font-mono min-h-11"
                 placeholder="HH"
               />
               <span className="text-base font-bold text-fg-muted select-none">:</span>
@@ -199,7 +199,7 @@ export function DateTimePickerInput({
                 aria-label={t('common:time.minute', 'Phút (MM)')}
                 value={selectedMinute ?? ''}
                 onChange={(e) => handleMinuteSelect(Number(e.target.value))}
-                className="w-16 text-center font-mono min-h-[44px]"
+                className="w-16 text-center font-mono min-h-11"
                 placeholder="MM"
               />
             </div>

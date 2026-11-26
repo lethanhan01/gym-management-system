@@ -23,7 +23,7 @@ export function ThemeToggle({ className, size = 'md' }: Readonly<ThemeToggleProp
       title={label}
       className={cn(
         'relative inline-flex items-center justify-center rounded-full border border-line-default bg-surface-elevated text-fg-secondary transition-colors duration-200 hover:border-line-hover hover:text-fg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus cursor-pointer touch-manipulation',
-        size === 'sm' ? 'h-8 w-8 min-h-[32px] min-w-[32px]' : 'h-9 w-9 min-h-[36px] min-w-[36px]',
+        size === 'sm' ? 'h-8 w-8 min-h-8 min-w-8' : 'h-9 w-9 min-h-9 min-w-9',
         className
       )}
     >

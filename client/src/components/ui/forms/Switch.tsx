@@ -135,7 +135,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           <label
             htmlFor={resolvedId}
             className={cn(
-              'group inline-flex min-h-[44px] items-center gap-3 select-none py-2 touch-manipulation',
+              'group inline-flex min-h-11 items-center gap-3 select-none py-2 touch-manipulation',
               resolvedDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
               className
             )}
@@ -169,7 +169,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         <label
           htmlFor={resolvedId}
           className={cn(
-            'group inline-flex min-h-[44px] items-center gap-3 select-none py-2 touch-manipulation',
+            'group inline-flex min-h-11 items-center gap-3 select-none py-2 touch-manipulation',
             resolvedDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
             className
           )}

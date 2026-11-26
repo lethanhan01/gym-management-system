@@ -163,7 +163,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <label
             htmlFor={resolvedId}
             className={cn(
-              'group inline-flex min-h-[44px] items-start gap-3 select-none py-2 touch-manipulation',
+              'group inline-flex min-h-11 items-start gap-3 select-none py-2 touch-manipulation',
               resolvedDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
               className
             )}
@@ -194,7 +194,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         <label
           htmlFor={resolvedId}
           className={cn(
-            'group inline-flex min-h-[44px] items-start gap-3 select-none py-2 touch-manipulation',
+            'group inline-flex min-h-11 items-start gap-3 select-none py-2 touch-manipulation',
             resolvedDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
             className
           )}

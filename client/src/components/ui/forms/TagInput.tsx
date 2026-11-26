@@ -101,7 +101,7 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps>(
         onBlur={() => ctx?.addTag(ctx.inputVal)}
         placeholder={(ctx?.tags.length ?? 0) === 0 ? placeholder : ''}
         className={cn(
-          'flex-1 min-w-[120px] bg-transparent py-1 px-1 text-xs text-fg-primary placeholder:text-fg-muted focus:outline-hidden',
+          'flex-1 min-w-32 bg-transparent py-1 px-1 text-xs text-fg-primary placeholder:text-fg-muted focus:outline-hidden',
           className
         )}
       />

@@ -49,7 +49,7 @@ export default function RegisterSuccessPage() {
       </Box>
 
       {/* Card */}
-      <Container size="sm" className="relative z-10 w-full mx-4 max-w-[420px]">
+      <Container size="sm" className="relative z-10 w-full mx-4 max-w-md">
         {/* Logo */}
         <HStack justify="center" gap={2} className="mb-7 gap-2.5">
           <Image src={roGymLogo} alt="ROGYM" fit="contain" containerClassName="w-11 h-11" />
@@ -59,7 +59,7 @@ export default function RegisterSuccessPage() {
         </HStack>
 
         {/* Glass card */}
-        <Card as="article" className="rounded-2xl p-8 flex flex-col gap-6 backdrop-blur-2xl bg-surface-card/80 border border-line-subtle shadow-2xl">
+        <Card as="article" className="rounded-2xl p-5 sm:p-8 flex flex-col gap-6 backdrop-blur-2xl bg-surface-card/80 border border-line-subtle shadow-2xl">
           {/* Check icon */}
           <Box className="flex justify-center pt-2">
             <CheckIcon />

@@ -6,7 +6,7 @@ import { Card } from '../data-display/Card'
 import { cn } from '@/utils/cn'
 
 export function Page({ children, className }: Readonly<{ children: ReactNode; className?: string }>) {
-  return <div className={cn('mx-auto w-full max-w-[1280px] space-y-6', className)}>{children}</div>
+  return <div className={cn('mx-auto w-full max-w-7xl space-y-6', className)}>{children}</div>
 }
 
 export function PageHeader({
@@ -60,7 +60,7 @@ export function PageEmptyState({
   action?: ReactNode
 }>) {
   return (
-    <Card variant="compact" className="flex min-h-48 flex-col items-center justify-center p-8 text-center">
+    <Card variant="compact" className="flex min-h-48 flex-col items-center justify-center p-4 sm:p-8 text-center">
       <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-fg-dim">
         <Search size={20} />
       </div>

@@ -32,6 +32,9 @@
   "src/components/chat/FloatingChatWidget.tsx": {
     "NO_NONSEMANTIC_TAGS": 5
   },
+  "src/components/chat/LazyEmojiPicker.tsx": {
+    "NO_NONSEMANTIC_TAGS": 1
+  },
   "src/components/chat/TrainerConversationList.tsx": {
     "NO_NONSEMANTIC_TAGS": 10
   },
@@ -81,7 +84,8 @@
     "NO_NONSEMANTIC_TAGS": 5
   },
   "src/components/workout/ExercisePickerPreview.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
+    "NO_NONSEMANTIC_TAGS": 6,
+    "NO_REDUNDANT_BORDER_PADDING": 1
   },
   "src/components/workout/ExerciseSearchPicker.tsx": {
     "NO_NONSEMANTIC_TAGS": 7
@@ -96,14 +100,13 @@
     "NO_NONSEMANTIC_TAGS": 2
   },
   "src/pages/auth/_authui.tsx": {
-    "NO_NONSEMANTIC_TAGS": 15,
-    "NO_REDUNDANT_BORDER_PADDING": 1
+    "NO_NONSEMANTIC_TAGS": 14
   },
   "src/pages/auth/ForgotPasswordPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/auth/LoginPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 9
+    "NO_NONSEMANTIC_TAGS": 8
   },
   "src/pages/auth/NewPasswordPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 4
@@ -118,8 +121,7 @@
     "NO_NONSEMANTIC_TAGS": 30
   },
   "src/pages/home/HomePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 80,
-    "NO_REDUNDANT_BORDER_PADDING": 2
+    "NO_NONSEMANTIC_TAGS": 78
   },
   "src/pages/home/PackagesPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 14
@@ -131,46 +133,13 @@
     "NO_NONSEMANTIC_TAGS": 6
   },
   "src/pages/liff/LiffEntryPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 6
+    "NO_NONSEMANTIC_TAGS": 5
   },
   "src/pages/member/attendance/AttendancePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 1
   },
-  "src/pages/member/dashboard/dashboard-subscription-card.tsx": {
-    "NO_BUTTON_ABUSE": 3
-  },
-  "src/pages/member/dashboard/dashboard-widgets.tsx": {
-    "NO_BUTTON_ABUSE": 4
-  },
-  "src/pages/member/profile/PersonalInfoCard.tsx": {
-    "NO_BUTTON_ABUSE": 2
-  },
-  "src/pages/member/progress/progress-subcomponents.tsx": {
-    "NO_BUTTON_ABUSE": 1
-  },
   "src/pages/member/subscription/AvailablePackagesModal.tsx": {
-    "NO_NONSEMANTIC_TAGS": 16
-  },
-  "src/pages/member/subscription/PackageHistoryPage.tsx": {
-    "NO_BUTTON_ABUSE": 1
-  },
-  "src/pages/member/subscription/RenewPackagePage.tsx": {
-    "NO_BUTTON_ABUSE": 1
-  },
-  "src/pages/member/workout/CreateWorkoutDaySessionPage.tsx": {
-    "NO_BUTTON_ABUSE": 2
-  },
-  "src/pages/member/workout/plan/PlanCard.tsx": {
-    "NO_BUTTON_ABUSE": 2
-  },
-  "src/pages/member/workout/plan/SavedPlanCard.tsx": {
-    "NO_BUTTON_ABUSE": 1
-  },
-  "src/pages/member/workout/PlanBuilderPage.tsx": {
-    "NO_BUTTON_ABUSE": 2
-  },
-  "src/pages/member/workout/WorkoutSessionPage.tsx": {
-    "NO_BUTTON_ABUSE": 1
+    "NO_NONSEMANTIC_TAGS": 15
   },
   "src/pages/owner/DashboardPage.tsx": {
     "NO_NONSEMANTIC_TAGS": 29
@@ -191,15 +160,13 @@
     "NO_NONSEMANTIC_TAGS": 9
   },
   "src/pages/owner/reports/EmployeePerformanceReportPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 27,
-    "NO_REDUNDANT_BORDER_PADDING": 1
+    "NO_NONSEMANTIC_TAGS": 26
   },
   "src/pages/owner/reports/RevenuePage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 50
+    "NO_NONSEMANTIC_TAGS": 49
   },
   "src/pages/owner/reports/TransactionInvoicesPage.tsx": {
-    "NO_NONSEMANTIC_TAGS": 18,
-    "NO_REDUNDANT_BORDER_PADDING": 1
+    "NO_NONSEMANTIC_TAGS": 17
   },
   "src/pages/owner/staff-management/SchedulePage.tsx": {
     "NO_NONSEMANTIC_TAGS": 7

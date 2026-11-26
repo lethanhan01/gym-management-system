@@ -25,7 +25,7 @@ export function SessionTooltip({
   const { t } = useTranslation('member')
   return (
     <Box
-      className={`invisible pointer-events-none absolute top-full z-20 mt-1 min-w-[200px] -translate-y-1 rounded-xl border border-border-subtle bg-bg-elevated p-3 opacity-0 shadow-2xl transition-all duration-150 group-hover/tooltip:visible group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:translate-y-0 group-focus-within/tooltip:opacity-100 ${
+      className={`invisible pointer-events-none absolute top-full z-20 mt-1 min-w-50 -translate-y-1 rounded-xl border border-border-subtle bg-bg-elevated p-3 opacity-0 shadow-2xl transition-all duration-150 group-hover/tooltip:visible group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:translate-y-0 group-focus-within/tooltip:opacity-100 ${
         align === 'right' ? 'right-0' : 'left-0'
       }`}
     >

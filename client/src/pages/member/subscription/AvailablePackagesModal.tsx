@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { SearchToolbar } from '@/components/ui/forms'
 import { Modal } from '@/components/ui/overlay'
+import { Spinner } from '@/components/shared/spinner/Spinner'
 import { formatVnd } from '@/utils/currency'
 import { parsePackageBenefits } from '@/utils/package'
 
@@ -92,7 +93,7 @@ export function AvailablePackagesModal({
     if (loading) {
       return (
         <div className="flex justify-center py-10">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-t-transparent border-action-accent" />
+          <Spinner size={20} className="text-action-accent" />
         </div>
       )
     }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { ButtonLink } from '@/components/ui/actions'
 import { Alert } from '@/components/ui/feedback'
 import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import workoutService from '@/services/workout.service'
@@ -193,14 +193,14 @@ export default function WorkoutSessionPage() {
             : t('workout.session.descriptionDefault')
         }
         actions={
-          <Button
+          <ButtonLink
             variant="secondary"
             size="sm"
-            onClick={() => navigate('/member/workout/plan')}
+            to="/member/workout/plan"
             leftIcon={<ArrowLeft size={15} />}
           >
             {t('workout.session.buttonGoBack')}
-          </Button>
+          </ButtonLink>
         }
       />
 

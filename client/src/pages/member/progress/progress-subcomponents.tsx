@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { Dumbbell, Play } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Alert, ProgressBar } from '@/components/ui/feedback'
 import { Form, FormField, Input } from '@/components/ui/forms'
@@ -129,11 +129,10 @@ export function SelfReportForm({
 
 export function WorkoutPlanProgressCard({
   activeAssignment,
-  navigate,
   t,
 }: Readonly<{
   activeAssignment: WorkoutAssignmentSummary
-  navigate: (path: string) => void
+  navigate?: (path: string) => void
   t: TFunction<'member'>
 }>) {
   const { progress, plan } = activeAssignment
@@ -164,21 +163,21 @@ export function WorkoutPlanProgressCard({
         </HStack>
 
         <HStack align="center" gap={2} wrap="wrap" className="shrink-0">
-          <Button
+          <ButtonLink
             variant="outline-white"
             size="xs"
-            onClick={() => navigate('/member/workout/plan')}
+            to="/member/workout/plan"
           >
             {t('progress.buttonGoToPlan')}
-          </Button>
-          <Button
+          </ButtonLink>
+          <ButtonLink
             variant="primary"
             size="xs"
             leftIcon={<Play size={13} />}
-            onClick={() => navigate('/member/workout/create-session')}
+            to="/member/workout/create-session"
           >
             {t('progress.buttonStartWorkout')}
-          </Button>
+          </ButtonLink>
         </HStack>
       </Flex>
 

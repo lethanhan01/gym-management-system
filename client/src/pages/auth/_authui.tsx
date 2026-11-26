@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/actions'
-import { Image } from '@/components/ui/data-display'
+import { Card, Image } from '@/components/ui/data-display'
 import { FormField, Input } from '@/components/ui/forms'
 
 import { cn } from '@/utils/cn'
@@ -271,8 +271,8 @@ export function AuthShell({
           <span className="font-heading text-3xl font-black text-fg-primary tracking-[0.15em] drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</span>
         </div>
 
-        {/* p-5 trên mobile, p-8 trên sm+ để tránh form bị chật trên màn hình nhỏ */}
-        <div className="rounded-2xl p-5 sm:p-8 backdrop-blur-[28px] bg-surface-card/85 border border-line-subtle shadow-glass">{children}</div>
+        {/* Responsive padding trên mobile và sm+ để tránh form bị chật trên màn hình nhỏ */}
+        <Card as="section" padding="none" className="rounded-2xl p-5 sm:p-8 backdrop-blur-[28px] bg-surface-card/85 border border-line-subtle shadow-glass">{children}</Card>
       </div>
     </div>
   )

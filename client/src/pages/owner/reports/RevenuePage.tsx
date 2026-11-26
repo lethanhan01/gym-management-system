@@ -11,6 +11,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { StatCard } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
 import { FormField, Input, Select } from '@/components/ui/forms'
 import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { cn } from '@/utils/cn'
@@ -116,14 +117,22 @@ function buildWeeks(from: string, to: string): (string | null)[][] {
   return weeks
 }
 
-function getCellColor(amount: number, max: number): string {
-  if (max === 0 || amount === 0) return 'color-mix(in srgb, var(--color-surface-card) 60%, transparent)'
+function getCellBgClass(amount: number, max: number): string {
+  if (max === 0 || amount === 0) return 'bg-surface-card/60'
   const r = amount / max
-  if (r < 0.25) return 'color-mix(in srgb, var(--color-action-primary) 18%, transparent)'
-  if (r < 0.5) return 'color-mix(in srgb, var(--color-action-primary) 38%, transparent)'
-  if (r < 0.75) return 'color-mix(in srgb, var(--color-action-primary) 60%, transparent)'
-  return 'color-mix(in srgb, var(--color-action-primary) 82%, transparent)'
+  if (r < 0.25) return 'bg-action-primary/20'
+  if (r < 0.5) return 'bg-action-primary/40'
+  if (r < 0.75) return 'bg-action-primary/60'
+  return 'bg-action-primary/80'
 }
+
+const LEGEND_SWATCH_CLASSES = [
+  'bg-surface-sunken',
+  'bg-action-primary/20',
+  'bg-action-primary/40',
+  'bg-action-primary/60',
+  'bg-action-primary/80',
+] as const
 
 function formatVndShort(amount: number): string {
   if (amount <= 0) return ''
@@ -142,26 +151,26 @@ function getRevenueTabLabel(m: FilterMode, t: TFunction<'owner'>): string {
   return t('reports.revenue.tabs.custom')
 }
 
-function getWeekCellBackground(
+function getWeekCellBackgroundClass(
   date: string | null,
   isFuture: boolean,
   amount: number,
   maxAmount: number
 ): string {
-  if (!date) return 'transparent'
-  if (isFuture) return 'color-mix(in srgb, var(--color-surface-card) 30%, transparent)'
-  return getCellColor(amount, maxAmount)
+  if (!date) return 'bg-transparent'
+  if (isFuture) return 'bg-surface-card/30'
+  return getCellBgClass(amount, maxAmount)
 }
 
-function getMonthQuarterCellBackground(
+function getMonthQuarterCellBackgroundClass(
   date: string | null,
   isFuture: boolean,
   amount: number,
   maxAmount: number
 ): string {
-  if (!date) return 'transparent'
-  if (isFuture) return 'color-mix(in srgb, var(--color-surface-card) 20%, transparent)'
-  return getCellColor(amount, maxAmount)
+  if (!date) return 'bg-transparent'
+  if (isFuture) return 'bg-surface-card/20'
+  return getCellBgClass(amount, maxAmount)
 }
 
 function renderWeekCellAmount(
@@ -192,21 +201,14 @@ function formatGrowthValue(growth: number | null): string {
 // ─── Tooltip ──────────────────────────────────────────────────────────────────
 
 function GridTooltip({
-  x,
-  y,
   date,
   amount,
 }: Readonly<{
-  x: number
-  y: number
   date: string
   amount: number
 }>) {
   return (
-    <div
-      className="fixed z-50 rounded-xl border border-line-accent-subtle bg-surface-elevated px-3 py-2 text-sm shadow-xl pointer-events-none"
-      style={{ left: x + 14, top: y - 58 }}
-    >
+    <div className="pointer-events-none absolute right-2 top-2 z-50 rounded-xl border border-line-accent-subtle bg-surface-elevated px-3 py-2 text-sm shadow-xl">
       <p className="text-xs text-fg-dim">
         {new Date(date + 'T00:00:00').toLocaleDateString('vi-VN', {
           day: 'numeric',
@@ -235,9 +237,7 @@ function RevenueDayGrid({
   todayStr: string
 }>) {
   const { t } = useTranslation('owner')
-  const [tip, setTip] = useState<{ x: number; y: number; date: string; amount: number } | null>(
-    null
-  )
+  const [tip, setTip] = useState<{ date: string; amount: number } | null>(null)
 
   const amountMap = useMemo(() => {
     const m = new Map<string, number>()
@@ -257,53 +257,52 @@ function RevenueDayGrid({
     const days = weeks[0] ?? []
     /* Scroll ngang trên mobile — 7 cột cần tối thiểu ~350px */
     return (
-      <div className="overflow-x-auto -mx-1 px-1">
-        <div className="grid grid-cols-7 gap-2 min-w-[320px]" onMouseLeave={() => setTip(null)}>
-          {days.map((date, di) => {
-            const isFuture = date ? date > todayStr : false
-            const amount = date ? (amountMap.get(date) ?? 0) : 0
-            const d = date ? new Date(date + 'T00:00:00') : null
-            const hasRevenue = !isFuture && amount > 0
-            return (
-              <div
-                key={date ? `rev-day-${date}` : `empty-day-${di}`}
-                className="rounded-xl flex flex-col items-center justify-center gap-1 min-h-[84px] px-1 py-3 transition-colors"
-                style={{
-                  backgroundColor: getWeekCellBackground(date, isFuture, amount, maxAmount),
-                  border: '1px solid var(--color-line-subtle)',
-                }}
-                onMouseMove={
-                  hasRevenue
-                    ? (e) => setTip({ x: e.clientX, y: e.clientY, date: date!, amount })
-                    : undefined
-                }
-              >
-                {date && (
-                  <>
-                    <span className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</span>
-                    <span className="text-sm font-bold text-fg-primary">
-                      {d!.getDate()}/{d!.getMonth() + 1}
-                    </span>
-                    {renderWeekCellAmount(
-                      isFuture,
-                      hasRevenue,
-                      amount,
-                      t('reports.revenue.gridEmpty')
-                    )}
-                  </>
-                )}
-              </div>
-            )
-          })}
-          {tip && <GridTooltip {...tip} />}
+      <div className="relative" onMouseLeave={() => setTip(null)}>
+        <div className="overflow-x-auto -mx-1 px-1">
+          <div className="grid grid-cols-7 gap-2 min-w-80">
+            {days.map((date, di) => {
+              const isFuture = date ? date > todayStr : false
+              const amount = date ? (amountMap.get(date) ?? 0) : 0
+              const d = date ? new Date(date + 'T00:00:00') : null
+              const hasRevenue = !isFuture && amount > 0
+              return (
+                <div
+                  key={date ? `rev-day-${date}` : `empty-day-${di}`}
+                  className={cn(
+                    'rounded-xl border border-line-subtle flex flex-col items-center justify-center gap-1 min-h-20 px-1 py-3 transition-colors',
+                    getWeekCellBackgroundClass(date, isFuture, amount, maxAmount)
+                  )}
+                  onMouseEnter={
+                    hasRevenue ? () => setTip({ date: date!, amount }) : undefined
+                  }
+                >
+                  {date && (
+                    <>
+                      <span className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</span>
+                      <span className="text-sm font-bold text-fg-primary">
+                        {d!.getDate()}/{d!.getMonth() + 1}
+                      </span>
+                      {renderWeekCellAmount(
+                        isFuture,
+                        hasRevenue,
+                        amount,
+                        t('reports.revenue.gridEmpty')
+                      )}
+                    </>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
+        {tip && <GridTooltip {...tip} />}
       </div>
     )
   }
 
   // ── Month / Quarter / Custom: calendar grid ────────────────────────────────
   const isMonth = mode === 'month'
-  const cellH = isMonth ? 'min-h-[56px]' : 'min-h-[40px]'
+  const cellH = isMonth ? 'min-h-14' : 'min-h-10'
   const dateSize = isMonth ? 'text-xs' : 'text-[10px]'
   const amtSize = isMonth ? 'text-[11px]' : 'text-[10px]'
   const gap = isMonth ? 'gap-1.5' : 'gap-1'
@@ -311,11 +310,11 @@ function RevenueDayGrid({
   let prevMonth = -1
 
   return (
-    <div onMouseLeave={() => setTip(null)}>
+    <div className="relative" onMouseLeave={() => setTip(null)}>
       {/* Scroll ngang trên mobile — calendar 7 cột cần tối thiểu ~350px */}
       <div className="overflow-x-auto -mx-1 px-1">
       {/* DOW header */}
-      <div className={`grid grid-cols-7 ${gap} mb-1 min-w-[300px]`}>
+      <div className={`grid grid-cols-7 ${gap} mb-1 min-w-80`}>
         {DOW_HEADERS.map((h) => (
           <div key={h} className="text-center text-[10px] font-semibold text-fg-dim py-1">
             {h}
@@ -324,7 +323,7 @@ function RevenueDayGrid({
       </div>
 
       {/* Week rows */}
-      <div className="space-y-1 min-w-[300px]">
+      <div className="space-y-1 min-w-80">
         {weeks.map((week, wi) => {
           const firstReal = week.find((d) => d !== null)
           const firstRealMonth = firstReal ? new Date(firstReal + 'T00:00:00').getMonth() : -1
@@ -349,19 +348,13 @@ function RevenueDayGrid({
                   return (
                     <div
                       key={date ? `rev-cell-${date}` : `empty-cell-${wi}-${di}`}
-                      className={`rounded-lg ${cellH} flex flex-col items-center justify-center gap-0.5 px-1`}
-                      style={{
-                        backgroundColor: getMonthQuarterCellBackground(
-                          date,
-                          isFuture,
-                          amount,
-                          maxAmount
-                        ),
-                      }}
-                      onMouseMove={
-                        hasRevenue
-                          ? (e) => setTip({ x: e.clientX, y: e.clientY, date: date!, amount })
-                          : undefined
+                      className={cn(
+                        'rounded-lg flex flex-col items-center justify-center gap-0.5 px-1',
+                        cellH,
+                        getMonthQuarterCellBackgroundClass(date, isFuture, amount, maxAmount)
+                      )}
+                      onMouseEnter={
+                        hasRevenue ? () => setTip({ date: date!, amount }) : undefined
                       }
                     >
                       {date && (
@@ -396,17 +389,8 @@ function RevenueDayGrid({
       {/* Color legend */}
       <div className="flex items-center gap-1.5 mt-4">
         <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.less')}</span>
-        {[0, 0.18, 0.38, 0.6, 0.82].map((op) => (
-          <div
-            key={op}
-            className="w-3 h-3 rounded-[3px]"
-            style={{
-              backgroundColor:
-                op === 0
-                  ? 'var(--color-surface-sunken)'
-                  : `color-mix(in srgb, var(--color-action-primary) ${Math.round(op * 100)}%, transparent)`,
-            }}
-          />
+        {LEGEND_SWATCH_CLASSES.map((swatchClass) => (
+          <div key={swatchClass} className={cn('w-3 h-3 rounded-[3px]', swatchClass)} />
         ))}
         <span className="text-[10px] text-fg-dim">{t('reports.revenue.legend.more')}</span>
       </div>
@@ -609,7 +593,8 @@ export default function RevenuePage() {
         <div className="space-y-3">
           {(showAllPackages ? topPackages : topPackages.slice(0, 3)).map((pkg, index) => {
             const maxCount = topPackages[0].count
-            const barWidth = maxCount > 0 ? (pkg.count / maxCount) * 100 : 0
+            const barOpacityClass =
+              index === 0 ? 'opacity-100' : index === 1 ? 'opacity-75' : 'opacity-60'
             return (
               <div key={pkg.packageId} className="flex items-center gap-4">
                 <span className="w-5 shrink-0 text-center text-sm font-bold text-fg-dim">
@@ -625,16 +610,15 @@ export default function RevenuePage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 h-1.5 rounded-full bg-surface-sunken overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-500 bg-action-primary"
-                        style={{
-                          width: `${barWidth}%`,
-                          opacity:
-                            index === 0 ? 1 : 0.5 + 0.15 * (1 - index / topPackages.length),
-                        }}
-                      />
-                    </div>
+                    <ProgressBar
+                      value={pkg.count}
+                      max={maxCount > 0 ? maxCount : 1}
+                      tone="accent"
+                      className="flex-1"
+                      trackClassName="h-1.5"
+                      barClassName={barOpacityClass}
+                      aria-label={pkg.name}
+                    />
                     <span className="shrink-0 text-xs text-fg-secondary">
                       {t('reports.revenue.packageDurationPrice', {
                         days: pkg.durationDays,

@@ -11,6 +11,7 @@ import { queryKeys } from '@/lib/query-keys'
 import { getApiError, isApiUnauthorized, isNetworkError } from '@/lib/api-error'
 import { Form } from '@/components/ui/forms'
 import { LineIcon } from '@/components/ui/typography'
+import { Spinner } from '@/components/shared/spinner/Spinner'
 import { AuthShell, BtnPrimary, TextLink, MutedLink, Field, PasswordField, ErrorMsg } from './_authui'
 
 const roleRouteMap: Record<string, string> = {
@@ -212,7 +213,7 @@ export default function LoginPage() {
           className="h-[52px] bg-[var(--brand-line-green)] text-[var(--brand-line-contrast)] hover:bg-[var(--brand-line-green-hover)]"
         >
           {lineLoading ? (
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            <Spinner size={16} />
           ) : (
             <LineIcon size={20} className="fill-white text-white" />
           )}

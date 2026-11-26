@@ -46,7 +46,7 @@ export function TopbarAvatarDropdown() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex shrink-0 items-center justify-center rounded-full border-2 border-transparent transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus cursor-pointer"
+          className="flex shrink-0 items-center justify-center rounded-full border border-transparent transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus cursor-pointer"
           aria-label={tCommon('user.menu', 'Menu người dùng')}
         >
           <Avatar

@@ -132,7 +132,7 @@ describe('CreateWorkoutDaySessionPage', () => {
     }, { timeout: 3000 })
 
     expect(await screen.findByText('Buổi tập hoàn tất!')).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Về kế hoạch' })).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Xem lịch sử' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Về kế hoạch' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Xem lịch sử' })).toBeVisible()
   })
 })

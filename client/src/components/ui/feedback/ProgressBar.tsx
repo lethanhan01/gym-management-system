@@ -95,6 +95,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           )}
         >
           <div
+            // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic runtime progress width]
             style={{ width: `${percentage}%` }}
             className={cn(
               progressBarIndicatorVariants({ tone }),

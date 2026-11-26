@@ -98,7 +98,7 @@ export function Pagination({
                 key={p}
                 variant={isActive ? 'primary' : 'elevated'}
                 size="compact"
-                className={cn('h-8 min-w-[32px] px-2 text-xs font-semibold', isActive && 'pointer-events-none')}
+                className={cn('h-8 min-w-8 px-2 text-xs font-semibold', isActive && 'pointer-events-none')}
                 onClick={() => onPageChange(p)}
               >
                 {p}

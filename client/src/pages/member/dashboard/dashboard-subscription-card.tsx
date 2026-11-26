@@ -1,8 +1,7 @@
 import { memo } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { Subscription } from '@/types/subscription'
-import { Button } from '@/components/ui/actions'
+import { ButtonLink } from '@/components/ui/actions'
 import { Badge, Card, StatusBadge } from '@/components/ui/data-display'
 import { Alert, ProgressBar, Skeleton } from '@/components/ui/feedback'
 import { HStack, VStack } from '@/components/ui/layout'
@@ -25,7 +24,6 @@ export const SubscriptionCard = memo(function SubscriptionCard({
   error,
 }: SubscriptionCardProps) {
   const { t, i18n } = useTranslation('member')
-  const navigate = useNavigate()
 
   if (loading) return <Skeleton height={140} rounded="2xl" />
   if (error) {
@@ -50,13 +48,13 @@ export const SubscriptionCard = memo(function SubscriptionCard({
         <Text size="sm" tone="muted">
           {t('dashboard.subscription.noPackageDesc')}
         </Text>
-        <Button
+        <ButtonLink
           variant="primary"
           className="self-start"
-          onClick={() => navigate('/member/subscription/setup')}
+          to="/member/subscription/setup"
         >
           {t('dashboard.subscription.choosePlan')}
-        </Button>
+        </ButtonLink>
       </Card>
     )
   }
@@ -127,21 +125,21 @@ export const SubscriptionCard = memo(function SubscriptionCard({
 
       <HStack align="center" wrap="wrap" gap={2}>
         {isExpired && (
-          <Button
+          <ButtonLink
             variant="primary"
             className="self-start"
-            onClick={() => navigate('/member/subscription/renew')}
+            to="/member/subscription/renew"
           >
             {t('dashboard.subscription.renew')}
-          </Button>
+          </ButtonLink>
         )}
-        <Button
+        <ButtonLink
           variant="outline-white"
           className="self-start"
-          onClick={() => navigate('/member/subscription/current')}
+          to="/member/subscription/current"
         >
           {t('dashboard.subscription.viewDetail')}
-        </Button>
+        </ButtonLink>
       </HStack>
     </Card>
   )

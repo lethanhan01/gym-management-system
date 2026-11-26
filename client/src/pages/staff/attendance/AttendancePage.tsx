@@ -62,7 +62,7 @@ function AttendanceTooltip({
   return (
     <div
       className={cn(
-        'pointer-events-none absolute top-full z-30 mt-1 min-w-[140px] rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
+        'pointer-events-none absolute top-full z-30 mt-1 min-w-36 rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
         align === 'right' ? 'right-0 left-auto' : 'left-0'
       )}
     >
@@ -187,7 +187,7 @@ function AttendanceCalendarView({
 
       {/* Wrapper scroll ngang cho mobile — calendar 7 cột cần tối thiểu ~350px */}
       <div className="overflow-x-auto -mx-1 px-1">
-      <div className="mb-1 grid grid-cols-7 min-w-[320px]">
+      <div className="mb-1 grid grid-cols-7 min-w-80">
         {DOW_LABELS.map((d) => (
           <div
             key={d}
@@ -203,7 +203,7 @@ function AttendanceCalendarView({
       ) : error ? (
         <PageErrorState message={error} onRetry={onRetry} />
       ) : (
-        <div className="space-y-0.5 min-w-[320px]">
+        <div className="space-y-0.5 min-w-80">
           {grid.map((row, ri) => (
             <div key={`cal-row-${fmtMonthYear(month)}-${ri}`} className="grid grid-cols-7">
               {row.map((cell, ci) => {
@@ -212,7 +212,7 @@ function AttendanceCalendarView({
                 return (
                   <div
                     key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
-                    className={`relative min-h-[68px] rounded-[10px] border p-1 transition-all ${
+                    className={`relative min-h-18 rounded-[10px] border p-1 transition-all ${
                       isToday
                         ? 'border-line-accent-subtle bg-action-accent-soft'
                         : 'border-line-subtle bg-surface-sunken'

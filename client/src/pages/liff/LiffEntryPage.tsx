@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { getApiError } from '@/lib/api-error'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { LanguageSwitcher } from '@/components/ui/typography'
+import { Spinner } from '@/components/shared/spinner/Spinner'
 
 import { extractLiffRedirectPath, getCleanLiffRedirectUri, storeLiffRedirectPath, consumeLiffRedirectPath } from './liff-redirect'
 
@@ -159,7 +160,7 @@ export default function LiffEntryPage() {
           </div>
         ) : (
           <div className="text-center">
-            <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto" />
+            <Spinner size={40} className="mb-4 text-action-primary mx-auto block" />
             <p className="text-on-surface-variant text-sm">{t('liff.loggingIn')}</p>
             <p className="text-on-surface-variant text-xs mt-2 opacity-70">
               Loading {attemptCount}/{MAX_ATTEMPTS}

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Archive,
@@ -10,7 +9,7 @@ import {
   Pencil,
   Trash2,
 } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
@@ -31,7 +30,6 @@ export function SavedPlanCard({
   onApply,
   onDelete,
 }: Readonly<SavedPlanCardProps>) {
-  const navigate = useNavigate()
   const { t } = useTranslation('member')
   const [expanded, setExpanded] = useState(false)
   const [deleteConfirm, setDeleteConfirm] = useState(false)
@@ -128,24 +126,24 @@ export function SavedPlanCard({
             </Button>
           ) : null}
           {isArchived ? (
-            <Button
+            <ButtonLink
               variant="secondary"
               size="xs"
               leftIcon={<Eye size={13} />}
-              onClick={() => navigate(`/member/workout/builder/${plan.planId}`)}
+              to={`/member/workout/builder/${plan.planId}`}
             >
               {t('workout.myPlan.buttonView')}
-            </Button>
+            </ButtonLink>
           ) : (
-            <Button
+            <ButtonLink
               variant="icon"
               size="sm"
-              onClick={() => navigate(`/member/workout/builder/${plan.planId}`)}
+              to={`/member/workout/builder/${plan.planId}`}
               aria-label={t('workout.myPlan.actionEditPlan')}
               title={t('workout.myPlan.actionEditPlan')}
             >
               <Pencil size={14} />
-            </Button>
+            </ButtonLink>
           )}
           <Button
             variant="icon"

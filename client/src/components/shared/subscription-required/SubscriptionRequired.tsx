@@ -2,6 +2,7 @@ import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { PageErrorState } from '@/components/ui/layout'
+import { Spinner } from '@/components/shared/spinner'
 import { useAuthStore } from '@/stores/authStore'
 import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { RETRYABLE_ERRORS } from './subscription-required.types'
@@ -25,7 +26,7 @@ export function SubscriptionRequired() {
         className="flex min-h-[60vh] items-center justify-center"
         aria-label={t('subscription.access.loading')}
       >
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-action-primary border-t-transparent" />
+        <Spinner size={32} className="text-action-primary" />
       </output>
     )
   }

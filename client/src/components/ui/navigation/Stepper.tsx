@@ -89,7 +89,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                 {!isLast && (
                   <div
                     className={cn(
-                      'absolute left-[17px] sm:left-[21px] top-9 -bottom-6 w-0.5 transition-colors duration-300',
+                      'absolute left-4.5 sm:left-5 top-9 -bottom-6 w-0.5 transition-colors duration-300',
                       idx < activeStep ? 'bg-action-primary' : 'bg-line-subtle'
                     )}
                   />
@@ -193,7 +193,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   {/* Step title */}
                   <span
                     className={cn(
-                      'mt-2 font-semibold transition-colors truncate max-w-[120px] sm:max-w-[160px]',
+                      'mt-2 font-semibold transition-colors truncate max-w-32 sm:max-w-40',
                       cfg.textTitle,
                       isCurrent || isCompleted
                         ? 'text-fg-primary'
@@ -205,7 +205,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
                   {step.description && (
                     <span
                       className={cn(
-                        'hidden sm:block mt-0.5 text-fg-dim truncate max-w-[140px]',
+                        'hidden sm:block mt-0.5 text-fg-dim truncate max-w-36',
                         cfg.textDesc
                       )}
                     >

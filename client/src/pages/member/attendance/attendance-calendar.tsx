@@ -29,7 +29,7 @@ function AttendanceTooltip({
   return (
     <Box
       className={cn(
-        'pointer-events-none absolute top-full z-30 mt-1 min-w-[140px] rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
+        'pointer-events-none absolute top-full z-30 mt-1 min-w-35 rounded-xl border border-status-success-border bg-surface-elevated p-3 shadow-2xl opacity-0 invisible -translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0',
         align === 'right' ? 'right-0 left-auto' : 'left-0'
       )}
     >
@@ -137,7 +137,7 @@ export function AttendanceCalendarView({
                 <Box
                   key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
                   className={cn(
-                    'relative min-h-[68px] rounded-[10px] border p-1 transition-all',
+                    'relative min-h-17 rounded-[10px] border p-1 transition-all',
                     isToday
                       ? 'border-line-accent-subtle bg-action-accent-soft'
                       : 'border-line-subtle bg-surface-sunken'

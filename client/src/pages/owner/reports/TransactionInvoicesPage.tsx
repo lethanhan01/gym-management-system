@@ -3,7 +3,7 @@ import { Eye, FileDown, ReceiptText, RotateCcw, WalletCards } from 'lucide-react
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { Button } from '@/components/ui/actions'
-import { Badge, StatCard, Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { Badge, Card, StatCard, Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
 import { DatePickerInput, FormField, Select } from '@/components/ui/forms'
 import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { Pagination } from '@/components/ui/navigation'
@@ -244,7 +244,7 @@ export default function TransactionInvoicesPage() {
         />
       </div>
 
-      <div className="rounded-2xl border border-line-subtle bg-surface-card grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] items-end gap-4 p-5">
+      <Card as="section" padding="md" className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] items-end gap-4">
         <FormField label={t('reports.invoices.filter.from')}>
           <DatePickerInput
             value={from}
@@ -314,7 +314,7 @@ export default function TransactionInvoicesPage() {
         >
           {t('reports.invoices.filter.reload')}
         </Button>
-      </div>
+      </Card>
 
       {exportError && (
         <div className="rounded-xl border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger-fg" role="alert">
@@ -334,7 +334,7 @@ export default function TransactionInvoicesPage() {
       ) : (
         <>
           <TableContainer className="overflow-x-auto rounded-2xl border border-line-subtle bg-surface-card" bordered={false}>
-            <Table className="w-full min-w-[800px] lg:min-w-[1120px] border-collapse text-sm">
+            <Table className="w-full min-w-200 lg:min-w-280 border-collapse text-sm">
               <TableHeader>
                 <TableRow className="border-b border-line-subtle">
                   <TableHead className="p-3.5 text-left text-xs font-semibold text-fg-dim whitespace-nowrap">{t('reports.invoices.table.date')}</TableHead>

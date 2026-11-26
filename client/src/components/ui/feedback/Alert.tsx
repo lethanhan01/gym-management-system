@@ -104,6 +104,7 @@ export const AlertProgressBar = forwardRef<HTMLProgressElement, AlertProgressBar
           'absolute bottom-0 inset-x-0 h-1 w-full appearance-none rounded-b-xl overflow-hidden pointer-events-none bg-transparent border-none text-inherit block [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-current [&::-webkit-progress-value]:opacity-35 [&::-moz-progress-bar]:bg-current [&::-moz-progress-bar]:opacity-35',
           className
         )}
+        // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic alert auto-dismiss timer animation]
         style={{
           animation: `alert-progress-shrink ${effectiveDuration}ms linear forwards`,
           animationPlayState: context?.isPaused ? 'paused' : 'running',

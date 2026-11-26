@@ -127,7 +127,7 @@ export function FloatingChatWidget() {
       {isFloatingOpen && (
         <div
           data-testid="floating-chat-card"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-[500px] sm:h-[520px] max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-96 flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-2xl animate-in zoom-in-95 duration-200"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-120 sm:h-128 max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-96 flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-2xl animate-in zoom-in-95 duration-200"
         >
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-surface-card/90 backdrop-blur-md">
             {isTrainer && !isTrainerListView && (

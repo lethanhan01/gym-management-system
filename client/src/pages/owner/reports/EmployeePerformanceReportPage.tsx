@@ -3,7 +3,7 @@ import { PieChart, Pie, Cell, Tooltip, Label } from 'recharts'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
-import { Badge, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
+import { Badge, Card, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/data-display'
 import { FormField, Input, Select } from '@/components/ui/forms'
 import { Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
@@ -87,7 +87,7 @@ function PerfTooltipContent({
   const { t } = useTranslation('owner')
   if (!active) return null
   return (
-    <div className="rounded-xl border border-line-subtle bg-surface-card px-3 py-2 text-xs shadow-xl">
+    <Card as="section" padding="none" className="rounded-xl px-3 py-2 text-xs shadow-xl">
       <p className="text-fg-secondary">
         {t('reports.performance.actual')}{' '}
         <span className="font-semibold text-fg-primary">
@@ -100,7 +100,7 @@ function PerfTooltipContent({
           {t('reports.performance.hoursValue', { hours: minutesToHours(expectedMinutes) })}
         </span>
       </p>
-    </div>
+    </Card>
   )
 }
 
@@ -142,7 +142,7 @@ function PerformancePieCard({
             value={`${perf}%`}
             position="center"
             fill={SEMANTIC_TOKEN_COLORS.fgPrimary}
-            style={{ fontSize: '20px', fontWeight: 700 }}
+            className="text-xl font-bold"
           />
           <Cell fill={SEMANTIC_TOKEN_COLORS.actionPrimary} />
           <Cell fill={SEMANTIC_TOKEN_COLORS.lineSubtle} />

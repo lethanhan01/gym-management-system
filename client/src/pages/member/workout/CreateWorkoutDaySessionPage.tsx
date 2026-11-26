@@ -1,5 +1,5 @@
 import { ArrowLeft, CheckCircle2, Maximize2, Pause, Play, RotateCcw } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Alert } from '@/components/ui/feedback'
 import { HStack, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
@@ -24,7 +24,6 @@ export default function CreateWorkoutDaySessionPage() {
     leaveTarget,
     setLeaveTarget,
     load,
-    navigate,
     t,
     startTimer,
     pauseTimer,
@@ -57,7 +56,7 @@ export default function CreateWorkoutDaySessionPage() {
   if (status === 'completed') {
     return (
       <Page>
-        <Card as="article" variant="compact" className="flex min-h-[300px] flex-col items-center justify-center gap-4 p-8 text-center">
+        <Card as="article" variant="compact" className="flex min-h-75 flex-col items-center justify-center gap-4 p-5 sm:p-8 text-center">
           <CheckCircle2 size={48} className="text-status-success-fg" />
           <Text size="xl" weight="bold">
             {t('workout.createSession.completedTitle')}
@@ -66,12 +65,12 @@ export default function CreateWorkoutDaySessionPage() {
             {t('workout.createSession.completedDesc')}
           </Text>
           <HStack gap={3}>
-            <Button variant="secondary" onClick={() => navigate('/member/workout/plan')}>
+            <ButtonLink variant="secondary" to="/member/workout/plan">
               {t('workout.createSession.buttonGoToPlan')}
-            </Button>
-            <Button variant="primary" onClick={() => navigate('/member/workout/history')}>
+            </ButtonLink>
+            <ButtonLink variant="primary" to="/member/workout/history">
               {t('workout.createSession.buttonViewHistory')}
-            </Button>
+            </ButtonLink>
           </HStack>
         </Card>
       </Page>

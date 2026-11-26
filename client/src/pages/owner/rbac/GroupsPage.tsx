@@ -350,7 +350,7 @@ export default function GroupsPage() {
           </span>
           <span>{t('rbac.groups.permissionCount', { count: group.permissionCount })}</span>
         </div>
-        <div className="mb-1 min-h-[88px] rounded-xl border border-line-subtle bg-surface-sunken p-3">
+        <div className="mb-1 min-h-22 rounded-xl border border-line-subtle bg-surface-sunken p-3">
           <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
             {t('rbac.groups.assignedPermissions')}
           </div>

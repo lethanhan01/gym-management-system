@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import {
   ChevronRight,
   Edit3,
@@ -7,7 +6,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Avatar, Badge, Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/data-display'
 import { Box } from '@/components/ui/layout'
 import { LineIcon, Text } from '@/components/ui/typography'
@@ -60,7 +59,6 @@ export function PersonalInfoCard({
   onSaveProfile,
 }: PersonalInfoCardProps) {
   const { t } = useTranslation('member')
-  const navigate = useNavigate()
 
   return (
     <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
@@ -159,28 +157,26 @@ export function PersonalInfoCard({
           label={t('profile.fieldTrainer')}
           value={
             profile?.trainerName ? (
-              <Button
+              <ButtonLink
                 variant="outline-white"
                 size="xs"
-                type="button"
                 className="group inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1 text-xs font-semibold text-fg-primary hover:border-action-accent/50 hover:bg-action-primary/10 hover:text-action-accent transition-all"
-                onClick={() => navigate('/member/choose-trainer')}
+                to="/member/choose-trainer"
                 title={t('profile.buttonChangePt')}
               >
                 <UserCheck size={13} className="text-action-accent shrink-0" />
                 <Text as="span" truncate className="max-w-[160px] sm:max-w-[200px] font-medium">{profile.trainerName}</Text>
                 <ChevronRight size={13} className="text-fg-muted group-hover:text-action-accent group-hover:translate-x-0.5 transition-all shrink-0" />
-              </Button>
+              </ButtonLink>
             ) : (
-              <Button
+              <ButtonLink
                 variant="outline-white"
                 size="xs"
-                type="button"
                 className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-border-default text-xs text-fg-muted hover:border-action-accent/50 hover:text-action-accent transition-all"
-                onClick={() => navigate('/member/choose-trainer')}
+                to="/member/choose-trainer"
               >
                 <Text as="span">+ {t('profile.buttonChoosePt')}</Text>
-              </Button>
+              </ButtonLink>
             )
           }
         />

@@ -1,5 +1,5 @@
 import { ArrowLeft, Lock, Plus } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Box, HStack, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
 import { AddDayForm } from './plan-builder-forms'
@@ -67,14 +67,14 @@ export default function MemberPlanBuilderPage() {
           eyebrow={t('workout.planBuilder.builderEyebrow')}
           title={t('workout.planBuilder.editTitle')}
           actions={
-            <Button
+            <ButtonLink
               variant="outline-white"
               size="sm"
-              onClick={() => navigate('/member/workout/plan')}
+              to="/member/workout/plan"
               leftIcon={<ArrowLeft size={15} />}
             >
               {t('workout.planBuilder.buttonBack')}
-            </Button>
+            </ButtonLink>
           }
         />
         <PageErrorState message={error ?? t('workout.planBuilder.notFound')} />
@@ -118,14 +118,14 @@ export default function MemberPlanBuilderPage() {
               : t('workout.planBuilder.builderDescBuild')
         }
         actions={
-          <Button
+          <ButtonLink
             variant="outline-white"
             size="sm"
-            onClick={() => navigate('/member/workout/plan')}
+            to="/member/workout/plan"
             leftIcon={<ArrowLeft size={15} />}
           >
             {isEditMode ? t('workout.planBuilder.buttonBack') : t('workout.planBuilder.buttonCancel')}
-          </Button>
+          </ButtonLink>
         }
       />
 

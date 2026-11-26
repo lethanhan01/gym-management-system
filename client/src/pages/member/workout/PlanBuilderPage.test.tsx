@@ -129,7 +129,10 @@ function renderPlanBuilder(initialPath = '/member/workout/plans/new') {
       <Routes>
         <Route path="/member/workout/plans/new" element={<MemberPlanBuilderPage />} />
         <Route path="/member/workout/plans/builder/:planId" element={<MemberPlanBuilderPage />} />
-        <Route path="/member/workout/plan" element={<div data-testid="plan-list-page">Plan List</div>} />
+        <Route
+          path="/member/workout/plan"
+          element={<div data-testid="plan-list-page">Plan List</div>}
+        />
       </Routes>
     </MemoryRouter>
   )

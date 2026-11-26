@@ -55,7 +55,7 @@ export function NotificationBell() {
             tone="danger"
             emphasis="solid"
             size="sm"
-            className="absolute -right-1 -top-1 min-w-[18px] h-4 p-0 px-1 text-[10px] flex items-center justify-center font-bold"
+            className="absolute -right-1 -top-1 min-w-4 h-4 p-0 px-1 text-[10px] flex items-center justify-center font-bold"
           >
             {countLabel}
           </Badge>

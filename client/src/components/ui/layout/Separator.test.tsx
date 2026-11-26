@@ -7,7 +7,7 @@ describe('Separator Component', () => {
     const { container } = render(<Separator />)
     const el = container.firstChild as HTMLElement
     expect(el).toBeInTheDocument()
-    expect(el).toHaveClass('h-[1px]')
+    expect(el).toHaveClass('h-px')
   })
 
   it('renders label in horizontal mode', () => {
@@ -19,6 +19,6 @@ describe('Separator Component', () => {
     const { container } = render(<Separator orientation="vertical" />)
     const el = container.firstChild as HTMLElement
     expect(el).toBeInTheDocument()
-    expect(el).toHaveClass('w-[1px]')
+    expect(el).toHaveClass('w-px')
   })
 })

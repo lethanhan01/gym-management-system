@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import subscriptionService from '@/services/subscription.service'
 import type { Subscription } from '@/types/subscription'
 import { useAuthStore } from '@/stores/authStore'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { Box, Grid, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
@@ -72,13 +72,13 @@ export default function RenewPackagePage() {
         title={t('subscription.renew.title')}
         description={t('subscription.renew.description')}
         actions={
-          <Button
-            onClick={() => navigate('/member/subscription/current')}
+          <ButtonLink
+            to="/member/subscription/current"
             variant="outline-white"
             size="sm"
           >
             {t('subscription.renew.backToCurrent')}
-          </Button>
+          </ButtonLink>
         }
       />
       {loading ? (

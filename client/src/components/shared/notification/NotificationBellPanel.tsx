@@ -52,7 +52,7 @@ export function NotificationBellPanel({
           </button>
         </div>
 
-        <div className="rogym-notification-panel__list max-h-[420px] overflow-y-auto py-1 max-md:max-h-none max-md:flex-1 max-md:overscroll-contain">
+        <div className="rogym-notification-panel__list max-h-96 overflow-y-auto py-1 max-md:max-h-none max-md:flex-1 max-md:overscroll-contain">
           {loading && (
             <div className="rogym-notification-panel__state flex items-center justify-center gap-2 py-8 px-4 text-center text-sm text-fg-muted">
               <Loader2 size={16} className="animate-spin" />
@@ -82,7 +82,7 @@ export function NotificationBellPanel({
                   type="button"
                   onClick={() => onNotificationClick(item)}
                   className={cn(
-                    'rogym-notification-panel__item block w-full min-h-[56px] border-b border-line-subtle last:border-b-0 bg-transparent text-left px-4 py-3 cursor-pointer transition-colors duration-150 hover:bg-surface-card-hover',
+                    'rogym-notification-panel__item block w-full min-h-14 border-b border-line-subtle last:border-b-0 bg-transparent text-left px-4 py-3 cursor-pointer transition-colors duration-150 hover:bg-surface-card-hover',
                     item.unread && 'is-unread bg-status-success-bg'
                   )}
                 >

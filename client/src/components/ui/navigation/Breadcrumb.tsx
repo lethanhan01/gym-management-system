@@ -82,7 +82,7 @@ export const BreadcrumbPage = React.forwardRef<
   <span
     ref={ref}
     aria-current="page"
-    className={cn('font-semibold text-fg-primary truncate max-w-[200px] sm:max-w-none', className)}
+    className={cn('font-semibold text-fg-primary truncate max-w-48 sm:max-w-none', className)}
     {...props}
   />
 ))

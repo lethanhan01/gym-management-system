@@ -36,7 +36,7 @@ export function ExercisePickerItem({
             alt={item.name}
             aspectRatio="1/1"
             fit="contain"
-            className="h-full w-full bg-white p-0.5"
+            className="h-full w-full bg-surface-card p-0.5"
             containerClassName="h-full w-full"
             fallbackIcon={<Dumbbell size={18} className="text-fg-subtle" />}
           />

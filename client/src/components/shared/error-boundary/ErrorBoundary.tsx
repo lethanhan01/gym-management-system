@@ -77,7 +77,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           as="div"
           role="alert"
           aria-live="assertive"
-          className="flex min-h-[400px] w-full flex-col items-center justify-center border-status-danger-border p-8 text-center shadow-glass"
+          className="flex min-h-96 w-full flex-col items-center justify-center border-status-danger-border p-4 sm:p-8 text-center shadow-glass"
         >
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-danger-bg text-status-danger-fg">
             <AlertTriangle className="h-8 w-8" />

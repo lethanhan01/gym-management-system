@@ -118,7 +118,7 @@ export function SessionSidebar({
             {t('workout.schedule.nextSession')}
           </Text>
           <HStack align="start" gap={4}>
-            <Box className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[14px] border border-action-accent/20 bg-action-accent/10">
+            <Box className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[14px] border border-action-accent/20 bg-action-accent/10">
               <User size={24} className="text-action-accent" />
             </Box>
             <VStack gap={1} className="min-w-0 flex-1">

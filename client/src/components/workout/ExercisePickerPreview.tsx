@@ -15,7 +15,7 @@ export function ExercisePickerPreview({
   return (
     <div className="flex items-center gap-3.5 rounded-xl border border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.04] p-3 text-xs">
       {selectedExercise.gifUrl || selectedExercise.imageUrl ? (
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white p-1 flex items-center justify-center border border-white/10">
+        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-card p-1 flex items-center justify-center border border-white/10">
           <Image
             src={selectedExercise.gifUrl || selectedExercise.imageUrl}
             alt={selectedExercise.name}

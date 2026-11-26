@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Clock, FastForward, Pause, Play } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
 import { Image } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import type { SessionTimerRuntime } from './sessionDraft'
@@ -68,9 +69,13 @@ export function RestSegmentDisplay({
 
       {/* Integrated Countdown Progress Bar */}
       <Box className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-status-warning-border/40 bg-bg-surface">
-        <Box
-          className="h-full bg-status-warning-solid transition-[width] duration-200 motion-reduce:transition-none"
-          style={{ width: `${segmentProgress}%` }}
+        <ProgressBar
+          value={segmentProgress}
+          max={100}
+          tone="warning"
+          className="h-full"
+          trackClassName="h-full rounded-none bg-transparent"
+          barClassName="h-full rounded-none bg-status-warning-solid transition-[width] duration-200 motion-reduce:transition-none"
         />
         <Box className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           {formatTimer(segmentRemaining)}

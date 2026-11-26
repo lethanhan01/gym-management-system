@@ -55,7 +55,7 @@ function StepIndicator({ current }: Readonly<{ current: number }>) {
                   done
                     ? 'bg-action-primary text-action-primary-fg'
                     : active
-                      ? 'border-2 border-action-primary bg-transparent text-action-primary'
+                      ? 'ring-2 ring-action-primary bg-transparent text-action-primary'
                       : 'border border-line-subtle bg-transparent text-fg-dim'
                 )}
               >

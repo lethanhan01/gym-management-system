@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/actions'
+import { ProgressBar } from '@/components/ui/feedback'
 import { Box, VStack } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
@@ -45,12 +46,15 @@ export function WorkoutCelebrationModal({
           {t('workout.createSession.celebrationSubtitle', { seconds: celebrationSeconds })}
         </Text>
 
-        <Box className="mt-6 w-full max-w-xs overflow-hidden rounded-full bg-bg-elevated h-2">
-          <Box
-            className="h-full bg-gradient-to-r from-status-success-fg to-action-accent transition-all duration-1000 ease-linear"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </Box>
+        <ProgressBar
+          value={progressPercent}
+          max={100}
+          tone="success"
+          size="sm"
+          className="mt-6 w-full max-w-xs"
+          trackClassName="bg-bg-elevated"
+          barClassName="bg-gradient-to-r from-status-success-fg to-action-accent transition-all duration-1000 ease-linear"
+        />
       </VStack>
     </Modal>
   )

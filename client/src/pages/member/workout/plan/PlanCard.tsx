@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ChevronDown,
@@ -10,8 +9,9 @@ import {
   Play,
   Trash2,
 } from 'lucide-react'
-import { Button } from '@/components/ui/actions'
+import { Button, ButtonLink } from '@/components/ui/actions'
 import { Badge, Card } from '@/components/ui/data-display'
+import { ProgressBar } from '@/components/ui/feedback'
 import { Box, HStack, VStack } from '@/components/ui/layout'
 import { ConfirmDialog } from '@/components/ui/overlay'
 import { Heading, Text } from '@/components/ui/typography'
@@ -35,7 +35,6 @@ export function PlanCard({
   isPT,
   onDelete,
 }: Readonly<PlanCardProps>) {
-  const navigate = useNavigate()
   const { t } = useTranslation('member')
   const [expanded, setExpanded] = useState(false)
   const [deleteConfirm, setDeleteConfirm] = useState(false)
@@ -106,25 +105,25 @@ export function PlanCard({
         </Box>
 
         <HStack gap={1} className="gap-1.5 shrink-0">
-          <Button
+          <ButtonLink
             variant="icon"
             size="sm"
-            onClick={() => navigate('/member/workout/create-session')}
+            to="/member/workout/create-session"
             aria-label={t('workout.myPlan.actionCreateSession')}
             title={t('workout.myPlan.actionCreateSession')}
           >
             <Play size={14} />
-          </Button>
+          </ButtonLink>
           {canEdit ? (
-            <Button
+            <ButtonLink
               variant="icon"
               size="sm"
-              onClick={() => navigate(`/member/workout/builder/${assignment.planId}`)}
+              to={`/member/workout/builder/${assignment.planId}`}
               aria-label={t('workout.myPlan.actionEditPlan')}
               title={t('workout.myPlan.actionEditPlan')}
             >
               <Pencil size={14} />
-            </Button>
+            </ButtonLink>
           ) : null}
           {canEdit ? (
             <Button
@@ -146,12 +145,14 @@ export function PlanCard({
             <Text as="span" size="xs" weight="medium" tone="muted">{t('workout.myPlan.progressLabel')}</Text>
             <Text as="span" size="xs" weight="bold" tone="success">{assignment.progress.percentage}%</Text>
           </HStack>
-          <Box className="h-2 w-full overflow-hidden rounded-full bg-bg-elevated">
-            <Box
-              className="h-full rounded-full bg-status-success-solid transition-all duration-500"
-              style={{ width: `${Math.min(100, Math.max(0, assignment.progress.percentage))}%` }}
-            />
-          </Box>
+          <ProgressBar
+            value={assignment.progress.percentage}
+            max={100}
+            tone="success"
+            size="sm"
+            trackClassName="bg-bg-elevated"
+            barClassName="bg-status-success-solid transition-all duration-500"
+          />
           <HStack justify="between" className="mt-2 text-[11px] text-fg-muted">
             <Text as="span" size="xs" tone="muted" className="text-[11px]">
               {t('workout.myPlan.progressSets', {

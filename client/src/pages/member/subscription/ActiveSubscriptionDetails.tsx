@@ -91,7 +91,7 @@ export function ActiveSubscriptionDetails({
       {/* Two-column layout */}
       <Grid cols={1} gap={5} className="xl:grid-cols-[0.9fr_1fr]">
         {/* ── LEFT: main subscription card ── */}
-        <Card variant="compact" className="p-8 flex flex-col gap-6">
+        <Card variant="compact" className="p-5 sm:p-8 flex flex-col gap-6">
           <Box>
             <Badge tone={SUB_STATUS_MAP[realStatus]?.tone ?? 'neutral'}>
               {t(`subscription.current.statusLabel.${realStatus}`, {

@@ -47,7 +47,7 @@ export function VirtualDataTable<T>({
     return (
       <div
         className={cn(
-          'flex items-center justify-center rounded-xl border border-border bg-surface-card p-8 text-center text-surface-card-muted-fg',
+          'flex items-center justify-center rounded-xl border border-border bg-surface-card p-4 sm:p-8 text-center text-surface-card-muted-fg',
           className
         )}
       >
@@ -76,6 +76,7 @@ export function VirtualDataTable<T>({
         'relative w-full overflow-auto rounded-xl border border-border bg-surface-card',
         className
       )}
+      // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic virtualizer runtime geometry]
       style={{ height: `${height}px` }}
       role="region"
       aria-label="Bảng dữ liệu ảo hóa"
@@ -96,6 +97,7 @@ export function VirtualDataTable<T>({
 
       {/* Virtualized Rows Container */}
       <div
+        // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic virtualizer runtime geometry]
         style={{
           height: `${rowVirtualizer.getTotalSize() || data.length * estimateRowHeight}px`,
           width: '100%',
@@ -111,6 +113,7 @@ export function VirtualDataTable<T>({
               key={key}
               data-index={virtualRow.index}
               className="absolute left-0 top-0 flex w-full border-b border-border/50 text-surface-card-fg transition-colors hover:bg-surface-elevated/40"
+              // rogym-convention-exempt: NO_INLINE_STYLE [until: 2026-12-31] [Dynamic virtualizer runtime geometry]
               style={{
                 height: `${virtualRow.size}px`,
                 transform: `translateY(${virtualRow.start}px)`,

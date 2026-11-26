@@ -27,7 +27,7 @@ export function ChooseTrainerToolbar({
       gap={3}
       className="sm:flex-row sm:items-center p-3 rounded-2xl bg-surface-card border border-border-default"
     >
-      <Box className="flex-1 min-w-[240px]">
+      <Box className="flex-1 min-w-60">
         <SearchInput
           value={searchQuery}
           onChange={onSearchChange}

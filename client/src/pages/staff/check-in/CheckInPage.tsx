@@ -114,7 +114,7 @@ attendanceService
       <div className="space-y-4">
         <div className="flex justify-center">
           <div className="inline-flex rounded-2xl bg-[var(--primitive-white)] p-4 shadow-sm">
-            <QRCodeCanvas value={qrToken.token} size={256} className="block h-[256px] w-[256px]" />
+            <QRCodeCanvas value={qrToken.token} size={256} className="block h-64 w-64" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-sm">

@@ -100,7 +100,7 @@ export function NotificationPanel({
   return (
     <section
       className={cn(
-        'rogym-notification-panel absolute z-50 top-12 right-0 flex w-[min(360px,calc(100vw-2rem))] max-h-[420px] flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated shadow-glass max-md:fixed max-md:inset-x-3 max-md:top-16 max-md:bottom-[calc(var(--rogym-bottom-nav-height,64px)+env(safe-area-inset-bottom,0px)+12px)] max-md:w-auto max-md:max-h-none',
+        'rogym-notification-panel absolute z-50 top-12 right-0 flex w-[min(360px,calc(100vw-2rem))] max-h-96 flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated shadow-glass max-md:fixed max-md:inset-x-3 max-md:top-16 max-md:bottom-[calc(var(--rogym-bottom-nav-height,64px)+env(safe-area-inset-bottom,0px)+12px)] max-md:w-auto max-md:max-h-none',
         className
       )}
       aria-labelledby={titleId}

@@ -21,9 +21,9 @@ export interface FilterDropdownProps {
 }
 
 const sizeClasses: Record<FilterDropdownSize, string> = {
-  sm: 'min-h-[38px] h-[38px] w-[38px] sm:w-auto px-0 sm:px-3 text-xs gap-1.5 justify-center cursor-pointer',
-  md: 'min-h-[44px] h-11 w-11 sm:w-auto px-0 sm:px-3.5 text-sm gap-2 justify-center cursor-pointer',
-  lg: 'min-h-[50px] h-[50px] w-[50px] sm:w-auto px-0 sm:px-4 text-base gap-2.5 justify-center cursor-pointer',
+  sm: 'min-h-10 h-10 w-10 sm:w-auto px-0 sm:px-3 text-xs gap-1.5 justify-center cursor-pointer',
+  md: 'min-h-11 h-11 w-11 sm:w-auto px-0 sm:px-3.5 text-sm gap-2 justify-center cursor-pointer',
+  lg: 'min-h-12 h-12 w-12 sm:w-auto px-0 sm:px-4 text-base gap-2.5 justify-center cursor-pointer',
 }
 
 const iconSizes: Record<FilterDropdownSize, number> = {
@@ -33,9 +33,9 @@ const iconSizes: Record<FilterDropdownSize, number> = {
 }
 
 const badgeClasses: Record<FilterDropdownSize, string> = {
-  sm: 'h-4 min-w-[16px] px-1 text-[10px]',
-  md: 'h-5 min-w-[20px] px-1.5 text-xs',
-  lg: 'h-5 min-w-[20px] px-1.5 text-xs',
+  sm: 'h-4 min-w-4 px-1 text-[10px]',
+  md: 'h-5 min-w-5 px-1.5 text-xs',
+  lg: 'h-5 min-w-5 px-1.5 text-xs',
 }
 
 export function FilterDropdown({
@@ -87,7 +87,7 @@ export function FilterDropdown({
       <PopoverContent
         align="end"
         sideOffset={8}
-        className="min-w-[260px] p-5 rounded-2xl border border-line-accent-subtle bg-surface-card shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+        className="min-w-64 p-5 rounded-2xl border border-line-accent-subtle bg-surface-card shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
       >
         {displayTitle && <p className="mb-4 text-sm font-bold text-fg-primary">{displayTitle}</p>}
 

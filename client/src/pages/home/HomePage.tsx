@@ -24,7 +24,7 @@ import pt2 from '@/assets/trainer2.jpg'
 import pt3 from '@/assets/trainer3.jpg'
 import HomeNavbar from '@/components/home/HomeNavbar'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/actions'
-import { Badge, Image } from '@/components/ui/data-display'
+import { Badge, Card, Image } from '@/components/ui/data-display'
 import { cn } from '@/utils/cn'
 
 type TrainingCardProps = {
@@ -88,7 +88,7 @@ const HeroSection = memo(function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-surface-base/70 to-transparent" />
       </div>
-      <div className="relative max-w-[1280px] mx-auto px-10 w-full pt-24 pb-20">
+      <div className="relative max-w-7xl mx-auto px-10 w-full pt-24 pb-20">
         <div className="max-w-[640px]">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-10 rounded-full bg-action-accent" />
@@ -99,7 +99,7 @@ const HeroSection = memo(function HeroSection() {
             <br />
             <span className="text-action-accent">{t('hero.heading2')}</span>
           </h1>
-          <p className="mb-8 max-w-[500px] font-body text-lg text-fg-secondary leading-[1.75]">
+          <p className="mb-8 max-w-lg font-body text-lg text-fg-secondary leading-[1.75]">
             {t('hero.body')}
           </p>
           <div className="flex flex-wrap gap-4">
@@ -162,7 +162,7 @@ const FeatureBar = memo(function FeatureBar() {
 const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, width, height }: TrainingCardProps) {
   const { t } = useTranslation('home')
   return (
-    <div className="group relative rounded-[40px] overflow-hidden cursor-pointer h-[500px] border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
+    <div className="group relative rounded-[40px] overflow-hidden cursor-pointer h-125 border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
       <Image
         src={img}
         alt={title}
@@ -174,7 +174,7 @@ const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, width, 
         containerClassName="absolute inset-0"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-surface-base/95 via-surface-base/35 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 p-8">
+      <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8">
         <div className="mb-3">
           <Badge tone="accent" size="sm" className="font-bold tracking-widest uppercase">
             {tag}
@@ -247,7 +247,9 @@ const TrainingSection = memo(function TrainingSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {extraPrograms.map(([Icon, name, desc]) => (
-            <div
+            <Card
+              as="article"
+              padding="none"
               key={name}
               className="border border-line-accent-subtle rounded-2xl p-6 bg-surface-card hover:bg-surface-card-hover hover:border-line-accent-hover hover:shadow-glass focus-within:border-line-accent-hover focus-within:bg-surface-card-hover focus-within:shadow-glass transition-all duration-300 cursor-pointer"
             >
@@ -256,7 +258,7 @@ const TrainingSection = memo(function TrainingSection() {
               </div>
               <div className="font-semibold mb-1 text-fg-primary font-body text-[15px]">{name}</div>
               <div className="text-fg-secondary font-body text-xs leading-normal">{desc}</div>
-            </div>
+            </Card>
           ))}
         </div>
       </div>
@@ -331,9 +333,11 @@ const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
   const { hot } = plan
   const { t } = useTranslation('home')
   return (
-    <div
+    <Card
+      as="article"
+      padding="none"
       className={cn(
-        'relative rounded-[40px] p-8 flex flex-col cursor-pointer h-full transition-all duration-300',
+        'relative rounded-[40px] p-5 sm:p-8 flex flex-col cursor-pointer h-full transition-all duration-300',
         hot
           ? 'border border-action-primary bg-action-primary text-action-primary-fg shadow-card'
           : 'border border-line-default bg-surface-card hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card'
@@ -406,7 +410,7 @@ const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
       >
         {t('packages.registerBtn')}
       </ButtonLink>
-    </div>
+    </Card>
   )
 })
 
