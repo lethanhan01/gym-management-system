@@ -115,7 +115,7 @@ RoGym là nền tảng quản lý phòng tập thể hình quy mô doanh nghiệ
 - **Quản lý Dữ liệu, Validation & State (`[Active]`):** TanStack Query v5.35 (Server Cache, 13 domains `queryKeys`), `@tanstack/react-virtual` 3.14, Zustand 4.5 (5 Client Stores), Zod 4.6, React Router DOM 6.23, Socket.IO Client 4.8.
 - **Giao diện, i18n, Bảo mật & Mobile (`[Active]`):** Tailwind CSS 4.3 (`@tailwindcss/vite`) kết hợp CSS Design Tokens thuần 100% HEX, Radix UI 1.4, Lucide React Icons, Sonner Toast, `i18next`/`react-i18next`, `dompurify`, `@line/liff` 2.29, `@vercel/analytics`.
 - **Kiểm thử & Kiểm toán (`[Active]`):** Vitest 2.1, React Testing Library 16, `@line/liff-mock`, `audit-conventions.mjs`, `verify-docs-integrity.mjs`.
-- **Công cụ mở rộng trên lộ trình (`[Target]` — chưa cài trong `client/package.json`):** `react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook` (xem chi tiết tại [`client/AGENTS.md`](../AGENTS.md#1-verified-project-stack-clientpackagejson-anti-hallucination)).
+- **Công cụ mở rộng trên lộ trình (`[Target]` — chưa cài trong `client/package.json`):** `react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook` (xem chi tiết tại [`client/AGENTS.md`](../AGENTS.md#1-package-policy-and-anti-hallucination)).
 
 ---
 

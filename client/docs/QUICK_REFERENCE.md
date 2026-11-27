@@ -515,7 +515,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 
 ### 5.12. Bảng Tra Cứu Toàn Diện Quy Chuẩn Kỹ Thuật Vercel (Vercel Master Rules Taxonomy — 120+ Rules)
 
-Hệ thống quy chuẩn Vercel được cấu trúc thành 5 bộ quy tắc chuẩn mực quốc tế kế thừa trực tiếp từ `client/.agents/skills/`:
+Hệ thống quy chuẩn Vercel được cấu trúc thành 5 bộ quy tắc chuẩn mực quốc tế kế thừa trực tiếp từ `.agents/skills/` (theo routing tại [`client/AGENTS.md`](../AGENTS.md)):
 
 | Nhóm Quy Tắc Vercel | Danh Sách Mã Quy Chuẩn Chi Tiết | Chuyên Đề Phụ Trách | Mức Độ |
 | :--- | :--- | :---: | :---: |

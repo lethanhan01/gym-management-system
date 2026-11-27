@@ -114,13 +114,34 @@ export const rules = {
     canonicalId: 'SEM-TOKEN-011',
     docRef: 'SEM-TOKEN-011',
     severity: 'WARNING',
-    description: 'Cấm arbitrary pixel dimensions (vd: w-[320px], h-[45px], gap-[12px]) trong Tailwind classes.',
-    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
-    checkLine: (line, idx, lines, isExempt) => {
+    description: 'Cấm arbitrary pixel dimensions trong Tailwind classes (.tsx) và raw px cho spacing/layout/radius trong CSS (src/styles/*.css).',
+    filter: (rel) =>
+      (rel.endsWith('.tsx') && !isTestFile(rel)) ||
+      (rel.endsWith('.css') &&
+        rel.startsWith('src/styles/') &&
+        !rel.startsWith('src/styles/tokens/') &&
+        rel !== 'src/styles/reset.css'),
+    checkLine: (line, idx, lines, isExempt, rel) => {
       if (isExempt('NO_MAGIC_DIMENSIONS')) return false
-      return /(?:^|\s)-?(?:(?:min-|max-)?[wh]|[pm][xytblr]?|gap|top|bottom|left|right)-\[\d+px\]/.test(line)
+      if (rel?.endsWith('.css')) {
+        const trimmed = line.trim()
+        if (
+          trimmed.startsWith('@media') ||
+          trimmed.startsWith('/*') ||
+          trimmed.startsWith('*') ||
+          trimmed.startsWith('//')
+        ) {
+          return false
+        }
+        return /(?:^|[\s;])(?:(?:min-|max-)?(?:width|height)|padding(?:-(?:top|right|bottom|left))?|margin(?:-(?:top|right|bottom|left))?|gap|row-gap|column-gap|inset(?:-(?:block|inline))?|top|right|bottom|left|border-radius)\s*:[^;]*\b(?!0px\b|1px\b)\d+(?:\.\d+)?px\b/.test(
+          line
+        )
+      }
+      return /(?:^|[\s"'`])-?(?:(?:min-|max-)?[wh]|[pm][xytblr]?|gap|top|bottom|left|right|inset(?:-[xy])?|space-[xy]|rounded(?:-[trblse]{1,2})?)-\[\d+(?:\.\d+)?px\]/.test(
+        line
+      )
     },
-    message: 'Sử dụng arbitrary pixel dimensions thay vì thang kích thước chuẩn của Tailwind hoặc design tokens',
+    message: 'Sử dụng kích thước pixel thô (raw px) thay vì thang spacing chuẩn của Tailwind (w-*, p-*, rounded-*, calc(var(--spacing) * N), rem)',
   },
 
   NO_COMPONENT_COLOR_TOKEN: {

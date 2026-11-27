@@ -1,10 +1,11 @@
-import { useRef, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Settings } from 'lucide-react'
+import { ArrowLeft, PanelLeftClose, PanelLeftOpen, Settings } from 'lucide-react'
 import { useAuthStore } from '@/stores/authStore'
 import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { useChatStore } from '@/stores/chat.store'
+import { cn } from '@/utils/cn'
 import roGymLogo from '@/assets/rogym_logo.svg'
 import { SidebarNav } from './SidebarNav'
 import { SidebarItem } from './SidebarItem'
@@ -13,11 +14,12 @@ import { resolveNavSections } from './sidebar.config'
 import type { SidebarProps } from './sidebar.types'
 
 export function Sidebar({
+  isExpanded = true,
+  onToggleExpand,
   isMobileOpen = false,
   onCloseMobile,
+  className,
 }: Readonly<SidebarProps>) {
-  const [expanded, setExpanded] = useState(false)
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const user = useAuthStore((state) => state.user)
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -26,6 +28,17 @@ export function Sidebar({
     onCloseMobile?.()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
+
+  useEffect(() => {
+    if (!isMobileOpen || !onCloseMobile) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onCloseMobile()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isMobileOpen, onCloseMobile])
 
   const { hasActiveSub } = useActiveSubscription()
   const unreadTotal = useChatStore((s) => s.unreadTotal)
@@ -36,24 +49,7 @@ export function Sidebar({
   const { t: tCommon } = useTranslation('common')
   const { t: tChat } = useTranslation('chat')
 
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
-    }
-  }, [])
-
-  function handleMouseEnter() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current)
-      closeTimerRef.current = null
-    }
-    setExpanded(true)
-  }
-
-  function handleMouseLeave() {
-    closeTimerRef.current = setTimeout(() => setExpanded(false), 1000)
-  }
-
+  const expanded = isExpanded || isMobileOpen
   const role = user?.roles[0]
   const isOwnerInStaffMode = role === 'owner' && pathname.startsWith('/staff')
 
@@ -74,9 +70,12 @@ export function Sidebar({
 
   return (
     <aside
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={`rogym-sidebar ${expanded ? 'is-expanded' : ''} ${isMobileOpen ? 'is-mobile-open' : ''}`}
+      className={cn(
+        'rogym-sidebar',
+        isExpanded && 'is-expanded',
+        isMobileOpen && 'is-mobile-open',
+        className
+      )}
     >
       {/* Logo */}
       <div className="rogym-sidebar__logo flex items-center">
@@ -89,6 +88,7 @@ export function Sidebar({
         <div className="shrink-0 px-2 pt-1">
           {isOwnerInStaffMode ? (
             <button
+              type="button"
               onClick={() => navigate('/owner')}
               title={!expanded ? tOwner('nav.modeBack') : undefined}
               className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-line-accent-subtle text-xs font-medium text-action-accent"
@@ -98,6 +98,7 @@ export function Sidebar({
             </button>
           ) : (
             <button
+              type="button"
               onClick={() => navigate('/staff')}
               title={!expanded ? tOwner('nav.modeOperation') : undefined}
               className="rogym-sidebar__mode-button w-full flex items-center rounded-xl border border-line-subtle text-xs font-medium text-fg-secondary"
@@ -113,6 +114,31 @@ export function Sidebar({
       <div className="flex-1 overflow-y-auto overflow-x-hidden py-3">
         <SidebarNav sections={navSections} expanded={expanded} />
       </div>
+
+      {/* Desktop collapse / expand toggle */}
+      {onToggleExpand && (
+        <div className="hidden shrink-0 border-t border-line-subtle p-2 md:block">
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            aria-expanded={isExpanded}
+            aria-label={
+              isExpanded ? tCommon('nav.collapseSidebar') : tCommon('nav.expandSidebar')
+            }
+            title={!isExpanded ? tCommon('nav.expandSidebar') : undefined}
+            className="rogym-sidebar__mode-button flex w-full items-center rounded-xl border border-line-subtle text-xs font-medium text-fg-secondary hover:text-fg-primary"
+          >
+            {isExpanded ? (
+              <PanelLeftClose size={16} className="shrink-0" aria-hidden="true" />
+            ) : (
+              <PanelLeftOpen size={16} className="shrink-0" aria-hidden="true" />
+            )}
+            <span className="rogym-sidebar__mode-label">
+              {tCommon('nav.collapseSidebar')}
+            </span>
+          </button>
+        </div>
+      )}
     </aside>
   )
 }

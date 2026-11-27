@@ -119,7 +119,15 @@ docs/VI/Diagram/picture/*.svg
 docs/Design/API/postman_collections/
 docs/Design/API/*.postman_collection.json
 
-.agents/
+# Agent customizations: track project-owned rules, hooks & internal skills; ignore third-party skills
+.agents/*
+!.agents/rules/
+!.agents/hooks.json
+!.agents/hooks/
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/rogym-frontend-conventions/
+!.agents/skills/supabase/
 
 # Standalone Portable Design System Kit
 design-system-kit/

@@ -28,6 +28,8 @@
     "logout": "ログアウト",
     "closeMenu": "メニューを閉じる",
     "openMenu": "メニューを開く",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "expandSidebar": "サイドバーを展開",
     "workout": "トレーニング",
     "subscription": "プラン",
     "students": "受講生",

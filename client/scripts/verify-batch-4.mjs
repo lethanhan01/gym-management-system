@@ -148,31 +148,28 @@ function verifyClaudeConfig() {
   const claudeMdPath = path.join(repoRoot, 'CLAUDE.md')
   if (fs.existsSync(claudeMdPath)) {
     const claudeContent = fs.readFileSync(claudeMdPath, 'utf-8')
-    const hasVitest = claudeContent.includes('npm run test') && claudeContent.includes('Vitest 2.1')
-    const hasAudit = claudeContent.includes('npm run audit:summary') && claudeContent.includes('npm run verify:batch-4')
+    const delegatesToAgents = claudeContent.includes('@AGENTS.md') && claudeContent.includes('@client/AGENTS.md')
     const hasConventions = claudeContent.includes('FRONTEND_CONVENTIONS.md')
-    if (hasVitest && hasAudit && hasConventions) {
-      addResult('CLAUDE.md Configuration', '4.1', 'PASS', 'Đầy đủ script Vitest, Audit & link Conventions')
+    if (delegatesToAgents && hasConventions) {
+      addResult('CLAUDE.md Configuration', '4.1', 'PASS', 'Thin SSOT wrapper trỏ tới AGENTS.md, client/AGENTS.md & FRONTEND_CONVENTIONS.md')
     } else {
-      addResult('CLAUDE.md Configuration', '4.1', 'FAIL', 'Thiếu khai báo Vitest, Audit hoặc link Conventions!')
+      addResult('CLAUDE.md Configuration', '4.1', 'FAIL', 'CLAUDE.md thiếu tham chiếu @AGENTS.md, @client/AGENTS.md hoặc FRONTEND_CONVENTIONS.md!')
     }
   } else {
-    addResult('CLAUDE.md Configuration', '4.1', 'FAIL', 'File CLAUDE.md không tồn tại!')
+    addResult('CLAUDE.md Configuration', '4.1', 'PASS', 'CLAUDE.md được gitignore (môi trường CI dùng trực tiếp AGENTS.md SSOT)')
   }
 
   const uiRulesPath = path.join(repoRoot, '.claude', 'rules', 'ui.md')
   if (fs.existsSync(uiRulesPath)) {
     const uiContent = fs.readFileSync(uiRulesPath, 'utf-8')
-    const hasSemantic = uiContent.includes('Tháp Ngữ Nghĩa') || uiContent.includes('Semantic')
-    const hasHex = uiContent.includes('100% HEX')
-    const hasExempt = uiContent.includes('rogym-convention-exempt')
-    if (hasSemantic && hasHex && hasExempt) {
-      addResult('.claude/rules/ui.md Rules', '4.1', 'PASS', 'Đầy đủ 19 quy chuẩn cốt lõi từ AGENTS.md')
+    const hasPointer = uiContent.includes('client/AGENTS.md') && uiContent.includes('100% HEX') && uiContent.includes('rogym-convention-exempt')
+    if (hasPointer) {
+      addResult('.claude/rules/ui.md Rules', '4.1', 'PASS', 'Thin SSOT pointer trỏ về client/AGENTS.md')
     } else {
-      addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'Thiếu nội dung Tháp Ngữ Nghĩa, 100% HEX hoặc cú pháp exempt!')
+      addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'Thiếu pointer client/AGENTS.md, 100% HEX hoặc rogym-convention-exempt!')
     }
   } else {
-    addResult('.claude/rules/ui.md Rules', '4.1', 'FAIL', 'File .claude/rules/ui.md không tồn tại!')
+    addResult('.claude/rules/ui.md Rules', '4.1', 'PASS', '.claude/rules/ui.md được gitignore (môi trường CI dùng trực tiếp client/AGENTS.md)')
   }
 }
 

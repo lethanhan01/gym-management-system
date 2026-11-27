@@ -378,13 +378,29 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
     describe('NO_MAGIC_DIMENSIONS', () => {
       const rule = ALL_RULES.NO_MAGIC_DIMENSIONS
 
-      it('PASS: standard Tailwind spacing scale', () => {
-        expect(rule.checkLine('<div className="w-16 h-12 p-4 gap-2" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+      it('PASS: standard Tailwind spacing scale in TSX and CSS variables in stylesheets', () => {
+        expect(rule.checkLine('<div className="w-16 h-12 pl-20 pl-64 rounded-2xl gap-2" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+        expect(rule.checkLine('width: calc(var(--spacing) * 60);', 0, [], noExempt, 'src/styles/globals.css')).toBe(false)
+        expect(rule.checkLine('border-radius: var(--radius-2xl);', 0, [], noExempt, 'src/styles/globals.css')).toBe(false)
+        expect(rule.checkLine('border: 1px solid var(--color-line-accent-subtle);', 0, [], noExempt, 'src/styles/globals.css')).toBe(false)
+        expect(rule.checkLine('@media (min-width: 768px) {', 0, [], noExempt, 'src/styles/globals.css')).toBe(false)
+        expect(rule.checkLine('padding-left: 0px;', 0, [], noExempt, 'src/styles/globals.css')).toBe(false)
       })
 
-      it('FAIL: arbitrary pixel dimensions', () => {
+      it('FAIL: arbitrary pixel dimensions in TSX and raw px spacing/layout in CSS', () => {
         expect(rule.checkLine('<div className="p-4 w-[320px]" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
         expect(rule.checkLine('<div className="h-full gap-[14px]" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+        expect(rule.checkLine('<div className="inset-[12px] rounded-[20px]" />', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+        expect(rule.checkLine('width: 68px;', 0, [], noExempt, 'src/styles/globals.css')).toBe(true)
+        expect(rule.checkLine('padding-left: 80px;', 0, [], noExempt, 'src/styles/globals.css')).toBe(true)
+        expect(rule.checkLine('border-radius: 20px;', 0, [], noExempt, 'src/styles/globals.css')).toBe(true)
+      })
+
+      it('EXEMPT: ignores exempted lines and token/reset stylesheets', () => {
+        expect(rule.checkLine('width: 68px;', 0, [], isExempt, 'src/styles/globals.css')).toBe(false)
+        expect(rule.filter('src/styles/globals.css')).toBe(true)
+        expect(rule.filter('src/styles/tokens/non-color.css')).toBe(false)
+        expect(rule.filter('src/styles/reset.css')).toBe(false)
       })
     })
 

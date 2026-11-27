@@ -2,8 +2,7 @@ import { lazy } from 'react'
 import { Route } from 'react-router-dom'
 import { ProtectedRoute } from '../components/shared/protected-route/ProtectedRoute'
 import { SubscriptionRequired } from '../components/shared/subscription-required/SubscriptionRequired'
-
-const DashboardLayout = lazy(() => import('../layouts/DashboardLayout'))
+import { DashboardLayout } from './dashboard-layout.lazy'
 
 // Member — public registration flow
 const RegisterPage = lazy(() => import('../pages/member/register/RegisterPage'))

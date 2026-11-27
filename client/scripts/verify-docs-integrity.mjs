@@ -69,6 +69,7 @@ function getExtendedMarkdownFiles() {
     path.join(CLIENT_DIR, 'AGENTS.md'),
     path.join(CLIENT_DIR, 'README.md'),
     path.join(REPO_ROOT, 'AGENTS.md'),
+    path.join(REPO_ROOT, 'server', 'AGENTS.md'),
   ];
   const collected = [...standalone];
   for (const dir of targetDirs) {
@@ -655,6 +656,60 @@ function checkMarkdownCodeBlocks(targetFiles) {
   return errors;
 }
 
+const AGENT_DOC_BUDGETS = [
+  { rel: 'AGENTS.md', maxLines: 70, maxBytes: 4000 },
+  { rel: 'client/AGENTS.md', maxLines: 100, maxBytes: 6500 },
+  { rel: 'server/AGENTS.md', maxLines: 100, maxBytes: 6500 },
+  { rel: '.agents/skills/rogym-frontend-conventions/SKILL.md', maxLines: 100, maxBytes: 6500 },
+];
+
+const AGENT_STALE_PATTERNS = [
+  { label: '@/lib/date (use @/utils/date)', pattern: /@\/lib\/date\b/ },
+  { label: 'queryKeys.ts (use @/lib/query-keys)', pattern: /\bqueryKeys\.ts\b/ },
+  { label: 'feature-flag.store (non-existent store)', pattern: /\bfeature-flag\.store\b/ },
+  { label: 'useSubscriptionStore (non-existent store)', pattern: /\buseSubscriptionStore\b/ },
+  {
+    label: 'Markdown link into gitignored third-party skill',
+    pattern: /\]\([^)]*\.agents\/skills\/(?:vercel-|tanstack-|deploy-to-vercel|web-design-guidelines|writing-guidelines)/,
+  },
+];
+
+function checkAgentDocBudgetsAndHygiene() {
+  console.log('\n🔍 Kiểm tra ngân sách ngữ cảnh (Context Budget) & vệ sinh tệp AGENTS.md...');
+  let errors = 0;
+
+  for (const spec of AGENT_DOC_BUDGETS) {
+    const absPath = path.resolve(REPO_ROOT, spec.rel);
+    if (!fs.existsSync(absPath)) {
+      console.error(`❌ [Agent Budget] Thiếu tệp bắt buộc: ${spec.rel}`);
+      errors++;
+      continue;
+    }
+    const content = fs.readFileSync(absPath, 'utf-8');
+    const lines = content.split('\n').length;
+    const bytes = Buffer.byteLength(content, 'utf-8');
+
+    if (lines > spec.maxLines || bytes > spec.maxBytes) {
+      console.error(
+        `❌ [Agent Budget] ${spec.rel} vượt trần ngữ cảnh: ${lines} dòng / ${bytes} bytes (giới hạn: <= ${spec.maxLines} dòng & <= ${spec.maxBytes} bytes).`
+      );
+      errors++;
+    }
+
+    for (const rule of AGENT_STALE_PATTERNS) {
+      if (rule.pattern.test(content)) {
+        console.error(`❌ [Agent Hygiene] ${spec.rel} chứa tham chiếu lỗi thời/cấm: ${rule.label}`);
+        errors++;
+      }
+    }
+  }
+
+  if (errors === 0) {
+    console.log(`✅ [Agent Budget & Hygiene] ${AGENT_DOC_BUDGETS.length}/${AGENT_DOC_BUDGETS.length} tệp AGENTS/Skill đạt chuẩn ngân sách & sạch tham chiếu lỗi thời.`);
+  }
+  return errors;
+}
+
 function checkRuleIdTwoWaySync() {
   console.log('\n🔍 Đối soát 2 chiều Core Rule IDs giữa QUICK_REFERENCE.md và 17 chuyên đề (01..17)...');
   const quickRefPath = path.resolve(DOCS_DIR, 'QUICK_REFERENCE.md');
@@ -750,6 +805,7 @@ function verifyFiles() {
   totalWarnings += appendixResult.warnings;
 
   totalErrors += checkRuleIdTwoWaySync();
+  totalErrors += checkAgentDocBudgetsAndHygiene();
 
   console.log('\n📊 Thống kê cấu trúc hiện tại (Core Docs):');
   console.table(fileStats);

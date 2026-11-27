@@ -58,6 +58,12 @@ jobs:
       - name: Lint
         run: npm run lint --if-present
 
+      - name: Verify docs & agent rules
+        run: npm run verify:docs
+
+      - name: Audit frontend conventions
+        run: npm run audit:strict
+
       - name: Test
         run: npm run test:coverage --if-present
         env:

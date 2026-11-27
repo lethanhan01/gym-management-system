@@ -1,8 +1,7 @@
 import { lazy } from 'react'
 import { Route } from 'react-router-dom'
 import { ProtectedRoute } from '../components/shared/protected-route/ProtectedRoute'
-
-const DashboardLayout = lazy(() => import('../layouts/DashboardLayout'))
+import { DashboardLayout } from './dashboard-layout.lazy'
 
 // Trainer
 const TrainerDashboardPage = lazy(() => import('../pages/trainer/DashboardPage'))

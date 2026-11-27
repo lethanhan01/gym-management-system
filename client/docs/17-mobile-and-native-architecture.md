@@ -4,7 +4,7 @@
 > **Phạm vi kỹ thuật:** Kiến trúc di động đa nền tảng (Universal Mobile Architecture), Tối ưu hóa trình duyệt nhúng LINE LIFF (In-App Browser), Ảo hóa danh sách di động (FlashList & TanStack Virtual), Hoạt ảnh tăng tốc phần cứng (GPU-Accelerated Transforms), Quản trị vùng an toàn (Safe Area Insets), Chuẩn công thái học ngón cái Touch Targets ($\ge 44\text{px}$), Cấm rò rỉ cú pháp `&&` trong JSX di động, Chiến lược chia sẻ mã nguồn Monorepo  
 > **Cổng quy chuẩn chính:** [`client/FRONTEND_CONVENTIONS.md`](../FRONTEND_CONVENTIONS.md) | [Bản Đồ Tài Liệu](./README.md)  
 > **Cơ sở tham chiếu quốc tế:**  
-> - [Vercel React Native Skills Specification](../.agents/skills/vercel-react-native-skills/SKILL.md)  
+> - Vercel React Native Skills Specification (`vercel-react-native-skills`, tham khảo cho ứng dụng Expo/React Native tách riêng)  
 > - [Shopify FlashList Architecture Guide](https://shopify.github.io/flash-list/)  
 > - [Software Mansion React Native Reanimated 3](https://docs.swmansion.com/react-native-reanimated/)  
 > - [LINE Front-end Framework (LIFF) Documentation](https://developers.line.biz/en/docs/liff/)  

@@ -8,7 +8,24 @@ import { authService } from '@/services/auth.service'
 import { makeSubscription } from '@/test/subscriptionFactory'
 import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
 
-vi.mock('@/components/shared/sidebar/Sidebar', () => ({ Sidebar: () => <div>Sidebar</div> }))
+vi.mock('@/components/shared/sidebar/Sidebar', () => ({
+  Sidebar: ({
+    isExpanded,
+    onToggleExpand,
+  }: {
+    isExpanded?: boolean
+    onToggleExpand?: () => void
+  }) => (
+    <div data-testid="mock-sidebar" data-expanded={String(isExpanded)}>
+      Sidebar
+      {onToggleExpand && (
+        <button type="button" onClick={onToggleExpand}>
+          Toggle Sidebar
+        </button>
+      )}
+    </div>
+  ),
+}))
 vi.mock('@/components/shared/topbar/Topbar', () => ({ Topbar: () => <div>Topbar</div> }))
 const subscriptionExpiryCallbacks = vi.hoisted(() => [] as Array<() => void>)
 const toastMock = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }))
@@ -56,9 +73,40 @@ function renderLayout(initialEntry = '/member', queryClient = createTestQueryCli
   )
 }
 
+function mockViewportMatchMedia(matchesDesktopWide: boolean) {
+  const listeners = new Set<(event: MediaQueryListEvent) => void>()
+  const mql = {
+    matches: matchesDesktopWide,
+    media: '(min-width: 1024px)',
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn((event: string, cb: (e: MediaQueryListEvent) => void) => {
+      if (event === 'change') listeners.add(cb)
+    }),
+    removeEventListener: vi.fn((event: string, cb: (e: MediaQueryListEvent) => void) => {
+      if (event === 'change') listeners.delete(cb)
+    }),
+    dispatchEvent: vi.fn(),
+  }
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    configurable: true,
+    value: vi.fn().mockImplementation(() => mql),
+  })
+  return {
+    setMatches(next: boolean) {
+      mql.matches = next
+      listeners.forEach((cb) => cb({ matches: next, media: mql.media } as MediaQueryListEvent))
+    },
+  }
+}
+
 describe('DashboardLayout subscription orchestration', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    window.localStorage.clear()
+    mockViewportMatchMedia(true)
     subscriptionExpiryCallbacks.length = 0
     useAuthStore.getState().clearAuth()
   })
@@ -221,5 +269,87 @@ describe('DashboardLayout subscription orchestration', () => {
 
     // 5. Backdrop biến mất sau khi đóng
     expect(screen.queryByRole('button', { name: 'Đóng menu điều hướng' })).toBeNull()
+  })
+
+  it('defaults sidebar expanded on desktop (>= 1024px) and collapsed on tablet (< 1024px)', async () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '2',
+        email: 'staff@example.com',
+        fullName: 'Staff',
+        roles: ['staff'],
+        memberId: null,
+      },
+      'token'
+    )
+
+    mockViewportMatchMedia(true)
+    const { container, unmount } = renderLayout('/member')
+    const desktopShell = container.querySelector('.rogym-dashboard-layout')
+    expect(desktopShell).toHaveClass('has-sidebar', 'is-sidebar-expanded')
+    expect(screen.getByTestId('mock-sidebar')).toHaveAttribute('data-expanded', 'true')
+    unmount()
+
+    mockViewportMatchMedia(false)
+    const tabletRender = renderLayout('/member')
+    const tabletShell = tabletRender.container.querySelector('.rogym-dashboard-layout')
+    expect(tabletShell).toHaveClass('has-sidebar')
+    expect(tabletShell).not.toHaveClass('is-sidebar-expanded')
+    expect(screen.getByTestId('mock-sidebar')).toHaveAttribute('data-expanded', 'false')
+  })
+
+  it('toggles sidebar state manually and persists user preference to localStorage', () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '3',
+        email: 'owner@example.com',
+        fullName: 'Owner',
+        roles: ['owner'],
+        memberId: null,
+      },
+      'token'
+    )
+
+    mockViewportMatchMedia(true)
+    const { container, unmount } = renderLayout('/member')
+    const shell = container.querySelector('.rogym-dashboard-layout')
+    expect(shell).toHaveClass('is-sidebar-expanded')
+
+    act(() => {
+      screen.getByRole('button', { name: 'Toggle Sidebar' }).click()
+    })
+
+    expect(shell).not.toHaveClass('is-sidebar-expanded')
+    expect(window.localStorage.getItem('rogym-sidebar-expanded')).toBe('false')
+    unmount()
+
+    // Remounting preserves persisted collapsed preference even on wide desktop
+    const remount = renderLayout('/member')
+    expect(remount.container.querySelector('.rogym-dashboard-layout')).not.toHaveClass(
+      'is-sidebar-expanded'
+    )
+    expect(screen.getByTestId('mock-sidebar')).toHaveAttribute('data-expanded', 'false')
+  })
+
+  it('always keeps sidebar visible for members even when subscription is expired', async () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+    mockedGetByMember.mockResolvedValue([
+      makeSubscription({ status: 'expired', endDate: '2026-06-30' }),
+    ])
+
+    const { container } = renderLayout('/member/subscription/setup')
+
+    await waitFor(() => expect(screen.getByText('Setup page')).toBeVisible())
+    expect(screen.getByText('Sidebar')).toBeInTheDocument()
+    expect(container.querySelector('.rogym-dashboard-layout')).toHaveClass('has-sidebar')
   })
 })

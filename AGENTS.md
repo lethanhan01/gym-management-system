@@ -1,63 +1,44 @@
-# RoGym System — Master AI Agent Directives (`AGENTS.md`)
+# RoGym — Master Agent Directives (`AGENTS.md`)
 
-> **Chỉ thị Cốt lõi dành cho Toàn bộ AI Coding Assistants & Subagents**  
-> Áp dụng cho: Antigravity IDE, Claude Code, GitHub Copilot, và các công cụ phát triển AI trong kho lưu trữ `gym-management-system`.
+Single source of truth for all AI coding assistants and subagents working in `gym-management-system`.
 
----
+## 1. Monorepo Layout
 
-## 1. CẤU TRÚC DỰ ÁN & BẢN ĐỒ CHỈ DẪN
+Independent packages with separate `node_modules` and `tsconfig.json`:
+- `client/` — React 19 + Vite + Tailwind CSS v4 + Radix UI + TanStack Query v5 + Zustand + Zod v4 SPA.
+- `server/` — NestJS 10 + Prisma 6 + PostgreSQL (Supabase) REST & WebSocket API.
+- `docs/` — Product, architecture, and operational documentation.
 
-Hệ thống quản lý phòng tập RoGym là một Monorepo gồm 2 phân hệ độc lập hoàn toàn (không dùng chung `node_modules` hay `tsconfig`):
-- `client/`: Single Page Application (React 19 + Vite 5 + Tailwind CSS 4 + Radix UI + TanStack Query v5 + Zustand 4 + Zod 4).
-- `server/`: RESTful Backend (NestJS 10 + Prisma ORM + PostgreSQL / Supabase).
-- `docs/`: Bộ tài liệu nghiệp vụ, thiết kế và vận hành hệ thống.
-- `.agents/`: Hệ thống Customizations của Antigravity (12 Skills & Rules).
+## 2. Mandatory Scope Read Gate
 
-### Các Tài Liệu Quy Chuẩn Chuyên Sâu Cần Tuân Thủ:
-1. **Frontend Architecture, Verified Stack & Hard Constraints:**
-   - [`client/AGENTS.md`](client/AGENTS.md) — Chỉ thị nghiêm ngặt cho Frontend (Verified Stack, Anti-Hallucination, Semantic HTML, 100% HEX Tokens, Skill Routing & Precedence Rule).
-   - [`client/FRONTEND_CONVENTIONS.md`](client/FRONTEND_CONVENTIONS.md) — Cổng quy chuẩn Master 19 Rules & Bảng tra cứu.
-   - [`client/docs/QUICK_REFERENCE.md`](client/docs/QUICK_REFERENCE.md) — Sổ tay tra cứu nhanh 15 phút (Cheat-Recipes & 139 Rule IDs).
-   - [`client/docs/features/README.md`](client/docs/features/README.md) — Hợp đồng triển khai theo tính năng (Feature Implementation Specs).
-2. **Markdown Documentation & Path Rules:**
-   - [`.agents/rules/markdown-standards.md`](.agents/rules/markdown-standards.md) — Tiêu chuẩn viết Markdown, cấu trúc đường dẫn tương đối và cú pháp Mermaid.
-3. **Agent Skills (12 Skills):**
-   - [`.agents/skills/rogym-frontend-conventions/SKILL.md`](.agents/skills/rogym-frontend-conventions/SKILL.md) — Cẩm nang phát triển RoGym Frontend.
-   - [`.agents/skills/supabase/SKILL.md`](.agents/skills/supabase/SKILL.md) — Quy chuẩn tích hợp Supabase & Auth.
-   - Danh mục định tuyến đầy đủ 12 skills (bao gồm `tanstack-integration-best-practices`, `vercel-*`, `web-design-guidelines`, `writing-guidelines`) xem tại [`client/AGENTS.md`](client/AGENTS.md#5-project-skills-routing-precedence-rule-12-skills).
+Read the matching domain contract **before** creating or editing files in that scope:
 
----
+| When your task touches... | Read first |
+| :--- | :--- |
+| `client/**` (UI, hooks, styles, forms, tests) | [`client/AGENTS.md`](client/AGENTS.md) |
+| `server/**` (NestJS, Prisma, SQL, auth, jobs) | [`server/AGENTS.md`](server/AGENTS.md) |
+| Any `*.md` file or Mermaid diagram | [`.agents/rules/markdown-standards.md`](.agents/rules/markdown-standards.md) |
+| Supabase Storage or PostgreSQL RLS/auth | [`.agents/skills/supabase/SKILL.md`](.agents/skills/supabase/SKILL.md) |
 
-## 2. QUY CHUẨN ĐƯỜNG DẪN TÀI LIỆU MARKDOWN (MARKDOWN PATH STANDARDS)
+## 3. Universal Invariants
 
-Khi tạo mới, chỉnh sửa, hoặc trích dẫn mã nguồn trong bất kỳ tệp Markdown (`.md`) nào:
-- ❌ **TUYỆT ĐỐI CẤM** dùng đường dẫn tuyệt đối: `file:///...`, `c:/Users/...`, `C:\...`, `/home/...`.
-- ✅ **BẮT BUỘC** dùng đường dẫn tương đối (Relative Paths) tính từ vị trí tệp Markdown hiện tại (ví dụ: `ui/Button.tsx`, `../shared/Badge.tsx`).
-- ✅ **ĐỒNG BỘ NHÃN & LINK**: Hiển thị nhãn trực quan đúng với đích trỏ (ví dụ: nhãn `ui/SubmitButton.tsx` trỏ tới link tương đối `ui/SubmitButton.tsx`), không che giấu absolute path dưới link text tương đối.
+- **Markdown & Mermaid:** Link internal files using relative paths from the current Markdown file; keep link text aligned with the target. Quote Mermaid node or edge labels containing `()` or `|` using `["..."]` and `|"..."|`.
+- **Frontend baseline:** On pages and feature components, use UI primitives (`<Button>`, `<ButtonLink>`, `<ButtonAnchor>`, `<Form noValidate>`), semantic HTML (or explicit `rogym-convention-exempt`), Semantic Tailwind tokens + standard spacing scale (only `1px` borders, `@media` breakpoints, and `0px` resets may use `px`), and 6/8-digit HEX in `client/src/styles/*.css`.
+- **Backend baseline:** Sync Prisma schema via `prisma:push` + `prisma:generate` only (never `prisma migrate` or destructive reset flags); preserve `BigInt` JSON serialization, `/api/v1/line/webhook` raw body middleware order, and global `JwtAuthGuard` + `RolesGuard`.
+- **Environment truth:** Check `client/package.json` or `server/package.json` before importing packages or running scripts instead of guessing versions or commands.
+- **Language:** Write code identifiers and log messages in English; write inline code comments in Vietnamese where helpful; keep `client/docs/` in Vietnamese.
 
----
+## 4. Completion Verification Gate
 
-## 3. QUY CHUẨN BIỂU ĐỒ MERMAID (MERMAID SYNTAX SAFETY)
+Run every gate matching the directories you modified before finishing:
 
-Để ngăn chặn 100% lỗi cú pháp khi biên dịch sơ đồ Mermaid (`got 'PS'` / `got 'PIPE'`):
-- **Node chứa dấu ngoặc hoặc ký tự đặc biệt:** Luôn bọc nhãn trong cặp nháy kép `["..."]`, đặc biệt là stadium nodes:
-  - `Start(["Thông tin lớp phủ (Overlay)"])`
-- **Nhãn trên đường nối cạnh (`|...|`):** Bắt buộc bọc trong cặp nháy kép nếu có chứa dấu ngoặc đơn `()` hoặc ký tự ngắt:
-  - `NodeA -->|"Nhãn có (ngoặc đơn)"| NodeB`
-
----
-
-## 4. QUY TRÌNH KIỂM SOÁT TOÀN VẸN TRƯỚC KHI HOÀN TẤT TASK
-
-Trước khi bàn giao bất kỳ tính năng hoặc tài liệu nào, Agent bắt buộc chạy bộ kiểm tra tự động:
 ```bash
-# 1. Kiểm tra tính toàn vẹn tài liệu Markdown, Link Paths & 2-Way Rule ID Sync
+# Docs or any *.md / AGENTS.md change
 npm --prefix client run verify:docs
 
-# 2. Kiểm tra tuân thủ Static Audit Frontend (Boy Scout Rule)
-npm --prefix client run audit:strict
+# Frontend (client/**) change
+npm --prefix client run audit:strict && npm --prefix client run type-check && npm --prefix client test
 
-# 3. Kiểm tra TypeScript & Toàn bộ Test Suites
-npm --prefix client run type-check
-npm --prefix client test
+# Backend (server/**) change
+npm --prefix server run db:safety:check && npm --prefix server run lint && npm --prefix server test
 ```

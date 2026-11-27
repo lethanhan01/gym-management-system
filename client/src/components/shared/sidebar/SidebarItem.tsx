@@ -49,7 +49,7 @@ export function SidebarItem({
               tone="danger"
               emphasis="solid"
               size="sm"
-              className="absolute -top-1 -right-1.5 h-4 min-w-4 p-0 px-1 text-[10px] flex items-center justify-center font-bold"
+              className="absolute -top-1 -right-1.5 h-4 min-w-4 p-0 px-1 text-xs leading-none flex items-center justify-center font-bold"
             >
               {badgeContent}
             </Badge>
@@ -62,7 +62,7 @@ export function SidebarItem({
               tone="danger"
               emphasis="solid"
               size="sm"
-              className="ml-2 h-4 min-w-4 p-0 px-1.5 text-[10px] flex items-center justify-center font-bold"
+              className="ml-2 h-4 min-w-4 p-0 px-1.5 text-xs leading-none flex items-center justify-center font-bold"
             >
               {badgeContent}
             </Badge>

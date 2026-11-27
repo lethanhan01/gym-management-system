@@ -16,6 +16,8 @@ import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
 import { useChatNotifications } from '@/hooks/useChatNotifications'
 
 const MEMBER_SUBSCRIPTION_SETUP_PATH = '/member/subscription/setup'
+const SIDEBAR_STORAGE_KEY = 'rogym-sidebar-expanded'
+const DESKTOP_EXPANDED_MEDIA_QUERY = '(min-width: 1024px)'
 const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
   MEMBER_SUBSCRIPTION_SETUP_PATH,
   '/member/subscription/buy',
@@ -30,6 +32,25 @@ const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
 
 function canExpiredMemberAccess(pathname: string): boolean {
   return EXPIRED_MEMBER_ALLOWED_PATHS.has(pathname)
+}
+
+function readStoredSidebarPref(): boolean | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(SIDEBAR_STORAGE_KEY)
+    if (raw === 'true') return true
+    if (raw === 'false') return false
+    return null
+  } catch {
+    return null
+  }
+}
+
+function getDefaultSidebarExpanded(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return true
+  }
+  return window.matchMedia(DESKTOP_EXPANDED_MEDIA_QUERY).matches
 }
 
 export default function DashboardLayout() {
@@ -92,7 +113,30 @@ export default function DashboardLayout() {
     []
   )
 
-  const showSidebar = isMember ? hasActiveSub === true : true
+  const [sidebarPref, setSidebarPref] = useState<boolean | null>(readStoredSidebarPref)
+  const [isDesktopWide, setIsDesktopWide] = useState<boolean>(getDefaultSidebarExpanded)
+  const isSidebarExpanded = sidebarPref ?? isDesktopWide
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    const mediaQuery = window.matchMedia(DESKTOP_EXPANDED_MEDIA_QUERY)
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsDesktopWide(event.matches)
+    }
+    setIsDesktopWide(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  const handleToggleSidebar = () => {
+    const next = !isSidebarExpanded
+    setSidebarPref(next)
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next))
+    } catch {
+      // Ignore storage quota or private mode restrictions
+    }
+  }
 
   // Trạng thái drawer mobile — chỉ có hiệu lực khi viewport < 768px
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
@@ -129,37 +173,36 @@ export default function DashboardLayout() {
 
   return (
     <Box
-      className={`rogym-dashboard-layout min-h-screen bg-background ${showSidebar ? 'has-sidebar' : ''}`}
+      className={`rogym-dashboard-layout has-sidebar min-h-screen bg-background ${
+        isSidebarExpanded ? 'is-sidebar-expanded' : ''
+      }`}
     >
-      {showSidebar && (
-        <>
-          {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
-          {isSidebarOpen && (
-            <Button
-              variant="plain"
-              className="rogym-sidebar-backdrop md:hidden"
-              aria-label="Đóng menu điều hướng"
-              onClick={() => setIsSidebarOpen(false)}
-            />
-          )}
-          <Sidebar isMobileOpen={isSidebarOpen} onCloseMobile={() => setIsSidebarOpen(false)} />
-        </>
+      {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
+      {isSidebarOpen && (
+        <Button
+          variant="plain"
+          className="rogym-sidebar-backdrop md:hidden"
+          aria-label="Đóng menu điều hướng"
+          onClick={() => setIsSidebarOpen(false)}
+        />
       )}
-      <Flex direction="column" className="min-h-screen">
+      <Sidebar
+        isExpanded={isSidebarExpanded}
+        onToggleExpand={handleToggleSidebar}
+        isMobileOpen={isSidebarOpen}
+        onCloseMobile={() => setIsSidebarOpen(false)}
+      />
+      <Flex direction="column" className="rogym-dashboard-main min-h-screen min-w-0">
         {/* Mobile Header Bar */}
         <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
-          {showSidebar ? (
-            <Button
-              variant="icon"
-              onClick={() => setIsSidebarOpen(true)}
-              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
-              aria-label="Mở menu điều hướng"
-            >
-              <Menu size={20} />
-            </Button>
-          ) : (
-            <Box className="w-10" aria-hidden="true" />
-          )}
+          <Button
+            variant="icon"
+            onClick={() => setIsSidebarOpen(true)}
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
+            aria-label="Mở menu điều hướng"
+          >
+            <Menu size={20} />
+          </Button>
         </header>
 
         {/* Unified Topbar - single instance mounted for both mobile and desktop */}
@@ -168,7 +211,7 @@ export default function DashboardLayout() {
         <Box
           ref={contentRef}
           role={hasNestedMain ? undefined : 'main'}
-          className="flex-1 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6"
+          className="flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6"
         >
           <Suspense fallback={<PageLoader />}>
             <ErrorBoundary

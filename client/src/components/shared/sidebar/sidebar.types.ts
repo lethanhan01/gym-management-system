@@ -19,6 +19,8 @@ export interface NavSection {
 }
 
 export interface SidebarProps {
+  isExpanded?: boolean
+  onToggleExpand?: () => void
   isMobileOpen?: boolean
   onCloseMobile?: () => void
   className?: string

@@ -171,7 +171,7 @@ export function WorkoutSessionFinishBar({
     <Box
       as="aside"
       aria-label="Workout session actions"
-      className="fixed bottom-0 left-0 right-0 flex items-center justify-between gap-4 px-6 py-4 backdrop-blur-md bg-surface-card/95 border-t border-action-accent/15 z-10"
+      className="rogym-sidebar-offset-left fixed bottom-0 right-0 flex items-center justify-between gap-4 px-6 py-4 backdrop-blur-md bg-surface-card/95 border-t border-action-accent/15 z-10"
     >
       <Text tone="muted" size="sm">
         {t('workout.session.setsCompleted', {

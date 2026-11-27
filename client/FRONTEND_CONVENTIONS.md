@@ -9,7 +9,7 @@
 
 > [!NOTE]
 > **Quy ước Trạng thái Thư viện (`[Active]` vs `[Target]`):**
-> Toàn bộ phiên bản cài đặt thật được chốt tại [`client/AGENTS.md`](./AGENTS.md#1-verified-project-stack-clientpackagejson-anti-hallucination). Các thư viện thuộc chuẩn doanh nghiệp mục tiêu nhưng **chưa cài** trong `client/package.json` (`react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook`) được gắn nhãn `[Target]` — kỹ sư và AI không tự ý import khi chưa cài đặt.
+> Toàn bộ phiên bản cài đặt thật được chốt tại [`client/AGENTS.md`](./AGENTS.md#1-package-policy-and-anti-hallucination). Các thư viện thuộc chuẩn doanh nghiệp mục tiêu nhưng **chưa cài** trong `client/package.json` (`react-hook-form`, `@hookform/resolvers`, `msw`, `@playwright/test`, `@sentry/react`, `vitest-axe`, `storybook`) được gắn nhãn `[Target]` — kỹ sư và AI không tự ý import khi chưa cài đặt.
 
 > [!TIP]
 > 🚀 **Dành Cho Kỹ Sư Mới — Khởi Động Nhanh Trong 15 Phút:**  

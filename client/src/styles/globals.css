@@ -136,7 +136,16 @@ button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disab
 
   html,
   body,
-  [data-theme] {
+  [data-theme],
+  .rogym-dashboard-main,
+  .rogym-sidebar-offset-left,
+  .rogym-sidebar,
+  .rogym-sidebar__logo,
+  .rogym-sidebar__label,
+  .rogym-sidebar__brand,
+  .rogym-sidebar__mode-label,
+  .rogym-sidebar__subnav,
+  .rogym-sidebar__section-label {
     transition: none;
   }
 
@@ -348,40 +357,51 @@ body,
 
   /* Dashboard Layout & Sidebar */
   .rogym-dashboard-layout {
-    padding-left: 0;
-  }
-
-  .rogym-dashboard-layout.has-sidebar {
-    padding-left: 0;
+    --rogym-sidebar-offset: 0;
   }
 
   @media (min-width: 768px) {
     .rogym-dashboard-layout.has-sidebar {
-      padding-left: 80px;
+      --rogym-sidebar-offset: calc(var(--spacing) * 20);
     }
+
+    .rogym-dashboard-layout.has-sidebar.is-sidebar-expanded {
+      --rogym-sidebar-offset: calc(var(--spacing) * 64);
+    }
+  }
+
+  .rogym-dashboard-main {
+    min-width: 0;
+    padding-left: var(--rogym-sidebar-offset, 0);
+    transition: padding-left 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .rogym-sidebar-offset-left {
+    left: var(--rogym-sidebar-offset, 0);
+    transition: left 280ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .rogym-sidebar {
     position: fixed;
-    inset: 12px auto 12px 12px;
+    inset: calc(var(--spacing) * 3) auto calc(var(--spacing) * 3) calc(var(--spacing) * 3);
     z-index: 40;
     display: flex;
-    width: 68px;
+    width: calc(var(--spacing) * 16);
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--color-line-accent-subtle);
-    border-radius: 20px;
+    border-radius: var(--radius-2xl);
     background: var(--color-surface-card);
     box-shadow: var(--shadow-glass);
     transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .rogym-sidebar.is-expanded {
-    width: 224px;
+    width: calc(var(--spacing) * 60);
   }
 
   .rogym-sidebar__logo {
-    height: 60px;
+    height: calc(var(--spacing) * 16);
     flex-shrink: 0;
     justify-content: center;
     padding-left: 0;
@@ -390,7 +410,7 @@ body,
 
   .rogym-sidebar.is-expanded .rogym-sidebar__logo {
     justify-content: flex-start;
-    padding-left: 16px;
+    padding-left: calc(var(--spacing) * 4);
   }
 
   .rogym-sidebar__label,
@@ -414,25 +434,25 @@ body,
   .rogym-sidebar__brand {
     color: var(--color-fg-primary);
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: var(--text-lg);
     letter-spacing: 0.12em;
   }
 
   .rogym-sidebar.is-expanded .rogym-sidebar__label {
-    max-width: 160px;
-    margin-left: 12px;
+    max-width: calc(var(--spacing) * 44);
+    margin-left: calc(var(--spacing) * 3);
     opacity: 1;
   }
 
   .rogym-sidebar.is-expanded .rogym-sidebar__brand {
-    max-width: 120px;
-    margin-left: 10px;
+    max-width: calc(var(--spacing) * 32);
+    margin-left: calc(var(--spacing) * 2.5);
     opacity: 1;
   }
 
   .rogym-sidebar.is-expanded .rogym-sidebar__mode-label {
-    max-width: 160px;
-    margin-left: 8px;
+    max-width: calc(var(--spacing) * 44);
+    margin-left: calc(var(--spacing) * 2);
     opacity: 1;
   }
 
@@ -443,26 +463,28 @@ body,
   }
 
   .rogym-sidebar__subnav.is-open {
-    max-height: 240px;
+    max-height: calc(var(--spacing) * 60);
   }
 
   .rogym-sidebar__mode-button {
+    min-height: calc(var(--spacing) * 11);
     justify-content: center;
-    padding: 8px 0;
+    padding: calc(var(--spacing) * 2) 0;
   }
 
   .rogym-sidebar.is-expanded .rogym-sidebar__mode-button {
     justify-content: flex-start;
-    padding-left: 12px;
+    padding-left: calc(var(--spacing) * 3);
+    padding-right: calc(var(--spacing) * 3);
   }
 
   .rogym-sidebar__section-label {
-    padding: 0 12px;
+    padding: 0 calc(var(--spacing) * 3);
     max-height: 0;
     overflow: hidden;
     opacity: 0;
     color: var(--color-fg-muted);
-    font-size: 10px;
+    font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -472,9 +494,9 @@ body,
   }
 
   .rogym-sidebar.is-expanded .rogym-sidebar__section-label {
-    max-height: 28px;
-    padding-top: 8px;
-    padding-bottom: 4px;
+    max-height: calc(var(--spacing) * 7);
+    padding-top: calc(var(--spacing) * 2);
+    padding-bottom: var(--spacing);
     opacity: 1;
   }
 
@@ -482,7 +504,7 @@ body,
     .rogym-sidebar {
       inset: 0;
       border-radius: 0;
-      width: 280px;
+      width: calc(var(--spacing) * 72);
       transform: translateX(-100%);
       transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: var(--shadow-glass);
@@ -490,21 +512,21 @@ body,
     }
 
     .rogym-sidebar.is-expanded {
-      width: 280px;
+      width: calc(var(--spacing) * 72);
     }
 
     .rogym-sidebar .rogym-sidebar__label,
     .rogym-sidebar .rogym-sidebar__brand,
     .rogym-sidebar .rogym-sidebar__mode-label {
-      max-width: 160px;
-      margin-left: 12px;
+      max-width: calc(var(--spacing) * 48);
+      margin-left: calc(var(--spacing) * 3);
       opacity: 1;
     }
 
     .rogym-sidebar .rogym-sidebar__section-label {
-      max-height: 28px;
-      padding-top: 8px;
-      padding-bottom: 4px;
+      max-height: calc(var(--spacing) * 7);
+      padding-top: calc(var(--spacing) * 2);
+      padding-bottom: var(--spacing);
       opacity: 1;
     }
 
@@ -517,7 +539,7 @@ body,
       inset: 0;
       z-index: 49;
       background: var(--color-surface-overlay);
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(var(--blur-xs));
     }
   }
 
