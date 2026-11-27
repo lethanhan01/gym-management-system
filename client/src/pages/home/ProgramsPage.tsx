@@ -49,7 +49,7 @@ export default function ProgramsPage() {
                   {x.t}
                 </Badge>
               </Box>
-              <CardTitle size="md" className="mt-1 font-bold text-fg-primary text-lg sm:text-xl">
+              <CardTitle as="h2" size="md" className="mt-1 font-bold text-fg-primary text-lg sm:text-xl">
                 {x.d.split('—')[0]}
               </CardTitle>
               <CardDescription className="mt-2.5 text-fg-secondary leading-relaxed">

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import subscriptionService from '@/services/subscription.service'
+import { useSubscriptionCheck, type SubscriptionCheckResult } from '@/hooks/queries/useSubscriptionQueries'
 import type { Subscription } from '@/types/subscription'
 import packageService from '@/services/package.service'
 import paymentService from '@/services/payment.service'
@@ -40,11 +41,7 @@ export default function CurrentPackagePage() {
 
   const memberId = user?.memberId ?? undefined
 
-  const subscriptionsQuery = useQuery({
-    queryKey: queryKeys.subscription.member(memberId),
-    queryFn: ({ signal }) => (memberId ? subscriptionService.getByMember(memberId, { signal }) : Promise.resolve([])),
-    enabled: Boolean(memberId),
-  })
+  const subscriptionsQuery = useSubscriptionCheck(memberId)
 
   const paymentsQuery = useQuery({
     queryKey: queryKeys.payments.history(memberId),
@@ -53,8 +50,10 @@ export default function CurrentPackagePage() {
   })
 
   const sortedSubs = useMemo(() => {
-    if (!subscriptionsQuery.data) return []
-    return [...subscriptionsQuery.data].sort(
+    const data = subscriptionsQuery.data as SubscriptionCheckResult | Subscription[] | undefined
+    if (!data) return []
+    const list = Array.isArray(data) ? data : (Array.isArray(data.subscriptions) ? data.subscriptions : [])
+    return [...list].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     )
   }, [subscriptionsQuery.data])
@@ -104,7 +103,7 @@ export default function CurrentPackagePage() {
   }
 
   const pkg = packageQuery.data ?? null
-  const payments = (paymentsQuery.data ?? []).slice(0, 3)
+  const payments = Array.isArray(paymentsQuery.data) ? paymentsQuery.data.slice(0, 3) : []
   const loading = (subscriptionsQuery.isLoading || paymentsQuery.isLoading) && !subscriptionsQuery.data
   const error = subscriptionsQuery.isError ? t('subscription.current.errorLoad') : null
 

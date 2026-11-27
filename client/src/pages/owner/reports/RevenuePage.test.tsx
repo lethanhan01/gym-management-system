@@ -224,4 +224,16 @@ describe('Owner RevenuePage', () => {
     expect(await screen.findByText(tOwner('reports.revenue.chartTitle'))).toBeInTheDocument()
     expect(screen.getByText(tOwner('reports.revenue.kpi.totalRevenue'))).toBeInTheDocument()
   })
+
+  it('formats 0..1 ratio renewalRate as percentage (e.g. 0.333 -> 33.3%)', async () => {
+    vi.mocked(reportService.getRenewals).mockResolvedValue({
+      renewed: 1,
+      churned: 2,
+      renewalRate: 0.333,
+    })
+
+    render(<RevenuePage />)
+
+    expect(await screen.findByText('33.3%')).toBeInTheDocument()
+  })
 })

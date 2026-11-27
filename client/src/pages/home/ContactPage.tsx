@@ -107,7 +107,7 @@ export default function ContactPage() {
                 </Flex>
               )}
 
-              <p className="text-xs text-fg-disabled">
+              <p className="text-xs text-fg-muted">
                 {t('contact.demoNote')}
               </p>
             </Form>

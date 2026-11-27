@@ -76,8 +76,8 @@ describe('AttendancePage Component', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
 
     // Previous and Next month buttons exist after loading
-    const prevBtn = await screen.findByRole('button', { name: /previous month/i })
-    const nextBtn = await screen.findByRole('button', { name: /next month/i })
+    const prevBtn = await screen.findByRole('button', { name: /tháng trước|previous month/i })
+    const nextBtn = await screen.findByRole('button', { name: /tháng sau|next month/i })
     expect(prevBtn).toBeInTheDocument()
     expect(nextBtn).toBeInTheDocument()
   })
@@ -86,7 +86,7 @@ describe('AttendancePage Component', () => {
     const user = userEvent.setup()
     renderPage()
 
-    const nextBtn = await screen.findByRole('button', { name: /next month/i })
+    const nextBtn = await screen.findByRole('button', { name: /tháng sau|next month/i })
     await user.click(nextBtn)
 
     // Verify service query called

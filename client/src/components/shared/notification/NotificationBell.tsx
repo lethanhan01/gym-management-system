@@ -49,12 +49,13 @@ export function NotificationBell() {
         )}
         aria-label={tr('notification.ariaLabel')}
       >
-        <Bell size={18} />
+        <Bell size={18} aria-hidden="true" />
         {countLabel && (
           <Badge
             tone="danger"
             emphasis="solid"
             size="sm"
+            aria-hidden="true"
             className="absolute -right-1 -top-1 min-w-4 h-4 p-0 px-1 text-[10px] flex items-center justify-center font-bold"
           >
             {countLabel}

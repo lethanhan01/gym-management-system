@@ -99,7 +99,12 @@ export function StaffProfileInfoCard({
         />
       )}
 
-      <ProfileInfoRow label={t('profile.position')} value={profile?.position ?? 'staff'} />
+      <ProfileInfoRow
+        label={t('profile.position')}
+        value={t(`profile.positions.${(profile?.position ?? 'staff').toLowerCase()}`, {
+          defaultValue: profile?.position ?? 'staff',
+        })}
+      />
 
       <footer className="mt-auto pt-6 flex gap-3">
         {isEditing ? (

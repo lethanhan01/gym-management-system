@@ -135,7 +135,15 @@ export default function FacilityPage() {
                 <p className="mt-0.5 text-xs text-fg-dim">{room.roomCode}</p>
               )}
               <Box className="mt-3 space-y-1 text-sm text-fg-secondary">
-                {room.roomType && <p>{t('facility.roomType', { type: room.roomType })}</p>}
+                {room.roomType && (
+                  <p>
+                    {t('facility.roomType', {
+                      type: t(`facility.roomTypes.${room.roomType.toLowerCase()}`, {
+                        defaultValue: room.roomType,
+                      }),
+                    })}
+                  </p>
+                )}
                 <p>{t('facility.capacity', { n: room.capacity })}</p>
                 {room.description && (
                   <p className="text-xs text-fg-dim line-clamp-2">

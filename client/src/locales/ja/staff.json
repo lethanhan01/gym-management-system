@@ -66,7 +66,13 @@
     "save": "保存",
     "cancel": "キャンセル",
     "logout": "ログアウト",
-    "saveSuccess": "更新に成功しました"
+    "saveSuccess": "更新に成功しました",
+    "positions": {
+      "staff": "スタッフ",
+      "trainer": "トレーナー",
+      "pt": "パーソナルトレーナー",
+      "owner": "マネージャー"
+    }
   },
   "schedule": {
     "title": "勤務スケジュール",
@@ -93,7 +99,9 @@
     "noLogsThisMonth": "今月の勤怠記録はありません",
     "durationMinutes": "{{minutes}}分",
     "durationHours": "{{hours}}時間",
-    "durationHoursMinutes": "{{hours}}時間{{minutes}}分"
+    "durationHoursMinutes": "{{hours}}時間{{minutes}}分",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月"
   },
   "checkIn": {
     "title": "会員チェックイン",
@@ -203,7 +211,15 @@
     "descriptionPlaceholder": "トレーニングルームの簡単な説明...",
     "saveFailed": "ルームを保存できません。",
     "updateSuccess": "施設の更新に成功しました",
-    "createSuccess": "施設の追加に成功しました"
+    "createSuccess": "施設の追加に成功しました",
+    "roomTypes": {
+      "cardio": "カーディオ",
+      "weights": "ウェイトトレーニング",
+      "multipurpose": "多目的",
+      "group_class": "グループクラス",
+      "rehabilitation": "リハビリ",
+      "vip_pt": "VIP PT"
+    }
   },
   "feedback": {
     "title": "会員フィードバック",
@@ -243,6 +259,7 @@
     "actionReject": "却下",
     "actionResolved": "解決済みにする",
     "typeAll": "すべての種別",
+    "severityUrgent": "緊急",
     "severityHigh": "高",
     "severityMedium": "中",
     "severityLow": "低",

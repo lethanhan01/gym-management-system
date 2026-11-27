@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import type { AttendanceLog } from '@/types/attendance'
 import { Button } from '@/components/ui/actions'
@@ -81,6 +82,7 @@ export function AttendanceCalendarView({
   onPrevMonth,
   onNextMonth,
 }: Readonly<AttendanceCalendarViewProps>) {
+  const { t } = useTranslation('member')
   const dowLabels = useMemo(() => getDowLabels(locale), [locale])
   const byDate = useMemo(() => groupLogsByDate(logs), [logs])
   const grid = useMemo(() => buildCalendarGrid(month), [month])
@@ -94,7 +96,7 @@ export function AttendanceCalendarView({
           variant="icon"
           size="sm"
           onClick={onPrevMonth}
-          aria-label="Previous month"
+          aria-label={t('attendance.prevMonth')}
         >
           <ChevronLeft size={16} />
         </Button>
@@ -105,7 +107,7 @@ export function AttendanceCalendarView({
           variant="icon"
           size="sm"
           onClick={onNextMonth}
-          aria-label="Next month"
+          aria-label={t('attendance.nextMonth')}
         >
           <ChevronRight size={16} />
         </Button>

@@ -29,7 +29,8 @@ export function FacilityFeedbackFields({
     >
       <FormField label={t('feedback.send.selectRoom')} required>
         <Select
-          aria-label={t('feedback.send.selectRoom')}
+          id="feedback-room-select"
+          ariaLabel={t('feedback.send.selectRoom')}
           value={selectedRoomId}
           onChange={onRoomChange}
           required
@@ -50,7 +51,8 @@ export function FacilityFeedbackFields({
           hint={t('feedback.send.selectEquipmentHint')}
         >
           <Select
-            aria-label={t('feedback.send.selectEquipment')}
+            id="feedback-equipment-select"
+            ariaLabel={t('feedback.send.selectEquipment')}
             value={selectedEquipmentId}
             onChange={onEquipmentChange}
             placeholder={`-- ${t('feedback.send.allRoomEquipment')} --`}

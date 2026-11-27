@@ -143,6 +143,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
 
         {status && (
           <span
+            role="status"
             className={cn(
               'absolute bottom-0 right-0 rounded-full ring-3 ring-surface-base',
               sizeCfg.statusSize,

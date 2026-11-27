@@ -30,7 +30,7 @@ export function GroupCard({
         <Flex align="center" gap={3}>
           <Box>
             <Flex align="center" gap={2}>
-              <h3 className="font-bold text-fg-primary">{group.name}</h3>
+              <h2 className="font-bold text-fg-primary">{group.name}</h2>
               {isSystem && (
                 <Text className="rounded-sm border border-line-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-fg-dim">
                   {t('rbac.groups.systemBadge')}
@@ -50,9 +50,9 @@ export function GroupCard({
       </Flex>
 
       <section className="mb-1 min-h-22 rounded-xl border border-line-subtle bg-surface-sunken p-3">
-        <h4 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
+        <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-fg-dim">
           {t('rbac.groups.assignedPermissions')}
-        </h4>
+        </h3>
         {group.permissions && group.permissions.length > 0 ? (
           <ul className="flex flex-wrap gap-1.5">
             {group.permissions.slice(0, 6).map((permission) => (

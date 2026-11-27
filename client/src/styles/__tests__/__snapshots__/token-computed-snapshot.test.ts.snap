@@ -81,7 +81,7 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rogym-shadow-warning-glow": "0 0 16px #f59e0b59",
     "--rogym-teal": "#42e09e",
     "--rogym-teal-soft": "#42e09e1f",
-    "--rogym-text-dim": "#ffffff73",
+    "--rogym-text-dim": "#87918d",
     "--rogym-text-faint": "#ffffff40",
     "--rogym-text-muted": "#8ab89c",
     "--rogym-text-on-light": "#0a0f0e",

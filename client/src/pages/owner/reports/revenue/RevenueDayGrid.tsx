@@ -10,6 +10,7 @@ import {
   DOW_HEADERS,
   formatVndShort,
   getMonthQuarterCellBackgroundClass,
+  getRevenueCellTextClasses,
   getWeekCellBackgroundClass,
   LEGEND_SWATCH_CLASSES,
   type FilterMode,
@@ -18,20 +19,26 @@ import {
 function renderWeekCellAmount(
   isFuture: boolean,
   hasRevenue: boolean,
+  isHighIntensity: boolean,
   amount: number,
   emptyLabel: string
 ) {
   if (isFuture) {
-    return <Text className="text-[10px] text-fg-dim">—</Text>
+    return <Text className="text-[10px] text-fg-muted opacity-80">—</Text>
   }
   if (hasRevenue) {
     return (
-      <Text className="text-xs font-semibold text-action-primary leading-tight text-center">
+      <Text
+        className={cn(
+          'text-xs font-semibold leading-tight text-center',
+          isHighIntensity ? 'text-action-primary-fg-strong' : 'text-fg-primary'
+        )}
+      >
         {formatVndShort(amount)}
       </Text>
     )
   }
-  return <Text className="text-[10px] text-fg-dim">{emptyLabel}</Text>
+  return <Text className="text-[10px] text-fg-muted">{emptyLabel}</Text>
 }
 
 function GridTooltip({ date, amount }: Readonly<{ date: string; amount: number }>) {
@@ -89,6 +96,8 @@ export function RevenueDayGrid({
               const amount = date ? (amountMap.get(date) ?? 0) : 0
               const d = date ? new Date(date + 'T00:00:00') : null
               const hasRevenue = !isFuture && amount > 0
+              const isHighIntensity = hasRevenue && maxAmount > 0 && amount / maxAmount >= 0.75
+              const cellText = getRevenueCellTextClasses(hasRevenue, isFuture, isHighIntensity)
               return (
                 <Box
                   key={date ? `rev-day-${date}` : `empty-day-${di}`}
@@ -100,13 +109,16 @@ export function RevenueDayGrid({
                 >
                   {date && (
                     <>
-                      <Text className="text-[11px] text-fg-dim font-medium">{DOW_HEADERS[di]}</Text>
-                      <Text className="text-sm font-bold text-fg-primary">
+                      <Text className={cn('text-[11px] font-medium', cellText.label)}>
+                        {DOW_HEADERS[di]}
+                      </Text>
+                      <Text className={cn('text-sm font-bold', cellText.value)}>
                         {d!.getDate()}/{d!.getMonth() + 1}
                       </Text>
                       {renderWeekCellAmount(
                         isFuture,
                         hasRevenue,
+                        isHighIntensity,
                         amount,
                         t('reports.revenue.gridEmpty')
                       )}
@@ -163,6 +175,8 @@ export function RevenueDayGrid({
                     const amount = date ? (amountMap.get(date) ?? 0) : 0
                     const d = date ? new Date(date + 'T00:00:00') : null
                     const hasRevenue = !isFuture && amount > 0
+                    const isHighIntensity = hasRevenue && maxAmount > 0 && amount / maxAmount >= 0.75
+                    const cellText = getRevenueCellTextClasses(hasRevenue, isFuture, isHighIntensity)
                     return (
                       <Box
                         key={date ? `rev-cell-${date}` : `empty-cell-${wi}-${di}`}
@@ -177,17 +191,11 @@ export function RevenueDayGrid({
                       >
                         {date && (
                           <>
-                            <Text
-                              className={`${dateSize} font-medium leading-tight ${
-                                isFuture ? 'text-fg-dim opacity-40' : 'text-fg-dim'
-                              }`}
-                            >
+                            <Text className={cn(dateSize, 'font-medium leading-tight', cellText.label)}>
                               {d!.getDate()}
                             </Text>
                             {hasRevenue && (
-                              <Text
-                                className={`${amtSize} font-semibold text-fg-primary leading-tight text-center`}
-                              >
+                              <Text className={cn(amtSize, 'font-semibold leading-tight text-center', cellText.value)}>
                                 {formatVndShort(amount)}
                               </Text>
                             )}

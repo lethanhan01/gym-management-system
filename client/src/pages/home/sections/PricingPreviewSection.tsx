@@ -27,9 +27,10 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
     >
       {hot && (
         <Badge
-          tone="accent"
+          tone="neutral"
+          emphasis="solid"
           size="sm"
-          className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-5 py-1 font-bold uppercase tracking-widest shadow-lg"
+          className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-5 py-1 font-bold uppercase tracking-widest shadow-lg bg-surface-base text-fg-primary border border-line-default"
         >
           {t('packages.popular')}
         </Badge>
@@ -37,7 +38,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
       <h3
         className={cn(
           'text-xs font-bold uppercase tracking-[0.25em] mb-4 font-body',
-          hot ? 'text-action-primary-fg/65' : 'text-fg-muted'
+          hot ? 'text-action-primary-fg-strong' : 'text-fg-muted'
         )}
       >
         {plan.tier}
@@ -54,7 +55,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
         <Text
           className={cn(
             'text-sm font-body',
-            hot ? 'text-action-primary-fg/55' : 'text-fg-muted'
+            hot ? 'text-action-primary-fg' : 'text-fg-muted'
           )}
         >
           {plan.unit}
@@ -79,7 +80,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
             <Text
               className={cn(
                 'text-sm leading-[1.55] font-body',
-                hot ? 'text-action-primary-fg/85' : 'text-fg-secondary'
+                hot ? 'text-action-primary-fg' : 'text-fg-secondary'
               )}
             >
               {f}

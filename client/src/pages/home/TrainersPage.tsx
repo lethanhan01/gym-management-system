@@ -47,7 +47,7 @@ export default function TrainersPage() {
               padding="lg"
               className="rounded-[40px] border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
             >
-              <CardTitle size="lg" className="font-bold text-fg-primary tracking-wide">
+              <CardTitle as="h2" size="lg" className="font-bold text-fg-primary tracking-wide">
                 {c.n}
               </CardTitle>
               <Box className="mt-2.5">

@@ -4,7 +4,7 @@ import { StatCard } from '@/components/ui/data-display'
 import { Text } from '@/components/ui/typography'
 import { formatVndCompact } from '@/utils/currency'
 import type { RenewalData } from '@/types/report'
-import { formatGrowthValue } from './revenue-helpers'
+import { formatGrowthValue, formatRenewalRate } from './revenue-helpers'
 
 interface RevenueKpiRowProps {
   total: number
@@ -46,7 +46,7 @@ export function RevenueKpiRow({
       <StatCard
         icon={<RefreshCw size={18} />}
         label={t('reports.revenue.kpi.renewalRate')}
-        value={renewals?.renewalRate != null ? `${renewals.renewalRate.toFixed(1)}%` : '—'}
+        value={formatRenewalRate(renewals?.renewalRate)}
         hint={
           renewals
             ? t('reports.revenue.renewalHint', {

@@ -63,7 +63,7 @@ export function CalendarGridView({
                     className="inline-flex items-center rounded-full bg-action-accent text-status-success-on-solid px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase whitespace-nowrap"
                     aria-label={t('sessions.calendar.today')}
                   >
-                    Today
+                    {t('sessions.calendar.today')}
                   </Text>
                 )}
               </Flex>

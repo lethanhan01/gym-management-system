@@ -61,7 +61,7 @@ const customGroup = makeGroup({
 })
 
 function getCard(groupName: string): HTMLElement {
-  const heading = screen.getByRole('heading', { level: 3, name: groupName })
+  const heading = screen.getByRole('heading', { level: 2, name: groupName })
   const card = heading.closest('article')
   if (!(card instanceof HTMLElement)) throw new Error(`Card for ${groupName} not found`)
   return card
@@ -69,7 +69,7 @@ function getCard(groupName: string): HTMLElement {
 
 async function renderPage() {
   render(<GroupsPage />)
-  await screen.findByRole('heading', { level: 3, name: 'front-desk' })
+  await screen.findByRole('heading', { level: 2, name: 'front-desk' })
 }
 
 describe('Owner GroupsPage (RBAC)', () => {
@@ -184,7 +184,7 @@ describe('Owner GroupsPage (RBAC)', () => {
       expect(rbacService.deleteGroup).toHaveBeenCalledWith('g-custom')
     })
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { level: 3, name: 'front-desk' })).toBeNull()
+      expect(screen.queryByRole('heading', { level: 2, name: 'front-desk' })).toBeNull()
     })
   })
 })

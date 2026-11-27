@@ -97,6 +97,7 @@
     },
     "feedbackTypeLabel": {
       "staff": "Nhân viên",
+      "facility": "Cơ sở vật chất",
       "equipment": "Thiết bị",
       "service": "Dịch vụ"
     }
@@ -445,7 +446,9 @@
       "qr": "QR"
     },
     "errorCalendar": "Không thể tải lịch điểm danh.",
-    "errorList": "Không thể tải lịch sử điểm danh."
+    "errorList": "Không thể tải lịch sử điểm danh.",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau"
   },
   "qrCheckIn": {
     "title": "QR check-in",

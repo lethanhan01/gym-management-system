@@ -173,7 +173,7 @@ export default function TrainerChatPage() {
               title={t('selectStudent', 'Chọn học viên để bắt đầu trò chuyện')}
               description={t(
                 'selectStudentDesc',
-                'Chọn một cuộc trò chuyện từ danh sách hoặc nhắn tin trực tiếp với Huấn luyện viên.'
+                'Chọn một cuộc trò chuyện từ danh sách hoặc nhắn tin trực tiếp với Học viên.'
               )}
               size="lg"
             />

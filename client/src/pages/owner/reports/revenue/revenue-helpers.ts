@@ -25,7 +25,7 @@ export const LEGEND_SWATCH_CLASSES = [
   'bg-action-primary/20',
   'bg-action-primary/40',
   'bg-action-primary/60',
-  'bg-action-primary/80',
+  'bg-action-primary',
 ] as const
 
 export function pad(n: number) {
@@ -113,7 +113,7 @@ export function getCellBgClass(amount: number, max: number): string {
   if (r < 0.25) return 'bg-action-primary/20'
   if (r < 0.5) return 'bg-action-primary/40'
   if (r < 0.75) return 'bg-action-primary/60'
-  return 'bg-action-primary/80'
+  return 'bg-action-primary'
 }
 
 export function formatVndShort(amount: number): string {
@@ -159,4 +159,27 @@ export function formatGrowthValue(growth: number | null): string {
   if (growth === null) return '—'
   const sign = growth >= 0 ? '+' : ''
   return `${sign}${growth.toFixed(1)}%`
+}
+
+export function formatRenewalRate(rate: number | null | undefined): string {
+  if (rate == null || Number.isNaN(rate)) return '—'
+  const pct = rate <= 1 ? rate * 100 : rate
+  return `${pct.toFixed(1)}%`
+}
+
+export function getRevenueCellTextClasses(
+  hasRevenue: boolean,
+  isFuture: boolean,
+  isHighIntensity: boolean
+): { label: string; value: string } {
+  if (isHighIntensity) {
+    return { label: 'text-action-primary-fg', value: 'text-action-primary-fg-strong' }
+  }
+  if (hasRevenue) {
+    return { label: 'text-fg-primary', value: 'text-fg-primary' }
+  }
+  return {
+    label: isFuture ? 'text-fg-muted opacity-80' : 'text-fg-muted',
+    value: 'text-fg-primary',
+  }
 }

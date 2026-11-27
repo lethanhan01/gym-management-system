@@ -89,7 +89,8 @@ export function TrainerFeedbackFields({
 
       <FormField label={hasAssigned ? undefined : t('feedback.send.selectTrainer')} required>
         <Select
-          aria-label={t('feedback.send.selectTrainer')}
+          id="feedback-trainer-select"
+          ariaLabel={t('feedback.send.selectTrainer')}
           value={selectedStaffId}
           onValueChange={onStaffChange}
           required
@@ -110,7 +111,8 @@ export function TrainerFeedbackFields({
           hint={t('feedback.send.selectSessionHint')}
         >
           <Select
-            aria-label={t('feedback.send.selectSession')}
+            id="feedback-session-select"
+            ariaLabel={t('feedback.send.selectSession')}
             value={selectedSessionId}
             onValueChange={onSessionChange}
             placeholder={t('feedback.send.noSessionSelected')}

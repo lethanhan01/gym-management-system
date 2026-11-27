@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type KeyboardEvent,
@@ -61,10 +62,18 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
     },
     ref
   ) => {
-    const { value: activeValue, onValueChange, variant, size, baseId } = useTabsContext()
+    const {
+      value: activeValue,
+      onValueChange,
+      variant,
+      size,
+      baseId,
+      mountedPanels,
+    } = useTabsContext()
     const isActive = activeValue === value
     const tabId = `${baseId}-tab-${value}`
     const panelId = `${baseId}-panel-${value}`
+    const hasMountedPanel = mountedPanels.has(value)
 
     const sizeClass = SIZE_CLASSES[size][variant]
 
@@ -126,7 +135,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         role="tab"
         id={tabId}
         aria-selected={isActive}
-        aria-controls={panelId}
+        aria-controls={hasMountedPanel ? panelId : undefined}
         tabIndex={isActive ? 0 : -1}
         disabled={disabled}
         onClick={(e) => {
@@ -179,10 +188,15 @@ export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
 
 export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
   ({ value, className, children, ...props }, ref) => {
-    const { value: activeValue, baseId } = useTabsContext()
+    const { value: activeValue, baseId, registerPanel } = useTabsContext()
     const isActive = activeValue === value
     const tabId = `${baseId}-tab-${value}`
     const panelId = `${baseId}-panel-${value}`
+
+    useEffect(() => {
+      if (!isActive) return
+      return registerPanel(value)
+    }, [isActive, registerPanel, value])
 
     if (!isActive) return null
 

@@ -41,6 +41,9 @@ export default function PermissionsPage() {
     { value: 'equipment', label: t('rbac.permissions.resources.equipment') },
     { value: 'maintenance', label: t('rbac.permissions.resources.maintenance') },
     { value: 'session', label: t('rbac.permissions.resources.session') },
+    { value: 'exercise', label: t('rbac.permissions.resources.exercise') },
+    { value: 'workout_plan', label: t('rbac.permissions.resources.workout_plan') },
+    { value: 'workout_log', label: t('rbac.permissions.resources.workout_log') },
     { value: 'attendance', label: t('rbac.permissions.resources.attendance') },
     { value: 'progress', label: t('rbac.permissions.resources.progress') },
     { value: 'feedback', label: t('rbac.permissions.resources.feedback') },
@@ -133,7 +136,7 @@ export default function PermissionsPage() {
             <section key={res}>
               <header className="mb-3 flex items-center gap-3">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-action-accent">
-                  {RESOURCES.find((r) => r.value === res)?.label ?? res}
+                  {RESOURCES.find((r) => r.value === res.toLowerCase())?.label ?? res}
                 </h2>
                 <hr aria-hidden="true" className="h-px flex-1 border-0 border-t border-line-subtle" />
                 <Text className="text-xs text-fg-dim">

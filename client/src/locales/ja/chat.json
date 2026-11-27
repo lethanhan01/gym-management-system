@@ -5,7 +5,7 @@
   "noActiveTrainer": "専属トレーナーが設定されていません",
   "noActiveTrainerDesc": "チャットを開始するには、パーソナルトレーナーを登録または選択してください。",
   "selectStudent": "チャットを開始する会員を選択してください",
-  "selectStudentDesc": "リストから会話を選択するか、トレーナーに直接メッセージを送信してください。",
+  "selectStudentDesc": "リストから会話を選択するか、会員に直接メッセージを送信してください。",
   "searchStudents": "名前または会員番号で検索...",
   "searchConversations": "会話を検索...",
   "noConversations": "チャット履歴がありません",

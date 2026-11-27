@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu } from 'lucide-react'
 import { Sidebar } from '@/components/shared/sidebar/Sidebar'
@@ -97,6 +97,27 @@ export default function DashboardLayout() {
 
   // Trạng thái drawer mobile — chỉ có hiệu lực khi viewport < 768px
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const contentRef = useRef<HTMLElement>(null)
+  const [hasNestedMain, setHasNestedMain] = useState(false)
+
+  useLayoutEffect(() => {
+    const node = contentRef.current
+    if (!node) return
+
+    const syncNestedMain = () => {
+      setHasNestedMain(Boolean(node.querySelector('main, [role="main"]')))
+    }
+
+    syncNestedMain()
+    const observer = new MutationObserver(syncNestedMain)
+    observer.observe(node, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['role'],
+    })
+    return () => observer.disconnect()
+  }, [location.pathname])
 
   const getDashboardHome = () => {
     const role = user?.roles[0]
@@ -145,7 +166,11 @@ export default function DashboardLayout() {
         {/* Unified Topbar - single instance mounted for both mobile and desktop */}
         <Topbar className="fixed top-3 right-4 z-50 flex items-center gap-2.5 md:top-4 md:right-5 md:gap-3" />
 
-        <main className="flex-1 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6">
+        <Box
+          ref={contentRef}
+          role={hasNestedMain ? undefined : 'main'}
+          className="flex-1 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6"
+        >
           <Suspense fallback={<PageLoader />}>
             <ErrorBoundary
               resetKeys={[location.pathname]}
@@ -154,7 +179,7 @@ export default function DashboardLayout() {
               <Outlet />
             </ErrorBoundary>
           </Suspense>
-        </main>
+        </Box>
       </Flex>
       <BottomNav />
       <FloatingChatWidget />

@@ -57,6 +57,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     ref
   ) => {
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
+    const [mountedPanels, setMountedPanels] = useState<ReadonlySet<string>>(() => new Set())
     const baseId = useId()
     const isControlled = controlledValue !== undefined
     const currentValue = isControlled ? controlledValue : uncontrolledValue
@@ -71,6 +72,23 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       [isControlled, onValueChange]
     )
 
+    const registerPanel = useCallback((panelValue: string) => {
+      setMountedPanels((prev) => {
+        if (prev.has(panelValue)) return prev
+        const next = new Set(prev)
+        next.add(panelValue)
+        return next
+      })
+      return () => {
+        setMountedPanels((prev) => {
+          if (!prev.has(panelValue)) return prev
+          const next = new Set(prev)
+          next.delete(panelValue)
+          return next
+        })
+      }
+    }, [])
+
     const tabsContextValue = useMemo<TabsContextValue>(
       () => ({
         value: currentValue,
@@ -78,8 +96,10 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         variant,
         size,
         baseId,
+        mountedPanels,
+        registerPanel,
       }),
-      [currentValue, handleValueChange, variant, size, baseId]
+      [currentValue, handleValueChange, variant, size, baseId, mountedPanels, registerPanel]
     )
 
     return (

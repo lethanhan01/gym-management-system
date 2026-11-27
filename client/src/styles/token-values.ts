@@ -40,7 +40,7 @@ export const TOKEN_COLORS = {
   textPrimary: '#ffffff', // @deprecated -> --color-fg-primary
   textSecondary: '#bbcabf', // @deprecated -> --color-fg-secondary
   textMuted: '#8ab89c', // @deprecated -> --color-fg-muted
-  textDim: '#ffffff73', // @deprecated -> --color-fg-subtle
+  textDim: '#87918d', // @deprecated -> --color-fg-subtle
   textFaint: '#ffffff40', // @deprecated -> --color-fg-disabled
   textOnLight: '#0a0f0e', // @deprecated -> --color-fg-on-inverse
   textOnLightMuted: '#00000080', // @deprecated -> --color-fg-on-inverse-muted

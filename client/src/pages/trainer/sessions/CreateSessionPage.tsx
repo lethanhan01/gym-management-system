@@ -131,7 +131,8 @@ export default function CreateSessionPage() {
             {/* 3. Room Selection */}
             <FormField label={t('sessions.create.fieldRoom')} required>
               <Select
-                aria-label={t('sessions.create.fieldRoom')}
+                id="create-session-room"
+                ariaLabel={t('sessions.create.fieldRoom')}
                 value={roomId}
                 onValueChange={setRoomId}
                 required
@@ -164,23 +165,25 @@ export default function CreateSessionPage() {
             />
 
             {/* 5. Summary Feedback Banner */}
-            <Alert
-              tone="info"
-              emphasis="subtle"
-              icon={<Clock3 size={18} className="text-status-info-fg shrink-0" />}
-              title={t('sessions.create.summaryTitle')}
-              description={
-                computedEndTime ? (
-                  <Text as="span" className="font-medium text-fg-primary">
-                    {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''} &rarr;{' '}
-                    {formatDisplayDateTime(computedEndTime)} ({effectiveDuration}{' '}
-                    {t('sessions.create.minutesUnit')})
-                  </Text>
-                ) : (
-                  t('sessions.create.endUnknown')
-                )
-              }
-            />
+            <Alert tone="info" emphasis="subtle">
+              <Alert.Icon icon={<Clock3 size={18} className="text-status-info-fg shrink-0" />} />
+              <section className="flex-1 min-w-0">
+                <h2 className="font-semibold tracking-wide mb-0.5 text-inherit">
+                  {t('sessions.create.summaryTitle')}
+                </h2>
+                <Alert.Description>
+                  {computedEndTime ? (
+                    <Text as="span" className="font-medium text-fg-primary">
+                      {computedStartTime ? formatDisplayDateTime(computedStartTime) : ''} &rarr;{' '}
+                      {formatDisplayDateTime(computedEndTime)} ({effectiveDuration}{' '}
+                      {t('sessions.create.minutesUnit')})
+                    </Text>
+                  ) : (
+                    t('sessions.create.endUnknown')
+                  )}
+                </Alert.Description>
+              </section>
+            </Alert>
           </CardContent>
 
           {/* 6. Footer Actions */}

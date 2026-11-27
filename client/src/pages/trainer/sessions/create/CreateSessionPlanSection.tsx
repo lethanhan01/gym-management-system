@@ -106,7 +106,8 @@ export function CreateSessionPlanSection({
         {!assignmentLoading && !activeAssignment?.plan && (
           <>
             <Select
-              aria-label={t('sessions.create.fieldWorkoutPlan')}
+              id="create-session-workout-plan"
+              ariaLabel={t('sessions.create.fieldWorkoutPlan')}
               value={selectedPlanId}
               onValueChange={setSelectedPlanId}
               required
@@ -135,7 +136,8 @@ export function CreateSessionPlanSection({
           <Skeleton className="h-11 w-full rounded-xl" />
         ) : (
           <Select
-            aria-label={t('sessions.create.fieldPlanDay')}
+            id="create-session-plan-day"
+            ariaLabel={t('sessions.create.fieldPlanDay')}
             value={selectedPlanDayId}
             onValueChange={setSelectedPlanDayId}
             disabled={planDayOptions.length === 0}

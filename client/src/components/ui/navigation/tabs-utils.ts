@@ -9,6 +9,8 @@ export interface TabsContextValue {
   variant: TabsVariant
   size: TabsSize
   baseId: string
+  mountedPanels: ReadonlySet<string>
+  registerPanel: (value: string) => () => void
 }
 
 export const TabsContext = createContext<TabsContextValue | null>(null)

@@ -76,9 +76,9 @@ export const TrainerConversationItem = memo(function TrainerConversationItem({
       />
       <Box className="min-w-0 flex-1">
         <Flex align="center" justify="between" gap={1}>
-          <h4 className="text-sm font-semibold truncate text-fg-primary">
+          <h3 className="text-sm font-semibold truncate text-fg-primary">
             {conv.participant.fullName}
-          </h4>
+          </h3>
           {statusBadge}
         </Flex>
         <Flex align="center" justify="between" gap={2} className="mt-0.5">

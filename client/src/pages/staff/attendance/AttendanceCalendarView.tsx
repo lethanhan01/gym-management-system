@@ -132,7 +132,7 @@ export function AttendanceCalendarView({
           size="compact"
           onClick={onPrevMonth}
           className="h-8 w-8 rounded-full transition-colors hover:bg-surface-card-hover text-fg-muted"
-          aria-label="Previous month"
+          aria-label={t('attendance.prevMonth')}
         >
           <ChevronLeft size={16} />
         </Button>
@@ -143,7 +143,7 @@ export function AttendanceCalendarView({
           size="compact"
           onClick={onNextMonth}
           className="h-8 w-8 rounded-full transition-colors hover:bg-surface-card-hover text-fg-muted"
-          aria-label="Next month"
+          aria-label={t('attendance.nextMonth')}
         >
           <ChevronRight size={16} />
         </Button>

@@ -66,7 +66,13 @@
     "save": "Lưu",
     "cancel": "Hủy",
     "logout": "Đăng xuất",
-    "saveSuccess": "Cập nhật thành công"
+    "saveSuccess": "Cập nhật thành công",
+    "positions": {
+      "staff": "Nhân viên",
+      "trainer": "Huấn luyện viên",
+      "pt": "Personal Trainer",
+      "owner": "Quản lý"
+    }
   },
   "schedule": {
     "title": "Lịch làm việc",
@@ -93,7 +99,9 @@
     "noLogsThisMonth": "Chưa có lần chấm công nào trong tháng",
     "durationMinutes": "{{minutes}} phút",
     "durationHours": "{{hours}} giờ",
-    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút"
+    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau"
   },
   "checkIn": {
     "title": "Check-in hội viên",
@@ -203,7 +211,15 @@
     "descriptionPlaceholder": "Mô tả ngắn về phòng tập...",
     "saveFailed": "Không thể lưu phòng tập.",
     "updateSuccess": "Cập nhật phòng tập thành công",
-    "createSuccess": "Thêm phòng tập thành công"
+    "createSuccess": "Thêm phòng tập thành công",
+    "roomTypes": {
+      "cardio": "Cardio",
+      "weights": "Tạ & Thể hình",
+      "multipurpose": "Đa năng",
+      "group_class": "Lớp nhóm",
+      "rehabilitation": "Phục hồi chức năng",
+      "vip_pt": "VIP PT"
+    }
   },
   "feedback": {
     "title": "Phản hồi hội viên",
@@ -243,6 +259,7 @@
     "actionReject": "Từ chối",
     "actionResolved": "Đánh dấu đã giải quyết",
     "typeAll": "Mọi loại",
+    "severityUrgent": "Khẩn cấp",
     "severityHigh": "Cao",
     "severityMedium": "Trung bình",
     "severityLow": "Thấp",

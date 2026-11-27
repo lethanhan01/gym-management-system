@@ -58,6 +58,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
       : `${percentage}%`
 
     const hasHeader = label || hint || showValue
+    const resolvedAriaLabel = ariaLabel ?? (label ? undefined : 'Progress')
 
     return (
       <div ref={ref} className={cn('w-full', className)} {...props}>
@@ -87,7 +88,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-valuenow={clampedValue}
           aria-valuemin={0}
           aria-valuemax={max}
-          aria-label={ariaLabel}
+          aria-label={resolvedAriaLabel}
           aria-labelledby={label ? `${autoId}-label` : undefined}
           className={cn(
             progressBarTrackVariants({ size }),

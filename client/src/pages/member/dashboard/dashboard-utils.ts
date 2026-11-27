@@ -48,6 +48,7 @@ export const SESSION_STATUS_TONE: Record<string, BadgeTone> = {
 
 export const FEEDBACK_TYPE_TONE: Record<string, BadgeTone> = {
   staff: 'accent',
+  facility: 'warning',
   equipment: 'warning',
   service: 'info',
 }

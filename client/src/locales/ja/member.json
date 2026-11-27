@@ -97,6 +97,7 @@
     },
     "feedbackTypeLabel": {
       "staff": "スタッフ",
+      "facility": "施設・設備",
       "equipment": "設備",
       "service": "サービス"
     }
@@ -445,7 +446,9 @@
       "qr": "QR"
     },
     "errorCalendar": "出席カレンダーを読み込めません。",
-    "errorList": "出席履歴を読み込めません。"
+    "errorList": "出席履歴を読み込めません。",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月"
   },
   "qrCheckIn": {
     "title": "QRチェックイン",

@@ -9,8 +9,23 @@ import { Flex, PageEmptyState } from '@/components/ui/layout'
 
 function feedbackTypeLabel(type: string, t: TFunction<'staff'>) {
   if (type === 'staff') return t('feedback.staff')
+  if (type === 'facility') return t('feedback.facility')
   if (type === 'equipment') return t('feedback.equipment')
   return t('feedback.service')
+}
+
+function severityLabel(severity: string, t: TFunction<'staff'>) {
+  if (severity === 'urgent') return t('feedback.severityUrgent')
+  if (severity === 'high') return t('feedback.severityHigh')
+  if (severity === 'medium') return t('feedback.severityMedium')
+  if (severity === 'low') return t('feedback.severityLow')
+  return severity
+}
+
+function severityTone(severity: string): 'danger' | 'warning' | 'neutral' {
+  if (severity === 'urgent' || severity === 'high') return 'danger'
+  if (severity === 'medium') return 'warning'
+  return 'neutral'
 }
 
 const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feedback: Feedback }) {
@@ -21,13 +36,8 @@ const PendingFeedbackRow = memo(function PendingFeedbackRow({ feedback }: { feed
         <p className="text-sm font-medium text-fg-primary line-clamp-2">{feedback.content}</p>
         <StatusBadge
           status={feedback.severity}
-          tone={
-            feedback.severity === 'high'
-              ? 'danger'
-              : feedback.severity === 'medium'
-                ? 'warning'
-                : 'neutral'
-          }
+          label={severityLabel(feedback.severity, t)}
+          tone={severityTone(feedback.severity)}
         />
       </Flex>
       <p className="mt-1 text-xs text-fg-dim">
