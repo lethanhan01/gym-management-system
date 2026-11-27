@@ -137,7 +137,12 @@ describe('Auth E2E', () => {
 
   describe('POST /api/v1/auth/login', () => {
     it('200 — returns accessToken on valid credentials', async () => {
-      mockUsersService.findByEmailWithRoles.mockResolvedValue(baseUser)
+      mockUsersService.findByEmailWithRoles.mockResolvedValue({
+        ...baseUser,
+        memberId: 10n,
+        memberCode: 'MEM-2026-000010',
+        staffId: null,
+      })
       ;(bcrypt.compare as jest.Mock).mockResolvedValue(true)
 
       const res = await request(app.getHttpServer())
@@ -148,6 +153,10 @@ describe('Auth E2E', () => {
       expect(res.body.success).toBe(true)
       expect(typeof res.body.data.accessToken).toBe('string')
       expect(res.body.data.user.email).toBe('member@gym.local')
+      expect(res.body.data.user.memberId).toBe('10')
+      expect(res.body.data.user.memberCode).toBe('MEM-2026-000010')
+      expect(mockPrisma.staff.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.member.findFirst).not.toHaveBeenCalled()
     })
 
     it('401 — wrong password returns Unauthorized', async () => {

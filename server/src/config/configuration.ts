@@ -169,6 +169,15 @@ function validateDatabaseUrlBasics(url: URL, mode: DatabaseConnectionMode) {
       'Invalid environment configuration:\n  - DATABASE_URL: connection_limit must be a positive integer'
     )
   }
+  for (const param of ['connect_timeout', 'pool_timeout'] as const) {
+    const raw = url.searchParams.get(param)
+    const num = raw && /^\d+$/.test(raw) ? Number(raw) : NaN
+    if (!Number.isInteger(num) || num < 1 || num > 120) {
+      throw new Error(
+        `Invalid environment configuration:\n  - DATABASE_URL: ${param} must be an integer between 1 and 120 seconds`
+      )
+    }
+  }
   if (url.searchParams.get('pgbouncer') === 'true') {
     throw new Error(
       'Invalid environment configuration:\n  - DATABASE_URL: pgbouncer=true is not allowed for persistent connections'

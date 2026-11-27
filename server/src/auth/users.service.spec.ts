@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client'
 import { UsersService } from './users.service'
 
 const mockPrisma = {
@@ -25,10 +26,12 @@ describe('UsersService', () => {
   })
 
   describe('findByEmailWithRoles', () => {
-    it('returns user with roles mapped from group names', async () => {
+    it('returns user with roles and active profile IDs mapped from relations', async () => {
       mockPrisma.user.findFirst.mockResolvedValue({
         ...baseUser,
         groups: [{ group: { name: 'owner' } }, { group: { name: 'staff' } }],
+        member: { memberId: 12n, memberCode: 'MEM-2026-000012' },
+        staff: { staffId: 3n },
       })
 
       const result = await service.findByEmailWithRoles('owner@gym.local')
@@ -36,6 +39,9 @@ describe('UsersService', () => {
       expect(result).not.toBeNull()
       expect(result!.email).toBe('owner@gym.local')
       expect(result!.roles).toEqual(['owner', 'staff'])
+      expect(result!.memberId).toBe(12n)
+      expect(result!.memberCode).toBe('MEM-2026-000012')
+      expect(result!.staffId).toBe(3n)
     })
 
     it('returns null when no user with that email exists', async () => {
@@ -67,42 +73,87 @@ describe('UsersService', () => {
       expect(result!.roles).toEqual([])
     })
 
-    it('does not expose groups field on returned object', async () => {
+    it('does not expose Prisma relation fields on returned object', async () => {
       mockPrisma.user.findFirst.mockResolvedValue({
         ...baseUser,
         groups: [{ group: { name: 'owner' } }],
+        member: { memberId: 12n, memberCode: 'MEM-2026-000012' },
+        staff: { staffId: 3n },
       })
 
       const result = await service.findByEmailWithRoles('owner@gym.local')
 
       expect((result as any).groups).toBeUndefined()
+      expect((result as any).member).toBeUndefined()
+      expect((result as any).staff).toBeUndefined()
     })
 
-    it('includes group relation in Prisma query', async () => {
+    it('includes group, member, and staff relations in Prisma query', async () => {
       mockPrisma.user.findFirst.mockResolvedValue(null)
 
       await service.findByEmailWithRoles('test@example.com')
 
       expect(mockPrisma.user.findFirst).toHaveBeenCalledWith(
         expect.objectContaining({
-          include: expect.objectContaining({ groups: expect.anything() }),
+          include: expect.objectContaining({
+            groups: expect.anything(),
+            member: expect.anything(),
+            staff: expect.anything(),
+          }),
         })
       )
+    })
+
+    it('recovers connection and retries once when transient error occurs', async () => {
+      mockPrisma.recoverConnection.mockResolvedValue(true)
+      mockPrisma.user.findFirst
+        .mockRejectedValueOnce(new Error('read ETIMEDOUT from database'))
+        .mockResolvedValueOnce({
+          ...baseUser,
+          groups: [{ group: { name: 'owner' } }],
+          member: null,
+          staff: { staffId: 5n },
+        })
+
+      const result = await service.findByEmailWithRoles('owner@gym.local')
+
+      expect(mockPrisma.recoverConnection).toHaveBeenCalledTimes(1)
+      expect(mockPrisma.user.findFirst).toHaveBeenCalledTimes(2)
+      expect(result!.staffId).toBe(5n)
+    })
+
+    it('does not call recoverConnection on P2024 connection pool timeout', async () => {
+      const poolError = new Prisma.PrismaClientKnownRequestError('database failure', {
+        code: 'P2024',
+        clientVersion: 'test',
+      })
+      mockPrisma.user.findFirst.mockRejectedValue(poolError)
+
+      await expect(service.findByEmailWithRoles('owner@gym.local')).rejects.toBe(poolError)
+      expect(mockPrisma.recoverConnection).not.toHaveBeenCalled()
     })
   })
 
   describe('findByLineIdWithRoles', () => {
-    it('returns user with roles when found by lineId', async () => {
+    it('returns user with roles and active profile IDs when found by lineId', async () => {
       mockPrisma.user.findFirst.mockResolvedValue({
         ...baseUser,
         lineId: 'U1234567890',
         groups: [{ group: { name: 'member' } }],
+        member: { memberId: 21n, memberCode: 'MEM-2026-000021' },
+        staff: null,
       })
 
       const result = await service.findByLineIdWithRoles('U1234567890')
 
       expect(result).not.toBeNull()
       expect(result!.roles).toEqual(['member'])
+      expect(result!.memberId).toBe(21n)
+      expect(result!.memberCode).toBe('MEM-2026-000021')
+      expect(result!.staffId).toBeNull()
+      expect((result as any).groups).toBeUndefined()
+      expect((result as any).member).toBeUndefined()
+      expect((result as any).staff).toBeUndefined()
     })
 
     it('returns null when no user with that lineId exists', async () => {
@@ -121,6 +172,41 @@ describe('UsersService', () => {
           where: expect.objectContaining({ lineId: 'U999', deletedAt: null }),
         })
       )
+    })
+
+    it('recovers connection and retries once when transient error occurs', async () => {
+      mockPrisma.recoverConnection.mockResolvedValue(true)
+      mockPrisma.user.findFirst
+        .mockRejectedValueOnce(
+          new Prisma.PrismaClientKnownRequestError('server closed connection', {
+            code: 'P1017',
+            clientVersion: 'test',
+          })
+        )
+        .mockResolvedValueOnce({
+          ...baseUser,
+          lineId: 'U1234567890',
+          groups: [{ group: { name: 'member' } }],
+          member: { memberId: 21n, memberCode: 'MEM-2026-000021' },
+          staff: null,
+        })
+
+      const result = await service.findByLineIdWithRoles('U1234567890')
+
+      expect(mockPrisma.recoverConnection).toHaveBeenCalledTimes(1)
+      expect(mockPrisma.user.findFirst).toHaveBeenCalledTimes(2)
+      expect(result!.memberId).toBe(21n)
+    })
+
+    it('does not call recoverConnection on P2024 connection pool timeout', async () => {
+      const poolError = new Prisma.PrismaClientKnownRequestError('database failure', {
+        code: 'P2024',
+        clientVersion: 'test',
+      })
+      mockPrisma.user.findFirst.mockRejectedValue(poolError)
+
+      await expect(service.findByLineIdWithRoles('U1234567890')).rejects.toBe(poolError)
+      expect(mockPrisma.recoverConnection).not.toHaveBeenCalled()
     })
   })
 
@@ -232,6 +318,17 @@ describe('UsersService', () => {
 
       await expect(service.findByIdWithRoles(1n)).rejects.toThrow('Engine is not yet connected.')
       expect(mockPrisma.recoverConnection).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not call recoverConnection on P2024 connection pool timeout', async () => {
+      const poolError = new Prisma.PrismaClientKnownRequestError('database failure', {
+        code: 'P2024',
+        clientVersion: 'test',
+      })
+      mockPrisma.user.findFirst.mockRejectedValue(poolError)
+
+      await expect(service.findByIdWithRoles(1n)).rejects.toBe(poolError)
+      expect(mockPrisma.recoverConnection).not.toHaveBeenCalled()
     })
   })
 })

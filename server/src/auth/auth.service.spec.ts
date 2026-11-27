@@ -81,11 +81,14 @@ describe('AuthService', () => {
   // ---------------------------------------------------------------------------
 
   describe('login', () => {
-    it('returns accessToken and user data on valid credentials', async () => {
-      mockUsersService.findByEmailWithRoles.mockResolvedValue(baseUser)
+    it('returns accessToken and user data on valid credentials without redundant profile queries', async () => {
+      mockUsersService.findByEmailWithRoles.mockResolvedValue({
+        ...baseUser,
+        staffId: null,
+        memberId: 10n,
+        memberCode: 'MEM-2026-000010',
+      })
       ;(bcrypt.compare as jest.Mock).mockResolvedValue(true)
-      mockPrisma.staff.findFirst.mockResolvedValue(null)
-      mockPrisma.member.findFirst.mockResolvedValue({ memberId: 10n })
 
       const result = await service.login('user@gym.local', 'Password123!')
 
@@ -93,45 +96,66 @@ describe('AuthService', () => {
       expect(result.user.userId).toBe('1')
       expect(result.user.email).toBe('user@gym.local')
       expect(result.user.roles).toEqual(['member'])
+      expect(result.user.memberId).toBe('10')
+      expect(result.user.memberCode).toBe('MEM-2026-000010')
+      expect(result.user.staffId).toBeUndefined()
+      expect(mockPrisma.staff.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.member.findFirst).not.toHaveBeenCalled()
     })
 
     it('JWT payload sub is userId as string (BigInt serialization)', async () => {
-      mockUsersService.findByEmailWithRoles.mockResolvedValue(baseUser)
+      mockUsersService.findByEmailWithRoles.mockResolvedValue({
+        ...baseUser,
+        staffId: null,
+        memberId: null,
+        memberCode: null,
+      })
       ;(bcrypt.compare as jest.Mock).mockResolvedValue(true)
-      mockPrisma.staff.findFirst.mockResolvedValue(null)
-      mockPrisma.member.findFirst.mockResolvedValue(null)
 
       await service.login('user@gym.local', 'Password123!')
 
       expect(mockJwtService.signAsync).toHaveBeenCalledWith(
         expect.objectContaining({ sub: '1', email: 'user@gym.local', roles: ['member'] })
       )
+      expect(mockPrisma.staff.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.member.findFirst).not.toHaveBeenCalled()
     })
 
     it('JWT payload includes staffId as string when staff record exists', async () => {
-      mockUsersService.findByEmailWithRoles.mockResolvedValue({ ...baseUser, roles: ['staff'] })
+      mockUsersService.findByEmailWithRoles.mockResolvedValue({
+        ...baseUser,
+        roles: ['staff'],
+        staffId: 5n,
+        memberId: null,
+        memberCode: null,
+      })
       ;(bcrypt.compare as jest.Mock).mockResolvedValue(true)
-      mockPrisma.staff.findFirst.mockResolvedValue({ staffId: 5n })
-      mockPrisma.member.findFirst.mockResolvedValue(null)
 
       await service.login('user@gym.local', 'Password123!')
 
       expect(mockJwtService.signAsync).toHaveBeenCalledWith(
         expect.objectContaining({ staffId: '5' })
       )
+      expect(mockPrisma.staff.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.member.findFirst).not.toHaveBeenCalled()
     })
 
     it('JWT payload includes memberId as string when member record exists', async () => {
-      mockUsersService.findByEmailWithRoles.mockResolvedValue(baseUser)
+      mockUsersService.findByEmailWithRoles.mockResolvedValue({
+        ...baseUser,
+        staffId: null,
+        memberId: 42n,
+        memberCode: 'MEM-2026-000042',
+      })
       ;(bcrypt.compare as jest.Mock).mockResolvedValue(true)
-      mockPrisma.staff.findFirst.mockResolvedValue(null)
-      mockPrisma.member.findFirst.mockResolvedValue({ memberId: 42n })
 
       await service.login('user@gym.local', 'Password123!')
 
       expect(mockJwtService.signAsync).toHaveBeenCalledWith(
         expect.objectContaining({ memberId: '42' })
       )
+      expect(mockPrisma.staff.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.member.findFirst).not.toHaveBeenCalled()
     })
 
     it('throws UnauthorizedException when email is not found (anti-enumeration)', async () => {

@@ -109,7 +109,8 @@ jobs:
     env:
       NODE_ENV: test
       PORT: 4000
-      DATABASE_URL: postgres://gym:gym@localhost:5432/gym_test
+      DB_CONNECTION_MODE: direct
+      DATABASE_URL: postgres://gym:gym@localhost:5432/gym_test?sslmode=disable&connection_limit=5&pool_timeout=15&connect_timeout=15&application_name=gym-api-ci
       JWT_SECRET: test-secret-please-change
       JWT_EXPIRES_IN: 1h
 

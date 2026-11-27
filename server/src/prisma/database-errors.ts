@@ -29,6 +29,7 @@ export function isTransientDatabaseError(error: unknown): boolean {
  * that would interrupt healthy in-flight work and amplify the outage.
  */
 export function isConnectionPoolTimeout(error: unknown): boolean {
+  if (databaseErrorCode(error) === 'P2024') return true
   const message = error instanceof Error ? error.message : String(error)
   return /timed out fetching a new connection from the connection pool|connection pool timeout/i.test(
     message

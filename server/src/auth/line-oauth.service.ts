@@ -199,17 +199,17 @@ export class LineOAuthService {
     const user = await this.resolveOrCreateLineUser(profile, ctx)
     await this.validateLineLoginEligibility(user, ctx)
 
-    // Issue JWT, including profile ids so Self-owned endpoints can enforce access.
-    const [staff, memberRecord] = await Promise.all([
-      this.prisma.staff.findFirst({ where: { userId: user.userId, deletedAt: null } }),
-      this.prisma.member.findFirst({ where: { userId: user.userId, deletedAt: null } }),
-    ])
+    // Issue JWT, reusing profile ids already fetched with the user record.
+    const staffId = user.staffId ? user.staffId.toString() : undefined
+    const memberId = user.memberId ? user.memberId.toString() : undefined
+    const memberCode = user.memberCode ?? undefined
+
     const payload: JwtPayload = {
       sub: user.userId.toString(),
       email: user.email,
       roles: user.roles,
-      staffId: staff?.staffId ? staff.staffId.toString() : undefined,
-      memberId: memberRecord?.memberId ? memberRecord.memberId.toString() : undefined,
+      staffId,
+      memberId,
     }
     const accessToken = await this.jwt.signAsync(payload)
 
@@ -232,9 +232,9 @@ export class LineOAuthService {
         email: user.email,
         fullName: user.fullName,
         roles: user.roles,
-        staffId: staff?.staffId ? staff.staffId.toString() : undefined,
-        memberId: memberRecord?.memberId ? memberRecord.memberId.toString() : undefined,
-        memberCode: memberRecord?.memberCode ?? undefined,
+        staffId,
+        memberId,
+        memberCode,
         avatarUrl: resolvedAvatarUrl,
       },
     }
@@ -406,11 +406,17 @@ export class LineOAuthService {
             emailVerifiedAt: new Date(),
           },
         })
-        await tx.member.create({ data: { userId: user.userId, memberCode } })
+        const member = await tx.member.create({ data: { userId: user.userId, memberCode } })
         const memberGroup = await tx.group.findUnique({ where: { name: 'member' } })
         if (!memberGroup) throw new InternalServerErrorException('Thiếu cấu hình group member')
         await tx.userGroup.create({ data: { userId: user.userId, groupId: memberGroup.groupId } })
-        return { ...user, roles: ['member' as const] }
+        return {
+          ...user,
+          roles: ['member' as const],
+          memberId: member.memberId,
+          memberCode: member.memberCode,
+          staffId: null,
+        }
       })
     } catch (err) {
       return this.resolveCreateConflict(profile, ctx, err)

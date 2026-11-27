@@ -14,7 +14,6 @@ import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { authService } from '@/services/auth.service'
 import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
 import { useChatNotifications } from '@/hooks/useChatNotifications'
-import { FloatingChatWidget } from '@/components/chat/FloatingChatWidget'
 
 const MEMBER_SUBSCRIPTION_SETUP_PATH = '/member/subscription/setup'
 const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
@@ -182,7 +181,6 @@ export default function DashboardLayout() {
         </Box>
       </Flex>
       <BottomNav />
-      <FloatingChatWidget />
     </Box>
   )
 }
