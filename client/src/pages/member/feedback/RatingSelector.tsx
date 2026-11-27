@@ -26,7 +26,7 @@ export function RatingSelector({
       <VStack
         align="center"
         justify="center"
-        className="p-4 sm:p-5 rounded-xl border border-border-default bg-surface-card"
+        className="p-4 sm:p-5 rounded-xl border border-line-default bg-surface-card"
       >
         <HStack align="center" gap={2} className="sm:gap-3">
           {[1, 2, 3, 4, 5].map((star) => {
@@ -47,7 +47,7 @@ export function RatingSelector({
                   className={cn(
                     'w-7 h-7 sm:w-9 sm:h-9 transition-colors duration-150',
                     active
-                      ? 'fill-status-warning-solid text-status-warning-fg drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]'
+                      ? 'fill-status-warning-solid text-status-warning-fg drop-shadow-[0_0_10px_var(--color-status-warning-border)]'
                       : 'fill-transparent text-fg-muted hover:text-fg-secondary'
                   )}
                 />

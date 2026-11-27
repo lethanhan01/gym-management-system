@@ -74,7 +74,7 @@ export function ChatMessageBubble({
                 type="button"
                 variant="icon"
                 size="compact"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 p-0 border-0"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 p-0 border-0"
                 aria-label={t('messageOptions', 'Tùy chọn tin nhắn')}
               >
                 <MoreVertical size={16} aria-hidden="true" />
@@ -98,12 +98,12 @@ export function ChatMessageBubble({
         className={cn(
           'relative max-w-[78%] sm:max-w-[70%] rounded-2xl p-3 shadow-md transition-all',
           isMine
-            ? 'bg-[var(--rogym-green)]/15 border border-[var(--rogym-teal)]/30 text-white rounded-br-xs'
-            : 'bg-surface-card border border-white/5 text-white/95 rounded-bl-xs'
+            ? 'bg-action-primary-soft border border-action-primary-soft-border text-fg-primary rounded-br-xs'
+            : 'bg-surface-card border border-line-subtle text-fg-primary rounded-bl-xs'
         )}
       >
         {!isMine && (
-          <p className="mb-1 text-xs font-semibold text-[var(--rogym-teal)]">
+          <p className="mb-1 text-xs font-semibold text-action-accent">
             {msg.senderName || conversationParticipant?.fullName || t('sender', 'Người gửi')}
           </p>
         )}
@@ -113,7 +113,7 @@ export function ChatMessageBubble({
             <Button
               type="button"
               variant="plain"
-              className="relative overflow-hidden rounded-xl cursor-pointer group/img max-h-72 border border-white/10 w-full text-left block"
+              className="relative overflow-hidden rounded-xl cursor-pointer group/img max-h-72 border border-line-subtle w-full text-left block"
               onClick={() => onSelectImage(msg.attachmentUrl!)}
             >
               <Image
@@ -127,7 +127,7 @@ export function ChatMessageBubble({
               <Flex
                 align="center"
                 justify="center"
-                className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity text-white text-xs font-medium"
+                className="absolute inset-0 bg-surface-overlay opacity-0 group-hover/img:opacity-100 transition-opacity text-fg-primary text-xs font-medium"
               >
                 {t('viewImage', 'Xem ảnh')}
               </Flex>
@@ -157,13 +157,13 @@ export function ChatMessageBubble({
             <Text className="inline-flex items-center text-[10px] text-current">
               {isSending && <Clock size={11} className="text-status-warning-fg animate-spin" aria-hidden="true" />}
               {isFailed && (
-                <Text className="inline-flex items-center gap-1 text-[10px] text-status-error-fg">
+                <Text className="inline-flex items-center gap-1 text-[10px] text-status-danger-fg">
                   <AlertCircle size={11} aria-hidden="true" />
                   {t('sendFailed', 'Lỗi')}
                 </Text>
               )}
               {!isSending && !isFailed && (
-                <CheckCheck size={13} className="text-[var(--rogym-teal)]" aria-hidden="true" />
+                <CheckCheck size={13} className="text-action-accent" aria-hidden="true" />
               )}
             </Text>
           )}
@@ -175,7 +175,7 @@ export function ChatMessageBubble({
           variant="text"
           size="sm"
           onClick={() => onRetryMessage(msg.tempId!)}
-          className="h-8 px-2 text-xs text-status-error-fg hover:text-fg-on-solid hover:bg-status-error-bg rounded-lg shrink-0"
+          className="h-8 px-2 text-xs text-status-danger-fg hover:bg-status-danger-bg rounded-lg shrink-0"
           title={t('retry', 'Thử lại')}
         >
           <RotateCcw size={13} className="mr-1" aria-hidden="true" />

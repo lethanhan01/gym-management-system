@@ -25,7 +25,7 @@ export function ChooseTrainerToolbar({
       align="stretch"
       justify="between"
       gap={3}
-      className="sm:flex-row sm:items-center p-3 rounded-2xl bg-surface-card border border-border-default"
+      className="sm:flex-row sm:items-center p-3 rounded-2xl bg-surface-card border border-line-default"
     >
       <Box className="flex-1 min-w-60">
         <SearchInput

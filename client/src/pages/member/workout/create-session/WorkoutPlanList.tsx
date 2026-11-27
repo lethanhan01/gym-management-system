@@ -94,7 +94,7 @@ function WorkoutPlanCard({
       </Box>
 
       {expanded && plan?.days ? (
-        <Box className="border-t border-border-subtle/50">
+        <Box className="border-t border-line-subtle/50">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
@@ -102,7 +102,7 @@ function WorkoutPlanCard({
                 key={day.planDayId}
                 justify="between"
                 gap={3}
-                className="px-5 py-3 border-b border-border-subtle/40 last:border-b-0"
+                className="px-5 py-3 border-b border-line-subtle/40 last:border-b-0"
               >
                 <Box className="min-w-0 flex-1">
                   <Text size="sm" weight="medium" tone="default" className="break-words">

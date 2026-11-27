@@ -32,14 +32,14 @@ export function FeedbackTargetSelector({
             'group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl border text-center transition-all duration-150 touch-manipulation active:scale-[0.98]',
             targetType === 'staff'
               ? 'border-action-accent bg-action-primary/10 text-fg-primary shadow-glow-sm'
-              : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
+              : 'border-line-default bg-surface-card hover:border-line-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
           )}
         >
           <Box
             className={cn(
               'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
               targetType === 'staff'
-                ? 'bg-action-accent text-fg-on-accent shadow-sm'
+                ? 'bg-action-accent text-action-primary-fg shadow-sm'
                 : 'bg-surface-elevated text-fg-secondary group-hover:bg-surface-card group-hover:text-fg-primary'
             )}
           >
@@ -75,14 +75,14 @@ export function FeedbackTargetSelector({
             'group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl border text-center transition-all duration-150 touch-manipulation active:scale-[0.98]',
             targetType === 'facility'
               ? 'border-action-accent bg-action-primary/10 text-fg-primary shadow-glow-sm'
-              : 'border-border-default bg-surface-card hover:border-border-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
+              : 'border-line-default bg-surface-card hover:border-line-hover hover:bg-surface-elevated text-fg-secondary hover:text-fg-primary'
           )}
         >
           <Box
             className={cn(
               'mb-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
               targetType === 'facility'
-                ? 'bg-action-accent text-fg-on-accent shadow-sm'
+                ? 'bg-action-accent text-action-primary-fg shadow-sm'
                 : 'bg-surface-elevated text-fg-secondary group-hover:bg-surface-card group-hover:text-fg-primary'
             )}
           >

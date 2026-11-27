@@ -32,8 +32,8 @@ export const otpSlotVariants = cva(
         lg: 'h-14 w-12 text-xl',
       },
       filled: {
-        true: 'border-line-default bg-surface-elevated',
-        false: 'border-line-subtle bg-surface-sunken',
+        true: 'border-line-default bg-surface-elevated [--input-autofill-bg:var(--color-surface-elevated)]',
+        false: 'border-line-subtle bg-surface-sunken [--input-autofill-bg:var(--color-surface-sunken)]',
       },
       hasError: {
         true: 'border-status-danger-border text-status-danger-fg focus-visible:border-status-danger-border focus-visible:ring-status-danger-border',

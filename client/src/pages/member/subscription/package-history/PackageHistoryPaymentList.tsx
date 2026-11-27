@@ -25,7 +25,7 @@ function IslandGroup<T extends string>({
   onChange: (val: T) => void
 }>) {
   return (
-    <HStack gap={1} className="inline-flex rounded-xl p-1 bg-surface-card border border-border-default">
+    <HStack gap={1} className="inline-flex rounded-xl p-1 bg-surface-card border border-line-default">
       {options.map((opt) => (
         <Button
           key={opt.value}

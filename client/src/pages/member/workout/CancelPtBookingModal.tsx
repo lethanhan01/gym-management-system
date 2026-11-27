@@ -100,7 +100,7 @@ export function CancelPtBookingModal({
     >
       <VStack gap={4} className="sm:gap-5">
         {/* Session Brief */}
-        <Box className="rounded-xl border border-border-subtle bg-bg-surface p-3.5 text-sm">
+        <Box className="rounded-xl border border-line-subtle bg-surface-card-inset p-3.5 text-sm">
           <HStack gap={2} className="font-semibold text-fg-primary">
             <Clock size={16} className="text-action-accent" />
             <Text as="span" weight="semibold" tone="default">{formattedTime}</Text>

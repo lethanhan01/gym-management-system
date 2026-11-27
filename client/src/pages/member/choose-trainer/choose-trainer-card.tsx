@@ -82,7 +82,7 @@ export function ChooseTrainerCard({
         {/* Ratings summary block */}
         <VStack align="center" gap={1} className="w-full pt-1">
           {hasRating ? (
-            <HStack align="center" gap={1} className="px-3 py-1 rounded-full bg-status-warning-subtle border border-status-warning-subtle text-status-warning-fg text-xs font-semibold">
+            <HStack align="center" gap={1} className="px-3 py-1 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning-fg text-xs font-semibold">
               <Star size={13} className="fill-status-warning-solid text-status-warning-fg" />
               <Text as="span">{trainer.ratingAverage!.toFixed(1)}</Text>
               <Text as="span" tone="muted" size="xs" className="text-[11px] font-normal">
@@ -108,7 +108,7 @@ export function ChooseTrainerCard({
                   key={tg}
                   size="xs"
                   tone="muted"
-                  className="text-[10px] px-1.5 py-0.5 rounded-sm bg-surface-elevated border border-border-default"
+                  className="text-[10px] px-1.5 py-0.5 rounded-sm bg-surface-elevated border border-line-default"
                 >
                   #{localizeTag(tg)}
                 </Text>
@@ -119,7 +119,7 @@ export function ChooseTrainerCard({
       </VStack>
 
       {/* Card Actions */}
-      <HStack align="center" justify="between" gap={2} className="pt-2 border-t border-border-default">
+      <HStack align="center" justify="between" gap={2} className="pt-2 border-t border-line-default">
         <Button
           variant="outline-white"
           size="xs"

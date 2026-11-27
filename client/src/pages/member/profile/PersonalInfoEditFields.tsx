@@ -28,7 +28,7 @@ export function PersonalInfoEditFields({
 
   return (
     <>
-      <Box className="border-b border-border-default py-3">
+      <Box className="border-b border-line-default py-3">
         <FormField label={t('profile.fieldName')} required>
           <Input
             aria-label={t('profile.fieldName')}
@@ -41,7 +41,7 @@ export function PersonalInfoEditFields({
         </FormField>
       </Box>
 
-      <Box className="border-b border-border-default py-3">
+      <Box className="border-b border-line-default py-3">
         <FormField label={t('profile.fieldPhone')}>
           <Input
             aria-label={t('profile.fieldPhone')}
@@ -54,7 +54,7 @@ export function PersonalInfoEditFields({
         </FormField>
       </Box>
 
-      <Box className="border-b border-border-default py-3">
+      <Box className="border-b border-line-default py-3">
         <FormField label={t('profile.fieldBirthday')}>
           <DatePickerInput
             aria-label={t('profile.fieldBirthday')}
@@ -66,7 +66,7 @@ export function PersonalInfoEditFields({
         </FormField>
       </Box>
 
-      <Box className="border-b border-border-default py-3">
+      <Box className="border-b border-line-default py-3">
         <FormField label={t('profile.fieldAddress')}>
           <Input
             aria-label={t('profile.fieldAddress')}

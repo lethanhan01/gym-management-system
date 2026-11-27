@@ -162,8 +162,8 @@ export default function LoginPage() {
     <AuthShell>
       <Form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <header className="text-center space-y-1.5">
-          <h1 className="text-2xl font-bold text-white">{t('login.title')}</h1>
-          <p className="text-sm text-white/70">{t('login.subtitle')}</p>
+          <h1 className="text-2xl font-bold text-fg-primary">{t('login.title')}</h1>
+          <p className="text-sm text-fg-secondary">{t('login.subtitle')}</p>
         </header>
 
         <Box className="space-y-4">
@@ -213,12 +213,12 @@ export default function LoginPage() {
           {lineLoading ? (
             <Spinner size={16} />
           ) : (
-            <LineIcon size={20} className="fill-white text-white" />
+            <LineIcon size={20} className="fill-current" />
           )}
           {t('login.lineLogin')}
         </BtnPrimary>
 
-        <p className="text-center text-sm text-white/70">
+        <p className="text-center text-sm text-fg-secondary">
           <TextLink to="/member/register">{t('login.noAccount')}</TextLink>
         </p>
       </Form>

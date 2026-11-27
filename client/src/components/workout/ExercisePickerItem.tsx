@@ -26,14 +26,14 @@ export function ExercisePickerItem({
       className={cn(
         'group flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors duration-150',
         isSelected
-          ? 'border border-[var(--rogym-teal)]/60 bg-[var(--rogym-teal)]/15 text-white shadow-xs'
-          : 'border border-transparent text-white/90 hover:border-white/10 hover:bg-white/[0.05]'
+          ? 'border border-line-accent-hover bg-action-accent-soft text-fg-primary shadow-xs'
+          : 'border border-transparent text-fg-primary hover:border-line-subtle hover:bg-surface-card-hover'
       )}
     >
       <Flex
         align="center"
         justify="center"
-        className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40"
+        className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-line-subtle bg-surface-sunken"
       >
         {mediaSrc ? (
           <Image
@@ -54,7 +54,7 @@ export function ExercisePickerItem({
         <p
           className={cn(
             'truncate text-xs font-semibold capitalize',
-            isSelected ? 'text-[var(--rogym-teal)]' : 'text-white'
+            isSelected ? 'text-action-accent' : 'text-fg-primary'
           )}
         >
           {item.name}
@@ -66,7 +66,7 @@ export function ExercisePickerItem({
       </Box>
 
       {isSelected && (
-        <Flex align="center" gap={1} className="shrink-0 text-[var(--rogym-teal)]">
+        <Flex align="center" gap={1} className="shrink-0 text-action-accent">
           <Check size={16} aria-hidden="true" />
         </Flex>
       )}

@@ -24,7 +24,7 @@ export function RestBreak({
   return (
     <Box
       className={`my-3 rounded-lg px-3 py-2 ${
-        active ? 'bg-status-warning-subtle ring-1 ring-status-warning-border/50' : 'bg-bg-elevated/40'
+        active ? 'bg-status-warning-bg ring-1 ring-status-warning-border/50' : 'bg-surface-elevated/40'
       } ${completed ? 'opacity-55' : ''}`}
       aria-label={label}
     >
@@ -65,11 +65,11 @@ export function WorkoutDayExerciseList({
               if (node) cardRefs.current.set(exercise.planExerciseId, node)
               else cardRefs.current.delete(exercise.planExerciseId)
             }}
-            className="bg-bg-surface border border-action-accent/10 rounded-2xl overflow-hidden"
+            className="bg-surface-card border border-action-accent/10 rounded-2xl overflow-hidden"
             variant="compact"
             padding="none"
           >
-            <HStack gap={3} className="px-4 py-3 border-b border-border-subtle/50">
+            <HStack gap={3} className="px-4 py-3 border-b border-line-subtle/50">
               <Text
                 as="span"
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold bg-action-accent/10 text-action-accent"
@@ -136,7 +136,7 @@ export function WorkoutDayExerciseList({
                       <Grid
                         cols={3}
                         className={`grid-cols-[40px_1fr_1fr] items-center gap-2 rounded-lg p-2 text-sm ${
-                          isActive ? 'bg-action-accent/15 ring-1 ring-action-accent/30' : 'bg-bg-elevated/30'
+                          isActive ? 'bg-action-accent/15 ring-1 ring-action-accent/30' : 'bg-surface-elevated/30'
                         } ${isCompleted ? 'opacity-55' : ''}`}
                       >
                         <Text as="span" tone="muted" weight="medium">{setIndex + 1}</Text>

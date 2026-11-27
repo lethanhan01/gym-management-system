@@ -155,6 +155,7 @@ describe('Select Primitive', () => {
       expect(screen.getByText('Gói Platinum')).toBeInTheDocument()
 
       const searchInput = screen.getByPlaceholderText('Gõ để tìm...')
+      expect(searchInput).toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
 
       // Lọc theo description: "huấn luyện viên"
       fireEvent.change(searchInput, { target: { value: 'huấn luyện' } })

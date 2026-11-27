@@ -22,13 +22,13 @@ export function ChatTypingIndicator({
         size="xs"
         className="shrink-0"
       />
-      <Flex align="center" className="gap-1.5 rounded-2xl bg-surface-card border border-white/5 py-2 px-3">
-        <strong className="font-medium text-white/80">{firstTyper.fullName}</strong>
+      <Flex align="center" className="gap-1.5 rounded-2xl bg-surface-card border border-line-subtle py-2 px-3">
+        <strong className="font-medium text-fg-primary">{firstTyper.fullName}</strong>
         <Text className="text-xs text-fg-subtle">{t('someoneTyping', 'đang nhập...')}</Text>
         <Flex inline align="center" gap={1} className="ml-1" aria-hidden="true">
-          <Box className="h-1.5 w-1.5 rounded-full bg-[var(--rogym-teal)] animate-bounce [animation-delay:-0.3s]" />
-          <Box className="h-1.5 w-1.5 rounded-full bg-[var(--rogym-teal)] animate-bounce [animation-delay:-0.15s]" />
-          <Box className="h-1.5 w-1.5 rounded-full bg-[var(--rogym-teal)] animate-bounce" />
+          <Box className="h-1.5 w-1.5 rounded-full bg-action-accent animate-bounce [animation-delay:-0.3s]" />
+          <Box className="h-1.5 w-1.5 rounded-full bg-action-accent animate-bounce [animation-delay:-0.15s]" />
+          <Box className="h-1.5 w-1.5 rounded-full bg-action-accent animate-bounce" />
         </Flex>
       </Flex>
     </Flex>

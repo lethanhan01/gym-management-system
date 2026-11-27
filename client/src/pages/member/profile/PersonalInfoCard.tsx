@@ -62,7 +62,7 @@ export function PersonalInfoCard({
 
   return (
     <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-      <Box as="header" className="mb-6 border-b border-border-default pb-5">
+      <Box as="header" className="mb-6 border-b border-line-default pb-5">
         <CardHeader
           responsive={false}
           icon={
@@ -160,19 +160,19 @@ export function PersonalInfoCard({
               <ButtonLink
                 variant="outline-white"
                 size="xs"
-                className="group inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1 text-xs font-semibold text-fg-primary hover:border-action-accent/50 hover:bg-action-primary/10 hover:text-action-accent transition-all"
+                className="group inline-flex items-center gap-1.5 rounded-lg border border-line-default px-3 py-1 text-xs font-semibold text-fg-primary hover:border-action-accent/50 hover:bg-action-primary/10 hover:text-action-accent transition-all"
                 to="/member/choose-trainer"
                 title={t('profile.buttonChangePt')}
               >
                 <UserCheck size={13} className="text-action-accent shrink-0" />
-                <Text as="span" truncate className="max-w-[160px] sm:max-w-[200px] font-medium">{profile.trainerName}</Text>
+                <Text as="span" truncate className="max-w-40 sm:max-w-50 font-medium">{profile.trainerName}</Text>
                 <ChevronRight size={13} className="text-fg-muted group-hover:text-action-accent group-hover:translate-x-0.5 transition-all shrink-0" />
               </ButtonLink>
             ) : (
               <ButtonLink
                 variant="outline-white"
                 size="xs"
-                className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-border-default text-xs text-fg-muted hover:border-action-accent/50 hover:text-action-accent transition-all"
+                className="inline-flex items-center gap-1.5 rounded-lg border-dashed border-line-default text-xs text-fg-muted hover:border-action-accent/50 hover:text-action-accent transition-all"
                 to="/member/choose-trainer"
               >
                 <Text as="span">+ {t('profile.buttonChoosePt')}</Text>
@@ -183,7 +183,7 @@ export function PersonalInfoCard({
       </CardContent>
 
       {isEditing && (
-        <CardFooter className="mt-6 flex gap-3 border-t border-border-default p-0 pt-4">
+        <CardFooter className="mt-6 flex gap-3 border-t border-line-default p-0 pt-4">
           <Button
             variant="outline-white"
             type="button"

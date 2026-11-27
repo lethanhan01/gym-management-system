@@ -97,7 +97,7 @@ export const PtInfoCard = memo(function PtInfoCard({
 
       {/* Contact info */}
       {(trainerPhone || trainerEmail) && (
-        <VStack gap={2} className="pt-1 border-t border-border-subtle/50">
+        <VStack gap={2} className="pt-1 border-t border-line-subtle/50">
           {trainerPhone && (
             <HStack align="center" gap={2} className="text-sm text-fg-secondary">
               <Phone size={14} className="shrink-0 text-action-accent" />
@@ -118,7 +118,7 @@ export const PtInfoCard = memo(function PtInfoCard({
       )}
 
       {/* Actions */}
-      <VStack gap={2} className="pt-1 border-t border-border-subtle/50">
+      <VStack gap={2} className="pt-1 border-t border-line-subtle/50">
         <Button
           variant="primary"
           className="w-full text-sm flex items-center justify-center gap-2"

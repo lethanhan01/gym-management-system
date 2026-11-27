@@ -118,7 +118,7 @@ export default function WorkoutHistoryPage() {
             id="workout-history-filter-select"
             value={filterMonth}
             onValueChange={setFilterMonth}
-            className="min-w-[160px]"
+            className="min-w-40"
             options={monthOptions}
           />
         </Flex>

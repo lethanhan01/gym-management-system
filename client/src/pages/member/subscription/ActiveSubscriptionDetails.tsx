@@ -73,7 +73,7 @@ export function ActiveSubscriptionDetails({
     <VStack gap={5}>
       {/* Expiring alert */}
       {isExpiring && (
-        <HStack align="center" gap={3} className="rounded-2xl border border-status-warning-subtle bg-status-warning-subtle px-5 py-4">
+        <HStack align="center" gap={3} className="rounded-2xl border border-status-warning-border bg-status-warning-bg px-5 py-4">
           <AlertTriangle size={20} className="text-status-warning-fg shrink-0" />
           <Text size="sm" className="text-status-warning-fg flex-1">
             {t('subscription.current.expiringAlert', { days: daysLeft })}
@@ -126,7 +126,7 @@ export function ActiveSubscriptionDetails({
 
           {/* Dates */}
           <Grid cols={2} gap={3} className="sm:gap-4">
-            <HStack align="center" gap={3} className="rounded-2xl border border-border-default bg-surface-card px-3 sm:px-4 py-2.5 sm:py-3">
+            <HStack align="center" gap={3} className="rounded-2xl border border-line-default bg-surface-card px-3 sm:px-4 py-2.5 sm:py-3">
               <CalendarCheck size={16} className="text-action-accent shrink-0" />
               <VStack gap={0} className="min-w-0">
                 <Text size="xs" tone="muted">{t('subscription.current.fieldStartDate')}</Text>
@@ -135,7 +135,7 @@ export function ActiveSubscriptionDetails({
                 </Text>
               </VStack>
             </HStack>
-            <HStack align="center" gap={3} className="rounded-2xl border border-border-default bg-surface-card px-3 sm:px-4 py-2.5 sm:py-3">
+            <HStack align="center" gap={3} className="rounded-2xl border border-line-default bg-surface-card px-3 sm:px-4 py-2.5 sm:py-3">
               <CalendarX
                 size={16}
                 className={`shrink-0 ${isExpiring ? 'text-status-warning-fg' : 'text-fg-secondary'}`}
@@ -156,7 +156,7 @@ export function ActiveSubscriptionDetails({
 
           {/* Trainer info */}
           {subscription.trainerId && subscription.trainerName && (
-            <Box className="rounded-2xl border border-border-default bg-surface-card px-4 py-3">
+            <Box className="rounded-2xl border border-line-default bg-surface-card px-4 py-3">
               <VStack gap={0}>
                 <Text size="xs" tone="muted">{t('subscription.current.fieldTrainer')}</Text>
                 <Text size="sm" weight="medium" className="text-fg-primary">{subscription.trainerName}</Text>
@@ -166,7 +166,7 @@ export function ActiveSubscriptionDetails({
 
           {/* Cancel + Renew buttons */}
           {(subscription.status === 'active' || subscription.status === 'pending') && (
-            <VStack gap={3} className="mt-auto pt-6 border-t border-border-default">
+            <VStack gap={3} className="mt-auto pt-6 border-t border-line-default">
               {!packageActive && subscription.status === 'active' && (
                 <Text size="xs" tone="warning" className="text-center">
                   {t('subscription.current.cancelledNote')}

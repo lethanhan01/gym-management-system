@@ -18,13 +18,13 @@ export function ExercisePickerPreview({
     <Flex
       as="article"
       align="center"
-      className="gap-3.5 rounded-xl border border-[var(--rogym-teal)]/30 bg-[var(--rogym-teal)]/[0.04] p-3 text-xs"
+      className="gap-3.5 rounded-xl border border-line-accent-subtle bg-action-accent-soft p-3 text-xs"
     >
       {selectedExercise.gifUrl || selectedExercise.imageUrl ? (
         <Flex
           align="center"
           justify="center"
-          className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-card p-1 border border-white/10"
+          className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-card p-1 border border-line-subtle"
         >
           <Image
             src={selectedExercise.gifUrl || selectedExercise.imageUrl}
@@ -40,7 +40,7 @@ export function ExercisePickerPreview({
         <Flex
           align="center"
           justify="center"
-          className="h-16 w-16 shrink-0 rounded-lg bg-white/5 border border-white/10"
+          className="h-16 w-16 shrink-0 rounded-lg bg-surface-sunken border border-line-subtle"
         >
           <Dumbbell size={24} className="text-fg-subtle" aria-hidden="true" />
         </Flex>
@@ -48,8 +48,8 @@ export function ExercisePickerPreview({
 
       <Box className="min-w-0 flex-1 space-y-1">
         <Flex align="center" justify="between" gap={2}>
-          <p className="font-bold text-white truncate">{selectedExercise.name}</p>
-          <Text className="shrink-0 rounded-md bg-[var(--rogym-teal)]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--rogym-teal)]">
+          <p className="font-bold text-fg-primary truncate">{selectedExercise.name}</p>
+          <Text className="shrink-0 rounded-md bg-action-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-status-success-fg">
             {t('plans.builder.exerciseModal.selected', { defaultValue: 'Đã chọn' })}
           </Text>
         </Flex>
@@ -60,7 +60,7 @@ export function ExercisePickerPreview({
             t('workout.exercises.equipmentNone', { defaultValue: 'Không thiết bị' })}
         </p>
         {selectedExercise.description && (
-          <p className="line-clamp-2 text-[11px] text-white/70">
+          <p className="line-clamp-2 text-[11px] text-fg-secondary">
             {selectedExercise.description}
           </p>
         )}

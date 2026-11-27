@@ -68,7 +68,7 @@ export const SessionsWidget = memo(function SessionsWidget({
               variant="plain"
               size="compact"
               key={s.sessionId}
-              className="w-full text-left flex items-center justify-between py-2.5 px-3 rounded-xl bg-bg-surface/50 hover:bg-bg-elevated transition-colors border border-border-subtle/50"
+              className="w-full text-left flex items-center justify-between py-2.5 px-3 rounded-xl bg-surface-card-inset/50 hover:bg-surface-elevated transition-colors border border-line-subtle/50"
               to={`/member/workout/sessions?sessionId=${s.sessionId}`}
             >
               <HStack align="center" gap={3}>
@@ -197,7 +197,7 @@ export const FeedbackWidget = memo(function FeedbackWidget({
               key={fb.feedbackId}
               align="start"
               gap={3}
-              className="py-2.5 px-3 rounded-xl bg-bg-surface/50 border border-border-subtle/50"
+              className="py-2.5 px-3 rounded-xl bg-surface-card-inset/50 border border-line-subtle/50"
             >
               <VStack gap={1} className="flex-1 min-w-0">
                 <HStack align="center" gap={2}>

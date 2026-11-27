@@ -67,7 +67,7 @@ export function PlanBuilderNameView({
         onSubmit={onSubmitCreate}
         noValidate
         aria-label={t('workout.planBuilder.createPlanTitle', 'Tạo giáo án mới')}
-        className="space-y-4 rounded-2xl border border-action-accent/10 bg-bg-surface p-6"
+        className="space-y-4 rounded-2xl border border-action-accent/10 bg-surface-card p-6"
       >
         <FormField label={t('workout.planBuilder.fieldName')} htmlFor="plan-builder-name" fullWidth required>
           <Input
@@ -120,7 +120,7 @@ export function PlanBuilderNameView({
             as="span"
             size="xs"
             tone="muted"
-            className="rounded-full bg-bg-elevated/40 px-2 py-0.5"
+            className="rounded-full bg-surface-elevated/40 px-2 py-0.5"
           >
             {t('workout.planBuilder.suggestedDesc')}
           </Text>
@@ -128,7 +128,7 @@ export function PlanBuilderNameView({
         {loadingSuggested ? (
           <PageSkeleton rows={2} />
         ) : suggestedPlans.length === 0 ? (
-          <Box className="rounded-[16px] border border-dashed border-border-subtle/50 bg-bg-surface/50 p-5 text-center text-sm text-fg-muted">
+          <Box className="rounded-2xl border border-dashed border-line-subtle/50 bg-surface-card-inset/50 p-5 text-center text-sm text-fg-muted">
             <Dumbbell size={28} className="mx-auto mb-2 text-fg-muted" />
             {t('workout.planBuilder.noSuggestions')}
           </Box>

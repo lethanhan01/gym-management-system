@@ -155,7 +155,7 @@ export const SelectSearchInput = forwardRef<HTMLInputElement, SelectSearchInputP
           onChange={(e) => setSearch(e.target.value)}
           placeholder={placeholder}
           className={cn(
-            'w-full rounded-lg bg-surface-sunken py-1.5 pl-8 pr-3 text-xs text-fg-primary placeholder:text-fg-disabled focus:outline-hidden focus:ring-1 focus:ring-line-focus',
+            'w-full rounded-lg bg-surface-sunken [--input-autofill-bg:var(--color-surface-sunken)] py-1.5 pl-8 pr-3 text-xs text-fg-primary placeholder:text-fg-disabled focus:outline-hidden focus:ring-1 focus:ring-line-focus',
             className
           )}
           {...props}

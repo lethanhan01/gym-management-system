@@ -49,7 +49,7 @@ export function SavedAccountsAside({
               key={acc.accountId}
               align="center"
               gap={3}
-              className="rounded-xl border border-border-default bg-surface-card px-3.5 py-3"
+              className="rounded-xl border border-line-default bg-surface-card px-3.5 py-3"
             >
               <Button
                 variant="plain"

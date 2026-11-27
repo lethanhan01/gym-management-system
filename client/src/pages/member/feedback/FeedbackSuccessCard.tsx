@@ -18,7 +18,7 @@ export function FeedbackSuccessCard({ onReset }: Readonly<FeedbackSuccessCardPro
       padding="md"
       className="flex flex-col items-center text-center"
     >
-      <Box className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle ring-8 ring-status-success-subtle">
+      <Box className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-bg ring-8 ring-status-success-border">
         <CheckCircle2 size={40} className="text-status-success-fg" />
       </Box>
       <Heading as="h2" size="xl">

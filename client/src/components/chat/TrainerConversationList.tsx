@@ -81,7 +81,7 @@ export function TrainerConversationList({
             type="button"
             variant="plain"
             onClick={() => onSelectConversation(conv.conversationId)}
-            className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors hover:bg-white/[0.06] active:bg-white/10"
+            className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors hover:bg-surface-card-hover active:bg-surface-elevated"
           >
             <Avatar
               src={conv.participant?.avatarUrl}
@@ -90,7 +90,7 @@ export function TrainerConversationList({
             />
             <Box className="min-w-0 flex-1">
               <Flex align="center" justify="between" gap={1}>
-                <Text className="text-sm font-medium text-white truncate">
+                <Text className="text-sm font-medium text-fg-primary truncate">
                   {conv.participant?.fullName || t('student', 'Học viên')}
                 </Text>
                 {timeAgo && (
@@ -107,7 +107,7 @@ export function TrainerConversationList({
                   {conv.lastMessageContent || t('noMessagesYet', 'Chưa có tin nhắn')}
                 </p>
                 {conv.unreadCount > 0 && (
-                  <Text className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-error-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0">
+                  <Text className="flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[10px] font-bold text-fg-on-solid shrink-0">
                     {conv.unreadCount}
                   </Text>
                 )}

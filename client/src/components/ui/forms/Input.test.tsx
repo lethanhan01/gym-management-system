@@ -136,11 +136,20 @@ describe('Input Primitive', () => {
   })
 
   it('handles loading state with spinner', () => {
-    render(<Input loading placeholder="Đang tải..." />)
+    const { container } = render(<Input loading placeholder="Đang tải..." />)
 
     const input = screen.getByPlaceholderText('Đang tải...')
     expect(input).toBeDisabled()
     expect(input).toHaveAttribute('aria-busy', 'true')
+    expect(container.firstChild).not.toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
+  })
+
+  it('sets sunken autofill background variable on disabled container (including disabled + loading)', () => {
+    const { container, rerender } = render(<Input disabled placeholder="Bị khóa" />)
+    expect(container.firstChild).toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
+
+    rerender(<Input disabled loading placeholder="Bị khóa đang tải" />)
+    expect(container.firstChild).toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
   })
 
   it('renders correctly using Compound Sub-components API', () => {

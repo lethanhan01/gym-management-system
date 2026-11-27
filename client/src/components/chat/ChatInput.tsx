@@ -60,7 +60,7 @@ export function ChatInput({
       as="section"
       direction="column"
       className={cn(
-        'relative rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 sm:p-2 transition-all shadow-xs focus-within:border-[var(--rogym-teal)]/40 focus-within:bg-white/[0.06]',
+        'relative rounded-2xl border border-line-subtle bg-surface-sunken p-1.5 sm:p-2 transition-all shadow-xs focus-within:border-line-accent-hover focus-within:bg-surface-card',
         disabled ? 'opacity-60 pointer-events-none' : '',
         className
       )}
@@ -91,7 +91,7 @@ export function ChatInput({
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled || isSending || isUploading}
             aria-label={t('uploadImage', 'Đính kèm hình ảnh')}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-white hover:bg-white/10 active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
           >
             <ImageIcon size={20} aria-hidden="true" />
           </Button>
@@ -114,7 +114,7 @@ export function ChatInput({
           disabled={disabled || isSending || isUploading}
           rows={1}
           fullWidth={false}
-          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-white placeholder:text-fg-subtle focus:outline-hidden min-h-9 h-9 max-h-32 leading-5 border-0 focus:ring-0 shadow-none"
+          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-fg-primary placeholder:text-fg-subtle focus:outline-hidden min-h-9 h-9 max-h-32 leading-5 border-0 focus:ring-0 shadow-none"
         />
 
         <Tooltip content={t('send', 'Gửi')}>
@@ -128,12 +128,12 @@ export function ChatInput({
             className={cn(
               'flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 p-0 border-0',
               canSubmit
-                ? 'text-[var(--rogym-teal)] hover:text-action-accent hover:bg-[var(--rogym-teal)]/15 active:scale-95 cursor-pointer'
-                : 'text-white/25 cursor-not-allowed pointer-events-none'
+                ? 'text-action-accent hover:text-action-primary-hover hover:bg-action-accent-soft active:scale-95 cursor-pointer'
+                : 'text-fg-disabled cursor-not-allowed pointer-events-none'
             )}
           >
             {isSending || isUploading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[var(--rogym-teal)]" aria-hidden="true" />
+              <Loader2 className="h-5 w-5 animate-spin text-action-accent" aria-hidden="true" />
             ) : (
               <Send size={19} className="translate-x-[0.5px]" aria-hidden="true" />
             )}

@@ -83,12 +83,12 @@ export function daysUntil(iso: string, t: TFunction<'member'>): string {
 
 export function getCalendarSessionStyle(status: string): string {
   if (status === 'completed') {
-    return 'bg-bg-surface text-fg-muted'
+    return 'bg-surface-card-inset text-fg-muted'
   }
   if (status === 'cancelled') {
-    return 'bg-status-warning-subtle text-status-warning-fg'
+    return 'bg-status-warning-bg text-status-warning-fg'
   }
-  return 'bg-status-success-subtle text-status-success-fg'
+  return 'bg-status-success-bg text-status-success-fg'
 }
 
 export function getSessionDotColorClass(status: string): string {

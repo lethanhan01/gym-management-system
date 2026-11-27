@@ -101,13 +101,13 @@ export function SessionConfigModal({
           if (!currentConfig) return null
 
           return (
-            <Box as="section" key={exercise.planExerciseId} className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+            <Box as="section" key={exercise.planExerciseId} className="rounded-xl border border-line-subtle bg-surface-card-inset p-4">
               <Heading as="h3" size="xs" className="mb-4 text-sm font-semibold text-fg-primary">
                 {exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}
               </Heading>
               <VStack gap={3}>
                 {currentConfig.sets.map((set, setIndex) => (
-                  <Box key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-border-subtle/50 bg-bg-elevated/40 p-3">
+                  <Box key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-line-subtle/50 bg-surface-elevated/40 p-3">
                     <HStack justify="between" gap={3} className="mb-3">
                       <Text size="sm" weight="medium" tone="default">
                         {t('workout.createSession.setLabel', { number: setIndex + 1 })}

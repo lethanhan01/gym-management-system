@@ -31,10 +31,10 @@ export function ChatWidgetHeaderInfo({
           status="online"
         />
         <Box className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold text-white truncate">
+          <h3 className="text-sm font-semibold text-fg-primary truncate">
             {currentConversation.participant?.fullName || t('trainer', 'Huấn luyện viên')}
           </h3>
-          <p className="text-[11px] text-[var(--rogym-teal)] truncate">
+          <p className="text-[11px] text-action-accent truncate">
             {t('personalTrainer', 'Huấn luyện viên cá nhân')}
           </p>
         </Box>
@@ -51,7 +51,7 @@ export function ChatWidgetHeaderInfo({
           size="sm"
         />
         <Box className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold text-white truncate">
+          <h3 className="text-sm font-semibold text-fg-primary truncate">
             {currentConversation.participant?.fullName || t('student', 'Học viên')}
           </h3>
           <p className="text-[11px] text-fg-subtle truncate">
@@ -67,11 +67,11 @@ export function ChatWidgetHeaderInfo({
       <Flex
         align="center"
         justify="center"
-        className="h-7 w-7 rounded-lg bg-[var(--rogym-green)]/15 text-[var(--rogym-teal)]"
+        className="h-7 w-7 rounded-lg bg-action-primary-soft text-action-accent"
       >
         {isMember ? <Dumbbell size={16} aria-hidden="true" /> : <Users size={16} aria-hidden="true" />}
       </Flex>
-      <h3 className="text-sm font-semibold text-white">
+      <h3 className="text-sm font-semibold text-fg-primary">
         {isMember ? t('chatWithTrainer', 'Trao đổi với HLV') : t('studentMessages', 'Tin nhắn học viên')}
       </h3>
       {unreadTotal > 0 && (

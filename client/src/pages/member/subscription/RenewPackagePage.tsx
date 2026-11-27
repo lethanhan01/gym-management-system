@@ -92,20 +92,20 @@ export default function RenewPackagePage() {
               {activeSub.packageName ?? activeSub.package?.name ?? t('subscription.renew.packageFallback')}
             </Heading>
             <Grid cols={2} gap={3}>
-              <Box className="rounded-xl bg-surface-card border border-border-default px-4 py-3">
+              <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
                 <Text size="xs" tone="muted">{t('subscription.renew.currentExpiry')}</Text>
                 <Text size="sm" weight="medium" className="text-fg-primary mt-1">
                   {formatDate(activeSub.endDate)}
                 </Text>
               </Box>
-              <Box className="rounded-xl bg-surface-card border border-border-default px-4 py-3">
+              <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
                 <Text size="xs" tone="muted">{t('subscription.renew.newExpiry')}</Text>
                 <Text size="sm" weight="medium" tone="accent" className="mt-1">
                   {newEndDate ? formatDate(newEndDate) : '—'}
                 </Text>
               </Box>
             </Grid>
-            <Text size="sm" tone="muted" className="border-t border-border-default pt-3">
+            <Text size="sm" tone="muted" className="border-t border-line-default pt-3">
               {t('subscription.renew.renewText', {
                 days: activeSub.package?.durationDays ?? '?',
                 price: activeSub.package?.price

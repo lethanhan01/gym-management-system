@@ -22,7 +22,7 @@ export function UpcomingRow({
       variant="plain"
       size="compact"
       type="button"
-      className="flex w-full items-center justify-between rounded-xl border border-border-subtle/50 p-3 text-left transition-colors hover:bg-bg-elevated/40"
+      className="flex w-full items-center justify-between rounded-xl border border-line-subtle/50 p-3 text-left transition-colors hover:bg-surface-elevated/40"
       onClick={() => onSelect(session)}
     >
       <VStack gap={1} className="min-w-0 flex-1">
@@ -63,7 +63,7 @@ export function PastRow({
       variant="plain"
       size="compact"
       type="button"
-      className="flex w-full items-center justify-between rounded-xl border border-border-subtle/50 p-3 text-left opacity-70 transition-opacity hover:bg-bg-elevated/40 hover:opacity-100"
+      className="flex w-full items-center justify-between rounded-xl border border-line-subtle/50 p-3 text-left opacity-70 transition-opacity hover:bg-surface-elevated/40 hover:opacity-100"
       onClick={() => onSelect(session)}
     >
       <VStack gap={1} className="min-w-0 flex-1">
@@ -118,7 +118,7 @@ export function SessionSidebar({
             {t('workout.schedule.nextSession')}
           </Text>
           <HStack align="start" gap={4}>
-            <Box className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[14px] border border-action-accent/20 bg-action-accent/10">
+            <Box className="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl border border-action-accent/20 bg-action-accent/10">
               <User size={24} className="text-action-accent" />
             </Box>
             <VStack gap={1} className="min-w-0 flex-1">

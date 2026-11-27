@@ -42,7 +42,7 @@ export function CheckInViewfinder({
           aria-label={cameraLabel}
         />
         <Box className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <Box className="relative z-10 aspect-square w-[min(64%,224px)] max-w-[calc(100%-72px)] rounded-[28px] ring-2 ring-action-accent shadow-[0_0_0_9999px_var(--primitive-black-overlay)]" />
+          <Box className="relative z-10 aspect-square w-[64%] max-w-56 rounded-3xl ring-2 ring-action-accent shadow-[0_0_0_9999px_var(--color-surface-overlay)]" />
         </Box>
         <Text
           size="xs"
@@ -105,7 +105,7 @@ export function CheckInSuccessCard({
   checkedInAtLabel,
 }: Readonly<CheckInSuccessCardProps>) {
   return (
-    <Card as="article" variant="compact" className="hidden border-primary/30 p-6 md:block">
+    <Card as="article" variant="compact" className="hidden border-action-primary/30 p-6 md:block">
       <HStack align="center" gap={3} className="mb-4 text-action-accent">
         <CheckCircle2 size={24} />
         <Text weight="bold" tone="accent">

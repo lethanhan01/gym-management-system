@@ -89,13 +89,13 @@ export function ActiveExerciseSegmentDisplay({
             aspectRatio="1/1"
             fit="contain"
             radius="lg"
-            containerClassName="aspect-square h-56 sm:h-64 max-w-full rounded-xl border border-action-accent/30 bg-bg-elevated/40 p-1 mx-auto"
+            containerClassName="aspect-square h-56 sm:h-64 max-w-full rounded-xl border border-action-accent/30 bg-surface-elevated/40 p-1 mx-auto"
           />
         </Box>
       ) : null}
 
       {/* Integrated Countdown Progress Bar */}
-      <Box className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-action-accent/30 bg-bg-surface">
+      <Box className="relative mx-auto my-3 h-11 sm:h-12 w-full max-w-md overflow-hidden rounded-xl border border-action-accent/30 bg-surface-card-inset">
         <ProgressBar
           value={segmentProgress}
           max={100}
@@ -104,7 +104,7 @@ export function ActiveExerciseSegmentDisplay({
           trackClassName="h-full rounded-none bg-transparent"
           barClassName="h-full rounded-none bg-action-accent transition-[width] duration-200 motion-reduce:transition-none"
         />
-        <Box className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+        <Box className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-fg-primary drop-shadow-xs">
           {formatTimer(segmentRemaining)}
         </Box>
       </Box>
@@ -148,7 +148,7 @@ export function ExerciseInstructionsCard({
   const { t } = useTranslation('member')
 
   return (
-    <Box className="rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-4">
+    <Box className="rounded-xl border border-line-subtle bg-surface-card-inset p-3 sm:p-4">
       <Heading as="h5" size="xs" className="mb-2 flex items-center gap-2 text-xs sm:text-sm font-semibold text-fg-primary">
         <Dumbbell size={14} className="text-action-accent" />
         {t('workout.createSession.focusExerciseSteps')}: {exerciseName}

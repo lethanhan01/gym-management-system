@@ -100,9 +100,9 @@ export const SuggestedPlanCard = memo(function SuggestedPlanCard({
       </Box>
 
       {expanded && (
-        <Box className="border-t border-action-accent/15 bg-bg-surface/50">
+        <Box className="border-t border-action-accent/15 bg-surface-card-inset/50">
           {sortedDays.map((day) => (
-            <Box key={day.planDayId} className="border-b border-border-subtle/50 px-4 py-3.5 sm:px-5 sm:py-4 last:border-b-0">
+            <Box key={day.planDayId} className="border-b border-line-subtle/50 px-4 py-3.5 sm:px-5 sm:py-4 last:border-b-0">
               <Text size="xs" weight="bold" tone="accent" className="mb-2 uppercase tracking-wider">
                 {t('workout.planBuilder.dayLabel', { n: day.dayNumber, name: day.name })}
               </Text>
@@ -112,7 +112,7 @@ export const SuggestedPlanCard = memo(function SuggestedPlanCard({
                   <HStack key={ex.planExerciseId} gap={3} className="py-1.5">
                     <Text
                       as="span"
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-bg-elevated text-[10px] font-bold text-fg-primary"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-[10px] font-bold text-fg-primary"
                     >
                       {i + 1}
                     </Text>

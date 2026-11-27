@@ -125,7 +125,7 @@ export function CalendarView({
               <TableHead
                 key={d}
                 scope="col"
-                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fg-dim"
+                className="py-1 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fg-subtle"
               >
                 {d}
               </TableHead>

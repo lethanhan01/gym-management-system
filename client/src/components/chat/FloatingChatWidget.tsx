@@ -116,7 +116,7 @@ export function FloatingChatWidget() {
             {unreadTotal > 0 && (
               <Text
                 data-testid="chat-widget-unread-badge"
-                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-error-solid border border-surface-base px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
+                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-danger-solid border border-surface-base px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
                 aria-hidden="true"
               >
                 {unreadTotal > 99 ? '99+' : unreadTotal}
@@ -137,7 +137,7 @@ export function FloatingChatWidget() {
             as="header"
             align="center"
             justify="between"
-            className="border-b border-white/10 px-4 py-3 bg-surface-card/90 backdrop-blur-md"
+            className="border-b border-line-subtle px-4 py-3 bg-surface-card/90 backdrop-blur-md"
           >
             {isTrainer && !isTrainerListView && (
               <Button
@@ -147,7 +147,7 @@ export function FloatingChatWidget() {
                   setIsTrainerListView(true)
                   void setActiveConversation(null)
                 }}
-                className="h-8 w-8 text-fg-secondary hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('studentList', 'Danh sách học viên')}
               >
                 <ArrowLeft size={16} aria-hidden="true" />
@@ -170,7 +170,7 @@ export function FloatingChatWidget() {
                 size="sm"
                 onClick={handleExpandToFullPage}
                 title={t('fullscreen', 'Mở toàn màn hình')}
-                className="h-8 w-8 text-fg-secondary hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('fullscreen', 'Mở toàn màn hình')}
               >
                 <Maximize2 size={15} aria-hidden="true" />
@@ -180,7 +180,7 @@ export function FloatingChatWidget() {
                 size="sm"
                 onClick={closeFloating}
                 title={t('close', 'Đóng')}
-                className="h-8 w-8 text-fg-secondary hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('close', 'Đóng')}
               >
                 <X size={16} aria-hidden="true" />

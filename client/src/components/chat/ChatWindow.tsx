@@ -140,7 +140,7 @@ export function ChatWindow({
   const isArchived = conversation.status === 'archived'
 
   return (
-    <Flex as="section" direction="column" className={cn('relative h-full overflow-hidden bg-black/20', className)}>
+    <Flex as="section" direction="column" className={cn('relative h-full overflow-hidden bg-surface-sunken', className)}>
       {isArchived && (
         <Flex
           as="aside"
@@ -192,7 +192,7 @@ export function ChatWindow({
               <Flex align="center" justify="center" className="my-4">
                 <time
                   dateTime={group.dateKey}
-                  className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-medium text-fg-secondary shadow-xs"
+                  className="rounded-full bg-surface-card border border-line-subtle px-3 py-1 text-[11px] font-medium text-fg-secondary shadow-xs"
                 >
                   {formatDateSeparator(group.dateKey)}
                 </time>

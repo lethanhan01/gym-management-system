@@ -25,7 +25,7 @@ export function SessionTooltip({
   const { t } = useTranslation('member')
   return (
     <Box
-      className={`invisible pointer-events-none absolute top-full z-20 mt-1 min-w-50 -translate-y-1 rounded-xl border border-border-subtle bg-bg-elevated p-3 opacity-0 shadow-2xl transition-all duration-150 group-hover/tooltip:visible group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:translate-y-0 group-focus-within/tooltip:opacity-100 ${
+      className={`invisible pointer-events-none absolute top-full z-20 mt-1 min-w-50 -translate-y-1 rounded-xl border border-line-subtle bg-surface-elevated p-3 opacity-0 shadow-2xl transition-all duration-150 group-hover/tooltip:visible group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:translate-y-0 group-focus-within/tooltip:opacity-100 ${
         align === 'right' ? 'right-0' : 'left-0'
       }`}
     >
@@ -127,9 +127,9 @@ export const CalendarCell = memo(function CalendarCell({
   const align = colIndex >= 5 ? 'right' : 'left'
   const dateObj = cell.date
 
-  let cellState = 'border-border-subtle/50 bg-bg-surface/30 hover:border-action-accent/30 hover:bg-action-accent/5'
+  let cellState = 'border-line-subtle/50 bg-surface-card-inset/30 hover:border-action-accent/30 hover:bg-action-accent/5'
   if (isSelected) {
-    cellState = 'border-action-accent bg-action-accent/10 shadow-[0_0_12px_rgba(6,195,132,0.25)]'
+    cellState = 'border-action-accent bg-action-accent/10 shadow-[var(--shadow-tone-sm)]'
   } else if (isToday) {
     cellState = 'border-action-accent/40 bg-action-accent/5'
   }
@@ -138,7 +138,7 @@ export const CalendarCell = memo(function CalendarCell({
     <TableCell className="p-0.5 sm:p-1 align-top">
       <VStack
         justify="between"
-        className={`aspect-square rounded-[10px] border p-1 transition-all outline-hidden cursor-pointer sm:p-1.5 lg:aspect-auto lg:min-h-[76px] ${cellState}`}
+        className={`aspect-square rounded-lg border p-1 transition-all outline-hidden cursor-pointer sm:p-1.5 lg:aspect-auto lg:min-h-19 ${cellState}`}
       >
         <Button
           variant="plain"

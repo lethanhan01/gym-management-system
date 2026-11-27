@@ -77,7 +77,7 @@ export function FloatingChatBody({
                 }
               />
               {currentConversation.status === 'active' && (
-                <footer className="p-2 border-t border-white/5 bg-surface-card">
+                <footer className="p-2 border-t border-line-divider bg-surface-card">
                   <ChatInput
                     conversationId={currentConversation.conversationId}
                     isUploading={isUploading}
@@ -141,7 +141,7 @@ export function FloatingChatBody({
                 }
               />
               {currentConversation.status === 'active' && (
-                <footer className="p-2 border-t border-white/5 bg-surface-card">
+                <footer className="p-2 border-t border-line-divider bg-surface-card">
                   <ChatInput
                     conversationId={currentConversation.conversationId}
                     isUploading={isUploading}

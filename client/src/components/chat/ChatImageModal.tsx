@@ -67,7 +67,7 @@ export function ChatImageModal({ open, imageUrl, altText, onClose }: Readonly<Ch
         </Flex>
       }
     >
-      <figure className="flex items-center justify-center min-h-72 max-h-[70vh] overflow-hidden rounded-xl bg-black/60 p-2">
+      <figure className="flex items-center justify-center min-h-72 max-h-[70vh] overflow-hidden rounded-xl bg-surface-sunken p-2">
         <Image
           src={imageUrl}
           alt={altText ?? t('imageDetail')}

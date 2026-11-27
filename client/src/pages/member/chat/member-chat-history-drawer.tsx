@@ -30,7 +30,7 @@ export function MemberChatHistoryDrawer({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col">
-        <SheetHeader className="p-4 sm:p-6 border-b border-border-default">
+        <SheetHeader className="p-4 sm:p-6 border-b border-line-default">
           <SheetTitle className="text-fg-primary flex items-center gap-2">
             <History size={18} className="text-action-accent" />
             <Text as="span">{t('trainerHistoryTitle', 'Lịch sử Huấn luyện viên')}</Text>
@@ -61,7 +61,7 @@ export function MemberChatHistoryDrawer({
                 className={`flex w-full items-center gap-3.5 rounded-xl p-3 text-left transition-all border ${
                   isSelected
                     ? 'border-action-accent/40 bg-action-primary/10 text-fg-primary'
-                    : 'border-border-default bg-surface-card hover:bg-surface-elevated text-fg-secondary'
+                    : 'border-line-default bg-surface-card hover:bg-surface-elevated text-fg-secondary'
                 }`}
               >
                 <Avatar

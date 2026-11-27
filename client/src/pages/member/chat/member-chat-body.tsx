@@ -92,7 +92,7 @@ export function MemberChatBody({
   if (memberChatEligibility === 'NO_ACTIVE_SUBSCRIPTION') {
     return (
       <Flex align="center" justify="center" className="h-full p-6">
-        <Box className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
+        <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<CreditCard size={40} className="text-action-accent" />}
             title={t('noActiveSubTitle', 'Bạn chưa có gói tập hoạt động')}
@@ -112,7 +112,7 @@ export function MemberChatBody({
   if (memberChatEligibility === 'NO_PT_PACKAGE') {
     return (
       <Flex align="center" justify="center" className="h-full p-6">
-        <Box className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
+        <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<Award size={40} className="text-action-accent" />}
             title={t('noPtPackageTitle', 'Gói tập hiện tại không bao gồm Huấn luyện viên')}
@@ -132,7 +132,7 @@ export function MemberChatBody({
   if (memberChatEligibility === 'PT_NOT_SELECTED') {
     return (
       <Flex align="center" justify="center" className="h-full p-6">
-        <Box className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
+        <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<Users size={40} className="text-action-accent" />}
             title={t('ptNotSelectedTitle', 'Bạn chưa chọn Huấn luyện viên cá nhân')}
@@ -165,7 +165,7 @@ export function MemberChatBody({
           onRetryMessage={onRetryMessage}
         />
         {currentConversation.status === 'active' && (
-          <Box className="p-3 sm:p-4 border-t border-border-default bg-surface-card">
+          <Box className="p-3 sm:p-4 border-t border-line-default bg-surface-card">
             <ChatInput
               conversationId={currentConversation.conversationId}
               isUploading={isUploading}

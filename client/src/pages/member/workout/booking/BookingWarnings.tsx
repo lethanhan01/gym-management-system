@@ -35,7 +35,7 @@ export function BookingWarnings({
 
       {/* Subscription Without PT Warning */}
       {isNoPtBenefit ? (
-        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-danger-border bg-status-danger-subtle p-3.5 sm:p-4">
+        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-danger-border bg-status-danger-bg p-3.5 sm:p-4">
           <HStack align="start" gap={2} className="gap-2.5">
             <AlertCircle className="h-5 w-5 shrink-0 text-status-danger-fg mt-0.5" />
             <Text size="sm" weight="medium" tone="danger" className="text-xs sm:text-sm leading-relaxed">
@@ -58,7 +58,7 @@ export function BookingWarnings({
 
       {/* Inactive Subscription Warning */}
       {isNoActiveSubscription && !isNoPtBenefit ? (
-        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
+        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-bg p-3.5 sm:p-4">
           <Text size="sm" weight="medium" tone="warning" className="text-xs sm:text-sm">
             {t('workout.schedule.booking.noSubscriptionWarning')}
           </Text>
@@ -78,7 +78,7 @@ export function BookingWarnings({
 
       {/* No Active Plan Warning */}
       {isNoActivePlan ? (
-        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-subtle p-3.5 sm:p-4">
+        <Flex direction="column" justify="between" align="center" gap={3} className="sm:flex-row rounded-xl border border-status-warning-border bg-status-warning-bg p-3.5 sm:p-4">
           <HStack align="start" gap={2} className="gap-2.5">
             <CalendarDays className="h-5 w-5 shrink-0 text-status-warning-fg mt-0.5" />
             <Text size="sm" weight="medium" tone="warning" className="text-xs sm:text-sm leading-relaxed">

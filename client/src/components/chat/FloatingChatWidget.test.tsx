@@ -79,7 +79,7 @@ describe('FloatingChatWidget Component', () => {
     // Verify badge is a sibling outside the button to avoid overflow:hidden clipping
     expect(trigger.contains(badge)).toBe(false)
     expect(badge).toHaveAttribute('aria-hidden', 'true')
-    expect(badge).toHaveClass('bg-status-error-solid')
+    expect(badge).toHaveClass('bg-status-danger-solid')
     expect(badge).not.toHaveClass('animate-pulse')
   })
 

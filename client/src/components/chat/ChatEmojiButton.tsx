@@ -38,8 +38,8 @@ export function ChatEmojiButton({
             className={cn(
               'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0',
               isOpen
-                ? 'text-[var(--rogym-teal)] bg-white/10'
-                : 'text-fg-secondary hover:text-white hover:bg-white/10'
+                ? 'text-action-accent bg-surface-card-hover'
+                : 'text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover'
             )}
           >
             <Smile size={20} aria-hidden="true" />
@@ -57,9 +57,9 @@ export function ChatEmojiButton({
             fallback={
               <output
                 aria-label={t('loadingEmojiPicker', 'Đang tải biểu tượng cảm xúc')}
-                className="flex h-84 w-72 sm:w-80 items-center justify-center rounded-2xl bg-surface-card border border-white/10 text-white shadow-2xl"
+                className="flex h-84 w-72 sm:w-80 items-center justify-center rounded-2xl bg-surface-card border border-line-subtle text-fg-primary shadow-2xl"
               >
-                <Loader2 className="h-6 w-6 animate-spin text-[var(--rogym-teal)]" aria-hidden="true" />
+                <Loader2 className="h-6 w-6 animate-spin text-action-accent" aria-hidden="true" />
               </output>
             }
           >

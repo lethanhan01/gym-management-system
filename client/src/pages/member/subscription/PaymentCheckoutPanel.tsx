@@ -37,7 +37,7 @@ export function PaymentCheckoutPanel({
 
   return (
     <Box as="aside" className={`mt-8 transition-all ${showPanel ? 'block' : 'hidden'}`}>
-      <Card variant="compact" className="rounded-[32px] p-7">
+      <Card variant="compact" className="rounded-3xl p-7">
         <HStack justify="between" className="mb-5">
           <Heading as="h2" size="sm" className="font-heading text-xl text-fg-primary">
             {t('subscription.payment.panelTitle')}
@@ -54,7 +54,7 @@ export function PaymentCheckoutPanel({
         </HStack>
 
         {/* Selected package summary */}
-        <HStack justify="between" className="mb-5 pb-5 border-b border-border-default">
+        <HStack justify="between" className="mb-5 pb-5 border-b border-line-default">
           <Box>
             <Text weight="semibold" className="font-heading text-lg text-fg-primary">
               {selected.name}
@@ -96,7 +96,7 @@ export function PaymentCheckoutPanel({
               className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
                 method === opt.value
                   ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
-                  : 'border-border-default bg-surface-card text-fg-secondary hover:text-fg-primary hover:border-border-hover'
+                  : 'border-line-default bg-surface-card text-fg-secondary hover:text-fg-primary hover:border-line-hover'
               }`}
             >
               <opt.Icon size={18} />

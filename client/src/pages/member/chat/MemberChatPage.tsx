@@ -157,7 +157,7 @@ export default function MemberChatPage() {
   return (
     <Flex
       direction="column"
-      className="h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-border-default bg-surface-card shadow-glass"
+      className="h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-default bg-surface-card shadow-glass"
     >
       <MemberChatHeader
         isInitialLoading={isInitialLoading}

@@ -201,10 +201,13 @@ body,
   }
 
   .rogym-input:focus,
-  .rogym-input:focus-visible { outline: none;
+  .rogym-input:focus-visible {
+    outline: none;
     border-color: var(--color-line-accent-hover);
     background: var(--color-action-accent-soft);
-    box-shadow: 0 0 0 3px var(--color-line-accent-subtle);
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #00000000),
+      0 0 0 3px var(--color-line-accent-subtle);
   }
 
   .rogym-input:disabled {

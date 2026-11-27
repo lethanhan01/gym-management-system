@@ -28,13 +28,13 @@ export function ProfileInfoRow({
       align="center"
       justify="between"
       gap={4}
-      className="border-b border-white/5 py-3 text-sm"
+      className="border-b border-line-divider py-3 text-sm"
     >
       <Text as="span" size="sm" className="shrink-0 min-w-24 sm:min-w-32 text-fg-subtle">
         {label}
       </Text>
       <Box
-        className={`min-w-0 flex-1 text-right font-medium break-words ${isMuted ? 'text-white/40 italic' : 'text-white'}`}
+        className={`min-w-0 flex-1 text-right font-medium break-words ${isMuted ? 'text-fg-disabled italic' : 'text-fg-primary'}`}
       >
         {value}
       </Box>

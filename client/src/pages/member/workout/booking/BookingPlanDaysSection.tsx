@@ -16,12 +16,12 @@ function getPlanDayButtonClassName(
     return 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-md ring-1 ring-action-accent'
   }
   if (isAvailable) {
-    return 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
+    return 'border border-line-subtle bg-surface-card-inset text-fg-primary hover:border-action-accent/40 hover:bg-surface-elevated'
   }
   if (isCompleted) {
-    return 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/60 opacity-60'
+    return 'cursor-not-allowed border border-line-subtle/50 bg-surface-card-inset text-fg-muted/60 opacity-60'
   }
-  return 'cursor-not-allowed border border-status-warning-border/50 bg-status-warning-subtle/30 text-fg-muted opacity-75'
+  return 'cursor-not-allowed border border-status-warning-border/50 bg-status-warning-bg/30 text-fg-muted opacity-75'
 }
 
 export interface BookingPlanDaysSectionProps {

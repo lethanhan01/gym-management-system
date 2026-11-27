@@ -37,8 +37,8 @@ export function DayCard({
   const { t } = useTranslation('member')
 
   return (
-    <Box className="overflow-hidden rounded-2xl border border-action-accent/10 bg-bg-surface">
-      <HStack justify="between" className="border-b border-border-subtle/50 px-4 py-3">
+    <Box className="overflow-hidden rounded-2xl border border-action-accent/10 bg-surface-card">
+      <HStack justify="between" className="border-b border-line-subtle/50 px-4 py-3">
         <VStack gap={1}>
           <Text weight="semibold">
             {t('workout.planBuilder.dayHeader', { n: day.dayNumber, name: day.name })}
@@ -84,7 +84,7 @@ export function DayCard({
             <HStack
               key={ex.planExerciseId}
               gap={3}
-              className="border-b border-border-subtle/40 py-2 last:border-b-0"
+              className="border-b border-line-subtle/40 py-2 last:border-b-0"
             >
               <Text
                 as="span"

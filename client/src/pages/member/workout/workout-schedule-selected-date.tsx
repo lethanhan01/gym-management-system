@@ -21,8 +21,8 @@ export function SelectedDateSection({
   const { t } = useTranslation('member')
 
   return (
-    <Box className="mt-4 rounded-xl border border-border-subtle bg-bg-surface p-3.5 sm:p-4">
-      <HStack justify="between" className="border-b border-border-subtle/50 pb-2.5">
+    <Box className="mt-4 rounded-xl border border-line-subtle bg-surface-card-inset p-3.5 sm:p-4">
+      <HStack justify="between" className="border-b border-line-subtle/50 pb-2.5">
         <Text size="sm" weight="bold" tone="default" className="capitalize text-xs sm:text-sm">
           {fmtSelectedDate(date, locale)}
         </Text>
@@ -31,7 +31,7 @@ export function SelectedDateSection({
           size="xs"
           weight="semibold"
           tone="muted"
-          className="rounded-full bg-bg-elevated px-2 py-0.5 text-[10px]"
+          className="rounded-full bg-surface-elevated px-2 py-0.5 text-[10px]"
         >
           {t('workout.schedule.sessionCount', { count: sessions.length })}
         </Text>
@@ -53,7 +53,7 @@ export function SelectedDateSection({
               key={s.sessionId}
               type="button"
               onClick={() => onSelectSession(s)}
-              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-3 text-left transition-all hover:border-action-accent/30 hover:bg-bg-elevated active:scale-[0.99]"
+              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-3 text-left transition-all hover:border-action-accent/30 hover:bg-surface-elevated active:scale-[0.99]"
             >
               <VStack gap={2} className="min-w-0 flex-1">
                 <HStack gap={2}>

@@ -13,10 +13,10 @@ export function AccountManagementCard({ onLogoutClick }: AccountManagementCardPr
 
   return (
     <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
-      <Box as="header" className="mb-4 border-b border-border-default pb-4">
+      <Box as="header" className="mb-4 border-b border-line-default pb-4">
         <CardHeader
           icon={
-            <Box className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-status-danger-subtle text-status-danger-fg">
+            <Box className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-status-danger-bg text-status-danger-fg">
               <UserRound size={20} />
             </Box>
           }

@@ -25,7 +25,7 @@ export function FeedbackPhotoUpload({
         {images.map((imgUrl, idx) => (
           <Box
             key={imgUrl}
-            className="relative group aspect-square sm:aspect-video rounded-xl overflow-hidden border border-border-default bg-surface-card"
+            className="relative group aspect-square sm:aspect-video rounded-xl overflow-hidden border border-line-default bg-surface-card"
           >
             <Image
               src={imgUrl}
@@ -39,7 +39,7 @@ export function FeedbackPhotoUpload({
               type="button"
               aria-label={t('feedback.send.removeImage', 'Xóa ảnh')}
               onClick={() => onRemove(idx)}
-              className="absolute top-1 right-1 p-1 rounded-full bg-overlay-dark text-fg-primary hover:bg-status-danger-solid transition-colors"
+              className="absolute top-1 right-1 p-1 rounded-full bg-surface-overlay text-fg-primary hover:bg-status-danger-solid transition-colors"
               title={t('feedback.send.removeImage')}
             >
               <X size={14} />
@@ -48,7 +48,7 @@ export function FeedbackPhotoUpload({
         ))}
 
         {images.length < 3 && (
-          <Label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border border-dashed border-border-default hover:border-action-accent bg-surface-card hover:bg-surface-elevated cursor-pointer transition-all text-fg-muted hover:text-action-accent p-2">
+          <Label className="flex flex-col items-center justify-center aspect-square sm:aspect-video rounded-xl border border-dashed border-line-default hover:border-action-accent bg-surface-card hover:bg-surface-elevated cursor-pointer transition-all text-fg-muted hover:text-action-accent p-2">
             <ImagePlus size={22} className="mb-1 shrink-0" />
             <Text
               as="span"

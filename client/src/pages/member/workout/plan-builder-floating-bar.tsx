@@ -36,7 +36,7 @@ export function DayFloatingBar({
   const { t } = useTranslation('member')
 
   return (
-    <Box className="rogym-sidebar-offset-left fixed bottom-[calc(var(--bottom-nav-height)+var(--bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px))] right-0 z-20 border-t border-action-accent/15 bg-bg-surface/95 px-4 py-3 backdrop-blur-md md:bottom-0 md:z-auto md:px-6 md:py-4">
+    <Box className="rogym-sidebar-offset-left fixed bottom-[calc(var(--bottom-nav-height)+var(--bottom-nav-center-action-clearance)+env(safe-area-inset-bottom,0px))] right-0 z-20 border-t border-action-accent/15 bg-surface-card/95 px-4 py-3 backdrop-blur-md md:bottom-0 md:z-auto md:px-6 md:py-4">
       <Box className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
         <Text size="sm" tone="muted" className="w-full md:w-auto">
           {t('workout.planBuilder.floatingBar.summary', { days: dayCount, exercises: exerciseCount })}

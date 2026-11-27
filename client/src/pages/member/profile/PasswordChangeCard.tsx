@@ -33,7 +33,7 @@ export function PasswordChangeCard({
   return (
     <Card as="article" variant="compact" className="flex flex-col justify-between p-6">
       <Box>
-        <Box as="header" className="mb-5 border-b border-border-default pb-4">
+        <Box as="header" className="mb-5 border-b border-line-default pb-4">
           <CardHeader icon={<KeyRound size={20} />}>
             <CardTitle size="md">{t('profile.sectionPassword')}</CardTitle>
             <CardDescription>{t('profile.fieldNewPassword')}</CardDescription>
@@ -67,7 +67,7 @@ export function PasswordChangeCard({
         </CardContent>
       </Box>
 
-      <CardFooter className="mt-6 border-t border-border-default p-0 pt-4">
+      <CardFooter className="mt-6 border-t border-line-default p-0 pt-4">
         <Button
           form="password-form"
           type="submit"

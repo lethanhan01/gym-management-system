@@ -168,11 +168,11 @@ export function SavedPlanCard({
       </Button>
 
       {expanded && plan.days ? (
-        <Box className="border-t border-border-subtle/50 mt-3">
+        <Box className="border-t border-line-subtle/50 mt-3">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
-              <Box key={day.planDayId} className="px-3 py-3 border-b border-border-subtle/40 last:border-b-0">
+              <Box key={day.planDayId} className="px-3 py-3 border-b border-line-subtle/40 last:border-b-0">
                 <Text as="p" size="sm" weight="medium" tone="default">
                   {day.name}
                 </Text>

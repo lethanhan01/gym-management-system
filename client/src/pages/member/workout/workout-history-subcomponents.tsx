@@ -40,7 +40,7 @@ export function SetComparison({ set }: Readonly<{ set: WorkoutLogSet }>) {
   const actualKg = formatWeightKg(set.actualWeightKg)
 
   return (
-    <Box className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 py-2 text-xs border-b border-border-subtle/40 text-fg-secondary">
+    <Box className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 py-2 text-xs border-b border-line-subtle/40 text-fg-secondary">
       <Text size="xs" tone="muted">
         {set.setNumber}
       </Text>
@@ -156,7 +156,7 @@ export function WorkoutHistoryCard({
       </Button>
 
       {expanded && (
-        <Box className="px-4 pb-4 border-t border-border-subtle/50">
+        <Box className="px-4 pb-4 border-t border-line-subtle/50">
           {exercises.length === 0 ? (
             <Text as="p" size="sm" tone="muted" className="py-3">
               {t('workout.history.noSetData')}
@@ -167,7 +167,7 @@ export function WorkoutHistoryCard({
                 <Text as="p" size="sm" weight="semibold" className="mb-2">
                   {group.name}
                 </Text>
-                <Box className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 pb-1 text-xs font-medium uppercase border-b border-border-subtle/50 text-fg-muted tracking-wider">
+                <Box className="grid grid-cols-[24px_1fr_1fr_1fr_1fr_24px] gap-2 pb-1 text-xs font-medium uppercase border-b border-line-subtle/50 text-fg-muted tracking-wider">
                   <Text size="xs" tone="muted" weight="medium">#</Text>
                   <Text size="xs" tone="muted" weight="medium">Target</Text>
                   <Text size="xs" tone="muted" weight="medium">{t('workout.history.columnActual')}</Text>

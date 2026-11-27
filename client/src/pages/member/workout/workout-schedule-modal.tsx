@@ -34,7 +34,7 @@ function renderSessionDetailContent({
   return (
     <>
       <Grid cols={1} mdCols={2} gap={3} className="text-sm">
-        <Box className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           <Text size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldTime')}
           </Text>
@@ -42,7 +42,7 @@ function renderSessionDetailContent({
             {fmtDatetime(session.startTime, locale)}
           </Text>
         </Box>
-        <Box className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           <Text size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldStatus')}
           </Text>
@@ -50,7 +50,7 @@ function renderSessionDetailContent({
             <Badge status={session.status} domain="session" />
           </Box>
         </Box>
-        <Box className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           <Text size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldTrainer')}
           </Text>
@@ -58,7 +58,7 @@ function renderSessionDetailContent({
             {session.trainerName ?? '—'}
           </Text>
         </Box>
-        <Box className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           <Text size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldRoom')}
           </Text>
@@ -69,7 +69,7 @@ function renderSessionDetailContent({
       </Grid>
 
       {session.workoutPlan && session.planDay ? (
-        <Box as="section" className="rounded-xl border border-action-accent/15 bg-bg-surface p-4">
+        <Box as="section" className="rounded-xl border border-action-accent/15 bg-surface-card-inset p-4">
           <HStack align="start" gap={3}>
             <Box className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action-accent/10">
               <Dumbbell size={18} className="text-action-accent" />
@@ -89,7 +89,7 @@ function renderSessionDetailContent({
           </HStack>
         </Box>
       ) : (
-        <Text size="sm" tone="muted" className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 p-4">
+        <Text size="sm" tone="muted" className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           {t('workout.schedule.noWorkoutPlan')}
         </Text>
       )}
@@ -105,7 +105,7 @@ function renderSessionDetailContent({
                 <HStack
                   key={item.planExerciseId}
                   gap={3}
-                  className="rounded-xl border border-border-subtle/50 bg-bg-surface/50 px-4 py-3"
+                  className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 px-4 py-3"
                 >
                   <Text
                     as="span"
@@ -135,7 +135,7 @@ function renderSessionDetailContent({
         <Alert tone="warning" description={t('workout.schedule.booking.lateCancelWarning')} />
       )}
 
-      <Box className="border-t border-border-subtle/50 pt-4">
+      <Box className="border-t border-line-subtle/50 pt-4">
         <Text size="xs" tone="muted">
           {t('workout.schedule.trainerManages')}
         </Text>

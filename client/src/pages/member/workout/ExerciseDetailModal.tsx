@@ -51,7 +51,7 @@ export function ExerciseDetailModal({
           fit="contain"
           radius="xl"
           className="max-h-64 sm:max-h-80 p-2 sm:p-3"
-          containerClassName="mb-4 border border-border-subtle"
+          containerClassName="mb-4 border border-line-subtle"
         />
       ) : null}
 

@@ -132,13 +132,13 @@ export default function MemberPlanBuilderPage() {
       {error && <PageErrorState message={error} />}
 
       {readonly && (
-        <HStack gap={3} className="rounded-2xl border border-status-warning-border bg-status-warning-subtle p-4 text-sm text-status-warning-fg">
+        <HStack gap={3} className="rounded-2xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-fg">
           <Lock size={18} className="shrink-0" />
           <Text size="sm">{t('workout.planBuilder.readonlyBanner')}</Text>
         </HStack>
       )}
 
-      <HStack gap={6} className="rounded-2xl border border-action-accent/10 bg-bg-surface px-5 py-3.5 text-sm">
+      <HStack gap={6} className="rounded-2xl border border-action-accent/10 bg-surface-card px-5 py-3.5 text-sm">
         <Text size="sm" tone="muted">
           <Text as="span" weight="semibold" tone="default">{plan?.days?.length ?? 0}</Text> {t('workout.planBuilder.unitDays')}
         </Text>

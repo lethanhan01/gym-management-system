@@ -33,7 +33,7 @@ export function WorkoutCelebrationModal({
       }
     >
       <VStack align="center" gap={2} className="py-6 text-center">
-        <Box className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-subtle text-status-success-fg ring-4 ring-status-success-border/40 animate-pulse">
+        <Box className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-status-success-bg text-status-success-fg ring-4 ring-status-success-border/40 animate-pulse">
           <CheckCircle2 size={44} className="animate-bounce" />
           <Sparkles size={20} className="absolute -top-1 -right-1 text-status-warning-fg animate-spin" />
         </Box>
@@ -52,7 +52,7 @@ export function WorkoutCelebrationModal({
           tone="success"
           size="sm"
           className="mt-6 w-full max-w-xs"
-          trackClassName="bg-bg-elevated"
+          trackClassName="bg-surface-elevated"
           barClassName="bg-gradient-to-r from-status-success-fg to-action-accent transition-all duration-1000 ease-linear"
         />
       </VStack>

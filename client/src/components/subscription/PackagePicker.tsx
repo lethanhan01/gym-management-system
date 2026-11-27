@@ -22,7 +22,7 @@ export function PackagePickerSkeleton() {
       {[0, 1, 2, 3].map((item) => (
         <Box
           key={item}
-          className="h-[220px] animate-pulse rounded-2xl bg-card/60"
+          className="h-56 animate-pulse rounded-2xl bg-surface-card/60"
         />
       ))}
     </Grid>

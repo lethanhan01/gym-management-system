@@ -187,4 +187,16 @@ describe('OtpInput Component', () => {
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(4)
   })
+
+  it('switches --input-autofill-bg from sunken to elevated when a digit is entered', async () => {
+    const user = userEvent.setup()
+    render(<ControlledOtp length={4} />)
+    const inputs = screen.getAllByRole('textbox')
+
+    expect(inputs[0]).toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
+
+    await user.type(inputs[0], '7')
+    expect(inputs[0]).toHaveClass('[--input-autofill-bg:var(--color-surface-elevated)]')
+    expect(inputs[1]).toHaveClass('[--input-autofill-bg:var(--color-surface-sunken)]')
+  })
 })

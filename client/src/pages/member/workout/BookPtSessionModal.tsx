@@ -78,7 +78,7 @@ export function BookPtSessionModal({
       <VStack gap={4} className="sm:gap-5">
         {/* Trainer & Quota Bar */}
         {availability?.trainer ? (
-          <HStack justify="between" wrap="wrap" gap={2} className="gap-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
+          <HStack justify="between" wrap="wrap" gap={2} className="gap-2.5 rounded-xl border border-line-subtle bg-surface-card-inset p-3 sm:p-3.5">
             <HStack gap={2} className="gap-2.5">
               <Flex align="center" justify="center" className="h-10 w-10 shrink-0 rounded-lg bg-action-accent/15 text-action-accent">
                 <User size={20} />
@@ -92,7 +92,7 @@ export function BookPtSessionModal({
                 </Text>
               </Box>
             </HStack>
-            <Box className="rounded-lg border border-border-subtle bg-bg-elevated px-2.5 py-1">
+            <Box className="rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1">
               <Text size="xs" weight="medium" tone="muted">
                 {t('workout.schedule.booking.activeQuota', { count: scheduledCount })}
               </Text>
@@ -137,7 +137,7 @@ export function BookPtSessionModal({
                     onClick={() => setSelectedDate(dateStr)}
                     className={`flex min-w-16 flex-1 shrink-0 flex-col items-center justify-center rounded-xl py-2 px-2 text-center transition-all ${isSelected
                         ? 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-xs'
-                        : 'border border-border-subtle bg-bg-surface text-fg-secondary hover:border-border-default hover:bg-bg-elevated'
+                        : 'border border-line-subtle bg-surface-card-inset text-fg-secondary hover:border-line-default hover:bg-surface-elevated'
                       }`}
                   >
                     <Text as="span" size="xs" weight="medium" tone="muted" className="text-[11px] capitalize whitespace-nowrap">
@@ -180,7 +180,7 @@ export function BookPtSessionModal({
 
         {/* Required Workout Plan Day Selection */}
         {showInteractiveBooking && planBookingData?.hasActivePlan ? (
-          <Box className="space-y-2.5 rounded-xl border border-border-subtle bg-bg-surface p-3 sm:p-3.5">
+          <Box className="space-y-2.5 rounded-xl border border-line-subtle bg-surface-card-inset p-3 sm:p-3.5">
             <HStack justify="between" wrap="wrap" gap={1} className="gap-1.5">
               <HStack gap={1} className="gap-1.5 text-xs font-bold uppercase tracking-wider text-fg-secondary">
                 <Dumbbell size={14} className="text-action-accent" />

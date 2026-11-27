@@ -37,7 +37,7 @@ export function AddExerciseForm({
       }}
       noValidate
       aria-label={t('workout.planBuilder.addExerciseTitle', 'Thêm bài tập vào buổi')}
-      className="mt-3 space-y-3 rounded-xl border border-border-subtle bg-bg-surface p-4"
+      className="mt-3 space-y-3 rounded-xl border border-line-subtle bg-surface-card-inset p-4"
     >
       <FormField label={t('workout.planBuilder.addExercise.title')} fullWidth required>
         <ExerciseSearchPicker
@@ -99,7 +99,7 @@ export function AddDayForm({
       }}
       noValidate
       aria-label={t('workout.planBuilder.addDayTitle', 'Thêm ngày tập mới')}
-      className="space-y-3 rounded-2xl border border-action-accent/15 bg-bg-surface p-5"
+      className="space-y-3 rounded-2xl border border-action-accent/15 bg-surface-card p-5"
     >
       <Text size="sm" weight="semibold">
         {t('workout.planBuilder.addDayForm.title')}

@@ -191,7 +191,7 @@ export default function MyFeedbackPage() {
                 className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                   activeTab === tab.value
                     ? 'border-action-primary bg-action-primary/10 text-action-primary'
-                    : 'border-border-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-border-hover'
+                    : 'border-line-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-line-hover'
                 }`}
               >
                 {tab.label}

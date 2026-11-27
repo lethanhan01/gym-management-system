@@ -28,7 +28,7 @@ export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
   return (
     <Card as="article" variant="compact" className="bg-surface-card border border-action-accent/10 rounded-2xl overflow-hidden">
       {/* Exercise header */}
-      <Box as="header" className="flex items-center gap-3 px-4 py-3 border-b border-border-subtle/50">
+      <Box as="header" className="flex items-center gap-3 px-4 py-3 border-b border-line-subtle/50">
         <Box className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-action-accent/10 text-action-accent">
           {exIdx + 1}
         </Box>
@@ -49,7 +49,7 @@ export const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
             variant="icon"
             size="compact"
             type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:bg-bg-elevated hover:text-fg-primary transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:bg-surface-elevated hover:text-fg-primary transition-colors"
             onClick={() => setInfoModalExercise(ex.exercise!)}
             aria-label="View instructions"
           >

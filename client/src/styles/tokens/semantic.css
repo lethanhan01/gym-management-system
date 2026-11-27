@@ -164,9 +164,9 @@
     --color-action-primary-soft: var(--primitive-green-light-bg);
     --color-action-primary-soft-border: var(--primitive-green-light-border);
     --color-action-accent: var(--primitive-teal-600);
-    --color-action-accent-soft: var(--primitive-teal-300);
+    --color-action-accent-soft: var(--primitive-teal-light-soft);
     --color-accent: var(--primitive-teal-600);
-    --color-accent-soft: var(--primitive-teal-300);
+    --color-accent-soft: var(--primitive-teal-light-soft);
     --color-focus-ring: var(--primitive-teal-600);
 
     /* Status: Success Light */

@@ -177,7 +177,7 @@ export default function SendFeedbackPage() {
               />
 
               {/* 7. Anonymous Toggle */}
-              <Box className="p-3.5 rounded-xl border border-border-default bg-surface-card">
+              <Box className="p-3.5 rounded-xl border border-line-default bg-surface-card">
                 <Switch
                   id="anonymousSwitch"
                   checked={isAnonymous}
@@ -205,7 +205,7 @@ export default function SendFeedbackPage() {
                 type="submit"
                 disabled={submitting}
                 loading={submitting}
-                className="min-h-[48px] text-base font-semibold"
+                className="min-h-12 text-base font-semibold"
               >
                 {t('feedback.send.buttonSubmit')}
               </Button>

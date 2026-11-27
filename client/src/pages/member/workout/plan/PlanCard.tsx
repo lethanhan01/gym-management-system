@@ -140,7 +140,7 @@ export function PlanCard({
       </HStack>
 
       {assignment.progress ? (
-        <Box className="mt-4 rounded-xl border border-border-subtle/50 bg-bg-surface p-3.5">
+        <Box className="mt-4 rounded-xl border border-line-subtle/50 bg-surface-card-inset p-3.5">
           <HStack justify="between" className="mb-2 text-xs">
             <Text as="span" size="xs" weight="medium" tone="muted">{t('workout.myPlan.progressLabel')}</Text>
             <Text as="span" size="xs" weight="bold" tone="success">{assignment.progress.percentage}%</Text>
@@ -150,7 +150,7 @@ export function PlanCard({
             max={100}
             tone="success"
             size="sm"
-            trackClassName="bg-bg-elevated"
+            trackClassName="bg-surface-elevated"
             barClassName="bg-status-success-solid transition-all duration-500"
           />
           <HStack justify="between" className="mt-2 text-[11px] text-fg-muted">
@@ -181,7 +181,7 @@ export function PlanCard({
       </Button>
 
       {expanded && plan?.days ? (
-        <Box className="border-t border-border-subtle/50 mt-3">
+        <Box className="border-t border-line-subtle/50 mt-3">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
@@ -189,7 +189,7 @@ export function PlanCard({
                 key={day.planDayId}
                 justify="between"
                 gap={3}
-                className="px-3 py-3 border-b border-border-subtle/40 last:border-b-0"
+                className="px-3 py-3 border-b border-line-subtle/40 last:border-b-0"
               >
                 <Box className="min-w-0 flex-1">
                   <Text size="sm" weight="medium" tone="default" className="break-words">{day.name}</Text>

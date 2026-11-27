@@ -35,7 +35,7 @@ export function TrainerFeedbackFields({
   return (
     <VStack
       gap={4}
-      className="rounded-xl border border-border-default bg-surface-card p-3.5 sm:p-5"
+      className="rounded-xl border border-line-default bg-surface-card p-3.5 sm:p-5"
     >
       {hasAssigned && (
         <VStack gap={2}>

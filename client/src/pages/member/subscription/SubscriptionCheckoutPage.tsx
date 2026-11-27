@@ -32,7 +32,7 @@ function MethodBtn({
       className={`flex w-full items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
         selected
           ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
-          : 'border-border-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-border-hover'
+          : 'border-line-default bg-transparent text-fg-secondary hover:text-fg-primary hover:border-line-hover'
       }`}
     >
       <opt.Icon size={18} />

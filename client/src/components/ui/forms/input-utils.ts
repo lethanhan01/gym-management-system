@@ -73,7 +73,7 @@ export const inputContainerVariants = cva(
         'mobile-full': 'w-full sm:w-auto flex sm:inline-flex',
       },
       disabled: {
-        true: 'opacity-50 pointer-events-none bg-surface-sunken cursor-not-allowed',
+        true: 'opacity-50 pointer-events-none bg-surface-sunken [--input-autofill-bg:var(--color-surface-sunken)] cursor-not-allowed',
         false: '',
       },
     },

@@ -58,7 +58,7 @@ export function TrainerPickerStep({
               className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${
                 selectedTrainerId === tr.staffId
                   ? 'border-action-accent bg-action-primary/10'
-                  : 'bg-surface-card border-border-default'
+                  : 'bg-surface-card border-line-default'
               }`}
             >
               <Text size="sm" weight="semibold" className="text-fg-primary">

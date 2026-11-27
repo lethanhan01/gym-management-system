@@ -34,7 +34,7 @@ export function DayDetailModal({ detailDay, onClose }: Readonly<DayDetailModalPr
                 <HStack
                   key={ex.planExerciseId}
                   gap={3}
-                  className="rounded-xl px-4 py-3 border border-border-subtle/40 opacity-75"
+                  className="rounded-xl px-4 py-3 border border-line-subtle/40 opacity-75"
                 >
                   <Flex align="center" justify="center" className="h-7 w-7 shrink-0 rounded-lg text-xs font-bold bg-action-accent/10 text-action-accent">
                     {i + 1}

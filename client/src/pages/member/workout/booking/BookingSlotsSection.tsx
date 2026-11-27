@@ -12,9 +12,9 @@ function getSlotButtonClassName(isSelected: boolean, available: boolean, schedul
     return 'border border-action-accent bg-action-accent/20 text-fg-primary shadow-md'
   }
   if (available && scheduledCount < 3) {
-    return 'border border-border-subtle bg-bg-surface text-fg-primary hover:border-action-accent/40 hover:bg-bg-elevated'
+    return 'border border-line-subtle bg-surface-card-inset text-fg-primary hover:border-action-accent/40 hover:bg-surface-elevated'
   }
-  return 'cursor-not-allowed border border-border-subtle/50 bg-bg-surface text-fg-muted/40 opacity-50'
+  return 'cursor-not-allowed border border-line-subtle/50 bg-surface-card-inset text-fg-muted/40 opacity-50'
 }
 
 function renderSlotBadge(
@@ -64,7 +64,7 @@ export function BookingSlotsSection({
 
   if (!slots || slots.length === 0) {
     return (
-      <Box className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-center">
+      <Box className="rounded-xl border border-line-subtle bg-surface-card-inset p-4 text-center">
         <Text size="sm" tone="muted">{t('workout.schedule.noUpcoming')}</Text>
       </Box>
     )

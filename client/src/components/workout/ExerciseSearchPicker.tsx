@@ -70,7 +70,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
     if (loading && exercises.length === 0) {
       return (
         <Flex direction="column" align="center" justify="center" className="py-8 text-center text-xs text-fg-subtle">
-          <Loader2 className="mb-2 h-5 w-5 animate-spin text-[var(--rogym-teal)]" aria-hidden="true" />
+          <Loader2 className="mb-2 h-5 w-5 animate-spin text-action-accent" aria-hidden="true" />
           <p>{t('plans.builder.exerciseModal.loading', { defaultValue: 'Đang tải bài tập...' })}</p>
         </Flex>
       )
@@ -197,7 +197,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
               setTargetMuscleId(undefined)
               setEquipmentId(undefined)
             }}
-            className="text-xs text-[var(--rogym-teal)] hover:underline p-0 h-auto border-0"
+            className="text-xs text-action-accent hover:underline p-0 h-auto border-0"
           >
             {t('button.clearFilter', { defaultValue: 'Xóa bộ lọc' })}
           </Button>
@@ -206,7 +206,7 @@ export const ExerciseSearchPicker = memo(function ExerciseSearchPicker({
 
       <Box
         className={cn(
-          'space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-white/[0.02] p-2',
+          'space-y-1.5 overflow-y-auto rounded-xl border border-line-subtle bg-surface-card-inset p-2',
           listMaxHeight
         )}
       >

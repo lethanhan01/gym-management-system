@@ -117,7 +117,7 @@ export function MemberChatHeader({
       <HStack
         align="center"
         justify="between"
-        className="border-b border-border-default px-4 py-3 sm:px-6 sm:py-3.5 bg-surface-card/90 backdrop-blur-md"
+        className="border-b border-line-default px-4 py-3 sm:px-6 sm:py-3.5 bg-surface-card/90 backdrop-blur-md"
       >
         {renderTitleInfo()}
 
@@ -129,7 +129,7 @@ export function MemberChatHeader({
                 size="compact"
                 type="button"
                 onClick={onBackToPrimary}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-action-accent hover:text-action-accent-hover hover:bg-action-primary/10 active:scale-95 transition-all shrink-0 p-0"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-action-accent hover:text-action-primary-hover hover:bg-action-primary/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('backToPrimaryTrainer', 'Về HLV chính')}
               >
                 <RotateCcw size={18} />
@@ -150,7 +150,7 @@ export function MemberChatHeader({
                 <History size={18} />
                 <Text
                   as="span"
-                  className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-accent text-[9px] font-bold text-fg-on-accent px-1 shadow-xs"
+                  className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-accent text-[9px] font-bold text-action-primary-fg px-1 shadow-xs"
                 >
                   {archivedConversationsCount}
                 </Text>
@@ -179,7 +179,7 @@ export function MemberChatHeader({
         <HStack
           align="center"
           justify="between"
-          className="border-b border-status-warning-subtle bg-status-warning-subtle px-4 py-2 text-xs text-status-warning-fg"
+          className="border-b border-status-warning-border bg-status-warning-bg px-4 py-2 text-xs text-status-warning-fg"
         >
           <Text as="span" size="xs">
             {t('viewingArchivedNotice', {
