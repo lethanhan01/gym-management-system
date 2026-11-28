@@ -69,15 +69,20 @@ export function ThemeSegmentedControl({
             onClick={() => setTheme(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, index)}
             className={cn(
-              'flex items-center justify-center gap-1.5 rounded-lg font-body font-medium transition-all duration-200 cursor-pointer touch-manipulation',
-              fullWidth ? 'flex-1' : '',
-              size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs sm:text-sm',
+              'flex items-center justify-center rounded-lg font-body font-medium whitespace-nowrap transition-all duration-200 cursor-pointer touch-manipulation',
+              fullWidth ? 'flex-auto' : '',
+              size === 'sm'
+                ? 'gap-1 px-2 py-1.5 text-xs min-h-9 sm:min-h-8'
+                : 'gap-1.5 px-3 py-1.5 text-xs sm:text-sm min-h-10',
               isActive
                 ? 'bg-surface-elevated text-action-primary font-semibold shadow-sm border border-line-subtle'
                 : 'text-fg-muted hover:text-fg-primary hover:bg-surface-card-hover'
             )}
           >
-            <Icon size={size === 'sm' ? 14 : 16} className={isActive ? 'text-action-primary' : 'text-fg-subtle'} />
+            <Icon
+              size={size === 'sm' ? 14 : 16}
+              className={cn('shrink-0', isActive ? 'text-action-primary' : 'text-fg-subtle')}
+            />
             <span>{opt.label}</span>
           </button>
         )

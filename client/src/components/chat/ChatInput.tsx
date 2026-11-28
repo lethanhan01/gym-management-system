@@ -2,7 +2,7 @@ import { ImageIcon, Send, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
 import { Input, Textarea } from '@/components/ui/forms'
-import { Flex } from '@/components/ui/layout'
+import { Box, Flex } from '@/components/ui/layout'
 import { Tooltip } from '@/components/ui/overlay'
 import { cn } from '@/utils/cn'
 import { ChatEmojiButton } from './ChatEmojiButton'
@@ -73,7 +73,7 @@ export function ChatInput({
         />
       )}
 
-      <Flex align="end" className="gap-1 sm:gap-1.5">
+      <Flex align="end" className="gap-0.5 sm:gap-1.5">
         <Input
           ref={fileInputRef}
           aria-label="Tệp ảnh đính kèm"
@@ -91,7 +91,7 @@ export function ChatInput({
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled || isSending || isUploading}
             aria-label={t('uploadImage', 'Đính kèm hình ảnh')}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
+            className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0"
           >
             <ImageIcon size={20} aria-hidden="true" />
           </Button>
@@ -104,18 +104,20 @@ export function ChatInput({
           disabled={disabled || isSending || isUploading}
         />
 
-        <Textarea
-          ref={textareaRef}
-          aria-label={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
-          value={text}
-          onChange={handleTextChange}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
-          disabled={disabled || isSending || isUploading}
-          rows={1}
-          fullWidth={false}
-          className="flex-1 resize-none bg-transparent py-2 px-2.5 text-sm text-fg-primary placeholder:text-fg-subtle focus:outline-hidden min-h-9 h-9 max-h-32 leading-5 border-0 focus:ring-0 shadow-none"
-        />
+        <Box className="flex-1 min-w-0">
+          <Textarea
+            ref={textareaRef}
+            aria-label={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
+            value={text}
+            onChange={handleTextChange}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder || t('inputPlaceholder', 'Nhập tin nhắn...')}
+            disabled={disabled || isSending || isUploading}
+            rows={1}
+            resize="none"
+            className="w-full bg-transparent py-2.5 sm:py-2 px-2 text-base sm:text-sm text-fg-primary placeholder:text-fg-subtle outline-hidden min-h-11 sm:min-h-9 h-11 sm:h-9 max-h-32 leading-6 sm:leading-5 border-0 rounded-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-transparent"
+          />
+        </Box>
 
         <Tooltip content={t('send', 'Gửi')}>
           <Button
@@ -126,7 +128,7 @@ export function ChatInput({
             disabled={!canSubmit}
             aria-label={t('send', 'Gửi')}
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 p-0 border-0',
+              'flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all shrink-0 p-0 border-0',
               canSubmit
                 ? 'text-action-accent hover:text-action-primary-hover hover:bg-action-accent-soft active:scale-95 cursor-pointer'
                 : 'text-fg-disabled cursor-not-allowed pointer-events-none'

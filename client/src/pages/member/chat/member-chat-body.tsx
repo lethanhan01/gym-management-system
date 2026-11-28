@@ -81,7 +81,7 @@ export function MemberChatBody({
         isLoading={isLoadingMessages}
         hasMore={hasMore}
         typingUsers={typingUsers}
-        className="flex-1"
+        className="flex-1 min-h-0"
         onLoadMore={onLoadMore}
         onDeleteMessage={onDeleteMessage}
         onRetryMessage={onRetryMessage}
@@ -91,7 +91,7 @@ export function MemberChatBody({
 
   if (memberChatEligibility === 'NO_ACTIVE_SUBSCRIPTION') {
     return (
-      <Flex align="center" justify="center" className="h-full p-6">
+      <Flex align="center" justify="center" className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
         <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<CreditCard size={40} className="text-action-accent" />}
@@ -111,7 +111,7 @@ export function MemberChatBody({
 
   if (memberChatEligibility === 'NO_PT_PACKAGE') {
     return (
-      <Flex align="center" justify="center" className="h-full p-6">
+      <Flex align="center" justify="center" className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
         <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<Award size={40} className="text-action-accent" />}
@@ -131,7 +131,7 @@ export function MemberChatBody({
 
   if (memberChatEligibility === 'PT_NOT_SELECTED') {
     return (
-      <Flex align="center" justify="center" className="h-full p-6">
+      <Flex align="center" justify="center" className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
         <Box className="w-full max-w-lg rounded-2xl border border-line-default bg-surface-card p-5 sm:p-8 text-center shadow-xl backdrop-blur-sm">
           <EmptyState
             icon={<Users size={40} className="text-action-accent" />}
@@ -159,28 +159,27 @@ export function MemberChatBody({
           isLoading={isLoadingMessages}
           hasMore={hasMore}
           typingUsers={typingUsers}
-          className="flex-1"
+          className="flex-1 min-h-0"
           onLoadMore={onLoadMore}
           onDeleteMessage={onDeleteMessage}
           onRetryMessage={onRetryMessage}
         />
         {currentConversation.status === 'active' && (
-          <Box className="p-3 sm:p-4 border-t border-line-default bg-surface-card">
-            <ChatInput
-              conversationId={currentConversation.conversationId}
-              isUploading={isUploading}
-              onSendMessage={onSendMessage}
-              onSendImage={onSendImage}
-              onTyping={onTyping}
-            />
-          </Box>
+          <ChatInput
+            conversationId={currentConversation.conversationId}
+            isUploading={isUploading}
+            className="shrink-0 rounded-none border-0 border-t border-line-default bg-surface-card shadow-none px-1.5 py-1.5 sm:px-3 sm:py-2 rogym-chat-input-safe focus-within:bg-surface-card focus-within:border-line-default"
+            onSendMessage={onSendMessage}
+            onSendImage={onSendImage}
+            onTyping={onTyping}
+          />
         )}
       </>
     )
   }
 
   return (
-    <Flex align="center" justify="center" className="h-full p-6">
+    <Flex align="center" justify="center" className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
       <EmptyState
         icon={<Sparkles size={32} />}
         title={t('readyToChatTitle', 'Sẵn sàng trao đổi')}

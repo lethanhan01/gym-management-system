@@ -41,7 +41,11 @@ describe('Button Primitive', () => {
     expect(screen.getByRole('button')).toHaveClass('underline-offset-4')
 
     rerender(<Button variant="plain">Plain</Button>)
-    expect(screen.getByRole('button')).toHaveClass('bg-transparent')
+    expect(screen.getByRole('button')).toHaveClass('bg-transparent', 'h-auto', 'min-h-0')
+
+    rerender(<Button variant="plain" size="compact">Plain Compact Card</Button>)
+    expect(screen.getByRole('button')).toHaveClass('h-auto', 'min-h-0', 'p-0')
+    expect(screen.getByRole('button')).not.toHaveClass('h-8')
   })
 
   it('supports semantic tone on outline, link, and ghost variants', () => {

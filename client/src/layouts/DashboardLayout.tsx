@@ -13,7 +13,6 @@ import { useAuthStore } from '@/stores/authStore'
 import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { authService } from '@/services/auth.service'
 import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
-import { useChatNotifications } from '@/hooks/useChatNotifications'
 
 const MEMBER_SUBSCRIPTION_SETUP_PATH = '/member/subscription/setup'
 const SIDEBAR_STORAGE_KEY = 'rogym-sidebar-expanded'
@@ -104,8 +103,6 @@ export default function DashboardLayout() {
     }, 3000)
   })
 
-  useChatNotifications()
-
   useEffect(
     () => () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
@@ -171,6 +168,8 @@ export default function DashboardLayout() {
     return '/'
   }
 
+  const isChatRoute = location.pathname === '/member/chat' || location.pathname === '/trainer/chat'
+
   return (
     <Box
       className={`rogym-dashboard-layout has-sidebar min-h-screen bg-background ${
@@ -192,26 +191,46 @@ export default function DashboardLayout() {
         isMobileOpen={isSidebarOpen}
         onCloseMobile={() => setIsSidebarOpen(false)}
       />
-      <Flex direction="column" className="rogym-dashboard-main min-h-screen min-w-0">
-        {/* Mobile Header Bar */}
-        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
-          <Button
-            variant="icon"
-            onClick={() => setIsSidebarOpen(true)}
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
-            aria-label="Mở menu điều hướng"
-          >
-            <Menu size={20} />
-          </Button>
-        </header>
+      <Flex direction="column" className={`rogym-dashboard-main min-w-0 ${isChatRoute ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}>
+        {isChatRoute ? (
+          <Flex align="center" justify="between" className="shrink-0 h-16 z-40 px-3 sm:px-5 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle gap-2">
+            <Button
+              variant="icon"
+              onClick={() => setIsSidebarOpen(true)}
+              className="md:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
+              aria-label="Mở menu điều hướng"
+            >
+              <Menu size={20} />
+            </Button>
+            <Topbar className="static top-auto right-auto z-auto ml-auto flex items-center gap-2.5 md:gap-3" />
+          </Flex>
+        ) : (
+          <>
+            {/* Mobile Header Bar */}
+            <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
+              <Button
+                variant="icon"
+                onClick={() => setIsSidebarOpen(true)}
+                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
+                aria-label="Mở menu điều hướng"
+              >
+                <Menu size={20} />
+              </Button>
+            </header>
 
-        {/* Unified Topbar - single instance mounted for both mobile and desktop */}
-        <Topbar className="fixed top-3 right-4 z-50 flex items-center gap-2.5 md:top-4 md:right-5 md:gap-3" />
+            {/* Unified Topbar - single instance mounted for both mobile and desktop */}
+            <Topbar className="fixed top-3 right-4 z-50 flex items-center gap-2.5 md:top-4 md:right-5 md:gap-3" />
+          </>
+        )}
 
         <Box
           ref={contentRef}
           role={hasNestedMain ? undefined : 'main'}
-          className="flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6"
+          className={
+            isChatRoute
+              ? 'flex-1 min-h-0 min-w-0 overflow-hidden p-0'
+              : 'flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6'
+          }
         >
           <Suspense fallback={<PageLoader />}>
             <ErrorBoundary
@@ -223,7 +242,7 @@ export default function DashboardLayout() {
           </Suspense>
         </Box>
       </Flex>
-      <BottomNav />
+      {!isChatRoute && <BottomNav />}
     </Box>
   )
 }

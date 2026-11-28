@@ -4,6 +4,7 @@ import { MessageSquare } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
+import { useChatNotifications } from '@/hooks/useChatNotifications'
 import { EmptyState } from '@/components/ui/feedback'
 import { Flex } from '@/components/ui/layout'
 import { ChatWindow } from '@/components/chat/ChatWindow'
@@ -41,6 +42,9 @@ export default function TrainerChatPage() {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(() => Boolean(targetMemberId || targetConvId))
+
+  // Chỉ mở kết nối WebSocket khi HLV mở trang Trò chuyện và tự ngắt khi rời trang
+  useChatNotifications({ enabled: true, autoFetch: false })
 
   useEffect(() => {
     void fetchConversations()
@@ -106,7 +110,7 @@ export default function TrainerChatPage() {
     : {}
 
   return (
-    <section className="flex h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass">
+    <section className="flex h-full w-full overflow-hidden bg-surface-card">
       <StudentConversationsSidebar
         conversations={conversations}
         filteredConversations={filteredConversations}
@@ -122,7 +126,7 @@ export default function TrainerChatPage() {
 
       <section
         className={cn(
-          'flex-1 flex flex-col bg-surface-base/30 overflow-hidden',
+          'flex-1 min-h-0 min-w-0 flex flex-col bg-surface-base/30 overflow-hidden',
           !isMobileChatOpen && !currentConversation ? 'hidden md:flex' : 'flex'
         )}
       >
@@ -140,7 +144,7 @@ export default function TrainerChatPage() {
               isLoading={isLoadingMessages}
               hasMore={hasMoreByConversation[currentConversation.conversationId] || false}
               typingUsers={activeTypingForRoom}
-              className="flex-1"
+              className="flex-1 min-h-0"
               onLoadMore={() => loadMoreMessages(currentConversation.conversationId)}
               onDeleteMessage={(msgId) =>
                 deleteMessage(currentConversation.conversationId, msgId)
@@ -150,10 +154,11 @@ export default function TrainerChatPage() {
               }
             />
 
-            <footer className="p-3 sm:p-4 border-t border-line-subtle bg-surface-card">
+            <footer className="shrink-0">
               <ChatInput
                 conversationId={currentConversation.conversationId}
                 isUploading={isUploading}
+                className="rounded-none border-0 border-t border-line-subtle bg-surface-card shadow-none px-1.5 py-1.5 sm:px-3 sm:py-2 rogym-chat-input-safe focus-within:bg-surface-card focus-within:border-line-subtle"
                 onSendMessage={(content) =>
                   sendMessage(currentConversation.conversationId, content)
                 }

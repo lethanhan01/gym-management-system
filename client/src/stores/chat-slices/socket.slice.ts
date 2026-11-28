@@ -63,7 +63,7 @@ export const createSocketSlice: ChatSliceCreator<ChatSocketSlice> = (set, get) =
       unsubDeleted,
     ]
 
-    set({ isConnected: socket.connected })
+    set({ isConnected: Boolean(socket?.connected) })
   },
 
   /**

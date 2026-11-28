@@ -83,14 +83,14 @@ export function BookPtSessionModal({
               <Flex align="center" justify="center" className="h-10 w-10 shrink-0 rounded-lg bg-action-accent/15 text-action-accent">
                 <User size={20} />
               </Flex>
-              <Box className="min-w-0">
-                <Text size="xs" weight="semibold" tone="muted" className="text-[10px] uppercase tracking-wider">
+              <VStack gap={0} className="min-w-0 gap-0.5">
+                <Text as="span" size="xs" weight="semibold" tone="muted" className="text-[10px] uppercase tracking-wider leading-tight">
                   {t('workout.schedule.fieldTrainer')}
                 </Text>
-                <Text size="sm" weight="bold" tone="default" className="truncate">
+                <Text as="span" size="sm" weight="bold" tone="default" className="truncate">
                   {availability.trainer.fullName}
                 </Text>
-              </Box>
+              </VStack>
             </HStack>
             <Box className="rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1">
               <Text size="xs" weight="medium" tone="muted">
@@ -116,7 +116,7 @@ export function BookPtSessionModal({
             <Label className="text-xs font-bold uppercase tracking-wider text-fg-secondary">
               {t('workout.schedule.booking.selectDate')}
             </Label>
-            <HStack gap={2} className="overflow-x-auto pb-1 pt-0.5 no-scrollbar -mx-1 px-1">
+            <Box className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 pt-0.5 no-scrollbar sm:grid sm:grid-cols-7 sm:gap-1.5 sm:overflow-visible">
               {availableDays.map(({ dateStr, dateObj }, idx) => {
                 const isSelected = selectedDate === dateStr
                 const dayName = getAvailableDayLabel(
@@ -135,7 +135,7 @@ export function BookPtSessionModal({
                     key={dateStr}
                     type="button"
                     onClick={() => setSelectedDate(dateStr)}
-                    className={`flex min-w-16 flex-1 shrink-0 flex-col items-center justify-center rounded-xl py-2 px-2 text-center transition-all ${isSelected
+                    className={`flex min-w-16 sm:min-w-0 min-h-14 shrink-0 snap-start flex-col items-center justify-center rounded-xl py-2 px-1.5 text-center transition-all ${isSelected
                         ? 'border border-action-accent bg-action-accent/15 text-fg-primary shadow-xs'
                         : 'border border-line-subtle bg-surface-card-inset text-fg-secondary hover:border-line-default hover:bg-surface-elevated'
                       }`}
@@ -149,7 +149,7 @@ export function BookPtSessionModal({
                   </Button>
                 )
               })}
-            </HStack>
+            </Box>
           </VStack>
         ) : null}
 

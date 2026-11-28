@@ -69,28 +69,28 @@ export function BookingPlanDaysSection({
             type="button"
             disabled={!isAvailable}
             onClick={() => onSelectPlanDay(day.planDayId)}
-            className={`relative flex flex-col justify-between rounded-xl p-3 text-left transition-all ${getPlanDayButtonClassName(
+            className={`relative flex w-full min-h-16 flex-col items-stretch justify-between rounded-xl p-3 text-left transition-all ${getPlanDayButtonClassName(
               isSelected,
               isAvailable,
               isCompleted
             )}`}
           >
             <HStack justify="between" gap={2} className="w-full">
-              <Text as="span" size="sm" weight="semibold" className={`truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
+              <Text as="span" size="sm" weight="semibold" className={`min-w-0 flex-1 truncate ${isSelected ? 'text-action-accent' : 'text-fg-primary'}`}>
                 {day.name || t('workout.schedule.dayWeek', { day: day.dayNumber, week: day.weekNumber })}
               </Text>
               {isCompleted ? (
-                <Badge tone="success" size="xs" leftIcon={<CheckCircle2 size={11} />}>
+                <Badge tone="success" size="xs" className="shrink-0 whitespace-nowrap" leftIcon={<CheckCircle2 size={11} />}>
                   {t('workout.schedule.booking.dayStatusCompleted')}
                 </Badge>
               ) : null}
               {isScheduled ? (
-                <Badge tone="warning" size="xs" leftIcon={<Clock size={11} />}>
+                <Badge tone="warning" size="xs" className="shrink-0 whitespace-nowrap" leftIcon={<Clock size={11} />}>
                   {t('workout.schedule.booking.dayStatusScheduled')}
                 </Badge>
               ) : null}
               {isAvailable ? (
-                <Badge tone={isSelected ? 'accent' : 'info'} size="xs">
+                <Badge tone={isSelected ? 'accent' : 'info'} size="xs" className="shrink-0 whitespace-nowrap">
                   {t('workout.schedule.booking.dayStatusAvailable')}
                 </Badge>
               ) : null}

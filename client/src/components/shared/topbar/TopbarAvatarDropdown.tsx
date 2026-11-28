@@ -59,7 +59,7 @@ export function TopbarAvatarDropdown() {
           />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-56 z-20">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-72 max-w-[calc(100vw-1.5rem)] z-20">
         <div className="flex items-center gap-2.5 border-b border-line-subtle px-3 py-2.5">
           <Avatar
             src={user?.avatarUrl}

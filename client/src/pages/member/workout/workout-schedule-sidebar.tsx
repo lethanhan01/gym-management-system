@@ -114,7 +114,7 @@ export function SessionSidebar({
           className="block w-full cursor-pointer rounded-2xl border border-action-accent/25 bg-gradient-to-br from-action-accent/15 to-action-accent/5 p-5 text-left shadow-lg shadow-action-accent/5 transition-all hover:scale-[1.01]"
           onClick={() => onSelect(nextSession)}
         >
-          <Text size="xs" weight="bold" tone="accent" className="mb-3 uppercase tracking-widest text-[11px]">
+          <Text as="p" size="xs" weight="bold" tone="accent" className="mb-3 uppercase tracking-widest text-[11px]">
             {t('workout.schedule.nextSession')}
           </Text>
           <HStack align="start" gap={4}>

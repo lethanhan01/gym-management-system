@@ -67,14 +67,14 @@ export function ChatMessageBubble({
       )}
 
       {isMine && !isSending && !isFailed && (
-        <Flex align="center" className="opacity-0 group-hover:opacity-100 transition-opacity mb-1">
+        <Flex align="center" className="opacity-70 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 transition-opacity mb-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"
                 variant="icon"
                 size="compact"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 p-0 border-0"
+                className="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 p-0 border-0"
                 aria-label={t('messageOptions', 'Tùy chọn tin nhắn')}
               >
                 <MoreVertical size={16} aria-hidden="true" />

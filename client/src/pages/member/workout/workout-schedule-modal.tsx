@@ -34,38 +34,38 @@ function renderSessionDetailContent({
   return (
     <>
       <Grid cols={1} mdCols={2} gap={3} className="text-sm">
-        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
-          <Text size="xs" weight="semibold" tone="muted" className="uppercase">
+        <VStack gap={1} className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
+          <Text as="span" size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldTime')}
           </Text>
-          <Text size="sm" weight="semibold" className="mt-1">
+          <Text as="span" size="sm" weight="semibold">
             {fmtDatetime(session.startTime, locale)}
           </Text>
-        </Box>
-        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
-          <Text size="xs" weight="semibold" tone="muted" className="uppercase">
+        </VStack>
+        <VStack gap={2} className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
+          <Text as="span" size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldStatus')}
           </Text>
-          <Box className="mt-2">
+          <Box>
             <Badge status={session.status} domain="session" />
           </Box>
-        </Box>
-        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
-          <Text size="xs" weight="semibold" tone="muted" className="uppercase">
+        </VStack>
+        <VStack gap={1} className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
+          <Text as="span" size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldTrainer')}
           </Text>
-          <Text size="sm" weight="semibold" className="mt-1">
+          <Text as="span" size="sm" weight="semibold">
             {session.trainerName ?? '—'}
           </Text>
-        </Box>
-        <Box className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
-          <Text size="xs" weight="semibold" tone="muted" className="uppercase">
+        </VStack>
+        <VStack gap={1} className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
+          <Text as="span" size="xs" weight="semibold" tone="muted" className="uppercase">
             {t('workout.schedule.fieldRoom')}
           </Text>
-          <Text size="sm" weight="semibold" className="mt-1">
+          <Text as="span" size="sm" weight="semibold">
             {session.roomName ?? '—'}
           </Text>
-        </Box>
+        </VStack>
       </Grid>
 
       {session.workoutPlan && session.planDay ? (
@@ -89,7 +89,7 @@ function renderSessionDetailContent({
           </HStack>
         </Box>
       ) : (
-        <Text size="sm" tone="muted" className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
+        <Text as="p" size="sm" tone="muted" className="rounded-xl border border-line-subtle/50 bg-surface-card-inset/50 p-4">
           {t('workout.schedule.noWorkoutPlan')}
         </Text>
       )}

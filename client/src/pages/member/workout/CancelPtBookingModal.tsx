@@ -106,7 +106,7 @@ export function CancelPtBookingModal({
             <Text as="span" weight="semibold" tone="default">{formattedTime}</Text>
           </HStack>
           {session.trainerName ? (
-            <Text size="xs" tone="muted" className="mt-1">
+            <Text as="p" size="xs" tone="muted" className="mt-1">
               {t('workout.schedule.fieldTrainer')}: <Text as="span" tone="default">{session.trainerName}</Text>
             </Text>
           ) : null}

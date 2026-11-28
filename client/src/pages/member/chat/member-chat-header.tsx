@@ -117,7 +117,7 @@ export function MemberChatHeader({
       <HStack
         align="center"
         justify="between"
-        className="border-b border-line-default px-4 py-3 sm:px-6 sm:py-3.5 bg-surface-card/90 backdrop-blur-md"
+        className="shrink-0 border-b border-line-default px-3 py-2.5 sm:px-5 sm:py-3 bg-surface-card/90 backdrop-blur-md"
       >
         {renderTitleInfo()}
 
@@ -129,7 +129,7 @@ export function MemberChatHeader({
                 size="compact"
                 type="button"
                 onClick={onBackToPrimary}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-action-accent hover:text-action-primary-hover hover:bg-action-primary/10 active:scale-95 transition-all shrink-0 p-0"
+                className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-action-accent hover:text-action-primary-hover hover:bg-action-primary/10 active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('backToPrimaryTrainer', 'Về HLV chính')}
               >
                 <RotateCcw size={18} />
@@ -144,13 +144,13 @@ export function MemberChatHeader({
                 size="compact"
                 type="button"
                 onClick={onOpenHistory}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
+                className="relative flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
                 aria-label={`${t('previousTrainers', 'HLV trước đây')} (${archivedConversationsCount})`}
               >
                 <History size={18} />
                 <Text
                   as="span"
-                  className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-accent text-[9px] font-bold text-action-primary-fg px-1 shadow-xs"
+                  className="absolute top-0.5 right-0.5 sm:-top-1 sm:-right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-accent text-[9px] font-bold text-action-primary-fg px-1 shadow-xs"
                 >
                   {archivedConversationsCount}
                 </Text>
@@ -165,7 +165,7 @@ export function MemberChatHeader({
                 size="compact"
                 type="button"
                 onClick={onOpenTrainerProfile}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
+                className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated active:scale-95 transition-all shrink-0 p-0"
                 aria-label={t('viewTrainerProfile', 'Hồ sơ & đánh giá HLV')}
               >
                 <Eye size={16} />

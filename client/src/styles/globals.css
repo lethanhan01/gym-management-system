@@ -670,4 +670,9 @@ body,
   .no-scrollbar::-webkit-scrollbar {
     display: none; /* Chrome, Safari, WebKit */
   }
+
+  /* Đệm đáy an toàn cho thanh nhập chat trên mobile (iOS Home Indicator / LINE LIFF) */
+  .rogym-chat-input-safe {
+    padding-bottom: max(calc(var(--spacing) * 1.5), env(safe-area-inset-bottom, 0px));
+  }
 }

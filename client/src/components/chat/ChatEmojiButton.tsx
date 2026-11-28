@@ -36,7 +36,7 @@ export function ChatEmojiButton({
             disabled={disabled}
             aria-label={t('emojiPicker', 'Biểu tượng cảm xúc')}
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0',
+              'flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all active:scale-95 shrink-0 disabled:opacity-40 disabled:pointer-events-none p-0 border-0',
               isOpen
                 ? 'text-action-accent bg-surface-card-hover'
                 : 'text-fg-secondary hover:text-fg-primary hover:bg-surface-card-hover'

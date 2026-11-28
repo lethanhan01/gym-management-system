@@ -3,6 +3,7 @@ import { act, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import DashboardLayout from './DashboardLayout'
 import { useAuthStore } from '@/stores/authStore'
+import { useChatStore } from '@/stores/chat.store'
 import subscriptionService from '@/services/subscription.service'
 import { authService } from '@/services/auth.service'
 import { makeSubscription } from '@/test/subscriptionFactory'
@@ -63,6 +64,7 @@ function renderLayout(initialEntry = '/member', queryClient = createTestQueryCli
       <Routes>
         <Route path="/member" element={<DashboardLayout />}>
           <Route index element={<div>Member page</div>} />
+          <Route path="chat" element={<div>Chat page</div>} />
           <Route path="profile" element={<div>Profile page</div>} />
           <Route path="subscription/setup" element={<div>Setup page</div>} />
           <Route path="subscription/buy/payment" element={<div>Payment page</div>} />
@@ -351,5 +353,48 @@ describe('DashboardLayout subscription orchestration', () => {
     await waitFor(() => expect(screen.getByText('Setup page')).toBeVisible())
     expect(screen.getByText('Sidebar')).toBeInTheDocument()
     expect(container.querySelector('.rogym-dashboard-layout')).toHaveClass('has-sidebar')
+  })
+
+  it('does not auto-connect chat WebSocket on non-chat dashboard routes', async () => {
+    const initSocketSpy = vi.fn()
+    useChatStore.setState({ initSocket: initSocketSpy })
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+    mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
+
+    renderLayout('/member')
+
+    await waitFor(() => expect(screen.getByText('Member page')).toBeVisible())
+    expect(initSocketSpy).not.toHaveBeenCalled()
+  })
+
+  it('uses full-bleed zero-padding main area and hides BottomNav on /member/chat', async () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+    mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
+
+    const { container } = renderLayout('/member/chat')
+
+    await waitFor(() => expect(screen.getByText('Chat page')).toBeVisible())
+    const main = screen.getByRole('main')
+    expect(main).toHaveClass('p-0', 'overflow-hidden')
+    expect(main).not.toHaveClass('px-4', 'pt-20', 'pb-24')
+    expect(container.querySelector('.rogym-bottom-nav')).toBeNull()
   })
 })

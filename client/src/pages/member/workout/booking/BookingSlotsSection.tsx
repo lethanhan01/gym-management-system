@@ -93,7 +93,7 @@ export function BookingSlotsSection({
             type="button"
             disabled={!slot.available || scheduledCount >= 3}
             onClick={() => onSelectSlot(slot)}
-            className={`relative flex flex-col items-center justify-center rounded-xl p-2.5 text-center transition-all ${getSlotButtonClassName(
+            className={`relative flex w-full min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl p-2.5 text-center transition-all ${getSlotButtonClassName(
               isSelected,
               slot.available,
               scheduledCount

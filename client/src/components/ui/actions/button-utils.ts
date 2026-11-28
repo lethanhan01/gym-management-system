@@ -84,6 +84,7 @@ export const buttonVariants = cva(
       { variant: 'link', tone: 'neutral', class: 'text-fg-muted hover:text-fg-primary' },
       { variant: 'ghost', tone: 'accent', class: 'text-action-accent hover:bg-action-accent-soft' },
       { variant: 'ghost', tone: 'danger', class: 'text-status-danger-fg hover:bg-status-danger-surface' },
+      { variant: 'plain', class: 'h-auto min-h-0 p-0' },
     ],
     defaultVariants: {
       variant: 'primary',

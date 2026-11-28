@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import { Box, Flex } from '@/components/ui/layout'
+import { useChatNotifications } from '@/hooks/useChatNotifications'
+import { Flex } from '@/components/ui/layout'
 import TrainerReviewsModal, { type TrainerModalTarget } from '@/pages/member/components/TrainerReviewsModal'
 import { MemberChatHeader } from './member-chat-header'
 import { MemberChatBody } from './member-chat-body'
@@ -37,6 +38,12 @@ export default function MemberChatPage() {
   const [isInitialLoading, setIsInitialLoading] = useState(true)
   const [isHistoryDrawerOpen, setIsHistoryDrawerOpen] = useState(false)
   const [isTrainerProfileOpen, setIsTrainerProfileOpen] = useState(false)
+
+  // Chỉ mở kết nối WebSocket khi hội viên đang ở trang Trò chuyện và đủ điều kiện chat PT
+  useChatNotifications({
+    enabled: memberChatEligibility === 'READY',
+    autoFetch: false,
+  })
 
   const primaryConversation = useMemo(() => {
     return conversations.find((c) => c.status === 'active') || null
@@ -157,7 +164,7 @@ export default function MemberChatPage() {
   return (
     <Flex
       direction="column"
-      className="h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] w-full overflow-hidden rounded-2xl border border-line-default bg-surface-card shadow-glass"
+      className="h-full w-full overflow-hidden bg-surface-card"
     >
       <MemberChatHeader
         isInitialLoading={isInitialLoading}
@@ -172,26 +179,24 @@ export default function MemberChatPage() {
         onOpenTrainerProfile={() => setIsTrainerProfileOpen(true)}
       />
 
-      <Box className="flex-1 overflow-hidden flex flex-col">
-        <MemberChatBody
-          isInitialLoading={isInitialLoading}
-          isViewingArchived={isViewingArchived}
-          memberChatEligibility={memberChatEligibility}
-          currentConversation={currentConversation}
-          currentUserId={String(user?.userId || '')}
-          activeMessages={activeMessages}
-          isLoadingMessages={isLoadingMessages}
-          hasMore={Boolean(currentConversation && hasMoreByConversation[currentConversation.conversationId])}
-          typingUsers={activeTypingForRoom}
-          isUploading={isUploading}
-          onLoadMore={handleLoadMore}
-          onDeleteMessage={handleDeleteMessage}
-          onRetryMessage={handleRetryMessage}
-          onSendMessage={handleSendMessage}
-          onSendImage={handleSendImage}
-          onTyping={handleTyping}
-        />
-      </Box>
+      <MemberChatBody
+        isInitialLoading={isInitialLoading}
+        isViewingArchived={isViewingArchived}
+        memberChatEligibility={memberChatEligibility}
+        currentConversation={currentConversation}
+        currentUserId={String(user?.userId || '')}
+        activeMessages={activeMessages}
+        isLoadingMessages={isLoadingMessages}
+        hasMore={Boolean(currentConversation && hasMoreByConversation[currentConversation.conversationId])}
+        typingUsers={activeTypingForRoom}
+        isUploading={isUploading}
+        onLoadMore={handleLoadMore}
+        onDeleteMessage={handleDeleteMessage}
+        onRetryMessage={handleRetryMessage}
+        onSendMessage={handleSendMessage}
+        onSendImage={handleSendImage}
+        onTyping={handleTyping}
+      />
 
       <MemberChatHistoryDrawer
         open={isHistoryDrawerOpen}

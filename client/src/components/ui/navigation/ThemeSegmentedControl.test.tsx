@@ -63,5 +63,9 @@ describe('ThemeSegmentedControl UI Primitive', () => {
     render(<ThemeSegmentedControl fullWidth />)
     const radiogroup = screen.getByRole('radiogroup')
     expect(radiogroup).toHaveClass('w-full')
+    const radios = screen.getAllByRole('radio')
+    radios.forEach((radio) => {
+      expect(radio).toHaveClass('flex-auto', 'whitespace-nowrap')
+    })
   })
 })

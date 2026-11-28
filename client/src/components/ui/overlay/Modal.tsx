@@ -93,11 +93,11 @@ export function Modal({
     >
       <div
         className={cn(
-          `max-h-[92vh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-y-auto rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass outline-hidden animate-in zoom-in-95 duration-200`,
+          `flex flex-col max-h-[92dvh] w-[calc(100vw-24px)] sm:w-full ${SIZE_CLASS[size]} overflow-hidden rounded-2xl border border-line-accent-subtle bg-surface-card shadow-glass outline-hidden animate-in zoom-in-95 duration-200`,
           contentClassName
         )}
       >
-        <div className="flex items-center justify-between border-b border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
+        <div className="shrink-0 flex items-center justify-between border-b border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
           <div className="min-w-0 pr-3">
             <h2
               id="modal-title"
@@ -121,9 +121,11 @@ export function Modal({
             )}
           </div>
         </div>
-        <div className={bodyClassName ?? 'p-4 sm:p-6'}>{children}</div>
+        <div className={cn('flex-1 min-h-0 overflow-y-auto overscroll-contain', bodyClassName ?? 'p-4 sm:p-6')}>
+          {children}
+        </div>
         {footer && (
-          <div className="border-t border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="shrink-0 border-t border-line-subtle px-4 sm:px-6 py-3.5 sm:py-4 bg-surface-card">
             <ModalFooter>{footer}</ModalFooter>
           </div>
         )}

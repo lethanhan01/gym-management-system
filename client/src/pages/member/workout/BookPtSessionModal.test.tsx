@@ -141,6 +141,9 @@ describe('BookPtSessionModal', () => {
     expect(pushDayBtn).toBeEnabled()
     expect(pullDayBtn).toBeDisabled()
     expect(legDayBtn).toBeDisabled()
+    expect(pushDayBtn).toHaveClass('h-auto', 'min-h-16')
+    expect(pushDayBtn).not.toHaveClass('h-8')
+    expect(screen.getByText('Coach Alex').parentElement).toHaveClass('flex-col')
   })
 
   it('selects an available slot and an available plan day, then submits booking successfully', async () => {

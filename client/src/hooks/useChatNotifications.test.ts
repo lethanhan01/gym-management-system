@@ -80,4 +80,35 @@ describe('useChatNotifications Hook', () => {
     expect(result.current.isEligible).toBe(false)
     expect(initSocketSpy).not.toHaveBeenCalled()
   })
+
+  it('respects enabled and autoFetch options and cleans up socket on unmount', () => {
+    useAuthStore.setState({
+      user: {
+        userId: 'mem-2',
+        email: 'member2@example.com',
+        fullName: 'Hội viên 2',
+        roles: ['member'],
+      },
+      token: 'lazy-jwt-token',
+      isAuthenticated: true,
+    })
+
+    const { rerender, unmount } = renderHook(
+      ({ enabled }: { enabled: boolean }) => useChatNotifications({ enabled, autoFetch: false }),
+      { initialProps: { enabled: false } }
+    )
+
+    expect(initSocketSpy).not.toHaveBeenCalled()
+    expect(fetchConversationsSpy).not.toHaveBeenCalled()
+    expect(fetchActiveMemberConversationSpy).not.toHaveBeenCalled()
+
+    rerender({ enabled: true })
+
+    expect(initSocketSpy).toHaveBeenCalledWith('lazy-jwt-token')
+    expect(fetchConversationsSpy).not.toHaveBeenCalled()
+    expect(fetchActiveMemberConversationSpy).not.toHaveBeenCalled()
+
+    unmount()
+    expect(cleanupSocketSpy).toHaveBeenCalledTimes(1)
+  })
 })
