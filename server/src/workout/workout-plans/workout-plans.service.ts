@@ -3,11 +3,16 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common'
 import { PlanCreatorType, Prisma, WorkoutAssignmentStatus, WorkoutPlanStatus } from '@prisma/client'
 import { AuthenticatedUser } from '../../auth/types/jwt-payload.interface'
+import { ChatGateway } from '../../chat/chat.gateway'
+import { ChatService } from '../../chat/chat.service'
 import { AuditService } from '../../common/audit/audit.service'
+import { LineMessagingService } from '../../line-messaging/line-messaging.service'
+import { NotificationsService } from '../../notifications/notifications.service'
 import { PrismaService } from '../../prisma/prisma.service'
 import { AddPlanDayDto } from './dto/add-plan-day.dto'
 import { AddPlanExerciseDto } from './dto/add-plan-exercise.dto'
@@ -35,9 +40,15 @@ const PLAN_DETAIL_INCLUDE = {
 
 @Injectable()
 export class WorkoutPlansService {
+  private readonly logger = new Logger(WorkoutPlansService.name)
+
   constructor(
     private readonly prisma: PrismaService,
-    private readonly audit: AuditService
+    private readonly audit: AuditService,
+    private readonly notifications: NotificationsService,
+    private readonly lineMessaging: LineMessagingService,
+    private readonly chatService: ChatService,
+    private readonly chatGateway: ChatGateway
   ) {}
 
   async findSuggested() {
@@ -651,7 +662,7 @@ export class WorkoutPlansService {
   async assignPlan(memberId: bigint, dto: AssignPlanDto, caller: AuthenticatedUser) {
     const member = await this.prisma.member.findFirst({
       where: { memberId, deletedAt: null },
-      select: { memberId: true, primaryTrainerId: true },
+      select: { memberId: true, userId: true, primaryTrainerId: true },
     })
     if (!member) {
       throw new NotFoundException('Member khong ton tai')
@@ -690,7 +701,7 @@ export class WorkoutPlansService {
 
     const plan = await this.prisma.workoutPlan.findFirst({
       where: { planId: BigInt(dto.planId), deletedAt: null },
-      select: { planId: true, status: true },
+      select: { planId: true, name: true, status: true },
     })
     if (!plan) {
       throw new NotFoundException('Plan khong ton tai')
@@ -760,7 +771,97 @@ export class WorkoutPlansService {
       },
     })
 
+    // Chỉ phát thông báo + Flex khi PT/Staff/Owner gán giáo án cho học viên (không phát khi học viên tự chọn)
+    if (!this.isMemberOnly(caller)) {
+      await this.dispatchWorkoutPlanAssignedNotifications({
+        memberId,
+        memberUserId: member.userId,
+        primaryTrainerId: member.primaryTrainerId,
+        assignedByStaffId,
+        callerUserId: caller.userId,
+        assignmentId: result.assignment.assignmentId,
+        planName: plan.name,
+        startDate,
+        dayCount,
+        notes: dto.notes ?? null,
+      })
+    }
+
     return result.assignment
+  }
+
+  private async dispatchWorkoutPlanAssignedNotifications(params: {
+    memberId: bigint
+    memberUserId: bigint
+    primaryTrainerId: bigint | null
+    assignedByStaffId: bigint | null
+    callerUserId: bigint
+    assignmentId: bigint
+    planName: string
+    startDate: Date
+    dayCount: number
+    notes: string | null
+  }): Promise<void> {
+    const actorUser = await this.prisma.user.findUnique({
+      where: { userId: params.callerUserId },
+      select: { fullName: true },
+    })
+    const trainerName = actorUser?.fullName || 'RoGym'
+
+    await this.notifications.safeNotifyUser(params.memberUserId, {
+      type: 'workout_plan.assigned',
+      title: 'Giao an tap luyen moi',
+      message: `PT ${trainerName} da gan giao an "${params.planName}" cho ban.`,
+      resourceType: 'workout_plan_assignment',
+      resourceId: params.assignmentId.toString(),
+      metadata: {
+        planName: params.planName,
+        trainerName,
+        dayCount: params.dayCount,
+      },
+      dedupeKey: `workout_plan:${params.assignmentId.toString()}:assigned`,
+    })
+
+    let flex
+    try {
+      flex = this.lineMessaging.buildWorkoutPlanAssignedFlexMessage({
+        planName: params.planName,
+        trainerName,
+        startDate: params.startDate,
+        daysPerWeek: params.dayCount,
+        notes: params.notes,
+      })
+    } catch (error) {
+      this.logger.warn(
+        `Skip WorkoutPlan Flex sync (assignmentId=${params.assignmentId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+      )
+      return
+    }
+
+    await this.lineMessaging.safePushFlexToUser(
+      params.memberUserId,
+      flex,
+      'workout_plan.assigned'
+    )
+
+    // Quy tắc Q1 & Q6: chỉ ghi vào Chat khi người gán chính là primaryTrainer của học viên
+    if (params.assignedByStaffId && params.primaryTrainerId === params.assignedByStaffId) {
+      try {
+        const chatMessage = await this.chatService.createFlexMessageForPrimaryPair({
+          memberId: params.memberId,
+          trainerStaffId: params.assignedByStaffId,
+          senderUserId: params.callerUserId,
+          flexMessage: flex,
+        })
+        if (chatMessage) {
+          await this.chatGateway.broadcastNewMessage(chatMessage.conversationId, chatMessage)
+        }
+      } catch (error) {
+        this.logger.warn(
+          `Chat Flex dispatch failed for workout_plan.assigned (assignmentId=${params.assignmentId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+    }
   }
 
   async listAssignmentsByPlan(planId: bigint, user: AuthenticatedUser) {

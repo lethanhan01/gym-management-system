@@ -128,10 +128,20 @@ describe('Member PT Booking Integration Suite (BR-01 -> BR-10 & Notifications)',
 
     // Spy on lineMessaging methods
     jest.spyOn(lineMessagingService, 'safePushTrainingSessionEvent').mockResolvedValue(true)
+    jest.spyOn(lineMessagingService, 'safePushFlexToUser').mockResolvedValue('sent')
+
+    const mockChatService = {
+      createFlexMessageForPrimaryPair: jest.fn().mockResolvedValue(null),
+    }
+    const mockChatGateway = {
+      broadcastNewMessage: jest.fn().mockResolvedValue(undefined),
+    }
 
     notificationService = new TrainingSessionNotificationService(
       mockNotifications as unknown as NotificationsService,
-      lineMessagingService
+      lineMessagingService,
+      mockChatService as never,
+      mockChatGateway as never
     )
 
     const mockAttendance = {
@@ -273,10 +283,11 @@ describe('Member PT Booking Integration Suite (BR-01 -> BR-10 & Notifications)',
         { excludeActorUserId: 101n }
       )
 
-      // Assertions for BR-10: LINE Push Event triggered
-      expect(lineMessagingService.safePushTrainingSessionEvent).toHaveBeenCalledWith(
-        'created',
-        999n
+      // Assertions for BR-10: LINE Push Flex Event triggered
+      expect(lineMessagingService.safePushFlexToUser).toHaveBeenCalledWith(
+        101n,
+        expect.objectContaining({ type: 'flex' }),
+        'training.created'
       )
     })
   })
@@ -701,9 +712,10 @@ describe('Member PT Booking Integration Suite (BR-01 -> BR-10 & Notifications)',
         expect.objectContaining({ type: 'training.cancelled' }),
         { excludeActorUserId: 101n }
       )
-      expect(lineMessagingService.safePushTrainingSessionEvent).toHaveBeenCalledWith(
-        'cancelled',
-        500n
+      expect(lineMessagingService.safePushFlexToUser).toHaveBeenCalledWith(
+        101n,
+        expect.objectContaining({ type: 'flex' }),
+        'training.cancelled'
       )
     })
 

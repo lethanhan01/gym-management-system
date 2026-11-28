@@ -10,6 +10,7 @@ import {
   CheckSquare,
   CalendarDays,
   BookOpen,
+  UtensilsCrossed,
 } from 'lucide-react'
 import type { NavSection, SubItem } from './sidebar.types'
 import { getStaffNavSections, getOwnerNavSections } from './sidebar-admin.config'
@@ -92,6 +93,11 @@ export function getMemberNavSections({
           ],
         },
         {
+          label: tMember('nav.nutrition', 'Dinh dưỡng'),
+          to: '/member/nutrition',
+          icon: <UtensilsCrossed size={18} />,
+        },
+        {
           label: tMember('nav.checkIn'),
           to: '/member/check-in',
           icon: <CheckSquare size={18} />,
@@ -135,6 +141,11 @@ export function getTrainerNavSections({
         { label: tTrainer('nav.students'), to: '/trainer/students', icon: <Users size={18} /> },
         { label: tTrainer('nav.sessions'), to: '/trainer/sessions', icon: <CalendarDays size={18} /> },
         { label: tTrainer('nav.plans'), to: '/trainer/plans', icon: <BookOpen size={18} /> },
+        {
+          label: tTrainer('nav.nutritionPlans', 'Giáo án dinh dưỡng'),
+          to: '/trainer/nutrition-plans',
+          icon: <UtensilsCrossed size={18} />,
+        },
         { label: tTrainer('nav.exercises'), to: '/trainer/exercises', icon: <Dumbbell size={18} /> },
         { label: tCommon('nav.profile'), to: '/trainer/profile', icon: <User size={18} /> },
       ],

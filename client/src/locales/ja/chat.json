@@ -88,5 +88,45 @@
   "upgradePtPackage": "PT付きプランにアップグレード",
   "ptNotSelectedTitle": "専属トレーナーが選択されていません",
   "ptNotSelectedDesc": "ご契約中のプランは1対1指導に対応しています。希望のトレーナーを選択してトレーニングを始めましょう！",
-  "selectTrainerNow": "今すぐトレーナーを選択"
+  "selectTrainerNow": "今すぐトレーナーを選択",
+  "nutritionConsult": {
+    "openButton": "栄養アドバイス",
+    "title": "{{name}} への栄養アドバイス",
+    "subtitle": "Flexカードがシステムチャットと会員のLINEアカウントへ同時に送信されます。",
+    "snapshotTitle": "受講生の最新体組成データ",
+    "localeLabel": "カードの言語",
+    "weight": "体重",
+    "height": "身長",
+    "goal": "目標",
+    "noProgress": "最近の体重・BMIデータがありません。",
+    "currentPlan": "現在の栄養プラン",
+    "noPlan": "未設定",
+    "modeAria": "栄養アドバイスモード",
+    "tabAdvice": "アドバイス送信",
+    "tabPlan": "プラン共有・割当",
+    "topicLabel": "テーマ",
+    "topicPlaceholder": "例：トレーニング後のタンパク質補給",
+    "adviceLabel": "詳しいアドバイス",
+    "advicePlaceholder": "食事内容や摂取タイミングなどの指導内容を入力...",
+    "selectPlanLabel": "栄養プランを選択（公開中）",
+    "selectPlanPlaceholder": "プランを選択...",
+    "assignCheckbox": "このプランを受講生の現在の栄養プランとして割り当てる",
+    "assignCheckboxDesc": "チェックを外すと、概要カードのみチャットとLINEに共有されます。",
+    "startDateLabel": "開始日",
+    "notesLabel": "メモ",
+    "notesPlaceholder": "受講生への補足メモ...",
+    "cancel": "キャンセル",
+    "submit": "カードを送信",
+    "toast": {
+      "sentBoth": "チャットとLINEに栄養アドバイスを送信しました",
+      "notLinked": "チャットに送信しました（受講生のLINE未連携）",
+      "lineUnavailable": "チャットに送信しました（現在LINEへ送信できません）"
+    },
+    "errors": {
+      "topicRequired": "テーマを入力してください",
+      "adviceRequired": "アドバイス内容を入力してください",
+      "planRequired": "栄養プランを選択してください",
+      "submitFailed": "栄養アドバイスの送信に失敗しました"
+    }
+  }
 }

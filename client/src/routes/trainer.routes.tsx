@@ -18,6 +18,10 @@ const TrainerPlanBuilderPage = lazy(() => import('../pages/trainer/plans/PlanBui
 const LessonPlanListPage = lazy(() => import('../pages/trainer/plans/LessonPlanListPage'))
 const CreateLessonPlanPage = lazy(() => import('../pages/trainer/plans/CreateLessonPlanPage'))
 const ExercisesPage = lazy(() => import('../pages/trainer/exercises/ExercisesPage'))
+const NutritionPlansPage = lazy(() => import('../pages/trainer/nutrition/NutritionPlansPage'))
+const NutritionPlanBuilderPage = lazy(
+  () => import('../pages/trainer/nutrition/NutritionPlanBuilderPage')
+)
 
 export const trainerRoutes = (
   <Route
@@ -42,5 +46,7 @@ export const trainerRoutes = (
     <Route path="/trainer/lesson-plans/create" element={<CreateLessonPlanPage />} />
     <Route path="/trainer/lesson-plans/:id/edit" element={<CreateLessonPlanPage />} />
     <Route path="/trainer/exercises" element={<ExercisesPage />} />
+    <Route path="/trainer/nutrition-plans" element={<NutritionPlansPage />} />
+    <Route path="/trainer/nutrition-plans/:id/builder" element={<NutritionPlanBuilderPage />} />
   </Route>
 )

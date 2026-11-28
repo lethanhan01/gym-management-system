@@ -2,12 +2,14 @@ import { AlertCircle, CheckCheck, Clock, MoreVertical, RotateCcw, Trash2 } from 
 import { format, isValid, parseISO } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import type { ChatMessage } from '@/types/chat'
+import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/actions'
 import { Avatar, Image } from '@/components/ui/data-display'
 import { Box, Flex } from '@/components/ui/layout'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/overlay'
 import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'
+import { ChatFlexBubble } from './ChatFlexBubble'
 
 export interface ChatMessageBubbleProps {
   msg: ChatMessage
@@ -36,6 +38,7 @@ export function ChatMessageBubble({
   onRetryMessage,
 }: Readonly<ChatMessageBubbleProps>) {
   const { t } = useTranslation('chat')
+  const viewerRole = useAuthStore((s) => s.user?.roles[0])
 
   const isMine =
     msg.isSender ||
@@ -46,6 +49,7 @@ export function ChatMessageBubble({
   const timeStr = formatMessageTime(msg.createdAt)
   const isFailed = msg.deliveryStatus === 'failed'
   const isSending = msg.deliveryStatus === 'sending'
+  const isFlex = msg.messageType === 'flex'
 
   return (
     <Flex
@@ -66,7 +70,7 @@ export function ChatMessageBubble({
         />
       )}
 
-      {isMine && !isSending && !isFailed && (
+      {isMine && !isSending && !isFailed && !isFlex ? (
         <Flex align="center" className="opacity-70 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 transition-opacity mb-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -92,11 +96,12 @@ export function ChatMessageBubble({
             </DropdownMenuContent>
           </DropdownMenu>
         </Flex>
-      )}
+      ) : null}
 
       <Box
         className={cn(
-          'relative max-w-[78%] sm:max-w-[70%] rounded-2xl p-3 shadow-md transition-all',
+          'relative rounded-2xl shadow-md transition-all',
+          isFlex ? 'max-w-[88%] sm:max-w-sm p-2' : 'max-w-[78%] sm:max-w-[70%] p-3',
           isMine
             ? 'bg-action-primary-soft border border-action-primary-soft-border text-fg-primary rounded-br-xs'
             : 'bg-surface-card border border-line-subtle text-fg-primary rounded-bl-xs'
@@ -108,7 +113,13 @@ export function ChatMessageBubble({
           </p>
         )}
 
-        {msg.messageType === 'image' && msg.attachmentUrl ? (
+        {isFlex && msg.flexPayload ? (
+          <ChatFlexBubble
+            flex={msg.flexPayload}
+            viewerRole={viewerRole}
+            fallbackText={msg.content}
+          />
+        ) : msg.messageType === 'image' && msg.attachmentUrl ? (
           <Box className="space-y-1">
             <Button
               type="button"

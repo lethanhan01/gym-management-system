@@ -4,11 +4,14 @@ import { SessionDetailModal } from '@/components/trainer/SessionDetailModal'
 import { ButtonLink } from '@/components/ui/actions'
 import { Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { TabsBar } from '@/components/ui/navigation'
+import { ConfirmDialog } from '@/components/ui/overlay'
+import { AssignNutritionModal } from '../nutrition/AssignNutritionModal'
 import { useStudentDetail, type StudentDetailTab } from './detail/useStudentDetail'
 import { StudentOverviewTab } from './detail/StudentOverviewTab'
 import { StudentSessionsTab } from './detail/StudentSessionsTab'
 import { StudentWorkoutTab } from './detail/StudentWorkoutTab'
 import { StudentWorkoutModals } from './detail/StudentWorkoutModals'
+import { StudentNutritionTab } from './detail/StudentNutritionTab'
 
 export default function StudentDetailPage() {
   const { t } = useTranslation('trainer')
@@ -63,6 +66,7 @@ export default function StudentDetailPage() {
           { value: 'overview', label: t('students.detail.tabs.overview') },
           { value: 'sessions', label: t('students.detail.tabs.sessions') },
           { value: 'workout', label: t('students.detail.tabs.workout') },
+          { value: 'nutrition', label: t('students.detail.tabs.nutrition', 'Dinh dưỡng') },
         ]}
         value={detail.tab}
         onChange={(v) => detail.selectTab(v as StudentDetailTab)}
@@ -101,6 +105,39 @@ export default function StudentDetailPage() {
           onOpenUnassign={() => detail.setUnassignOpen(true)}
         />
       )}
+
+      {detail.tab === 'nutrition' && (
+        <StudentNutritionTab
+          studentId={detail.id}
+          activeAssignment={detail.activeNutritionAssignment}
+          historyAssignments={detail.nutritionHistory}
+          onOpenAssign={() => detail.setNutritionAssignOpen(true)}
+          onOpenUnassign={() => detail.setNutritionUnassignOpen(true)}
+        />
+      )}
+
+      <AssignNutritionModal
+        open={detail.nutritionAssignOpen}
+        plans={detail.nutritionPlans}
+        fixedMemberId={detail.id}
+        fixedMemberName={detail.student.fullName}
+        onClose={() => detail.setNutritionAssignOpen(false)}
+        onAssigned={() => void detail.load()}
+      />
+
+      <ConfirmDialog
+        open={detail.nutritionUnassignOpen}
+        title={t('nutrition.studentTab.unassignTitle', 'Gỡ giáo án dinh dưỡng')}
+        description={t(
+          'nutrition.studentTab.unassignConfirm',
+          'Bạn có chắc muốn gỡ giáo án dinh dưỡng hiện tại khỏi học viên này?'
+        )}
+        variant="danger"
+        loading={detail.nutritionUnassigning}
+        confirmLabel={t('nutrition.studentTab.unassign', 'Gỡ gán')}
+        onClose={() => detail.setNutritionUnassignOpen(false)}
+        onConfirm={() => void detail.handleNutritionUnassign()}
+      />
 
       <StudentWorkoutModals
         plans={detail.plans}

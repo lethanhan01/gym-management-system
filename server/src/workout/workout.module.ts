@@ -10,8 +10,12 @@ import { WorkoutPlansService } from './workout-plans/workout-plans.service'
 import { WorkoutLogsController } from './workout-logs/workout-logs.controller'
 import { WorkoutLogsService } from './workout-logs/workout-logs.service'
 import { AuditService } from '../common/audit/audit.service'
+import { NotificationsModule } from '../notifications/notifications.module'
+import { LineMessagingModule } from '../line-messaging/line-messaging.module'
+import { ChatModule } from '../chat/chat.module'
 
 @Module({
+  imports: [NotificationsModule, LineMessagingModule, ChatModule],
   controllers: [
     ExercisesController,
     ExerciseCatalogController,

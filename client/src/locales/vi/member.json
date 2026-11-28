@@ -10,6 +10,7 @@
     "workoutCreate": "Tạo kế hoạch",
     "workoutExercises": "Bài tập",
     "workoutSessions": "Tập luyện",
+    "nutrition": "Dinh dưỡng",
     "mySchedule": "Lịch của tôi",
     "createSession": "Tạo buổi tập",
     "workoutHistory": "Lịch sử buổi tập",
@@ -1049,6 +1050,43 @@
       "previous": "Ảnh trước",
       "next": "Ảnh sau",
       "counter": "Ảnh {{current}} trên {{total}}"
+    }
+  },
+  "nutrition": {
+    "eyebrow": "Dinh dưỡng",
+    "title": "Giáo án dinh dưỡng của tôi",
+    "description": "Theo dõi chỉ tiêu Kcal, Macro hằng ngày và thực đơn chi tiết do PT thiết kế riêng cho bạn.",
+    "errorLoad": "Không thể tải giáo án dinh dưỡng",
+    "startedOn": "Bắt đầu từ {{date}}",
+    "askTrainer": "Hỏi PT",
+    "water": "Nước uống",
+    "mealsHeading": "Thực đơn bữa ăn",
+    "weekdayTabs": "Chọn thứ trong tuần",
+    "noMealsForDay": "Chưa có bữa ăn nào cho ngày này.",
+    "empty": {
+      "title": "Bạn chưa được gán giáo án dinh dưỡng",
+      "description": "Hãy trao đổi với huấn luyện viên PT để nhận thực đơn phù hợp với thể trạng và mục tiêu tập luyện.",
+      "ctaChat": "Nhắn tin nhờ PT tư vấn",
+      "ctaChooseTrainer": "Chọn huấn luyện viên PT",
+      "ctaUpgradePt": "Xem gói tập kèm PT"
+    },
+    "goals": {
+      "fat_loss": "Giảm mỡ",
+      "muscle_gain": "Tăng cơ",
+      "maintenance": "Duy trì",
+      "athletic": "Thể lực / Thi đấu",
+      "custom": "Tùy chỉnh"
+    },
+    "mealTypes": {
+      "breakfast": "Bữa sáng",
+      "lunch": "Bữa trưa",
+      "dinner": "Bữa tối",
+      "snack": "Bữa phụ",
+      "pre_workout": "Trước tập",
+      "post_workout": "Sau tập"
+    },
+    "days": {
+      "short": { "1": "T2", "2": "T3", "3": "T4", "4": "T5", "5": "T6", "6": "T7", "7": "CN" }
     }
   }
 }

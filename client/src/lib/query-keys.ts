@@ -67,6 +67,12 @@ export const queryKeys = {
     all: ['attendance'] as const,
     list: (params?: Record<string, unknown>) => ['attendance', 'list', params] as const,
   },
+  nutrition: {
+    all: ['nutrition'] as const,
+    plans: () => ['nutrition', 'plans'] as const,
+    planDetail: (id: string) => ['nutrition', 'plans', id] as const,
+    memberAssignments: (memberId: string) => ['nutrition', 'assignments', memberId] as const,
+  },
 } as const
 
 export type QueryKeys = typeof queryKeys

@@ -26,6 +26,7 @@ model ChatMessage {
   senderUserId     BigInt           @map("sender_user_id")
   messageType      MessageType      @default(text) @map("message_type")
   content          String           @db.Text
+  flexPayload      Json?            @map("flex_payload")
   attachmentFileId BigInt?          @map("attachment_file_id")
   createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamp(6)
 
@@ -47,6 +48,7 @@ enum ConversationStatus {
 enum MessageType {
   text
   image
+  flex
 
   @@map("chat_message_type")
 }

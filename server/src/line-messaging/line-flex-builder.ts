@@ -739,3 +739,192 @@ export function buildHelpAutoReplyFlex(
     },
   })
 }
+
+export interface MacroSummaryInput {
+  calories?: number | null
+  proteinG?: number | null
+  carbsG?: number | null
+  fatG?: number | null
+  waterMl?: number | null
+}
+
+/**
+ * Chuẩn hóa chuỗi tóm tắt chỉ tiêu năng lượng & macro cho Flex Card (LINE + Web Chat)
+ */
+export function formatMacroSummary(input: MacroSummaryInput): string | undefined {
+  const parts: string[] = []
+  if (input.calories != null && Number.isFinite(input.calories)) {
+    parts.push(`${input.calories} kcal`)
+  }
+  if (input.proteinG != null && Number.isFinite(input.proteinG)) {
+    parts.push(`P ${input.proteinG}g`)
+  }
+  if (input.carbsG != null && Number.isFinite(input.carbsG)) {
+    parts.push(`C ${input.carbsG}g`)
+  }
+  if (input.fatG != null && Number.isFinite(input.fatG)) {
+    parts.push(`F ${input.fatG}g`)
+  }
+  if (input.waterMl != null && Number.isFinite(input.waterMl)) {
+    parts.push(`${input.waterMl} ml`)
+  }
+  return parts.length > 0 ? parts.join(' · ') : undefined
+}
+
+/**
+ * 13. Gán giáo án tập luyện mới (workout_plan.assigned)
+ */
+export function buildWorkoutPlanAssignedFlex(
+  data: {
+    planName: string
+    trainerName: string
+    startDate: string
+    daysPerWeek?: number
+    notes?: string | null
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.workoutPlanAssigned
+  const planName = data.planName || t.fallbacks.planName
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const startDate = data.startDate || dict.common.defaultEmpty
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.planName, value: planName },
+    { label: t.labels.trainer, value: trainerName },
+    { label: t.labels.startDate, value: startDate },
+  ]
+
+  if (data.daysPerWeek && data.daysPerWeek > 0) {
+    rows.push({ label: t.labels.daysPerWeek, value: t.daysUnit(data.daysPerWeek) })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 200) })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone: 'success',
+    badgeLabel: t.badge,
+    title: t.title,
+    altText: t.altText({ planName, trainerName }),
+    rows,
+    primaryButton: {
+      label: t.buttons.viewPlan,
+      uri: liffUrl,
+    },
+  })
+}
+
+export type FlexNutritionGoalType =
+  | 'fat_loss'
+  | 'muscle_gain'
+  | 'maintenance'
+  | 'athletic'
+  | 'custom'
+
+/**
+ * 14. Gán hoặc chia sẻ giáo án dinh dưỡng (nutrition_plan.assigned / shared)
+ */
+export function buildNutritionPlanAssignedFlex(
+  data: {
+    mode: 'assigned' | 'shared'
+    planName: string
+    goalType: FlexNutritionGoalType
+    trainerName: string
+    startDate?: string
+    mealCount?: number
+    macros?: MacroSummaryInput
+    notes?: string | null
+    ctaKind?: 'nutrition' | 'chat'
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionPlanAssigned
+  const planName = data.planName || t.fallbacks.planName
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const goalLabel = t.goalLabels[data.goalType] ?? t.goalLabels.custom
+  const macroText = data.macros ? formatMacroSummary(data.macros) : undefined
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.planName, value: planName },
+    { label: t.labels.goal, value: goalLabel },
+  ]
+
+  if (macroText) {
+    rows.push({ label: t.labels.dailyTargets, value: macroText })
+  }
+  if (data.mealCount != null && data.mealCount > 0) {
+    rows.push({ label: t.labels.mealCount, value: t.mealsUnit(data.mealCount) })
+  }
+  rows.push({ label: t.labels.trainer, value: trainerName })
+  if (data.startDate) {
+    rows.push({ label: t.labels.startDate, value: data.startDate })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 240) })
+  }
+
+  const isAssigned = data.mode === 'assigned'
+  const ctaKind = data.ctaKind ?? (isAssigned ? 'nutrition' : 'chat')
+
+  return buildFlexBubbleBase({
+    badgeTone: isAssigned ? 'success' : 'info',
+    badgeLabel: t.badge,
+    title: isAssigned ? t.titleAssigned : t.titleShared,
+    altText: isAssigned
+      ? t.altTextAssigned({ planName, trainerName })
+      : t.altTextShared({ planName, trainerName }),
+    rows,
+    primaryButton: {
+      label: ctaKind === 'nutrition' ? t.buttons.viewPlan : t.buttons.openChat,
+      uri: liffUrl,
+    },
+  })
+}
+
+/**
+ * 15. Tư vấn dinh dưỡng trực tiếp từ PT (nutrition.consultation)
+ */
+export function buildNutritionAdviceFlex(
+  data: {
+    topic: string
+    advice: string
+    trainerName: string
+    macros?: MacroSummaryInput
+    hasActiveNutritionPlan?: boolean
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionAdvice
+  const topic = data.topic?.trim() || t.fallbacks.topic
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const macroText = data.macros ? formatMacroSummary(data.macros) : undefined
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.topic, value: truncateText(topic, 120) },
+  ]
+
+  if (macroText) {
+    rows.push({ label: t.labels.dailyTargets, value: macroText })
+  }
+  rows.push({ label: t.labels.advice, value: truncateText(data.advice.trim(), 400) })
+  rows.push({ label: t.labels.trainer, value: trainerName })
+
+  return buildFlexBubbleBase({
+    badgeTone: 'info',
+    badgeLabel: t.badge,
+    title: t.title,
+    altText: t.altText({ topic, trainerName }),
+    rows,
+    primaryButton: {
+      label: data.hasActiveNutritionPlan ? t.buttons.openNutrition : t.buttons.openChat,
+      uri: liffUrl,
+    },
+  })
+}

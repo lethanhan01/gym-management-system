@@ -1,17 +1,20 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { MessageSquare } from 'lucide-react'
+import { MessageSquare, UtensilsCrossed } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 import { useChatNotifications } from '@/hooks/useChatNotifications'
+import { Button } from '@/components/ui/actions'
 import { EmptyState } from '@/components/ui/feedback'
 import { Flex } from '@/components/ui/layout'
+import { Tooltip } from '@/components/ui/overlay'
 import { ChatWindow } from '@/components/chat/ChatWindow'
 import { ChatInput } from '@/components/chat/ChatInput'
 import { cn } from '@/utils/cn'
 import { StudentConversationsSidebar } from './StudentConversationsSidebar'
 import { StudentChatHeader } from './StudentChatHeader'
+import { NutritionConsultModal } from './NutritionConsultModal'
 
 export default function TrainerChatPage() {
   const { t, i18n } = useTranslation('chat')
@@ -41,7 +44,10 @@ export default function TrainerChatPage() {
   const targetConvId = searchParams.get('conversationId')
 
   const [searchQuery, setSearchQuery] = useState('')
-  const [isMobileChatOpen, setIsMobileChatOpen] = useState(() => Boolean(targetMemberId || targetConvId))
+  const [isMobileChatOpen, setIsMobileChatOpen] = useState(() =>
+    Boolean(targetMemberId || targetConvId)
+  )
+  const [isConsultModalOpen, setIsConsultModalOpen] = useState(false)
 
   // Chỉ mở kết nối WebSocket khi HLV mở trang Trò chuyện và tự ngắt khi rời trang
   useChatNotifications({ enabled: true, autoFetch: false })
@@ -77,7 +83,14 @@ export default function TrainerChatPage() {
     if (!activeConversationId && !targetConvId && !targetMemberId && conversations.length > 0) {
       void setActiveConversation(conversations[0].conversationId)
     }
-  }, [conversations, isLoadingConversations, targetConvId, targetMemberId, activeConversationId, setActiveConversation])
+  }, [
+    conversations,
+    isLoadingConversations,
+    targetConvId,
+    targetMemberId,
+    activeConversationId,
+    setActiveConversation,
+  ])
 
   const filteredConversations = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -105,9 +118,7 @@ export default function TrainerChatPage() {
     ? messagesByConversation[activeConversationId] || []
     : []
 
-  const activeTypingForRoom = activeConversationId
-    ? typingUsers[activeConversationId] || {}
-    : {}
+  const activeTypingForRoom = activeConversationId ? typingUsers[activeConversationId] || {} : {}
 
   return (
     <section className="flex h-full w-full overflow-hidden bg-surface-card">
@@ -146,9 +157,7 @@ export default function TrainerChatPage() {
               typingUsers={activeTypingForRoom}
               className="flex-1 min-h-0"
               onLoadMore={() => loadMoreMessages(currentConversation.conversationId)}
-              onDeleteMessage={(msgId) =>
-                deleteMessage(currentConversation.conversationId, msgId)
-              }
+              onDeleteMessage={(msgId) => deleteMessage(currentConversation.conversationId, msgId)}
               onRetryMessage={(tempId) =>
                 retrySendMessage(currentConversation.conversationId, tempId)
               }
@@ -158,18 +167,39 @@ export default function TrainerChatPage() {
               <ChatInput
                 conversationId={currentConversation.conversationId}
                 isUploading={isUploading}
+                leadingAction={
+                  currentConversation.participant.memberId ? (
+                    <Tooltip content={t('nutritionConsult.openButton', 'Tư vấn dinh dưỡng')}>
+                      <Button
+                        type="button"
+                        variant="icon"
+                        size="compact"
+                        onClick={() => setIsConsultModalOpen(true)}
+                        aria-label={t('nutritionConsult.openButton', 'Tư vấn dinh dưỡng')}
+                        className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-fg-secondary hover:text-action-accent hover:bg-surface-card-hover active:scale-95 transition-all shrink-0 p-0 border-0"
+                      >
+                        <UtensilsCrossed size={19} aria-hidden="true" />
+                      </Button>
+                    </Tooltip>
+                  ) : null
+                }
                 className="rounded-none border-0 border-t border-line-subtle bg-surface-card shadow-none px-1.5 py-1.5 sm:px-3 sm:py-2 rogym-chat-input-safe focus-within:bg-surface-card focus-within:border-line-subtle"
                 onSendMessage={(content) =>
                   sendMessage(currentConversation.conversationId, content)
                 }
-                onSendImage={(file) =>
-                  sendImage(currentConversation.conversationId, file)
-                }
-                onTyping={(isTyping) =>
-                  sendTyping(currentConversation.conversationId, isTyping)
-                }
+                onSendImage={(file) => sendImage(currentConversation.conversationId, file)}
+                onTyping={(isTyping) => sendTyping(currentConversation.conversationId, isTyping)}
               />
             </footer>
+
+            {isConsultModalOpen && currentConversation.participant.memberId ? (
+              <NutritionConsultModal
+                open={isConsultModalOpen}
+                memberId={currentConversation.participant.memberId}
+                memberName={currentConversation.participant.fullName}
+                onClose={() => setIsConsultModalOpen(false)}
+              />
+            ) : null}
           </>
         ) : (
           <Flex align="center" justify="center" className="h-full p-4 sm:p-8">

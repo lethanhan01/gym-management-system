@@ -12,6 +12,8 @@ import {
   buildFeedbackRespondedFlex,
   buildFlexBubbleBase,
   buildHelpAutoReplyFlex,
+  buildNutritionAdviceFlex,
+  buildNutritionPlanAssignedFlex,
   buildPaymentSuccessFlex,
   buildSubscriptionExpiringFlex,
   buildTrainingBookingCancelledFlex,
@@ -21,10 +23,12 @@ import {
   buildTrainingReminderFlex,
   buildTrainingStartingFlex,
   buildWelcomeFlex,
+  buildWorkoutPlanAssignedFlex,
   createFlexBadge,
   createFlexButton,
   createKeyValueRow,
   formatAmount,
+  formatMacroSummary,
   LineFlexBox,
   LineFlexComponent,
   LineFlexMessage,
@@ -1041,6 +1045,100 @@ describe('LineFlexBuilder, LineFlexTokens & LineFlexLocales (Phase 1)', () => {
       expect(res.altText.length).toBeLessThanOrEqual(400)
       const primaryBtn = res.contents.footer?.contents[0] as { action: { label: string } }
       expect(primaryBtn.action.label.length).toBeLessThanOrEqual(40)
+    })
+  })
+
+  describe('Tầng 5: 3 Builder Mới (WorkoutPlan, NutritionPlan, NutritionAdvice) & formatMacroSummary', () => {
+    it('formatMacroSummary kết hợp đúng các chỉ số không null và trả undefined khi trống', () => {
+      expect(formatMacroSummary({})).toBeUndefined()
+      expect(
+        formatMacroSummary({
+          calories: 2000,
+          proteinG: 150,
+          carbsG: 200,
+          fatG: 60,
+          waterMl: 2500,
+        })
+      ).toBe('2000 kcal · P 150g · C 200g · F 60g · 2500 ml')
+    })
+
+    it('buildWorkoutPlanAssignedFlex hoạt động đúng cho cả vi và ja', () => {
+      const vi = buildWorkoutPlanAssignedFlex(
+        { planName: 'Tăng cơ 4 buổi', trainerName: 'Alex', startDate: '28/11/2026', daysPerWeek: 4 },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fworkout%2Fplan'
+      )
+      expect(vi.type).toBe('flex')
+      expect(vi.altText).toContain('Tăng cơ 4 buổi')
+
+      const ja = buildWorkoutPlanAssignedFlex(
+        { planName: '筋肥大4日', trainerName: 'Alex', startDate: '2026/11/28', daysPerWeek: 4 },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fworkout%2Fplan'
+      )
+      expect(ja.altText).toContain('筋肥大4日')
+    })
+
+    it('buildNutritionPlanAssignedFlex phân biệt rõ assigned và shared (vi & ja)', () => {
+      const assigned = buildNutritionPlanAssignedFlex(
+        {
+          mode: 'assigned',
+          planName: 'Giảm mỡ 1800',
+          goalType: 'fat_loss',
+          trainerName: 'Alex',
+          startDate: '28/11/2026',
+          mealCount: 4,
+          macros: { calories: 1800, proteinG: 140 },
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      expect(assigned.altText).toContain('gán giáo án dinh dưỡng')
+
+      const shared = buildNutritionPlanAssignedFlex(
+        {
+          mode: 'shared',
+          planName: '減量プラン',
+          goalType: 'fat_loss',
+          trainerName: 'Alex',
+          mealCount: 3,
+          ctaKind: 'chat',
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fchat'
+      )
+      expect(shared.altText).toContain('共有しました')
+    })
+
+    it('buildNutritionAdviceFlex đổi label nút CTA theo hasActiveNutritionPlan', () => {
+      const withPlan = buildNutritionAdviceFlex(
+        {
+          topic: 'Bổ sung đạm',
+          advice: 'Uống 1 muỗng whey sau tập',
+          trainerName: 'Alex',
+          macros: { calories: 2100, proteinG: 160 },
+          hasActiveNutritionPlan: true,
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      const btnWithPlan = withPlan.contents.footer?.contents[0] as { action: { label: string } }
+      expect(btnWithPlan.action.label).toBe('Mở giáo án dinh dưỡng')
+
+      const withoutPlan = buildNutritionAdviceFlex(
+        {
+          topic: '水分補給',
+          advice: '1日2.5Lを目安に飲みましょう',
+          trainerName: 'Alex',
+          hasActiveNutritionPlan: false,
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fchat'
+      )
+      const btnWithoutPlan = withoutPlan.contents.footer?.contents[0] as {
+        action: { label: string }
+      }
+      expect(btnWithoutPlan.action.label).toBe('チャットで詳細を見る')
     })
   })
 })

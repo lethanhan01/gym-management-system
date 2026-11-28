@@ -27,13 +27,13 @@ function requiredPermissionCodes(): string[] {
 }
 
 describe('system RBAC catalog', () => {
-  it('contains 52 unique permissions and covers every decorated controller permission', () => {
+  it('contains 56 unique permissions and covers every decorated controller permission', () => {
     const catalogCodes = SYSTEM_PERMISSIONS.map((permission) => permission.code)
     const decoratedCodes = requiredPermissionCodes()
 
-    expect(catalogCodes).toHaveLength(52)
-    expect(new Set(catalogCodes).size).toBe(52)
-    expect(decoratedCodes).toHaveLength(49)
+    expect(catalogCodes).toHaveLength(56)
+    expect(new Set(catalogCodes).size).toBe(56)
+    expect(decoratedCodes).toHaveLength(53)
     expect(decoratedCodes.every((code) => catalogCodes.includes(code))).toBe(true)
   })
 

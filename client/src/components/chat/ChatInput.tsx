@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { ImageIcon, Send, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/actions'
@@ -15,6 +16,7 @@ export interface ChatInputProps {
   isUploading?: boolean
   placeholder?: string
   className?: string
+  leadingAction?: ReactNode
   onSendMessage: (content: string) => Promise<void>
   onSendImage: (file: File) => Promise<void>
   onTyping?: (isTyping: boolean) => void
@@ -26,6 +28,7 @@ export function ChatInput({
   isUploading = false,
   placeholder,
   className,
+  leadingAction,
   onSendMessage,
   onSendImage,
   onTyping,
@@ -96,6 +99,8 @@ export function ChatInput({
             <ImageIcon size={20} aria-hidden="true" />
           </Button>
         </Tooltip>
+
+        {leadingAction ?? null}
 
         <ChatEmojiButton
           isOpen={isEmojiOpen}

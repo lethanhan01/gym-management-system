@@ -1,0 +1,110 @@
+model NutritionPlan {
+  planId         BigInt                @id @default(autoincrement()) @map("plan_id")
+  creatorStaffId BigInt?               @map("creator_staff_id")
+  name           String                @db.VarChar(120)
+  description    String?               @db.Text
+  goalType       NutritionGoalType     @default(maintenance) @map("goal_type")
+  scheduleMode   NutritionScheduleMode @default(daily) @map("schedule_mode")
+  targetCalories Int?                  @map("target_calories")
+  targetProteinG Int?                  @map("target_protein_g")
+  targetCarbsG   Int?                  @map("target_carbs_g")
+  targetFatG     Int?                  @map("target_fat_g")
+  targetWaterMl  Int?                  @map("target_water_ml")
+  status         NutritionPlanStatus   @default(draft)
+  deletedAt      DateTime?             @map("deleted_at") @db.Timestamp(6)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  creatorStaff   Staff?                @relation("StaffCreatedNutritionPlans", fields: [creatorStaffId], references: [staffId], onDelete: SetNull)
+  meals          NutritionPlanMeal[]
+  assignments    MemberNutritionPlan[]
+
+  @@index([creatorStaffId, status])
+  @@map("nutrition_plans")
+}
+
+model NutritionPlanMeal {
+  mealId     BigInt            @id @default(autoincrement()) @map("meal_id")
+  planId     BigInt            @map("plan_id")
+  dayOfWeek  Int?              @map("day_of_week") // null khi scheduleMode=daily; 1..7 khi scheduleMode=weekly
+  mealType   NutritionMealType @map("meal_type")
+  orderIndex Int               @map("order_index")
+  name       String            @db.VarChar(120)
+  portion    String?           @db.VarChar(120)
+  calories   Int?
+  proteinG   Int?              @map("protein_g")
+  carbsG     Int?              @map("carbs_g")
+  fatG       Int?              @map("fat_g")
+  notes      String?           @db.Text
+  deletedAt  DateTime?         @map("deleted_at") @db.Timestamp(6)
+
+  plan       NutritionPlan     @relation(fields: [planId], references: [planId], onDelete: Cascade)
+
+  @@index([planId, dayOfWeek, orderIndex])
+  @@map("nutrition_plan_meals")
+}
+
+model MemberNutritionPlan {
+  assignmentId      BigInt                    @id @default(autoincrement()) @map("assignment_id")
+  memberId          BigInt                    @map("member_id")
+  planId            BigInt                    @map("plan_id")
+  assignedByStaffId BigInt?                   @map("assigned_by_staff_id")
+  startDate         DateTime                  @map("start_date") @db.Date
+  status            NutritionAssignmentStatus @default(active)
+  endedAt           DateTime?                 @map("ended_at") @db.Timestamp(6)
+  notes             String?                   @db.Text
+  createdAt         DateTime                  @default(now()) @map("created_at") @db.Timestamp(6)
+
+  member            Member                    @relation(fields: [memberId], references: [memberId])
+  plan              NutritionPlan             @relation(fields: [planId], references: [planId])
+  assignedByStaff   Staff?                    @relation("StaffAssignedNutritionPlans", fields: [assignedByStaffId], references: [staffId], onDelete: SetNull)
+
+  @@index([memberId, status])
+  @@index([planId])
+  @@index([assignedByStaffId])
+  @@map("member_nutrition_plans")
+}
+
+enum NutritionGoalType {
+  fat_loss
+  muscle_gain
+  maintenance
+  athletic
+  custom
+
+  @@map("nutrition_goal_type")
+}
+
+enum NutritionScheduleMode {
+  daily
+  weekly
+
+  @@map("nutrition_schedule_mode")
+}
+
+enum NutritionPlanStatus {
+  draft
+  active
+  archived
+
+  @@map("nutrition_plan_status")
+}
+
+enum NutritionMealType {
+  breakfast
+  lunch
+  dinner
+  snack
+  pre_workout
+  post_workout
+
+  @@map("nutrition_meal_type")
+}
+
+enum NutritionAssignmentStatus {
+  active
+  completed
+  replaced
+
+  @@map("nutrition_assignment_status")
+}

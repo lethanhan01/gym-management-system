@@ -3,6 +3,7 @@
     "students": "Học viên",
     "sessions": "Lịch dạy",
     "plans": "Kế hoạch",
+    "nutritionPlans": "Giáo án dinh dưỡng",
     "exercises": "Bài tập"
   },
   "dashboard": {
@@ -664,5 +665,152 @@
   },
   "common": {
     "retry": "Thử lại"
+  },
+  "nutrition": {
+    "goals": {
+      "fat_loss": "Giảm mỡ",
+      "muscle_gain": "Tăng cơ",
+      "maintenance": "Duy trì",
+      "athletic": "Thể lực / Thi đấu",
+      "custom": "Tùy chỉnh"
+    },
+    "scheduleModes": {
+      "daily": "Hằng ngày (mẫu chung)",
+      "weekly": "Theo thứ (T2 – CN)",
+      "dailyShort": "Hằng ngày",
+      "weeklyShort": "Theo thứ (T2–CN)"
+    },
+    "mealTypes": {
+      "breakfast": "Bữa sáng",
+      "lunch": "Bữa trưa",
+      "dinner": "Bữa tối",
+      "snack": "Bữa phụ",
+      "pre_workout": "Trước tập",
+      "post_workout": "Sau tập"
+    },
+    "days": {
+      "short": { "1": "T2", "2": "T3", "3": "T4", "4": "T5", "5": "T6", "6": "T7", "7": "CN" },
+      "full": { "1": "Thứ 2", "2": "Thứ 3", "3": "Thứ 4", "4": "Thứ 5", "5": "Thứ 6", "6": "Thứ 7", "7": "Chủ nhật" }
+    },
+    "status": {
+      "draft": "Bản nháp",
+      "active": "Đang hoạt động",
+      "archived": "Đã lưu trữ"
+    },
+    "list": {
+      "eyebrow": "Dinh dưỡng",
+      "title": "Giáo án dinh dưỡng",
+      "description": "Xây dựng thực đơn theo ngày hoặc theo tuần, nhân bản và gán nhanh cho học viên phụ trách.",
+      "searchPlaceholder": "Tìm theo tên giáo án dinh dưỡng...",
+      "filterStatus": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "emptyTitle": "Chưa có giáo án dinh dưỡng nào",
+      "emptyDesc": "Tạo giáo án đầu tiên để thiết lập chỉ tiêu Kcal/Macro và thực đơn cho học viên.",
+      "mealsCount": "{{count}} bữa",
+      "assignedCount": "{{count}} học viên",
+      "targetSummary": "Mục tiêu ngày"
+    },
+    "builder": {
+      "backToList": "Quay lại danh sách giáo án dinh dưỡng",
+      "metaTitle": "Thông tin & chỉ tiêu dinh dưỡng hằng ngày",
+      "readOnlyNotice": "Giáo án đã kích hoạt hoặc lưu trữ ở chế độ chỉ đọc để tránh ảnh hưởng học viên đang áp dụng. Bấm \"Nhân bản để chỉnh sửa\" để tạo bản nháp mới.",
+      "mealsTitle": "Thực đơn bữa ăn",
+      "actualVsTarget": "Tổng thực tế",
+      "weekdayTabs": "Chọn ngày trong tuần",
+      "noMealsTitle": "Chưa có bữa ăn nào",
+      "noMealsDesc": "Thêm ít nhất 1 bữa ăn để hoàn thiện và kích hoạt giáo án dinh dưỡng."
+    },
+    "studentTab": {
+      "consultInChat": "Tư vấn qua tin nhắn",
+      "assignNew": "Gán giáo án dinh dưỡng",
+      "noActiveTitle": "Chưa gán giáo án dinh dưỡng",
+      "noActiveDesc": "Gán một giáo án dinh dưỡng đang hoạt động hoặc nhắn tin tư vấn trực tiếp cho học viên.",
+      "startedOn": "Bắt đầu từ {{date}}",
+      "unassign": "Gỡ gán",
+      "unassignTitle": "Gỡ giáo án dinh dưỡng",
+      "unassignConfirm": "Bạn có chắc muốn gỡ giáo án dinh dưỡng hiện tại khỏi học viên này?",
+      "historyTitle": "Lịch sử giáo án dinh dưỡng",
+      "planDeleted": "Giáo án đã xóa"
+    },
+    "createModal": { "title": "Tạo giáo án dinh dưỡng mới" },
+    "assignModal": {
+      "title": "Gán giáo án dinh dưỡng",
+      "forStudent": "Gán cho học viên {{name}}"
+    },
+    "mealModal": {
+      "addTitle": "Thêm bữa ăn mới",
+      "editTitle": "Chỉnh sửa bữa ăn"
+    },
+    "deleteModal": {
+      "title": "Xóa giáo án dinh dưỡng",
+      "confirm": "Bạn chắc chắn muốn xóa giáo án \"{{name}}\"? Thao tác này không thể hoàn tác."
+    },
+    "fields": {
+      "name": "Tên giáo án",
+      "namePlaceholder": "Ví dụ: Thực đơn giảm mỡ 1800 kcal",
+      "goalType": "Mục tiêu",
+      "scheduleMode": "Chế độ lịch",
+      "description": "Mô tả ngắn",
+      "descriptionPlaceholder": "Ghi chú tổng quan về chế độ ăn...",
+      "waterMl": "Nước (ml)",
+      "selectPlan": "Giáo án dinh dưỡng (active)",
+      "selectPlanPlaceholder": "Chọn giáo án...",
+      "student": "Học viên phụ trách",
+      "studentPlaceholder": "Chọn học viên...",
+      "startDate": "Ngày bắt đầu",
+      "notes": "Ghi chú cho học viên",
+      "notesPlaceholder": "Lưu ý uống nước, chia bữa...",
+      "mealType": "Loại bữa",
+      "mealName": "Tên món / thực đơn",
+      "mealNamePlaceholder": "Ví dụ: Ức gà áp chảo + cơm gạo lứt",
+      "portion": "Khẩu phần",
+      "portionPlaceholder": "Ví dụ: 150g gà + 150g cơm",
+      "mealNotesPlaceholder": "Cách chế biến hoặc thời điểm ăn..."
+    },
+    "actions": {
+      "createNew": "Tạo giáo án dinh dưỡng",
+      "create": "Tạo giáo án",
+      "cancel": "Hủy",
+      "save": "Lưu bữa ăn",
+      "saveMeta": "Lưu thông tin",
+      "editBuilder": "Chỉnh sửa",
+      "viewBuilder": "Xem thực đơn",
+      "duplicate": "Nhân bản",
+      "duplicateToEdit": "Nhân bản để chỉnh sửa",
+      "assign": "Gán học viên",
+      "activate": "Kích hoạt giáo án",
+      "addMeal": "Thêm bữa ăn",
+      "edit": "Sửa",
+      "delete": "Xóa"
+    },
+    "toast": {
+      "created": "Đã tạo giáo án dinh dưỡng mới",
+      "updated": "Đã lưu thông tin giáo án dinh dưỡng",
+      "activated": "Đã kích hoạt giáo án dinh dưỡng",
+      "duplicated": "Đã nhân bản sang bản nháp mới",
+      "deleted": "Đã xóa giáo án dinh dưỡng",
+      "mealAdded": "Đã thêm bữa ăn",
+      "mealUpdated": "Đã cập nhật bữa ăn",
+      "mealDeleted": "Đã xóa bữa ăn",
+      "assigned": "Đã gán giáo án dinh dưỡng cho học viên",
+      "assignedWithLine": "Đã gán giáo án dinh dưỡng và gửi đồng bộ Chat + LINE",
+      "assignedNoLine": "Đã gán giáo án dinh dưỡng (học viên chưa liên kết LINE)"
+    },
+    "errors": {
+      "nameRequired": "Vui lòng nhập tên giáo án dinh dưỡng",
+      "mealNameRequired": "Vui lòng nhập tên món / bữa ăn",
+      "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
+      "studentRequired": "Vui lòng chọn học viên",
+      "loadFailed": "Không thể tải danh sách giáo án dinh dưỡng",
+      "loadDetailFailed": "Không thể tải giáo án dinh dưỡng",
+      "createFailed": "Không thể tạo giáo án dinh dưỡng",
+      "updateFailed": "Không thể cập nhật giáo án",
+      "activateFailed": "Không thể kích hoạt giáo án",
+      "duplicateFailed": "Không thể nhân bản giáo án",
+      "deleteFailed": "Không thể xóa giáo án",
+      "assignFailed": "Không thể gán giáo án dinh dưỡng",
+      "mealSaveFailed": "Không thể lưu bữa ăn",
+      "mealDeleteFailed": "Không thể xóa bữa ăn"
+    }
   }
 }

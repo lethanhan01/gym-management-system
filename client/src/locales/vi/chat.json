@@ -88,5 +88,45 @@
   "upgradePtPackage": "Nâng cấp gói tập có PT",
   "ptNotSelectedTitle": "Bạn chưa chọn Huấn luyện viên cá nhân",
   "ptNotSelectedDesc": "Gói tập của bạn đã sẵn sàng hỗ trợ 1:1. Hãy chọn Huấn luyện viên phù hợp để bắt đầu lộ trình tập luyện!",
-  "selectTrainerNow": "Chọn Huấn luyện viên ngay"
+  "selectTrainerNow": "Chọn Huấn luyện viên ngay",
+  "nutritionConsult": {
+    "openButton": "Tư vấn dinh dưỡng",
+    "title": "Tư vấn dinh dưỡng cho {{name}}",
+    "subtitle": "Thẻ Flex sẽ được gửi đồng bộ vào khung Chat và tài khoản LINE của học viên.",
+    "snapshotTitle": "Chỉ số học viên mới nhất",
+    "localeLabel": "Ngôn ngữ thẻ",
+    "weight": "Cân nặng",
+    "height": "Chiều cao",
+    "goal": "Mục tiêu",
+    "noProgress": "Chưa có dữ liệu cân nặng / BMI gần đây.",
+    "currentPlan": "Giáo án dinh dưỡng hiện tại",
+    "noPlan": "Chưa gán",
+    "modeAria": "Chế độ tư vấn dinh dưỡng",
+    "tabAdvice": "Gửi lời khuyên",
+    "tabPlan": "Chia sẻ / Gán giáo án",
+    "topicLabel": "Chủ đề tư vấn",
+    "topicPlaceholder": "Ví dụ: Bổ sung đạm sau buổi tập",
+    "adviceLabel": "Lời khuyên chi tiết",
+    "advicePlaceholder": "Nhập hướng dẫn dinh dưỡng, khẩu phần hoặc lưu ý cụ thể...",
+    "selectPlanLabel": "Chọn giáo án dinh dưỡng (đang kích hoạt)",
+    "selectPlanPlaceholder": "Chọn giáo án...",
+    "assignCheckbox": "Đồng thời gán giáo án này làm giáo án hiện tại của học viên",
+    "assignCheckboxDesc": "Nếu bỏ chọn, hệ thống chỉ gửi thẻ gợi ý tóm tắt vào Chat và LINE.",
+    "startDateLabel": "Ngày bắt đầu áp dụng",
+    "notesLabel": "Ghi chú kèm theo",
+    "notesPlaceholder": "Ghi chú cho học viên...",
+    "cancel": "Hủy",
+    "submit": "Gửi thẻ tư vấn",
+    "toast": {
+      "sentBoth": "Đã gửi tư vấn dinh dưỡng vào Chat và LINE",
+      "notLinked": "Đã gửi vào Chat (học viên chưa liên kết tài khoản LINE)",
+      "lineUnavailable": "Đã gửi vào Chat (không thể gửi qua LINE lúc này)"
+    },
+    "errors": {
+      "topicRequired": "Vui lòng nhập chủ đề tư vấn",
+      "adviceRequired": "Vui lòng nhập nội dung lời khuyên",
+      "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
+      "submitFailed": "Không thể gửi tư vấn dinh dưỡng"
+    }
+  }
 }

@@ -7,7 +7,69 @@
 // 1. ENUMS & UNION TYPES
 export type MessageDeliveryStatus = 'sending' | 'sent' | 'failed'
 export type ConversationStatus = 'active' | 'archived'
-export type MessageType = 'text' | 'image'
+export type MessageType = 'text' | 'image' | 'flex'
+
+export interface ChatFlexText {
+  type: 'text'
+  text: string
+  size?: string
+  color?: string
+  weight?: 'regular' | 'bold'
+  flex?: number
+  wrap?: boolean
+}
+
+export interface ChatFlexButton {
+  type: 'button'
+  action: {
+    type: 'uri'
+    label: string
+    uri: string
+  }
+  style?: 'primary' | 'secondary' | 'link'
+  color?: string
+}
+
+export interface ChatFlexSeparator {
+  type: 'separator'
+  color?: string
+}
+
+export interface ChatFlexImage {
+  type: 'image'
+  url: string
+  aspectRatio?: string
+  aspectMode?: 'cover' | 'fit'
+}
+
+export interface ChatFlexBox {
+  type: 'box'
+  layout: 'horizontal' | 'vertical' | 'baseline'
+  contents: ChatFlexComponent[]
+  backgroundColor?: string
+}
+
+export type ChatFlexComponent =
+  | ChatFlexBox
+  | ChatFlexText
+  | ChatFlexButton
+  | ChatFlexSeparator
+  | ChatFlexImage
+
+export interface ChatFlexBubble {
+  type: 'bubble'
+  size?: string
+  header?: ChatFlexBox
+  hero?: ChatFlexImage
+  body?: ChatFlexBox
+  footer?: ChatFlexBox
+}
+
+export interface ChatFlexMessage {
+  type: 'flex'
+  altText: string
+  contents: ChatFlexBubble
+}
 export type MemberChatEligibility =
   | 'NO_ACTIVE_SUBSCRIPTION'
   | 'NO_PT_PACKAGE'
@@ -46,6 +108,7 @@ export interface ChatMessage {
   isSender: boolean
   messageType: MessageType
   content: string
+  flexPayload?: ChatFlexMessage | null
   attachmentUrl: string | null
   createdAt: string
   // Trạng thái cục bộ cho Optimistic UI

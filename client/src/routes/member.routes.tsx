@@ -42,6 +42,7 @@ const MyFeedbackPage = lazy(() => import('../pages/member/feedback/MyFeedbackPag
 const SendFeedbackPage = lazy(() => import('../pages/member/feedback/SendFeedbackPage'))
 const ChooseTrainerPage = lazy(() => import('../pages/member/ChooseTrainerPage'))
 const MemberChatPage = lazy(() => import('../pages/member/chat/MemberChatPage'))
+const MyNutritionPlanPage = lazy(() => import('../pages/member/nutrition/MyNutritionPlanPage'))
 
 export const memberRoutes = (
   <>
@@ -95,6 +96,7 @@ export const memberRoutes = (
         <Route path="/member/feedback/send" element={<SendFeedbackPage />} />
         <Route path="/member/choose-trainer" element={<ChooseTrainerPage />} />
         <Route path="/member/chat" element={<MemberChatPage />} />
+        <Route path="/member/nutrition" element={<MyNutritionPlanPage />} />
       </Route>
     </Route>
   </>

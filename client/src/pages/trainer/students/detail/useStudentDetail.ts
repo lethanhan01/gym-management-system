@@ -10,8 +10,10 @@ import { trainingSessionService } from '@/services/training-session.service'
 import type { TrainingSession } from '@/types/training-session'
 import workoutService from '@/services/workout.service'
 import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
+import nutritionService from '@/services/nutrition.service'
+import type { MemberNutritionAssignment, NutritionPlan } from '@/types/nutrition'
 
-export type StudentDetailTab = 'overview' | 'sessions' | 'workout'
+export type StudentDetailTab = 'overview' | 'sessions' | 'workout' | 'nutrition'
 
 export function useStudentDetail() {
   const { t } = useTranslation('trainer')
@@ -25,6 +27,11 @@ export function useStudentDetail() {
   const [assignments, setAssignments] = useState<WorkoutAssignmentSummary[]>([])
   const [activePlan, setActivePlan] = useState<WorkoutPlan | null>(null)
   const [plans, setPlans] = useState<WorkoutPlan[]>([])
+  const [nutritionAssignments, setNutritionAssignments] = useState<MemberNutritionAssignment[]>([])
+  const [nutritionPlans, setNutritionPlans] = useState<NutritionPlan[]>([])
+  const [nutritionAssignOpen, setNutritionAssignOpen] = useState(false)
+  const [nutritionUnassignOpen, setNutritionUnassignOpen] = useState(false)
+  const [nutritionUnassigning, setNutritionUnassigning] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -41,19 +48,30 @@ export function useStudentDetail() {
     setLoading(true)
     setError(null)
     try {
-      const [studentData, sessionResult, progressData, assignmentData, planData] =
-        await Promise.all([
-          memberService.getById({ memberId: id }),
-          trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_time:desc' }),
-          memberService.getProgress({ memberId: id, limit: 100 }),
-          workoutService.getAssignments({ memberId: id, limit: 20 }),
-          workoutService.getPlans(),
-        ])
+      const [
+        studentData,
+        sessionResult,
+        progressData,
+        assignmentData,
+        planData,
+        nutritionAssignData,
+        nutritionPlanData,
+      ] = await Promise.all([
+        memberService.getById({ memberId: id }),
+        trainingSessionService.getSessions({ memberId: id, pageSize: 100, sort: 'start_time:desc' }),
+        memberService.getProgress({ memberId: id, limit: 100 }),
+        workoutService.getAssignments({ memberId: id, limit: 20 }),
+        workoutService.getPlans(),
+        nutritionService.getMemberAssignments({ memberId: id }).catch(() => []),
+        nutritionService.getPlans().catch(() => []),
+      ])
       setStudent(studentData)
       setSessions(sessionResult.data)
       setProgress(progressData)
       setAssignments(assignmentData)
       setPlans(planData.filter((plan) => plan.status === 'active'))
+      setNutritionAssignments(nutritionAssignData)
+      setNutritionPlans(nutritionPlanData.filter((plan) => plan.status === 'active'))
       const firstActive = assignmentData.find((item) => item.status === 'active')
       setActivePlan(firstActive ? await workoutService.getPlan({ id: firstActive.planId }) : null)
     } catch (err) {
@@ -97,6 +115,14 @@ export function useStudentDetail() {
   const activeAssignments = useMemo(
     () => assignments.filter((item) => item.status === 'active'),
     [assignments],
+  )
+  const activeNutritionAssignment = useMemo(
+    () => nutritionAssignments.find((item) => item.status === 'active') ?? null,
+    [nutritionAssignments],
+  )
+  const nutritionHistory = useMemo(
+    () => nutritionAssignments.filter((item) => item.status !== 'active'),
+    [nutritionAssignments],
   )
   const latestProgress = progress[0]
 
@@ -143,6 +169,20 @@ export function useStudentDetail() {
     }
   }
 
+  async function handleNutritionUnassign() {
+    if (!activeNutritionAssignment) return
+    setNutritionUnassigning(true)
+    try {
+      await nutritionService.unassignMember(activeNutritionAssignment.assignmentId)
+      setNutritionUnassignOpen(false)
+      await load()
+    } catch (err) {
+      setError(getApiError(err, t('students.detail.error.unassignFailed')))
+    } finally {
+      setNutritionUnassigning(false)
+    }
+  }
+
   return {
     id,
     tab,
@@ -152,6 +192,15 @@ export function useStudentDetail() {
     progress,
     activePlan,
     plans,
+    nutritionPlans,
+    activeNutritionAssignment,
+    nutritionHistory,
+    nutritionAssignOpen,
+    setNutritionAssignOpen,
+    nutritionUnassignOpen,
+    setNutritionUnassignOpen,
+    nutritionUnassigning,
+    handleNutritionUnassign,
     loading,
     error,
     load,

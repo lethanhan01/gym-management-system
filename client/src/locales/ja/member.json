@@ -10,6 +10,7 @@
     "workoutCreate": "プラン作成",
     "workoutExercises": "エクササイズ",
     "workoutSessions": "トレーニング",
+    "nutrition": "栄養プラン",
     "mySchedule": "マイスケジュール",
     "createSession": "セッション作成",
     "workoutHistory": "セッション履歴",
@@ -1075,6 +1076,43 @@
       "previous": "前の画像",
       "next": "次の画像",
       "counter": "{{total}} 枚中 {{current}} 枚目"
+    }
+  },
+  "nutrition": {
+    "eyebrow": "栄養管理",
+    "title": "マイ栄養プラン",
+    "description": "専属PTが設計した1日の目標カロリー・マクロ栄養素と食事メニューを確認できます。",
+    "errorLoad": "栄養プランを読み込めませんでした",
+    "startedOn": "開始日：{{date}}",
+    "askTrainer": "PTに質問",
+    "water": "水分補給",
+    "mealsHeading": "食事メニュー",
+    "weekdayTabs": "曜日を選択",
+    "noMealsForDay": "この曜日の食事メニューはまだ登録されていません。",
+    "empty": {
+      "title": "栄養プランがまだ設定されていません",
+      "description": "体組成やトレーニング目標に合わせた食事メニューについて、専属PTにご相談ください。",
+      "ctaChat": "PTにチャットで相談する",
+      "ctaChooseTrainer": "専属PTを選択する",
+      "ctaUpgradePt": "PT付きプランを見る"
+    },
+    "goals": {
+      "fat_loss": "減量・脂肪燃焼",
+      "muscle_gain": "筋力アップ",
+      "maintenance": "体型維持",
+      "athletic": "パフォーマンス向上",
+      "custom": "カスタム"
+    },
+    "mealTypes": {
+      "breakfast": "朝食",
+      "lunch": "昼食",
+      "dinner": "夕食",
+      "snack": "間食",
+      "pre_workout": "トレ前",
+      "post_workout": "トレ後"
+    },
+    "days": {
+      "short": { "1": "月", "2": "火", "3": "水", "4": "木", "5": "金", "6": "土", "7": "日" }
     }
   }
 }

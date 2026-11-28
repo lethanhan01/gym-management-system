@@ -27,8 +27,9 @@ export interface ChatMessageResponseDto {
   senderName: string
   senderAvatarUrl: string | null
   isSender: boolean
-  messageType: 'text' | 'image'
+  messageType: 'text' | 'image' | 'flex'
   content: string
+  flexPayload?: Record<string, unknown> | null
   attachmentUrl: string | null
   createdAt: string
 }

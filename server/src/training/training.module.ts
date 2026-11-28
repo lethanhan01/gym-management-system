@@ -14,9 +14,10 @@ import { DeviceApiKeyGuard } from './guards/device-api-key.guard'
 import { AuditService } from '../common/audit/audit.service'
 import { NotificationsModule } from '../notifications/notifications.module'
 import { LineMessagingModule } from '../line-messaging/line-messaging.module'
+import { ChatModule } from '../chat/chat.module'
 
 @Module({
-  imports: [NotificationsModule, LineMessagingModule],
+  imports: [NotificationsModule, LineMessagingModule, ChatModule],
   controllers: [TrainingController, DeviceController],
   providers: [
     AttendanceService,
