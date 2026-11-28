@@ -884,9 +884,9 @@ import { Plus } from 'lucide-react'
 
 #### 5. `ThemeToggle` & `ThemeSegmentedControl`
 - **File nguồn:** [`ui/ThemeToggle.tsx`](ui/navigation/ThemeToggle.tsx), [`ui/ThemeSegmentedControl.tsx`](ui/navigation/ThemeSegmentedControl.tsx)
-- **Vai trò:** Điều khiển giao diện Dark/Light/System theme theo Design Tokens 2 lớp:
+- **Vai trò:** Điều khiển giao diện Dark/Light theme theo Design Tokens 2 lớp:
   - `ThemeToggle`: Nút tròn icon Sun/Moon xoay hiệu ứng mượt mà.
-  - `ThemeSegmentedControl`: Thanh chọn phân đoạn chuẩn APG RadioGroup hỗ trợ 3 chế độ (`light`, `dark`, `system`).
+  - `ThemeSegmentedControl`: Thanh chọn phân đoạn chuẩn APG RadioGroup hỗ trợ 2 chế độ (`light`, `dark`).
 - **Code mẫu:**
 ```tsx
 
@@ -1380,7 +1380,7 @@ Khi muốn hiện thực một tác vụ giao diện, hãy tra cứu nhanh bản
 | Đường kẻ phân cách có nhãn chữ | `Separator` | `import { Separator } from '@/components/ui/layout'` |
 | Thanh tiến trình định lượng % | `ProgressBar` | `import { ProgressBar } from '@/components/ui/feedback'` |
 | Nút chuyển đổi Dark/Light theme | `ThemeToggle` | `import { ThemeToggle } from '@/components/ui/navigation'` |
-| Bộ chọn theme Dark/Light/System | `ThemeSegmentedControl` | `import { ThemeSegmentedControl } from '@/components/ui/navigation'` |
+| Bộ chọn theme Dark/Light | `ThemeSegmentedControl` | `import { ThemeSegmentedControl } from '@/components/ui/navigation'` |
 | Nút chuyển ngôn ngữ giao diện (VI/JA) | `LanguageSwitcher` | `import { LanguageSwitcher } from '@/components/ui/typography'` |
 | Bảng dữ liệu tự co giãn trên mobile | `ResponsiveTable` | `import { ResponsiveTable } from '@/components/ui/data-display'` |
 | Bảng dữ liệu HTML semantic chuẩn | `TableContainer`, `Table` | `import { TableContainer, Table } from '@/components/ui/data-display'` |

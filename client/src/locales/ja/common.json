@@ -259,10 +259,9 @@
     "title": "テーマ",
     "light": "ライト",
     "dark": "ダーク",
-    "system": "システム",
     "switchToLight": "ライトモードに切り替え",
     "switchToDark": "ダークモードに切り替え",
     "appearanceTitle": "外観と表示設定",
-    "appearanceDesc": "ライト、ダーク、またはシステム設定に合わせた自動切り替えを選択できます。"
+    "appearanceDesc": "ライトモードまたはダークモードを選択できます。"
   }
 }

@@ -2,31 +2,20 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { crossTabSync } from '@/lib/cross-tab-sync'
 
-export type Theme = 'dark' | 'light' | 'system'
-export type ResolvedTheme = 'dark' | 'light'
-
-let mediaQueryListener: ((e: MediaQueryListEvent) => void) | null = null
-let mediaQueryList: MediaQueryList | null = null
+export type Theme = 'dark' | 'light'
+export type ResolvedTheme = Theme
 
 /**
- * Phân giải theme hiển thị thực tế dựa trên thiết lập và tùy chọn hệ điều hành
+ * Chuẩn hóa giá trị theme (bao gồm fallback 'system' cũ trong localStorage về 'dark')
  */
-export function resolveTheme(theme: Theme): ResolvedTheme {
-  if (typeof window === 'undefined') return 'dark'
-
-  if (theme === 'system') {
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
-  }
-
-  return theme
+export function resolveTheme(theme: unknown): ResolvedTheme {
+  return theme === 'light' ? 'light' : 'dark'
 }
 
 /**
  * Áp dụng theme lên thẻ gốc documentElement (data-theme & color-scheme)
  */
-export function applyTheme(theme: Theme): ResolvedTheme {
+export function applyTheme(theme: unknown): ResolvedTheme {
   const resolved = resolveTheme(theme)
 
   if (typeof document !== 'undefined') {
@@ -35,46 +24,6 @@ export function applyTheme(theme: Theme): ResolvedTheme {
   }
 
   return resolved
-}
-
-/**
- * Đăng ký / hủy đăng ký listener theo dõi sự thay đổi prefers-color-scheme của hệ điều hành
- */
-function setupSystemThemeListener(
-  theme: Theme,
-  onSystemThemeChange: (resolved: ResolvedTheme) => void
-) {
-  if (typeof window === 'undefined' || !window.matchMedia) return
-
-  // Dọn dẹp listener cũ nếu có
-  if (mediaQueryList && mediaQueryListener) {
-    if (typeof mediaQueryList.removeEventListener === 'function') {
-      mediaQueryList.removeEventListener('change', mediaQueryListener)
-    } else if (typeof (mediaQueryList as unknown as { removeListener: (cb: typeof mediaQueryListener) => void }).removeListener === 'function') {
-      (mediaQueryList as unknown as { removeListener: (cb: typeof mediaQueryListener) => void }).removeListener(mediaQueryListener)
-    }
-    mediaQueryListener = null
-    mediaQueryList = null
-  }
-
-  // Nếu đang ở chế độ system, đăng ký theo dõi
-  if (theme === 'system') {
-    mediaQueryList = window.matchMedia('(prefers-color-scheme: dark)')
-    mediaQueryListener = (e: MediaQueryListEvent) => {
-      const newResolved: ResolvedTheme = e.matches ? 'dark' : 'light'
-      if (typeof document !== 'undefined') {
-        document.documentElement.dataset.theme = newResolved
-        document.documentElement.style.colorScheme = newResolved
-      }
-      onSystemThemeChange(newResolved)
-    }
-
-    if (typeof mediaQueryList.addEventListener === 'function') {
-      mediaQueryList.addEventListener('change', mediaQueryListener)
-    } else if (typeof (mediaQueryList as unknown as { addListener: (cb: typeof mediaQueryListener) => void }).addListener === 'function') {
-      (mediaQueryList as unknown as { addListener: (cb: typeof mediaQueryListener) => void }).addListener(mediaQueryListener)
-    }
-  }
 }
 
 export interface ThemeState {
@@ -92,16 +41,12 @@ export const useThemeStore = create<ThemeState>()(
 
       setTheme: (newTheme: Theme) => {
         const resolved = applyTheme(newTheme)
-        setupSystemThemeListener(newTheme, (updatedResolved) => {
-          set({ resolvedTheme: updatedResolved })
-        })
-        set({ theme: newTheme, resolvedTheme: resolved })
-        crossTabSync.broadcast('THEME_CHANGE', newTheme)
+        set({ theme: resolved, resolvedTheme: resolved })
+        crossTabSync.broadcast('THEME_CHANGE', resolved)
       },
 
       toggleTheme: () => {
-        const currentResolved = get().resolvedTheme
-        const nextTheme: Theme = currentResolved === 'dark' ? 'light' : 'dark'
+        const nextTheme: Theme = get().resolvedTheme === 'dark' ? 'light' : 'dark'
         get().setTheme(nextTheme)
       },
     }),
@@ -111,10 +56,8 @@ export const useThemeStore = create<ThemeState>()(
       onRehydrateStorage: () => (state) => {
         if (state) {
           const resolved = applyTheme(state.theme)
+          state.theme = resolved
           state.resolvedTheme = resolved
-          setupSystemThemeListener(state.theme, (updatedResolved) => {
-            useThemeStore.setState({ resolvedTheme: updatedResolved })
-          })
         }
       },
     }
@@ -124,13 +67,10 @@ export const useThemeStore = create<ThemeState>()(
 // Lắng nghe thay đổi theme từ các tab khác (Cross-Tab Synchronization)
 if (typeof window !== 'undefined') {
   crossTabSync.subscribe('THEME_CHANGE', (payload) => {
-    const incomingTheme = payload.data as Theme
-    if (incomingTheme && incomingTheme !== useThemeStore.getState().theme) {
+    const incomingTheme = resolveTheme(payload.data)
+    if (incomingTheme !== useThemeStore.getState().theme) {
       const resolved = applyTheme(incomingTheme)
-      setupSystemThemeListener(incomingTheme, (updatedResolved) => {
-        useThemeStore.setState({ resolvedTheme: updatedResolved })
-      })
-      useThemeStore.setState({ theme: incomingTheme, resolvedTheme: resolved })
+      useThemeStore.setState({ theme: resolved, resolvedTheme: resolved })
     }
   })
 }
@@ -157,7 +97,5 @@ export function useTheme() {
     toggleTheme,
     isDark: resolvedTheme === 'dark',
     isLight: resolvedTheme === 'light',
-    isSystem: theme === 'system',
   }
 }
-

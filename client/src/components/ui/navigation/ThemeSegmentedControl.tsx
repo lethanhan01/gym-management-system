@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react'
-import { Sun, Moon, Monitor } from 'lucide-react'
+import { Sun, Moon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTheme, type Theme } from '@/stores/themeStore'
 import { cn } from '@/utils/cn'
@@ -22,7 +22,6 @@ export function ThemeSegmentedControl({
   const options: { value: Theme; label: string; icon: typeof Sun }[] = [
     { value: 'light', label: t('theme.light'), icon: Sun },
     { value: 'dark', label: t('theme.dark'), icon: Moon },
-    { value: 'system', label: t('theme.system'), icon: Monitor },
   ]
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {

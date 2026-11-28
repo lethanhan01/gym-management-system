@@ -16,15 +16,11 @@
         try {
           var stored = localStorage.getItem('rogym-theme');
           var theme = stored ? JSON.parse(stored).state.theme : 'dark';
-          var resolved = theme || 'dark';
-          if (theme === 'system') {
-            var isDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            resolved = isDark ? 'dark' : 'light';
-          }
+          var resolved = theme === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = resolved;
           document.documentElement.style.colorScheme = resolved;
         } catch {
-          // Fallback to dark theme if localStorage or matchMedia is inaccessible (e.g. sandboxed iframe or private browsing)
+          // Fallback to dark theme if localStorage is inaccessible (e.g. sandboxed iframe or private browsing)
           document.documentElement.dataset.theme = 'dark';
           document.documentElement.style.colorScheme = 'dark';
         }
