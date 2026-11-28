@@ -63,11 +63,7 @@ export function ConfirmDialog({
           </Button>
           <Button
             variant={isDanger ? 'danger' : 'primary'}
-            className={
-              isWarning
-                ? 'bg-status-warning-solid text-status-warning-on-solid hover:opacity-90 border-transparent shadow-xs'
-                : undefined
-            }
+            tone={isWarning ? 'warning' : undefined}
             loading={loading}
             onClick={onConfirm}
           >

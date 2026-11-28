@@ -80,7 +80,7 @@ client/src/styles/
 │   └── token-test-helpers.ts     # Helpers trích xuất và giải quyết biến CSS phục vụ testing
 ├── tokens/
 │   ├── compat.css                # Lớp tương thích ngược (@deprecated) cho các biến legacy --rogym-*
-│   ├── contrast-pairs.json       # NGUỒN SỰ THẬT DUY NHẤT cho 26 cặp tương phản WCAG 2.1 AA
+│   ├── contrast-pairs.json       # NGUỒN SỰ THẬT DUY NHẤT cho 38 cặp tương phản WCAG 2.1 AA
 │   ├── non-color.css             # Tokens kích thước, bo góc, bóng đổ, chuyển động, thang Z-index
 │   ├── primitive.css             # Layer 1: Primitive Palette (100% HEX, không ngữ cảnh)
 │   ├── semantic.css              # Layer 2: Semantic Tokens theo ngữ cảnh (:root & [data-theme=light])
@@ -147,6 +147,7 @@ Dưới đây là từ điển tra cứu đầy đủ 100% các Design Tokens ng
 | :---------------------------------- | :----------------------------------- | :------------ | :------------- | :------------------------------------------------------ |
 | `bg-action-primary`                 | `--color-action-primary`             | `#06c384`     | `#047857`      | Nền nút bấm chính CTA (Call To Action), switch active   |
 | `hover:bg-action-primary-hover`     | `--color-action-primary-hover`       | `#08d891`     | `#00492f`      | Trạng thái hover của nút bấm chính CTA                  |
+| `active:bg-action-primary-active`   | `--color-action-primary-active`      | `#059669`     | `#003d28`      | Trạng thái active/nhấn giữ của nút bấm chính CTA        |
 | `text-action-primary-fg`            | `--color-action-primary-fg`          | `#00492f`     | `#ffffff`      | Màu chữ trên nền nút bấm CTA (tương phản AA 4.5:1)      |
 | `text-action-primary-fg-strong`     | `--color-action-primary-fg-strong`   | `#003d28`     | `#ffffff`      | Màu chữ đậm nét trên nút CTA khi active                 |
 | `bg-action-primary-soft`            | `--color-action-primary-soft`        | `#06c38414`   | `#ecfdf5`      | Nền nhạt cho nút phụ (ghost/outline), badge active      |
@@ -156,6 +157,8 @@ Dưới đây là từ điển tra cứu đầy đủ 100% các Design Tokens ng
 | `text-accent`                       | `--color-accent`                     | `#42e09e`     | `#0d9488`      | Alias đồng nghĩa cho điểm nhấn Accent                   |
 | `bg-accent-soft`                    | `--color-accent-soft`                | `#42e09e1f`   | `#99f6e4`      | Alias đồng nghĩa cho nền mềm Accent                     |
 | `ring-focus-ring`                   | `--color-focus-ring`                 | `#42e09e`     | `#0d9488`      | Vòng tiêu điểm focus-visible cho bàn phím               |
+| `bg-button-sweep`                   | `--color-button-sweep`               | `#ffffff14`   | `#0f172a0f`    | Lớp phủ hiệu ứng quét hover cho nút trung tính          |
+| `bg-button-sweep-on-solid`          | `--color-button-sweep-on-solid`      | `#0000001f`   | `#0000001f`    | Lớp phủ hiệu ứng quét tối nhẹ cho nút solid chữ trắng   |
 
 ### 3.5. Statuses (Trạng Thái Phản Hồi Toàn Diện)
 
@@ -170,25 +173,25 @@ Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
 
 | Trạng Thái  | Vai Trò    | Tailwind Class                 | Dark HEX    | Light HEX | Mô Tả                              |
 | :---------- | :--------- | :----------------------------- | :---------- | :-------- | :--------------------------------- |
-| **Success** | `solid`    | `bg-status-success-solid`      | `#06c384`   | `#059669` | Nền đậm badge thành công           |
+| **Success** | `solid`    | `bg-status-success-solid`      | `#06c384`   | `#047857` | Nền đậm badge thành công           |
 |             | `on-solid` | `text-status-success-on-solid` | `#00492f`   | `#ffffff` | Chữ trên nền solid                 |
 |             | `fg`       | `text-status-success-fg`       | `#b6f4d7`   | `#065f46` | Chữ / icon trên nền nhạt           |
 |             | `bg`       | `bg-status-success-bg`         | `#06c38421` | `#ecfdf5` | Nền nhạt thông báo thành công      |
 |             | `border`   | `border-status-success-border` | `#06c38445` | `#a7f3d0` | Viền thông báo thành công          |
 |             | `surface`  | `bg-status-success-surface`    | `#173527`   | `#ffffff` | Nền Toast thông báo thành công     |
 | **Warning** | `solid`    | `bg-status-warning-solid`      | `#f59e0b`   | `#d97706` | Nền đậm cảnh báo                   |
-|             | `on-solid` | `text-status-warning-on-solid` | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
+|             | `on-solid` | `text-status-warning-on-solid` | `#0a0f0e`   | `#0f172a` | Chữ trên nền solid                 |
 |             | `fg`       | `text-status-warning-fg`       | `#fcd34d`   | `#92400e` | Chữ / icon cảnh báo trên nền nhạt  |
 |             | `bg`       | `bg-status-warning-bg`         | `#f59e0b14` | `#fffbeb` | Nền nhạt cảnh báo                  |
 |             | `border`   | `border-status-warning-border` | `#f59e0b38` | `#fde68a` | Viền thông báo cảnh báo            |
 |             | `surface`  | `bg-status-warning-surface`    | `#332412`   | `#ffffff` | Nền Toast thông báo cảnh báo       |
-| **Danger**  | `solid`    | `bg-status-danger-solid`       | `#ef4444`   | `#dc2626` | Nền đậm báo lỗi nguy hiểm          |
+| **Danger**  | `solid`    | `bg-status-danger-solid`       | `#dc2626`   | `#dc2626` | Nền đậm báo lỗi nguy hiểm          |
 |             | `on-solid` | `text-status-danger-on-solid`  | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
 |             | `fg`       | `text-status-danger-fg`        | `#ff6b6b`   | `#991b1b` | Chữ / icon lỗi trên nền nhạt       |
 |             | `bg`       | `bg-status-danger-bg`          | `#ef444421` | `#fef2f2` | Nền nhạt báo lỗi                   |
 |             | `border`   | `border-status-danger-border`  | `#ef444445` | `#fecaca` | Viền thông báo lỗi                 |
 |             | `surface`  | `bg-status-danger-surface`     | `#321616`   | `#ffffff` | Nền Toast báo lỗi nguy cấp         |
-| **Info**    | `solid`    | `bg-status-info-solid`         | `#3b82f6`   | `#2563eb` | Nền đậm thông tin                  |
+| **Info**    | `solid`    | `bg-status-info-solid`         | `#2563eb`   | `#2563eb` | Nền đậm thông tin                  |
 |             | `on-solid` | `text-status-info-on-solid`    | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
 |             | `fg`       | `text-status-info-fg`          | `#93c5fd`   | `#1e40af` | Chữ / icon thông tin trên nền nhạt |
 |             | `bg`       | `bg-status-info-bg`            | `#3b82f621` | `#eff6ff` | Nền nhạt thông tin                 |
@@ -200,7 +203,7 @@ Mỗi trạng thái phản hồi cung cấp đầy đủ 6 thành phần:
 |             | `bg`       | `bg-status-neutral-bg`         | `#6b728021` | `#f3f4f6` | Nền nhạt trung tính                |
 |             | `border`   | `border-status-neutral-border` | `#6b728045` | `#e5e7eb` | Viền trung tính                    |
 |             | `surface`  | `bg-status-neutral-surface`    | `#1f2937`   | `#ffffff` | Nền Toast trung tính               |
-| **Accent**  | `solid`    | `bg-status-accent-solid`       | `#8b5cf6`   | `#7c3aed` | Nền đậm đặc quyền VIP / Hạng vé    |
+| **Accent**  | `solid`    | `bg-status-accent-solid`       | `#7c3aed`   | `#7c3aed` | Nền đậm đặc quyền VIP / Hạng vé    |
 |             | `on-solid` | `text-status-accent-on-solid`  | `#ffffff`   | `#ffffff` | Chữ trên nền solid                 |
 |             | `fg`       | `text-status-accent-fg`        | `#c4b5fd`   | `#5b21b6` | Chữ / icon tím VIP                 |
 |             | `bg`       | `bg-status-accent-bg`          | `#8b5cf621` | `#f5f3ff` | Nền nhạt tím VIP                   |

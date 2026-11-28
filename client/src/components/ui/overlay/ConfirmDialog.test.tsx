@@ -53,7 +53,8 @@ describe('ConfirmDialog Primitive', () => {
     )
 
     const confirmBtn = screen.getByRole('button', { name: 'Xóa ngay' })
-    expect(confirmBtn).toHaveClass('bg-status-danger-solid')
+    expect(confirmBtn).toHaveClass('bg-status-danger-solid', 'text-status-danger-on-solid')
+    expect(confirmBtn).not.toHaveClass('text-status-danger-fg')
   })
 
   it('handles loading state disabling interactions', () => {
@@ -101,6 +102,7 @@ describe('ConfirmDialog Primitive', () => {
     )
 
     const confirmBtn = screen.getByRole('button', { name: 'Tiếp tục' })
-    expect(confirmBtn).toHaveClass('bg-status-warning-solid')
+    expect(confirmBtn).toHaveClass('bg-status-warning-solid', 'text-status-warning-on-solid')
+    expect(confirmBtn).not.toHaveClass('hover:bg-action-primary-hover')
   })
 })

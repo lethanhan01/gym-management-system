@@ -35,7 +35,8 @@ describe('Button Primitive', () => {
     expect(screen.getByRole('button')).toHaveClass('text-fg-secondary')
 
     rerender(<Button variant="danger">Danger</Button>)
-    expect(screen.getByRole('button')).toHaveClass('bg-status-danger-solid')
+    expect(screen.getByRole('button')).toHaveClass('bg-status-danger-solid', 'text-status-danger-on-solid', 'rogym-sweep-solid')
+    expect(screen.getByRole('button')).not.toHaveClass('text-status-danger-fg')
 
     rerender(<Button variant="link">Link</Button>)
     expect(screen.getByRole('button')).toHaveClass('underline-offset-4')
@@ -71,6 +72,32 @@ describe('Button Primitive', () => {
 
     rerender(<Button variant="ghost" tone="danger">Ghost Danger</Button>)
     expect(screen.getByRole('button')).toHaveClass('text-status-danger-fg')
+  })
+
+  it('prevents tone classes from overriding solid button foreground contrast', () => {
+    const { rerender } = render(
+      <Button variant="danger" className="w-full text-sm">Hủy PT này</Button>
+    )
+    const dangerBtn = screen.getByRole('button')
+    expect(dangerBtn).toHaveClass('bg-status-danger-solid', 'text-status-danger-on-solid', 'text-sm')
+    expect(dangerBtn).not.toHaveClass('text-status-danger-fg')
+
+    rerender(<Button variant="danger" tone="danger">Đăng xuất</Button>)
+    expect(screen.getByRole('button')).toHaveClass('bg-status-danger-solid', 'text-status-danger-on-solid')
+    expect(screen.getByRole('button')).not.toHaveClass('text-status-danger-fg')
+
+    const solidTones = ['danger', 'warning', 'success', 'info', 'accent'] as const
+    for (const tone of solidTones) {
+      rerender(<Button variant="primary" tone={tone}>{tone}</Button>)
+      const btn = screen.getByRole('button')
+      expect(btn).toHaveClass(`bg-status-${tone}-solid`, `text-status-${tone}-on-solid`)
+      expect(btn).not.toHaveClass(`text-status-${tone}-fg`)
+      expect(btn).not.toHaveClass('hover:bg-action-primary-hover')
+    }
+
+    rerender(<Button variant="secondary" tone="danger">Secondary</Button>)
+    expect(screen.getByRole('button')).toHaveClass('bg-surface-elevated', 'text-fg-primary')
+    expect(screen.getByRole('button')).not.toHaveClass('text-status-danger-fg')
   })
 
   it('supports various sizes and explicit width variants', () => {

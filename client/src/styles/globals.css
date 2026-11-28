@@ -11,7 +11,7 @@
  */
 button:not(.rogym-text-link):not([data-no-sweep]),
 .rogym-sweep {
-  --rogym-button-sweep: var(--color-line-strong);
+  --rogym-button-sweep: var(--color-button-sweep);
   background-image:
     linear-gradient(
       to right,
@@ -50,6 +50,12 @@ button:not(.rogym-text-link):not([data-no-sweep]),
 button:not(.rogym-text-link):not([data-no-sweep]):not(:disabled):not([aria-disabled="true"]):active,
 .rogym-sweep:not(:disabled):not([aria-disabled="true"]):active {
   transform: scale(0.98);
+}
+
+/* Lớp phủ sweep tối nhẹ dành cho nút nền đặc chữ trắng để tăng tương phản khi hover */
+button.rogym-sweep-solid:not(.rogym-text-link):not([data-no-sweep]),
+.rogym-sweep-solid {
+  --rogym-button-sweep: var(--color-button-sweep-on-solid);
 }
 
 @keyframes rogym-marquee-left {

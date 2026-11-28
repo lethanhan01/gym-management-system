@@ -47,6 +47,7 @@
     /* Actions & Brand (Bản sắc & Tương tác) */
     --color-action-primary: var(--primitive-green-500);
     --color-action-primary-hover: var(--primitive-green-400);
+    --color-action-primary-active: var(--primitive-green-600);
     --color-action-primary-fg: var(--primitive-green-800);
     --color-action-primary-fg-strong: var(--primitive-green-900);
     --color-action-primary-soft: var(--primitive-green-soft);
@@ -56,6 +57,8 @@
     --color-accent: var(--primitive-teal-400);
     --color-accent-soft: var(--primitive-teal-soft);
     --color-focus-ring: var(--primitive-teal-400);
+    --color-button-sweep: var(--primitive-sweep-dark);
+    --color-button-sweep-on-solid: var(--primitive-sweep-on-solid);
 
     /* Status: Success */
     --color-status-success-solid: var(--primitive-green-500);
@@ -67,14 +70,14 @@
 
     /* Status: Warning */
     --color-status-warning-solid: var(--primitive-amber-500);
-    --color-status-warning-on-solid: var(--primitive-white);
+    --color-status-warning-on-solid: var(--primitive-dark-text-on-light);
     --color-status-warning-fg: var(--primitive-amber-subtle-fg);
     --color-status-warning-bg: var(--primitive-amber-soft);
     --color-status-warning-border: var(--primitive-amber-soft-border);
     --color-status-warning-surface: var(--primitive-amber-toast-surface);
 
     /* Status: Danger */
-    --color-status-danger-solid: var(--primitive-red-500);
+    --color-status-danger-solid: var(--primitive-red-600);
     --color-status-danger-on-solid: var(--primitive-white);
     --color-status-danger-fg: var(--primitive-red-400);
     --color-status-danger-bg: var(--primitive-red-subtle-bg);
@@ -82,7 +85,7 @@
     --color-status-danger-surface: var(--primitive-red-toast-surface);
 
     /* Status: Info */
-    --color-status-info-solid: var(--primitive-blue-500);
+    --color-status-info-solid: var(--primitive-blue-600);
     --color-status-info-on-solid: var(--primitive-white);
     --color-status-info-fg: var(--primitive-blue-subtle-fg);
     --color-status-info-bg: var(--primitive-blue-subtle-bg);
@@ -98,7 +101,7 @@
     --color-status-neutral-surface: var(--primitive-gray-toast-surface);
 
     /* Status: Accent (Tím VIP / Đặc quyền) */
-    --color-status-accent-solid: var(--primitive-purple-500);
+    --color-status-accent-solid: var(--primitive-purple-600);
     --color-status-accent-on-solid: var(--primitive-white);
     --color-status-accent-fg: var(--primitive-purple-subtle-fg);
     --color-status-accent-bg: var(--primitive-purple-subtle-bg);
@@ -159,6 +162,7 @@
     /* Actions & Brand Light */
     --color-action-primary: var(--primitive-green-700);
     --color-action-primary-hover: var(--primitive-green-800);
+    --color-action-primary-active: var(--primitive-green-900);
     --color-action-primary-fg: var(--primitive-white);
     --color-action-primary-fg-strong: var(--primitive-white);
     --color-action-primary-soft: var(--primitive-green-light-bg);
@@ -168,9 +172,11 @@
     --color-accent: var(--primitive-teal-600);
     --color-accent-soft: var(--primitive-teal-light-soft);
     --color-focus-ring: var(--primitive-teal-600);
+    --color-button-sweep: var(--primitive-sweep-light);
+    --color-button-sweep-on-solid: var(--primitive-sweep-on-solid);
 
     /* Status: Success Light */
-    --color-status-success-solid: var(--primitive-green-600);
+    --color-status-success-solid: var(--primitive-green-700);
     --color-status-success-on-solid: var(--primitive-white);
     --color-status-success-fg: var(--primitive-green-light-fg);
     --color-status-success-bg: var(--primitive-green-light-bg);
@@ -179,7 +185,7 @@
 
     /* Status: Warning Light */
     --color-status-warning-solid: var(--primitive-amber-600);
-    --color-status-warning-on-solid: var(--primitive-white);
+    --color-status-warning-on-solid: var(--primitive-light-text-primary);
     --color-status-warning-fg: var(--primitive-amber-800);
     --color-status-warning-bg: var(--primitive-amber-light-bg);
     --color-status-warning-border: var(--primitive-amber-light-border);

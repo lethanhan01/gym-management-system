@@ -85,5 +85,14 @@ describe('Semantic Variants & Tone Styles Engine', () => {
     it('defaults toneClasses to neutral subtle when called without arguments', () => {
       expect(toneClasses()).toBe(TONE_STYLES.neutral.subtle)
     })
+
+    it('pairs every non-neutral solid emphasis with its matching *-on-solid foreground token', () => {
+      for (const tone of TONES) {
+        if (tone === 'neutral') continue
+        const solidClass = TONE_STYLES[tone].solid
+        expect(solidClass).toContain(`bg-status-${tone}-solid`)
+        expect(solidClass).toContain(`text-status-${tone}-on-solid`)
+      }
+    })
   })
 })

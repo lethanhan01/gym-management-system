@@ -45,7 +45,7 @@ describe('Chip Component', () => {
     render(<Chip label="Selected Chip" tone="accent" selected onClick={vi.fn()} />)
     const buttonEl = screen.getByRole('button', { name: 'Selected Chip' })
     expect(buttonEl).toHaveAttribute('aria-pressed', 'true')
-    expect(buttonEl).toHaveClass('bg-action-accent', 'text-fg-on-solid')
+    expect(buttonEl).toHaveClass('bg-status-accent-solid', 'text-status-accent-on-solid')
   })
 
   it('renders different size scales: xs, sm, md, lg', () => {

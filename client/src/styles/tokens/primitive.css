@@ -150,6 +150,11 @@
     --brand-line-green-hover: #05b84f;
     --brand-line-contrast: #ffffff;
 
+    /* Button Sweep Overlays (8-digit HEX) */
+    --primitive-sweep-dark: #ffffff14;
+    --primitive-sweep-light: #0f172a0f;
+    --primitive-sweep-on-solid: #0000001f;
+
     /* Pure Colors */
     --primitive-white: #ffffff;
     --primitive-black: #000000;

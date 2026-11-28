@@ -31,7 +31,7 @@ export const TONE_STYLES: Record<Tone, Record<Emphasis, string>> = {
     outline: 'bg-transparent text-fg-muted border-line-subtle',
   },
   accent: {
-    solid: 'bg-action-accent text-fg-on-solid border-transparent',
+    solid: 'bg-status-accent-solid text-status-accent-on-solid border-transparent',
     subtle: 'bg-status-accent-bg text-status-accent-fg border-status-accent-border',
     outline: 'bg-transparent text-status-accent-fg border-status-accent-border',
   },

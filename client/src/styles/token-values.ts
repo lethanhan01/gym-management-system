@@ -102,6 +102,7 @@ export const SEMANTIC_TOKEN_COLORS = {
   // Actions & Brand
   actionPrimary: 'var(--color-action-primary)',
   actionPrimaryHover: 'var(--color-action-primary-hover)',
+  actionPrimaryActive: 'var(--color-action-primary-active)',
   actionPrimaryFg: 'var(--color-action-primary-fg)',
   actionPrimaryFgStrong: 'var(--color-action-primary-fg-strong)',
   actionPrimarySoft: 'var(--color-action-primary-soft)',
@@ -111,6 +112,8 @@ export const SEMANTIC_TOKEN_COLORS = {
   accent: 'var(--color-accent)',
   accentSoft: 'var(--color-accent-soft)',
   focusRing: 'var(--color-focus-ring)',
+  buttonSweep: 'var(--color-button-sweep)',
+  buttonSweepOnSolid: 'var(--color-button-sweep-on-solid)',
 
   // Status: Success
   statusSuccessSolid: 'var(--color-status-success-solid)',
