@@ -42,12 +42,12 @@ export function PaymentPackageCard({
           {t('subscription.payment.popularBadge')}
         </Badge>
       )}
-      <Heading as="h3" size="sm" className="font-heading text-[22px] text-fg-primary mb-2">
+      <Heading as="h3" size="md" className="text-fg-primary mb-2">
         {pkg.name}
       </Heading>
-      <Text className="font-heading text-[34px] text-action-primary mb-1">
+      <Text className="font-heading font-bold text-3xl text-action-primary mb-1">
         {formatVnd(pkg.price)}
-        <Text as="span" size="sm" tone="muted" className="font-sans font-normal">
+        <Text as="span" size="sm" tone="muted" className="font-body font-normal">
           {' '}
           {t('subscription.payment.perPackage')}
         </Text>

@@ -53,7 +53,7 @@ export default function RegisterSuccessPage() {
         {/* Logo */}
         <HStack justify="center" gap={2} className="mb-7 gap-2.5">
           <Image src={roGymLogo} alt="ROGYM" fit="contain" containerClassName="w-11 h-11" />
-          <Text as="span" size="xl" weight="bold" className="text-3xl font-brand tracking-widest text-fg-primary drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">
+          <Text as="span" className="text-3xl font-display tracking-widest text-fg-primary drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">
             ROGYM
           </Text>
         </HStack>
@@ -70,7 +70,7 @@ export default function RegisterSuccessPage() {
             <Text as="p" size="xs" weight="bold" tone="accent" className="mb-2 uppercase tracking-[0.28em] font-body">
               {t("registerSuccess.eyebrow")}
             </Text>
-            <Heading as="h1" size="lg" className="font-heading text-2xl font-bold text-fg-primary leading-tight mb-2">
+            <Heading as="h1" size="lg" className="text-fg-primary leading-tight mb-2">
               {t("registerSuccess.title")}
             </Heading>
             <Text size="sm" tone="muted" className="font-body leading-relaxed">

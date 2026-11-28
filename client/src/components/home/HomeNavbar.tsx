@@ -46,7 +46,7 @@ export default function HomeNavbar() {
       >
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <Image src={roGymLogo} alt="ROGYM" fit="contain" className="w-11 h-11" containerClassName="w-11 h-11 shrink-0" />
-          <Text className="font-['Anton'] text-2xl tracking-wider text-fg-primary">ROGYM</Text>
+          <Text className="font-display text-2xl tracking-wider text-fg-primary">ROGYM</Text>
         </Link>
 
         <ul className="hidden md:flex items-center gap-8">

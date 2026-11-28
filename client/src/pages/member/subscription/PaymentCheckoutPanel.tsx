@@ -39,7 +39,7 @@ export function PaymentCheckoutPanel({
     <Box as="aside" className={`mt-8 transition-all ${showPanel ? 'block' : 'hidden'}`}>
       <Card variant="compact" className="rounded-3xl p-7">
         <HStack justify="between" className="mb-5">
-          <Heading as="h2" size="sm" className="font-heading text-xl text-fg-primary">
+          <Heading as="h2" size="md" className="text-fg-primary">
             {t('subscription.payment.panelTitle')}
           </Heading>
           <Button
@@ -74,7 +74,7 @@ export function PaymentCheckoutPanel({
               )}
             </HStack>
           </Box>
-          <Text className="font-heading text-[22px] text-action-primary">
+          <Text className="font-heading font-bold text-xl text-action-primary">
             {formatVnd(selected.price)}
           </Text>
         </HStack>

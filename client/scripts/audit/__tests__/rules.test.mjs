@@ -19,9 +19,9 @@ const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../../..')
 
 describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () => {
-  it('registers all 64 rules without duplicate IDs and adheres to domain boundaries', () => {
+  it('registers all 65 rules without duplicate IDs and adheres to domain boundaries', () => {
     const ruleKeys = Object.keys(ALL_RULES)
-    expect(ruleKeys.length).toBe(64)
+    expect(ruleKeys.length).toBe(65)
 
     // Check uniqueness of rule IDs
     const uniqueIds = new Set(ruleKeys)
@@ -704,6 +704,28 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         })
         it('EXEMPT: ignored when exempt', () => {
           expect(rule.checkLine('className="p-8"', 0, [], isExempt, 'src/pages/Home.tsx')).toBe(false)
+        })
+      })
+
+      describe('NO_RAW_FONT_UTILITIES', () => {
+        const rule = ALL_RULES.NO_RAW_FONT_UTILITIES
+        it('PASS: semantic font utilities and numeric arbitrary font weight', () => {
+          expect(rule.checkLine('className="font-heading font-bold"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+          expect(rule.checkLine('className="font-body font-display font-mono"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+          expect(rule.checkLine('className="font-[700]"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(false)
+        })
+        it('FAIL: raw, legacy, or arbitrary font-family utilities (including responsive prefixes)', () => {
+          expect(rule.checkLine('className="font-anton text-2xl"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine('className="font-vietnam"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine('className="font-brand text-3xl"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine('className="font-sans font-normal"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine('className="font-serif"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine(`className="font-['Anton'] text-2xl"`, 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine('className="sm:font-anton"', 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+          expect(rule.checkLine(`className="md:font-['Be_Vietnam_Pro']"`, 0, [], noExempt, 'src/pages/Home.tsx')).toBe(true)
+        })
+        it('EXEMPT: ignored when exempt', () => {
+          expect(rule.checkLine('className="font-anton"', 0, [], isExempt, 'src/pages/Home.tsx')).toBe(false)
         })
       })
 

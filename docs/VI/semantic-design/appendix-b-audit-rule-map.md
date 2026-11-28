@@ -58,6 +58,7 @@ Cơ chế **Ánh Xạ Song Song (Canonical 106-Matrix + Legacy SEM-* Alias)** th
 | `NO_DARK_VARIANT_COLOR` | `SEM-TOKEN-009` | `SEM-TOKEN-009` | Cấm gắn tiện ích màu thủ công đi kèm biến thể `dark:` (vd: `dark:text-white`), bắt buộc để theme tự chuyển đổi qua CSS variables. | `WARNING` | `ERROR` | [`client/docs/08-semantic-design-system.md`](../../client/docs/08-semantic-design-system.md) |
 | `NO_MAGIC_Z_INDEX` | `SEM-TOKEN-010` | `SEM-TOKEN-010` | Cấm sử dụng z-index tùy tiện (`z-[9999]`, `z-[100]`); bắt buộc tuân thủ thang 5 tầng z-index chuẩn của hệ thống. | `WARNING` | `ERROR` | [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) |
 | `NO_MAGIC_DIMENSIONS` | `SEM-TOKEN-011` | `SEM-TOKEN-011` | Cấm các class kích thước arbitrary pixel (`w-[320px]`, `p-[15px]`, `h-[45px]`); bắt buộc tuân theo thang đo bội số 4px của Tailwind (Quyết định D16). | `WARNING` | `ERROR` | [`client/docs/06-styling-and-design-tokens.md`](../../client/docs/06-styling-and-design-tokens.md) |
+| `NO_RAW_FONT_UTILITIES` | `SEM-TOKEN-015` | `SEM-TOKEN-015` | Cấm dùng raw/legacy/arbitrary font utilities (`font-anton`, `font-vietnam`, `font-brand`, `font-sans`, `font-serif`, `font-[...]`) trong JSX/TSX; bắt buộc dùng semantic font tokens (`font-body`, `font-heading`, `font-display`, `font-mono`). | `ERROR` | `ERROR` | [`client/docs/08-semantic-design-system.md`](../../client/docs/08-semantic-design-system.md) |
 
 ---
 

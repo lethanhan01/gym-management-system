@@ -40,9 +40,6 @@ export const textVariants = cva('', {
     },
   },
   defaultVariants: {
-    variant: 'body',
-    weight: 'normal',
-    tone: 'default',
     truncate: false,
   },
 })

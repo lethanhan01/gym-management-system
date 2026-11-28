@@ -45,7 +45,7 @@ Invoke matching skills by name when relevant:
 
 | Need | Reference |
 | :--- | :--- |
-| Fast recipes & 139 Rule IDs | [`docs/QUICK_REFERENCE.md`](./docs/QUICK_REFERENCE.md) |
+| Fast recipes & 140 Rule IDs | [`docs/QUICK_REFERENCE.md`](./docs/QUICK_REFERENCE.md) |
 | Feature specs (Auth/LIFF, Booking, Subscription) | [`docs/features/README.md`](./docs/features/README.md) |
 | Master 19 rules & PR DoD | [`FRONTEND_CONVENTIONS.md`](./FRONTEND_CONVENTIONS.md) |
 | 17 deep topics & `src/*/README.md` catalog | [`docs/README.md`](./docs/README.md) |

@@ -135,9 +135,9 @@
   --color-rogym-text-on-light: var(--rogym-text-on-light);
 
   /* 13. Phông chữ chuẩn RoGym */
-  --font-vietnam: "Be Vietnam Pro", sans-serif;
-  --font-anton: Anton, sans-serif;
   --font-body: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 
   /* 14. Thang đo Z-Index 5 tầng chuẩn RoGym (SEM-TOKEN-010) */

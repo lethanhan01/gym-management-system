@@ -1,5 +1,5 @@
 /**
- * @fileoverview Domain: css-tokens (SEM-TOKEN-001..003, 010, 011)
+ * @fileoverview Domain: css-tokens (SEM-TOKEN-001..015)
  */
 
 import { isTestFile } from '../lib/files.mjs'
@@ -295,6 +295,21 @@ export const rules = {
       return /(?<![a-z0-9:-])p-(?:8|10|12|14|16|20)\b/.test(line)
     },
     message: 'Đặt padding quá lớn (p-8/p-10/p-12/p-16) thiếu tiền tố responsive gây tràn màn hình trên mobile',
+  },
+
+  NO_RAW_FONT_UTILITIES: {
+    id: 'NO_RAW_FONT_UTILITIES',
+    domain: 'css-tokens',
+    canonicalId: 'SEM-TOKEN-015',
+    docRef: 'SEM-TOKEN-015',
+    severity: 'ERROR',
+    description: 'Cấm dùng raw/legacy/arbitrary font utilities (font-anton, font-vietnam, font-brand, font-sans, font-serif, font-[...]) trong JSX/TSX; bắt buộc dùng semantic font tokens (font-body, font-heading, font-display, font-mono).',
+    filter: (rel) => rel.endsWith('.tsx') && !isTestFile(rel),
+    checkLine: (line, idx, lines, isExempt) => {
+      if (isExempt('NO_RAW_FONT_UTILITIES')) return false
+      return /(?:^|[\s"'`:])font-(?:anton|vietnam|brand|sans|serif|\[(?!\d+\])[^\]]+\])(?=[\s"'`]|$)/.test(line)
+    },
+    message: 'Dùng raw/arbitrary font utility (font-anton, font-vietnam, font-brand, font-sans, font-serif, font-[...]). Bắt buộc dùng semantic token font-body, font-heading, font-display hoặc font-mono.',
   },
 }
 

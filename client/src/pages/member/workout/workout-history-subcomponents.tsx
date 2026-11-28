@@ -134,7 +134,7 @@ export function WorkoutHistoryCard({
             <Dumbbell size={18} />
           </Box>
           <Box>
-            <Text as="p" weight="semibold">
+            <Text as="p" size="md" weight="semibold">
               {log.planDay?.name ?? t('workout.history.defaultSessionName')}
             </Text>
             <Text as="p" size="xs" tone="muted">

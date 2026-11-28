@@ -46,7 +46,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
       <Flex align="baseline" gap={2} className="mb-8">
         <Text
           className={cn(
-            'font-display text-[52px] leading-none',
+            'font-heading font-black text-5xl leading-none tracking-tight',
             hot ? 'text-action-primary-fg-strong' : 'text-fg-primary'
           )}
         >

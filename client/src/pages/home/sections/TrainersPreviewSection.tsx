@@ -40,7 +40,7 @@ export const CoachCard = memo(function CoachCard({ img, name, role, bio, width, 
           />
         </Box>
         <figcaption className="text-center mt-5">
-          <h3 className="uppercase font-heading text-2xl text-fg-on-inverse leading-tight tracking-wide">{name}</h3>
+          <h3 className="uppercase font-heading font-bold text-2xl text-fg-on-inverse leading-tight tracking-wide">{name}</h3>
           <p className="font-semibold uppercase tracking-wider mt-1 font-body text-xs text-action-primary">{role}</p>
           <p className="mt-1.5 font-body text-xs text-fg-on-inverse-muted leading-normal">{bio}</p>
         </figcaption>

@@ -69,7 +69,7 @@ export const FooterSection = memo(function FooterSection() {
               >
                 <Dumbbell size={16} className="text-action-primary-fg-strong" strokeWidth={2.2} />
               </Flex>
-              <Text className="font-heading text-lg text-fg-primary tracking-[0.12em]">ROGYM</Text>
+              <Text className="font-display text-lg text-fg-primary tracking-[0.12em]">ROGYM</Text>
             </Flex>
             <p className="mb-6 font-body text-xs text-fg-muted leading-[1.75]">
               {t('footer.tagline')}

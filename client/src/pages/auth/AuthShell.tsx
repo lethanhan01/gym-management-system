@@ -59,7 +59,7 @@ export function AuthShell({
       >
         <Flex as="header" align="center" justify="center" className="gap-3.5 mb-8">
           <Image src={roGymLogo} alt="ROGYM" fit="contain" className="w-16 h-16 drop-shadow-lg" containerClassName="w-16 h-16 shrink-0" />
-          <Text className="font-heading text-3xl font-black text-fg-primary tracking-[0.15em] drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</Text>
+          <Text className="font-display text-3xl text-fg-primary tracking-[0.15em] drop-shadow-[0_2px_16px_var(--color-action-primary-soft-border)]">ROGYM</Text>
         </Flex>
 
         {/* Responsive padding trên mobile và sm+ để tránh form bị chật trên màn hình nhỏ */}

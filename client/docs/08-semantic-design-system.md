@@ -260,7 +260,7 @@ Mọi token ngữ nghĩa tuân theo định dạng chuẩn:
 
 ### 3.3. Bảng Ma Trận Tóm Tắt Quy Chuẩn S2 (`SEM-TOKEN-001..011`)
 
-<a id="sem-token-001"></a><a id="sem-token-002"></a><a id="sem-token-003"></a><a id="sem-token-004"></a><a id="sem-token-005"></a><a id="sem-token-006"></a><a id="sem-token-007"></a><a id="sem-token-008"></a><a id="sem-token-009"></a><a id="sem-token-010"></a><a id="sem-token-011"></a>
+<a id="sem-token-001"></a><a id="sem-token-002"></a><a id="sem-token-003"></a><a id="sem-token-004"></a><a id="sem-token-005"></a><a id="sem-token-006"></a><a id="sem-token-007"></a><a id="sem-token-008"></a><a id="sem-token-009"></a><a id="sem-token-010"></a><a id="sem-token-011"></a><a id="sem-token-015"></a>
 
 | Mã Quy Chuẩn | Tên Tiêu Chuẩn Kỹ Thuật | Mức Độ Kiểm Toán CI | Tóm Tắt Yêu Cầu Kỹ Thuật | Link Chi Tiết Sang `src/styles/README.md` |
 | :--- | :--- | :--- | :--- | :--- |
@@ -275,6 +275,7 @@ Mọi token ngữ nghĩa tuân theo định dạng chuẩn:
 | `SEM-TOKEN-009` | Cấm Dùng Biến Thể `dark:` Thủ Công Cho Màu | `WARNING` (`NO_DARK_VARIANT_COLOR`) | Cấm gắn tiền tố `dark:` để đảo màu thủ công trong TSX (vd: `text-black dark:text-white`). | [src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch](../src/styles/README.md#ba-nguyên-tắc-cốt-lõi-bất-di-bất-dịch) |
 | `SEM-TOKEN-010` | Thang Z-Index 5 Tầng Chuẩn | `WARNING` (`NO_MAGIC_Z_INDEX`) | Sử dụng đúng thang: `z-0` (Base), `z-10` (Sticky), `z-20` (Dropdown), `z-50` (Modal), `z-100` (Toast). | [src/styles/README.md#41-thang-z-index-chuẩn-5-tầng-sem-token-010](../src/styles/README.md#41-thang-z-index-chuẩn-5-tầng-sem-token-010) |
 | `SEM-TOKEN-011` | Thang Spacing Bội Số 4px | `WARNING` (`NO_MAGIC_DIMENSIONS`) | Cấm pixel dimensions tuỳ tiện (`w-[320px]`). Dùng thang chuẩn của Tailwind (`p-1`, `gap-4`). | [src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động](../src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động) |
+| `SEM-TOKEN-015` | Cấm Raw/Arbitrary Font Utilities | `ERROR` (`NO_RAW_FONT_UTILITIES`) | Cấm `font-anton`, `font-vietnam`, `font-brand`, `font-sans`, `font-serif`, `font-[...]` trong JSX/TSX; bắt buộc dùng semantic font tokens (`font-body`, `font-heading`, `font-display`, `font-mono`). | [src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động](../src/styles/README.md#4-non-color-tokens-kích-thước-bo-góc-z-index-bóng-đổ-chuyển-động) |
 
 ---
 
@@ -726,6 +727,7 @@ Mọi quy chuẩn trong tài liệu đều trải qua 4 giai đoạn tiến hóa
 | `SEM-TOKEN-009` | Cấm `dark:` thủ công | S2 | `NO_DARK_VARIANT_COLOR` | Planned | Phase 2 |
 | `SEM-TOKEN-010` | Thang Z-index 5 tầng | S2 | `NO_MAGIC_Z_INDEX` | Audited | Phase 2 |
 | `SEM-TOKEN-011` | Thang spacing bội số 4px | S2 | `NO_MAGIC_DIMENSIONS` | Audited | Phase 2 |
+| `SEM-TOKEN-015` | Cấm raw/arbitrary font utilities | S2 | `NO_RAW_FONT_UTILITIES` | **Enforced** | Phase 8 |
 | <a id="sem-props-001"></a>`SEM-PROPS-001` | Enum chung từ variants.ts | S3 | Type check & tests | **Enforced** | Phase 6 |
 | <a id="sem-props-002"></a>`SEM-PROPS-002` | Cấm props color/bgColor | S3 | `PROPS_NO_COLOR_PROP` | **Enforced** | Phase 6 |
 | <a id="sem-props-003"></a>`SEM-PROPS-003` | Chuẩn hóa enum `tone` | S3 | `PROPS_TONE_ENUM` | **Enforced** | Phase 6 |

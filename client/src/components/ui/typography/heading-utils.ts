@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes, ReactNode } from 'react'
 import type { Tone } from '@/lib/variants'
 
-export const headingVariants = cva('font-bold tracking-tight', {
+export const headingVariants = cva('font-heading font-bold tracking-tight', {
   variants: {
     size: {
       xs: 'text-base font-semibold',

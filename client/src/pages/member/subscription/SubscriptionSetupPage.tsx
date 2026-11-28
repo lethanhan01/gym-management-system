@@ -132,7 +132,7 @@ export default function SubscriptionSetupPage() {
   return (
     <Page>
       <header className="text-center">
-        <h1 className="font-anton text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-fg-primary">
+        <h1 className="font-heading font-extrabold text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-fg-primary">
           {t('subscription.setup.mainTitle')}
         </h1>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-fg-muted">

@@ -52,7 +52,7 @@ export function PackageHistorySubList({
             <Card as="article" key={sub.subscriptionId} variant="compact" padding="sm">
               <HStack align="start" justify="between">
                 <VStack gap={1}>
-                  <CardTitle size="sm" as="p" className="mb-0.5 font-heading">
+                  <CardTitle size="sm" as="p" className="mb-0.5">
                     {sub.packageName ?? t('subscription.history.packageFallback')}
                   </CardTitle>
                   <Text size="sm" tone="muted">

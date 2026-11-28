@@ -23,9 +23,11 @@ describe('Heading component', () => {
     expect(screen.getByRole('heading', { level: 6 })).toBeInTheDocument()
   })
 
-  it('applies default size mapped to level', () => {
+  it('applies default size mapped to level and font-heading base class', () => {
     render(<Heading level={1} data-testid="h1">Big Title</Heading>)
-    expect(screen.getByTestId('h1').className).toContain('text-4xl')
+    const el = screen.getByTestId('h1')
+    expect(el.className).toContain('text-4xl')
+    expect(el.className).toContain('font-heading')
   })
 
   it('allows overriding size and applying tone', () => {

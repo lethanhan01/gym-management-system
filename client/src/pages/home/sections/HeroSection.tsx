@@ -58,7 +58,7 @@ export const HeroSection = memo(function HeroSection() {
           <dl className="mt-14 flex gap-10 flex-wrap">
             {HERO_STATS_NUMBERS.map((n, i) => (
               <Box key={n}>
-                <dd className="font-heading text-4xl text-action-accent leading-[1.1] tracking-[0.02em]">{n}</dd>
+                <dd className="font-heading font-extrabold text-4xl text-action-accent leading-[1.1] tracking-[0.02em]">{n}</dd>
                 <dt className="font-body text-xs text-fg-muted tracking-[0.12em] mt-1 uppercase">{heroStatLabels[i]}</dt>
               </Box>
             ))}

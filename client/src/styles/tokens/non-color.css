@@ -6,9 +6,11 @@
        ========================================================================== */
 
     /* Typography & Fonts */
-    --font-body: 'Be Vietnam Pro', sans-serif;
+    --font-body: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
+    --font-heading: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
+    --font-sans: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
     --font-display: 'Anton', sans-serif;
-    --rogym-font-body: 'Be Vietnam Pro', sans-serif;
+    --rogym-font-body: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
     --rogym-font-display: 'Anton', sans-serif;
 
     /* Motion & Transitions */
@@ -74,12 +76,6 @@
     --rogym-section-padding: 128px; /* @deprecated -> py-16 sm:py-24 lg:py-32 */
     --bottom-nav-height: 64px;
     --bottom-nav-center-action-clearance: 44px;
-  }
-
-  .theme,
-  .dark {
-    --font-heading: var(--rogym-font-body);
-    --font-sans: var(--rogym-font-body);
   }
 }
 

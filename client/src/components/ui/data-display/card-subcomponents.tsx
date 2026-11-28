@@ -105,7 +105,7 @@ export function CardTitle({
   return (
     <Comp
       className={cn(
-        'tracking-tight text-fg-primary',
+        'font-heading tracking-tight text-fg-primary',
         TITLE_SIZES[size],
         truncate && 'truncate',
         lineClamp === 1 && 'line-clamp-1',

@@ -306,12 +306,12 @@ describe('Card Component (Unit)', () => {
 
 ## 4. Bảng Tổng Hợp 11 Nhóm Tiền Tố Quy Chuẩn Doanh Nghiệp
 
-Toàn bộ **139 Core Rule IDs** (được đối soát 2 chiều tự động qua `npm run verify:docs`) phân loại theo 11 miền tiền tố quy chuẩn:
+Toàn bộ **140 Core Rule IDs** (được đối soát 2 chiều tự động qua `npm run verify:docs`) phân loại theo 11 miền tiền tố quy chuẩn:
 
 | Tiền Tố | Lĩnh Vực Chuyên Môn | Số Lượng Quy Tắc | Mức Độ Nghiêm Ngặt | Tài Liệu SSOT Chuyên Trách |
 | :---: | :--- | :---: | :---: | :--- |
 | **`STD-*`** | Coding Standards, TypeScript Strict, React 19 & JS Performance | 18 Quy tắc | 🔴 ERROR / 🟡 WARN | [`03-coding-standards.md`](./03-coding-standards.md) |
-| **`SEM-*`** | Semantic Design System, Tokens, CVA & Governance | 25 Quy tắc | 🔴 ERROR / 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
+| **`SEM-*`** | Semantic Design System, Tokens, CVA & Governance | 26 Quy tắc | 🔴 ERROR / 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | **`A11Y-*`**| W3C Accessibility WCAG 2.2 Level AA & Focus Ring | 12 Quy tắc | 🔴 ERROR / 🟡 WARN | [`09-accessibility.md`](./09-accessibility.md) |
 | **`SEC-*`** | Frontend Security, OWASP, PII Masking & CSP | 11 Quy tắc | 🔴 ERROR | [`10-frontend-security-and-auth.md`](./10-frontend-security-and-auth.md) |
 | **`PERF-*`**| Core Web Vitals, Virtualization, Bundle Budget & Content-Visibility | 13 Quy tắc | 🔴 ERROR / 🟡 WARN | [`11-performance-and-web-vitals.md`](./11-performance-and-web-vitals.md) |
@@ -326,7 +326,8 @@ Toàn bộ **139 Core Rule IDs** (được đối soát 2 chiều tự động q
 
 <a id="5-phụ-lục-tra-cứu-toàn-diện-102-mã-quy-chuẩn-102-rule-id-matrix"></a>
 <a id="5-phụ-lục-tra-cứu-toàn-diện-106-mã-quy-chuẩn-106-rule-id-matrix"></a>
-## 5. Phụ Lục Tra Cứu Toàn Diện 139 Mã Quy Chuẩn (139 Core Rule ID Matrix)
+<a id="5-phụ-lục-tra-cứu-toàn-diện-139-mã-quy-chuẩn-139-core-rule-id-matrix"></a>
+## 5. Phụ Lục Tra Cứu Toàn Diện 140 Mã Quy Chuẩn (140 Core Rule ID Matrix)
 
 Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật để đối soát nhanh:
 
@@ -369,6 +370,7 @@ Dưới đây là danh mục chi tiết toàn bộ các quy chuẩn kỹ thuật
 | [`SEM-TOKEN-009`](./08-semantic-design-system.md#sem-token-009) | Cấm tiền tố `dark:` thủ công trong JSX | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-TOKEN-010`](./08-semantic-design-system.md#sem-token-010) | Thang Z-index 5 tầng chuẩn doanh nghiệp (`z-0` đến `z-100`) | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-TOKEN-011`](./08-semantic-design-system.md#sem-token-011) | Thang kích thước và khoảng cách tuân thủ bội số 4px | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
+| [`SEM-TOKEN-015`](./08-semantic-design-system.md#sem-token-015) | Cấm raw/arbitrary font utilities (`font-anton`, `font-vietnam`, `font-brand`, `font-sans`, `font-[...]`) | 🔴 ERROR | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-PROPS-001`](./08-semantic-design-system.md#sem-props-001) | CVA Multi-Axis: Chuẩn hóa trục `tone` | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-PROPS-002`](./08-semantic-design-system.md#sem-props-002) | Cấm prop `color` và `bgColor` trực tiếp | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |
 | [`SEM-PROPS-003`](./08-semantic-design-system.md#sem-props-003) | Chuẩn hóa enum `tone` từ `variants.ts` | 🟡 WARN | [`08-semantic-design-system.md`](./08-semantic-design-system.md) |

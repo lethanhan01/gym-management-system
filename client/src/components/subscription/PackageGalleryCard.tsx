@@ -37,7 +37,7 @@ function PackageCardBody({
         <Text as="span" className="min-w-0">
           <Text
             as="span"
-            className="block overflow-hidden text-fg-primary font-display text-[15px] text-ellipsis whitespace-nowrap"
+            className="block overflow-hidden text-fg-primary font-heading font-bold text-sm text-ellipsis whitespace-nowrap"
           >
             {item.name}
           </Text>
@@ -46,7 +46,7 @@ function PackageCardBody({
             {t('packagePicker.days', { count: item.durationDays })}
           </Text>
         </Text>
-        <Text as="span" className="shrink-0 text-action-accent font-display text-[15px]">
+        <Text as="span" className="shrink-0 text-action-accent font-heading font-bold text-sm">
           {formatVnd(item.price)}
         </Text>
       </Text>

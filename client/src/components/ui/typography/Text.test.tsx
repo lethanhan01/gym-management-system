@@ -3,11 +3,26 @@ import { render, screen } from '@testing-library/react'
 import { Text } from './Text'
 
 describe('Text component', () => {
-  it('renders a default span with body styling', () => {
+  it('renders a default span inheriting typography from its parent', () => {
     render(<Text>Inline Text</Text>)
     const el = screen.getByText('Inline Text')
     expect(el.tagName).toBe('SPAN')
+    expect(el.className).not.toContain('text-base')
+    expect(el.className).not.toContain('font-normal')
+    expect(el.className).not.toContain('leading-relaxed')
+    expect(el.className).not.toContain('text-fg-primary')
+  })
+
+  it('applies explicit body variant, normal weight, and default tone when provided', () => {
+    render(
+      <Text variant="body" weight="normal" tone="default">
+        Explicit Body
+      </Text>
+    )
+    const el = screen.getByText('Explicit Body')
     expect(el.className).toContain('text-base')
+    expect(el.className).toContain('leading-relaxed')
+    expect(el.className).toContain('font-normal')
     expect(el.className).toContain('text-fg-primary')
   })
 

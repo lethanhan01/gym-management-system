@@ -43,7 +43,7 @@ export function PackagePickerDetails({
               <Text as="span" size="xs" tone="muted" className="flex items-center gap-1">
                 <Calendar size={10} aria-hidden="true" /> {t('packagePicker.days', { count: selectedPackage.durationDays })}
               </Text>
-              <Text as="span" size="md" className="text-action-primary font-display">
+              <Text as="span" size="md" weight="bold" className="text-action-primary font-heading">
                 {formatVnd(selectedPackage.price)}
               </Text>
             </Flex>

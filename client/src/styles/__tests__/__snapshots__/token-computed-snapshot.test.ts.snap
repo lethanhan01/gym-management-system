@@ -2,11 +2,6 @@
 
 exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css and components/*.css and generates reproducible computed token snapshot 1`] = `
 {
-  ".theme,
-  .dark": {
-    "--font-heading": "'Be Vietnam Pro', sans-serif",
-    "--font-sans": "'Be Vietnam Pro', sans-serif",
-  },
   ":root": {
     "--accent": "#42e09e",
     "--accent-foreground": "#080e0b",
@@ -52,7 +47,7 @@ exports[`Phase 0 Oracle: CSS Token Computed Snapshot (P0-02) > parses tokens.css
     "--rogym-duration-link": "280ms",
     "--rogym-ease-standard": "cubic-bezier(0.4, 0, 0.2, 1)",
     "--rogym-error": "#ff6b6b",
-    "--rogym-font-body": "'Be Vietnam Pro', sans-serif",
+    "--rogym-font-body": "'Be Vietnam Pro', 'Noto Sans JP', sans-serif",
     "--rogym-font-display": "'Anton', sans-serif",
     "--rogym-gradient-photo-overlay": "linear-gradient(
         95deg,

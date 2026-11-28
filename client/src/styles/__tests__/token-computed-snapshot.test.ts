@@ -37,6 +37,8 @@ describe('Phase 0 Oracle: CSS Token Computed Snapshot (P0-02)', () => {
           !prop.startsWith('--z-') &&
           !prop.startsWith('--radius-') &&
           prop !== '--font-body' &&
+          prop !== '--font-heading' &&
+          prop !== '--font-sans' &&
           prop !== '--font-display' &&
           prop !== '--ease-standard' &&
           !prop.startsWith('--duration-') &&

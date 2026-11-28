@@ -39,7 +39,7 @@ export const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, 
             {tag}
           </Badge>
         </Box>
-        <h3 className="uppercase mb-3 font-heading text-3xl sm:text-4xl text-fg-primary leading-tight tracking-wider">{title}</h3>
+        <h3 className="uppercase mb-3 font-heading font-bold text-3xl sm:text-4xl text-fg-primary leading-tight tracking-wider">{title}</h3>
         <p className="font-body text-sm text-fg-secondary leading-relaxed">{desc}</p>
         <ButtonLink
           to="/programs"

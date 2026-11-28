@@ -86,7 +86,7 @@ export default function RegisterPage() {
     <AuthShell maxWidth={480}>
       <Form onSubmit={handleSubmit} noValidate aria-label={t('register.title', 'Đăng ký tài khoản hội viên')} className="flex flex-col gap-4">
         <Box className="text-center mb-1">
-          <Heading as="h1" size="lg" className="font-heading text-xl md:text-2xl leading-tight mb-1.5">
+          <Heading as="h1" size="lg" className="text-xl md:text-2xl leading-tight mb-1.5">
             {t('register.title')}
           </Heading>
           <Text size="sm" tone="muted" className="leading-relaxed">

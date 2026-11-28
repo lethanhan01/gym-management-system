@@ -121,7 +121,9 @@ describe('Card UI Primitive Component', () => {
     )
 
     expect(screen.getByText('VIP')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: 'Card Main Title' })).toBeInTheDocument()
+    const title = screen.getByRole('heading', { level: 2, name: 'Card Main Title' })
+    expect(title).toBeInTheDocument()
+    expect(title.className).toContain('font-heading')
     expect(screen.getByText('Description for the card')).toBeInTheDocument()
     expect(screen.getByText('Body content')).toBeInTheDocument()
     expect(screen.getByText('Footer Left')).toBeInTheDocument()

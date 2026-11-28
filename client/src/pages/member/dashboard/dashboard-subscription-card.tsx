@@ -71,7 +71,7 @@ export const SubscriptionCard = memo(function SubscriptionCard({
   return (
     <Card as="article" variant="compact" padding="md" className="flex flex-col gap-4">
       <HStack align="center" wrap="wrap" gap={3}>
-        <Text className="font-heading text-xl text-fg-primary tracking-wider">
+        <Text className="font-heading font-bold text-xl text-fg-primary tracking-wider">
           {packageName || subscription.packageName || t('dashboard.subscription.sectionTitle')}
         </Text>
         <StatusBadge

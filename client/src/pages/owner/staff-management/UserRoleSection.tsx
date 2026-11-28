@@ -49,7 +49,7 @@ export function UserRoleSection({
           justify="center"
           className="mb-4 h-14 w-14 rounded-full border border-brand-secondary/30 bg-brand-secondary/10"
         >
-          <Text className="font-display text-2xl text-brand-secondary">{initials}</Text>
+          <Text className="font-heading font-bold text-2xl text-brand-secondary">{initials}</Text>
         </Flex>
         <h3 className="text-lg font-bold text-content-primary">{staff.fullName}</h3>
         <p className="text-sm text-content-secondary">{staff.email}</p>

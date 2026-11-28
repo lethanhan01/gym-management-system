@@ -52,7 +52,7 @@ export default function VerifyEmailPage() {
             <Mail size={24} className="text-action-accent" strokeWidth={1.5} />
           </Flex>
           <Box>
-            <Heading as="h1" size="lg" className="font-heading text-xl md:text-2xl leading-tight mb-1.5">
+            <Heading as="h1" size="lg" className="text-xl md:text-2xl leading-tight mb-1.5">
               {t("verifyEmail.title")}
             </Heading>
             <Text size="sm" tone="muted" className="leading-relaxed">
