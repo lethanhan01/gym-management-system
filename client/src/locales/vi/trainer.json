@@ -688,6 +688,18 @@
       "pre_workout": "Trước tập",
       "post_workout": "Sau tập"
     },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "piece": "quả",
+      "scoop": "muỗng",
+      "slice": "lát",
+      "bowl": "bát",
+      "portion": "miếng",
+      "box": "hộp",
+      "item": "cái",
+      "cup": "ly"
+    },
     "days": {
       "short": { "1": "T2", "2": "T3", "3": "T4", "4": "T5", "5": "T6", "6": "T7", "7": "CN" },
       "full": { "1": "Thứ 2", "2": "Thứ 3", "3": "Thứ 4", "4": "Thứ 5", "5": "Thứ 6", "6": "Thứ 7", "7": "Chủ nhật" }
@@ -717,8 +729,12 @@
       "mealsTitle": "Thực đơn bữa ăn",
       "actualVsTarget": "Tổng thực tế",
       "weekdayTabs": "Chọn ngày trong tuần",
+      "allDays": "Tất cả 7 ngày",
+      "dayEyebrow": "Ngày {{n}} / 7",
+      "dailyMenuTitle": "Thực đơn áp dụng hằng ngày",
       "noMealsTitle": "Chưa có bữa ăn nào",
-      "noMealsDesc": "Thêm ít nhất 1 bữa ăn để hoàn thiện và kích hoạt giáo án dinh dưỡng."
+      "noMealsDesc": "Thêm ít nhất 1 bữa ăn để hoàn thiện và kích hoạt giáo án dinh dưỡng.",
+      "noMealsForDay": "Chưa có bữa ăn nào cho ngày này."
     },
     "studentTab": {
       "consultInChat": "Tư vấn qua tin nhắn",
@@ -740,6 +756,15 @@
     "mealModal": {
       "addTitle": "Thêm bữa ăn mới",
       "editTitle": "Chỉnh sửa bữa ăn"
+    },
+    "copyDayModal": {
+      "title": "Sao chép thực đơn {{day}}",
+      "description": "Chọn các ngày đích muốn áp dụng cùng thực đơn (gồm toàn bộ bữa ăn và danh sách thực phẩm).",
+      "hasMeals": "Đang có {{count}} bữa (sẽ bị ghi đè)",
+      "emptyDay": "Chưa có bữa ăn nào",
+      "overwriteWarning": "Các ngày sau đã có dữ liệu và sẽ bị ghi đè toàn bộ bữa ăn: {{days}}.",
+      "selectRequired": "Vui lòng chọn ít nhất 1 ngày đích",
+      "submit": "Sao chép thực đơn"
     },
     "deleteModal": {
       "title": "Xóa giáo án dinh dưỡng",
@@ -763,6 +788,16 @@
       "mealType": "Loại bữa",
       "mealName": "Tên món / thực đơn",
       "mealNamePlaceholder": "Ví dụ: Ức gà áp chảo + cơm gạo lứt",
+      "mealNameOptional": "Tên bữa ăn (tùy chọn)",
+      "mealNameOptionalPlaceholder": "Để trống sẽ tự ghép từ tên thực phẩm",
+      "foodItems": "Danh sách thực phẩm & khối lượng",
+      "foodName": "Tên thực phẩm",
+      "foodNamePlaceholder": "Ví dụ: Ức gà phi lê",
+      "quantity": "Khối lượng",
+      "unit": "Đơn vị",
+      "foodRowNameAria": "Tên thực phẩm dòng {{n}}",
+      "foodRowQtyAria": "Khối lượng dòng {{n}}",
+      "foodRowUnitAria": "Đơn vị dòng {{n}}",
       "portion": "Khẩu phần",
       "portionPlaceholder": "Ví dụ: 150g gà + 150g cơm",
       "mealNotesPlaceholder": "Cách chế biến hoặc thời điểm ăn..."
@@ -780,6 +815,14 @@
       "assign": "Gán học viên",
       "activate": "Kích hoạt giáo án",
       "addMeal": "Thêm bữa ăn",
+      "addFirstMeal": "Thêm bữa ăn đầu tiên",
+      "copyDay": "Sao chép sang ngày khác",
+      "addFoodRow": "Thêm dòng",
+      "removeFoodRow": "Xóa dòng thực phẩm",
+      "addFoodItem": "Thêm thực phẩm",
+      "addFoodItemConfirm": "Thêm thực phẩm",
+      "editFoodItem": "Sửa dòng thực phẩm",
+      "deleteFoodItem": "Xóa dòng thực phẩm",
       "edit": "Sửa",
       "delete": "Xóa"
     },
@@ -792,6 +835,10 @@
       "mealAdded": "Đã thêm bữa ăn",
       "mealUpdated": "Đã cập nhật bữa ăn",
       "mealDeleted": "Đã xóa bữa ăn",
+      "foodItemAdded": "Đã thêm dòng thực phẩm",
+      "foodItemUpdated": "Đã cập nhật dòng thực phẩm",
+      "foodItemDeleted": "Đã xóa dòng thực phẩm",
+      "dayCopied": "Đã sao chép thực đơn từ {{day}} sang {{count}} ngày",
       "assigned": "Đã gán giáo án dinh dưỡng cho học viên",
       "assignedWithLine": "Đã gán giáo án dinh dưỡng và gửi đồng bộ Chat + LINE",
       "assignedNoLine": "Đã gán giáo án dinh dưỡng (học viên chưa liên kết LINE)"
@@ -799,6 +846,9 @@
     "errors": {
       "nameRequired": "Vui lòng nhập tên giáo án dinh dưỡng",
       "mealNameRequired": "Vui lòng nhập tên món / bữa ăn",
+      "foodItemsRequired": "Vui lòng nhập ít nhất 1 dòng thực phẩm",
+      "foodRowInvalid": "Nhập tên thực phẩm và khối lượng > 0",
+      "foodRowInvalidAt": "Dòng thực phẩm số {{n}} cần có tên thực phẩm và khối lượng lớn hơn 0",
       "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
       "studentRequired": "Vui lòng chọn học viên",
       "loadFailed": "Không thể tải danh sách giáo án dinh dưỡng",
@@ -810,7 +860,10 @@
       "deleteFailed": "Không thể xóa giáo án",
       "assignFailed": "Không thể gán giáo án dinh dưỡng",
       "mealSaveFailed": "Không thể lưu bữa ăn",
-      "mealDeleteFailed": "Không thể xóa bữa ăn"
+      "mealDeleteFailed": "Không thể xóa bữa ăn",
+      "foodItemSaveFailed": "Không thể lưu dòng thực phẩm",
+      "foodItemDeleteFailed": "Không thể xóa dòng thực phẩm",
+      "copyDayFailed": "Không thể sao chép thực đơn ngày"
     }
   }
 }

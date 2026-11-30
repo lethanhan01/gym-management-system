@@ -38,10 +38,26 @@ model NutritionPlanMeal {
   notes      String?           @db.Text
   deletedAt  DateTime?         @map("deleted_at") @db.Timestamp(6)
 
-  plan       NutritionPlan     @relation(fields: [planId], references: [planId], onDelete: Cascade)
+  plan       NutritionPlan           @relation(fields: [planId], references: [planId], onDelete: Cascade)
+  items      NutritionPlanMealItem[]
 
   @@index([planId, dayOfWeek, orderIndex])
   @@map("nutrition_plan_meals")
+}
+
+model NutritionPlanMealItem {
+  itemId     BigInt            @id @default(autoincrement()) @map("item_id")
+  mealId     BigInt            @map("meal_id")
+  orderIndex Int               @map("order_index")
+  foodName   String            @map("food_name") @db.VarChar(120)
+  quantity   Decimal           @db.Decimal(8, 2)
+  unit       String            @default("g") @db.VarChar(30)
+  deletedAt  DateTime?         @map("deleted_at") @db.Timestamp(6)
+
+  meal       NutritionPlanMeal @relation(fields: [mealId], references: [mealId], onDelete: Cascade)
+
+  @@index([mealId, orderIndex])
+  @@map("nutrition_plan_meal_items")
 }
 
 model MemberNutritionPlan {

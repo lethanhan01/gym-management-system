@@ -25,26 +25,41 @@ import {
 import { NotificationsService } from '../notifications/notifications.service'
 import { PrismaService } from '../prisma/prisma.service'
 import { AssignNutritionPlanDto } from './dto/assign-nutrition-plan.dto'
+import { CopyNutritionDayDto } from './dto/copy-nutrition-day.dto'
 import { CreateNutritionPlanDto } from './dto/create-nutrition-plan.dto'
 import { SendNutritionConsultationDto } from './dto/send-nutrition-consultation.dto'
 import { UpdateNutritionPlanDto } from './dto/update-nutrition-plan.dto'
 import {
   CreateNutritionMealDto,
+  NutritionMealItemInputDto,
   UpdateNutritionMealDto,
+  UpdateNutritionMealItemDto,
 } from './dto/upsert-nutrition-meal.dto'
 import {
   PresentedNutritionAssignment,
   PresentedNutritionMeal,
+  PresentedNutritionMealItem,
   PresentedNutritionPlan,
+  buildMealPortionSummary,
+  deriveMealNameFromItems,
   presentNutritionAssignment,
   presentNutritionMeal,
+  presentNutritionMealItem,
   presentNutritionPlan,
 } from './nutrition-plans.presenter'
+
+const MEAL_ITEMS_INCLUDE = {
+  items: {
+    where: { deletedAt: null },
+    orderBy: [{ orderIndex: 'asc' }, { itemId: 'asc' }],
+  },
+} satisfies Prisma.NutritionPlanMealInclude
 
 const PLAN_DETAIL_INCLUDE = {
   meals: {
     where: { deletedAt: null },
     orderBy: [{ dayOfWeek: 'asc' }, { orderIndex: 'asc' }, { mealId: 'asc' }],
+    include: MEAL_ITEMS_INCLUDE,
   },
   _count: {
     select: {
@@ -314,9 +329,16 @@ export class NutritionPlansService {
         },
       })
 
-      if (source.meals.length > 0) {
-        await tx.nutritionPlanMeal.createMany({
-          data: source.meals.map((meal) => ({
+      for (const meal of source.meals) {
+        const clonedItems = (meal.items ?? []).map((item, idx) => ({
+          orderIndex: item.orderIndex ?? idx + 1,
+          foodName: item.foodName,
+          quantity: item.quantity,
+          unit: item.unit,
+        }))
+
+        await tx.nutritionPlanMeal.create({
+          data: {
             planId: createdPlan.planId,
             dayOfWeek: meal.dayOfWeek,
             mealType: meal.mealType,
@@ -328,7 +350,8 @@ export class NutritionPlansService {
             carbsG: meal.carbsG,
             fatG: meal.fatG,
             notes: meal.notes,
-          })),
+            ...(clonedItems.length > 0 ? { items: { create: clonedItems } } : {}),
+          },
         })
       }
 
@@ -382,6 +405,23 @@ export class NutritionPlansService {
     this.assertPlanDraft(plan.status)
 
     const dayOfWeek = this.validateMealDayOfWeek(plan.scheduleMode, dto.dayOfWeek)
+    const normalizedItems = this.normalizeMealItemsInput(dto.items)
+    const explicitName = dto.name?.trim() ?? ''
+    const resolvedName = explicitName || deriveMealNameFromItems(normalizedItems)
+
+    if (!resolvedName) {
+      throw new BadRequestException({
+        success: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Vui long nhap it nhat 1 dong thuc pham hoac ten bua an',
+      })
+    }
+
+    const resolvedPortion =
+      normalizedItems.length > 0
+        ? buildMealPortionSummary(normalizedItems)
+        : (dto.portion?.trim() || null)
+
     const sameBucketMeals = plan.meals.filter((m) => m.dayOfWeek === dayOfWeek)
     const maxOrder = sameBucketMeals.reduce((max, m) => Math.max(max, m.orderIndex), 0)
 
@@ -391,14 +431,16 @@ export class NutritionPlansService {
         dayOfWeek,
         mealType: dto.mealType,
         orderIndex: dto.orderIndex ?? maxOrder + 1,
-        name: dto.name.trim(),
-        portion: dto.portion?.trim() || null,
+        name: resolvedName,
+        portion: resolvedPortion,
         calories: dto.calories ?? null,
         proteinG: dto.proteinG ?? null,
         carbsG: dto.carbsG ?? null,
         fatG: dto.fatG ?? null,
         notes: dto.notes?.trim() || null,
+        ...(normalizedItems.length > 0 ? { items: { create: normalizedItems } } : {}),
       },
+      include: MEAL_ITEMS_INCLUDE,
     })
 
     return presentNutritionMeal(created)
@@ -412,7 +454,7 @@ export class NutritionPlansService {
   ): Promise<PresentedNutritionMeal> {
     const meal = await this.prisma.nutritionPlanMeal.findFirst({
       where: { mealId, planId, deletedAt: null },
-      include: { plan: true },
+      include: { plan: true, ...MEAL_ITEMS_INCLUDE },
     })
     if (!meal || meal.plan.deletedAt) {
       throw new NotFoundException({
@@ -430,22 +472,80 @@ export class NutritionPlansService {
         ? this.validateMealDayOfWeek(meal.plan.scheduleMode, dto.dayOfWeek)
         : undefined
 
-    const updated = await this.prisma.nutritionPlanMeal.update({
-      where: { mealId },
-      data: {
-        ...(nextDayOfWeek !== undefined ? { dayOfWeek: nextDayOfWeek } : {}),
-        ...(dto.mealType !== undefined ? { mealType: dto.mealType } : {}),
-        ...(dto.orderIndex !== undefined ? { orderIndex: dto.orderIndex } : {}),
-        ...(dto.name !== undefined ? { name: dto.name.trim() } : {}),
-        ...(dto.portion !== undefined
-          ? { portion: dto.portion ? dto.portion.trim() : null }
-          : {}),
-        ...(dto.calories !== undefined ? { calories: dto.calories } : {}),
-        ...(dto.proteinG !== undefined ? { proteinG: dto.proteinG } : {}),
-        ...(dto.carbsG !== undefined ? { carbsG: dto.carbsG } : {}),
-        ...(dto.fatG !== undefined ? { fatG: dto.fatG } : {}),
-        ...(dto.notes !== undefined ? { notes: dto.notes ? dto.notes.trim() : null } : {}),
-      },
+    const hasItemsPayload = dto.items !== undefined
+    const normalizedItems = hasItemsPayload ? this.normalizeMealItemsInput(dto.items) : null
+    if (hasItemsPayload && normalizedItems && normalizedItems.length === 0) {
+      const candidateName = dto.name !== undefined ? dto.name.trim() : meal.name.trim()
+      if (!candidateName) {
+        throw new BadRequestException({
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Bua an can co it nhat 1 dong thuc pham hoac ten bua an',
+        })
+      }
+    }
+
+    let nextName: string | undefined
+    if (dto.name !== undefined) {
+      const trimmedName = dto.name.trim()
+      if (trimmedName) {
+        nextName = trimmedName
+      } else {
+        const sourceItems = normalizedItems ?? meal.items.map((item) => ({ foodName: item.foodName }))
+        const derived = deriveMealNameFromItems(sourceItems)
+        if (!derived) {
+          throw new BadRequestException({
+            success: false,
+            code: 'VALIDATION_ERROR',
+            message: 'Vui long nhap ten bua an hoac it nhat 1 dong thuc pham',
+          })
+        }
+        nextName = derived
+      }
+    }
+
+    const nextPortion =
+      normalizedItems !== null
+        ? buildMealPortionSummary(normalizedItems)
+        : dto.portion !== undefined
+          ? (dto.portion ? dto.portion.trim() : null)
+          : undefined
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      if (normalizedItems !== null) {
+        await tx.nutritionPlanMealItem.updateMany({
+          where: { mealId, deletedAt: null },
+          data: { deletedAt: new Date() },
+        })
+        if (normalizedItems.length > 0) {
+          await tx.nutritionPlanMealItem.createMany({
+            data: normalizedItems.map((item) => ({
+              mealId,
+              orderIndex: item.orderIndex,
+              foodName: item.foodName,
+              quantity: item.quantity,
+              unit: item.unit,
+            })),
+          })
+        }
+      }
+
+      return tx.nutritionPlanMeal.update({
+        where: { mealId },
+        data: {
+          ...(nextDayOfWeek !== undefined ? { dayOfWeek: nextDayOfWeek } : {}),
+          ...(dto.mealType !== undefined ? { mealType: dto.mealType } : {}),
+          ...(dto.orderIndex !== undefined ? { orderIndex: dto.orderIndex } : {}),
+          ...(nextName !== undefined ? { name: nextName } : {}),
+          ...(nextPortion !== undefined ? { portion: nextPortion } : {}),
+          ...(dto.calories !== undefined ? { calories: dto.calories } : {}),
+          ...(dto.proteinG !== undefined ? { proteinG: dto.proteinG } : {}),
+          ...(dto.carbsG !== undefined ? { carbsG: dto.carbsG } : {}),
+          ...(dto.fatG !== undefined ? { fatG: dto.fatG } : {}),
+          ...(dto.notes !== undefined ? { notes: dto.notes ? dto.notes.trim() : null } : {}),
+        },
+        include: MEAL_ITEMS_INCLUDE,
+      })
     })
 
     return presentNutritionMeal(updated)
@@ -475,6 +575,257 @@ export class NutritionPlansService {
       where: { mealId },
       data: { deletedAt: new Date() },
     })
+  }
+
+  /**
+   * Thêm nhanh 1 dòng thực phẩm trực tiếp vào bữa ăn (chỉ khi giáo án ở trạng thái draft)
+   */
+  async addMealItem(
+    planId: bigint,
+    mealId: bigint,
+    dto: NutritionMealItemInputDto,
+    caller: AuthenticatedUser
+  ): Promise<PresentedNutritionMealItem> {
+    const meal = await this.prisma.nutritionPlanMeal.findFirst({
+      where: { mealId, planId, deletedAt: null },
+      include: { plan: true, ...MEAL_ITEMS_INCLUDE },
+    })
+    if (!meal || meal.plan.deletedAt) {
+      throw new NotFoundException({
+        success: false,
+        code: 'NOT_FOUND',
+        message: 'Bua an khong ton tai',
+      })
+    }
+
+    await this.assertCanMutatePlan(meal.plan, caller)
+    this.assertPlanDraft(meal.plan.status)
+
+    const foodName = dto.foodName.trim()
+    const unit = dto.unit.trim()
+    if (!foodName || !unit) {
+      throw new BadRequestException({
+        success: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Ten thuc pham va don vi khong duoc de trong',
+      })
+    }
+
+    const maxOrder = meal.items.reduce((max, item) => Math.max(max, item.orderIndex), 0)
+    const nextOrderIndex = dto.orderIndex ?? maxOrder + 1
+
+    const created = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.nutritionPlanMealItem.create({
+        data: {
+          mealId,
+          orderIndex: nextOrderIndex,
+          foodName,
+          quantity: dto.quantity,
+          unit,
+        },
+      })
+
+      await this.syncMealPortionFromItemsTx(tx, mealId)
+      return item
+    })
+
+    return presentNutritionMealItem(created)
+  }
+
+  /**
+   * Sửa nhanh 1 dòng thực phẩm trong bữa ăn (chỉ khi draft)
+   */
+  async updateMealItem(
+    planId: bigint,
+    mealId: bigint,
+    itemId: bigint,
+    dto: UpdateNutritionMealItemDto,
+    caller: AuthenticatedUser
+  ): Promise<PresentedNutritionMealItem> {
+    const existing = await this.prisma.nutritionPlanMealItem.findFirst({
+      where: { itemId, mealId, deletedAt: null },
+      include: { meal: { include: { plan: true } } },
+    })
+    if (!existing || existing.meal.deletedAt || existing.meal.planId !== planId || existing.meal.plan.deletedAt) {
+      throw new NotFoundException({
+        success: false,
+        code: 'NOT_FOUND',
+        message: 'Dong thuc pham khong ton tai',
+      })
+    }
+
+    await this.assertCanMutatePlan(existing.meal.plan, caller)
+    this.assertPlanDraft(existing.meal.plan.status)
+
+    const foodName = dto.foodName !== undefined ? dto.foodName.trim() : undefined
+    const unit = dto.unit !== undefined ? dto.unit.trim() : undefined
+    if ((foodName !== undefined && !foodName) || (unit !== undefined && !unit)) {
+      throw new BadRequestException({
+        success: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Ten thuc pham va don vi khong duoc de trong',
+      })
+    }
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const item = await tx.nutritionPlanMealItem.update({
+        where: { itemId },
+        data: {
+          ...(foodName !== undefined ? { foodName } : {}),
+          ...(dto.quantity !== undefined ? { quantity: dto.quantity } : {}),
+          ...(unit !== undefined ? { unit } : {}),
+          ...(dto.orderIndex !== undefined ? { orderIndex: dto.orderIndex } : {}),
+        },
+      })
+
+      await this.syncMealPortionFromItemsTx(tx, mealId)
+      return item
+    })
+
+    return presentNutritionMealItem(updated)
+  }
+
+  /**
+   * Xóa mềm 1 dòng thực phẩm trong bữa ăn và đồng bộ lại chuỗi portion tóm tắt
+   */
+  async deleteMealItem(
+    planId: bigint,
+    mealId: bigint,
+    itemId: bigint,
+    caller: AuthenticatedUser
+  ): Promise<void> {
+    const existing = await this.prisma.nutritionPlanMealItem.findFirst({
+      where: { itemId, mealId, deletedAt: null },
+      include: { meal: { include: { plan: true } } },
+    })
+    if (!existing || existing.meal.deletedAt || existing.meal.planId !== planId || existing.meal.plan.deletedAt) {
+      throw new NotFoundException({
+        success: false,
+        code: 'NOT_FOUND',
+        message: 'Dong thuc pham khong ton tai',
+      })
+    }
+
+    await this.assertCanMutatePlan(existing.meal.plan, caller)
+    this.assertPlanDraft(existing.meal.plan.status)
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.nutritionPlanMealItem.update({
+        where: { itemId },
+        data: { deletedAt: new Date() },
+      })
+      await this.syncMealPortionFromItemsTx(tx, mealId)
+    })
+  }
+
+  /**
+   * Sao chép toàn bộ bữa ăn + dòng thực phẩm từ 1 ngày nguồn sang nhiều ngày đích (ghi đè ngày đích, chỉ cho weekly/draft)
+   */
+  async copyDay(
+    planId: bigint,
+    sourceDay: number,
+    dto: CopyNutritionDayDto,
+    caller: AuthenticatedUser
+  ): Promise<PresentedNutritionPlan> {
+    const plan = await this.getPlanOrThrow(planId)
+    await this.assertCanMutatePlan(plan, caller)
+    this.assertPlanDraft(plan.status)
+
+    if (plan.scheduleMode !== NutritionScheduleMode.weekly) {
+      throw new BadRequestException({
+        success: false,
+        code: 'INVALID_SCHEDULE_MODE',
+        message: 'Chi ho tro sao chep ngay cho giao an che do theo tuan (weekly)',
+      })
+    }
+
+    if (!Number.isInteger(sourceDay) || sourceDay < 1 || sourceDay > 7) {
+      throw new BadRequestException({
+        success: false,
+        code: 'INVALID_DAY_OF_WEEK',
+        message: 'Ngay nguon phai nam trong khoang tu 1 den 7',
+      })
+    }
+
+    const uniqueTargets = Array.from(new Set(dto.targetDays))
+      .filter((day) => day !== sourceDay)
+      .sort((a, b) => a - b)
+
+    if (uniqueTargets.length === 0) {
+      throw new BadRequestException({
+        success: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Vui long chon it nhat 1 ngay dich khac ngay nguon',
+      })
+    }
+
+    const sourceMeals = plan.meals.filter((meal) => meal.dayOfWeek === sourceDay)
+    if (sourceMeals.length === 0) {
+      throw new BadRequestException({
+        success: false,
+        code: 'SOURCE_DAY_EMPTY',
+        message: 'Ngay nguon chua co bua an nao de sao chep',
+      })
+    }
+
+    const updatedPlan = await this.prisma.$transaction(async (tx) => {
+      // Ghi đè ngày đích bằng soft-delete toàn bộ bữa cũ trước khi clone
+      await tx.nutritionPlanMeal.updateMany({
+        where: {
+          planId,
+          dayOfWeek: { in: uniqueTargets },
+          deletedAt: null,
+        },
+        data: { deletedAt: new Date() },
+      })
+
+      for (const targetDay of uniqueTargets) {
+        for (const meal of sourceMeals) {
+          const clonedItems = (meal.items ?? []).map((item, idx) => ({
+            orderIndex: item.orderIndex ?? idx + 1,
+            foodName: item.foodName,
+            quantity: item.quantity,
+            unit: item.unit,
+          }))
+
+          await tx.nutritionPlanMeal.create({
+            data: {
+              planId,
+              dayOfWeek: targetDay,
+              mealType: meal.mealType,
+              orderIndex: meal.orderIndex,
+              name: meal.name,
+              portion: meal.portion,
+              calories: meal.calories,
+              proteinG: meal.proteinG,
+              carbsG: meal.carbsG,
+              fatG: meal.fatG,
+              notes: meal.notes,
+              ...(clonedItems.length > 0 ? { items: { create: clonedItems } } : {}),
+            },
+          })
+        }
+      }
+
+      return tx.nutritionPlan.findUniqueOrThrow({
+        where: { planId },
+        include: PLAN_DETAIL_INCLUDE,
+      })
+    })
+
+    await this.audit.log({
+      actorUserId: caller.userId,
+      action: 'nutrition_plan.copy_day',
+      resourceType: 'nutrition_plan',
+      resourceId: planId.toString(),
+      afterData: {
+        sourceDay,
+        targetDays: uniqueTargets,
+        copiedMealsPerDay: sourceMeals.length,
+      },
+    })
+
+    return presentNutritionPlan(updatedPlan)
   }
 
   async listMemberAssignments(
@@ -1176,6 +1527,50 @@ export class NutritionPlansService {
       !user.roles.includes('staff') &&
       !user.roles.includes('owner')
     )
+  }
+
+  private normalizeMealItemsInput(
+    items?: NutritionMealItemInputDto[]
+  ): Array<{ orderIndex: number; foodName: string; quantity: number; unit: string }> {
+    if (!items || items.length === 0) return []
+    return items.map((item, idx) => {
+      const foodName = item.foodName.trim()
+      const unit = item.unit.trim()
+      if (!foodName || !unit || !(item.quantity > 0)) {
+        throw new BadRequestException({
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Moi dong thuc pham can co ten, khoi luong lon hon 0 va don vi hop le',
+        })
+      }
+      return {
+        orderIndex: item.orderIndex ?? idx + 1,
+        foodName,
+        quantity: item.quantity,
+        unit,
+      }
+    })
+  }
+
+  private async syncMealPortionFromItemsTx(
+    tx: Prisma.TransactionClient,
+    mealId: bigint
+  ): Promise<void> {
+    const activeItems = await tx.nutritionPlanMealItem.findMany({
+      where: { mealId, deletedAt: null },
+      orderBy: [{ orderIndex: 'asc' }, { itemId: 'asc' }],
+    })
+    const summary = buildMealPortionSummary(
+      activeItems.map((item) => ({
+        foodName: item.foodName,
+        quantity: Number(item.quantity),
+        unit: item.unit,
+      }))
+    )
+    await tx.nutritionPlanMeal.update({
+      where: { mealId },
+      data: { portion: summary },
+    })
   }
 
   private parseDateOnly(value: string): Date {

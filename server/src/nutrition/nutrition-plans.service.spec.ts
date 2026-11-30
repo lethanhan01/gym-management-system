@@ -18,6 +18,7 @@ describe('NutritionPlansService', () => {
   let prisma: {
     nutritionPlan: Record<string, jest.Mock>
     nutritionPlanMeal: Record<string, jest.Mock>
+    nutritionPlanMealItem: Record<string, jest.Mock>
     memberNutritionPlan: Record<string, jest.Mock>
     member: Record<string, jest.Mock>
     staff: Record<string, jest.Mock>
@@ -84,6 +85,19 @@ describe('NutritionPlansService', () => {
     }
   }
 
+  function makeMealItem(overrides: Record<string, unknown> = {}) {
+    return {
+      itemId: 300n,
+      mealId: 200n,
+      orderIndex: 1,
+      foodName: 'Ức gà phi lê',
+      quantity: 180,
+      unit: 'g',
+      deletedAt: null,
+      ...overrides,
+    }
+  }
+
   function makeMeal(overrides: Record<string, unknown> = {}) {
     return {
       mealId: 200n,
@@ -99,6 +113,7 @@ describe('NutritionPlansService', () => {
       fatG: 10,
       notes: null,
       deletedAt: null,
+      items: [],
       ...overrides,
     }
   }
@@ -123,6 +138,15 @@ describe('NutritionPlansService', () => {
         create: jest.fn(),
         createMany: jest.fn(),
         update: jest.fn(),
+        updateMany: jest.fn(),
+      },
+      nutritionPlanMealItem: {
+        findFirst: jest.fn(),
+        findMany: jest.fn(),
+        create: jest.fn(),
+        createMany: jest.fn(),
+        update: jest.fn(),
+        updateMany: jest.fn(),
       },
       memberNutritionPlan: {
         findMany: jest.fn(),
@@ -245,8 +269,9 @@ describe('NutritionPlansService', () => {
     ).rejects.toThrow(BadRequestException)
   })
 
-  it('duplicates an active plan with all meals into a new draft', async () => {
-    const meal = makeMeal()
+  it('duplicates an active plan with all meals and food items into a new draft', async () => {
+    const item = makeMealItem()
+    const meal = makeMeal({ items: [item] })
     prisma.nutritionPlan.findFirst.mockResolvedValue(
       makePlan({ status: NutritionPlanStatus.active, meals: [meal] })
     )
@@ -259,11 +284,11 @@ describe('NutritionPlansService', () => {
             planId: 101n,
             name: 'Giam mo 2000 kcal (Bản sao)',
             status: NutritionPlanStatus.draft,
-            meals: [{ ...meal, mealId: 201n, planId: 101n }],
+            meals: [{ ...meal, mealId: 201n, planId: 101n, items: [{ ...item, itemId: 301n, mealId: 201n }] }],
           })
         ),
       },
-      nutritionPlanMeal: { createMany: jest.fn().mockResolvedValue({ count: 1 }) },
+      nutritionPlanMeal: { create: jest.fn().mockResolvedValue({ mealId: 201n }) },
     }
     prisma.$transaction.mockImplementation(async (fn: (client: typeof tx) => Promise<unknown>) =>
       fn(tx)
@@ -274,7 +299,194 @@ describe('NutritionPlansService', () => {
     expect(cloned.planId).toBe('101')
     expect(cloned.status).toBe(NutritionPlanStatus.draft)
     expect(cloned.meals).toHaveLength(1)
-    expect(tx.nutritionPlanMeal.createMany).toHaveBeenCalledTimes(1)
+    expect(cloned.meals[0].items).toHaveLength(1)
+    expect(tx.nutritionPlanMeal.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          items: {
+            create: [
+              expect.objectContaining({
+                foodName: 'Ức gà phi lê',
+                quantity: 180,
+                unit: 'g',
+              }),
+            ],
+          },
+        }),
+      })
+    )
+  })
+
+  it('adds meal with structured food items, auto-derives meal name when blank, and syncs portion summary', async () => {
+    prisma.nutritionPlan.findFirst.mockResolvedValue(
+      makePlan({ scheduleMode: NutritionScheduleMode.daily, meals: [] })
+    )
+    prisma.nutritionPlanMeal.create.mockImplementation(async ({ data }: { data: Record<string, unknown> }) =>
+      makeMeal({
+        mealId: 210n,
+        name: data.name,
+        portion: data.portion,
+        items: [
+          makeMealItem({ itemId: 310n, mealId: 210n, orderIndex: 1, foodName: 'Ức gà áp chảo', quantity: 180, unit: 'g' }),
+          makeMealItem({ itemId: 311n, mealId: 210n, orderIndex: 2, foodName: 'Cơm gạo lứt', quantity: 150, unit: 'g' }),
+        ],
+      })
+    )
+
+    const created = await service.addMeal(
+      100n,
+      {
+        mealType: NutritionMealType.lunch,
+        name: '   ',
+        calories: 580,
+        items: [
+          { foodName: 'Ức gà áp chảo', quantity: 180, unit: 'g' },
+          { foodName: 'Cơm gạo lứt', quantity: 150, unit: 'g' },
+        ],
+      },
+      trainerCaller
+    )
+
+    expect(created.name).toBe('Ức gà áp chảo & Cơm gạo lứt')
+    expect(created.portion).toBe('180g Ức gà áp chảo + 150g Cơm gạo lứt')
+    expect(created.items).toHaveLength(2)
+  })
+
+  it('rejects addMeal when both name and items are empty', async () => {
+    prisma.nutritionPlan.findFirst.mockResolvedValue(makePlan())
+
+    await expect(
+      service.addMeal(
+        100n,
+        { mealType: NutritionMealType.breakfast, name: '  ', items: [] },
+        trainerCaller
+      )
+    ).rejects.toThrow(BadRequestException)
+  })
+
+  it('adds, updates, and soft-deletes a food item inline while syncing meal portion', async () => {
+    const draftPlan = makePlan({ status: NutritionPlanStatus.draft })
+    prisma.nutritionPlanMeal.findFirst.mockResolvedValue(
+      makeMeal({ plan: draftPlan, items: [makeMealItem()] })
+    )
+
+    const txAdd = {
+      nutritionPlanMealItem: {
+        create: jest.fn().mockResolvedValue(
+          makeMealItem({ itemId: 302n, orderIndex: 2, foodName: 'Bông cải xanh', quantity: 150, unit: 'g' })
+        ),
+        findMany: jest.fn().mockResolvedValue([
+          makeMealItem({ itemId: 300n, orderIndex: 1, foodName: 'Ức gà phi lê', quantity: 180, unit: 'g' }),
+          makeMealItem({ itemId: 302n, orderIndex: 2, foodName: 'Bông cải xanh', quantity: 150, unit: 'g' }),
+        ]),
+      },
+      nutritionPlanMeal: { update: jest.fn().mockResolvedValue(undefined) },
+    }
+    prisma.$transaction.mockImplementationOnce(async (fn: (client: typeof txAdd) => Promise<unknown>) =>
+      fn(txAdd)
+    )
+
+    const added = await service.addMealItem(
+      100n,
+      200n,
+      { foodName: 'Bông cải xanh', quantity: 150, unit: 'g' },
+      trainerCaller
+    )
+    expect(added.orderIndex).toBe(2)
+    expect(txAdd.nutritionPlanMeal.update).toHaveBeenCalledWith({
+      where: { mealId: 200n },
+      data: { portion: '180g Ức gà phi lê + 150g Bông cải xanh' },
+    })
+
+    prisma.nutritionPlanMealItem.findFirst.mockResolvedValue({
+      ...makeMealItem({ itemId: 302n }),
+      meal: { ...makeMeal(), plan: draftPlan },
+    })
+    const txDel = {
+      nutritionPlanMealItem: {
+        update: jest.fn().mockResolvedValue(undefined),
+        findMany: jest.fn().mockResolvedValue([makeMealItem()]),
+      },
+      nutritionPlanMeal: { update: jest.fn().mockResolvedValue(undefined) },
+    }
+    prisma.$transaction.mockImplementationOnce(async (fn: (client: typeof txDel) => Promise<unknown>) =>
+      fn(txDel)
+    )
+
+    await service.deleteMealItem(100n, 200n, 302n, trainerCaller)
+    expect(txDel.nutritionPlanMealItem.update).toHaveBeenCalledWith({
+      where: { itemId: 302n },
+      data: { deletedAt: expect.any(Date) },
+    })
+    expect(txDel.nutritionPlanMeal.update).toHaveBeenCalledWith({
+      where: { mealId: 200n },
+      data: { portion: '180g Ức gà phi lê' },
+    })
+  })
+
+  it('copies all meals and items from sourceDay to multiple targetDays (overwriting targetDays)', async () => {
+    const sourceMeal = makeMeal({
+      mealId: 201n,
+      dayOfWeek: 1,
+      items: [makeMealItem({ itemId: 301n, mealId: 201n })],
+    })
+    const weeklyPlan = makePlan({
+      scheduleMode: NutritionScheduleMode.weekly,
+      status: NutritionPlanStatus.draft,
+      meals: [sourceMeal],
+    })
+    prisma.nutritionPlan.findFirst.mockResolvedValue(weeklyPlan)
+
+    const tx = {
+      nutritionPlanMeal: {
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        create: jest.fn().mockResolvedValue({ mealId: 250n }),
+      },
+      nutritionPlan: {
+        findUniqueOrThrow: jest.fn().mockResolvedValue({
+          ...weeklyPlan,
+          meals: [
+            sourceMeal,
+            { ...sourceMeal, mealId: 250n, dayOfWeek: 3 },
+            { ...sourceMeal, mealId: 251n, dayOfWeek: 5 },
+          ],
+        }),
+      },
+    }
+    prisma.$transaction.mockImplementation(async (fn: (client: typeof tx) => Promise<unknown>) =>
+      fn(tx)
+    )
+
+    const res = await service.copyDay(100n, 1, { targetDays: [5, 3, 1] }, trainerCaller)
+
+    expect(tx.nutritionPlanMeal.updateMany).toHaveBeenCalledWith({
+      where: { planId: 100n, dayOfWeek: { in: [3, 5] }, deletedAt: null },
+      data: { deletedAt: expect.any(Date) },
+    })
+    expect(tx.nutritionPlanMeal.create).toHaveBeenCalledTimes(2)
+    expect(res.meals).toHaveLength(3)
+    expect(audit.log).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: 'nutrition_plan.copy_day',
+        afterData: { sourceDay: 1, targetDays: [3, 5], copiedMealsPerDay: 1 },
+      })
+    )
+  })
+
+  it('rejects copyDay on daily plan or empty source day', async () => {
+    prisma.nutritionPlan.findFirst.mockResolvedValue(
+      makePlan({ scheduleMode: NutritionScheduleMode.daily, meals: [makeMeal()] })
+    )
+    await expect(
+      service.copyDay(100n, 1, { targetDays: [2] }, trainerCaller)
+    ).rejects.toThrow(BadRequestException)
+
+    prisma.nutritionPlan.findFirst.mockResolvedValue(
+      makePlan({ scheduleMode: NutritionScheduleMode.weekly, meals: [] })
+    )
+    await expect(
+      service.copyDay(100n, 1, { targetDays: [2] }, trainerCaller)
+    ).rejects.toThrow(BadRequestException)
   })
 
   it('assigns active plan by primary trainer, replaces old active, and dispatches Notification + Chat + LINE', async () => {

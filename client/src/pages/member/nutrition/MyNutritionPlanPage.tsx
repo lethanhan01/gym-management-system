@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/layout'
 import { TabsBar } from '@/components/ui/navigation'
 import {
+  formatFoodQuantity,
   getMealTypeSortWeight,
   getTodayIsoWeekdayVN,
   NUTRITION_GOAL_OPTIONS,
@@ -251,31 +252,52 @@ export default function MyNutritionPlanPage() {
               </p>
             ) : (
               <ul className="space-y-3">
-                {visibleMeals.map((meal) => (
-                  <li
-                    key={meal.mealId}
-                    className="rounded-xl border border-line-subtle bg-surface-sunken p-4 space-y-1.5"
-                  >
-                    <Flex align="center" justify="between" wrap="wrap" gap={2}>
-                      <Flex align="center" gap={2} wrap="wrap">
-                        <Badge tone="info" size="xs">
-                          {getMealTypeLabel(meal.mealType)}
-                        </Badge>
-                        <strong className="text-sm text-fg-primary">{meal.name}</strong>
+                {visibleMeals.map((meal) => {
+                  const mealItems = meal.items ?? []
+                  return (
+                    <li
+                      key={meal.mealId}
+                      className="rounded-xl border border-line-subtle bg-surface-sunken p-4 space-y-2.5"
+                    >
+                      <Flex align="center" justify="between" wrap="wrap" gap={2}>
+                        <Flex align="center" gap={2} wrap="wrap">
+                          <Badge tone="info" size="xs">
+                            {getMealTypeLabel(meal.mealType)}
+                          </Badge>
+                          <strong className="text-sm text-fg-primary">{meal.name}</strong>
+                        </Flex>
+                        {mealItems.length === 0 && meal.portion ? (
+                          <Badge tone="neutral" size="xs">
+                            {meal.portion}
+                          </Badge>
+                        ) : null}
                       </Flex>
-                      {meal.portion ? (
-                        <Badge tone="neutral" size="xs">
-                          {meal.portion}
-                        </Badge>
+                      <p className="text-xs text-fg-secondary">
+                        {meal.calories ?? 0} kcal · P {meal.proteinG ?? 0}g · C {meal.carbsG ?? 0}g · F{' '}
+                        {meal.fatG ?? 0}g
+                      </p>
+                      {mealItems.length > 0 ? (
+                        <ul className="space-y-1.5">
+                          {mealItems.map((item, idx) => (
+                            <li
+                              key={item.itemId}
+                              className="flex items-center justify-between gap-2 rounded-lg border border-line-subtle bg-surface-card px-3 py-1.5 text-xs"
+                            >
+                              <Flex align="center" gap={2} className="min-w-0">
+                                <strong className="text-action-accent">{idx + 1}.</strong>
+                                <p className="truncate text-fg-primary">{item.foodName}</p>
+                              </Flex>
+                              <Badge tone="neutral" size="xs">
+                                {formatFoodQuantity(item.quantity, item.unit)}
+                              </Badge>
+                            </li>
+                          ))}
+                        </ul>
                       ) : null}
-                    </Flex>
-                    <p className="text-xs text-fg-secondary">
-                      {meal.calories ?? 0} kcal · P {meal.proteinG ?? 0}g · C {meal.carbsG ?? 0}g · F{' '}
-                      {meal.fatG ?? 0}g
-                    </p>
-                    {meal.notes ? <p className="text-xs text-fg-muted">{meal.notes}</p> : null}
-                  </li>
-                ))}
+                      {meal.notes ? <p className="text-xs text-fg-muted">{meal.notes}</p> : null}
+                    </li>
+                  )
+                })}
               </ul>
             )}
           </section>

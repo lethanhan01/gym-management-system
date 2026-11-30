@@ -87,12 +87,30 @@ describe('MyNutritionPlanPage', () => {
               mealType: 'breakfast',
               orderIndex: 1,
               name: 'Yến mạch Whey T2',
-              portion: '1 bát',
+              portion: '60g Yến mạch + 1 muỗng Whey Protein',
               calories: 450,
               proteinG: 35,
               carbsG: 50,
               fatG: 10,
               notes: null,
+              items: [
+                {
+                  itemId: '101',
+                  mealId: '1',
+                  orderIndex: 1,
+                  foodName: 'Yến mạch cán dẹt',
+                  quantity: 60,
+                  unit: 'g',
+                },
+                {
+                  itemId: '102',
+                  mealId: '1',
+                  orderIndex: 2,
+                  foodName: 'Whey Protein',
+                  quantity: 1,
+                  unit: 'muỗng',
+                },
+              ],
             },
             {
               mealId: '2',
@@ -107,6 +125,7 @@ describe('MyNutritionPlanPage', () => {
               carbsG: 55,
               fatG: 12,
               notes: null,
+              items: [],
             },
           ],
         },
@@ -124,8 +143,12 @@ describe('MyNutritionPlanPage', () => {
 
     await user.click(screen.getByRole('tab', { name: 'T2' }))
     expect(screen.getByText('Yến mạch Whey T2')).toBeInTheDocument()
+    expect(screen.getByText('Yến mạch cán dẹt')).toBeInTheDocument()
+    expect(screen.getByText('60g')).toBeInTheDocument()
+    expect(screen.getByText('1 muỗng')).toBeInTheDocument()
 
     await user.click(screen.getByRole('tab', { name: 'T3' }))
     expect(screen.getByText('Ức gà gạo lứt T3')).toBeInTheDocument()
+    expect(screen.getByText('200g')).toBeInTheDocument()
   })
 })

@@ -688,6 +688,18 @@
       "pre_workout": "トレ前",
       "post_workout": "トレ後"
     },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "piece": "個",
+      "scoop": "杯",
+      "slice": "枚",
+      "bowl": "膳",
+      "portion": "切れ",
+      "box": "パック",
+      "item": "個",
+      "cup": "杯"
+    },
     "days": {
       "short": { "1": "月", "2": "火", "3": "水", "4": "木", "5": "金", "6": "土", "7": "日" },
       "full": { "1": "月曜日", "2": "火曜日", "3": "水曜日", "4": "木曜日", "5": "金曜日", "6": "土曜日", "7": "日曜日" }
@@ -717,8 +729,12 @@
       "mealsTitle": "食事メニュー",
       "actualVsTarget": "合計実績",
       "weekdayTabs": "曜日を選択",
+      "allDays": "全7日間",
+      "dayEyebrow": "{{n}}日目 / 7",
+      "dailyMenuTitle": "毎日の共通メニュー",
       "noMealsTitle": "食事がまだ登録されていません",
-      "noMealsDesc": "プランを公開するには1食以上追加してください。"
+      "noMealsDesc": "プランを公開するには1食以上追加してください。",
+      "noMealsForDay": "この日の食事はまだありません。"
     },
     "studentTab": {
       "consultInChat": "チャットで相談・送信",
@@ -740,6 +756,15 @@
     "mealModal": {
       "addTitle": "食事を追加",
       "editTitle": "食事を編集"
+    },
+    "copyDayModal": {
+      "title": "{{day}}のメニューをコピー",
+      "description": "同じ食事・食材リストを適用するコピー先の曜日を選択してください。",
+      "hasMeals": "{{count}}食登録済み（上書きされます）",
+      "emptyDay": "食事未登録",
+      "overwriteWarning": "以下の曜日は既存の食事データがすべて上書きされます：{{days}}。",
+      "selectRequired": "コピー先の曜日を1つ以上選択してください",
+      "submit": "メニューをコピー"
     },
     "deleteModal": {
       "title": "栄養プランを削除",
@@ -763,6 +788,16 @@
       "mealType": "食事区分",
       "mealName": "料理・メニュー名",
       "mealNamePlaceholder": "例：鶏むね肉グリル＋玄米",
+      "mealNameOptional": "食事名（任意）",
+      "mealNameOptionalPlaceholder": "空欄の場合は食材リストから自動生成されます",
+      "foodItems": "食材と分量リスト",
+      "foodName": "食材名",
+      "foodNamePlaceholder": "例：鶏むね肉",
+      "quantity": "分量",
+      "unit": "単位",
+      "foodRowNameAria": "{{n}}行目の食材名",
+      "foodRowQtyAria": "{{n}}行目の分量",
+      "foodRowUnitAria": "{{n}}行目の単位",
       "portion": "分量",
       "portionPlaceholder": "例：鶏肉150g＋玄米150g",
       "mealNotesPlaceholder": "調理法や摂取タイミングなど..."
@@ -780,6 +815,14 @@
       "assign": "受講生に割当",
       "activate": "プランを公開",
       "addMeal": "食事を追加",
+      "addFirstMeal": "最初の食事を追加",
+      "copyDay": "他の曜日にコピー",
+      "addFoodRow": "行を追加",
+      "removeFoodRow": "食材行を削除",
+      "addFoodItem": "食材を追加",
+      "addFoodItemConfirm": "食材を追加",
+      "editFoodItem": "食材行を編集",
+      "deleteFoodItem": "食材行を削除",
       "edit": "編集",
       "delete": "削除"
     },
@@ -792,6 +835,10 @@
       "mealAdded": "食事を追加しました",
       "mealUpdated": "食事を更新しました",
       "mealDeleted": "食事を削除しました",
+      "foodItemAdded": "食材行を追加しました",
+      "foodItemUpdated": "食材行を更新しました",
+      "foodItemDeleted": "食材行を削除しました",
+      "dayCopied": "{{day}}のメニューを{{count}}日分にコピーしました",
       "assigned": "受講生に栄養プランを割り当てました",
       "assignedWithLine": "栄養プランを割り当て、チャットとLINEへ通知しました",
       "assignedNoLine": "栄養プランを割り当てました（受講生のLINE未連携）"
@@ -799,6 +846,9 @@
     "errors": {
       "nameRequired": "プラン名を入力してください",
       "mealNameRequired": "メニュー名を入力してください",
+      "foodItemsRequired": "食材を1行以上入力してください",
+      "foodRowInvalid": "食材名と0より大きい分量を入力してください",
+      "foodRowInvalidAt": "{{n}}行目の食材名と0より大きい分量を入力してください",
       "planRequired": "栄養プランを選択してください",
       "studentRequired": "受講生を選択してください",
       "loadFailed": "栄養プラン一覧を読み込めませんでした",
@@ -810,7 +860,10 @@
       "deleteFailed": "栄養プランを削除できませんでした",
       "assignFailed": "栄養プランを割り当てできませんでした",
       "mealSaveFailed": "食事を保存できませんでした",
-      "mealDeleteFailed": "食事を削除できませんでした"
+      "mealDeleteFailed": "食事を削除できませんでした",
+      "foodItemSaveFailed": "食材行を保存できませんでした",
+      "foodItemDeleteFailed": "食材行を削除できませんでした",
+      "copyDayFailed": "メニューのコピーに失敗しました"
     }
   }
 }

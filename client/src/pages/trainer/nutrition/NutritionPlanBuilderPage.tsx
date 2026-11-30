@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, CheckCircle2, Copy, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Copy } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import {
@@ -10,26 +10,24 @@ import {
   useNutritionPlanDetail,
   useUpdateNutritionPlan,
 } from '@/hooks/queries/useNutritionQueries'
-import type { NutritionPlanMeal } from '@/types/nutrition'
+import type { MacroBucketSummary, NutritionPlanMeal } from '@/types/nutrition'
 import { Button, ButtonLink } from '@/components/ui/actions'
-import { Badge, StatusBadge } from '@/components/ui/data-display'
-import {
-  Box,
-  Flex,
-  Page,
-  PageEmptyState,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui/layout'
+import { StatusBadge } from '@/components/ui/data-display'
+import { Box, Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { TabsBar } from '@/components/ui/navigation'
+import { CopyNutritionDayModal } from './CopyNutritionDayModal'
 import { MealFormModal } from './MealFormModal'
+import { NutritionDayCard } from './NutritionDayCard'
 import { NutritionPlanMetaCard } from './NutritionPlanMetaCard'
-import {
-  getMealTypeSortWeight,
-  NUTRITION_MEAL_TYPE_OPTIONS,
-  WEEKDAY_OPTIONS,
-} from './nutrition-labels'
+import { WEEKDAY_OPTIONS } from './nutrition-labels'
+
+const EMPTY_TOTALS: MacroBucketSummary = {
+  calories: 0,
+  proteinG: 0,
+  carbsG: 0,
+  fatG: 0,
+  mealCount: 0,
+}
 
 export default function NutritionPlanBuilderPage() {
   const { id = '' } = useParams()
@@ -41,51 +39,29 @@ export default function NutritionPlanBuilderPage() {
   const duplicateMutation = useDuplicateNutritionPlan()
   const deleteMealMutation = useDeleteNutritionMeal(id)
 
-  const [selectedDay, setSelectedDay] = useState<number>(1)
+  const [dayFilter, setDayFilter] = useState<string>('all')
   const [mealModalOpen, setMealModalOpen] = useState(false)
+  const [mealModalDay, setMealModalDay] = useState<number | null>(null)
   const [editingMeal, setEditingMeal] = useState<NutritionPlanMeal | null>(null)
+  const [copySourceDay, setCopySourceDay] = useState<number | null>(null)
 
   const plan = planQuery.data
   const isReadOnly = plan ? plan.status !== 'draft' : true
 
-  const visibleMeals = useMemo(() => {
-    if (!plan) return []
-    const filtered =
-      plan.scheduleMode === 'weekly'
-        ? plan.meals.filter((m) => m.dayOfWeek === selectedDay)
-        : plan.meals.filter((m) => m.dayOfWeek == null)
-    return [...filtered].sort(
-      (a, b) =>
-        getMealTypeSortWeight(a.mealType) - getMealTypeSortWeight(b.mealType) ||
-        a.orderIndex - b.orderIndex
-    )
-  }, [plan, selectedDay])
-
-  const activeTotals = useMemo(() => {
-    if (!plan) return { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, mealCount: 0 }
-    const key = plan.scheduleMode === 'weekly' ? String(selectedDay) : 'daily'
-    return (
-      plan.mealsSummary.byDay[key] ?? {
-        calories: 0,
-        proteinG: 0,
-        carbsG: 0,
-        fatG: 0,
-        mealCount: 0,
-      }
-    )
-  }, [plan, selectedDay])
-
-  function getMealTypeLabel(mealType: NutritionPlanMeal['mealType']): string {
-    const found = NUTRITION_MEAL_TYPE_OPTIONS.find((item) => item.value === mealType)
-    return found ? t(found.labelKey, found.fallback) : mealType
-  }
+  const visibleWeekdays = useMemo(() => {
+    if (dayFilter === 'all') return WEEKDAY_OPTIONS
+    const dayNum = Number(dayFilter)
+    return WEEKDAY_OPTIONS.filter((opt) => opt.value === dayNum)
+  }, [dayFilter])
 
   async function handleActivate() {
     try {
       await updateMutation.mutateAsync({ status: 'active' })
       toast.success(t('nutrition.toast.activated', 'Đã kích hoạt giáo án dinh dưỡng'))
     } catch (err) {
-      toast.error(getApiError(err, t('nutrition.errors.activateFailed', 'Không thể kích hoạt giáo án')))
+      toast.error(
+        getApiError(err, t('nutrition.errors.activateFailed', 'Không thể kích hoạt giáo án'))
+      )
     }
   }
 
@@ -96,7 +72,9 @@ export default function NutritionPlanBuilderPage() {
       toast.success(t('nutrition.toast.duplicated', 'Đã nhân bản sang bản nháp mới'))
       navigate(`/trainer/nutrition-plans/${cloned.planId}/builder`)
     } catch (err) {
-      toast.error(getApiError(err, t('nutrition.errors.duplicateFailed', 'Không thể nhân bản giáo án')))
+      toast.error(
+        getApiError(err, t('nutrition.errors.duplicateFailed', 'Không thể nhân bản giáo án'))
+      )
     }
   }
 
@@ -109,13 +87,24 @@ export default function NutritionPlanBuilderPage() {
     }
   }
 
-  if (planQuery.isLoading) {
+  function handleOpenAddMeal(targetDay: number | null) {
+    setEditingMeal(null)
+    setMealModalDay(targetDay)
+    setMealModalOpen(true)
+  }
+
+  function handleOpenEditMeal(meal: NutritionPlanMeal) {
+    setEditingMeal(meal)
+    setMealModalDay(meal.dayOfWeek)
+    setMealModalOpen(true)
+  }
+
+  if (planQuery.isLoading)
     return (
       <Page>
         <PageSkeleton rows={6} />
       </Page>
     )
-  }
 
   if (planQuery.error || !plan) {
     return (
@@ -178,136 +167,96 @@ export default function NutritionPlanBuilderPage() {
       />
 
       {isReadOnly ? (
-        <section className="rounded-xl border border-status-info-border bg-status-info-bg p-4 text-sm text-status-info-fg">
+        <aside className="rounded-xl border border-status-info-border bg-status-info-bg p-4 text-sm text-status-info-fg">
           {t(
             'nutrition.builder.readOnlyNotice',
             'Giáo án đã kích hoạt hoặc lưu trữ ở chế độ chỉ đọc để tránh ảnh hưởng học viên đang áp dụng. Bấm "Nhân bản để chỉnh sửa" để tạo bản nháp mới.'
           )}
-        </section>
+        </aside>
       ) : null}
 
       <NutritionPlanMetaCard plan={plan} isReadOnly={isReadOnly} />
 
-      <section className="space-y-4 rounded-2xl border border-border-default bg-surface-card p-5">
+      <Box className="space-y-4">
         <Flex align="center" justify="between" wrap="wrap" gap={3}>
-          <Box>
-            <h2 className="text-base font-bold text-fg-primary">
-              {t('nutrition.builder.mealsTitle', 'Thực đơn bữa ăn')}
-            </h2>
-            <p className="mt-1 text-xs text-fg-secondary">
-              {t('nutrition.builder.actualVsTarget', 'Tổng thực tế')}:{' '}
-              <strong className="text-fg-primary">
-                {activeTotals.calories} kcal · P {activeTotals.proteinG}g · C {activeTotals.carbsG}g · F{' '}
-                {activeTotals.fatG}g
-              </strong>
-              {plan.targetCalories ? ` / ${plan.targetCalories} kcal` : ''}
-            </p>
-          </Box>
-          {!isReadOnly ? (
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                setEditingMeal(null)
-                setMealModalOpen(true)
-              }}
-            >
-              <Plus size={15} aria-hidden="true" />
-              {t('nutrition.actions.addMeal', 'Thêm bữa ăn')}
-            </Button>
+          <h2 className="text-lg font-bold text-fg-primary">
+            {t('nutrition.builder.mealsTitle', 'Thực đơn bữa ăn')}
+          </h2>
+          {plan.scheduleMode === 'weekly' ? (
+            <TabsBar
+              variant="pills"
+              value={dayFilter}
+              onChange={setDayFilter}
+              aria-label={t('nutrition.builder.weekdayTabs', 'Chọn ngày trong tuần')}
+              items={[
+                { value: 'all', label: t('nutrition.builder.allDays', 'Tất cả 7 ngày') },
+                ...WEEKDAY_OPTIONS.map((d) => ({
+                  value: String(d.value),
+                  label: t(d.shortKey, d.shortFallback),
+                })),
+              ]}
+            />
           ) : null}
         </Flex>
 
         {plan.scheduleMode === 'weekly' ? (
-          <TabsBar
-            variant="pills"
-            value={String(selectedDay)}
-            onChange={(v) => setSelectedDay(Number(v))}
-            aria-label={t('nutrition.builder.weekdayTabs', 'Chọn ngày trong tuần')}
-            items={WEEKDAY_OPTIONS.map((d) => ({
-              value: String(d.value),
-              label: t(d.shortKey, d.shortFallback),
-            }))}
-          />
-        ) : null}
-
-        {visibleMeals.length === 0 ? (
-          <PageEmptyState
-            title={t('nutrition.builder.noMealsTitle', 'Chưa có bữa ăn nào')}
-            description={t(
-              'nutrition.builder.noMealsDesc',
-              'Thêm ít nhất 1 bữa ăn để hoàn thiện và kích hoạt giáo án dinh dưỡng.'
-            )}
-          />
-        ) : (
-          <ul className="space-y-3">
-            {visibleMeals.map((meal) => (
-              <li
-                key={meal.mealId}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-line-subtle bg-surface-sunken p-4"
-              >
-                <Box className="space-y-1 min-w-0">
-                  <Flex align="center" gap={2} wrap="wrap">
-                    <Badge tone="info" size="xs">
-                      {getMealTypeLabel(meal.mealType)}
-                    </Badge>
-                    <strong className="text-sm text-fg-primary">{meal.name}</strong>
-                    {meal.portion ? (
-                      <Badge tone="neutral" size="xs">
-                        {meal.portion}
-                      </Badge>
-                    ) : null}
-                  </Flex>
-                  <p className="text-xs text-fg-secondary">
-                    {meal.calories ?? 0} kcal · P {meal.proteinG ?? 0}g · C {meal.carbsG ?? 0}g · F{' '}
-                    {meal.fatG ?? 0}g
-                  </p>
-                  {meal.notes ? <p className="text-xs text-fg-dim">{meal.notes}</p> : null}
-                </Box>
-
-                {!isReadOnly ? (
-                  <Flex align="center" gap={2} className="shrink-0">
-                    <Button
-                      type="button"
-                      variant="outline-white"
-                      size="sm"
-                      onClick={() => {
-                        setEditingMeal(meal)
-                        setMealModalOpen(true)
-                      }}
-                    >
-                      <Pencil size={14} aria-hidden="true" />
-                      {t('nutrition.actions.edit', 'Sửa')}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="danger"
-                      size="sm"
-                      onClick={() => void handleDeleteMeal(meal.mealId)}
-                      disabled={deleteMealMutation.isPending}
-                    >
-                      <Trash2 size={14} aria-hidden="true" />
-                      {t('nutrition.actions.delete', 'Xóa')}
-                    </Button>
-                  </Flex>
-                ) : null}
-              </li>
+          <Box className="space-y-5">
+            {visibleWeekdays.map((day) => (
+              <NutritionDayCard
+                key={day.value}
+                planId={plan.planId}
+                dayOfWeek={day.value}
+                eyebrow={t('nutrition.builder.dayEyebrow', 'Ngày {{n}} / 7', { n: day.value })}
+                title={t(day.fullKey, day.fullFallback)}
+                meals={plan.meals.filter((meal) => meal.dayOfWeek === day.value)}
+                totals={plan.mealsSummary.byDay[String(day.value)] ?? EMPTY_TOTALS}
+                targetCalories={plan.targetCalories}
+                isReadOnly={isReadOnly}
+                canCopyDay
+                isDeletingMeal={deleteMealMutation.isPending}
+                onAddMeal={handleOpenAddMeal}
+                onEditMeal={handleOpenEditMeal}
+                onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
+                onOpenCopyDay={setCopySourceDay}
+              />
             ))}
-          </ul>
+          </Box>
+        ) : (
+          <NutritionDayCard
+            planId={plan.planId}
+            dayOfWeek={null}
+            title={t('nutrition.builder.dailyMenuTitle', 'Thực đơn áp dụng hằng ngày')}
+            meals={plan.meals.filter((meal) => meal.dayOfWeek == null)}
+            totals={plan.mealsSummary.byDay.daily ?? EMPTY_TOTALS}
+            targetCalories={plan.targetCalories}
+            isReadOnly={isReadOnly}
+            canCopyDay={false}
+            isDeletingMeal={deleteMealMutation.isPending}
+            onAddMeal={handleOpenAddMeal}
+            onEditMeal={handleOpenEditMeal}
+            onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
+          />
         )}
-      </section>
+      </Box>
 
       <MealFormModal
         open={mealModalOpen}
         planId={plan.planId}
         scheduleMode={plan.scheduleMode}
-        dayOfWeek={plan.scheduleMode === 'weekly' ? selectedDay : null}
+        dayOfWeek={plan.scheduleMode === 'weekly' ? mealModalDay : null}
         editingMeal={editingMeal}
         onClose={() => {
           setMealModalOpen(false)
           setEditingMeal(null)
         }}
+      />
+
+      <CopyNutritionDayModal
+        open={copySourceDay != null}
+        planId={plan.planId}
+        sourceDay={copySourceDay}
+        mealsSummary={plan.mealsSummary}
+        onClose={() => setCopySourceDay(null)}
       />
     </Page>
   )

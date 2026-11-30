@@ -3,7 +3,9 @@ import { queryKeys } from '@/lib/query-keys'
 import nutritionService from '@/services/nutrition.service'
 import type {
   AssignNutritionPlanDto,
+  CopyNutritionDayDto,
   CreateNutritionPlanDto,
+  NutritionMealItemInput,
   SendNutritionConsultationDto,
   UpdateNutritionPlanDto,
   UpsertNutritionMealDto,
@@ -101,6 +103,61 @@ export function useDeleteNutritionMeal(planId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (mealId: string) => nutritionService.deleteMeal(planId, mealId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.planDetail(planId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.plans() })
+    },
+  })
+}
+
+export function useAddNutritionMealItem(planId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ mealId, dto }: { mealId: string; dto: NutritionMealItemInput }) =>
+      nutritionService.addMealItem(planId, mealId, dto),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.planDetail(planId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.plans() })
+    },
+  })
+}
+
+export function useUpdateNutritionMealItem(planId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      mealId,
+      itemId,
+      dto,
+    }: {
+      mealId: string
+      itemId: string
+      dto: Partial<NutritionMealItemInput>
+    }) => nutritionService.updateMealItem(planId, mealId, itemId, dto),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.planDetail(planId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.plans() })
+    },
+  })
+}
+
+export function useDeleteNutritionMealItem(planId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ mealId, itemId }: { mealId: string; itemId: string }) =>
+      nutritionService.deleteMealItem(planId, mealId, itemId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.planDetail(planId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.plans() })
+    },
+  })
+}
+
+export function useCopyNutritionDay(planId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ dayOfWeek, dto }: { dayOfWeek: number; dto: CopyNutritionDayDto }) =>
+      nutritionService.copyDay(planId, dayOfWeek, dto),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.planDetail(planId) })
       void queryClient.invalidateQueries({ queryKey: queryKeys.nutrition.plans() })

@@ -25,16 +25,6 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
           : 'border border-line-default bg-surface-card hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card'
       )}
     >
-      {hot && (
-        <Badge
-          tone="neutral"
-          emphasis="solid"
-          size="sm"
-          className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-5 py-1 font-bold uppercase tracking-widest shadow-lg bg-surface-base text-fg-primary border border-line-default"
-        >
-          {t('packages.popular')}
-        </Badge>
-      )}
       <h3
         className={cn(
           'text-xs font-bold uppercase tracking-[0.25em] mb-4 font-body',
@@ -52,12 +42,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
         >
           {plan.price}
         </Text>
-        <Text
-          className={cn(
-            'text-sm font-body',
-            hot ? 'text-action-primary-fg' : 'text-fg-muted'
-          )}
-        >
+        <Text className={cn('text-sm font-body', hot ? 'text-action-primary-fg' : 'text-fg-muted')}>
           {plan.unit}
         </Text>
       </Flex>
@@ -88,12 +73,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
           </li>
         ))}
       </ul>
-      <ButtonLink
-        to="/packages"
-        variant={hot ? 'dark' : 'outline-white'}
-        size="wide"
-        fullWidth
-      >
+      <ButtonLink to="/packages" variant={hot ? 'dark' : 'outline-white'} size="wide" fullWidth>
         {t('packages.registerBtn')}
       </ButtonLink>
     </Card>
@@ -151,7 +131,9 @@ export const PricingSection = memo(function PricingSection() {
       />
       <Container padding="none" className="max-w-[1280px] px-10 relative">
         <header className="text-center mb-20">
-          <h2 className="uppercase mb-5 font-heading font-black text-fg-primary text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.1]">{t('packages.sectionTitle')}</h2>
+          <h2 className="uppercase mb-5 font-heading font-black text-fg-primary text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.1]">
+            {t('packages.sectionTitle')}
+          </h2>
           <Box aria-hidden="true" className="h-1 w-24 rounded-full mx-auto bg-action-accent" />
         </header>
         <Grid cols={1} mdCols={3} gap={6} className="items-stretch mt-8">

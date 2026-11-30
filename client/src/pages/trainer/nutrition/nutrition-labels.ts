@@ -48,6 +48,23 @@ export const NUTRITION_MEAL_TYPE_OPTIONS: Array<{
   { value: 'dinner', labelKey: 'nutrition.mealTypes.dinner', fallback: 'Bữa tối', sortWeight: 6 },
 ]
 
+export const NUTRITION_FOOD_UNIT_OPTIONS: Array<{
+  value: string
+  labelKey: string
+  fallback: string
+}> = [
+  { value: 'g', labelKey: 'nutrition.units.g', fallback: 'g' },
+  { value: 'ml', labelKey: 'nutrition.units.ml', fallback: 'ml' },
+  { value: 'quả', labelKey: 'nutrition.units.piece', fallback: 'quả' },
+  { value: 'muỗng', labelKey: 'nutrition.units.scoop', fallback: 'muỗng' },
+  { value: 'lát', labelKey: 'nutrition.units.slice', fallback: 'lát' },
+  { value: 'bát', labelKey: 'nutrition.units.bowl', fallback: 'bát' },
+  { value: 'miếng', labelKey: 'nutrition.units.portion', fallback: 'miếng' },
+  { value: 'hộp', labelKey: 'nutrition.units.box', fallback: 'hộp' },
+  { value: 'cái', labelKey: 'nutrition.units.item', fallback: 'cái' },
+  { value: 'ly', labelKey: 'nutrition.units.cup', fallback: 'ly' },
+]
+
 export const WEEKDAY_OPTIONS: Array<{
   value: number
   shortKey: string
@@ -63,6 +80,22 @@ export const WEEKDAY_OPTIONS: Array<{
   { value: 6, shortKey: 'nutrition.days.short.6', shortFallback: 'T7', fullKey: 'nutrition.days.full.6', fullFallback: 'Thứ 7' },
   { value: 7, shortKey: 'nutrition.days.short.7', shortFallback: 'CN', fullKey: 'nutrition.days.full.7', fullFallback: 'Chủ nhật' },
 ]
+
+const COMPACT_UNITS = new Set(['g', 'ml', 'kg', 'l'])
+
+/**
+ * Định dạng khối lượng + đơn vị gọn gàng (180 g -> 180g, 1.5 muỗng -> 1.5 muỗng)
+ */
+export function formatFoodQuantity(quantity: number, unit: string): string {
+  const numStr = Number.isInteger(quantity)
+    ? String(quantity)
+    : Number(quantity.toFixed(2)).toString()
+  const cleanUnit = unit.trim()
+  if (COMPACT_UNITS.has(cleanUnit.toLowerCase())) {
+    return `${numStr}${cleanUnit}`
+  }
+  return `${numStr} ${cleanUnit}`
+}
 
 /**
  * Lấy thứ hiện tại theo múi giờ Việt Nam (1 = Thứ 2 .. 7 = Chủ nhật)

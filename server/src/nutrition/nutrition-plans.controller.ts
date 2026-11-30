@@ -18,12 +18,15 @@ import { DatabaseRetryable } from '../common/decorators/database-retryable.decor
 import { RequirePermission } from '../common/decorators/require-permission.decorator'
 import { PermissionsGuard } from '../common/guards/permissions.guard'
 import { AssignNutritionPlanDto } from './dto/assign-nutrition-plan.dto'
+import { CopyNutritionDayDto } from './dto/copy-nutrition-day.dto'
 import { CreateNutritionPlanDto } from './dto/create-nutrition-plan.dto'
 import { SendNutritionConsultationDto } from './dto/send-nutrition-consultation.dto'
 import { UpdateNutritionPlanDto } from './dto/update-nutrition-plan.dto'
 import {
   CreateNutritionMealDto,
+  NutritionMealItemInputDto,
   UpdateNutritionMealDto,
+  UpdateNutritionMealItemDto,
 } from './dto/upsert-nutrition-meal.dto'
 import { NutritionPlansService } from './nutrition-plans.service'
 
@@ -185,5 +188,66 @@ export class NutritionPlansController {
   ) {
     await this.nutritionPlans.deleteMeal(BigInt(id), BigInt(mealId), user)
     return { success: true }
+  }
+
+  @Post(':id/meals/:mealId/items')
+  @HttpCode(HttpStatus.CREATED)
+  @RequirePermission('nutrition_plan.update')
+  @ApiOperation({ summary: 'Thêm nhanh 1 dòng thực phẩm vào bữa ăn (draft)' })
+  async addMealItem(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('mealId', ParseIntPipe) mealId: number,
+    @Body() dto: NutritionMealItemInputDto,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
+    const data = await this.nutritionPlans.addMealItem(BigInt(id), BigInt(mealId), dto, user)
+    return { success: true, data }
+  }
+
+  @Patch(':id/meals/:mealId/items/:itemId')
+  @RequirePermission('nutrition_plan.update')
+  @ApiOperation({ summary: 'Cập nhật 1 dòng thực phẩm trong bữa ăn (draft)' })
+  async updateMealItem(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('mealId', ParseIntPipe) mealId: number,
+    @Param('itemId', ParseIntPipe) itemId: number,
+    @Body() dto: UpdateNutritionMealItemDto,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
+    const data = await this.nutritionPlans.updateMealItem(
+      BigInt(id),
+      BigInt(mealId),
+      BigInt(itemId),
+      dto,
+      user
+    )
+    return { success: true, data }
+  }
+
+  @Delete(':id/meals/:mealId/items/:itemId')
+  @RequirePermission('nutrition_plan.update')
+  @ApiOperation({ summary: 'Xóa 1 dòng thực phẩm khỏi bữa ăn (draft)' })
+  async deleteMealItem(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('mealId', ParseIntPipe) mealId: number,
+    @Param('itemId', ParseIntPipe) itemId: number,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
+    await this.nutritionPlans.deleteMealItem(BigInt(id), BigInt(mealId), BigInt(itemId), user)
+    return { success: true }
+  }
+
+  @Post(':id/days/:dayOfWeek/copy')
+  @HttpCode(HttpStatus.OK)
+  @RequirePermission('nutrition_plan.update')
+  @ApiOperation({ summary: 'Sao chép thực đơn từ 1 ngày sang nhiều ngày đích trong chế độ tuần (draft)' })
+  async copyDay(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('dayOfWeek', ParseIntPipe) dayOfWeek: number,
+    @Body() dto: CopyNutritionDayDto,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
+    const data = await this.nutritionPlans.copyDay(BigInt(id), dayOfWeek, dto, user)
+    return { success: true, data }
   }
 }

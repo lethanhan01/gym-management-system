@@ -21,6 +21,22 @@ export type NutritionAssignmentStatus = 'active' | 'completed' | 'replaced'
 
 export type LineDeliveryStatus = 'sent' | 'not_linked' | 'disabled' | 'failed'
 
+export interface NutritionPlanMealItem {
+  itemId: string
+  mealId: string
+  orderIndex: number
+  foodName: string
+  quantity: number
+  unit: string
+}
+
+export interface NutritionMealItemInput {
+  foodName: string
+  quantity: number
+  unit: string
+  orderIndex?: number
+}
+
 export interface NutritionPlanMeal {
   mealId: string
   planId: string
@@ -34,6 +50,7 @@ export interface NutritionPlanMeal {
   carbsG: number | null
   fatG: number | null
   notes: string | null
+  items?: NutritionPlanMealItem[]
 }
 
 export interface MacroBucketSummary {
@@ -113,13 +130,18 @@ export interface UpsertNutritionMealDto {
   dayOfWeek?: number | null
   mealType: NutritionMealType
   orderIndex?: number
-  name: string
+  name?: string
   portion?: string | null
   calories?: number | null
   proteinG?: number | null
   carbsG?: number | null
   fatG?: number | null
   notes?: string | null
+  items?: NutritionMealItemInput[]
+}
+
+export interface CopyNutritionDayDto {
+  targetDays: number[]
 }
 
 export interface AssignNutritionPlanDto {

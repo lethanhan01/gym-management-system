@@ -4,7 +4,17 @@ import {
   NutritionMealType,
   NutritionPlanStatus,
   NutritionScheduleMode,
+  Prisma,
 } from '@prisma/client'
+
+export interface PresentedNutritionMealItem {
+  itemId: string
+  mealId: string
+  orderIndex: number
+  foodName: string
+  quantity: number
+  unit: string
+}
 
 export interface PresentedNutritionMeal {
   mealId: string
@@ -19,6 +29,7 @@ export interface PresentedNutritionMeal {
   carbsG: number | null
   fatG: number | null
   notes: string | null
+  items: PresentedNutritionMealItem[]
 }
 
 export interface MacroBucketSummary {
@@ -69,6 +80,15 @@ export interface PresentedNutritionAssignment {
   plan: PresentedNutritionPlan | null
 }
 
+type MealItemRow = {
+  itemId: bigint
+  mealId: bigint
+  orderIndex: number
+  foodName: string
+  quantity: Prisma.Decimal | number | string
+  unit: string
+}
+
 type MealRow = {
   mealId: bigint
   planId: bigint
@@ -82,6 +102,7 @@ type MealRow = {
   carbsG: number | null
   fatG: number | null
   notes: string | null
+  items?: MealItemRow[]
 }
 
 type PlanRow = {
@@ -117,6 +138,69 @@ type AssignmentRow = {
   plan?: PlanRow | null
 }
 
+const COMPACT_UNITS = new Set(['g', 'ml', 'kg', 'l'])
+
+/**
+ * Định dạng khối lượng gọn gàng (bỏ số 0 thập phân thừa) kèm đơn vị
+ */
+export function formatMealItemQuantity(quantity: number, unit: string): string {
+  const numStr = Number.isInteger(quantity)
+    ? String(quantity)
+    : Number(quantity.toFixed(2)).toString()
+  const cleanUnit = unit.trim()
+  if (COMPACT_UNITS.has(cleanUnit.toLowerCase())) {
+    return `${numStr}${cleanUnit}`
+  }
+  return `${numStr} ${cleanUnit}`
+}
+
+/**
+ * Cắt gọn chuỗi về đúng giới hạn ký tự VARCHAR của DB
+ */
+function truncateText(value: string, maxLength: number): string {
+  if (value.length <= maxLength) return value
+  return `${value.slice(0, maxLength - 1).trimEnd()}…`
+}
+
+/**
+ * Tự động tổng hợp chuỗi portion (<= 120 ký tự) từ danh sách dòng thực phẩm để tương thích ngược
+ */
+export function buildMealPortionSummary(
+  items: ReadonlyArray<{ foodName: string; quantity: number; unit: string }>
+): string | null {
+  if (items.length === 0) return null
+  const joined = items
+    .map((item) => `${formatMealItemQuantity(item.quantity, item.unit)} ${item.foodName.trim()}`)
+    .join(' + ')
+  return truncateText(joined, 120)
+}
+
+/**
+ * Tự động ghép tên bữa ăn (<= 120 ký tự) khi PT để trống ô Tên bữa
+ */
+export function deriveMealNameFromItems(
+  items: ReadonlyArray<{ foodName: string }>
+): string {
+  const names = items.map((item) => item.foodName.trim()).filter(Boolean)
+  if (names.length === 0) return ''
+  if (names.length === 1) return truncateText(names[0], 120)
+  if (names.length === 2) return truncateText(`${names[0]} & ${names[1]}`, 120)
+  const head = names.slice(0, -1).join(', ')
+  const tail = names[names.length - 1]
+  return truncateText(`${head} & ${tail}`, 120)
+}
+
+export function presentNutritionMealItem(item: MealItemRow): PresentedNutritionMealItem {
+  return {
+    itemId: item.itemId.toString(),
+    mealId: item.mealId.toString(),
+    orderIndex: item.orderIndex,
+    foodName: item.foodName,
+    quantity: Number(item.quantity),
+    unit: item.unit,
+  }
+}
+
 export function presentNutritionMeal(meal: MealRow): PresentedNutritionMeal {
   return {
     mealId: meal.mealId.toString(),
@@ -131,6 +215,7 @@ export function presentNutritionMeal(meal: MealRow): PresentedNutritionMeal {
     carbsG: meal.carbsG,
     fatG: meal.fatG,
     notes: meal.notes,
+    items: (meal.items ?? []).map(presentNutritionMealItem),
   }
 }
 

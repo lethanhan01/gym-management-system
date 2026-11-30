@@ -2,11 +2,14 @@ import api from './api'
 import type { ChatMessage } from '@/types/chat'
 import type {
   AssignNutritionPlanDto,
+  CopyNutritionDayDto,
   CreateNutritionPlanDto,
   LineDeliveryStatus,
   MemberNutritionAssignment,
+  NutritionMealItemInput,
   NutritionPlan,
   NutritionPlanMeal,
+  NutritionPlanMealItem,
   SendNutritionConsultationDto,
   UpdateNutritionPlanDto,
   UpsertNutritionMealDto,
@@ -80,6 +83,47 @@ export const nutritionService = {
 
   deleteMeal: async (planId: string, mealId: string): Promise<void> => {
     await api.delete(`/nutrition-plans/${planId}/meals/${mealId}`)
+  },
+
+  addMealItem: async (
+    planId: string,
+    mealId: string,
+    dto: NutritionMealItemInput
+  ): Promise<NutritionPlanMealItem> => {
+    const res = await api.post<{ success: boolean; data: NutritionPlanMealItem }>(
+      `/nutrition-plans/${planId}/meals/${mealId}/items`,
+      dto
+    )
+    return res.data.data
+  },
+
+  updateMealItem: async (
+    planId: string,
+    mealId: string,
+    itemId: string,
+    dto: Partial<NutritionMealItemInput>
+  ): Promise<NutritionPlanMealItem> => {
+    const res = await api.patch<{ success: boolean; data: NutritionPlanMealItem }>(
+      `/nutrition-plans/${planId}/meals/${mealId}/items/${itemId}`,
+      dto
+    )
+    return res.data.data
+  },
+
+  deleteMealItem: async (planId: string, mealId: string, itemId: string): Promise<void> => {
+    await api.delete(`/nutrition-plans/${planId}/meals/${mealId}/items/${itemId}`)
+  },
+
+  copyDay: async (
+    planId: string,
+    dayOfWeek: number,
+    dto: CopyNutritionDayDto
+  ): Promise<NutritionPlan> => {
+    const res = await api.post<{ success: boolean; data: NutritionPlan }>(
+      `/nutrition-plans/${planId}/days/${dayOfWeek}/copy`,
+      dto
+    )
+    return res.data.data
   },
 
   getMemberAssignments: async ({
