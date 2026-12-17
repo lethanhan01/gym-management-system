@@ -83,6 +83,26 @@ export const NOTIFICATION_PATH_HANDLERS: Record<
     if (role === 'owner') return '/owner/feedback'
     return null
   },
+  'nutrition.meal_reminder': (role) => {
+    if (role === 'member') return '/member/nutrition'
+    if (role === 'trainer') return '/trainer/nutrition-plans'
+    return null
+  },
+  nutrition_plan_meal: (role) => {
+    if (role === 'member') return '/member/nutrition'
+    if (role === 'trainer') return '/trainer/nutrition-plans'
+    return null
+  },
+  nutrition_plan_assignment: (role) => {
+    if (role === 'member') return '/member/nutrition'
+    if (role === 'trainer') return '/trainer/nutrition-plans'
+    return null
+  },
+  'nutrition.consultation': (role) => {
+    if (role === 'member') return '/member/chat'
+    if (role === 'trainer') return '/trainer/chat'
+    return null
+  },
 }
 
 export function getNotificationPath(

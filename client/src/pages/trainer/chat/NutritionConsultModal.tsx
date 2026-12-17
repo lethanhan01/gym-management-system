@@ -1,4 +1,4 @@
-import { useState, useMemo, type FormEvent } from 'react'
+import { useEffect, useState, useMemo, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
@@ -13,12 +13,17 @@ import {
   useNutritionPlans,
   useSendNutritionConsultation,
 } from '@/hooks/queries/useNutritionQueries'
+import {
+  getMealTypeSortWeight,
+  getTodayIsoWeekdayVN,
+} from '@/pages/trainer/nutrition/nutrition-labels'
 import { Button, SubmitButton } from '@/components/ui/actions'
 import { Badge } from '@/components/ui/data-display'
 import { Checkbox, Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
 import { Box, Flex, Grid } from '@/components/ui/layout'
 import { TabsBar } from '@/components/ui/navigation'
 import { Modal } from '@/components/ui/overlay'
+import { NutritionConsultMealTab } from './NutritionConsultMealTab'
 
 export interface NutritionConsultModalProps {
   open: boolean
@@ -52,7 +57,7 @@ export function NutritionConsultModal({
   const { t, i18n } = useTranslation('chat')
   const defaultLocale: 'vi' | 'ja' = i18n.language.startsWith('ja') ? 'ja' : 'vi'
 
-  const [mode, setMode] = useState<'advice' | 'plan'>('advice')
+  const [mode, setMode] = useState<'advice' | 'plan' | 'meal'>('advice')
   const [locale, setLocale] = useState<'vi' | 'ja'>(defaultLocale)
   const [topic, setTopic] = useState('')
   const [advice, setAdvice] = useState('')
@@ -64,6 +69,9 @@ export function NutritionConsultModal({
   const [assignPlanToMember, setAssignPlanToMember] = useState(false)
   const [startDate, setStartDate] = useState(todayInput())
   const [notes, setNotes] = useState('')
+  const [selectedDay, setSelectedDay] = useState<number>(() => getTodayIsoWeekdayVN())
+  const [mealId, setMealId] = useState('')
+  const [mealNotes, setMealNotes] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   const progressQuery = useQuery({
@@ -80,10 +88,43 @@ export function NutritionConsultModal({
     () => assignmentsQuery.data?.find((item) => item.status === 'active') ?? null,
     [assignmentsQuery.data]
   )
+  const activePlan = activeAssignment?.plan ?? null
   const activePlans = useMemo(
     () => (plansQuery.data ?? []).filter((plan) => plan.status === 'active'),
     [plansQuery.data]
   )
+
+  const availableMeals = useMemo(() => {
+    if (!activePlan) return []
+    const filtered =
+      activePlan.scheduleMode === 'weekly'
+        ? activePlan.meals.filter((meal) => meal.dayOfWeek === selectedDay)
+        : activePlan.meals.filter((meal) => meal.dayOfWeek == null)
+    return [...filtered].sort(
+      (a, b) =>
+        getMealTypeSortWeight(a.mealType) - getMealTypeSortWeight(b.mealType) ||
+        a.orderIndex - b.orderIndex
+    )
+  }, [activePlan, selectedDay])
+
+  const selectedMeal = useMemo(
+    () => availableMeals.find((meal) => meal.mealId === mealId) ?? null,
+    [availableMeals, mealId]
+  )
+
+  useEffect(() => {
+    if (availableMeals.length === 0) {
+      if (mealId !== '') setMealId('')
+      return
+    }
+    if (!availableMeals.some((meal) => meal.mealId === mealId)) {
+      setMealId(availableMeals[0].mealId)
+    }
+  }, [availableMeals, mealId])
+
+  useEffect(() => {
+    setMealNotes(selectedMeal?.notes ?? '')
+  }, [selectedMeal?.mealId, selectedMeal?.notes])
 
   function clearError(field: string) {
     setErrors((prev) => {
@@ -104,6 +145,9 @@ export function NutritionConsultModal({
     setPlanId('')
     setAssignPlanToMember(false)
     setNotes('')
+    setSelectedDay(getTodayIsoWeekdayVN())
+    setMealId('')
+    setMealNotes('')
     setErrors({})
     onClose()
   }
@@ -125,7 +169,7 @@ export function NutritionConsultModal({
         setErrors(nextErrors)
         return
       }
-    } else {
+    } else if (mode === 'plan') {
       const parsed = planShareSchema.safeParse({ planId })
       if (!parsed.success) {
         setErrors({
@@ -133,14 +177,19 @@ export function NutritionConsultModal({
         })
         return
       }
+    } else if (!mealId) {
+      setErrors({
+        mealId: t('nutritionConsult.errors.mealRequired', 'Vui lòng chọn bữa ăn cần gửi'),
+      })
+      return
     }
 
     try {
-      const res = await sendMutation.mutateAsync(
+      const payload =
         mode === 'advice'
           ? {
               memberId,
-              mode: 'advice',
+              mode: 'advice' as const,
               locale,
               topic: topic.trim(),
               advice: advice.trim(),
@@ -149,16 +198,25 @@ export function NutritionConsultModal({
               targetCarbsG: parseOptionalInt(targetCarbsG),
               targetFatG: parseOptionalInt(targetFatG),
             }
-          : {
-              memberId,
-              mode: 'plan',
-              locale,
-              planId,
-              assignPlanToMember,
-              startDate: assignPlanToMember ? startDate : undefined,
-              notes: notes.trim() || undefined,
-            }
-      )
+          : mode === 'plan'
+            ? {
+                memberId,
+                mode: 'plan' as const,
+                locale,
+                planId,
+                assignPlanToMember,
+                startDate: assignPlanToMember ? startDate : undefined,
+                notes: notes.trim() || undefined,
+              }
+            : {
+                memberId,
+                mode: 'meal' as const,
+                locale,
+                mealId,
+                notes: mealNotes,
+              }
+
+      const res = await sendMutation.mutateAsync(payload)
 
       useChatStore.getState().handleIncomingMessage(res.message)
 
@@ -262,13 +320,14 @@ export function NutritionConsultModal({
           variant="pills"
           value={mode}
           onChange={(v) => {
-            setMode(v === 'plan' ? 'plan' : 'advice')
+            setMode(v === 'plan' ? 'plan' : v === 'meal' ? 'meal' : 'advice')
             setErrors({})
           }}
           aria-label={t('nutritionConsult.modeAria', 'Chế độ tư vấn dinh dưỡng')}
           items={[
             { value: 'advice', label: t('nutritionConsult.tabAdvice', 'Gửi lời khuyên') },
             { value: 'plan', label: t('nutritionConsult.tabPlan', 'Chia sẻ / Gán giáo án') },
+            { value: 'meal', label: t('nutritionConsult.tabMeal', 'Gửi bữa ăn') },
           ]}
         />
 
@@ -354,7 +413,9 @@ export function NutritionConsultModal({
               />
             </FormField>
           </Box>
-        ) : (
+        ) : null}
+
+        {mode === 'plan' ? (
           <Box className="space-y-3">
             <FormField
               label={t('nutritionConsult.selectPlanLabel', 'Chọn giáo án dinh dưỡng (đang kích hoạt)')}
@@ -409,13 +470,41 @@ export function NutritionConsultModal({
               />
             </FormField>
           </Box>
-        )}
+        ) : null}
+
+        {mode === 'meal' ? (
+          <NutritionConsultMealTab
+            activePlan={activePlan}
+            selectedDay={selectedDay}
+            availableMeals={availableMeals}
+            mealId={mealId}
+            selectedMeal={selectedMeal}
+            mealNotes={mealNotes}
+            mealError={errors.mealId}
+            onChangeDay={(day) => {
+              setSelectedDay(day)
+              clearError('mealId')
+            }}
+            onChangeMealId={(nextMealId) => {
+              setMealId(nextMealId)
+              clearError('mealId')
+            }}
+            onChangeMealNotes={setMealNotes}
+            onGoToAssignPlan={() => {
+              setMode('plan')
+              setErrors({})
+            }}
+          />
+        ) : null}
 
         <Flex justify="end" gap={2} className="pt-2 border-t border-line-subtle">
           <Button type="button" variant="outline-white" onClick={resetAndClose}>
             {t('nutritionConsult.cancel', 'Hủy')}
           </Button>
-          <SubmitButton loading={sendMutation.isPending}>
+          <SubmitButton
+            loading={sendMutation.isPending}
+            disabled={mode === 'meal' && !selectedMeal}
+          >
             {t('nutritionConsult.submit', 'Gửi thẻ tư vấn')}
           </SubmitButton>
         </Flex>

@@ -22,6 +22,7 @@ import {
   LineDeliveryStatus,
   LineMessagingService,
 } from '../line-messaging/line-messaging.service'
+import { getFlexLocales } from '../line-messaging/line-flex-locales'
 import { NotificationsService } from '../notifications/notifications.service'
 import { PrismaService } from '../prisma/prisma.service'
 import { AssignNutritionPlanDto } from './dto/assign-nutrition-plan.dto'
@@ -35,6 +36,7 @@ import {
   UpdateNutritionMealDto,
   UpdateNutritionMealItemDto,
 } from './dto/upsert-nutrition-meal.dto'
+import { getVietnamDateContext } from './nutrition-meal-reminder.scheduler'
 import {
   PresentedNutritionAssignment,
   PresentedNutritionMeal,
@@ -1239,6 +1241,157 @@ export class NutritionPlansService {
         member.userId,
         flex,
         'nutrition.consultation.advice'
+      )
+
+      return {
+        message: chatMessage,
+        assignment: null,
+        lineDeliveryStatus,
+      }
+    }
+
+    if (dto.mode === 'meal') {
+      if (!dto.mealId) {
+        throw new BadRequestException({
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: 'Vui long chon bua an can gui',
+        })
+      }
+
+      const activeAssignment = await this.prisma.memberNutritionPlan.findFirst({
+        where: {
+          memberId,
+          status: NutritionAssignmentStatus.active,
+          plan: {
+            deletedAt: null,
+            status: NutritionPlanStatus.active,
+          },
+        },
+        select: {
+          assignmentId: true,
+          planId: true,
+          plan: { select: { scheduleMode: true } },
+        },
+      })
+
+      if (!activeAssignment) {
+        throw new BadRequestException({
+          success: false,
+          code: 'NO_ACTIVE_NUTRITION_PLAN',
+          message: 'Hoc vien hien chua duoc gan giao an dinh duong dang hoat dong',
+        })
+      }
+
+      const meal = await this.prisma.nutritionPlanMeal.findFirst({
+        where: {
+          mealId: BigInt(dto.mealId),
+          planId: activeAssignment.planId,
+          deletedAt: null,
+        },
+        include: MEAL_ITEMS_INCLUDE,
+      })
+
+      if (!meal) {
+        throw new NotFoundException({
+          success: false,
+          code: 'MEAL_NOT_FOUND',
+          message: 'Bua an khong ton tai trong giao an dinh duong hien tai cua hoc vien',
+        })
+      }
+
+      // Q7: PT pre-fill trong modal có thể sửa hoặc xóa trắng; chỉ fallback meal.notes nếu caller bỏ qua field notes
+      const resolvedNotes = dto.notes !== undefined ? (dto.notes.trim() || null) : meal.notes
+
+      const flex = this.lineMessaging.buildNutritionMealReminderFlexMessage(
+        {
+          mealType: meal.mealType,
+          mealName: meal.name,
+          macros: {
+            calories: meal.calories,
+            proteinG: meal.proteinG,
+            carbsG: meal.carbsG,
+            fatG: meal.fatG,
+          },
+          items: meal.items.map((item) => ({
+            foodName: item.foodName,
+            quantity: Number(item.quantity),
+            unit: item.unit,
+          })),
+          portion: meal.portion,
+          notes: resolvedNotes,
+        },
+        locale
+      )
+
+      const chatMessage = await this.chatService.createFlexMessageForPrimaryPair({
+        memberId,
+        trainerStaffId: callerStaffId,
+        senderUserId: caller.userId,
+        flexMessage: flex,
+        throwOnIneligible: true,
+      })
+      if (!chatMessage) {
+        throw new BadRequestException({
+          success: false,
+          code: 'CHAT_DISPATCH_FAILED',
+          message: 'Khong the gui the thuc don bua an vao hoi thoai',
+        })
+      }
+
+      await this.chatGateway.broadcastNewMessage(chatMessage.conversationId, chatMessage)
+
+      const { todayStr, isoWeekday } = getVietnamDateContext()
+      const mealDict = getFlexLocales(locale).nutritionMealReminder
+      const mealTypeLabel = mealDict.mealTypeLabels[meal.mealType] ?? mealDict.mealTypeLabels.breakfast
+      const kcalSuffix = meal.calories != null ? ` (${meal.calories} kcal)` : ''
+      const isTodayMeal =
+        activeAssignment.plan.scheduleMode === NutritionScheduleMode.daily ||
+        meal.dayOfWeek === isoWeekday
+
+      const notifBase = {
+        type: 'nutrition.meal_reminder',
+        title:
+          locale === 'ja'
+            ? `${mealTypeLabel}の食事メニュー`
+            : `Thực đơn ${mealTypeLabel.toLowerCase()}`,
+        message: `${meal.name}${kcalSuffix}`,
+        resourceType: 'nutrition_plan_meal',
+        resourceId: meal.mealId.toString(),
+        metadata: {
+          assignmentId: activeAssignment.assignmentId.toString(),
+          planId: activeAssignment.planId.toString(),
+          mealId: meal.mealId.toString(),
+          mealType: meal.mealType,
+          trainerName,
+          conversationId: chatMessage.conversationId,
+          date: todayStr,
+        },
+      }
+
+      // Q9: nếu là bữa hôm nay, lần gửi tay đầu đánh dấu chung dedupeKey để Cron tự bỏ qua; các lần gửi lại dùng key riêng
+      if (isTodayMeal) {
+        const claimedDaily = await this.notifications.safeNotifyUser(member.userId, {
+          ...notifBase,
+          dedupeKey: `nutrition:meal:${activeAssignment.assignmentId.toString()}:${meal.mealId.toString()}:${todayStr}`,
+        })
+        if (!claimedDaily) {
+          await this.notifications.safeNotifyUser(member.userId, {
+            ...notifBase,
+            dedupeKey: `nutrition:meal:manual:${chatMessage.messageId}`,
+          })
+        }
+      } else {
+        await this.notifications.safeNotifyUser(member.userId, {
+          ...notifBase,
+          dedupeKey: `nutrition:meal:manual:${chatMessage.messageId}`,
+        })
+      }
+
+      const lineDeliveryStatus = await this.lineMessaging.safePushFlexToUser(
+        member.userId,
+        flex,
+        'nutrition.meal_reminder.manual'
       )
 
       return {

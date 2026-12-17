@@ -77,6 +77,7 @@ export class EnvironmentVariables {
   @IsOptional() @IsNumber() LINE_REMINDER_MINUTES: number = 30
   @IsOptional() @IsString() LINE_MESSAGING_ENABLED: string = 'false'
   @IsOptional() @IsIn(['vi', 'ja']) LINE_MESSAGE_LOCALE: 'vi' | 'ja' = 'vi'
+  @IsOptional() @IsBooleanString() NUTRITION_MEAL_REMINDER_ENABLED: string = 'true'
 
   @IsOptional() @IsString() EXERCISEDB_API_KEY?: string
   @IsOptional() @IsBooleanString() EXERCISEDB_SYNC_ENABLED: string = 'false'

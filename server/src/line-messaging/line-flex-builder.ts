@@ -4,11 +4,12 @@ import {
   FLEX_THEME,
 } from './line-flex-tokens'
 import {
+  FlexNutritionMealType,
   getFlexLocales,
   LineMessageLocale,
 } from './line-flex-locales'
 
-export { LineMessageLocale }
+export { FlexNutritionMealType, LineMessageLocale }
 
 export interface LineFlexText {
   type: 'text'
@@ -924,6 +925,104 @@ export function buildNutritionAdviceFlex(
     rows,
     primaryButton: {
       label: data.hasActiveNutritionPlan ? t.buttons.openNutrition : t.buttons.openChat,
+      uri: liffUrl,
+    },
+  })
+}
+
+export interface FlexNutritionMealItemInput {
+  foodName: string
+  quantity: number
+  unit: string
+}
+
+const COMPACT_MEAL_UNITS = new Set(['g', 'ml', 'kg', 'l'])
+const MAX_FLEX_MEAL_ITEMS = 8
+const MAIN_MEAL_TYPES = new Set<FlexNutritionMealType>(['breakfast', 'lunch', 'dinner'])
+
+function formatFlexMealItemQtyUnit(quantity: number, unit: string): string {
+  const numStr = Number.isInteger(quantity)
+    ? String(quantity)
+    : Number(quantity.toFixed(2)).toString()
+  const cleanUnit = unit.trim()
+  if (!cleanUnit) return numStr
+  return COMPACT_MEAL_UNITS.has(cleanUnit.toLowerCase())
+    ? `${numStr}${cleanUnit}`
+    : `${numStr} ${cleanUnit}`
+}
+
+function formatFlexMealItemsLines(
+  items: FlexNutritionMealItemInput[] | undefined,
+  portion: string | null | undefined,
+  moreItemsLabel: (count: number) => string
+): string | undefined {
+  const validItems = (items ?? []).filter((item) => item.foodName?.trim())
+  if (validItems.length > 0) {
+    const visible = validItems.slice(0, MAX_FLEX_MEAL_ITEMS)
+    const lines = visible.map(
+      (item, idx) =>
+        `${idx + 1}. ${item.foodName.trim()} — ${formatFlexMealItemQtyUnit(item.quantity, item.unit)}`
+    )
+    const overflow = validItems.length - visible.length
+    if (overflow > 0) {
+      lines.push(moreItemsLabel(overflow))
+    }
+    return truncateText(lines.join('\n'), 500)
+  }
+
+  const trimmedPortion = portion?.trim()
+  return trimmedPortion ? truncateText(trimmedPortion, 200) : undefined
+}
+
+/**
+ * 16. Gửi thực đơn dinh dưỡng từng bữa (nutrition.meal_reminder — Cron & PT gửi thủ công)
+ */
+export function buildNutritionMealReminderFlex(
+  data: {
+    mealType: FlexNutritionMealType
+    mealName: string
+    macros?: MacroSummaryInput
+    items?: FlexNutritionMealItemInput[]
+    portion?: string | null
+    notes?: string | null
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionMealReminder
+  const mealName = truncateText(data.mealName?.trim() || t.fallbacks.mealName, 120)
+  const mealTypeLabel = t.mealTypeLabels[data.mealType] ?? t.mealTypeLabels.breakfast
+  const badgeLabel = t.mealTypeBadges[data.mealType] ?? t.mealTypeBadges.breakfast
+  const macroText = data.macros
+    ? formatMacroSummary({
+        calories: data.macros.calories,
+        proteinG: data.macros.proteinG,
+        carbsG: data.macros.carbsG,
+        fatG: data.macros.fatG,
+      })
+    : undefined
+  const menuText = formatFlexMealItemsLines(data.items, data.portion, t.moreItems)
+
+  const rows: Array<{ label: string; value: string }> = []
+  if (macroText) {
+    rows.push({ label: t.labels.macros, value: macroText })
+  }
+  if (menuText) {
+    rows.push({ label: t.labels.menu, value: menuText })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 240) })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone: MAIN_MEAL_TYPES.has(data.mealType) ? 'success' : 'info',
+    badgeLabel,
+    title: mealName,
+    altText: t.altText({ mealTypeLabel, mealName }),
+    rows,
+    primaryButton: {
+      label: t.buttons.viewPlan,
       uri: liffUrl,
     },
   })

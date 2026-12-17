@@ -152,7 +152,7 @@ export interface AssignNutritionPlanDto {
 
 export interface SendNutritionConsultationDto {
   memberId: string
-  mode: 'advice' | 'plan'
+  mode: 'advice' | 'plan' | 'meal'
   locale?: 'vi' | 'ja'
   topic?: string
   advice?: string
@@ -164,5 +164,6 @@ export interface SendNutritionConsultationDto {
   planId?: string
   assignPlanToMember?: boolean
   startDate?: string
+  mealId?: string
   notes?: string
 }

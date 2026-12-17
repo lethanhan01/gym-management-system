@@ -256,6 +256,32 @@ export interface LineFlexNutritionAdviceLocales {
   }
 }
 
+export type FlexNutritionMealType =
+  | 'breakfast'
+  | 'lunch'
+  | 'dinner'
+  | 'snack'
+  | 'pre_workout'
+  | 'post_workout'
+
+export interface LineFlexNutritionMealReminderLocales {
+  mealTypeBadges: Record<FlexNutritionMealType, string>
+  mealTypeLabels: Record<FlexNutritionMealType, string>
+  altText: (params: { mealTypeLabel: string; mealName: string }) => string
+  labels: {
+    macros: string
+    menu: string
+    notes: string
+  }
+  moreItems: (count: number) => string
+  buttons: {
+    viewPlan: string
+  }
+  fallbacks: {
+    mealName: string
+  }
+}
+
 export interface LineFlexDictionary {
   common: LineFlexCommonLocales
   trainingCreated: LineFlexTrainingLocales
@@ -273,6 +299,7 @@ export interface LineFlexDictionary {
   workoutPlanAssigned: LineFlexWorkoutPlanAssignedLocales
   nutritionPlanAssigned: LineFlexNutritionPlanAssignedLocales
   nutritionAdvice: LineFlexNutritionAdviceLocales
+  nutritionMealReminder: LineFlexNutritionMealReminderLocales
 }
 
 export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = {
@@ -544,6 +571,37 @@ export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = 
       fallbacks: {
         topic: 'Chế độ dinh dưỡng',
         trainerName: 'Huấn luyện viên',
+      },
+    },
+    nutritionMealReminder: {
+      mealTypeBadges: {
+        breakfast: 'BỮA SÁNG',
+        snack: 'BỮA PHỤ',
+        lunch: 'BỮA TRƯA',
+        pre_workout: 'TRƯỚC TẬP',
+        post_workout: 'SAU TẬP',
+        dinner: 'BỮA TỐI',
+      },
+      mealTypeLabels: {
+        breakfast: 'Bữa sáng',
+        snack: 'Bữa phụ',
+        lunch: 'Bữa trưa',
+        pre_workout: 'Trước tập',
+        post_workout: 'Sau tập',
+        dinner: 'Bữa tối',
+      },
+      altText: ({ mealTypeLabel, mealName }) => `[RoGym] ${mealTypeLabel}: ${mealName}`,
+      labels: {
+        macros: 'Dinh dưỡng',
+        menu: 'Thực đơn',
+        notes: 'Ghi chú',
+      },
+      moreItems: (count) => `...+${count} món khác`,
+      buttons: {
+        viewPlan: 'Xem thực đơn',
+      },
+      fallbacks: {
+        mealName: 'Thực đơn bữa ăn',
       },
     },
   },
@@ -819,6 +877,37 @@ export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = 
       fallbacks: {
         topic: '食事・栄養管理',
         trainerName: '担当PT',
+      },
+    },
+    nutritionMealReminder: {
+      mealTypeBadges: {
+        breakfast: '朝食',
+        snack: '間食',
+        lunch: '昼食',
+        pre_workout: 'トレ前',
+        post_workout: 'トレ後',
+        dinner: '夕食',
+      },
+      mealTypeLabels: {
+        breakfast: '朝食',
+        snack: '間食',
+        lunch: '昼食',
+        pre_workout: 'トレ前',
+        post_workout: 'トレ後',
+        dinner: '夕食',
+      },
+      altText: ({ mealTypeLabel, mealName }) => `[RoGym] ${mealTypeLabel}：${mealName}`,
+      labels: {
+        macros: '栄養目安',
+        menu: 'メニュー',
+        notes: 'メモ',
+      },
+      moreItems: (count) => `...他${count}品`,
+      buttons: {
+        viewPlan: '食事プランを見る',
+      },
+      fallbacks: {
+        mealName: '食事メニュー',
       },
     },
   },

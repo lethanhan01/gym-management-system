@@ -11,6 +11,7 @@ import {
   buildFeedbackRespondedFlex,
   buildHelpAutoReplyFlex,
   buildNutritionAdviceFlex,
+  buildNutritionMealReminderFlex,
   buildNutritionPlanAssignedFlex,
   buildPaymentSuccessFlex,
   buildSubscriptionExpiringFlex,
@@ -23,6 +24,8 @@ import {
   buildWelcomeFlex,
   buildWorkoutPlanAssignedFlex,
   FlexNutritionGoalType,
+  FlexNutritionMealItemInput,
+  FlexNutritionMealType,
   formatAmount,
   LineFlexMessage,
   LineMessageLocale,
@@ -90,6 +93,7 @@ export type LineMockSample =
   | 'workout-plan-assigned'
   | 'nutrition-plan-assigned'
   | 'nutrition-advice'
+  | 'nutrition-meal-reminder'
   | 'welcome'
   | 'help'
 
@@ -610,6 +614,48 @@ export class LineMessagingService {
       return true
     }
 
+    if (type === 'nutrition-meal-reminder') {
+      const liffUrl = this.buildLiffUrl('/member/nutrition')
+      const flexMsg = buildNutritionMealReminderFlex(
+        {
+          mealType: 'lunch',
+          mealName:
+            targetLocale === 'ja'
+              ? '鶏むね肉グリル・玄米＆ブロッコリー'
+              : 'Ức gà áp chảo, cơm gạo lứt & bông cải',
+          macros: { calories: 580, proteinG: 54, carbsG: 58, fatG: 14 },
+          items:
+            targetLocale === 'ja'
+              ? [
+                  { foodName: '鶏むね肉グリル（皮なし）', quantity: 180, unit: 'g' },
+                  { foodName: '玄米ごはん', quantity: 150, unit: 'g' },
+                  { foodName: '茹でブロッコリー', quantity: 150, unit: 'g' },
+                ]
+              : [
+                  { foodName: 'Ức gà phi lê áp chảo', quantity: 180, unit: 'g' },
+                  { foodName: 'Cơm gạo lứt', quantity: 150, unit: 'g' },
+                  { foodName: 'Bông cải xanh luộc', quantity: 150, unit: 'g' },
+                ],
+          notes:
+            targetLocale === 'ja'
+              ? '12:00 – 塩胡椒・レモン汁で下味をつけ、油を控えてグリル調理。'
+              : '12:00 – Ướp gà với tiêu, tỏi, chanh; luộc bông cải giữ độ giòn.',
+        },
+        targetLocale,
+        liffUrl
+      )
+      this.addMockOutbox({
+        kind: 'push',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
     return false
   }
 
@@ -895,6 +941,28 @@ export class LineMessagingService {
       },
       targetLocale,
       this.buildLiffUrl(redirectPath)
+    )
+  }
+
+  /**
+   * Dựng LineFlexMessage cho thực đơn từng bữa ăn (dùng chung Cron tự động & PT gửi thủ công).
+   */
+  buildNutritionMealReminderFlexMessage(
+    params: {
+      mealType: FlexNutritionMealType
+      mealName: string
+      macros?: MacroSummaryInput
+      items?: FlexNutritionMealItemInput[]
+      portion?: string | null
+      notes?: string | null
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    return buildNutritionMealReminderFlex(
+      params,
+      targetLocale,
+      this.buildLiffUrl('/member/nutrition')
     )
   }
 

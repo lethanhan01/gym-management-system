@@ -104,6 +104,16 @@
     "modeAria": "Chế độ tư vấn dinh dưỡng",
     "tabAdvice": "Gửi lời khuyên",
     "tabPlan": "Chia sẻ / Gán giáo án",
+    "tabMeal": "Gửi bữa ăn",
+    "mealDayAria": "Chọn ngày trong tuần",
+    "selectMealLabel": "Chọn bữa ăn trong giáo án hiện tại",
+    "selectMealPlaceholder": "Chọn bữa ăn...",
+    "mealPreviewTitle": "Chi tiết bữa ăn sẽ gửi",
+    "mealNotesLabel": "Ghi chú chế biến / nhắn thêm cho học viên",
+    "mealNotesPlaceholder": "Chỉnh sửa hướng dẫn chế biến hoặc để trống...",
+    "noActivePlanForMeal": "Học viên chưa được gán giáo án dinh dưỡng đang hoạt động.",
+    "goToAssignPlan": "Chuyển sang gán giáo án",
+    "noMealsForDay": "Không có bữa ăn nào cho ngày đã chọn.",
     "topicLabel": "Chủ đề tư vấn",
     "topicPlaceholder": "Ví dụ: Bổ sung đạm sau buổi tập",
     "adviceLabel": "Lời khuyên chi tiết",
@@ -126,6 +136,7 @@
       "topicRequired": "Vui lòng nhập chủ đề tư vấn",
       "adviceRequired": "Vui lòng nhập nội dung lời khuyên",
       "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
+      "mealRequired": "Vui lòng chọn bữa ăn cần gửi",
       "submitFailed": "Không thể gửi tư vấn dinh dưỡng"
     }
   }

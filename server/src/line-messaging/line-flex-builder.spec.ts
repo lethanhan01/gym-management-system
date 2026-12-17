@@ -13,6 +13,7 @@ import {
   buildFlexBubbleBase,
   buildHelpAutoReplyFlex,
   buildNutritionAdviceFlex,
+  buildNutritionMealReminderFlex,
   buildNutritionPlanAssignedFlex,
   buildPaymentSuccessFlex,
   buildSubscriptionExpiringFlex,
@@ -1139,6 +1140,76 @@ describe('LineFlexBuilder, LineFlexTokens & LineFlexLocales (Phase 1)', () => {
         action: { label: string }
       }
       expect(btnWithoutPlan.action.label).toBe('チャットで詳細を見る')
+    })
+
+    it('buildNutritionMealReminderFlex dựng thẻ gọn 2–3 hàng cho cả VI và JA, giới hạn 8 món & fallback portion', () => {
+      const breakfastVi = buildNutritionMealReminderFlex(
+        {
+          mealType: 'breakfast',
+          mealName: 'Yến mạch sữa tươi & trứng ốp la',
+          macros: { calories: 460, proteinG: 28, carbsG: 52, fatG: 15 },
+          items: [
+            { foodName: 'Yến mạch cán dẹt', quantity: 60, unit: 'g' },
+            { foodName: 'Sữa tươi tách béo', quantity: 200, unit: 'ml' },
+            { foodName: 'Whey Protein', quantity: 1.5, unit: 'muỗng' },
+          ],
+          notes: '07:00 – Dùng ít dầu oliu.',
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+
+      const badgeVi = breakfastVi.contents.header?.contents[1] as LineFlexBox
+      expect(badgeVi.backgroundColor).toBe(FLEX_BADGE_TONES.success.backgroundColor)
+      expect((badgeVi.contents[0] as { text: string }).text).toBe('BỮA SÁNG')
+      expect(breakfastVi.altText).toBe('[RoGym] Bữa sáng: Yến mạch sữa tươi & trứng ốp la')
+
+      const rowsVi = (breakfastVi.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(rowsVi).toHaveLength(3)
+      expect((rowsVi[0].contents[1] as { text: string }).text).toBe('460 kcal · P 28g · C 52g · F 15g')
+      expect((rowsVi[1].contents[1] as { text: string }).text).toBe(
+        '1. Yến mạch cán dẹt — 60g\n2. Sữa tươi tách béo — 200ml\n3. Whey Protein — 1.5 muỗng'
+      )
+      expect((rowsVi[2].contents[1] as { text: string }).text).toBe('07:00 – Dùng ít dầu oliu.')
+
+      const overflowJa = buildNutritionMealReminderFlex(
+        {
+          mealType: 'post_workout',
+          mealName: 'トレ後リカバリー',
+          items: Array.from({ length: 10 }, (_, idx) => ({
+            foodName: `食材${idx + 1}`,
+            quantity: 50,
+            unit: 'g',
+          })),
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+
+      const badgeJa = overflowJa.contents.header?.contents[1] as LineFlexBox
+      expect(badgeJa.backgroundColor).toBe(FLEX_BADGE_TONES.info.backgroundColor)
+      expect((badgeJa.contents[0] as { text: string }).text).toBe('トレ後')
+      const rowsJa = (overflowJa.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(rowsJa).toHaveLength(1)
+      expect((rowsJa[0].contents[1] as { text: string }).text).toContain('...他2品')
+
+      const fallbackPortion = buildNutritionMealReminderFlex(
+        {
+          mealType: 'dinner',
+          mealName: 'Bữa tối đơn giản',
+          items: [],
+          portion: '160g cá hồi + 150g khoai lang',
+          notes: 'x'.repeat(300),
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      const fallbackRows = (fallbackPortion.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(fallbackRows).toHaveLength(2)
+      expect((fallbackRows[0].contents[1] as { text: string }).text).toBe(
+        '160g cá hồi + 150g khoai lang'
+      )
+      expect((fallbackRows[1].contents[1] as { text: string }).text.length).toBe(240)
     })
   })
 })

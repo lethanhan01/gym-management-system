@@ -17,8 +17,8 @@ export class SendNutritionConsultationDto {
   @Matches(/^\d+$/, { message: 'memberId phai la so nguyen duong' })
   memberId: string
 
-  @IsIn(['advice', 'plan'])
-  mode: 'advice' | 'plan'
+  @IsIn(['advice', 'plan', 'meal'])
+  mode: 'advice' | 'plan' | 'meal'
 
   @IsOptional()
   @IsIn(['vi', 'ja'])
@@ -85,6 +85,13 @@ export class SendNutritionConsultationDto {
   @IsString()
   @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'startDate phai co dinh dang YYYY-MM-DD' })
   startDate?: string
+
+  // Fields cho mode === 'meal'
+  @IsOptional()
+  @Transform(({ value }) => (value != null ? String(value) : value))
+  @IsString()
+  @Matches(/^\d+$/, { message: 'mealId phai la so nguyen duong' })
+  mealId?: string
 
   @IsOptional()
   @IsString()

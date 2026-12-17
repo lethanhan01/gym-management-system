@@ -104,6 +104,16 @@
     "modeAria": "栄養アドバイスモード",
     "tabAdvice": "アドバイス送信",
     "tabPlan": "プラン共有・割当",
+    "tabMeal": "食事メニュー送信",
+    "mealDayAria": "曜日を選択",
+    "selectMealLabel": "現在のプランから食事を選択",
+    "selectMealPlaceholder": "食事を選択...",
+    "mealPreviewTitle": "送信する食事内容プレビュー",
+    "mealNotesLabel": "調理メモ・受講生へのメッセージ",
+    "mealNotesPlaceholder": "調理法や補足メモを編集（空欄可）...",
+    "noActivePlanForMeal": "受講生に公開中の栄養プランが割り当てられていません。",
+    "goToAssignPlan": "プラン割当へ移動",
+    "noMealsForDay": "選択した曜日に食事が登録されていません。",
     "topicLabel": "テーマ",
     "topicPlaceholder": "例：トレーニング後のタンパク質補給",
     "adviceLabel": "詳しいアドバイス",
@@ -126,6 +136,7 @@
       "topicRequired": "テーマを入力してください",
       "adviceRequired": "アドバイス内容を入力してください",
       "planRequired": "栄養プランを選択してください",
+      "mealRequired": "送信する食事を選択してください",
       "submitFailed": "栄養アドバイスの送信に失敗しました"
     }
   }

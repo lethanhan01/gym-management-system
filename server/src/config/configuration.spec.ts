@@ -53,6 +53,17 @@ describe('validateConfig LINE messaging', () => {
     )
   })
 
+  it('defaults NUTRITION_MEAL_REMINDER_ENABLED to true and validates boolean string', () => {
+    expect(validateConfig({ ...lineConfigBaseEnv }).NUTRITION_MEAL_REMINDER_ENABLED).toBe('true')
+    expect(
+      validateConfig({ ...lineConfigBaseEnv, NUTRITION_MEAL_REMINDER_ENABLED: 'false' })
+        .NUTRITION_MEAL_REMINDER_ENABLED
+    ).toBe('false')
+    expect(() =>
+      validateConfig({ ...lineConfigBaseEnv, NUTRITION_MEAL_REMINDER_ENABLED: 'yes' })
+    ).toThrow(/NUTRITION_MEAL_REMINDER_ENABLED/)
+  })
+
   it('requires LINE messaging credentials and LIFF URL when messaging is enabled', () => {
     expect(() => validateConfig({ ...lineConfigBaseEnv, LINE_MESSAGING_ENABLED: 'true' })).toThrow(
       /LINE_CHANNEL_ACCESS_TOKEN[\s\S]*LINE_CHANNEL_SECRET[\s\S]*LINE_LIFF_URL/

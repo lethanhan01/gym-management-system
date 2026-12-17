@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   ForbiddenException,
+  NotFoundException,
 } from '@nestjs/common'
 import {
   NutritionAssignmentStatus,
@@ -32,6 +33,7 @@ describe('NutritionPlansService', () => {
     getLocale: jest.Mock
     buildNutritionPlanAssignedFlexMessage: jest.Mock
     buildNutritionAdviceFlexMessage: jest.Mock
+    buildNutritionMealReminderFlexMessage: jest.Mock
     safePushFlexToUser: jest.Mock
   }
   let chatService: {
@@ -173,6 +175,7 @@ describe('NutritionPlansService', () => {
       getLocale: jest.fn().mockReturnValue('vi'),
       buildNutritionPlanAssignedFlexMessage: jest.fn().mockReturnValue(mockFlex),
       buildNutritionAdviceFlexMessage: jest.fn().mockReturnValue(mockFlex),
+      buildNutritionMealReminderFlexMessage: jest.fn().mockReturnValue(mockFlex),
       safePushFlexToUser: jest.fn().mockResolvedValue('sent'),
     }
     chatService = {
@@ -686,5 +689,87 @@ describe('NutritionPlansService', () => {
     prisma.memberNutritionPlan.findFirst.mockResolvedValue(null)
 
     await expect(service.findOne(100n, memberCaller)).rejects.toThrow(ForbiddenException)
+  })
+
+  it('sends single meal menu via mode="meal", claims daily dedupeKey, and falls back to manual key on resend (Q7 & Q9)', async () => {
+    prisma.member.findFirst.mockResolvedValue({
+      memberId: 40n,
+      userId: 30n,
+      primaryTrainerId: 20n,
+    })
+    prisma.memberNutritionPlan.findFirst.mockResolvedValue({
+      assignmentId: 501n,
+      planId: 100n,
+      plan: { scheduleMode: NutritionScheduleMode.daily },
+    })
+    prisma.nutritionPlanMeal.findFirst.mockResolvedValue(
+      makeMeal({
+        mealId: 200n,
+        name: 'Ức gà áp chảo',
+        notes: 'Ghi chú gốc',
+        items: [makeMealItem()],
+      })
+    )
+
+    // Lần 1: PT xóa trắng ô ghi chú (notes: '') -> Flex nhận notes: null, claim daily dedupeKey
+    const firstRes = await service.sendConsultation(
+      { memberId: '40', mode: 'meal', locale: 'ja', mealId: '200', notes: '' },
+      trainerCaller
+    )
+    expect(firstRes.lineDeliveryStatus).toBe('sent')
+    expect(lineMessaging.buildNutritionMealReminderFlexMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mealName: 'Ức gà áp chảo',
+        notes: null,
+        items: [{ foodName: 'Ức gà phi lê', quantity: 180, unit: 'g' }],
+      }),
+      'ja'
+    )
+    expect(notifications.safeNotifyUser).toHaveBeenCalledWith(
+      30n,
+      expect.objectContaining({
+        type: 'nutrition.meal_reminder',
+        dedupeKey: expect.stringMatching(/^nutrition:meal:501:200:\d{4}-\d{2}-\d{2}$/),
+      })
+    )
+
+    // Lần 2 trong cùng ngày: daily key đã tồn tại -> fallback manual dedupeKey, vẫn gửi bình thường
+    notifications.safeNotifyUser.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
+    await service.sendConsultation(
+      { memberId: '40', mode: 'meal', mealId: '200' }, // bỏ qua notes -> fallback meal.notes
+      trainerCaller
+    )
+    expect(lineMessaging.buildNutritionMealReminderFlexMessage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ notes: 'Ghi chú gốc' }),
+      'vi'
+    )
+    expect(notifications.safeNotifyUser).toHaveBeenLastCalledWith(
+      30n,
+      expect.objectContaining({ dedupeKey: 'nutrition:meal:manual:999' })
+    )
+  })
+
+  it('rejects mode="meal" when member has no active nutrition plan or mealId is outside active plan (IDOR guard)', async () => {
+    prisma.member.findFirst.mockResolvedValue({
+      memberId: 40n,
+      userId: 30n,
+      primaryTrainerId: 20n,
+    })
+    prisma.memberNutritionPlan.findFirst.mockResolvedValue(null)
+
+    await expect(
+      service.sendConsultation({ memberId: '40', mode: 'meal', mealId: '200' }, trainerCaller)
+    ).rejects.toThrow(BadRequestException)
+
+    prisma.memberNutritionPlan.findFirst.mockResolvedValue({
+      assignmentId: 501n,
+      planId: 100n,
+      plan: { scheduleMode: NutritionScheduleMode.weekly },
+    })
+    prisma.nutritionPlanMeal.findFirst.mockResolvedValue(null)
+
+    await expect(
+      service.sendConsultation({ memberId: '40', mode: 'meal', mealId: '999' }, trainerCaller)
+    ).rejects.toThrow(NotFoundException)
   })
 })
