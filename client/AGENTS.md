@@ -31,7 +31,7 @@ Hard constraints and routing for every edit, refactor, or test inside `client/`.
 - **Client & Derived State:** Use the 4 Zustand stores (`authStore`, `themeStore`, `chat.store`, `workoutSessionControlStore`) with atomic selectors, URL search params for filters/tabs, and render-time computation for derived values.
 - **i18n, Date, Logging:** Render all user-facing copy via `useTranslation()` (`vi`/`ja`); format dates via `@/utils/date` (`formatDate`, `formatDateTime`, `formatTimeSlot`); handle feedback/errors/logs via `@/lib/toast`, `@/lib/api-error`, and `@/lib/logger` (zero `console.log`).
 - **Code & Mobile Hygiene:** Keep `.tsx` files ≤ 250 lines, JSX nesting ≤ 4, prop drilling ≤ 2, zero `any`, explicit ternary guards (`items.length > 0 ? <List /> : null`), `lucide-react`/`<Icon>` instead of raw `<svg>`, and ≥ 44px touch targets (`min-h-11`) for LINE LIFF mobile (`@line/liff-mock`).
-- **Testing:** Prefer accessible Testing Library queries (`getByRole` with name → `getByLabelText` → `getByText`) and `createTestQueryClient` / `renderWithQueryClient` from `@/test/query-test-utils`.
+- **Testing:** Follow [`.agents/rules/testing-standards.md`](../.agents/rules/testing-standards.md); use accessible queries (`getByRole` → `getByLabelText` → `getByText`), `renderWithQueryClient` (`@/test/query-test-utils`), `audit:testing`, and `scripts/run-test-safe.ps1` for full suites (`minWorkers: 1`, `maxWorkers: 2`).
 
 ## 5. Skill Routing and Precedence Rule
 
@@ -50,6 +50,7 @@ Invoke matching skills by name when relevant:
 | Master 19 rules & PR DoD | [`FRONTEND_CONVENTIONS.md`](./FRONTEND_CONVENTIONS.md) |
 | 17 deep topics & `src/*/README.md` catalog | [`docs/README.md`](./docs/README.md) |
 | Markdown paths & Mermaid rules | [`.agents/rules/markdown-standards.md`](../.agents/rules/markdown-standards.md) |
+| Testing & hardware-safe rules | [`.agents/rules/testing-standards.md`](../.agents/rules/testing-standards.md) |
 
 Before finishing any change in `client/`, pass all gates with zero new `audit:strict` errors (Boy Scout Rule):
 ```bash

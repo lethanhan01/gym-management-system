@@ -35,9 +35,10 @@ Hard constraints, unwritten architecture contracts, and verification gates for `
 ## 4. File Naming, Testing, and Verification Gate
 
 - Name files in `kebab-case.<role>.ts` (`.controller`, `.service`, `.module`, `.guard`, `.decorator`, `.dto`, `.filter`, `.spec`).
-- Maintain Jest coverage thresholds defined in `server/package.json` (statements 79%, branches 67%, functions 74%, lines 81%).
+- Follow [`.agents/rules/testing-standards.md`](../.agents/rules/testing-standards.md): keep Jest caps (`maxWorkers: 2`, `workerIdleMemoryLimit: "512MB"`), maintain coverage floors in `server/package.json` (`79/67/74/81`), pass `test:hygiene`, and wrap full `npm test` / `test:cov` runs with `scripts/run-test-safe.ps1`.
 - Run before finishing any change in `server/`:
 
 ```bash
-npm --prefix server run db:safety:check && npm --prefix server run lint && npm --prefix server test
+npm --prefix server run db:safety:check && npm --prefix server run test:hygiene && npm --prefix server run lint
+pwsh -NoProfile -File scripts/run-test-safe.ps1 -WorkingDirectory server -Command "npm test"
 ```

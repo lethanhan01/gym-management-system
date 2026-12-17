@@ -84,6 +84,9 @@ const hasDocsOrAgentMd = changedFiles.some((f) =>
   /^(?:AGENTS\.md|client\/AGENTS\.md|server\/AGENTS\.md|client\/FRONTEND_CONVENTIONS\.md|client\/docs\/|client\/src\/.*\.md|\.agents\/(?:rules|skills\/(?:rogym-frontend-conventions|supabase))\/)/.test(f)
 );
 const hasServerDbFiles = changedFiles.some((f) => /^server\/(?:prisma\/|package\.json$|scripts\/)/.test(f));
+const hasServerSpecFiles = changedFiles.some((f) =>
+  /^server\/(?:src|test)\/.*\.spec\.ts$|^server\/scripts\/verify-test-hygiene\.mjs$/.test(f)
+);
 
 const failures = [];
 const clientDir = path.join(repoRoot, 'client');
@@ -101,6 +104,11 @@ if (hasClientCode) {
 
 if (hasServerDbFiles) {
   const err = runNodeGate('db:safety:check', 'scripts/verify-no-destructive-db-commands.mjs', [], serverDir);
+  if (err) failures.push(err);
+}
+
+if (hasServerSpecFiles) {
+  const err = runNodeGate('test:hygiene', 'scripts/verify-test-hygiene.mjs', [], serverDir);
   if (err) failures.push(err);
 }
 

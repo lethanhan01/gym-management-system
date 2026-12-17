@@ -19,9 +19,9 @@ const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../../..')
 
 describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () => {
-  it('registers all 65 rules without duplicate IDs and adheres to domain boundaries', () => {
+  it('registers all 72 rules without duplicate IDs and adheres to domain boundaries', () => {
     const ruleKeys = Object.keys(ALL_RULES)
-    expect(ruleKeys.length).toBe(65)
+    expect(ruleKeys.length).toBe(72)
 
     // Check uniqueness of rule IDs
     const uniqueIds = new Set(ruleKeys)
@@ -1020,6 +1020,150 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         it('EXEMPT: ignored when exempt', () => {
           const line = 'const isExp = new Date(sub.endDate).getTime() < Date.now()'
           expect(rule.checkLine(line, 0, [line], isExempt, 'src/pages/Home.tsx')).toBe(false)
+        })
+      })
+    })
+
+    describe('Domain: testing (Phase 7 — SEM-TEST-001..007)', () => {
+      const noExemptFn = () => false
+      const exemptAllFn = () => true
+      const testPath = 'src/components/Sample.test.tsx'
+      const prodPath = 'src/components/Sample.tsx'
+
+      describe('NO_SKIPPED_OR_FOCUSED_TESTS (SEM-TEST-001)', () => {
+        it('matches skipped or focused tests, allows normal tests, and respects exemptions', () => {
+          const rule = ALL_RULES.NO_SKIPPED_OR_FOCUSED_TESTS
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          for (const bad of [
+            "it.skip('skips case', () => {})",
+            "test.only('focuses case', () => {})",
+            "describe.skip('skips suite', () => {})",
+            "it.todo('pending case')",
+            "xit('old skip', () => {})",
+            "fdescribe('old focus', () => {})",
+          ]) {
+            expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          }
+
+          const good = "it('renders member list when active', () => {})"
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine("it.skip('exempt', () => {})", 0, [], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('NO_TEST_SLEEP (SEM-TEST-002)', () => {
+        it('flags setTimeout in test files, ignores setup.ts and fake timers, and respects exemptions', () => {
+          const rule = ALL_RULES.NO_TEST_SLEEP
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter('src/test/setup.ts')).toBe(false)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          const bad = 'await new Promise((r) => setTimeout(r, 200))'
+          const good = 'vi.useFakeTimers()'
+          expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine(bad, 0, [bad], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('NO_TAUTOLOGY_ASSERTION (SEM-TEST-003)', () => {
+        it('flags literal tautology assertions and allows real value assertions', () => {
+          const rule = ALL_RULES.NO_TAUTOLOGY_ASSERTION
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          for (const bad of [
+            'expect(true).toBe(true)',
+            'expect(1).toEqual(1)',
+            'expect(false).toStrictEqual(false)',
+            'expect("").toBe("")',
+          ]) {
+            expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          }
+
+          const good = 'expect(isActive).toBe(true)'
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine('expect(true).toBe(true)', 0, [], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('NO_TESTID_QUERY (SEM-TEST-004)', () => {
+        it('flags *ByTestId queries, allows accessible queries, and respects exemptions', () => {
+          const rule = ALL_RULES.NO_TESTID_QUERY
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          for (const bad of [
+            "screen.getByTestId('submit-btn')",
+            "await screen.findByTestId('chart')",
+            "screen.queryAllByTestId('row')",
+          ]) {
+            expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          }
+
+          const good = "screen.getByRole('button', { name: /save/i })"
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine("screen.getByTestId('chart')", 0, [], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('NO_MOCK_TANSTACK_QUERY (SEM-TEST-005)', () => {
+        it('flags vi.mock(@tanstack/react-query) and allows renderWithQueryClient', () => {
+          const rule = ALL_RULES.NO_MOCK_TANSTACK_QUERY
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          const bad = "vi.mock('@tanstack/react-query', () => ({ useQuery: vi.fn() }))"
+          const good = 'renderWithQueryClient(<BookingPage />)'
+          expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine(bad, 0, [bad], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('NO_EMPTY_WAITFOR (SEM-TEST-006)', () => {
+        it('flags empty waitFor callbacks and allows waitFor with assertions', () => {
+          const rule = ALL_RULES.NO_EMPTY_WAITFOR
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('ERROR')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          const bad1 = 'await waitFor(() => {})'
+          const bad2 = 'await waitFor(async () => {}, { timeout: 1000 })'
+          const good = 'await waitFor(() => expect(onSave).toHaveBeenCalled())'
+          expect(rule.checkLine(bad1, 0, [bad1], noExemptFn, testPath)).toBe(true)
+          expect(rule.checkLine(bad2, 0, [bad2], noExemptFn, testPath)).toBe(true)
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine(bad1, 0, [bad1], exemptAllFn, testPath)).toBe(false)
+        })
+      })
+
+      describe('PREFER_USER_EVENT (SEM-TEST-007)', () => {
+        it('warns on fireEvent usage, allows userEvent, and respects exemptions', () => {
+          const rule = ALL_RULES.PREFER_USER_EVENT
+          expect(rule).toBeDefined()
+          expect(rule.severity).toBe('WARNING')
+          expect(rule.filter(testPath)).toBe(true)
+          expect(rule.filter(prodPath)).toBe(false)
+
+          const bad = 'fireEvent.click(submitBtn)'
+          const good = 'await user.click(submitBtn)'
+          expect(rule.checkLine(bad, 0, [bad], noExemptFn, testPath)).toBe(true)
+          expect(rule.checkLine(good, 0, [good], noExemptFn, testPath)).toBe(false)
+          expect(rule.checkLine(bad, 0, [bad], exemptAllFn, testPath)).toBe(false)
         })
       })
     })

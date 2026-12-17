@@ -17,7 +17,8 @@ Hard constraints, anti-hallucination package rules, and skill precedence live in
 3. **Implement cleanly:** Reuse UI primitives from `client/src/components/ui/` and `shared/`, Query Key Factory from `@/lib/query-keys` (13 domains), Zustand stores (`authStore`, `themeStore`, `chat.store`, `workoutSessionControlStore`), `@/utils/date`, `@/lib/toast`, `@/lib/api-error`, `@/lib/logger`, and `useTranslation()`.
 4. **Verify before handoff:**
    ```bash
-   npm --prefix client run verify:docs && npm --prefix client run audit:strict && npm --prefix client run type-check && npm --prefix client test
+   npm --prefix client run verify:docs && npm --prefix client run audit:strict && npm --prefix client run type-check
+   pwsh -NoProfile -File scripts/run-test-safe.ps1 -WorkingDirectory client -Command "npm test"
    ```
 
 ## 2. Entry Points & Feature Contracts
@@ -27,6 +28,7 @@ Hard constraints, anti-hallucination package rules, and skill precedence live in
 - [Documentation Map & 4 Reading Paths](../../../client/docs/README.md)
 - [Feature Implementation Specs (Auth/LIFF, Booking, Subscription)](../../../client/docs/features/README.md)
 - [Markdown & Mermaid Standards](../../rules/markdown-standards.md)
+- [Testing Standards & Hardware-Safe Execution](../../rules/testing-standards.md)
 
 ## 3. Deep Reference Topics (Open On Demand)
 

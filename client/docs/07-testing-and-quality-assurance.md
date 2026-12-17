@@ -14,6 +14,12 @@
 > **Áp dụng cho:** Toàn bộ test suites (`*.test.ts`, `*.test.tsx`, `*.spec.ts`) trên UI Primitives (`src/components/ui/`), Shared Shells (`src/components/shared/`), Pages (`src/pages/`), Hooks, Stores và Services  
 > **Trạng thái:** Bắt buộc tuân thủ 100% (Strict Mandatory Enforcement)
 
+> [!IMPORTANT]
+> **Quy tắc ưu tiên vận hành & phạm vi cài đặt thực tế (SSOT Alignment):**
+> - Chuẩn quyết định phạm vi test, triage lỗi (`[TEST TRIAGE]`), kỷ luật chạy tuần tự và dọn PID-tree cho AI Agent được quy định tập trung tại [`.agents/rules/testing-standards.md`](../../.agents/rules/testing-standards.md) và [`scripts/run-test-safe.ps1`](../../scripts/run-test-safe.ps1).
+> - Trong `client/package.json` hiện tại chỉ cài đặt **Tầng 1** (`Vitest 2.1 + Testing Library + @vitest/coverage-v8 + @line/liff-mock`). Các công cụ Tầng 2–4 trong tài liệu này (`MSW` v2, `Playwright`, `Visual Regression`, `vitest-axe`, `bundlesize`) là kiến trúc mục tiêu **`[Target - chưa cài]`** — không import khi chưa cài vào `client/package.json`.
+> - Theo `TEST-ORG-01`, test mới mặc định dùng **Behavior Naming**; tiền tố `TC-[MODULE]-[INDEX]` ở mục 7.1 là tùy chọn tương thích ngược.
+
 ---
 
 ## MỤC LỤC
@@ -200,6 +206,9 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    minWorkers: 1,
+    maxWorkers: 2,
+    testTimeout: 15_000,
     setupFiles: ['./src/test/setup.ts'],
     coverage: {
       provider: 'v8',
