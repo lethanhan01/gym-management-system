@@ -164,6 +164,16 @@ export const SYSTEM_PERMISSIONS: readonly SystemPermissionDefinition[] = [
     name: 'Xóa giáo án dinh dưỡng',
     description: 'Xóa giáo án dinh dưỡng',
   },
+  {
+    code: 'promotion.read',
+    name: 'Xem khuyến mãi',
+    description: 'Xem chương trình khuyến mãi, tính thử giá và xem mã ưu đãi cá nhân',
+  },
+  {
+    code: 'promotion.manage',
+    name: 'Quản lý khuyến mãi',
+    description: 'Tạo, chỉnh sửa, bật/tắt và xóa chương trình khuyến mãi hoặc mã giảm giá',
+  },
 ] as const
 
 export const SYSTEM_GROUP_DESCRIPTIONS: Record<SystemGroupName, string> = {
@@ -208,6 +218,8 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemGroupName, readonly string[]>
     'notification.read',
     'schedule.read',
     'nutrition_plan.read',
+    'promotion.read',
+    'promotion.manage',
   ],
   trainer: [
     'member.read',
@@ -260,6 +272,7 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemGroupName, readonly string[]>
     'workout_log.create',
     'workout_log.update',
     'nutrition_plan.read',
+    'promotion.read',
   ],
 }
 

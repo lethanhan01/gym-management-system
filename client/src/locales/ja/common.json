@@ -247,6 +247,13 @@
           "title": "フィードバックが却下されました",
           "message": "あなたのフィードバックは却下されました。"
         }
+      },
+      "promotion": {
+        "referralReward": {
+          "title": "100%割引プロモコードを獲得しました",
+          "messageWithMember": "紹介した会員 {{referredMemberName}} がプラン決済を完了しました。100%割引コード: {{promoCode}}",
+          "message": "100%割引プロモコードを受け取りました: {{promoCode}}"
+        }
       }
     }
   },
@@ -263,5 +270,105 @@
     "switchToDark": "ダークモードに切り替え",
     "appearanceTitle": "外観と表示設定",
     "appearanceDesc": "ライトモードまたはダークモードを選択できます。"
+  },
+  "promotions": {
+    "title": "プロモーション管理",
+    "eyebrow": "キャンペーン＆プロモーション",
+    "description": "期間限定の自動割引キャンペーンと6文字の100%割引コードを作成・管理します。",
+    "createBtn": "プロモーション作成",
+    "editTitle": "プロモーション編集",
+    "createTitle": "新規プロモーション作成",
+    "searchPlaceholder": "名前または6文字コードで検索...",
+    "emptyTitle": "プロモーションがありません",
+    "emptyDescription": "期間限定割引または6文字の100%割引コードを作成してください。",
+    "filterAllTypes": "すべての種類",
+    "filterAllSources": "すべての作成元",
+    "filterAllStatuses": "すべてのステータス",
+    "typeTimeBased": "期間限定（自動適用）",
+    "typePromoCode": "6文字コード（100%割引）",
+    "sourceManual": "手動作成",
+    "sourceReferral": "紹介特典",
+    "discountPercent": "割引率 (%)",
+    "discountFixed": "定額割引 (VND)",
+    "allPackages": "すべてのプラン",
+    "selectedPackagesCount": "{{count}}件のプランを選択",
+    "unlimited": "無制限",
+    "noExpiry": "期限なし",
+    "anyone": "全会員",
+    "usedBadge": "使用済み",
+    "availableBadge": "未使用",
+    "copyCode": "コードをコピー",
+    "copiedCode": "コード {{code}} をコピーしました",
+    "generateRandom": "自動生成",
+    "confirmDeleteTitle": "プロモーションを削除しますか？",
+    "confirmDeleteDesc": "このプロモーションは無効化され、以降使用できなくなります。",
+    "toastCreated": "プロモーションを作成しました",
+    "toastUpdated": "プロモーションを更新しました",
+    "toastStatusUpdated": "ステータスを更新しました",
+    "toastDeleted": "プロモーションを削除しました",
+    "table": {
+      "nameCode": "名称 / コード",
+      "type": "種類",
+      "discount": "割引内容",
+      "period": "有効期間",
+      "usage": "使用回数",
+      "assignee": "対象会員",
+      "status": "ステータス",
+      "actions": "操作"
+    },
+    "form": {
+      "name": "プロモーション名",
+      "namePlaceholder": "例: サマーセール2026 / VIPバウチャー",
+      "description": "説明（任意）",
+      "descriptionPlaceholder": "適用条件やメモを入力...",
+      "type": "プロモーション種別",
+      "code": "プロモコード（6文字）",
+      "codePlaceholder": "例: A7K9M2",
+      "codeFixedDiscountNote": "6文字のプロモコードは常に100%割引が適用されます。",
+      "discountType": "割引形式",
+      "discountValue": "割引値",
+      "startsAt": "開始日時",
+      "endsAt": "終了日時",
+      "maxUses": "最大使用回数",
+      "assignedMember": "対象会員（任意）",
+      "assignedMemberPlaceholder": "空欄の場合は全会員が利用可能",
+      "applyToAllPackages": "すべてのプランに適用",
+      "selectPackages": "適用するプランを選択",
+      "immutableNotice": "既に使用されているため、種類・コード・割引値は変更できません。"
+    },
+    "checkout": {
+      "title": "プロモーション＆割引",
+      "promoCodeLabel": "プロモコード（6文字）",
+      "promoCodePlaceholder": "6文字のコードを入力 (例: A7K9M2)",
+      "applyBtn": "適用",
+      "removeBtn": "解除",
+      "originalPrice": "定価",
+      "discountLabel": "割引額",
+      "finalPrice": "お支払い合計",
+      "freeBadge": "無料 (0đ — 100%割引適用済み)",
+      "freeNote": "100%割引（0đ）が適用されました。決済情報の入力は不要です。確定を押して有効化してください。",
+      "referralApplied": "新規会員紹介特典 (-50%)",
+      "timeBasedApplied": "自動キャンペーン: {{name}}",
+      "promoCodeApplied": "プロモコード {{code}} (-100%)",
+      "referralCodeLabel": "紹介コード（任意）",
+      "referralCodePlaceholder": "例: MEM-2026-000001",
+      "referralCodeHint": "紹介者の会員コードを入力すると初回プランが50%割引になります。"
+    },
+    "memberCard": {
+      "title": "特典＆友達紹介",
+      "myReferralCode": "あなたの紹介コード",
+      "referralHint": "友達にこのコードを共有すると、友達は初回50%割引、あなたは100%割引コードを獲得できます。",
+      "referredCount": "紹介成功数: {{count}}名",
+      "pendingReferralBadge": "初回プラン購入50%割引の特典が利用可能です！",
+      "myVouchersTitle": "あなたの100%割引コード",
+      "noVouchers": "利用可能な6文字プロモコードはありません。",
+      "activeCampaignsTitle": "開催中のキャンペーン（自動適用）"
+    },
+    "invoice": {
+      "originalAmount": "定価",
+      "discountAmount": "割引額",
+      "appliedPromo": "適用プロモーション",
+      "none": "なし"
+    }
   }
 }

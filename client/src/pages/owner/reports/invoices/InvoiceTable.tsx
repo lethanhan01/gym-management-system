@@ -107,9 +107,23 @@ export function InvoiceTable({ payments, onSelectPayment }: Readonly<InvoiceTabl
                 </Text>
               </TableCell>
               <TableCell className="p-3.5 text-right align-top">
+                {Number(payment.discountAmount ?? 0) > 0 && payment.originalAmount ? (
+                  <Text className="block text-xs text-fg-muted line-through whitespace-nowrap">
+                    {formatVnd(payment.originalAmount)}
+                  </Text>
+                ) : null}
                 <Text className="block text-fg-primary font-bold whitespace-nowrap">
                   {formatVnd(payment.amount)}
                 </Text>
+                {Number(payment.discountAmount ?? 0) > 0 ? (
+                  <Badge tone="success" size="xs" className="mt-1">
+                    {payment.appliedPromoCode
+                      ? `${payment.appliedPromoCode} (-100%)`
+                      : payment.appliedDiscountType === 'referral_50'
+                        ? '-50%'
+                        : `-${formatVnd(payment.discountAmount ?? 0)}`}
+                  </Badge>
+                ) : null}
               </TableCell>
               <TableCell className="p-3.5 text-left align-top">
                 <Text className="inline-flex items-center gap-1.5 text-xs text-content-secondary">

@@ -15,6 +15,7 @@ export interface MemberFormData {
   phone: string
   dateOfBirth: string
   address: string
+  referralCode: string
   password: string
   confirmPassword: string
 }
@@ -22,6 +23,8 @@ export interface MemberFormData {
 export interface PaymentFormData {
   paymentMethod: PaymentMethod
   transactionReference: string
+  promoCode?: string | null
+  isFree?: boolean
 }
 
 export function validateMemberForm(data: MemberFormData, t: TFunction<'staff'>): string | null {
@@ -61,6 +64,7 @@ export function useMemberRegister() {
     phone: '',
     dateOfBirth: '',
     address: '',
+    referralCode: '',
     password: '',
     confirmPassword: '',
   })
@@ -86,8 +90,12 @@ export function useMemberRegister() {
         address: memberData.address || undefined,
         password: memberData.password,
         packageId: Number(selectedPackage.packageId),
-        paymentMethod: paymentData.paymentMethod,
-        transactionReference: paymentData.transactionReference || undefined,
+        paymentMethod: paymentData.isFree ? 'cash' : paymentData.paymentMethod,
+        transactionReference: paymentData.isFree
+          ? undefined
+          : paymentData.transactionReference || undefined,
+        referralCode: memberData.referralCode.trim().toUpperCase() || undefined,
+        promoCode: paymentData.promoCode || undefined,
       })
       toast.success(t('members.register.success', { defaultValue: 'Đăng ký hội viên thành công' }))
       navigate('/staff/members', { state: { registeredMember: memberData.fullName } })

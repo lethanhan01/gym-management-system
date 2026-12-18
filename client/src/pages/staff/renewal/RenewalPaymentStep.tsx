@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
 import { formatVnd } from '@/utils/currency'
@@ -8,6 +8,10 @@ import type { Subscription } from '@/types/subscription'
 import paymentService from '@/services/payment.service'
 import type { Package } from '@/types/package'
 import type { Trainer } from '@/types/trainer'
+import {
+  PromotionCheckoutBox,
+  type PromotionCheckoutState,
+} from '@/components/payment/PromotionCheckoutBox'
 import { Button } from '@/components/ui/actions'
 import { FormField, Input } from '@/components/ui/forms'
 import { Box, Flex, PageErrorState } from '@/components/ui/layout'
@@ -43,10 +47,21 @@ export function RenewalPaymentStep({
   const [txRef, setTxRef] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [promoState, setPromoState] = useState<PromotionCheckoutState>({
+    appliedPromoCode: null,
+    preview: null,
+    isFree: false,
+  })
+  const handlePromoChange = useCallback((next: PromotionCheckoutState) => {
+    setPromoState(next)
+  }, [])
 
   const renewPrice = subscription?.package ? Number(subscription.package.price) : 0
   const newPrice = selectedPackage ? Number(selectedPackage.price) : 0
-  const price = mode === 'renew' ? renewPrice : newPrice
+  const basePrice = mode === 'renew' ? renewPrice : newPrice
+  const price = promoState.preview ? promoState.preview.finalAmount : basePrice
+  const targetPackageId =
+    mode === 'renew' ? (subscription?.packageId ?? subscription?.package?.packageId) : selectedPackage?.packageId
 
   const durationDays =
     mode === 'renew'
@@ -62,8 +77,9 @@ export function RenewalPaymentStep({
     try {
       if (mode === 'renew' && subscription) {
         const result = await subscriptionService.renew(subscription.subscriptionId, {
-          method,
-          ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          method: promoState.isFree ? 'cash' : method,
+          ...(!promoState.isFree && txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          ...(promoState.appliedPromoCode ? { promoCode: promoState.appliedPromoCode } : {}),
         })
         onSuccess(result.endDate, result.packageName ?? displayName)
       } else if (mode === 'new' && selectedPackage) {
@@ -75,9 +91,10 @@ export function RenewalPaymentStep({
         await paymentService.create({
           memberId: Number(member.memberId),
           subscriptionId: Number(sub.subscriptionId),
-          method,
-          amount: Number(selectedPackage.price),
-          ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          method: promoState.isFree ? 'cash' : method,
+          amount: price,
+          ...(!promoState.isFree && txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          ...(promoState.appliedPromoCode ? { promoCode: promoState.appliedPromoCode } : {}),
         })
         onSuccess(sub.endDate, selectedPackage.name)
       }
@@ -131,34 +148,44 @@ export function RenewalPaymentStep({
         </Flex>
       </section>
 
-      <section className="rogym-card rogym-card--compact p-5 space-y-4">
-        <h3 className="text-sm font-bold text-fg-primary">{t('renewal.paymentMethod')}</h3>
+      <PromotionCheckoutBox
+        packageId={targetPackageId}
+        basePrice={basePrice}
+        context={mode === 'renew' ? 'renew' : 'buy'}
+        memberId={member.memberId}
+        onPreviewChange={handlePromoChange}
+      />
 
-        <Flex gap={3} wrap="wrap">
-          {PAYMENT_METHODS.map((m) => (
-            <Button
-              key={m.value}
-              type="button"
-              variant={method === m.value ? 'primary' : 'outline'}
-              size="compact"
-              onClick={() => setMethod(m.value)}
-            >
-              {m.label}
-            </Button>
-          ))}
-        </Flex>
+      {!promoState.isFree ? (
+        <section className="rogym-card rogym-card--compact p-5 space-y-4">
+          <h3 className="text-sm font-bold text-fg-primary">{t('renewal.paymentMethod')}</h3>
 
-        {method !== 'cash' && (
-          <FormField label={t('renewal.transactionRef')} htmlFor="renewal-transaction-ref">
-            <Input
-              id="renewal-transaction-ref"
-              value={txRef}
-              onChange={(e) => setTxRef(e.target.value)}
-              placeholder={t('renewal.transactionRefPlaceholder')}
-            />
-          </FormField>
-        )}
-      </section>
+          <Flex gap={3} wrap="wrap">
+            {PAYMENT_METHODS.map((m) => (
+              <Button
+                key={m.value}
+                type="button"
+                variant={method === m.value ? 'primary' : 'outline'}
+                size="compact"
+                onClick={() => setMethod(m.value)}
+              >
+                {m.label}
+              </Button>
+            ))}
+          </Flex>
+
+          {method !== 'cash' && (
+            <FormField label={t('renewal.transactionRef')} htmlFor="renewal-transaction-ref">
+              <Input
+                id="renewal-transaction-ref"
+                value={txRef}
+                onChange={(e) => setTxRef(e.target.value)}
+                placeholder={t('renewal.transactionRefPlaceholder')}
+              />
+            </FormField>
+          )}
+        </section>
+      ) : null}
 
       {error && <PageErrorState message={error} />}
 

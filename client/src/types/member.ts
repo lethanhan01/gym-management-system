@@ -158,6 +158,8 @@ export interface CreateMemberDto {
   packageId: number
   paymentMethod: 'cash' | 'bank_card' | 'ewallet'
   transactionReference?: string
+  referralCode?: string
+  promoCode?: string
 }
 
 export interface CreateProgressDto {

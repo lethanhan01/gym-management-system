@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { User, Phone, Mail, Lock, MapPin } from 'lucide-react'
+import { User, Phone, Mail, Lock, MapPin, Gift } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { DatePickerInput, Form, Label } from '@/components/ui/forms'
 import { Box, VStack } from '@/components/ui/layout'
@@ -24,6 +24,7 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('')
   const [dob, setDob] = useState('')
   const [address, setAddress] = useState('')
+  const [referralCode, setReferralCode] = useState('')
   const [pass, setPass] = useState('')
   const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)
@@ -63,7 +64,27 @@ export default function RegisterPage() {
     setError('')
     setLoading(true)
     try {
-      await authService.register(name.trim(), phone, email.trim(), pass, dob, address.trim() || undefined)
+      const normalizedReferral = referralCode.trim().toUpperCase()
+      if (normalizedReferral) {
+        await authService.register(
+          name.trim(),
+          phone,
+          email.trim(),
+          pass,
+          dob,
+          address.trim() || undefined,
+          normalizedReferral
+        )
+      } else {
+        await authService.register(
+          name.trim(),
+          phone,
+          email.trim(),
+          pass,
+          dob,
+          address.trim() || undefined
+        )
+      }
       navigate('/member/verify-email', { state: { email: email.trim().toLowerCase() } })
     } catch (err) {
       const e = err as { response?: { status?: number; data?: { message?: string } } }
@@ -146,6 +167,19 @@ export default function RegisterPage() {
           onChange={setAddress}
           icon={MapPin}
         />
+        <VStack gap={1}>
+          <Field
+            label={t('register.referralCode')}
+            name="referral-code"
+            placeholder={t('register.referralCodePlaceholder')}
+            value={referralCode}
+            onChange={(val) => setReferralCode(val.toUpperCase())}
+            icon={Gift}
+          />
+          <Text size="xs" tone="dim">
+            {t('register.referralCodeHint')}
+          </Text>
+        </VStack>
         <PasswordField
           label={t('register.password')}
           placeholder={t('register.passwordHint')}

@@ -1,6 +1,11 @@
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatVnd } from '@/utils/currency'
 import type { Package } from '@/types/package'
+import {
+  PromotionCheckoutBox,
+  type PromotionCheckoutState,
+} from '@/components/payment/PromotionCheckoutBox'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
 import { FormField, Input } from '@/components/ui/forms'
@@ -33,7 +38,24 @@ export function RegisterConfirmStep({
     { value: 'ewallet', label: t('members.register.ewallet') },
   ]
 
-  const needsRef = data.paymentMethod !== 'cash'
+  const [promoPreviewAmount, setPromoPreviewAmount] = useState<number | null>(null)
+  const handlePromoChange = useCallback(
+    (next: PromotionCheckoutState) => {
+      setPromoPreviewAmount(next.preview ? next.preview.finalAmount : null)
+      if (data.promoCode !== next.appliedPromoCode || data.isFree !== next.isFree) {
+        onChange({
+          ...data,
+          promoCode: next.appliedPromoCode,
+          isFree: next.isFree,
+        })
+      }
+    },
+    [data, onChange]
+  )
+
+  const displayPrice = promoPreviewAmount ?? Number(pkg.price)
+  const isFree = data.isFree ?? false
+  const needsRef = !isFree && data.paymentMethod !== 'cash'
 
   return (
     <Box as="section" className="space-y-4">
@@ -64,44 +86,54 @@ export function RegisterConfirmStep({
             {t('members.register.totalPayment')}
           </Text>
           <Text size="lg" weight="bold" tone="accent">
-            {formatVnd(pkg.price)}
+            {formatVnd(displayPrice)}
           </Text>
         </Flex>
       </Card>
 
-      <Card variant="compact" className="space-y-4 p-5">
-        <h3 className="text-sm font-bold text-fg-primary">
-          {t('members.register.paymentMethod')}
-        </h3>
+      <PromotionCheckoutBox
+        packageId={pkg.packageId}
+        basePrice={Number(pkg.price)}
+        context="counter_register"
+        referralCode={member.referralCode}
+        onPreviewChange={handlePromoChange}
+      />
 
-        <Flex wrap="wrap" gap={3}>
-          {PAYMENT_METHODS.map((m) => (
-            <Button
-              key={m.value}
-              type="button"
-              variant={data.paymentMethod === m.value ? 'primary' : 'outline-white'}
-              size="compact"
-              onClick={() => onChange({ ...data, paymentMethod: m.value })}
+      {!isFree ? (
+        <Card variant="compact" className="space-y-4 p-5">
+          <h3 className="text-sm font-bold text-fg-primary">
+            {t('members.register.paymentMethod')}
+          </h3>
+
+          <Flex wrap="wrap" gap={3}>
+            {PAYMENT_METHODS.map((m) => (
+              <Button
+                key={m.value}
+                type="button"
+                variant={data.paymentMethod === m.value ? 'primary' : 'outline-white'}
+                size="compact"
+                onClick={() => onChange({ ...data, paymentMethod: m.value })}
+              >
+                {m.label}
+              </Button>
+            ))}
+          </Flex>
+
+          {needsRef && (
+            <FormField
+              label={t('members.register.transactionRef')}
+              htmlFor="member-register-transaction-ref"
             >
-              {m.label}
-            </Button>
-          ))}
-        </Flex>
-
-        {needsRef && (
-          <FormField
-            label={t('members.register.transactionRef')}
-            htmlFor="member-register-transaction-ref"
-          >
-            <Input
-              id="member-register-transaction-ref"
-              value={data.transactionReference}
-              onChange={(e) => onChange({ ...data, transactionReference: e.target.value })}
-              placeholder={t('members.register.transactionRefPlaceholder')}
-            />
-          </FormField>
-        )}
-      </Card>
+              <Input
+                id="member-register-transaction-ref"
+                value={data.transactionReference}
+                onChange={(e) => onChange({ ...data, transactionReference: e.target.value })}
+                placeholder={t('members.register.transactionRefPlaceholder')}
+              />
+            </FormField>
+          )}
+        </Card>
+      ) : null}
 
       <Flex justify="between">
         <Button variant="outline-white" onClick={onBack} disabled={submitting}>

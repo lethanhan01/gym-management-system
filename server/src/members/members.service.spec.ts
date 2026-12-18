@@ -142,6 +142,15 @@ function makeTx() {
     payment: {
       create: jest.fn(),
     },
+    referral: {
+      deleteMany: jest.fn(),
+    },
+    otpCode: {
+      deleteMany: jest.fn(),
+    },
+    otpRequestThrottle: {
+      deleteMany: jest.fn(),
+    },
   }
 }
 
@@ -205,6 +214,18 @@ const mockMemberProgressService = {
   recordSelfProgress: jest.fn(),
 }
 
+const mockPromotionsPricingService = {
+  previewDiscount: jest.fn(),
+  resolveAndLockDiscount: jest.fn(),
+}
+
+const mockReferralRewardService = {
+  validateReferrerByCode: jest.fn(),
+  createPendingReferral: jest.fn(),
+  completeReferralAndIssueReward: jest.fn(),
+  notifyReferralReward: jest.fn(),
+}
+
 // ---------------------------------------------------------------------------
 // Suite
 // ---------------------------------------------------------------------------
@@ -220,9 +241,23 @@ describe('MembersService', () => {
       mockOtp as any,
       mockMailer as any,
       mockTrainerAssignmentService as any,
-      mockMemberProgressService as any
+      mockMemberProgressService as any,
+      mockPromotionsPricingService as any,
+      mockReferralRewardService as any
     )
     jest.clearAllMocks()
+    mockPromotionsPricingService.resolveAndLockDiscount.mockResolvedValue({
+      originalAmount: 500000,
+      discountAmount: 0,
+      finalAmount: 500000,
+      appliedDiscountType: 'none',
+      promotionId: null,
+      promotionName: null,
+      appliedPromoCode: null,
+      referralId: null,
+    })
+    mockReferralRewardService.completeReferralAndIssueReward.mockResolvedValue(null)
+    mockReferralRewardService.notifyReferralReward.mockResolvedValue(undefined)
     tx = makeTx()
     // Default: $transaction with callback → pass tx
     mockPrisma.$transaction.mockImplementation(async (arg: any) => {
@@ -292,6 +327,105 @@ describe('MembersService', () => {
       )
       expect(result.data.memberId).toBe('1')
       expect(result.data.email).toBe('test@gym.local')
+    })
+
+    it('counter registration with referralCode applies 50% discount and notifies referrer with 100% reward code', async () => {
+      const pkg = makePackage()
+      mockPrisma.package.findFirst.mockResolvedValue(pkg)
+      mockPrisma.user.findFirst.mockResolvedValue(null)
+      mockReferralRewardService.validateReferrerByCode.mockResolvedValue({
+        memberId: 99n,
+        userId: 999n,
+        memberCode: 'MEM-2026-000099',
+      })
+      mockPromotionsPricingService.resolveAndLockDiscount.mockResolvedValue({
+        originalAmount: 500000,
+        discountAmount: 250000,
+        finalAmount: 250000,
+        appliedDiscountType: 'referral_50',
+        promotionId: null,
+        promotionName: 'Ưu đãi giới thiệu hội viên mới (-50%)',
+        appliedPromoCode: null,
+        referralId: 77n,
+      })
+      mockReferralRewardService.completeReferralAndIssueReward.mockResolvedValue({
+        referralId: 77n,
+        referrerUserId: 999n,
+        referrerMemberId: 99n,
+        referredMemberName: 'New Member',
+        promotionId: 301n,
+        promoCode: 'K9M2P4',
+      })
+
+      tx.user.create.mockResolvedValue(makeUser({ userId: 100n }))
+      tx.member.create.mockResolvedValue(makeMember({ memberId: 1n, userId: 100n }))
+      tx.subscription.create.mockResolvedValue(makeSubscription({ subscriptionId: 10n }))
+      tx.payment.create.mockResolvedValue(makePayment({ paymentId: 20n }))
+
+      const result = await service.createMember(
+        { ...dto, referralCode: 'MEM-2026-000099' } as any,
+        1n
+      )
+
+      expect(mockReferralRewardService.createPendingReferral).toHaveBeenCalledWith(tx, {
+        referrerMemberId: 99n,
+        referredMemberId: 1n,
+        referralCodeUsed: 'MEM-2026-000099',
+      })
+      expect(tx.payment.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            appliedDiscountType: 'referral_50',
+            referralId: 77n,
+          }),
+        })
+      )
+      expect(mockReferralRewardService.notifyReferralReward).toHaveBeenCalledWith(
+        expect.objectContaining({ promoCode: 'K9M2P4' })
+      )
+      expect(result.data.payment.finalAmount).toBe(250000)
+    })
+
+    it('[Review Focus #4] counter registration with referralCode + 100% promoCode pays 0 and still rewards referrer', async () => {
+      mockPrisma.package.findFirst.mockResolvedValue(makePackage())
+      mockPrisma.user.findFirst.mockResolvedValue(null)
+      mockReferralRewardService.validateReferrerByCode.mockResolvedValue({
+        memberId: 99n,
+        userId: 999n,
+        memberCode: 'MEM-2026-000099',
+      })
+      mockPromotionsPricingService.resolveAndLockDiscount.mockResolvedValue({
+        originalAmount: 500000,
+        discountAmount: 500000,
+        finalAmount: 0,
+        appliedDiscountType: 'promo_code',
+        promotionId: 50n,
+        promotionName: 'VIP 100%',
+        appliedPromoCode: 'A7K9M2',
+        referralId: null,
+      })
+      mockReferralRewardService.completeReferralAndIssueReward.mockResolvedValue({
+        referralId: 77n,
+        referrerUserId: 999n,
+        referrerMemberId: 99n,
+        referredMemberName: 'New Member',
+        promotionId: 302n,
+        promoCode: 'M2P4Q6',
+      })
+      tx.user.create.mockResolvedValue(makeUser({ userId: 100n }))
+      tx.member.create.mockResolvedValue(makeMember({ memberId: 1n, userId: 100n }))
+      tx.subscription.create.mockResolvedValue(makeSubscription({ subscriptionId: 10n }))
+      tx.payment.create.mockResolvedValue(makePayment({ paymentId: 20n }))
+
+      const result = await service.createMember(
+        { ...dto, referralCode: 'MEM-2026-000099', promoCode: 'A7K9M2' } as any,
+        1n
+      )
+
+      expect(result.data.payment.finalAmount).toBe(0)
+      expect(mockReferralRewardService.notifyReferralReward).toHaveBeenCalledWith(
+        expect.objectContaining({ promoCode: 'M2P4Q6' })
+      )
     })
   })
 
@@ -371,6 +505,43 @@ describe('MembersService', () => {
       mockPrisma.user.findFirst.mockResolvedValue(makeUser())
 
       await expect(service.selfRegister(baseDto as any)).rejects.toThrow(ConflictException)
+    })
+
+    it('creates pending referral when valid referralCode is provided on selfRegister', async () => {
+      mockPrisma.user.findFirst.mockResolvedValue(null)
+      mockReferralRewardService.validateReferrerByCode.mockResolvedValue({
+        memberId: 88n,
+        userId: 888n,
+        memberCode: 'MEM-2026-000088',
+      })
+      tx.user.create.mockResolvedValue(makeUser({ userId: 205n, status: 'pending_verification' }))
+      tx.member.create.mockResolvedValue(makeMember({ memberId: 15n, userId: 205n }))
+      mockOtp.issue.mockResolvedValue('654321')
+      mockMailer.sendOtp.mockResolvedValue(undefined)
+
+      await service.selfRegister({ ...baseDto, referralCode: 'MEM-2026-000088' } as any)
+
+      expect(mockReferralRewardService.validateReferrerByCode).toHaveBeenCalledWith(
+        mockPrisma,
+        'MEM-2026-000088'
+      )
+      expect(mockReferralRewardService.createPendingReferral).toHaveBeenCalledWith(tx, {
+        referrerMemberId: 88n,
+        referredMemberId: 15n,
+        referralCodeUsed: 'MEM-2026-000088',
+      })
+    })
+
+    it('[Review Focus #3] rejects selfRegister when referralCode is invalid before creating user', async () => {
+      mockPrisma.user.findFirst.mockResolvedValue(null)
+      mockReferralRewardService.validateReferrerByCode.mockRejectedValue(
+        new BadRequestException({ code: 'REFERRAL_CODE_INVALID' })
+      )
+
+      await expect(
+        service.selfRegister({ ...baseDto, referralCode: 'INVALID' } as any)
+      ).rejects.toThrow(BadRequestException)
+      expect(tx.user.create).not.toHaveBeenCalled()
     })
   })
 

@@ -11,6 +11,7 @@ import {
 } from './dashboard/dashboard-widgets'
 import { StatsSection } from './dashboard/dashboard-stats-section'
 import { useMemberDashboardData } from './dashboard/useMemberDashboardData'
+import { MemberPromotionsCard } from './components/MemberPromotionsCard'
 
 export default function MemberDashboardPage() {
   const { t, i18n } = useTranslation('member')
@@ -69,6 +70,9 @@ export default function MemberDashboardPage() {
             sessionsThisMonth={sessionsThisMonth}
             progress={progress}
           />
+
+          {/* Referral & Promotions */}
+          <MemberPromotionsCard compact />
 
           {/* Bottom 3 widgets */}
           <Box as="section" aria-label="Recent Activities">

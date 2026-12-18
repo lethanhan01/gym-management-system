@@ -166,4 +166,51 @@ describe('RegisterPage Component', () => {
       )
     })
   })
+
+  it('TC-REG-07: normalizes and submits optional referralCode when entered', async () => {
+    vi.mocked(authService.register).mockResolvedValueOnce({
+      userId: '10',
+      email: 'referred@test.com',
+      message: 'OK',
+    })
+
+    render(
+      <MemoryRouter>
+        <RegisterPage />
+      </MemoryRouter>
+    )
+
+    fireEvent.change(screen.getByPlaceholderText(/Nguyễn Văn A/i), {
+      target: { value: 'Nguyễn Văn C' },
+    })
+    fireEvent.change(screen.getByPlaceholderText(/ten@email.com/i), {
+      target: { value: 'referred@test.com' },
+    })
+    fireEvent.change(screen.getByPlaceholderText(/0912 345 678/i), {
+      target: { value: '0911222333' },
+    })
+    const dobInput = screen.getByLabelText(/Ngày sinh/i)
+    fireEvent.change(dobInput, { target: { value: '1998-03-10' } })
+    fireEvent.blur(dobInput)
+    fireEvent.change(screen.getByPlaceholderText(/MEM-2026-000001/i), {
+      target: { value: 'mem-2026-000001' },
+    })
+    fireEvent.change(screen.getByLabelText(/^Mật khẩu$/i), { target: { value: 'StrongPass123' } })
+    fireEvent.change(screen.getByLabelText(/^Xác nhận mật khẩu$/i), {
+      target: { value: 'StrongPass123' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
+
+    await waitFor(() => {
+      expect(authService.register).toHaveBeenCalledWith(
+        'Nguyễn Văn C',
+        '0911222333',
+        'referred@test.com',
+        'StrongPass123',
+        '1998-03-10',
+        undefined,
+        'MEM-2026-000001'
+      )
+    })
+  })
 })

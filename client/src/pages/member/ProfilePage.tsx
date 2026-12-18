@@ -6,6 +6,7 @@ import { PasswordChangeCard } from './profile/PasswordChangeCard'
 import { LineAccountCard } from './profile/LineAccountCard'
 import { AccountManagementCard } from './profile/AccountManagementCard'
 import { useMemberProfile } from './profile/useMemberProfile'
+import { MemberPromotionsCard } from './components/MemberPromotionsCard'
 
 export default function MemberProfilePage() {
   const {
@@ -133,7 +134,10 @@ export default function MemberProfilePage() {
             onUnlink={handleUnlinkLine}
           />
 
-          {/* Card 4: Giao diện & Hiển thị */}
+          {/* Card 4: Ưu đãi & Mã giới thiệu */}
+          <MemberPromotionsCard id="promotions" />
+
+          {/* Card 5: Giao diện & Hiển thị */}
           <ProfileAppearanceCard className="flex flex-col justify-between p-6" />
 
           {/* Card 5: Quản lý tài khoản & Đăng xuất */}

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { screen, waitFor, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { renderWithQueryClient } from '@/test/query-test-utils'
 import MemberProfilePage from './ProfilePage'
 import { memberService } from '@/services/member.service'
 import type { MemberProfile } from '@/types/member'
@@ -20,6 +21,18 @@ vi.mock('@/services/auth.service', () => ({
     changePassword: vi.fn(),
     linkLine: vi.fn(),
     unlinkLine: vi.fn(),
+  },
+}))
+
+vi.mock('@/services/promotion.service', () => ({
+  default: {
+    getMyPromotions: vi.fn().mockResolvedValue({
+      memberCode: 'MEM-2026-000009',
+      successfulReferralsCount: 0,
+      hasPendingReferralDiscount: false,
+      myCodes: [],
+      activeTimePromotions: [],
+    }),
   },
 }))
 
@@ -75,7 +88,7 @@ describe('MemberProfilePage', () => {
     }
     vi.mocked(memberService.getProfile).mockResolvedValue(mockData)
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <MemberProfilePage />
       </MemoryRouter>
@@ -109,7 +122,7 @@ describe('MemberProfilePage', () => {
     }
     vi.mocked(memberService.getProfile).mockResolvedValue(mockData)
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <MemberProfilePage />
       </MemoryRouter>
@@ -151,7 +164,7 @@ describe('MemberProfilePage', () => {
       address: 'Danang',
     })
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <MemberProfilePage />
       </MemoryRouter>
@@ -176,10 +189,13 @@ describe('MemberProfilePage', () => {
     fireEvent.click(saveBtn)
 
     await waitFor(() => {
-      expect(memberService.updateProfile).toHaveBeenCalledWith('10', expect.objectContaining({
-        fullName: 'Le Thanh B',
-        phone: '0987654321',
-      }))
+      expect(memberService.updateProfile).toHaveBeenCalledWith(
+        '10',
+        expect.objectContaining({
+          fullName: 'Le Thanh B',
+          phone: '0987654321',
+        })
+      )
     })
   })
 
@@ -201,7 +217,7 @@ describe('MemberProfilePage', () => {
     }
     vi.mocked(memberService.getProfile).mockResolvedValue(mockData)
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <MemberProfilePage />
       </MemoryRouter>
@@ -214,4 +230,3 @@ describe('MemberProfilePage', () => {
     })
   })
 })
-

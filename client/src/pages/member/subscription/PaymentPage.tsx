@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -10,6 +10,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { queryKeys } from '@/lib/query-keys'
 import { useActivePackagesQuery } from '@/hooks/queries/useActivePackagesQuery'
 import { Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import type { PromotionCheckoutState } from '@/components/payment/PromotionCheckoutBox'
 import { PaymentPackageCard } from './PaymentPackageCard'
 import { PaymentCheckoutPanel } from './PaymentCheckoutPanel'
 
@@ -22,6 +23,14 @@ export default function PaymentPage() {
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [showPanel, setShowPanel] = useState(false)
+  const [promoState, setPromoState] = useState<PromotionCheckoutState>({
+    appliedPromoCode: null,
+    preview: null,
+    isFree: false,
+  })
+  const handlePromoChange = useCallback((next: PromotionCheckoutState) => {
+    setPromoState(next)
+  }, [])
 
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
@@ -46,12 +55,14 @@ export default function PaymentPage() {
       await paymentService.create({
         memberId: Number(user.memberId),
         subscriptionId: Number(sub.subscriptionId),
-        method,
-        amount: Number(selected.price),
+        method: promoState.isFree ? 'cash' : method,
+        amount: promoState.preview ? promoState.preview.finalAmount : Number(selected.price),
+        ...(promoState.appliedPromoCode ? { promoCode: promoState.appliedPromoCode } : {}),
       })
       await queryClient.invalidateQueries({
         queryKey: queryKeys.subscription.member(user.memberId),
       })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.promotions.my() })
       navigate('/member', { state: { paymentSuccess: true } })
     } catch (err) {
       const e = err as { response?: { status?: number; data?: { message?: string } } }
@@ -118,6 +129,9 @@ export default function PaymentPage() {
           method={method}
           paying={paying}
           error={error}
+          memberId={isAuthenticated && user?.memberId ? String(user.memberId) : undefined}
+          promoState={promoState}
+          onPromoChange={handlePromoChange}
           onClosePanel={() => setShowPanel(false)}
           onMethodChange={setMethod}
           onPay={handlePay}

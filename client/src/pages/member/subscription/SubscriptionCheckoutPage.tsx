@@ -11,6 +11,7 @@ import { Heading, Text } from '@/components/ui/typography'
 import { SavedAccountsAside } from './SavedAccountsAside'
 import { PaymentFormFields } from './PaymentFormFields'
 import { useSubscriptionCheckout } from './useSubscriptionCheckout'
+import { PromotionCheckoutBox } from '@/components/payment/PromotionCheckoutBox'
 
 function MethodBtn({
   opt,
@@ -63,6 +64,9 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
     submitting,
     accounts,
     accountsLoading,
+    memberId,
+    promoState,
+    handlePromoChange,
     fillFromAccount,
     handleDeleteAccount,
     handleConfirm,
@@ -105,12 +109,27 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
             {t('subscription.checkout.orderDays', { count: state.durationDays })} &nbsp;·&nbsp; {t('subscription.checkout.orderDateRange', { startDate: fmtDate(startDate), endDate: fmtDate(endDate) })}
           </Text>
         </Box>
-        <Text size="xl" weight="bold" className="text-2xl font-heading text-action-primary">
-          {formatVnd(state.price)}
-        </Text>
+        <Box className="text-right">
+          {promoState.preview && promoState.preview.discountAmount > 0 ? (
+            <Text size="xs" tone="muted" className="line-through">
+              {formatVnd(state.price)}
+            </Text>
+          ) : null}
+          <Text size="xl" weight="bold" className="text-2xl font-heading text-action-primary">
+            {formatVnd(promoState.preview ? promoState.preview.finalAmount : state.price)}
+          </Text>
+        </Box>
       </Card>
 
-      <Box as="main">
+      <Box as="main" className="space-y-6">
+        <PromotionCheckoutBox
+          packageId={state.packageId}
+          basePrice={state.price}
+          context={mode}
+          memberId={memberId}
+          onPreviewChange={handlePromoChange}
+        />
+
         <Grid cols={1} gap={6} className="md:grid-cols-2">
           {/* Card left: payment info */}
           <Card as="article" variant="compact" className="p-6 flex flex-col gap-4">
@@ -118,32 +137,36 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
               {t('subscription.checkout.paymentInfoTitle')}
             </Heading>
 
-            <VStack gap={2}>
-              {getPaymentMethodOptions().map((opt) => (
-                <MethodBtn
-                  key={opt.value}
-                  opt={opt}
-                  selected={method === opt.value}
-                  onClick={() => setMethod(opt.value)}
-                />
-              ))}
-            </VStack>
+            {!promoState.isFree ? (
+              <>
+                <VStack gap={2}>
+                  {getPaymentMethodOptions().map((opt) => (
+                    <MethodBtn
+                      key={opt.value}
+                      opt={opt}
+                      selected={method === opt.value}
+                      onClick={() => setMethod(opt.value)}
+                    />
+                  ))}
+                </VStack>
 
-            <PaymentFormFields
-              method={method}
-              bankName={bankName}
-              setBankName={setBankName}
-              accountNo={accountNo}
-              setAccountNo={setAccountNo}
-              provider={provider}
-              setProvider={setProvider}
-              phoneNo={phoneNo}
-              setPhoneNo={setPhoneNo}
-              txRef={txRef}
-              setTxRef={setTxRef}
-              saveAccount={saveAccount}
-              setSaveAccount={setSaveAccount}
-            />
+                <PaymentFormFields
+                  method={method}
+                  bankName={bankName}
+                  setBankName={setBankName}
+                  accountNo={accountNo}
+                  setAccountNo={setAccountNo}
+                  provider={provider}
+                  setProvider={setProvider}
+                  phoneNo={phoneNo}
+                  setPhoneNo={setPhoneNo}
+                  txRef={txRef}
+                  setTxRef={setTxRef}
+                  saveAccount={saveAccount}
+                  setSaveAccount={setSaveAccount}
+                />
+              </>
+            ) : null}
 
             <Button
               variant="primary"
@@ -160,12 +183,14 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
           </Card>
 
           {/* Card right: saved accounts */}
-          <SavedAccountsAside
-            accountsLoading={accountsLoading}
-            accounts={accounts}
-            onSelectAccount={fillFromAccount}
-            onDeleteAccount={handleDeleteAccount}
-          />
+          {!promoState.isFree ? (
+            <SavedAccountsAside
+              accountsLoading={accountsLoading}
+              accounts={accounts}
+              onSelectAccount={fillFromAccount}
+              onDeleteAccount={handleDeleteAccount}
+            />
+          ) : null}
         </Grid>
       </Box>
     </Page>

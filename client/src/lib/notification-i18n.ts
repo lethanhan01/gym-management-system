@@ -179,6 +179,21 @@ export function translateNotification(item: NotificationItem, t: Translate): Not
       return fixed(t, 'notification.templates.feedback.resolved')
     case 'feedback.rejected':
       return fixed(t, 'notification.templates.feedback.rejected')
+    case 'promotion.referral_reward': {
+      const metadata = metadataOf(item.metadata)
+      const promoCode = stringValue(metadata, 'promoCode')
+      const referredMemberName = stringValue(metadata, 'referredMemberName')
+      if (!promoCode) return fallback(item)
+      return {
+        title: t('notification.templates.promotion.referralReward.title'),
+        message: referredMemberName
+          ? t('notification.templates.promotion.referralReward.messageWithMember', {
+              referredMemberName,
+              promoCode,
+            })
+          : t('notification.templates.promotion.referralReward.message', { promoCode }),
+      }
+    }
     default:
       return fallback(item)
   }

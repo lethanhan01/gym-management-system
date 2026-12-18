@@ -13,6 +13,7 @@ import {
   Users,
   MessageSquare,
   LayoutDashboard,
+  Tag,
 } from 'lucide-react'
 import type { NavSection } from './sidebar.types'
 import type { NavConfigParams } from './sidebar.config'
@@ -33,6 +34,7 @@ export function getStaffNavSections({
         { label: tStaff('nav.members'), to: '/staff/members', icon: <Users size={18} /> },
         { label: tStaff('nav.registerMember'), to: '/staff/members/register', icon: <User size={18} /> },
         { label: tStaff('nav.renewal'), to: '/staff/renewal', icon: <RotateCcw size={18} /> },
+        { label: tStaff('nav.promotions'), to: '/staff/promotions', icon: <Tag size={18} /> },
         { label: tStaff('nav.checkIn'), to: '/staff/check-in', icon: <CheckSquare size={18} /> },
       ],
     },
@@ -82,6 +84,7 @@ export function getOwnerNavSections({
       label: tOwner('nav.sectionBusiness'),
       items: [
         { label: tOwner('nav.packages'), to: '/owner/packages', icon: <Package size={18} /> },
+        { label: tOwner('nav.promotions'), to: '/owner/promotions', icon: <Tag size={18} /> },
         { label: tOwner('nav.feedback'), to: '/owner/feedback', icon: <MessageSquare size={18} /> },
         {
           label: tOwner('nav.reports'),

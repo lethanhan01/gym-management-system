@@ -103,6 +103,16 @@ export const NOTIFICATION_PATH_HANDLERS: Record<
     if (role === 'trainer') return '/trainer/chat'
     return null
   },
+  promotion: (role) => {
+    if (role === 'member') return '/member/profile#promotions'
+    if (role === 'staff') return '/staff/promotions'
+    if (role === 'owner') return '/owner/promotions'
+    return null
+  },
+  'promotion.referral_reward': (role) => {
+    if (role === 'member') return '/member/profile#promotions'
+    return null
+  },
 }
 
 export function getNotificationPath(

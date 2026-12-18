@@ -11,6 +11,7 @@ const MembersPage = lazy(() => import('../pages/staff/members/MembersPage'))
 const MemberDetailPage = lazy(() => import('../pages/staff/members/MemberDetailPage'))
 const MemberRegisterPage = lazy(() => import('../pages/staff/members/MemberRegisterPage'))
 const RenewalPage = lazy(() => import('../pages/staff/renewal/RenewalPage'))
+const PromotionsPage = lazy(() => import('../pages/admin/promotions/PromotionsPage'))
 const CheckInPage = lazy(() => import('../pages/staff/check-in/CheckInPage'))
 const StaffAttendancePage = lazy(() => import('../pages/staff/attendance/AttendancePage'))
 const StaffFeedbackPage = lazy(() => import('../pages/staff/feedback/FeedbackPage'))
@@ -33,6 +34,7 @@ export const staffRoutes = (
     <Route path="/staff/members/register" element={<MemberRegisterPage />} />
     <Route path="/staff/members/:id" element={<MemberDetailPage />} />
     <Route path="/staff/renewal" element={<RenewalPage />} />
+    <Route path="/staff/promotions" element={<PromotionsPage />} />
     <Route path="/staff/check-in" element={<CheckInPage />} />
     <Route path="/staff/attendance" element={<StaffAttendancePage />} />
     <Route path="/staff/feedback" element={<StaffFeedbackPage />} />

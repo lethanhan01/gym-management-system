@@ -23,6 +23,7 @@ model User {
   passwordResetGrant PasswordResetGrant?
   avatarFile      File?       @relation("UserAvatar", fields: [avatarFileId], references: [fileId])
   chatMessages    ChatMessage[]
+  createdPromotions Promotion[] @relation("UserCreatedPromotions")
 
   @@map("users")
 }

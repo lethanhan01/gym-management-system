@@ -44,6 +44,23 @@ vi.mock('@/services/subscription.service', () => ({
   },
 }))
 
+vi.mock('@/services/promotion.service', () => ({
+  default: {
+    preview: vi.fn().mockResolvedValue({
+      packageId: '1',
+      packageName: 'Gói Cơ Bản',
+      originalAmount: 500000,
+      discountAmount: 0,
+      finalAmount: 500000,
+      appliedDiscountType: 'none',
+      promotionId: null,
+      promotionName: null,
+      appliedPromoCode: null,
+      referralId: null,
+    }),
+  },
+}))
+
 const mockAccounts: PaymentAccount[] = [
   {
     accountId: 1,
@@ -108,7 +125,7 @@ describe('SubscriptionCheckoutPage', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Gói Cơ Bản 1 Tháng')).toBeInTheDocument()
-      expect(screen.getByText('500.000 ₫')).toBeInTheDocument()
+      expect(screen.getAllByText('500.000 ₫').length).toBeGreaterThan(0)
     })
 
     // Check payment method buttons have role radio and no sweep leak

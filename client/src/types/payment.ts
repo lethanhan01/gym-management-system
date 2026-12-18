@@ -5,6 +5,7 @@
  */
 
 import type { PaginationMeta } from './common'
+import type { PaymentDiscountType } from './promotion'
 
 // 1. ENUMS & UNION TYPES
 export type PaymentMethod = 'cash' | 'bank_card' | 'ewallet'
@@ -16,7 +17,12 @@ export interface Payment {
   memberId: string
   subscriptionId: string
   packageName: string
+  originalAmount?: string
+  discountAmount?: string
   amount: string
+  appliedDiscountType?: PaymentDiscountType
+  appliedPromoCode?: string | null
+  promotionName?: string | null
   method: PaymentMethod
   status: PaymentStatus
   transactionReference: string | null
@@ -46,8 +52,9 @@ export interface CreatePaymentPayload {
   memberId: number
   subscriptionId: number
   method: PaymentMethod
-  amount: number
+  amount?: number
   transactionReference?: string
+  promoCode?: string
 }
 
 // 4. QUERY PARAMS & RESULT SETS

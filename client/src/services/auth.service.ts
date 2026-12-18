@@ -70,12 +70,21 @@ export const authService = {
     email: string,
     password: string,
     dateOfBirth: string,
-    address?: string
+    address?: string,
+    referralCode?: string
   ): Promise<{ userId: string; email: string; message: string }> => {
     const res = await api.post<{
       success: boolean
       data: { userId: string; email: string; message: string }
-    }>('/members/self-register', { fullName, phone, email, password, dateOfBirth, address })
+    }>('/members/self-register', {
+      fullName,
+      phone,
+      email,
+      password,
+      dateOfBirth,
+      address,
+      ...(referralCode ? { referralCode } : {}),
+    })
     return res.data.data
   },
 

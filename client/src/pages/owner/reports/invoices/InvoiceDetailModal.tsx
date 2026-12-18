@@ -64,6 +64,30 @@ export function InvoiceDetailModal({ payment, onClose }: Readonly<InvoiceDetailM
             label={t('reports.invoices.table.amount')}
             value={formatVnd(payment.amount)}
           />
+          {Number(payment.discountAmount ?? 0) > 0 ? (
+            <>
+              <DetailItem
+                label={tCommon('promotions.invoice.originalAmount')}
+                value={formatVnd(payment.originalAmount ?? payment.amount)}
+              />
+              <DetailItem
+                label={tCommon('promotions.invoice.discountAmount')}
+                value={`-${formatVnd(payment.discountAmount ?? 0)}`}
+              />
+              <DetailItem
+                label={tCommon('promotions.invoice.appliedPromo')}
+                value={
+                  payment.appliedPromoCode
+                    ? tCommon('promotions.checkout.promoCodeApplied', {
+                        code: payment.appliedPromoCode,
+                      })
+                    : payment.appliedDiscountType === 'referral_50'
+                      ? tCommon('promotions.checkout.referralApplied')
+                      : (payment.promotionName ?? tCommon('promotions.invoice.none'))
+                }
+              />
+            </>
+          ) : null}
           <DetailItem
             label={t('reports.invoices.table.method')}
             value={paymentMethodLabel(payment.method, translate)}

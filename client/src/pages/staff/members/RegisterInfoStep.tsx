@@ -18,6 +18,7 @@ export function RegisterInfoStep({
   onNext: () => void
 }>) {
   const { t } = useTranslation('staff')
+  const { t: tCommon } = useTranslation('common')
   const [error, setError] = useState<string | null>(null)
 
   function set(field: keyof MemberFormData, value: string) {
@@ -89,6 +90,21 @@ export function RegisterInfoStep({
               value={data.address}
               onChange={(e) => set('address', e.target.value)}
               placeholder={t('members.register.addressPlaceholder')}
+            />
+          </FormField>
+
+          <FormField
+            label={tCommon('promotions.checkout.referralCodeLabel')}
+            hint={tCommon('promotions.checkout.referralCodeHint')}
+            htmlFor="member-register-referral-code"
+            className="col-span-full"
+          >
+            <Input
+              id="member-register-referral-code"
+              value={data.referralCode}
+              onChange={(e) => set('referralCode', e.target.value.toUpperCase())}
+              placeholder={tCommon('promotions.checkout.referralCodePlaceholder')}
+              className="font-mono uppercase"
             />
           </FormField>
 

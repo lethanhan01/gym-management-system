@@ -37,4 +37,20 @@ export class CreateMemberDto {
   @Type(() => Number) @IsPositive() packageId!: number
   @IsEnum(PaymentMethod) paymentMethod!: PaymentMethod
   @IsOptional() @IsString() transactionReference?: string
+
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toUpperCase() || undefined : value
+  )
+  @IsOptional()
+  @IsString()
+  @Length(1, 30)
+  referralCode?: string
+
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toUpperCase() || undefined : value
+  )
+  @IsOptional()
+  @IsString()
+  @Length(1, 16)
+  promoCode?: string
 }

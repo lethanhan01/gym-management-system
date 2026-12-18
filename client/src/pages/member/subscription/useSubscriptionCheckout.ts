@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -10,6 +10,7 @@ import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
 import { queryKeys } from '@/lib/query-keys'
 import { toast } from '@/lib/toast'
+import type { PromotionCheckoutState } from '@/components/payment/PromotionCheckoutBox'
 
 export interface PayState {
   packageId: string
@@ -37,6 +38,14 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
   const [txRef, setTxRef] = useState('')
   const [saveAccount, setSaveAccount] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [promoState, setPromoState] = useState<PromotionCheckoutState>({
+    appliedPromoCode: null,
+    preview: null,
+    isFree: false,
+  })
+  const handlePromoChange = useCallback((next: PromotionCheckoutState) => {
+    setPromoState(next)
+  }, [])
 
   const [accounts, setAccounts] = useState<PaymentAccount[]>([])
   const [accountsLoading, setAccountsLoading] = useState(true)
@@ -118,13 +127,15 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
           return
         }
         await subscriptionService.renew(state.subscriptionId, {
-          method,
-          ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          method: promoState.isFree ? 'cash' : method,
+          ...(!promoState.isFree && txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+          ...(promoState.appliedPromoCode ? { promoCode: promoState.appliedPromoCode } : {}),
         })
-        await saveAccountIfNeeded()
+        if (!promoState.isFree) await saveAccountIfNeeded()
         await queryClient.invalidateQueries({
           queryKey: queryKeys.subscription.member(user.memberId),
         })
+        await queryClient.invalidateQueries({ queryKey: queryKeys.promotions.my() })
         navigate('/member/subscription/current', { state: { justActivated: true }, replace: true })
         return
       }
@@ -159,14 +170,16 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
       await paymentService.create({
         memberId: Number(user.memberId),
         subscriptionId: subId,
-        method,
-        amount: state!.price,
-        ...(txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+        method: promoState.isFree ? 'cash' : method,
+        amount: promoState.preview ? promoState.preview.finalAmount : state!.price,
+        ...(!promoState.isFree && txRef.trim() ? { transactionReference: txRef.trim() } : {}),
+        ...(promoState.appliedPromoCode ? { promoCode: promoState.appliedPromoCode } : {}),
       })
-      await saveAccountIfNeeded()
+      if (!promoState.isFree) await saveAccountIfNeeded()
       await queryClient.invalidateQueries({
         queryKey: queryKeys.subscription.member(user.memberId),
       })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.promotions.my() })
       navigate('/member', { replace: true })
     } catch (err) {
       const e = err as { response?: { status?: number; data?: { message?: string } } }
@@ -201,6 +214,9 @@ export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
     submitting,
     accounts,
     accountsLoading,
+    memberId: user?.memberId ? String(user.memberId) : undefined,
+    promoState,
+    handlePromoChange,
     fillFromAccount,
     handleDeleteAccount,
     handleConfirm,

@@ -149,11 +149,30 @@ export function PackageHistoryPaymentList({
               {
                 key: 'amount',
                 header: t('subscription.history.tableAmount'),
-                render: (p) => (
-                  <Text as="span" weight="semibold" tone="accent">
-                    {formatVnd(p.amount)}
-                  </Text>
-                ),
+                render: (p) => {
+                  const hasDiscount = Number(p.discountAmount ?? 0) > 0
+                  return (
+                    <Box className="space-y-0.5">
+                      {hasDiscount && p.originalAmount ? (
+                        <Text as="span" size="xs" tone="muted" className="block line-through">
+                          {formatVnd(p.originalAmount)}
+                        </Text>
+                      ) : null}
+                      <Text as="span" weight="semibold" tone="accent" className="block">
+                        {formatVnd(p.amount)}
+                      </Text>
+                      {hasDiscount ? (
+                        <Badge tone="success" size="xs">
+                          {p.appliedPromoCode
+                            ? `${p.appliedPromoCode} (-100%)`
+                            : p.appliedDiscountType === 'referral_50'
+                              ? '-50%'
+                              : `-${formatVnd(p.discountAmount ?? 0)}`}
+                        </Badge>
+                      ) : null}
+                    </Box>
+                  )
+                },
               },
               {
                 key: 'status',

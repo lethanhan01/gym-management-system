@@ -1,7 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { renderWithQueryClient } from '@/test/query-test-utils'
 import RenewalPage from './RenewalPage'
 import { memberService } from '@/services/member.service'
 import type { TrainerStudentSummary } from '@/types/member'
@@ -38,6 +39,23 @@ vi.mock('@/services/trainer.service', () => ({
 vi.mock('@/services/payment.service', () => ({
   default: {
     create: vi.fn(),
+  },
+}))
+
+vi.mock('@/services/promotion.service', () => ({
+  default: {
+    preview: vi.fn().mockResolvedValue({
+      packageId: '1',
+      packageName: 'Gói Cơ Bản 1 Tháng',
+      originalAmount: 500000,
+      discountAmount: 0,
+      finalAmount: 500000,
+      appliedDiscountType: 'none',
+      promotionId: null,
+      promotionName: null,
+      appliedPromoCode: null,
+      referralId: null,
+    }),
   },
 }))
 
@@ -99,7 +117,7 @@ describe('Staff RenewalPage Component', () => {
   })
 
   it('TC-STAFF-RN-01: renders member search input, filter buttons, and member list', async () => {
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <RenewalPage />
       </MemoryRouter>
@@ -125,7 +143,7 @@ describe('Staff RenewalPage Component', () => {
     vi.mocked(subscriptionService.getByMember).mockResolvedValue([inactiveSub])
     vi.mocked(subscriptionService.get).mockResolvedValue(inactiveSub)
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <RenewalPage />
       </MemoryRouter>
@@ -163,7 +181,7 @@ describe('Staff RenewalPage Component', () => {
       createdAt: '2026-10-01T00:00:00.000Z',
     })
 
-    render(
+    renderWithQueryClient(
       <MemoryRouter>
         <RenewalPage />
       </MemoryRouter>

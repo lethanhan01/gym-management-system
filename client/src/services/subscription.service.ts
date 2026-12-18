@@ -53,7 +53,7 @@ const subscriptionService = {
 
   renew: async (
     subscriptionId: string,
-    payment: { method: string; transactionReference?: string }
+    payment: { method: string; transactionReference?: string; promoCode?: string }
   ): Promise<Subscription> => {
     const res = await api.post<{ success: boolean; data: Subscription }>(
       `/subscriptions/${subscriptionId}/renew`,

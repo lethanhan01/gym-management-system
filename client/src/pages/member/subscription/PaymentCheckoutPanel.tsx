@@ -8,6 +8,10 @@ import { Alert } from '@/components/ui/feedback'
 import { Box, Grid, HStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { getPaymentMethodOptions } from '@/components/payment/payment-method-data'
+import {
+  PromotionCheckoutBox,
+  type PromotionCheckoutState,
+} from '@/components/payment/PromotionCheckoutBox'
 import { formatVnd } from '@/utils/currency'
 
 interface PaymentCheckoutPanelProps {
@@ -16,6 +20,9 @@ interface PaymentCheckoutPanelProps {
   method: PaymentMethod
   paying: boolean
   error: string | null
+  memberId?: string
+  promoState?: PromotionCheckoutState
+  onPromoChange?: (state: PromotionCheckoutState) => void
   onClosePanel: () => void
   onMethodChange: (method: PaymentMethod) => void
   onPay: () => void
@@ -27,6 +34,9 @@ export function PaymentCheckoutPanel({
   method,
   paying,
   error,
+  memberId,
+  promoState,
+  onPromoChange,
   onClosePanel,
   onMethodChange,
   onPay,
@@ -34,6 +44,9 @@ export function PaymentCheckoutPanel({
   const { t } = useTranslation('member')
 
   if (!selected) return null
+
+  const finalPrice = promoState?.preview ? promoState.preview.finalAmount : Number(selected.price)
+  const isFree = promoState?.isFree ?? false
 
   return (
     <Box as="aside" className={`mt-8 transition-all ${showPanel ? 'block' : 'hidden'}`}>
@@ -75,35 +88,52 @@ export function PaymentCheckoutPanel({
             </HStack>
           </Box>
           <Text className="font-heading font-bold text-xl text-action-primary">
-            {formatVnd(selected.price)}
+            {formatVnd(finalPrice)}
           </Text>
         </HStack>
 
-        {/* Payment method */}
-        <Text size="xs" tone="muted" className="mb-3">
-          {t('subscription.payment.paymentMethodLabel')}
-        </Text>
-        <Grid cols={3} gap={3} className="mb-6">
-          {getPaymentMethodOptions().map((opt) => (
-            <Button
-              variant="plain"
-              size="compact"
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={method === opt.value}
-              onClick={() => onMethodChange(opt.value)}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
-                method === opt.value
-                  ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
-                  : 'border-line-default bg-surface-card text-fg-secondary hover:text-fg-primary hover:border-line-hover'
-              }`}
-            >
-              <opt.Icon size={18} />
-              {opt.label}
-            </Button>
-          ))}
-        </Grid>
+        {memberId ? (
+          <Box className="mb-5">
+            <PromotionCheckoutBox
+              packageId={selected.packageId}
+              basePrice={Number(selected.price)}
+              context="buy"
+              memberId={memberId}
+              enabled={showPanel}
+              onPreviewChange={onPromoChange}
+            />
+          </Box>
+        ) : null}
+
+        {!isFree ? (
+          <>
+            {/* Payment method */}
+            <Text size="xs" tone="muted" className="mb-3">
+              {t('subscription.payment.paymentMethodLabel')}
+            </Text>
+            <Grid cols={3} gap={3} className="mb-6">
+              {getPaymentMethodOptions().map((opt) => (
+                <Button
+                  variant="plain"
+                  size="compact"
+                  key={opt.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={method === opt.value}
+                  onClick={() => onMethodChange(opt.value)}
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all ${
+                    method === opt.value
+                      ? 'border-action-primary bg-action-primary/10 text-action-primary ring-1 ring-action-primary'
+                      : 'border-line-default bg-surface-card text-fg-secondary hover:text-fg-primary hover:border-line-hover'
+                  }`}
+                >
+                  <opt.Icon size={18} />
+                  {opt.label}
+                </Button>
+              ))}
+            </Grid>
+          </>
+        ) : null}
 
         {error ? <Alert tone="danger" description={error} className="mb-4" /> : null}
 
@@ -114,7 +144,7 @@ export function PaymentCheckoutPanel({
           disabled={paying}
           loading={paying}
         >
-          {t('subscription.payment.buttonPay', { price: formatVnd(selected.price) })}
+          {t('subscription.payment.buttonPay', { price: formatVnd(finalPrice) })}
         </Button>
       </Card>
     </Box>
