@@ -4,12 +4,13 @@ import {
   FLEX_THEME,
 } from './line-flex-tokens'
 import {
+  FlexNewsCategory,
   FlexNutritionMealType,
   getFlexLocales,
   LineMessageLocale,
 } from './line-flex-locales'
 
-export { FlexNutritionMealType, LineMessageLocale }
+export { FlexNewsCategory, FlexNutritionMealType, LineMessageLocale }
 
 export interface LineFlexText {
   type: 'text'
@@ -1023,6 +1024,58 @@ export function buildNutritionMealReminderFlex(
     rows,
     primaryButton: {
       label: t.buttons.viewPlan,
+      uri: liffUrl,
+    },
+  })
+}
+
+export interface FlexNewsPublishedInput {
+  title: string
+  summary: string
+  category: FlexNewsCategory
+  publishedAt: string
+}
+
+const NEWS_CATEGORY_BADGE_TONE: Record<FlexNewsCategory, BadgeTone> = {
+  promotion: 'warning',
+  gym_announcement: 'info',
+  fitness_news: 'success',
+  training_nutrition: 'success',
+  event: 'warning',
+}
+
+/**
+ * 17. Thông báo tin tức mới xuất bản (news.published — Multicast tới hội viên)
+ */
+export function buildNewsPublishedFlex(
+  data: FlexNewsPublishedInput,
+  locale: LineMessageLocale,
+  liffUrl: string,
+  heroImageUrl?: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.newsPublished
+  const badgeLabel = t.categoryBadges[data.category] ?? t.categoryBadges.gym_announcement
+  const badgeTone = NEWS_CATEGORY_BADGE_TONE[data.category] ?? 'info'
+  const title = truncateText(data.title?.trim() || t.fallbacks.title, 120)
+  const summary = truncateText(data.summary?.trim() || t.fallbacks.summary, 220)
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.summary, value: summary },
+  ]
+  if (data.publishedAt?.trim()) {
+    rows.push({ label: t.labels.publishedAt, value: data.publishedAt.trim() })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone,
+    badgeLabel,
+    title,
+    altText: t.altText({ categoryLabel: badgeLabel, title }),
+    rows,
+    heroImageUrl,
+    primaryButton: {
+      label: t.buttons.readNow,
       uri: liffUrl,
     },
   })

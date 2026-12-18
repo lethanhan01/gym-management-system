@@ -66,7 +66,26 @@ describe('Badge Component (Unified Primitive)', () => {
 
     it('supports text truncation', () => {
       render(<Badge truncate>Nhãn có nội dung văn bản siêu dài cần bị cắt ngắn</Badge>)
-      expect(screen.getByText('Nhãn có nội dung văn bản siêu dài cần bị cắt ngắn')).toHaveClass('truncate')
+      const textEl = screen.getByText('Nhãn có nội dung văn bản siêu dài cần bị cắt ngắn')
+      expect(textEl).toHaveClass('truncate', 'min-w-0')
+      expect(textEl.parentElement).toHaveClass('max-w-full')
+    })
+
+    it('prevents line wrapping inside fixed-height badge pills', () => {
+      render(<Badge size="xs">トレーニング＆栄養</Badge>)
+      const badgeEl = screen.getByText('トレーニング＆栄養').parentElement
+      expect(badgeEl).toHaveClass('whitespace-nowrap')
+    })
+
+    it('guards inline svg inside BadgeText from breaking lines', () => {
+      render(
+        <Badge size="xs">
+          <svg aria-hidden="true" />
+          注目
+        </Badge>
+      )
+      const textEl = screen.getByText('注目')
+      expect(textEl).toHaveClass('[&_svg]:inline-block', '[&_svg]:shrink-0')
     })
   })
 

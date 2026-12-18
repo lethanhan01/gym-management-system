@@ -98,7 +98,14 @@ export interface BadgeTextProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function BadgeText({ truncate, className, children, ...props }: Readonly<BadgeTextProps>) {
   return (
-    <span className={cn(truncate && 'truncate', className)} {...props}>
+    <span
+      className={cn(
+        '[&_svg]:inline-block [&_svg]:shrink-0',
+        truncate && 'min-w-0 truncate',
+        className
+      )}
+      {...props}
+    >
       {children}
     </span>
   )

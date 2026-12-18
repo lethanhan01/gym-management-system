@@ -63,6 +63,7 @@ export class LineMockController {
       'payment-success',
       'feedback-responded',
       'nutrition-meal-reminder',
+      'news-published',
       'welcome',
       'help',
     ]

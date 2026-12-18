@@ -43,6 +43,8 @@ const SendFeedbackPage = lazy(() => import('../pages/member/feedback/SendFeedbac
 const ChooseTrainerPage = lazy(() => import('../pages/member/ChooseTrainerPage'))
 const MemberChatPage = lazy(() => import('../pages/member/chat/MemberChatPage'))
 const MyNutritionPlanPage = lazy(() => import('../pages/member/nutrition/MyNutritionPlanPage'))
+const MemberNewsListPage = lazy(() => import('../pages/member/news/MemberNewsListPage'))
+const MemberNewsDetailPage = lazy(() => import('../pages/member/news/MemberNewsDetailPage'))
 
 export const memberRoutes = (
   <>
@@ -76,6 +78,8 @@ export const memberRoutes = (
         element={<SubscriptionCheckoutPage mode="renew" />}
       />
       <Route path="/member/subscription/history" element={<PackageHistoryPage />} />
+      <Route path="/member/news" element={<MemberNewsListPage />} />
+      <Route path="/member/news/:id" element={<MemberNewsDetailPage />} />
 
       {/* Require active subscription */}
       <Route element={<SubscriptionRequired />}>

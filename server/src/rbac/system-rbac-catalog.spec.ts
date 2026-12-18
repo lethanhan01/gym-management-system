@@ -27,13 +27,13 @@ function requiredPermissionCodes(): string[] {
 }
 
 describe('system RBAC catalog', () => {
-  it('contains 58 unique permissions and covers every decorated controller permission', () => {
+  it('contains 60 unique permissions and covers every decorated controller permission', () => {
     const catalogCodes = SYSTEM_PERMISSIONS.map((permission) => permission.code)
     const decoratedCodes = requiredPermissionCodes()
 
-    expect(catalogCodes).toHaveLength(58)
-    expect(new Set(catalogCodes).size).toBe(58)
-    expect(decoratedCodes).toHaveLength(55)
+    expect(catalogCodes).toHaveLength(60)
+    expect(new Set(catalogCodes).size).toBe(60)
+    expect(decoratedCodes).toHaveLength(57)
     expect(decoratedCodes.every((code) => catalogCodes.includes(code))).toBe(true)
   })
 
@@ -59,6 +59,8 @@ describe('system RBAC catalog', () => {
         'staff.update',
         'promotion.read',
         'promotion.manage',
+        'news.read',
+        'news.manage',
       ])
     )
     expect(SYSTEM_ROLE_PERMISSIONS.trainer).toEqual(
@@ -68,8 +70,10 @@ describe('system RBAC catalog', () => {
         'exercise.update',
         'exercise.delete',
         'workout_plan.create',
+        'news.read',
       ])
     )
+    expect(SYSTEM_ROLE_PERMISSIONS.trainer).not.toContain('news.manage')
     expect(SYSTEM_ROLE_PERMISSIONS.member).toEqual(
       expect.arrayContaining([
         'session.book',
@@ -79,9 +83,11 @@ describe('system RBAC catalog', () => {
         'workout_log.create',
         'workout_log.update',
         'promotion.read',
+        'news.read',
       ])
     )
     expect(SYSTEM_ROLE_PERMISSIONS.member).not.toContain('promotion.manage')
+    expect(SYSTEM_ROLE_PERMISSIONS.member).not.toContain('news.manage')
     expect(
       SYSTEM_GROUP_NAMES.every((groupName) =>
         SYSTEM_ROLE_PERMISSIONS[groupName].includes('notification.read')

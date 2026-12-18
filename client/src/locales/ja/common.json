@@ -254,6 +254,12 @@
           "messageWithMember": "紹介した会員 {{referredMemberName}} がプラン決済を完了しました。100%割引コード: {{promoCode}}",
           "message": "100%割引プロモコードを受け取りました: {{promoCode}}"
         }
+      },
+      "news": {
+        "published": {
+          "title": "新着ニュース：{{category}}",
+          "message": "{{title}}"
+        }
       }
     }
   },
@@ -369,6 +375,115 @@
       "discountAmount": "割引額",
       "appliedPromo": "適用プロモーション",
       "none": "なし"
+    }
+  },
+  "news": {
+    "eyebrow": "コンテンツ管理",
+    "title": "ニュース管理",
+    "description": "キャンペーン、ジムのお知らせ、フィットネスニュースの作成・公開およびLINE通知送信を管理します。",
+    "defaultCategory": "クラブニュース",
+    "pinnedBadge": "注目",
+    "readMore": "記事を読む",
+    "viewAll": "すべて見る",
+    "createBtn": "記事を作成",
+    "searchPlaceholder": "タイトルや概要で検索...",
+    "filterAllCategories": "すべてのカテゴリ",
+    "filterAllStatuses": "すべてのステータス",
+    "emptyTitle": "記事がありません",
+    "emptyDescription": "フィルターを変更するか、新しい記事を作成してください。",
+    "loadFailed": "ニュース一覧を読み込めませんでした。",
+    "detailNotFoundTitle": "記事が見つからないか削除されました",
+    "detailNotFoundDesc": "この記事は非公開または管理者により削除された可能性があります。",
+    "backToNews": "ニュース一覧へ戻る",
+    "categories": {
+      "promotion": "キャンペーン",
+      "gym_announcement": "クラブお知らせ",
+      "fitness_news": "フィットネスニュース",
+      "training_nutrition": "トレーニング＆栄養",
+      "event": "イベント"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "published": "公開中",
+      "archived": "アーカイブ"
+    },
+    "table": {
+      "article": "記事",
+      "category": "カテゴリ",
+      "status": "ステータス",
+      "lineStatus": "LINE通知",
+      "publishedAt": "公開日",
+      "actions": "操作",
+      "lineSentAt": "送信済 {{time}}",
+      "lineNotSent": "未送信",
+      "notPublished": "—"
+    },
+    "actions": {
+      "pin": "固定表示",
+      "unpin": "固定解除",
+      "publish": "公開する",
+      "archive": "アーカイブ",
+      "resendLine": "LINE再送信",
+      "edit": "編集",
+      "delete": "削除"
+    },
+    "confirm": {
+      "publishTitle": "記事を公開してLINE通知を送信しますか？",
+      "publishDesc": "この記事はまだ通知されていません。公開すると、有効な全会員にLINEメッセージとアプリ内通知が自動送信されます。",
+      "publishConfirm": "公開＆LINE送信",
+      "resendLineTitle": "LINE通知を再送信しますか？",
+      "resendLineDesc": "LINE連携済みの全会員にこの記事のLINE Flexメッセージを再送信します。",
+      "resendLineConfirm": "LINE通知を送信",
+      "deleteTitle": "この記事を削除しますか？",
+      "deleteDesc": "会員ダッシュボードおよびニュース一覧から記事が削除されます。"
+    },
+    "toast": {
+      "created": "記事を作成しました。",
+      "createdAndPublished": "記事を公開し、LINE通知を送信しました。",
+      "updated": "記事を更新しました。",
+      "published": "記事を公開しました。",
+      "archived": "記事をアーカイブしました。",
+      "pinned": "記事を固定表示にしました。",
+      "unpinned": "固定表示を解除しました。",
+      "deleted": "記事を削除しました。",
+      "lineResent": "{{count}}名の会員へLINE通知を送信しました。",
+      "lineResentNoRecipients": "LINE連携済みの会員がいないか、LINE機能が無効です。",
+      "coverUploaded": "カバー画像をアップロードしました。"
+    },
+    "form": {
+      "createTitle": "新しい記事を作成",
+      "editTitle": "記事を編集",
+      "title": "記事タイトル",
+      "titlePlaceholder": "例：Mr. Olympia 2026 まとめ / 年末キャンペーン",
+      "category": "カテゴリ",
+      "status": "ステータス",
+      "isPinned": "ダッシュボード上部に固定表示",
+      "summary": "概要",
+      "summaryPlaceholder": "カードおよびLINE通知に表示される1〜2文の要約...",
+      "content": "本文",
+      "contentPlaceholder": "簡易Markdown対応：## 見出し、**太字**、*斜体*、- 箇条書き...",
+      "contentHint": "対応記法：## 見出し、### 小見出し、**太字**、*斜体*、- リスト。",
+      "tabWrite": "編集",
+      "tabPreview": "プレビュー",
+      "previewEmpty": "本文を入力するとプレビューが表示されます。",
+      "coverLabel": "カバー画像（任意）",
+      "coverModeUpload": "画像をアップロード",
+      "coverModeUrl": "HTTPS画像URLを貼付",
+      "coverUrlPlaceholder": "https://images.unsplash.com/...",
+      "coverUploadBtn": "画像を選択（JPG/PNG/WebP・5MB以下）",
+      "coverUploading": "アップロード中...",
+      "coverRemove": "画像を削除",
+      "coverInvalidType": "JPG・PNG・WebP形式のみ対応しています。",
+      "coverTooLarge": "画像サイズは5MB以下にしてください。",
+      "publishLineNotice": "「公開中」で保存すると、初回公開時に全会員へLINE通知およびアプリ内通知が自動送信されます。",
+      "saveDraft": "保存する",
+      "savePublish": "公開＆LINE送信"
+    },
+    "member": {
+      "dashboardTitle": "最新ニュース＆お知らせ",
+      "pageEyebrow": "RoGym ニュース",
+      "pageTitle": "ニュース＆イベント",
+      "pageDescription": "キャンペーン、クラブからのお知らせ、トレーニング知識、世界のボディビル大会ニュースをお届けします。"
     }
   }
 }

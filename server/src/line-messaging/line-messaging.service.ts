@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, Logger, UnauthorizedException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Cron } from '@nestjs/schedule'
-import { TrainingSessionStatus } from '@prisma/client'
+import { NewsCategory, TrainingSessionStatus, UserStatus } from '@prisma/client'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { NotificationsService } from '../notifications/notifications.service'
 import { PrismaService } from '../prisma/prisma.service'
@@ -10,6 +10,7 @@ import {
   buildAttendanceCheckinFlex,
   buildFeedbackRespondedFlex,
   buildHelpAutoReplyFlex,
+  buildNewsPublishedFlex,
   buildNutritionAdviceFlex,
   buildNutritionMealReminderFlex,
   buildNutritionPlanAssignedFlex,
@@ -69,12 +70,30 @@ export type LineMessage =
 
 export type LineMockOutboxMessage = {
   id: string
-  kind: 'reply' | 'push' | 'rich-menu' | 'unsend'
+  kind: 'reply' | 'push' | 'multicast' | 'rich-menu' | 'unsend'
   createdAt: string
   recipient?: string
   payload: Record<string, unknown>
   liffUrl?: string
 }
+
+export interface NewsLineBroadcastInput {
+  newsId: bigint
+  title: string
+  summary: string
+  category: NewsCategory
+  coverImageUrl?: string | null
+  publishedAt: Date
+}
+
+export interface NewsLineDispatchResult {
+  eligibleRecipients: number
+  sentBatches: number
+  failedBatches: number
+  skippedReason?: 'disabled' | 'no_recipients'
+}
+
+const LINE_MULTICAST_MAX_RECIPIENTS = 500
 
 export type LineMockSample =
   | 'flex'
@@ -94,6 +113,7 @@ export type LineMockSample =
   | 'nutrition-plan-assigned'
   | 'nutrition-advice'
   | 'nutrition-meal-reminder'
+  | 'news-published'
   | 'welcome'
   | 'help'
 
@@ -433,6 +453,37 @@ export class LineMessagingService {
       return true
     }
 
+    if (type === 'news-published') {
+      const liffUrl = this.buildLiffUrl('/member/news/1')
+      const flexMsg = buildNewsPublishedFlex(
+        {
+          title:
+            targetLocale === 'ja'
+              ? 'Mr. Olympia 2026 総まとめ：歴史的な大躍進'
+              : 'Toàn cảnh Mr. Olympia 2026: Những màn bứt phá lịch sử',
+          summary:
+            targetLocale === 'ja'
+              ? 'オープン部門・クラシックフィジーク部門の最新ハイライトをお届けします。'
+              : 'Tổng hợp điểm nhấn các hạng mục Open & Classic Physique tại đấu trường thể hình lớn nhất hành tinh.',
+          category: 'fitness_news',
+          publishedAt: targetLocale === 'ja' ? '2026/12/18' : '18/12/2026',
+        },
+        targetLocale,
+        liffUrl,
+        this.resolvePublicHttpsHeroUrl(this.getCoverImageUrl())
+      )
+      this.addMockOutbox({
+        kind: 'multicast',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: [LINE_MOCK_USER_ID],
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
     return false
   }
 
@@ -656,6 +707,37 @@ export class LineMessagingService {
       return true
     }
 
+    if (type === 'news-published') {
+      const liffUrl = this.buildLiffUrl('/member/news/1')
+      const flexMsg = buildNewsPublishedFlex(
+        {
+          title:
+            targetLocale === 'ja'
+              ? 'Mr. Olympia 2026 総まとめ：歴史的な大躍進'
+              : 'Toàn cảnh Mr. Olympia 2026: Những màn bứt phá lịch sử',
+          summary:
+            targetLocale === 'ja'
+              ? 'オープン部門・クラシックフィジーク部門の最新ハイライトをお届けします。'
+              : 'Tổng hợp điểm nhấn các hạng mục Open & Classic Physique tại đấu trường thể hình lớn nhất hành tinh.',
+          category: 'fitness_news',
+          publishedAt: targetLocale === 'ja' ? '2026/12/18' : '18/12/2026',
+        },
+        targetLocale,
+        liffUrl,
+        this.resolvePublicHttpsHeroUrl(this.getCoverImageUrl())
+      )
+      this.addMockOutbox({
+        kind: 'multicast',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: [LINE_MOCK_USER_ID],
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
     return false
   }
 
@@ -796,6 +878,125 @@ export class LineMessagingService {
         `LINE training session completed push failed (sessionId=${sessionId.toString()}): ${this.describeError(error)}`
       )
       return false
+    }
+  }
+
+  async safeMulticastNewsPublished(news: NewsLineBroadcastInput): Promise<NewsLineDispatchResult> {
+    try {
+      return await this.multicastNewsPublished(news)
+    } catch (error) {
+      this.logger.warn(
+        `LINE news multicast failed (newsId=${news.newsId.toString()}): ${this.describeError(error)}`
+      )
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 1,
+      }
+    }
+  }
+
+  private async multicastNewsPublished(news: NewsLineBroadcastInput): Promise<NewsLineDispatchResult> {
+    if (!this.canPushMessages()) {
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 0,
+        skippedReason: 'disabled',
+      }
+    }
+
+    const users = await this.prisma.user.findMany({
+      where: {
+        status: UserStatus.active,
+        deletedAt: null,
+        lineId: { not: null },
+        groups: {
+          some: {
+            group: {
+              name: 'member',
+              deletedAt: null,
+            },
+          },
+        },
+      },
+      select: { lineId: true },
+    })
+
+    const lineIds = Array.from(
+      new Set(
+        users
+          .map((u) => u.lineId?.trim())
+          .filter((id): id is string => Boolean(id))
+      )
+    )
+
+    if (lineIds.length === 0 && this.isMockEnabled()) {
+      lineIds.push(LINE_MOCK_USER_ID)
+    }
+
+    if (lineIds.length === 0) {
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 0,
+        skippedReason: 'no_recipients',
+      }
+    }
+
+    const locale = this.getLocale()
+    const template = LINE_MESSAGE_TEMPLATES[locale]
+    const liffUrl = this.buildLiffUrl(`/member/news/${news.newsId.toString()}`)
+    const heroImageUrl = this.resolvePublicHttpsHeroUrl(news.coverImageUrl)
+
+    let message: LineMessage
+    try {
+      message = buildNewsPublishedFlex(
+        {
+          title: news.title,
+          summary: news.summary,
+          category: news.category,
+          publishedAt: this.formatDate(news.publishedAt, template.dateLocale),
+        },
+        locale,
+        liffUrl,
+        heroImageUrl
+      )
+    } catch (error) {
+      this.logger.warn(
+        `Flex builder failed for news.published (newsId=${news.newsId.toString()}): ${this.describeError(error)}, falling back to text`
+      )
+      message = this.withLiffButton(
+        `[RoGym] ${news.title}\n${news.summary}`,
+        template.detailButton,
+        `/member/news/${news.newsId.toString()}`
+      )
+    }
+
+    let sentBatches = 0
+    let failedBatches = 0
+
+    for (let i = 0; i < lineIds.length; i += LINE_MULTICAST_MAX_RECIPIENTS) {
+      const batch = lineIds.slice(i, i + LINE_MULTICAST_MAX_RECIPIENTS)
+      try {
+        const ok = await this.multicastMessage(batch, [message])
+        if (ok) {
+          sentBatches += 1
+        } else {
+          failedBatches += 1
+        }
+      } catch (error) {
+        failedBatches += 1
+        this.logger.warn(
+          `LINE news multicast batch failed (newsId=${news.newsId.toString()}, batchSize=${batch.length}): ${this.describeError(error)}`
+        )
+      }
+    }
+
+    return {
+      eligibleRecipients: lineIds.length,
+      sentBatches,
+      failedBatches,
     }
   }
 
@@ -1690,7 +1891,11 @@ export class LineMessagingService {
     return this.postLine('push', { to, messages })
   }
 
-  private async postLine(endpoint: 'reply' | 'push', body: unknown) {
+  private async multicastMessage(to: string[], messages: LineMessage[]) {
+    return this.postLine('multicast', { to, messages })
+  }
+
+  private async postLine(endpoint: 'reply' | 'push' | 'multicast', body: unknown) {
     if (this.isMockEnabled()) {
       const payload = structuredClone(body) as Record<string, unknown>
       this.addMockOutbox({
@@ -1782,6 +1987,38 @@ export class LineMessagingService {
     return undefined
   }
 
+  /**
+   * Giải phân giải URL ảnh bìa đảm bảo là HTTPS công khai hợp lệ cho LINE Flex hero.
+   * Không bao giờ trả về http://localhost hoặc đường dẫn tương đối cho LINE API thật.
+   */
+  private resolvePublicHttpsHeroUrl(coverImageUrl?: string | null): string | undefined {
+    const isPublicHttps = (candidate?: string | null): string | undefined => {
+      if (!candidate) return undefined
+      const trimmed = candidate.trim()
+      if (!trimmed) return undefined
+      try {
+        const parsed = new URL(trimmed)
+        if (parsed.protocol !== 'https:') return undefined
+        if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') return undefined
+        return parsed.toString()
+      } catch {
+        return undefined
+      }
+    }
+
+    const directHttps = isPublicHttps(coverImageUrl)
+    if (directHttps) return directHttps
+
+    if (coverImageUrl?.trim().startsWith('/uploads/')) {
+      const publicApiBase = isPublicHttps(this.config.get<string>('PUBLIC_API_URL'))
+      if (publicApiBase) {
+        return `${publicApiBase.replace(/\/$/, '')}${coverImageUrl.trim()}`
+      }
+    }
+
+    return isPublicHttps(this.config.get<string>('LINE_COVER_IMAGE_URL'))
+  }
+
   getLocale(): LineMessageLocale {
     const locale = this.config.get<string>('LINE_MESSAGE_LOCALE')
     return locale === 'ja' ? 'ja' : 'vi'
@@ -1822,7 +2059,19 @@ export class LineMessagingService {
     }
   }
 
-  private getMockRecipient(endpoint: 'reply' | 'push', payload: Record<string, unknown>) {
+  private getMockRecipient(
+    endpoint: 'reply' | 'push' | 'multicast',
+    payload: Record<string, unknown>
+  ) {
+    if (endpoint === 'multicast') {
+      const recipients = payload.to
+      if (Array.isArray(recipients) && recipients.length > 0) {
+        return recipients.length === 1
+          ? String(recipients[0])
+          : `${String(recipients[0])} (+${recipients.length - 1})`
+      }
+      return 'unknown'
+    }
     const key = endpoint === 'reply' ? 'replyToken' : 'to'
     return typeof payload[key] === 'string' ? payload[key] : 'unknown'
   }

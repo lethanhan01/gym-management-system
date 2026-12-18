@@ -72,5 +72,25 @@ describe('getNotificationPath (nutrition & promotion routes)', () => {
     expect(translated.message).toContain('K9M2P4')
     expect(translated.message).toContain('Nguyen Van B')
   })
+
+  it('routes news.published notifications to /member/news/:id and translates category/title', () => {
+    const item = makeNotification({
+      type: 'news.published',
+      resourceType: 'news_article',
+      resourceId: '42',
+      title: 'Mr. Olympia 2026',
+      message: 'Tổng hợp kết quả giải đấu.',
+      metadata: { newsId: '42', category: 'fitness_news', title: 'Mr. Olympia 2026' },
+    })
+
+    expect(getNotificationPath(item, ['member'], '/member')).toBe('/member/news/42')
+    expect(
+      getNotificationPath({ ...item, resourceId: null }, ['member'], '/member')
+    ).toBe('/member/news')
+
+    const translated = translateNotification(item, (key, opts) => `${key}:${JSON.stringify(opts ?? {})}`)
+    expect(translated.title).toContain('notification.templates.news.published.title')
+    expect(translated.message).toContain('Mr. Olympia 2026')
+  })
 })
 

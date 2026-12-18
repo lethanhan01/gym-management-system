@@ -7,7 +7,7 @@ import type { Tone, Emphasis, Size } from '@/lib/variants'
 export type BadgeShapeVariant = 'pill' | 'rounded'
 
 export const badgeVariants = cva(
-  'inline-flex items-center justify-center border font-semibold select-none shrink-0 transition-colors duration-150',
+  'inline-flex items-center justify-center border font-semibold whitespace-nowrap select-none shrink-0 transition-colors duration-150',
   {
     variants: {
       variant: {

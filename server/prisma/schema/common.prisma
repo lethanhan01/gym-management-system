@@ -30,6 +30,7 @@ model File {
   owner       User      @relation("FileOwner", fields: [ownerUserId], references: [userId])
   avatarOf     User[]        @relation("UserAvatar")
   chatMessages ChatMessage[] @relation("ChatAttachmentFile")
+  newsCoverOf  NewsArticle[] @relation("NewsCoverFile")
 
   @@index([ownerUserId, fileType])
   @@map("files")

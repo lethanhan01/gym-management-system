@@ -254,6 +254,12 @@
           "messageWithMember": "Hội viên {{referredMemberName}} bạn giới thiệu đã thanh toán gói tập thành công. Mã giảm 100% của bạn: {{promoCode}}",
           "message": "Bạn nhận được mã khuyến mãi giảm 100%: {{promoCode}}"
         }
+      },
+      "news": {
+        "published": {
+          "title": "Tin mới: {{category}}",
+          "message": "{{title}}"
+        }
       }
     }
   },
@@ -369,6 +375,115 @@
       "discountAmount": "Giảm giá",
       "appliedPromo": "Ưu đãi áp dụng",
       "none": "Không áp dụng"
+    }
+  },
+  "news": {
+    "eyebrow": "Truyền thông & Nội dung",
+    "title": "Quản lý tin tức",
+    "description": "Soạn thảo, xuất bản tin tức khuyến mãi, thông báo phòng tập và gửi thông báo LINE tới hội viên.",
+    "defaultCategory": "Tin tức CLB",
+    "pinnedBadge": "Nổi bật",
+    "readMore": "Đọc bài viết",
+    "viewAll": "Xem tất cả",
+    "createBtn": "Tạo bài viết",
+    "searchPlaceholder": "Tìm theo tiêu đề hoặc tóm tắt...",
+    "filterAllCategories": "Tất cả chủ đề",
+    "filterAllStatuses": "Mọi trạng thái",
+    "emptyTitle": "Chưa có bài viết nào",
+    "emptyDescription": "Thử đổi bộ lọc hoặc tạo bài viết mới để chia sẻ tới hội viên.",
+    "loadFailed": "Không thể tải danh sách tin tức.",
+    "detailNotFoundTitle": "Bài viết không tồn tại hoặc đã bị gỡ",
+    "detailNotFoundDesc": "Tin tức này có thể đã được lưu trữ hoặc xóa bởi Ban quản lý.",
+    "backToNews": "Quay lại danh sách tin tức",
+    "categories": {
+      "promotion": "Khuyến mãi",
+      "gym_announcement": "Thông báo CLB",
+      "fitness_news": "Tin thể hình",
+      "training_nutrition": "Tập luyện & Dinh dưỡng",
+      "event": "Sự kiện"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Lưu trữ"
+    },
+    "table": {
+      "article": "Bài viết",
+      "category": "Chủ đề",
+      "status": "Trạng thái",
+      "lineStatus": "Thông báo LINE",
+      "publishedAt": "Ngày đăng",
+      "actions": "Thao tác",
+      "lineSentAt": "Đã gửi {{time}}",
+      "lineNotSent": "Chưa gửi",
+      "notPublished": "—"
+    },
+    "actions": {
+      "pin": "Ghim nổi bật",
+      "unpin": "Bỏ ghim",
+      "publish": "Xuất bản",
+      "archive": "Lưu trữ",
+      "resendLine": "Gửi lại LINE",
+      "edit": "Chỉnh sửa",
+      "delete": "Xóa bài"
+    },
+    "confirm": {
+      "publishTitle": "Xuất bản bài viết & gửi LINE?",
+      "publishDesc": "Bài viết này chưa từng gửi thông báo. Khi xuất bản, hệ thống sẽ tự động gửi LINE Flex Message và thông báo chuông tới toàn bộ hội viên đang hoạt động.",
+      "publishConfirm": "Xuất bản & Gửi LINE",
+      "resendLineTitle": "Gửi lại thông báo LINE?",
+      "resendLineDesc": "Hệ thống sẽ gửi lại LINE Flex Message cho bài viết này tới toàn bộ hội viên đã liên kết LINE.",
+      "resendLineConfirm": "Gửi thông báo LINE",
+      "deleteTitle": "Xóa bài viết này?",
+      "deleteDesc": "Bài viết sẽ bị gỡ khỏi Dashboard và danh sách tin tức của hội viên."
+    },
+    "toast": {
+      "created": "Đã tạo bài viết mới.",
+      "createdAndPublished": "Đã xuất bản bài viết và kích hoạt gửi thông báo LINE.",
+      "updated": "Đã cập nhật bài viết.",
+      "published": "Đã xuất bản bài viết.",
+      "archived": "Đã chuyển bài viết sang lưu trữ.",
+      "pinned": "Đã ghim bài viết nổi bật.",
+      "unpinned": "Đã bỏ ghim bài viết.",
+      "deleted": "Đã xóa bài viết.",
+      "lineResent": "Đã gửi thông báo LINE tới {{count}} hội viên.",
+      "lineResentNoRecipients": "Không có hội viên nào liên kết LINE hoặc tính năng LINE đang tắt.",
+      "coverUploaded": "Đã tải ảnh bìa lên thành công."
+    },
+    "form": {
+      "createTitle": "Tạo bài viết mới",
+      "editTitle": "Chỉnh sửa bài viết",
+      "title": "Tiêu đề bài viết",
+      "titlePlaceholder": "VD: Toàn cảnh Mr. Olympia 2026 / Ưu đãi gói 12 tháng",
+      "category": "Chủ đề",
+      "status": "Trạng thái",
+      "isPinned": "Ghim nổi bật lên đầu Dashboard",
+      "summary": "Tóm tắt ngắn",
+      "summaryPlaceholder": "Mô tả ngắn gọn 1–2 câu hiển thị trên thẻ tin và thông báo LINE...",
+      "content": "Nội dung bài viết",
+      "contentPlaceholder": "Hỗ trợ Markdown nhẹ: ## Tiêu đề phụ, **in đậm**, *in nghiêng*, - gạch đầu dòng...",
+      "contentHint": "Hỗ trợ cú pháp: ## Tiêu đề, ### Tiểu mục, **in đậm**, *in nghiêng*, - danh sách.",
+      "tabWrite": "Soạn thảo",
+      "tabPreview": "Xem trước",
+      "previewEmpty": "Nhập nội dung để xem trước hiển thị.",
+      "coverLabel": "Ảnh bìa bài viết (tùy chọn)",
+      "coverModeUpload": "Tải ảnh từ máy",
+      "coverModeUrl": "Dán URL ảnh HTTPS",
+      "coverUrlPlaceholder": "https://images.unsplash.com/...",
+      "coverUploadBtn": "Chọn ảnh bìa (JPG/PNG/WebP <= 5MB)",
+      "coverUploading": "Đang tải ảnh lên...",
+      "coverRemove": "Xóa ảnh",
+      "coverInvalidType": "Chỉ hỗ trợ định dạng JPG, PNG hoặc WebP.",
+      "coverTooLarge": "Dung lượng ảnh vượt quá 5MB.",
+      "publishLineNotice": "Lưu ở trạng thái Xuất bản sẽ tự động gửi thông báo LINE và chuông ứng dụng tới toàn bộ hội viên đang hoạt động (chỉ gửi 1 lần đầu).",
+      "saveDraft": "Lưu bài viết",
+      "savePublish": "Xuất bản & Gửi LINE"
+    },
+    "member": {
+      "dashboardTitle": "Tin tức & Thông báo mới",
+      "pageEyebrow": "Bảng tin RoGym",
+      "pageTitle": "Tin tức & Sự kiện",
+      "pageDescription": "Cập nhật khuyến mãi, thông báo phòng tập, kiến thức tập luyện và các giải đấu thể hình mới nhất."
     }
   }
 }

@@ -194,6 +194,16 @@ export function translateNotification(item: NotificationItem, t: Translate): Not
           : t('notification.templates.promotion.referralReward.message', { promoCode }),
       }
     }
+    case 'news.published': {
+      const metadata = metadataOf(item.metadata)
+      const articleTitle = stringValue(metadata, 'title') ?? item.title
+      const category = stringValue(metadata, 'category')
+      const categoryLabel = category ? t(`news.categories.${category}`) : t('news.defaultCategory')
+      return {
+        title: t('notification.templates.news.published.title', { category: categoryLabel }),
+        message: t('notification.templates.news.published.message', { title: articleTitle }),
+      }
+    }
     default:
       return fallback(item)
   }

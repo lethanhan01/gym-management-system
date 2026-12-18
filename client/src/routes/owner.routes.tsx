@@ -9,6 +9,7 @@ const OwnerProfilePage = lazy(() => import('../pages/owner/ProfilePage'))
 const StaffFeedbackPage = lazy(() => import('../pages/staff/feedback/FeedbackPage'))
 const OwnerPackagesPage = lazy(() => import('../pages/owner/packages/PackagesPage'))
 const PromotionsPage = lazy(() => import('../pages/admin/promotions/PromotionsPage'))
+const NewsManagementPage = lazy(() => import('../pages/admin/news/NewsManagementPage'))
 const UsersOverviewPage = lazy(() => import('../pages/owner/users/UsersOverviewPage'))
 const UsersPage = lazy(() => import('../pages/owner/staff-management/UsersPage'))
 const UserDetailPage = lazy(() => import('../pages/owner/staff-management/UserDetailPage'))
@@ -37,6 +38,7 @@ export const ownerRoutes = (
     <Route path="/owner/feedback" element={<StaffFeedbackPage />} />
     <Route path="/owner/packages" element={<OwnerPackagesPage />} />
     <Route path="/owner/promotions" element={<PromotionsPage />} />
+    <Route path="/owner/news" element={<NewsManagementPage />} />
     <Route path="/owner/users" element={<UsersOverviewPage />} />
     <Route path="/owner/staff" element={<UsersPage />} />
     <Route path="/owner/staff/new" element={<UserDetailPage />} />

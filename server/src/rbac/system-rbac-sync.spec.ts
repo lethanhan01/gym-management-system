@@ -213,7 +213,7 @@ describe('synchronizeSystemRbac', () => {
     const first = await synchronizeSystemRbac(memory.prisma)
     const second = await synchronizeSystemRbac(memory.prisma)
 
-    expect(first.permissions).toEqual({ created: 58, metadataUpdated: 0, unchanged: 0, removed: 0 })
+    expect(first.permissions).toEqual({ created: 60, metadataUpdated: 0, unchanged: 0, removed: 0 })
     expect(first.groups).toEqual({ created: 4, reactivated: 0, metadataUpdated: 0, unchanged: 0 })
     expect(first.assignments).toEqual({
       desired: expectedAssignments,
@@ -224,7 +224,7 @@ describe('synchronizeSystemRbac', () => {
     expect(second.permissions).toEqual({
       created: 0,
       metadataUpdated: 0,
-      unchanged: 58,
+      unchanged: 60,
       removed: 0,
     })
     expect(second.groups).toEqual({ created: 0, reactivated: 0, metadataUpdated: 0, unchanged: 4 })
@@ -234,7 +234,7 @@ describe('synchronizeSystemRbac', () => {
       skipped: expectedAssignments,
       removed: 0,
     })
-    expect(memory.permissions.size).toBe(58)
+    expect(memory.permissions.size).toBe(60)
     expect(memory.groups.size).toBe(4)
     expect(memory.assignments.size).toBe(expectedAssignments)
     expect(Object.values(memory.deletes).every((spy) => spy.mock.calls.length === 0)).toBe(true)
@@ -341,7 +341,7 @@ describe('synchronizeSystemRbac', () => {
     expect(first.permissions).toEqual({
       created: 13,
       metadataUpdated: 0,
-      unchanged: 45,
+      unchanged: 47,
       removed: 1,
     })
     expect(first.assignments).toEqual({
@@ -353,7 +353,7 @@ describe('synchronizeSystemRbac', () => {
     expect(second.permissions).toEqual({
       created: 0,
       metadataUpdated: 0,
-      unchanged: 58,
+      unchanged: 60,
       removed: 0,
     })
     expect(second.assignments).toEqual({
@@ -363,7 +363,7 @@ describe('synchronizeSystemRbac', () => {
       removed: 0,
     })
     expect(memory.permissions.has('notification.send')).toBe(false)
-    expect(memory.permissions.size).toBe(58)
+    expect(memory.permissions.size).toBe(60)
     expect(memory.assignments.size).toBe(expectedAssignments)
   })
 

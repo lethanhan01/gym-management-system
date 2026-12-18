@@ -27,6 +27,7 @@ function makeSession(overrides: object = {}) {
 const mockPrisma = {
   user: {
     updateMany: jest.fn(),
+    findMany: jest.fn(),
   },
   trainingSession: {
     findFirst: jest.fn(),
@@ -1125,6 +1126,89 @@ describe('LineMessagingService', () => {
       const result = await service.safePushFeedbackResponded(701n)
 
       expect(result).toBe(false)
+    })
+  })
+
+  describe('News published LINE multicast (Review Focus #1 & #5)', () => {
+    const sampleNews = {
+      newsId: 42n,
+      title: 'Toàn cảnh Mr. Olympia 2026',
+      summary: 'Tổng hợp kết quả các hạng mục thi đấu thể hình đỉnh cao.',
+      category: 'fitness_news' as const,
+      coverImageUrl: '/uploads/news/olympia.jpg',
+      publishedAt: new Date('2026-12-18T03:00:00Z'),
+    }
+
+    it('omits hero image when coverImageUrl is local upload and PUBLIC_API_URL is unset or localhost', async () => {
+      env.PUBLIC_API_URL = 'http://localhost:3000'
+      env.LINE_COVER_IMAGE_URL = 'http://localhost:5173/cover_photo.jpg'
+      mockPrisma.user.findMany.mockResolvedValueOnce([{ lineId: 'U1' }])
+
+      const res = await service.safeMulticastNewsPublished(sampleNews)
+
+      expect(res).toEqual({ eligibleRecipients: 1, sentBatches: 1, failedBatches: 0 })
+      expect(mockFetch).toHaveBeenCalledWith(
+        'https://api.line.me/v2/bot/message/multicast',
+        expect.objectContaining({ method: 'POST' })
+      )
+      const body = JSON.parse(mockFetch.mock.calls[0][1].body)
+      expect(body.to).toEqual(['U1'])
+      expect(body.messages[0].contents.hero).toBeUndefined()
+    })
+
+    it('resolves HTTPS hero URL when PUBLIC_API_URL is public HTTPS or coverImageUrl is HTTPS', async () => {
+      env.PUBLIC_API_URL = 'https://api.rogym.vn/'
+      mockPrisma.user.findMany.mockResolvedValueOnce([{ lineId: 'U1' }])
+
+      await service.safeMulticastNewsPublished(sampleNews)
+      const bodyFromPublic = JSON.parse(mockFetch.mock.calls[0][1].body)
+      expect(bodyFromPublic.messages[0].contents.hero?.url).toBe(
+        'https://api.rogym.vn/uploads/news/olympia.jpg'
+      )
+
+      mockFetch.mockClear()
+      mockPrisma.user.findMany.mockResolvedValueOnce([{ lineId: 'U2' }])
+      await service.safeMulticastNewsPublished({
+        ...sampleNews,
+        coverImageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48',
+      })
+      const bodyFromExternal = JSON.parse(mockFetch.mock.calls[0][1].body)
+      expect(bodyFromExternal.messages[0].contents.hero?.url).toBe(
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48'
+      )
+    })
+
+    it('chunks 1200 active member lineIds into 3 multicast batches (500, 500, 200) and continues when batch 2 fails', async () => {
+      const users = Array.from({ length: 1200 }, (_, i) => ({ lineId: `U${i + 1}` }))
+      mockPrisma.user.findMany.mockResolvedValueOnce(users)
+      mockFetch
+        .mockResolvedValueOnce({ ok: true, text: jest.fn().mockResolvedValue('') })
+        .mockResolvedValueOnce({ ok: false, status: 500, text: jest.fn().mockResolvedValue('err') })
+        .mockResolvedValueOnce({ ok: true, text: jest.fn().mockResolvedValue('') })
+
+      const res = await service.safeMulticastNewsPublished({
+        ...sampleNews,
+        coverImageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48',
+      })
+
+      expect(res).toEqual({ eligibleRecipients: 1200, sentBatches: 2, failedBatches: 1 })
+      expect(mockFetch).toHaveBeenCalledTimes(3)
+      expect(JSON.parse(mockFetch.mock.calls[0][1].body).to).toHaveLength(500)
+      expect(JSON.parse(mockFetch.mock.calls[1][1].body).to).toHaveLength(500)
+      expect(JSON.parse(mockFetch.mock.calls[2][1].body).to).toHaveLength(200)
+    })
+
+    it('records multicast entry to LINE_MOCK_USER_ID in mock mode even when DB has no linked members', async () => {
+      env.LINE_MOCK_ENABLED = 'true'
+      mockPrisma.user.findMany.mockResolvedValueOnce([])
+
+      const res = await service.safeMulticastNewsPublished(sampleNews)
+
+      expect(res).toEqual({ eligibleRecipients: 1, sentBatches: 1, failedBatches: 0 })
+      const outbox = service.getMockMessages()
+      expect(outbox).toHaveLength(1)
+      expect(outbox[0].kind).toBe('multicast')
+      expect(outbox[0].payload.to).toEqual([LINE_MOCK_USER_ID])
     })
   })
 })

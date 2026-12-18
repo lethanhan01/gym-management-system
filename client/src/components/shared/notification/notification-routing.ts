@@ -113,6 +113,24 @@ export const NOTIFICATION_PATH_HANDLERS: Record<
     if (role === 'member') return '/member/profile#promotions'
     return null
   },
+  'news.published': (role, item) => {
+    if (role === 'member') {
+      const newsId = item.resourceId
+      return newsId && /^[1-9]\d*$/.test(newsId) ? `/member/news/${newsId}` : '/member/news'
+    }
+    if (role === 'staff') return '/staff/news'
+    if (role === 'owner') return '/owner/news'
+    return null
+  },
+  news_article: (role, item) => {
+    if (role === 'member') {
+      const newsId = item.resourceId
+      return newsId && /^[1-9]\d*$/.test(newsId) ? `/member/news/${newsId}` : '/member/news'
+    }
+    if (role === 'staff') return '/staff/news'
+    if (role === 'owner') return '/owner/news'
+    return null
+  },
 }
 
 export function getNotificationPath(

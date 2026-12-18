@@ -282,6 +282,29 @@ export interface LineFlexNutritionMealReminderLocales {
   }
 }
 
+export type FlexNewsCategory =
+  | 'promotion'
+  | 'gym_announcement'
+  | 'fitness_news'
+  | 'training_nutrition'
+  | 'event'
+
+export interface LineFlexNewsPublishedLocales {
+  categoryBadges: Record<FlexNewsCategory, string>
+  altText: (params: { categoryLabel: string; title: string }) => string
+  labels: {
+    summary: string
+    publishedAt: string
+  }
+  buttons: {
+    readNow: string
+  }
+  fallbacks: {
+    title: string
+    summary: string
+  }
+}
+
 export interface LineFlexDictionary {
   common: LineFlexCommonLocales
   trainingCreated: LineFlexTrainingLocales
@@ -300,6 +323,7 @@ export interface LineFlexDictionary {
   nutritionPlanAssigned: LineFlexNutritionPlanAssignedLocales
   nutritionAdvice: LineFlexNutritionAdviceLocales
   nutritionMealReminder: LineFlexNutritionMealReminderLocales
+  newsPublished: LineFlexNewsPublishedLocales
 }
 
 export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = {
@@ -602,6 +626,27 @@ export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = 
       },
       fallbacks: {
         mealName: 'Thực đơn bữa ăn',
+      },
+    },
+    newsPublished: {
+      categoryBadges: {
+        promotion: 'KHUYẾN MÃI',
+        gym_announcement: 'THÔNG BÁO CLB',
+        fitness_news: 'TIN THỂ HÌNH',
+        training_nutrition: 'KIẾN THỨC TẬP LUYỆN',
+        event: 'SỰ KIỆN CLB',
+      },
+      altText: ({ categoryLabel, title }) => `[RoGym] ${categoryLabel}: ${title}`,
+      labels: {
+        summary: 'Nội dung',
+        publishedAt: 'Ngày đăng',
+      },
+      buttons: {
+        readNow: 'Đọc ngay',
+      },
+      fallbacks: {
+        title: 'Tin tức mới từ RoGym',
+        summary: 'Xem chi tiết bài viết trên ứng dụng RoGym.',
       },
     },
   },
@@ -908,6 +953,27 @@ export const LINE_FLEX_LOCALES: Record<LineMessageLocale, LineFlexDictionary> = 
       },
       fallbacks: {
         mealName: '食事メニュー',
+      },
+    },
+    newsPublished: {
+      categoryBadges: {
+        promotion: 'キャンペーン',
+        gym_announcement: 'クラブお知らせ',
+        fitness_news: 'フィットネスニュース',
+        training_nutrition: 'トレーニング知識',
+        event: 'イベント',
+      },
+      altText: ({ categoryLabel, title }) => `[RoGym] ${categoryLabel}：${title}`,
+      labels: {
+        summary: '概要',
+        publishedAt: '公開日',
+      },
+      buttons: {
+        readNow: '記事を読む',
+      },
+      fallbacks: {
+        title: 'RoGymからの最新ニュース',
+        summary: 'RoGymアプリで記事の詳細をご覧ください。',
       },
     },
   },

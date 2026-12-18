@@ -36,6 +36,11 @@ export class EnvironmentVariables {
   @IsString()
   CLIENT_URL: string = 'http://localhost:5173'
 
+  // Optional public HTTPS API base URL for resolving uploaded cover images in LINE Flex Messages.
+  @IsOptional()
+  @IsString()
+  PUBLIC_API_URL?: string
+
   @IsString()
   DATABASE_URL!: string
 

@@ -12,6 +12,7 @@ import {
   buildFeedbackRespondedFlex,
   buildFlexBubbleBase,
   buildHelpAutoReplyFlex,
+  buildNewsPublishedFlex,
   buildNutritionAdviceFlex,
   buildNutritionMealReminderFlex,
   buildNutritionPlanAssignedFlex,
@@ -1210,6 +1211,52 @@ describe('LineFlexBuilder, LineFlexTokens & LineFlexLocales (Phase 1)', () => {
         '160g cá hồi + 150g khoai lang'
       )
       expect((fallbackRows[1].contents[1] as { text: string }).text.length).toBe(240)
+    })
+
+    it('17.1 buildNewsPublishedFlex tạo Flex Bubble hợp lệ cho vi/ja, map tone theo chủ đề và chỉ gắn hero khi có URL', () => {
+      const liffUrl = 'https://liff.line.me/test?redirect=%2Fmember%2Fnews%2F42'
+      const flexVi = buildNewsPublishedFlex(
+        {
+          title: 'Toàn cảnh Mr. Olympia 2026: ' + 'A'.repeat(150),
+          summary: 'Tóm tắt chi tiết giải đấu: ' + 'B'.repeat(250),
+          category: 'fitness_news',
+          publishedAt: '18/12/2026',
+        },
+        'vi',
+        liffUrl,
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48'
+      )
+
+      expect(flexVi.type).toBe('flex')
+      expect(flexVi.contents.hero?.type).toBe('image')
+      expect(flexVi.contents.hero?.url).toBe(
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48'
+      )
+      const badgeVi = flexVi.contents.header?.contents[1] as LineFlexBox
+      expect(badgeVi.backgroundColor).toBe(FLEX_BADGE_TONES.success.backgroundColor)
+      const titleNode = flexVi.contents.body?.contents[0] as { text: string }
+      expect(titleNode.text.length).toBeLessThanOrEqual(120)
+
+      const flexPromoJa = buildNewsPublishedFlex(
+        {
+          title: '年末キャンペーン 25% OFF',
+          summary: '6ヶ月・12ヶ月プラン更新で特別割引。',
+          category: 'promotion',
+          publishedAt: '2026/12/18',
+        },
+        'ja',
+        liffUrl
+      )
+
+      expect(flexPromoJa.contents.hero).toBeUndefined()
+      const badgeJa = flexPromoJa.contents.header?.contents[1] as LineFlexBox
+      expect(badgeJa.backgroundColor).toBe(FLEX_BADGE_TONES.warning.backgroundColor)
+      expect(flexPromoJa.altText).toContain('[RoGym]')
+      const primaryBtn = flexPromoJa.contents.footer?.contents[0] as {
+        action: { label: string; uri: string }
+      }
+      expect(primaryBtn.action.label).toBe('記事を読む')
+      expect(primaryBtn.action.uri).toBe(liffUrl)
     })
   })
 })

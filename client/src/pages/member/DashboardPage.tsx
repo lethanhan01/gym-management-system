@@ -12,6 +12,7 @@ import {
 import { StatsSection } from './dashboard/dashboard-stats-section'
 import { useMemberDashboardData } from './dashboard/useMemberDashboardData'
 import { MemberPromotionsCard } from './components/MemberPromotionsCard'
+import { DashboardNewsSection } from './dashboard/DashboardNewsSection'
 
 export default function MemberDashboardPage() {
   const { t, i18n } = useTranslation('member')
@@ -73,6 +74,9 @@ export default function MemberDashboardPage() {
 
           {/* Referral & Promotions */}
           <MemberPromotionsCard compact />
+
+          {/* Latest News & Announcements */}
+          <DashboardNewsSection />
 
           {/* Bottom 3 widgets */}
           <Box as="section" aria-label="Recent Activities">

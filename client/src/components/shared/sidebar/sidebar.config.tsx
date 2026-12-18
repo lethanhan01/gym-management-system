@@ -11,6 +11,7 @@ import {
   CalendarDays,
   BookOpen,
   UtensilsCrossed,
+  Newspaper,
 } from 'lucide-react'
 import type { NavSection, SubItem } from './sidebar.types'
 import { getStaffNavSections, getOwnerNavSections } from './sidebar-admin.config'
@@ -60,6 +61,7 @@ export function getMemberNavSections({
     {
       items: [
         { label: tCommon('nav.dashboard'), to: '/member', icon: <LayoutDashboard size={18} /> },
+        { label: tMember('nav.news'), to: '/member/news', icon: <Newspaper size={18} /> },
         {
           label: tChat('title', 'Tin nhắn'),
           to: '/member/chat',
