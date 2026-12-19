@@ -6,6 +6,7 @@ Thư mục `docs/VI` tập hợp tài liệu tiếng Việt của dự án, từ
 
 | Khi cần tìm hiểu | Tài liệu nên đọc |
 | --- | --- |
+| Danh mục và mô tả toàn bộ tính năng sản phẩm theo vai trò (nghiệp vụ) | [FEATURES.md](./FEATURES.md) |
 | Phạm vi hệ thống, tác nhân, use case và business rule | [SRS_VI.md](./Requirement/SRS_VI.md) |
 | Sơ đồ use case và quy trình nghiệp vụ dạng PlantUML | [Requirement/Diagram/src](./Requirement/Diagram/src/) |
 | Luồng xử lý và thiết kế kiến trúc theo use case | [Architecture.md](./Design/Architecture.md) |
@@ -41,6 +42,7 @@ Thư mục `docs/VI` tập hợp tài liệu tiếng Việt của dự án, từ
 ```text
 docs/VI/
 ├── README.md
+├── FEATURES.md
 ├── fe-optimization-production-plan.md
 ├── line-unfollow-guide.md
 ├── line-messaging-specification.md
