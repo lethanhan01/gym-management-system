@@ -119,7 +119,15 @@
   "datePicker": {
     "open": "Mở lịch",
     "placeholder": "Chọn ngày & giờ",
-    "time": "Thời gian"
+    "time": "Thời gian",
+    "selectMonth": "Chọn tháng",
+    "selectYear": "Chọn năm",
+    "prevYear": "Năm trước",
+    "nextYear": "Năm sau",
+    "prevYearRange": "12 năm trước",
+    "nextYearRange": "12 năm sau",
+    "today": "Hôm nay",
+    "clear": "Xóa"
   },
   "calendar": {
     "prevMonth": "Tháng trước",
