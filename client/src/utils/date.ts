@@ -17,6 +17,34 @@ export function formatDate(value?: string | Date | null): string {
   }).format(date)
 }
 
+export function formatShortDate(value?: string | Date | null): string {
+  if (!value) return i18n.t('common:date.notAvailable')
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return i18n.t('common:date.invalid')
+  const locale = getIntlLocale()
+  const parts = new Intl.DateTimeFormat(locale, {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    day: '2-digit',
+    month: '2-digit',
+  }).formatToParts(date)
+  const day = parts.find((p) => p.type === 'day')?.value ?? ''
+  const month = parts.find((p) => p.type === 'month')?.value ?? ''
+  return locale === 'ja-JP' ? `${month}/${day}` : `${day}/${month}`
+}
+
+export function formatWeekday(
+  value?: string | Date | null,
+  style: 'short' | 'long' = 'short'
+): string {
+  if (!value) return ''
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat(getIntlLocale(), {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    weekday: style,
+  }).format(date)
+}
+
 export function formatDateTime(value?: string | Date | null): string {
   if (!value) return i18n.t('common:date.notAvailable')
   const date = value instanceof Date ? value : new Date(value)
