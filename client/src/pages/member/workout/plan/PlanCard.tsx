@@ -84,7 +84,7 @@ export function PlanCard({
             </Heading>
           </VStack>
           {plan?.description ? (
-            <Text size="xs" tone="muted" className="mt-1">{plan.description}</Text>
+            <Text as="p" size="xs" tone="muted" className="mt-1">{plan.description}</Text>
           ) : null}
           <HStack gap={3} className="mt-2 text-xs text-fg-muted">
             <Text as="span" size="xs" tone="muted">
@@ -192,8 +192,8 @@ export function PlanCard({
                 className="px-3 py-3 border-b border-line-subtle/40 last:border-b-0"
               >
                 <Box className="min-w-0 flex-1">
-                  <Text size="sm" weight="medium" tone="default" className="break-words">{day.name}</Text>
-                  <Text size="xs" tone="muted">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</Text>
+                  <Text as="p" size="sm" weight="medium" tone="default" className="break-words">{day.name}</Text>
+                  <Text as="p" size="xs" tone="muted">{t('workout.myPlan.exerciseCount', { count: day.exercises?.length ?? 0 })}</Text>
                 </Box>
                 <Button
                   variant="icon"

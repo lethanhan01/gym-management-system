@@ -55,11 +55,11 @@ export default function VerifyEmailPage() {
             <Heading as="h1" size="lg" className="text-xl md:text-2xl leading-tight mb-1.5">
               {t("verifyEmail.title")}
             </Heading>
-            <Text size="sm" tone="muted" className="leading-relaxed">
+            <Text as="p" size="sm" tone="muted" className="leading-relaxed">
               {t("verifyEmail.subtitle")}
             </Text>
             {email ? (
-              <Text size="sm" weight="semibold" tone="accent" className="mt-0.5">
+              <Text as="p" size="sm" weight="semibold" tone="accent" className="mt-0.5">
                 {email}
               </Text>
             ) : null}

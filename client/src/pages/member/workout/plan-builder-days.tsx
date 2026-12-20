@@ -118,7 +118,7 @@ export function DayCard({
 
         {readonly ? (
           (day.exercises?.length ?? 0) === 0 && (
-            <Text size="xs" tone="muted" className="mt-2">
+            <Text as="p" size="xs" tone="muted" className="mt-2">
               {t('workout.planBuilder.noExercisesInDay')}
             </Text>
           )

@@ -99,23 +99,23 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
       {/* Order summary bar */}
       <Card as="section" variant="compact" className="px-5 py-4 mb-6 flex items-center justify-between">
         <Box>
-          <Text size="xs" tone="muted" className="mb-0.5">
+          <Text as="p" size="xs" tone="muted" className="mb-0.5">
             {mode === 'renew' ? t('subscription.checkout.orderRenew') : t('subscription.checkout.orderBuy')}
           </Text>
-          <Text size="lg" weight="bold" className="font-heading">
+          <Text as="p" size="lg" weight="bold" className="font-heading">
             {state.packageName}
           </Text>
-          <Text size="xs" tone="muted" className="mt-0.5">
+          <Text as="p" size="xs" tone="muted" className="mt-0.5">
             {t('subscription.checkout.orderDays', { count: state.durationDays })} &nbsp;·&nbsp; {t('subscription.checkout.orderDateRange', { startDate: fmtDate(startDate), endDate: fmtDate(endDate) })}
           </Text>
         </Box>
         <Box className="text-right">
           {promoState.preview && promoState.preview.discountAmount > 0 ? (
-            <Text size="xs" tone="muted" className="line-through">
+            <Text as="p" size="xs" tone="muted" className="line-through">
               {formatVnd(state.price)}
             </Text>
           ) : null}
-          <Text size="xl" weight="bold" className="text-2xl font-heading text-action-primary">
+          <Text as="p" size="xl" weight="bold" className="text-2xl font-heading text-action-primary">
             {formatVnd(promoState.preview ? promoState.preview.finalAmount : state.price)}
           </Text>
         </Box>

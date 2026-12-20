@@ -93,14 +93,14 @@ export default function RenewPackagePage() {
             </Heading>
             <Grid cols={2} gap={3}>
               <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
-                <Text size="xs" tone="muted">{t('subscription.renew.currentExpiry')}</Text>
-                <Text size="sm" weight="medium" className="text-fg-primary mt-1">
+                <Text as="p" size="xs" tone="muted">{t('subscription.renew.currentExpiry')}</Text>
+                <Text as="p" size="sm" weight="medium" className="text-fg-primary mt-1">
                   {formatDate(activeSub.endDate)}
                 </Text>
               </Box>
               <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
-                <Text size="xs" tone="muted">{t('subscription.renew.newExpiry')}</Text>
-                <Text size="sm" weight="medium" tone="accent" className="mt-1">
+                <Text as="p" size="xs" tone="muted">{t('subscription.renew.newExpiry')}</Text>
+                <Text as="p" size="sm" weight="medium" tone="accent" className="mt-1">
                   {newEndDate ? formatDate(newEndDate) : '—'}
                 </Text>
               </Box>

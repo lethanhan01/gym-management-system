@@ -22,7 +22,7 @@ export function DayDetailModal({ detailDay, onClose }: Readonly<DayDetailModalPr
       onClose={onClose}
     >
       <Box>
-        <Text size="xs" tone="muted" className="mb-4">
+        <Text as="p" size="xs" tone="muted" className="mb-4">
           {t('workout.myPlan.exerciseCount', { count: detailDay.exercises?.length ?? 0 })}
         </Text>
         <VStack gap={2}>
@@ -40,10 +40,10 @@ export function DayDetailModal({ detailDay, onClose }: Readonly<DayDetailModalPr
                     {i + 1}
                   </Flex>
                   <Box className="min-w-0 flex-1">
-                    <Text size="sm" weight="semibold" tone="default" className="truncate">
+                    <Text as="p" size="sm" weight="semibold" tone="default" className="truncate">
                       {ex.exercise?.name ?? t('workout.myPlan.exerciseFallback')}
                     </Text>
-                    <Text size="xs" tone="muted" className="mt-0.5">
+                    <Text as="p" size="xs" tone="muted" className="mt-0.5">
                       {ex.targetSets} sets ·{' '}
                       {isCardio
                         ? `${ex.targetDurationSec ?? 0} ${t('workout.myPlan.unitSeconds')}`

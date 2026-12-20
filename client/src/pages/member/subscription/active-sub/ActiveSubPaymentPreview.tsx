@@ -37,7 +37,7 @@ export function ActiveSubPaymentPreview({
       </HStack>
 
       {payments.length === 0 ? (
-        <Text size="sm" tone="muted" className="py-4 text-center">
+        <Text as="p" size="sm" tone="muted" className="py-4 text-center">
           {t('subscription.current.noTransactions')}
         </Text>
       ) : (

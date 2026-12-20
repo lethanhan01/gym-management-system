@@ -103,7 +103,7 @@ export const SuggestedPlanCard = memo(function SuggestedPlanCard({
         <Box className="border-t border-action-accent/15 bg-surface-card-inset/50">
           {sortedDays.map((day) => (
             <Box key={day.planDayId} className="border-b border-line-subtle/50 px-4 py-3.5 sm:px-5 sm:py-4 last:border-b-0">
-              <Text size="xs" weight="bold" tone="accent" className="mb-2 uppercase tracking-wider">
+              <Text as="p" size="xs" weight="bold" tone="accent" className="mb-2 uppercase tracking-wider">
                 {t('workout.planBuilder.dayLabel', { n: day.dayNumber, name: day.name })}
               </Text>
               {[...(day.exercises ?? [])]
