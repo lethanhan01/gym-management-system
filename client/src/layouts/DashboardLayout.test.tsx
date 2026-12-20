@@ -67,7 +67,10 @@ function renderLayout(initialEntry = '/member', queryClient = createTestQueryCli
           <Route path="chat" element={<div>Chat page</div>} />
           <Route path="profile" element={<div>Profile page</div>} />
           <Route path="subscription/setup" element={<div>Setup page</div>} />
+          <Route path="subscription/buy" element={<div>Buy page</div>} />
           <Route path="subscription/buy/payment" element={<div>Payment page</div>} />
+          <Route path="subscription/renew" element={<div>Renew page</div>} />
+          <Route path="subscription/renew/payment" element={<div>Renew payment page</div>} />
         </Route>
       </Routes>
     </MemoryRouter>,
@@ -333,7 +336,7 @@ describe('DashboardLayout subscription orchestration', () => {
     expect(screen.getByTestId('mock-sidebar')).toHaveAttribute('data-expanded', 'false')
   })
 
-  it('always keeps sidebar visible for members even when subscription is expired', async () => {
+  it('keeps sidebar visible on non-setup allowed routes for expired members', async () => {
     useAuthStore.getState().setAuth(
       {
         userId: '1',
@@ -348,11 +351,42 @@ describe('DashboardLayout subscription orchestration', () => {
       makeSubscription({ status: 'expired', endDate: '2026-06-30' }),
     ])
 
-    const { container } = renderLayout('/member/subscription/setup')
+    const { container } = renderLayout('/member/profile')
 
-    await waitFor(() => expect(screen.getByText('Setup page')).toBeVisible())
+    await waitFor(() => expect(screen.getByText('Profile page')).toBeVisible())
     expect(screen.getByText('Sidebar')).toBeInTheDocument()
     expect(container.querySelector('.rogym-dashboard-layout')).toHaveClass('has-sidebar')
+  })
+
+  it.each([
+    ['/member/subscription/setup', 'Setup page'],
+    ['/member/subscription/buy', 'Buy page'],
+    ['/member/subscription/buy/payment', 'Payment page'],
+    ['/member/subscription/renew', 'Renew page'],
+    ['/member/subscription/renew/payment', 'Renew payment page'],
+  ])('hides sidebar, mobile menu trigger, and BottomNav on %s while keeping Topbar', async (path, heading) => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+    mockedGetByMember.mockResolvedValue([
+      makeSubscription({ status: 'expired', endDate: '2026-06-30' }),
+    ])
+
+    const { container } = renderLayout(path)
+
+    await waitFor(() => expect(screen.getByText(heading)).toBeVisible())
+    expect(screen.queryByText('Sidebar')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Mở menu điều hướng' })).toBeNull()
+    expect(container.querySelector('.rogym-dashboard-layout')).not.toHaveClass('has-sidebar', 'is-sidebar-expanded')
+    expect(container.querySelector('.rogym-bottom-nav')).toBeNull()
+    expect(screen.getByText('Topbar')).toBeInTheDocument()
   })
 
   it('does not auto-connect chat WebSocket on non-chat dashboard routes', async () => {

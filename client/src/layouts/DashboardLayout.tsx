@@ -17,13 +17,16 @@ import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
 const MEMBER_SUBSCRIPTION_SETUP_PATH = '/member/subscription/setup'
 const SIDEBAR_STORAGE_KEY = 'rogym-sidebar-expanded'
 const DESKTOP_EXPANDED_MEDIA_QUERY = '(min-width: 1024px)'
-const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
+const HIDE_NAV_PATHS = new Set([
   MEMBER_SUBSCRIPTION_SETUP_PATH,
   '/member/subscription/buy',
   '/member/subscription/buy/payment',
-  '/member/subscription/current',
   '/member/subscription/renew',
   '/member/subscription/renew/payment',
+])
+const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
+  ...HIDE_NAV_PATHS,
+  '/member/subscription/current',
   '/member/subscription/history',
   '/member/profile',
   '/member/payment-accounts',
@@ -169,15 +172,17 @@ export default function DashboardLayout() {
   }
 
   const isChatRoute = location.pathname === '/member/chat' || location.pathname === '/trainer/chat'
+  const showSidebar = !HIDE_NAV_PATHS.has(location.pathname)
+  const sidebarShellClass = showSidebar
+    ? isSidebarExpanded
+      ? 'has-sidebar is-sidebar-expanded'
+      : 'has-sidebar'
+    : ''
 
   return (
-    <Box
-      className={`rogym-dashboard-layout has-sidebar min-h-screen bg-background ${
-        isSidebarExpanded ? 'is-sidebar-expanded' : ''
-      }`}
-    >
+    <Box className={`rogym-dashboard-layout min-h-screen bg-background ${sidebarShellClass}`}>
       {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
-      {isSidebarOpen && (
+      {showSidebar && isSidebarOpen && (
         <Button
           variant="plain"
           className="rogym-sidebar-backdrop md:hidden"
@@ -185,15 +190,24 @@ export default function DashboardLayout() {
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
-      <Sidebar
-        isExpanded={isSidebarExpanded}
-        onToggleExpand={handleToggleSidebar}
-        isMobileOpen={isSidebarOpen}
-        onCloseMobile={() => setIsSidebarOpen(false)}
-      />
-      <Flex direction="column" className={`rogym-dashboard-main min-w-0 ${isChatRoute ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}>
+      {showSidebar && (
+        <Sidebar
+          isExpanded={isSidebarExpanded}
+          onToggleExpand={handleToggleSidebar}
+          isMobileOpen={isSidebarOpen}
+          onCloseMobile={() => setIsSidebarOpen(false)}
+        />
+      )}
+      <Flex
+        direction="column"
+        className={`rogym-dashboard-main min-w-0 ${isChatRoute ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}
+      >
         {isChatRoute ? (
-          <Flex align="center" justify="between" className="shrink-0 h-16 z-40 px-3 sm:px-5 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle gap-2">
+          <Flex
+            align="center"
+            justify="between"
+            className="shrink-0 h-16 z-40 px-3 sm:px-5 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle gap-2"
+          >
             <Button
               variant="icon"
               onClick={() => setIsSidebarOpen(true)}
@@ -208,14 +222,16 @@ export default function DashboardLayout() {
           <>
             {/* Mobile Header Bar */}
             <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
-              <Button
-                variant="icon"
-                onClick={() => setIsSidebarOpen(true)}
-                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
-                aria-label="Mở menu điều hướng"
-              >
-                <Menu size={20} />
-              </Button>
+              {showSidebar && (
+                <Button
+                  variant="icon"
+                  onClick={() => setIsSidebarOpen(true)}
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
+                  aria-label="Mở menu điều hướng"
+                >
+                  <Menu size={20} />
+                </Button>
+              )}
             </header>
 
             {/* Unified Topbar - single instance mounted for both mobile and desktop */}
@@ -229,7 +245,7 @@ export default function DashboardLayout() {
           className={
             isChatRoute
               ? 'flex-1 min-h-0 min-w-0 overflow-hidden p-0'
-              : 'flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6'
+              : `flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 md:px-6 md:pt-20 ${showSidebar ? 'pb-24 md:pb-6' : 'pb-6'}`
           }
         >
           <Suspense fallback={<PageLoader />}>
@@ -242,7 +258,7 @@ export default function DashboardLayout() {
           </Suspense>
         </Box>
       </Flex>
-      {!isChatRoute && <BottomNav />}
+      {!isChatRoute && showSidebar && <BottomNav />}
     </Box>
   )
 }

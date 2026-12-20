@@ -4,11 +4,7 @@ import { Box, Grid, Page, PageHeader, VStack } from '@/components/ui/layout'
 import { todayFull } from './dashboard/dashboard-utils'
 import { PtInfoCard } from './dashboard/dashboard-pt-card'
 import { SubscriptionCard } from './dashboard/dashboard-subscription-card'
-import {
-  SessionsWidget,
-  WorkoutWidget,
-  FeedbackWidget,
-} from './dashboard/dashboard-widgets'
+import { SessionsWidget, WorkoutWidget, FeedbackWidget } from './dashboard/dashboard-widgets'
 import { StatsSection } from './dashboard/dashboard-stats-section'
 import { useMemberDashboardData } from './dashboard/useMemberDashboardData'
 import { MemberPromotionsCard } from './components/MemberPromotionsCard'
@@ -65,18 +61,15 @@ export default function MemberDashboardPage() {
             error={errorSub}
           />
 
+          {/* Latest News & Announcements */}
+          <DashboardNewsSection />
+
           {/* Stats row */}
           <StatsSection
             loadingProgress={loadingProgress}
             sessionsThisMonth={sessionsThisMonth}
             progress={progress}
           />
-
-          {/* Referral & Promotions */}
-          <MemberPromotionsCard compact />
-
-          {/* Latest News & Announcements */}
-          <DashboardNewsSection />
 
           {/* Bottom 3 widgets */}
           <Box as="section" aria-label="Recent Activities">
@@ -90,6 +83,9 @@ export default function MemberDashboardPage() {
               />
             </Grid>
           </Box>
+
+          {/* Referral & Promotions */}
+          <MemberPromotionsCard compact />
         </VStack>
 
         {/* ── RIGHT: PT info card (sticky) ── */}
