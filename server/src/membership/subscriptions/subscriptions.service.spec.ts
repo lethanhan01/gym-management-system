@@ -141,16 +141,23 @@ describe('SubscriptionsService', () => {
       )
     })
 
-    it('throws ForbiddenException when member email is not verified (non-staff caller)', async () => {
+    it('allows member to create subscription even when email is not verified', async () => {
       mockPrisma.member.findFirst.mockResolvedValue({
         memberId: 10n,
         user: { emailVerifiedAt: null },
       })
+      mockPrisma.package.findFirst.mockResolvedValue({
+        packageId: 1n,
+        durationDays: 30,
+        includesPt: false,
+        status: 'active',
+        deletedAt: null,
+      })
+      mockPrisma.subscription.findFirst.mockResolvedValue(null)
+      mockPrisma.subscription.create.mockResolvedValue(makeSub())
       const caller = makeCaller()
 
-      await expect(service.createSubscription(dto as any, caller)).rejects.toThrow(
-        ForbiddenException
-      )
+      await expect(service.createSubscription(dto as any, caller)).resolves.not.toThrow()
     })
 
     it('throws BadRequestException when package does not exist or is inactive', async () => {

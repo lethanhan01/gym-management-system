@@ -22,7 +22,7 @@ export interface PayState {
 }
 
 export function useSubscriptionCheckout(mode: 'buy' | 'renew') {
-  const { t } = useTranslation('member')
+  const { t } = useTranslation(['member', 'common'])
   const navigate = useNavigate()
   const location = useLocation()
   const queryClient = useQueryClient()

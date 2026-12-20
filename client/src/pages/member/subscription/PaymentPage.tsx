@@ -9,13 +9,14 @@ import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
 import { queryKeys } from '@/lib/query-keys'
 import { useActivePackagesQuery } from '@/hooks/queries/useActivePackagesQuery'
+import { Alert } from '@/components/ui/feedback'
 import { Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import type { PromotionCheckoutState } from '@/components/payment/PromotionCheckoutBox'
 import { PaymentPackageCard } from './PaymentPackageCard'
 import { PaymentCheckoutPanel } from './PaymentCheckoutPanel'
 
 export default function PaymentPage() {
-  const { t } = useTranslation('member')
+  const { t } = useTranslation(['member', 'common'])
   const queryClient = useQueryClient()
   const { data: packages = [], isLoading, isError, refetch } = useActivePackagesQuery()
   const [selected, setSelected] = useState<Package | null>(null)
@@ -118,6 +119,13 @@ export default function PaymentPage() {
         eyebrow="Gói Hội Viên"
         title={t('subscription.payment.headerTitle')}
         description={t('subscription.payment.headerSubtitle')}
+      />
+
+      <Alert
+        tone="warning"
+        title={t('common:paymentDemo.title')}
+        description={t('common:paymentDemo.description')}
+        className="mb-6"
       />
 
       <main>

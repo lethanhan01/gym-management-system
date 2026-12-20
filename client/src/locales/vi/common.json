@@ -94,6 +94,10 @@
     "bankCardShort": "Thẻ NH",
     "ewalletShort": "Ví điện tử"
   },
+  "paymentDemo": {
+    "title": "Thanh toán chỉ dừng ở mức demo",
+    "description": "Tính năng thanh toán thực tế hiện không khả dụng và chỉ dừng ở mức demo (không phát sinh giao dịch thật). Bạn vẫn có thể xác nhận để trải nghiệm và sử dụng bình thường các tính năng bên trong."
+  },
   "shift": {
     "morning": "Ca sáng (07:00–12:00)",
     "afternoon": "Ca chiều (12:00–17:00)",

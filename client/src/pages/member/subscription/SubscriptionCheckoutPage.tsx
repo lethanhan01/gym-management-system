@@ -6,6 +6,7 @@ import {
 } from '@/components/payment/payment-method-data'
 import { Button } from '@/components/ui/actions'
 import { Card } from '@/components/ui/data-display'
+import { Alert } from '@/components/ui/feedback'
 import { Box, Grid, Page, PageHeader, VStack } from '@/components/ui/layout'
 import { Heading, Text } from '@/components/ui/typography'
 import { SavedAccountsAside } from './SavedAccountsAside'
@@ -94,6 +95,14 @@ export default function SubscriptionCheckoutPage({ mode }: Readonly<{ mode: 'buy
             {t('subscription.checkout.backLink')}
           </Button>
         }
+      />
+
+      {/* Demo payment notice */}
+      <Alert
+        tone="warning"
+        title={t('common:paymentDemo.title')}
+        description={t('common:paymentDemo.description')}
+        className="mb-6"
       />
 
       {/* Order summary bar */}

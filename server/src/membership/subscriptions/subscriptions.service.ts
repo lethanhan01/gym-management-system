@@ -77,14 +77,6 @@ export class SubscriptionsService {
         message: 'Hoi vien khong ton tai',
       })
 
-    if (!isOwnerOrStaff(caller) && !member.user.emailVerifiedAt) {
-      throw new ForbiddenException({
-        success: false,
-        code: 'EMAIL_NOT_VERIFIED',
-        message: 'Hoi vien chua xac thuc email',
-      })
-    }
-
     const pkg = await this.prisma.package.findFirst({
       where: { packageId: BigInt(dto.packageId), status: 'active', deletedAt: null },
     })
