@@ -24,6 +24,15 @@ export function DashboardNewsSection() {
 
   const articles = data?.data ?? []
 
+  // Lần tải đầu (tab "all"): skeleton toàn card để đồng bộ với các card khác
+  if (isLoading && selectedCategory === 'all') {
+    return (
+      <Card as="section" padding="lg" aria-label={t('news.member.dashboardTitle')} aria-busy="true">
+        <PageSkeleton rows={4} />
+      </Card>
+    )
+  }
+
   return (
     <Card as="section" padding="lg" aria-label={t('news.member.dashboardTitle')}>
       <VStack gap={4}>
