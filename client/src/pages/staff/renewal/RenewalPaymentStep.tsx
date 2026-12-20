@@ -13,6 +13,7 @@ import {
   type PromotionCheckoutState,
 } from '@/components/payment/PromotionCheckoutBox'
 import { Button } from '@/components/ui/actions'
+import { Alert } from '@/components/ui/feedback'
 import { FormField, Input } from '@/components/ui/forms'
 import { Box, Flex, PageErrorState } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
@@ -35,7 +36,7 @@ export function RenewalPaymentStep({
   onBack: () => void
   onSuccess: (newEndDate: string, packageName: string) => void
 }>) {
-  const { t } = useTranslation('staff')
+  const { t } = useTranslation(['staff', 'common'])
 
   const PAYMENT_METHODS: { value: PaymentMethod; label: string }[] = [
     { value: 'cash', label: t('renewal.cash') },
@@ -115,6 +116,11 @@ export function RenewalPaymentStep({
 
   return (
     <section className="space-y-4">
+      <Alert
+        tone="warning"
+        title={t('common:paymentDemo.title')}
+        description={t('common:paymentDemo.description')}
+      />
       <section className="rogym-card rogym-card--compact p-5 space-y-3">
         <h3 className="text-sm font-bold text-fg-primary mb-1">
           {mode === 'renew' ? t('renewal.confirmRenew') : t('renewal.confirmNew')}

@@ -468,7 +468,7 @@ export class MemberSessionBookingService {
 
 
       return created
-    })
+    }, { maxWait: 10_000, timeout: 30_000 }) // ~12 query tuan tu qua DB tu xa, mac dinh 5s gay P2028
 
     await this.audit.log({
       actorUserId: caller.userId,

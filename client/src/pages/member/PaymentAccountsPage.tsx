@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next'
+import { Alert } from '@/components/ui/feedback'
 import { Box, Grid, Page, PageEmptyState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
 import { usePaymentAccounts } from './payment-accounts/usePaymentAccounts'
 import { PaymentAccountItem } from './payment-accounts/PaymentAccountItem'
 import { PaymentAccountForm } from './payment-accounts/PaymentAccountForm'
 
 export default function PaymentAccountsPage() {
-  const { t } = useTranslation('member')
+  const { t } = useTranslation(['member', 'common'])
   const {
     accounts,
     isLoading,
@@ -51,6 +52,13 @@ export default function PaymentAccountsPage() {
         eyebrow={t('paymentAccounts.eyebrow')}
         title={t('paymentAccounts.title')}
         description={t('paymentAccounts.description')}
+      />
+
+      <Alert
+        tone="warning"
+        title={t('common:paymentDemo.title')}
+        description={t('common:paymentDemo.description')}
+        className="mb-6"
       />
 
       <Grid as="main" cols={1} gap={5} className="xl:grid-cols-2">
