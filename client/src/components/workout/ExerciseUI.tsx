@@ -1,23 +1,12 @@
-import { memo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ImageIcon } from 'lucide-react'
-import type {
-  Exercise,
-  ExerciseBodyPart,
-  ExerciseMuscle,
-  ExerciseEquipment,
-} from '@/services/workout.service'
-import {
-  Card,
-  CardDescription,
-  CardMedia,
-  CardTitle,
-  FilterDropdown,
-  Select,
-  type CardAspectRatio,
-  type FilterDropdownSize,
-} from '@/components/ui'
+import type { Exercise, ExerciseBodyPart, ExerciseMuscle, ExerciseEquipment } from '@/types/workout'
+import { Card, type CardAspectRatio, CardContent, CardDescription, CardMedia, CardTitle, DescriptionList } from '@/components/ui/data-display'
+import { FilterDropdown, type FilterDropdownSize, Label, Select, type SelectOption } from '@/components/ui/forms'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export const ExerciseCard = memo(function ExerciseCard({
   exercise,
@@ -40,6 +29,22 @@ export const ExerciseCard = memo(function ExerciseCard({
     ? exercise.gifUrl
     : (exercise.imageUrl || exercise.gifUrl || undefined)
 
+  const metaItems = useMemo(
+    () => [
+      {
+        id: 'body-part',
+        term: t('workout.exercises.fieldBodyPart', 'Body Part'),
+        details: exercise.bodyPart?.name ?? '—',
+      },
+      {
+        id: 'equipment',
+        term: t('workout.exercises.fieldEquipment', 'Equipment'),
+        details: exercise.equipment?.name ?? t('workout.exercises.equipmentNone', 'None'),
+      },
+    ],
+    [exercise.bodyPart?.name, exercise.equipment?.name, t]
+  )
+
   return (
     <Card
       as="article"
@@ -59,45 +64,43 @@ export const ExerciseCard = memo(function ExerciseCard({
             : '1/1'
         }
         objectFit="contain"
-        className={activeMediaSrc ? 'bg-white' : undefined}
+        className={activeMediaSrc ? 'bg-surface-card' : undefined}
       >
-        {!activeMediaSrc && (
-          <div className="flex h-full items-center justify-center rogym-text-dim">
+        {!activeMediaSrc ? (
+          <Box className="flex h-full items-center justify-center text-fg-subtle">
             <ImageIcon size={32} />
-          </div>
-        )}
+          </Box>
+        ) : null}
       </CardMedia>
 
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
+      <CardContent className="flex flex-1 flex-col p-4">
+        <HStack align="start" justify="between" gap={3}>
+          <VStack gap={1} className="min-w-0 flex-1">
             <CardTitle size="md" as="h2" className="truncate">
               {exercise.name}
             </CardTitle>
-            <p className="mt-1 truncate text-xs uppercase tracking-wider rogym-text-dim">
+            <Text variant="overline" tone="neutral" truncate>
               {exercise.targetMuscle?.name ?? '—'}
-            </p>
-          </div>
+            </Text>
+          </VStack>
           {action}
-        </div>
+        </HStack>
 
-        <div className="mt-3 flex-1">
+        <Box className="mt-3 flex-1">
           <CardDescription lineClamp={2}>
             {exercise.description ?? t('workout.exercises.noDescription')}
           </CardDescription>
-        </div>
+        </Box>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/5 pt-3 text-xs">
-          <div>
-            <span className="rogym-text-dim">{t('workout.exercises.fieldBodyPart', 'Body Part')}</span>
-            <div className="mt-0.5 truncate text-white">{exercise.bodyPart?.name ?? '—'}</div>
-          </div>
-          <div>
-            <span className="rogym-text-dim">{t('workout.exercises.fieldEquipment', 'Equipment')}</span>
-            <div className="mt-0.5 truncate text-white">{exercise.equipment?.name ?? t('workout.exercises.equipmentNone', 'None')}</div>
-          </div>
-        </div>
-      </div>
+        <DescriptionList
+          layout="grid"
+          columns={2}
+          size="sm"
+          bordered
+          className="mt-4"
+          items={metaItems}
+        />
+      </CardContent>
     </Card>
   )
 })
@@ -132,6 +135,31 @@ export const ExerciseFilterDropdown = memo(function ExerciseFilterDropdown({
   className?: string
 }) {
   const { t } = useTranslation('member')
+
+  const bodyPartOptions: SelectOption[] = useMemo(
+    () => [
+      { value: '', label: t('workout.categories.all', 'All') },
+      ...bodyParts.map((item) => ({ value: String(item.bodyPartId), label: item.name })),
+    ],
+    [bodyParts, t]
+  )
+
+  const muscleOptions: SelectOption[] = useMemo(
+    () => [
+      { value: '', label: t('workout.categories.all', 'All') },
+      ...muscles.map((item) => ({ value: String(item.muscleId), label: item.name })),
+    ],
+    [muscles, t]
+  )
+
+  const equipmentOptions: SelectOption[] = useMemo(
+    () => [
+      { value: '', label: t('workout.categories.all', 'All') },
+      ...equipments.map((item) => ({ value: String(item.equipmentId), label: item.name })),
+    ],
+    [equipments, t]
+  )
+
   return (
     <FilterDropdown
       open={open}
@@ -142,47 +170,45 @@ export const ExerciseFilterDropdown = memo(function ExerciseFilterDropdown({
       size={size}
       className={className}
     >
-      <div>
-        <p className="rogym-field-label mb-2">{t('workout.exercises.fieldBodyPart', 'Body Part')}</p>
+      <VStack gap={2}>
+        <Label htmlFor="filter-body-part">
+          {t('workout.exercises.fieldBodyPart', 'Body Part')}
+        </Label>
         <Select
+          id="filter-body-part"
           className="w-full"
           value={bodyPartId ? String(bodyPartId) : ''}
           onValueChange={(val) => onChange({ bodyPartId: val ? Number(val) : undefined })}
-        >
-          <option value="">{t('workout.categories.all', 'All')}</option>
-          {bodyParts.map((item) => (
-            <option key={item.bodyPartId} value={item.bodyPartId}>{item.name}</option>
-          ))}
-        </Select>
-      </div>
+          options={bodyPartOptions}
+        />
+      </VStack>
 
-      <div>
-        <p className="rogym-field-label mb-2">{t('workout.exercises.fieldTargetMuscle', 'Target Muscle')}</p>
+      <VStack gap={2}>
+        <Label htmlFor="filter-target-muscle">
+          {t('workout.exercises.fieldTargetMuscle', 'Target Muscle')}
+        </Label>
         <Select
+          id="filter-target-muscle"
           className="w-full"
           value={targetMuscleId ? String(targetMuscleId) : ''}
           onValueChange={(val) => onChange({ targetMuscleId: val ? Number(val) : undefined })}
-        >
-          <option value="">{t('workout.categories.all', 'All')}</option>
-          {muscles.map((item) => (
-            <option key={item.muscleId} value={item.muscleId}>{item.name}</option>
-          ))}
-        </Select>
-      </div>
+          options={muscleOptions}
+        />
+      </VStack>
 
-      <div>
-        <p className="rogym-field-label mb-2">{t('workout.exercises.fieldEquipment', 'Equipment')}</p>
+      <VStack gap={2}>
+        <Label htmlFor="filter-equipment">
+          {t('workout.exercises.fieldEquipment', 'Equipment')}
+        </Label>
         <Select
+          id="filter-equipment"
           className="w-full"
           value={equipmentId ? String(equipmentId) : ''}
           onValueChange={(val) => onChange({ equipmentId: val ? Number(val) : undefined })}
-        >
-          <option value="">{t('workout.categories.all', 'All')}</option>
-          {equipments.map((item) => (
-            <option key={item.equipmentId} value={item.equipmentId}>{item.name}</option>
-          ))}
-        </Select>
-      </div>
+          options={equipmentOptions}
+        />
+      </VStack>
     </FilterDropdown>
   )
 })
+

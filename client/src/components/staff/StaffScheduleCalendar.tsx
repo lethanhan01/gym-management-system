@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react'
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 import {
   STAFF_SCHEDULE_SHIFTS,
   type StaffScheduleCalendarEntry,
   type StaffScheduleShift,
-} from '@/lib/staff-schedule-calendar'
-import { cn } from '@/lib/utils'
+} from '@/utils/staff-schedule-calendar'
+import { cn } from '@/utils/cn'
+import { StaffScheduleDetailPanel } from './StaffScheduleDetailPanel'
 
 function isToday(year: number, month: number, day: number): boolean {
   const now = new Date()
@@ -18,7 +22,7 @@ function getMonthGrid(year: number, month: number): (number | null)[][] {
   const startOffset = firstDay === 0 ? 6 : firstDay - 1
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   const cells: (number | null)[] = [
-    ...Array(startOffset).fill(null),
+    ...new Array(startOffset).fill(null),
     ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
   ]
 
@@ -31,7 +35,17 @@ function getMonthGrid(year: number, month: number): (number | null)[][] {
   return rows
 }
 
-type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
+function getDateCellTheme(selected: boolean, todayCell: boolean): string {
+  if (selected) {
+    return 'bg-action-accent text-surface-base'
+  }
+  if (todayCell) {
+    return 'border border-action-primary/50 text-action-accent'
+  }
+  return 'text-fg-muted hover:text-fg-primary'
+}
+
+export type StaffScheduleCalendarProps<TSchedule extends StaffScheduleCalendarEntry> = {
   schedules: TSchedule[]
   targetYear: number
   targetMonth: number
@@ -71,7 +85,6 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
   const { t, i18n } = useTranslation('common')
   const locale = i18n.language === 'ja' ? 'ja-JP' : 'vi-VN'
 
-  // 2024-01-01 is a Monday — generates Mon–Sun day abbreviations for current locale
   const DOW_LABELS = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i))
   )
@@ -129,47 +142,49 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
   }
 
   return (
-    <div className={cn('grid gap-5 lg:grid-cols-[1fr_340px]', className)}>
-      <div className="rogym-card rogym-card--compact p-5">
-        <div className="mb-5 flex items-center justify-between">
-          <button
+    <Box className={cn('grid gap-5 lg:grid-cols-[1fr_340px]', className)}>
+      <section className="rogym-card rogym-card--compact p-5">
+        <header className="mb-5 flex items-center justify-between">
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => moveMonth('previous')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.prevMonth')}
           >
-            <ChevronLeft size={16} className="text-white/60" />
-          </button>
-          <span className="text-sm font-bold text-white">
-            {monthLabel}
-          </span>
-          <button
+            <ChevronLeft size={16} className="text-fg-muted" aria-hidden="true" />
+          </Button>
+          <Text className="text-sm font-bold text-fg-primary">{monthLabel}</Text>
+          <Button
             type="button"
+            variant="icon"
+            size="compact"
             onClick={() => moveMonth('next')}
-            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-surface-card-hover p-0 border-0"
             aria-label={t('calendar.nextMonth')}
           >
-            <ChevronRight size={16} className="text-white/60" />
-          </button>
-        </div>
+            <ChevronRight size={16} className="text-fg-muted" aria-hidden="true" />
+          </Button>
+        </header>
 
-        <div className="mb-1 grid grid-cols-7">
+        <Box className="mb-1 grid grid-cols-7">
           {DOW_LABELS.map((label) => (
-            <div
+            <Box
               key={label}
-              className="py-1 text-center text-[11px] font-bold uppercase rogym-text-dim"
+              className="py-1 text-center text-[11px] font-bold uppercase text-fg-dim"
             >
               {label}
-            </div>
+            </Box>
           ))}
-        </div>
+        </Box>
 
-        <div className="space-y-1">
+        <Box className="space-y-1">
           {grid.map((row, rowIndex) => (
-            <div key={`cal-row-${targetYear}-${targetMonth}-${rowIndex}`} className="grid grid-cols-7 gap-1">
+            <Box key={`cal-row-${targetYear}-${targetMonth}-${rowIndex}`} className="grid grid-cols-7 gap-1">
               {row.map((day, columnIndex) => {
                 if (day === null) {
-                  return <div key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-[52px] rounded-xl" />
+                  return <Box key={`empty-cell-${targetYear}-${targetMonth}-${rowIndex}-${columnIndex}`} className="h-13 rounded-xl" />
                 }
 
                 const date = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(
@@ -180,89 +195,52 @@ export function StaffScheduleCalendar<TSchedule extends StaffScheduleCalendarEnt
                 const selected = selectedDate === date
 
                 return (
-                  <button
+                  <Button
                     key={`date-cell-${date}`}
                     type="button"
+                    variant="plain"
                     onClick={() => onSelectedDateChange(selected ? null : date)}
                     className={cn(
-                      'flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-sm transition-colors',
-                      selected
-                        ? 'bg-[var(--rogym-teal)] text-[var(--rogym-bg-base)]'
-                        : todayCell
-                          ? 'border border-[rgba(66,224,158,0.5)] text-[var(--rogym-teal)]'
-                          : 'text-white/60 hover:text-white'
+                      'flex h-13 flex-col items-center justify-center gap-0.5 rounded-xl text-sm transition-colors',
+                      getDateCellTheme(selected, todayCell)
                     )}
                   >
-                    <span className="text-xs font-semibold leading-none">{day}</span>
+                    <Text className="text-xs font-semibold leading-none">{day}</Text>
                     {count > 0 ? (
-                      <span
+                      <Text
                         className={cn(
                           'rounded-full px-1.5 py-0 text-[10px] font-bold leading-5',
                           selected
-                            ? 'bg-[var(--rogym-bg-base)]/20 text-[var(--rogym-bg-base)]'
-                            : 'bg-[rgba(66,224,158,0.15)] text-[var(--rogym-teal)]'
+                            ? 'bg-surface-base/20 text-surface-base'
+                            : 'bg-primary/15 text-action-accent'
                         )}
                       >
                         {count}
-                      </span>
+                      </Text>
                     ) : (
-                      <span className="h-5" />
+                      <Text className="h-5" />
                     )}
-                  </button>
+                  </Button>
                 )
               })}
-            </div>
+            </Box>
           ))}
-        </div>
-      </div>
+        </Box>
+      </section>
 
-      <div className="rogym-card rogym-card--compact p-5">
-        {selectedDate === null ? (
-          <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/5 rogym-text-dim">
-              <CalendarDays size={20} />
-            </div>
-            <p className="text-sm font-medium text-white">{emptySelectionTitle ?? t('calendar.emptySelectionTitle')}</p>
-            <p className="mt-1 text-xs rogym-text-dim">{emptySelectionDescription ?? t('calendar.emptySelectionDescription')}</p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs rogym-text-dim">{detailEyebrow}</p>
-                <p className="text-sm font-bold text-white">{formatSelectedDate(selectedDate)}</p>
-              </div>
-              {headerAction}
-            </div>
-
-            {selectedDaySchedules?.every((shift) => shift.entries.length === 0) ? (
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-6 text-center">
-                <p className="text-sm rogym-text-dim">{emptyDayMessage ?? t('calendar.emptyDayMessage')}</p>
-                {emptyDayAction && <div className="mt-3">{emptyDayAction}</div>}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {selectedDaySchedules?.map(({ shift, entries }) => (
-                  <div key={shift}>
-                    <p className="mb-1.5 text-xs font-bold uppercase rogym-text-dim">
-                      {t(`shift.${shift}` as const)}
-                    </p>
-                    {entries.length === 0 ? (
-                      <p className="pl-2 text-xs italic rogym-text-dim">{emptyShiftMessage ?? t('calendar.emptyShiftMessage')}</p>
-                    ) : (
-                      <div className="space-y-1">
-                        {entries.map((entry) => (
-                          <div key={entry.scheduleId}>{renderEntry(entry)}</div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
+      <StaffScheduleDetailPanel
+        selectedDate={selectedDate}
+        detailEyebrow={detailEyebrow}
+        formatSelectedDate={formatSelectedDate}
+        headerAction={headerAction}
+        selectedDaySchedules={selectedDaySchedules}
+        renderEntry={renderEntry}
+        emptySelectionTitle={emptySelectionTitle}
+        emptySelectionDescription={emptySelectionDescription}
+        emptyDayMessage={emptyDayMessage}
+        emptyDayAction={emptyDayAction}
+        emptyShiftMessage={emptyShiftMessage}
+      />
+    </Box>
   )
 }

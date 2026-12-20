@@ -1,6 +1,7 @@
 {
   "nav": {
     "subscriptionMenu": "Gói tập",
+    "news": "Tin tức",
     "current": "Gói hiện tại",
     "renew": "Gia hạn",
     "history": "Lịch sử",
@@ -10,6 +11,7 @@
     "workoutCreate": "Tạo kế hoạch",
     "workoutExercises": "Bài tập",
     "workoutSessions": "Tập luyện",
+    "nutrition": "Dinh dưỡng",
     "mySchedule": "Lịch của tôi",
     "createSession": "Tạo buổi tập",
     "workoutHistory": "Lịch sử buổi tập",
@@ -97,6 +99,7 @@
     },
     "feedbackTypeLabel": {
       "staff": "Nhân viên",
+      "facility": "Cơ sở vật chất",
       "equipment": "Thiết bị",
       "service": "Dịch vụ"
     }
@@ -149,7 +152,9 @@
     "buttonChoosePt": "Chọn PT",
     "buttonChangePt": "Đổi PT",
     "errorFullNameInvalid": "Họ và tên phải từ 2 đến 100 ký tự.",
-    "errorBirthdayInvalid": "Ngày sinh không hợp lệ."
+    "errorBirthdayInvalid": "Ngày sinh không hợp lệ.",
+    "placeholderName": "Nhập họ và tên",
+    "placeholderAddress": "Số nhà, đường, quận, thành phố"
   },
   "chooseTrainer": {
     "title": "Chọn huấn luyện viên",
@@ -232,6 +237,7 @@
     "fieldWallet": "Ví điện tử",
     "fieldPhone": "Số điện thoại",
     "fieldDisplayName": "Tên hiển thị (tuỳ chọn)",
+    "placeholderDisplayName": "VD: Thẻ chính, Ví cá nhân...",
     "checkboxDefault": "Đặt làm tài khoản mặc định",
     "submitError": "Có lỗi xảy ra. Vui lòng thử lại.",
     "submitSuccess": "Tài khoản đã được thêm.",
@@ -308,7 +314,8 @@
       "toastActivated": "Gói tập đã được kích hoạt thành công!",
       "toastCancelled": "Đã hủy gói tập thành công.",
       "cancelledNote": "Gói tập này đã ngừng bán và không còn khả dụng cho đăng ký mới.",
-      "packageFallback": "Gói tập"
+      "packageFallback": "Gói tập",
+      "errorGeneric": "Có lỗi xảy ra. Vui lòng thử lại."
     },
     "history": {
       "title": "Lịch sử gói tập",
@@ -441,7 +448,9 @@
       "qr": "QR"
     },
     "errorCalendar": "Không thể tải lịch điểm danh.",
-    "errorList": "Không thể tải lịch sử điểm danh."
+    "errorList": "Không thể tải lịch sử điểm danh.",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau"
   },
   "qrCheckIn": {
     "title": "QR check-in",
@@ -686,7 +695,10 @@
       "unitSeconds": "giây",
       "buttonDayDetail": "Chi tiết",
       "buttonDayDetailAria": "Xem chi tiết {{name}}",
-      "exerciseFallback": "Bài tập"
+      "exerciseFallback": "Bài tập",
+      "actionCreateSession": "Tạo buổi tập",
+      "actionEditPlan": "Sửa plan",
+      "actionDeletePlan": "Xóa plan"
     },
     "history": {
       "title": "Lịch sử tập luyện",
@@ -704,6 +716,9 @@
       "defaultSessionName": "Buổi tập",
       "noSetData": "Không có dữ liệu set.",
       "columnActual": "Thực tế",
+      "columnActualKg": "KG thực",
+      "setsCompletedAria": "{{pct}}% set hoàn thành",
+      "viewSessionDetailAria": "Xem chi tiết buổi tập {{name}}",
       "notes": "Ghi chú: {{notes}}",
       "errorLoad": "Không thể tải lịch sử tập luyện.",
       "unitSeconds": "giây",
@@ -1036,6 +1051,43 @@
       "previous": "Ảnh trước",
       "next": "Ảnh sau",
       "counter": "Ảnh {{current}} trên {{total}}"
+    }
+  },
+  "nutrition": {
+    "eyebrow": "Dinh dưỡng",
+    "title": "Giáo án dinh dưỡng của tôi",
+    "description": "Theo dõi chỉ tiêu Kcal, Macro hằng ngày và thực đơn chi tiết do PT thiết kế riêng cho bạn.",
+    "errorLoad": "Không thể tải giáo án dinh dưỡng",
+    "startedOn": "Bắt đầu từ {{date}}",
+    "askTrainer": "Hỏi PT",
+    "water": "Nước uống",
+    "mealsHeading": "Thực đơn bữa ăn",
+    "weekdayTabs": "Chọn thứ trong tuần",
+    "noMealsForDay": "Chưa có bữa ăn nào cho ngày này.",
+    "empty": {
+      "title": "Bạn chưa được gán giáo án dinh dưỡng",
+      "description": "Hãy trao đổi với huấn luyện viên PT để nhận thực đơn phù hợp với thể trạng và mục tiêu tập luyện.",
+      "ctaChat": "Nhắn tin nhờ PT tư vấn",
+      "ctaChooseTrainer": "Chọn huấn luyện viên PT",
+      "ctaUpgradePt": "Xem gói tập kèm PT"
+    },
+    "goals": {
+      "fat_loss": "Giảm mỡ",
+      "muscle_gain": "Tăng cơ",
+      "maintenance": "Duy trì",
+      "athletic": "Thể lực / Thi đấu",
+      "custom": "Tùy chỉnh"
+    },
+    "mealTypes": {
+      "breakfast": "Bữa sáng",
+      "lunch": "Bữa trưa",
+      "dinner": "Bữa tối",
+      "snack": "Bữa phụ",
+      "pre_workout": "Trước tập",
+      "post_workout": "Sau tập"
+    },
+    "days": {
+      "short": { "1": "T2", "2": "T3", "3": "T4", "4": "T5", "5": "T6", "6": "T7", "7": "CN" }
     }
   }
 }

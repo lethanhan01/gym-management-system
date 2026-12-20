@@ -1,4 +1,4 @@
-import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/services/workout.service'
+import type { WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 import type { SessionDayConfig } from './types'
 
 export type TimerSegment = {

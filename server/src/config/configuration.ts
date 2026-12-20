@@ -36,6 +36,11 @@ export class EnvironmentVariables {
   @IsString()
   CLIENT_URL: string = 'http://localhost:5173'
 
+  // Optional public HTTPS API base URL for resolving uploaded cover images in LINE Flex Messages.
+  @IsOptional()
+  @IsString()
+  PUBLIC_API_URL?: string
+
   @IsString()
   DATABASE_URL!: string
 
@@ -77,6 +82,7 @@ export class EnvironmentVariables {
   @IsOptional() @IsNumber() LINE_REMINDER_MINUTES: number = 30
   @IsOptional() @IsString() LINE_MESSAGING_ENABLED: string = 'false'
   @IsOptional() @IsIn(['vi', 'ja']) LINE_MESSAGE_LOCALE: 'vi' | 'ja' = 'vi'
+  @IsOptional() @IsBooleanString() NUTRITION_MEAL_REMINDER_ENABLED: string = 'true'
 
   @IsOptional() @IsString() EXERCISEDB_API_KEY?: string
   @IsOptional() @IsBooleanString() EXERCISEDB_SYNC_ENABLED: string = 'false'
@@ -168,6 +174,15 @@ function validateDatabaseUrlBasics(url: URL, mode: DatabaseConnectionMode) {
     throw new Error(
       'Invalid environment configuration:\n  - DATABASE_URL: connection_limit must be a positive integer'
     )
+  }
+  for (const param of ['connect_timeout', 'pool_timeout'] as const) {
+    const raw = url.searchParams.get(param)
+    const num = raw && /^\d+$/.test(raw) ? Number(raw) : NaN
+    if (!Number.isInteger(num) || num < 1 || num > 120) {
+      throw new Error(
+        `Invalid environment configuration:\n  - DATABASE_URL: ${param} must be an integer between 1 and 120 seconds`
+      )
+    }
   }
   if (url.searchParams.get('pgbouncer') === 'true') {
     throw new Error(

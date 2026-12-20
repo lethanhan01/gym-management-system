@@ -3,6 +3,7 @@ import { Prisma, UserStatus } from '@prisma/client'
 import { PrismaService } from '../prisma/prisma.service'
 
 type GroupName = 'owner' | 'staff' | 'trainer' | 'member'
+const BULK_NOTIFICATION_BATCH_SIZE = 500
 
 export interface NotificationPayload {
   type: string
@@ -168,6 +169,70 @@ export class NotificationsService {
       this.logger.warn(
         `Notification batch create failed (${this.describePayload(payload)}, recipientUserIds=${this.describeBigIntList(userIds)}, excludeActorUserId=${this.describeBigInt(options.excludeActorUserId)}): ${this.describeError(error)}`
       )
+    }
+  }
+
+  async notifyManyUsersBulk(
+    userIds: Array<bigint | null | undefined>,
+    payload: NotificationPayload,
+    options: NotifyOptions = {}
+  ): Promise<number> {
+    const uniqueIds = this.uniqueRecipients(userIds, options.excludeActorUserId)
+    if (uniqueIds.length === 0) return 0
+
+    let created = 0
+    for (let i = 0; i < uniqueIds.length; i += BULK_NOTIFICATION_BATCH_SIZE) {
+      const chunk = uniqueIds.slice(i, i + BULK_NOTIFICATION_BATCH_SIZE)
+      const result = await this.prisma.notification.createMany({
+        data: chunk.map((userId) => ({
+          recipientUserId: userId,
+          type: payload.type,
+          title: payload.title,
+          message: payload.message,
+          resourceType: payload.resourceType ?? null,
+          resourceId: payload.resourceId ?? null,
+          metadata: payload.metadata ?? Prisma.JsonNull,
+          dedupeKey: payload.dedupeKey ? `${payload.dedupeKey}:user:${userId.toString()}` : null,
+        })),
+        skipDuplicates: true,
+      })
+      created += result.count
+    }
+
+    return created
+  }
+
+  async safeNotifyActiveGroupMembersBulk(
+    groupNames: GroupName[],
+    payload: NotificationPayload,
+    options: NotifyOptions = {}
+  ): Promise<number> {
+    try {
+      const users = await this.prisma.user.findMany({
+        where: {
+          status: UserStatus.active,
+          deletedAt: null,
+          groups: {
+            some: {
+              group: {
+                name: { in: groupNames },
+                deletedAt: null,
+              },
+            },
+          },
+        },
+        select: { userId: true },
+      })
+      return await this.notifyManyUsersBulk(
+        users.map((user) => user.userId),
+        payload,
+        options
+      )
+    } catch (error) {
+      this.logger.warn(
+        `Notification bulk group create failed (${this.describePayload(payload)}, groups=${groupNames.join(',')}, excludeActorUserId=${this.describeBigInt(options.excludeActorUserId)}): ${this.describeError(error)}`
+      )
+      return 0
     }
   }
 

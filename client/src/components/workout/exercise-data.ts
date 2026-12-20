@@ -1,4 +1,4 @@
-import type { Exercise } from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 
 export function filterExercises(
   exercises: Exercise[],

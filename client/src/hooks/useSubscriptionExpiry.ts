@@ -1,35 +1,48 @@
 import { useEffect, useRef } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import subscriptionService from '@/services/subscription.service'
-import { hasActiveSubscription } from '@/lib/subscription'
+import type { Subscription } from '@/types/subscription'
+import { hasActiveSubscription } from '@/utils/subscription'
+import { queryKeys } from '@/lib/query-keys'
 
 const POLL_INTERVAL_MS = 60_000
 
 export function useSubscriptionExpiry(onExpired: () => void) {
   const memberId = useAuthStore((s) => s.user?.memberId)
-  const hasActiveSub = useSubscriptionStore((s) => s.hasActiveSub)
-  const setResolvedStatus = useSubscriptionStore((s) => s.setResolvedStatus)
+  const { hasActiveSub } = useActiveSubscription()
+  const queryClient = useQueryClient()
   const callbackRef = useRef(onExpired)
   callbackRef.current = onExpired
+  const hasNotifiedRef = useRef(false)
+
+  const query = useQuery({
+    queryKey: queryKeys.subscription.member(memberId ? String(memberId) : undefined),
+    queryFn: () => subscriptionService.getByMember(String(memberId)),
+    enabled: Boolean(memberId && hasActiveSub === true),
+    refetchInterval: POLL_INTERVAL_MS,
+    staleTime: 30_000,
+  })
 
   useEffect(() => {
-    if (!memberId || hasActiveSub !== true) return
+    if (!query.data || !memberId) return
 
-    const check = async () => {
-      try {
-        const subs = await subscriptionService.getByMember(memberId)
-        const stillActive = hasActiveSubscription(subs)
-        if (!stillActive) {
-          setResolvedStatus(false, memberId)
-          callbackRef.current()
-        }
-      } catch {
-        // mạng lỗi → không tự động expire để tránh false positive
-      }
+    const rawList = Array.isArray(query.data)
+      ? query.data
+      : (query.data as { subscriptions?: Subscription[] })?.subscriptions
+    if (!Array.isArray(rawList)) return
+
+    const stillActive = hasActiveSubscription(rawList)
+    if (!stillActive && !hasNotifiedRef.current) {
+      hasNotifiedRef.current = true
+      queryClient.setQueryData(queryKeys.subscription.member(String(memberId)), {
+        subscriptions: rawList,
+        hasActiveSub: false,
+      })
+      callbackRef.current()
+    } else if (stillActive) {
+      hasNotifiedRef.current = false
     }
-
-    const id = setInterval(check, POLL_INTERVAL_MS)
-    return () => clearInterval(id)
-  }, [memberId, hasActiveSub, setResolvedStatus])
+  }, [query.data, memberId, queryClient])
 }

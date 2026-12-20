@@ -2,7 +2,7 @@ import { validateConfig } from './configuration'
 
 const lineConfigBaseEnv = {
   DATABASE_URL:
-    'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api',
+    'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
   JWT_SECRET: 'test-secret',
 }
 
@@ -29,7 +29,7 @@ describe('validateConfig LINE messaging', () => {
       ...lineConfigBaseEnv,
       DB_CONNECTION_MODE: 'supavisor-session',
       DATABASE_URL:
-        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.LINE_MESSAGE_LOCALE).toBe('vi')
@@ -40,7 +40,7 @@ describe('validateConfig LINE messaging', () => {
       ...lineConfigBaseEnv,
       DB_CONNECTION_MODE: 'supavisor-session',
       DATABASE_URL:
-        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
       LINE_MESSAGE_LOCALE: 'ja',
     })
 
@@ -51,6 +51,17 @@ describe('validateConfig LINE messaging', () => {
     expect(() => validateConfig({ ...lineConfigBaseEnv, LINE_MESSAGE_LOCALE: 'en' })).toThrow(
       /LINE_MESSAGE_LOCALE/
     )
+  })
+
+  it('defaults NUTRITION_MEAL_REMINDER_ENABLED to true and validates boolean string', () => {
+    expect(validateConfig({ ...lineConfigBaseEnv }).NUTRITION_MEAL_REMINDER_ENABLED).toBe('true')
+    expect(
+      validateConfig({ ...lineConfigBaseEnv, NUTRITION_MEAL_REMINDER_ENABLED: 'false' })
+        .NUTRITION_MEAL_REMINDER_ENABLED
+    ).toBe('false')
+    expect(() =>
+      validateConfig({ ...lineConfigBaseEnv, NUTRITION_MEAL_REMINDER_ENABLED: 'yes' })
+    ).toThrow(/NUTRITION_MEAL_REMINDER_ENABLED/)
   })
 
   it('requires LINE messaging credentials and LIFF URL when messaging is enabled', () => {
@@ -64,7 +75,7 @@ describe('validateConfig LINE messaging', () => {
       ...lineConfigBaseEnv,
       DB_CONNECTION_MODE: 'supavisor-session',
       DATABASE_URL:
-        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
       LINE_MESSAGING_ENABLED: 'true',
       LINE_CHANNEL_ACCESS_TOKEN: 'token',
       LINE_CHANNEL_SECRET: 'secret',
@@ -109,7 +120,7 @@ describe('validateConfig LINE messaging', () => {
 })
 
 const validUrl =
-  'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api'
+  'postgresql://postgres.ref:secret@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api'
 
 describe('validateConfig database connection', () => {
   const base = () => ({
@@ -127,7 +138,7 @@ describe('validateConfig database connection', () => {
       ...base(),
       DB_CONNECTION_MODE: 'direct',
       DATABASE_URL:
-        'postgresql://postgres:secret@db.project-ref.supabase.co:5432/postgres?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://postgres:secret@db.project-ref.supabase.co:5432/postgres?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.DB_CONNECTION_MODE).toBe('direct')
@@ -155,7 +166,7 @@ describe('validateConfig database connection', () => {
       ...base(),
       DB_CONNECTION_MODE: 'direct',
       DATABASE_URL:
-        'postgresql://gym_admin:vps_secret@db.mygymvps.com:5432/gym_db?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://gym_admin:vps_secret@db.mygymvps.com:5432/gym_db?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.DB_CONNECTION_MODE).toBe('direct')
@@ -167,7 +178,7 @@ describe('validateConfig database connection', () => {
       ...base(),
       DB_CONNECTION_MODE: 'direct',
       DATABASE_URL:
-        'postgresql://postgres:secret123@103.123.45.67:5433/backup_db?sslmode=require&connection_limit=5&application_name=gym-api',
+        'postgresql://postgres:secret123@103.123.45.67:5433/backup_db?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.DB_CONNECTION_MODE).toBe('direct')
@@ -179,7 +190,7 @@ describe('validateConfig database connection', () => {
       ...base(),
       DB_CONNECTION_MODE: 'direct',
       DATABASE_URL:
-        'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=disable&connection_limit=5&application_name=gym-api',
+        'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=disable&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.DB_CONNECTION_MODE).toBe('direct')
@@ -191,7 +202,7 @@ describe('validateConfig database connection', () => {
       ...base(),
       DB_CONNECTION_MODE: 'direct',
       DATABASE_URL:
-        'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=prefer&connection_limit=5&application_name=gym-api',
+        'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=prefer&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
     })
 
     expect(config.DB_CONNECTION_MODE).toBe('direct')
@@ -204,7 +215,7 @@ describe('validateConfig database connection', () => {
         ...base(),
         DB_CONNECTION_MODE: 'direct',
         DATABASE_URL:
-          'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=invalid&connection_limit=5&application_name=gym-api',
+          'postgresql://rogym:secret@10.66.66.1:5432/rogym?sslmode=invalid&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
       })
     ).toThrow('sslmode must be require, prefer, or disable for direct mode')
   })
@@ -235,7 +246,7 @@ describe('validateConfig database connection', () => {
         ...base(),
         DB_CONNECTION_MODE: 'direct',
         DATABASE_URL:
-          'postgresql://postgres:secret@db.example.com:6543/gym?sslmode=require&connection_limit=5&application_name=gym-api',
+          'postgresql://postgres:secret@db.example.com:6543/gym?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
       })
     ).toThrow('persistent connections must not use the :6543 transaction pooler')
   })
@@ -246,9 +257,61 @@ describe('validateConfig database connection', () => {
         ...base(),
         DB_CONNECTION_MODE: 'direct',
         DATABASE_URL:
-          'postgresql://postgres:secret@db.example.com:0/gym?sslmode=require&connection_limit=5&application_name=gym-api',
+          'postgresql://postgres:secret@db.example.com:0/gym?sslmode=require&connection_limit=5&connect_timeout=15&pool_timeout=15&application_name=gym-api',
       })
     ).toThrow('port must be a valid port number')
+  })
+
+  it.each(['connect_timeout', 'pool_timeout'] as const)(
+    'rejects missing %s in DATABASE_URL',
+    (param) => {
+      const url = new URL(validUrl)
+      url.searchParams.delete(param)
+      expect(() =>
+        validateConfig({
+          ...base(),
+          DATABASE_URL: url.toString(),
+        })
+      ).toThrow(`DATABASE_URL: ${param} must be an integer between 1 and 120 seconds`)
+    }
+  )
+
+  it.each([
+    ['connect_timeout', '0'],
+    ['connect_timeout', '-5'],
+    ['connect_timeout', '121'],
+    ['connect_timeout', '15.5'],
+    ['connect_timeout', 'abc'],
+    ['connect_timeout', '15 '],
+    ['connect_timeout', '1e1'],
+    ['pool_timeout', '0'],
+    ['pool_timeout', '-1'],
+    ['pool_timeout', '121'],
+    ['pool_timeout', '10.5'],
+    ['pool_timeout', 'xyz'],
+    ['pool_timeout', ' 15'],
+    ['pool_timeout', '2e1'],
+  ] as const)('rejects invalid %s=%s in DATABASE_URL', (param, value) => {
+    const url = new URL(validUrl)
+    url.searchParams.set(param, value)
+    expect(() =>
+      validateConfig({
+        ...base(),
+        DATABASE_URL: url.toString(),
+      })
+    ).toThrow(`DATABASE_URL: ${param} must be an integer between 1 and 120 seconds`)
+  })
+
+  it.each([
+    ['1', '1'],
+    ['120', '120'],
+  ])('accepts boundary timeout values connect_timeout=%s pool_timeout=%s', (connectTimeout, poolTimeout) => {
+    const url = new URL(validUrl)
+    url.searchParams.set('connect_timeout', connectTimeout)
+    url.searchParams.set('pool_timeout', poolTimeout)
+    expect(validateConfig({ ...base(), DATABASE_URL: url.toString() }).DATABASE_URL).toContain(
+      `connect_timeout=${connectTimeout}`
+    )
   })
 })
 

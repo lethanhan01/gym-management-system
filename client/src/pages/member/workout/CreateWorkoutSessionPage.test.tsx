@@ -3,8 +3,10 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import workoutService, { type WorkoutAssignmentSummary, type WorkoutPlan } from '@/services/workout.service'
-import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSessionDetail } from '@/types/training-session'
 import CreateWorkoutSessionPage from './CreateWorkoutSessionPage'
 
 vi.mock('@/services/workout.service', async () => {
@@ -83,7 +85,7 @@ describe('CreateWorkoutSessionPage', () => {
   it('redirects a valid scheduled-session deep link to the associated child route', async () => {
     renderPage('/member/workout/create-session?sessionId=555')
     expect(await screen.findByTestId('location')).toHaveTextContent('/member/workout/create-session/day/11?assignmentId=101&sessionId=555')
-    expect(trainingSessionService.getSession).toHaveBeenCalledWith('555')
+    expect(trainingSessionService.getSession).toHaveBeenCalledWith({ id: '555' })
   })
 
   it('keeps manual selection available when the session has no linked plan', async () => {

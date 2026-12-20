@@ -7,9 +7,10 @@ import { SubscriptionScheduleService } from './schedule/subscription-schedule.se
 import { AuditService } from '../common/audit/audit.service'
 import { NotificationsModule } from '../notifications/notifications.module'
 import { LineMessagingModule } from '../line-messaging/line-messaging.module'
+import { PromotionsModule } from '../promotions/promotions.module'
 
 @Module({
-  imports: [NotificationsModule, LineMessagingModule],
+  imports: [NotificationsModule, LineMessagingModule, PromotionsModule],
   controllers: [PackagesController, SubscriptionsController],
   providers: [PackagesService, SubscriptionsService, SubscriptionScheduleService, AuditService],
   exports: [PackagesService, SubscriptionsService],

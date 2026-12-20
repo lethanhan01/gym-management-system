@@ -2,11 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { BookPtSessionModal } from './BookPtSessionModal'
-import {
-  trainingSessionService,
-  type MemberActivePlanBookingData,
-  type TrainerAvailabilityData,
-} from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { MemberActivePlanBookingData, TrainerAvailabilityData } from '@/types/training-session'
 
 vi.mock('@/services/training-session.service', () => ({
   trainingSessionService: {
@@ -144,6 +141,9 @@ describe('BookPtSessionModal', () => {
     expect(pushDayBtn).toBeEnabled()
     expect(pullDayBtn).toBeDisabled()
     expect(legDayBtn).toBeDisabled()
+    expect(pushDayBtn).toHaveClass('h-auto', 'min-h-16')
+    expect(pushDayBtn).not.toHaveClass('h-8')
+    expect(screen.getByText('Coach Alex').parentElement).toHaveClass('flex-col')
   })
 
   it('selects an available slot and an available plan day, then submits booking successfully', async () => {

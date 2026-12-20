@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import subscriptionService, { type Subscription } from '@/services/subscription.service'
+import subscriptionService from '@/services/subscription.service'
+import type { Subscription } from '@/types/subscription'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  Button,
-  Card,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
-import { formatDate } from '@/lib/date'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Box, Grid, Page, PageErrorState, PageHeader, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
+import { formatDate } from '@/utils/date'
 
 function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * 86_400_000)
@@ -23,8 +20,8 @@ export default function RenewPackagePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const navigate = useNavigate()
-  const user = useAuthStore(state => state.user)
-  const clearAuth = useAuthStore(state => state.clearAuth)
+  const user = useAuthStore((state) => state.user)
+  const clearAuth = useAuthStore((state) => state.clearAuth)
 
   useEffect(() => {
     if (!user?.memberId) return
@@ -75,13 +72,13 @@ export default function RenewPackagePage() {
         title={t('subscription.renew.title')}
         description={t('subscription.renew.description')}
         actions={
-          <Button
-            onClick={() => navigate('/member/subscription/current')}
+          <ButtonLink
+            to="/member/subscription/current"
             variant="outline-white"
             size="sm"
           >
             {t('subscription.renew.backToCurrent')}
-          </Button>
+          </ButtonLink>
         }
       />
       {loading ? (
@@ -89,33 +86,33 @@ export default function RenewPackagePage() {
       ) : error ? (
         <PageErrorState message={error} />
       ) : activeSub ? (
-        <main className="mx-auto flex max-w-md flex-col gap-5">
+        <VStack as="main" gap={5} className="mx-auto max-w-md">
           <Card as="article" variant="compact" className="flex flex-col gap-4 p-6">
-            <h3 className="text-base font-bold text-white">
+            <Heading as="h3" size="sm" className="font-bold text-fg-primary">
               {activeSub.packageName ?? activeSub.package?.name ?? t('subscription.renew.packageFallback')}
-            </h3>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/5 px-4 py-3">
-                <p className="text-xs rogym-text-secondary">{t('subscription.renew.currentExpiry')}</p>
-                <p className="mt-1 text-sm font-medium text-white">
+            </Heading>
+            <Grid cols={2} gap={3}>
+              <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
+                <Text size="xs" tone="muted">{t('subscription.renew.currentExpiry')}</Text>
+                <Text size="sm" weight="medium" className="text-fg-primary mt-1">
                   {formatDate(activeSub.endDate)}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/5 px-4 py-3">
-                <p className="text-xs rogym-text-secondary">{t('subscription.renew.newExpiry')}</p>
-                <p className="mt-1 text-sm font-medium rogym-text-accent">
+                </Text>
+              </Box>
+              <Box className="rounded-xl bg-surface-card border border-line-default px-4 py-3">
+                <Text size="xs" tone="muted">{t('subscription.renew.newExpiry')}</Text>
+                <Text size="sm" weight="medium" tone="accent" className="mt-1">
                   {newEndDate ? formatDate(newEndDate) : '—'}
-                </p>
-              </div>
-            </div>
-            <p className="border-t border-white/5 pt-3 text-sm rogym-text-secondary">
+                </Text>
+              </Box>
+            </Grid>
+            <Text size="sm" tone="muted" className="border-t border-line-default pt-3">
               {t('subscription.renew.renewText', {
                 days: activeSub.package?.durationDays ?? '?',
                 price: activeSub.package?.price
                   ? Number(activeSub.package.price).toLocaleString('vi-VN') + 'đ'
                   : '',
               })}
-            </p>
+            </Text>
           </Card>
           <Button
             onClick={continueToPayment}
@@ -124,9 +121,8 @@ export default function RenewPackagePage() {
           >
             {t('subscription.renew.buttonPay')}
           </Button>
-        </main>
+        </VStack>
       ) : null}
     </Page>
   )
 }
-

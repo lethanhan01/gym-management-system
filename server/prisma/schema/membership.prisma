@@ -8,8 +8,9 @@ model Package {
   includesPt    Boolean        @default(false) @map("includes_pt")
   status        PackageStatus  @default(active)
   createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamp(6)
-  deletedAt     DateTime?      @map("deleted_at") @db.Timestamp(6)
-  subscriptions Subscription[]
+  deletedAt      DateTime?          @map("deleted_at") @db.Timestamp(6)
+  subscriptions  Subscription[]
+  promotionLinks PromotionPackage[]
 
   @@map("packages")
 }

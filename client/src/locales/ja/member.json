@@ -1,6 +1,7 @@
 {
   "nav": {
     "subscriptionMenu": "サブスクリプション",
+    "news": "ニュース",
     "current": "現在のプラン",
     "renew": "更新",
     "history": "履歴",
@@ -10,6 +11,7 @@
     "workoutCreate": "プラン作成",
     "workoutExercises": "エクササイズ",
     "workoutSessions": "トレーニング",
+    "nutrition": "栄養プラン",
     "mySchedule": "マイスケジュール",
     "createSession": "セッション作成",
     "workoutHistory": "セッション履歴",
@@ -97,6 +99,7 @@
     },
     "feedbackTypeLabel": {
       "staff": "スタッフ",
+      "facility": "施設・設備",
       "equipment": "設備",
       "service": "サービス"
     }
@@ -149,7 +152,9 @@
     "buttonChoosePt": "PTを選択",
     "buttonChangePt": "PTを変更",
     "errorFullNameInvalid": "氏名は2〜100文字で入力してください。",
-    "errorBirthdayInvalid": "生年月日が無効です。"
+    "errorBirthdayInvalid": "生年月日が無効です。",
+    "placeholderName": "氏名を入力してください",
+    "placeholderAddress": "番地、通り、区/市、都道府県"
   },
   "chooseTrainer": {
     "title": "トレーナーを選択",
@@ -232,6 +237,7 @@
     "fieldWallet": "電子ウォレット",
     "fieldPhone": "電話番号",
     "fieldDisplayName": "表示名（任意）",
+    "placeholderDisplayName": "例：メインカード、個人ウォレット...",
     "checkboxDefault": "デフォルトアカウントとして設定",
     "submitError": "エラーが発生しました。再試行してください。",
     "submitSuccess": "アカウントが追加されました。",
@@ -308,7 +314,8 @@
       "toastActivated": "プランが正常に有効化されました！",
       "toastCancelled": "プランがキャンセルされました。",
       "cancelledNote": "このプランは販売終了となり、新規登録はできません。",
-      "packageFallback": "プラン"
+      "packageFallback": "プラン",
+      "errorGeneric": "エラーが発生しました。もう一度お試しください。"
     },
     "history": {
       "title": "プラン履歴",
@@ -441,7 +448,9 @@
       "qr": "QR"
     },
     "errorCalendar": "出席カレンダーを読み込めません。",
-    "errorList": "出席履歴を読み込めません。"
+    "errorList": "出席履歴を読み込めません。",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月"
   },
   "qrCheckIn": {
     "title": "QRチェックイン",
@@ -712,7 +721,10 @@
       "unitSeconds": "秒",
       "buttonDayDetail": "詳細",
       "buttonDayDetailAria": "{{name}} の詳細を見る",
-      "exerciseFallback": "エクササイズ"
+      "exerciseFallback": "エクササイズ",
+      "actionCreateSession": "セッションを作成",
+      "actionEditPlan": "プランを編集",
+      "actionDeletePlan": "プランを削除"
     },
     "history": {
       "title": "トレーニング履歴",
@@ -730,6 +742,9 @@
       "defaultSessionName": "セッション",
       "noSetData": "セットデータがありません。",
       "columnActual": "実績",
+      "columnActualKg": "実績KG",
+      "setsCompletedAria": "{{pct}}% セット完了",
+      "viewSessionDetailAria": "{{name}} のトレーニング詳細を見る",
       "notes": "メモ: {{notes}}",
       "errorLoad": "トレーニング履歴を読み込めません。",
       "unitSeconds": "秒",
@@ -1062,6 +1077,43 @@
       "previous": "前の画像",
       "next": "次の画像",
       "counter": "{{total}} 枚中 {{current}} 枚目"
+    }
+  },
+  "nutrition": {
+    "eyebrow": "栄養管理",
+    "title": "マイ栄養プラン",
+    "description": "専属PTが設計した1日の目標カロリー・マクロ栄養素と食事メニューを確認できます。",
+    "errorLoad": "栄養プランを読み込めませんでした",
+    "startedOn": "開始日：{{date}}",
+    "askTrainer": "PTに質問",
+    "water": "水分補給",
+    "mealsHeading": "食事メニュー",
+    "weekdayTabs": "曜日を選択",
+    "noMealsForDay": "この曜日の食事メニューはまだ登録されていません。",
+    "empty": {
+      "title": "栄養プランがまだ設定されていません",
+      "description": "体組成やトレーニング目標に合わせた食事メニューについて、専属PTにご相談ください。",
+      "ctaChat": "PTにチャットで相談する",
+      "ctaChooseTrainer": "専属PTを選択する",
+      "ctaUpgradePt": "PT付きプランを見る"
+    },
+    "goals": {
+      "fat_loss": "減量・脂肪燃焼",
+      "muscle_gain": "筋力アップ",
+      "maintenance": "体型維持",
+      "athletic": "パフォーマンス向上",
+      "custom": "カスタム"
+    },
+    "mealTypes": {
+      "breakfast": "朝食",
+      "lunch": "昼食",
+      "dinner": "夕食",
+      "snack": "間食",
+      "pre_workout": "トレ前",
+      "post_workout": "トレ後"
+    },
+    "days": {
+      "short": { "1": "月", "2": "火", "3": "水", "4": "木", "5": "金", "6": "土", "7": "日" }
     }
   }
 }

@@ -112,19 +112,17 @@ export class AuthService {
       })
     }
 
-    // 1. TỰ ĐỘNG TRA CỨU: Tìm kiếm song song dữ liệu liên quan dưới DB từ userId
-    const [staff, memberRecord] = await Promise.all([
-      this.prisma.staff.findFirst({ where: { userId: user.userId, deletedAt: null } }),
-      this.prisma.member.findFirst({ where: { userId: user.userId, deletedAt: null } }),
-    ])
+    // 1. NẠP DỮ LIỆU VÀO PAYLOAD: Dùng staffId và memberId đã nạp sẵn trong 1 query từ UsersService
+    const staffId = user.staffId ? user.staffId.toString() : undefined
+    const memberId = user.memberId ? user.memberId.toString() : undefined
+    const memberCode = user.memberCode ?? undefined
 
-    // 2. NẠP DỮ LIỆU VÀO PAYLOAD: Đóng gói thêm staffId và memberId (đổi sang string để JWT hiểu)
     const payload: JwtPayload = {
       sub: user.userId.toString(),
       email: user.email,
       roles: user.roles,
-      staffId: staff?.staffId ? staff.staffId.toString() : undefined,
-      memberId: memberRecord?.memberId ? memberRecord.memberId.toString() : undefined,
+      staffId,
+      memberId,
     }
     const accessToken = await this.jwt.signAsync(payload)
 
@@ -138,7 +136,7 @@ export class AuthService {
       userAgent: ctx.userAgent,
     })
 
-    // 3. TRẢ VỀ RESPONSE: Trả thêm dữ liệu phẳng ra ngoài object user nếu client muốn dùng trực tiếp
+    // 2. TRẢ VỀ RESPONSE: Trả thêm dữ liệu phẳng ra ngoài object user nếu client muốn dùng trực tiếp
     const avatarUrl = user.avatarFileId
       ? `/api/v1/files/${user.avatarFileId}`
       : (user.avatarUrl ?? null)
@@ -150,9 +148,9 @@ export class AuthService {
         email: user.email,
         fullName: user.fullName,
         roles: user.roles,
-        staffId: staff?.staffId ? staff.staffId.toString() : undefined,
-        memberId: memberRecord?.memberId ? memberRecord.memberId.toString() : undefined,
-        memberCode: memberRecord?.memberCode ?? undefined,
+        staffId,
+        memberId,
+        memberCode,
         avatarUrl,
       },
     }

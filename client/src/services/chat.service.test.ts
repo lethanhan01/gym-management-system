@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import api from './api'
 import chatService from './chat.service'
-import type { ChatMessage, ConversationSummary, MessagesListResponse } from '@/@types/chat'
+import type { ChatMessage, ConversationSummary, MessagesListResponse } from '@/types/chat'
 
 // Mock axios api
 vi.mock('./api', () => ({

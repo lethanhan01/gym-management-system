@@ -1,0 +1,281 @@
+{
+  "src/components/chat/ChatImageModal.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/components/chat/ChatInput.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/chat/ChatWindow.test.tsx": {
+    "PREFER_USER_EVENT": 9
+  },
+  "src/components/chat/FloatingChatWidget.test.tsx": {
+    "NO_TESTID_QUERY": 1,
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/chat/LazyEmojiPicker.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/components/shared/bottom-nav/BottomNav.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/shared/error-boundary/ErrorBoundary.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/shared/notification/NotificationBell.test.tsx": {
+    "PREFER_USER_EVENT": 14
+  },
+  "src/components/shared/notification/NotificationUI.test.tsx": {
+    "NO_TESTID_QUERY": 1,
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/shared/protected-route/ProtectedRoute.test.tsx": {
+    "NO_TESTID_QUERY": 3
+  },
+  "src/components/shared/sidebar/Sidebar.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/shared/subscription-required/SubscriptionRequired.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/components/shared/topbar/Topbar.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/subscription/PackagePicker.test.tsx": {
+    "PREFER_USER_EVENT": 8
+  },
+  "src/components/trainer/SessionDetailModal.test.tsx": {
+    "PREFER_USER_EVENT": 8
+  },
+  "src/components/ui/actions/BackButton.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/actions/Button.test.tsx": {
+    "NO_TESTID_QUERY": 8,
+    "PREFER_USER_EVENT": 10
+  },
+  "src/components/ui/data-display/Accordion.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/ui/data-display/Avatar.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/data-display/Badge.test.tsx": {
+    "NO_TESTID_QUERY": 2,
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/ui/data-display/Card.test.tsx": {
+    "NO_TESTID_QUERY": 1,
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/data-display/Chip.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/components/ui/data-display/DescriptionList.test.tsx": {
+    "NO_TESTID_QUERY": 2
+  },
+  "src/components/ui/data-display/Image.test.tsx": {
+    "NO_TESTID_QUERY": 1,
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/data-display/StatCard.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/components/ui/data-display/Table.test.tsx": {
+    "NO_TESTID_QUERY": 2
+  },
+  "src/components/ui/feedback/Alert.test.tsx": {
+    "NO_TESTID_QUERY": 5,
+    "PREFER_USER_EVENT": 11
+  },
+  "src/components/ui/feedback/EmptyState.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/Checkbox.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/Combobox.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/forms/DatePickerInput.test.tsx": {
+    "PREFER_USER_EVENT": 6
+  },
+  "src/components/ui/forms/DateTimePickerInput.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/ui/forms/FileUpload.test.tsx": {
+    "PREFER_USER_EVENT": 6
+  },
+  "src/components/ui/forms/FilterBar.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/Form.test.tsx": {
+    "NO_TESTID_QUERY": 5,
+    "PREFER_USER_EVENT": 8
+  },
+  "src/components/ui/forms/Input.test.tsx": {
+    "NO_TESTID_QUERY": 4,
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/forms/Label.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/components/ui/forms/NumberInput.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/ui/forms/OtpInput.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/RadioGroup.test.tsx": {
+    "NO_TESTID_QUERY": 2,
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/SearchInput.test.tsx": {
+    "PREFER_USER_EVENT": 7
+  },
+  "src/components/ui/forms/Select.test.tsx": {
+    "PREFER_USER_EVENT": 10
+  },
+  "src/components/ui/forms/Switch.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/TagInput.test.tsx": {
+    "PREFER_USER_EVENT": 10
+  },
+  "src/components/ui/forms/Textarea.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/forms/TimeSlotPicker.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/layout/Box.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/components/ui/layout/Container.test.tsx": {
+    "NO_TESTID_QUERY": 4
+  },
+  "src/components/ui/layout/Flex.test.tsx": {
+    "NO_TESTID_QUERY": 3
+  },
+  "src/components/ui/layout/Grid.test.tsx": {
+    "NO_TESTID_QUERY": 5
+  },
+  "src/components/ui/layout/PageUI.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/navigation/SegmentedControl.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/navigation/Stepper.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/navigation/Tabs.test.tsx": {
+    "PREFER_USER_EVENT": 5
+  },
+  "src/components/ui/navigation/ThemeSegmentedControl.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/navigation/ThemeToggle.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/overlay/ConfirmDialog.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/components/ui/overlay/DropdownMenu.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/components/ui/overlay/Modal.test.tsx": {
+    "NO_TESTID_QUERY": 3,
+    "PREFER_USER_EVENT": 4
+  },
+  "src/components/ui/overlay/Popover.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/overlay/Sheet.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/components/ui/typography/Heading.test.tsx": {
+    "NO_TESTID_QUERY": 2
+  },
+  "src/components/ui/typography/Text.test.tsx": {
+    "NO_TESTID_QUERY": 2
+  },
+  "src/components/workout/ExerciseSearchPicker.test.tsx": {
+    "PREFER_USER_EVENT": 1
+  },
+  "src/layouts/DashboardLayout.test.tsx": {
+    "NO_TESTID_QUERY": 3
+  },
+  "src/lib/toast.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/pages/liff/LiffEntryPage.test.tsx": {
+    "NO_TESTID_QUERY": 4
+  },
+  "src/pages/member/chat/MemberChatPage.test.tsx": {
+    "PREFER_USER_EVENT": 7
+  },
+  "src/pages/member/check-in/CheckInPage.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/pages/member/ChooseTrainerPage.test.tsx": {
+    "PREFER_USER_EVENT": 5
+  },
+  "src/pages/member/feedback/SendFeedbackPage.test.tsx": {
+    "NO_TESTID_QUERY": 1
+  },
+  "src/pages/member/ProfilePage.test.tsx": {
+    "PREFER_USER_EVENT": 5
+  },
+  "src/pages/member/register/RegisterPage.test.tsx": {
+    "PREFER_USER_EVENT": 20
+  },
+  "src/pages/member/subscription/AvailablePackagesModal.test.tsx": {
+    "PREFER_USER_EVENT": 5
+  },
+  "src/pages/member/subscription/CurrentPackagePage.test.tsx": {
+    "PREFER_USER_EVENT": 2
+  },
+  "src/pages/member/subscription/PaymentPage.test.tsx": {
+    "PREFER_USER_EVENT": 12
+  },
+  "src/pages/member/workout/BookPtSessionModal.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/pages/member/workout/CancelPtBookingModal.test.tsx": {
+    "PREFER_USER_EVENT": 4
+  },
+  "src/pages/member/workout/create-session/WorkoutFocusModal.test.tsx": {
+    "PREFER_USER_EVENT": 5
+  },
+  "src/pages/member/workout/CreateWorkoutDaySessionPage.test.tsx": {
+    "PREFER_USER_EVENT": 6
+  },
+  "src/pages/member/workout/CreateWorkoutSessionPage.test.tsx": {
+    "NO_TESTID_QUERY": 2,
+    "PREFER_USER_EVENT": 6
+  },
+  "src/pages/owner/ProfilePage.test.tsx": {
+    "PREFER_USER_EVENT": 8
+  },
+  "src/pages/owner/rbac/GroupsPage.test.tsx": {
+    "PREFER_USER_EVENT": 11
+  },
+  "src/pages/owner/reports/RevenuePage.test.tsx": {
+    "PREFER_USER_EVENT": 8
+  },
+  "src/pages/owner/reports/TransactionInvoicesPage.test.tsx": {
+    "PREFER_USER_EVENT": 7
+  },
+  "src/pages/owner/staff-management/SchedulePage.test.tsx": {
+    "PREFER_USER_EVENT": 10
+  },
+  "src/pages/trainer/chat/TrainerChatPage.test.tsx": {
+    "PREFER_USER_EVENT": 3
+  },
+  "src/pages/trainer/ProfilePage.test.tsx": {
+    "PREFER_USER_EVENT": 8
+  },
+  "src/routes/AppRoutes.test.tsx": {
+    "NO_TESTID_QUERY": 7
+  }
+}

@@ -33,4 +33,12 @@ export class SelfRegisterDto {
   address?: string
 
   @IsOptional() @Type(() => Number) @IsPositive() packageId?: number
+
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toUpperCase() || undefined : value
+  )
+  @IsOptional()
+  @IsString()
+  @Length(1, 30)
+  referralCode?: string
 }

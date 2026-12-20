@@ -29,6 +29,8 @@ import { TrainerAssignmentService } from './trainer-assignment.service'
 import { OtpService } from '../auth/otp.service'
 import { MailerService } from '../auth/mailer.service'
 import { assertVietnameseDateOfBirth } from '../common/registration-validation'
+import { PromotionsPricingService } from '../promotions/promotions-pricing.service'
+import { ReferralRewardService } from '../promotions/referral-reward.service'
 
 function todayVN(): Date {
   const s = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })
@@ -62,7 +64,9 @@ export class MembersService {
     private readonly otp: OtpService,
     private readonly mailer: MailerService,
     private readonly trainerAssignment: TrainerAssignmentService,
-    private readonly memberProgress: MemberProgressService
+    private readonly memberProgress: MemberProgressService,
+    private readonly promotionsPricing: PromotionsPricingService,
+    private readonly referralReward: ReferralRewardService
   ) {}
 
   /** UC03A: staff creates a member, active subscription, and successful payment at the counter. */
@@ -80,6 +84,9 @@ export class MembersService {
     }
 
     await this.assertUniqueUserFields(dto.email, dto.phone)
+    const validatedReferrer = dto.referralCode?.trim()
+      ? await this.referralReward.validateReferrerByCode(this.prisma, dto.referralCode)
+      : null
 
     const memberCode = await this.generateMemberCode()
     const passwordHash = await bcrypt.hash(dto.password, 12)
@@ -112,6 +119,22 @@ export class MembersService {
 
       await tx.userGroup.create({ data: { userId: user.userId, groupId: memberGroup.groupId } })
 
+      if (validatedReferrer) {
+        await this.referralReward.createPendingReferral(tx, {
+          referrerMemberId: validatedReferrer.memberId,
+          referredMemberId: member.memberId,
+          referralCodeUsed: validatedReferrer.memberCode,
+        })
+      }
+
+      const discount = await this.promotionsPricing.resolveAndLockDiscount(tx, {
+        packageId: pkg.packageId,
+        packagePrice: Number(pkg.price),
+        context: 'counter_register',
+        memberId: member.memberId,
+        promoCode: dto.promoCode,
+      })
+
       const subscription = await tx.subscription.create({
         data: {
           memberId: member.memberId,
@@ -126,7 +149,13 @@ export class MembersService {
         data: {
           memberId: member.memberId,
           subscriptionId: subscription.subscriptionId,
-          amount: pkg.price,
+          originalAmount: new Prisma.Decimal(discount.originalAmount),
+          discountAmount: new Prisma.Decimal(discount.discountAmount),
+          amount: new Prisma.Decimal(discount.finalAmount),
+          appliedDiscountType: discount.appliedDiscountType,
+          appliedPromoCode: discount.appliedPromoCode,
+          promotionId: discount.promotionId,
+          referralId: discount.referralId,
           method: dto.paymentMethod,
           status: PaymentStatus.success,
           transactionReference: dto.transactionReference?.trim() || null,
@@ -134,8 +163,20 @@ export class MembersService {
         },
       })
 
-      return { user, member, subscription, payment }
+      const rewardIssued = validatedReferrer
+        ? await this.referralReward.completeReferralAndIssueReward(tx, {
+            referredMemberId: member.memberId,
+            referredFullName: dto.fullName,
+            paymentId: payment.paymentId,
+          })
+        : null
+
+      return { user, member, subscription, payment, discount, rewardIssued }
     })
+
+    if (result.rewardIssued) {
+      await this.referralReward.notifyReferralReward(result.rewardIssued)
+    }
 
     this.audit.log({
       actorUserId,
@@ -148,16 +189,35 @@ export class MembersService {
         packageId: dto.packageId,
         subscriptionId: result.subscription.subscriptionId.toString(),
         paymentId: result.payment.paymentId.toString(),
+        originalAmount: result.discount.originalAmount,
+        discountAmount: result.discount.discountAmount,
+        finalAmount: result.discount.finalAmount,
+        appliedDiscountType: result.discount.appliedDiscountType,
       } as unknown as Record<string, unknown>,
     })
 
-    return { data: this.serializeMember(result.member, result.user) }
+    return {
+      data: {
+        ...this.serializeMember(result.member, result.user),
+        payment: {
+          paymentId: result.payment.paymentId.toString(),
+          originalAmount: result.discount.originalAmount,
+          discountAmount: result.discount.discountAmount,
+          finalAmount: result.discount.finalAmount,
+          appliedDiscountType: result.discount.appliedDiscountType,
+          appliedPromoCode: result.discount.appliedPromoCode,
+        },
+      },
+    }
   }
 
   /** UC03B: public online self-registration, optionally with a pending subscription. */
   async selfRegister(dto: SelfRegisterDto) {
     assertVietnameseDateOfBirth(dto.dateOfBirth)
     await this.assertUniqueUserFields(dto.email, dto.phone)
+    const validatedReferrer = dto.referralCode?.trim()
+      ? await this.referralReward.validateReferrerByCode(this.prisma, dto.referralCode)
+      : null
 
     const pkg = dto.packageId
       ? await this.prisma.package.findFirst({
@@ -200,6 +260,14 @@ export class MembersService {
       })
 
       await tx.userGroup.create({ data: { userId: user.userId, groupId: memberGroup.groupId } })
+
+      if (validatedReferrer) {
+        await this.referralReward.createPendingReferral(tx, {
+          referrerMemberId: validatedReferrer.memberId,
+          referredMemberId: member.memberId,
+          referralCodeUsed: validatedReferrer.memberCode,
+        })
+      }
 
       const subscription = pkg
         ? await tx.subscription.create({
@@ -556,6 +624,7 @@ export class MembersService {
   ) {
     await this.prisma.$transaction(async (tx) => {
       if (subscriptionId) await tx.subscription.deleteMany({ where: { subscriptionId } })
+      await tx.referral.deleteMany({ where: { referredMemberId: memberId } })
       await tx.otpCode.deleteMany({ where: { userId } })
       await tx.otpRequestThrottle.deleteMany({ where: { userId } })
       await tx.userGroup.deleteMany({ where: { userId } })

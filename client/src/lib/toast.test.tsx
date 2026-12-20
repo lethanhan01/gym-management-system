@@ -29,7 +29,7 @@ describe('toast', () => {
       className: 'rogym-sonner-toast',
     }))
     expect(screen.getByRole('alert')).toHaveTextContent('Không thể cập nhật phản hồi')
-    expect(screen.getByText('Thử lại').parentElement).toHaveClass('rogym-notification-toast__action')
+    expect(screen.getByRole('button', { name: 'Thử lại' }).parentElement).toHaveClass('rogym-notification-toast__action')
 
     fireEvent.click(screen.getByText('Thử lại'))
     expect(retry).toHaveBeenCalledTimes(1)

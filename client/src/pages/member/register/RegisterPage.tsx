@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { User, Phone, Mail, Lock, MapPin } from 'lucide-react'
+import { User, Phone, Mail, Lock, MapPin, Gift } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput } from '@/components/ui'
+import { DatePickerInput, Form, Label } from '@/components/ui/forms'
+import { Box, VStack } from '@/components/ui/layout'
+import { Heading, Text } from '@/components/ui/typography'
 import { authService } from '@/services/auth.service'
+import { toDateInput } from '@/utils/date'
 import {
   AuthShell,
   BtnPrimary,
@@ -21,6 +24,7 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('')
   const [dob, setDob] = useState('')
   const [address, setAddress] = useState('')
+  const [referralCode, setReferralCode] = useState('')
   const [pass, setPass] = useState('')
   const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)
@@ -60,7 +64,27 @@ export default function RegisterPage() {
     setError('')
     setLoading(true)
     try {
-      await authService.register(name.trim(), phone, email.trim(), pass, dob, address.trim() || undefined)
+      const normalizedReferral = referralCode.trim().toUpperCase()
+      if (normalizedReferral) {
+        await authService.register(
+          name.trim(),
+          phone,
+          email.trim(),
+          pass,
+          dob,
+          address.trim() || undefined,
+          normalizedReferral
+        )
+      } else {
+        await authService.register(
+          name.trim(),
+          phone,
+          email.trim(),
+          pass,
+          dob,
+          address.trim() || undefined
+        )
+      }
       navigate('/member/verify-email', { state: { email: email.trim().toLowerCase() } })
     } catch (err) {
       const e = err as { response?: { status?: number; data?: { message?: string } } }
@@ -81,19 +105,15 @@ export default function RegisterPage() {
 
   return (
     <AuthShell maxWidth={480}>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="text-center mb-1">
-          <h1
-            className="rogym-sx-4d6285f7"
-          >
+      <Form onSubmit={handleSubmit} noValidate aria-label={t('register.title', 'Đăng ký tài khoản hội viên')} className="flex flex-col gap-4">
+        <Box className="text-center mb-1">
+          <Heading as="h1" size="lg" className="text-xl md:text-2xl leading-tight mb-1.5">
             {t('register.title')}
-          </h1>
-          <p
-            className="rogym-sx-0a664e64"
-          >
+          </Heading>
+          <Text size="sm" tone="muted" className="leading-relaxed">
             {t('register.subtitle')}
-          </p>
-        </div>
+          </Text>
+        </Box>
 
         <Field
           label={t('register.fullName')}
@@ -124,20 +144,20 @@ export default function RegisterPage() {
           onChange={setPhone}
           icon={Phone}
         />
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="rogym-sx-c72a6bf5"
-          >
+        <VStack gap={1} className="gap-1.5">
+          <Label className="text-xs md:text-sm font-medium text-fg-secondary">
             {t('register.dob')}
-          </label>
+          </Label>
           <DatePickerInput
             value={dob}
             onChange={setDob}
             aria-label={t('register.dob')}
-            placeholder={t('register.dob')}
-            className="rogym-auth-date-field"
+            max={toDateInput(new Date())}
+            fromYear={1920}
+            toYear={new Date().getFullYear()}
+            defaultMonth={new Date(2000, 0, 1)}
           />
-        </div>
+        </VStack>
         <Field
           label={t('register.address')}
           name="street-address"
@@ -147,6 +167,19 @@ export default function RegisterPage() {
           onChange={setAddress}
           icon={MapPin}
         />
+        <VStack gap={1}>
+          <Field
+            label={t('register.referralCode')}
+            name="referral-code"
+            placeholder={t('register.referralCodePlaceholder')}
+            value={referralCode}
+            onChange={(val) => setReferralCode(val.toUpperCase())}
+            icon={Gift}
+          />
+          <Text size="xs" tone="dim">
+            {t('register.referralCodeHint')}
+          </Text>
+        </VStack>
         <PasswordField
           label={t('register.password')}
           placeholder={t('register.passwordHint')}
@@ -171,17 +204,15 @@ export default function RegisterPage() {
           {loading ? t('register.submitting') : t('register.submit')}
         </BtnPrimary>
 
-        <p
-          className="text-center rogym-sx-ccbcbd08"
-        >
+        <Text size="xs" tone="dim" className="text-center leading-relaxed">
           {t('register.terms')} <TextLink>{t('register.termsLink')}</TextLink> {t('register.and')}{' '}
           <TextLink>{t('register.privacyLink')}</TextLink>.
-        </p>
+        </Text>
 
         <Divider label={t('register.hasAccount')} />
 
         <BtnOutlineWhite onClick={() => navigate('/login')}>{t('register.loginBtn')}</BtnOutlineWhite>
-      </form>
+      </Form>
     </AuthShell>
   )
 }

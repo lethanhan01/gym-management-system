@@ -1,18 +1,28 @@
 model Payment {
-  paymentId            BigInt        @id @default(autoincrement()) @map("payment_id")
-  memberId             BigInt        @map("member_id")
-  subscriptionId       BigInt        @map("subscription_id")
-  amount               Decimal       @db.Decimal(12, 2)
+  paymentId            BigInt              @id @default(autoincrement()) @map("payment_id")
+  memberId             BigInt              @map("member_id")
+  subscriptionId       BigInt              @map("subscription_id")
+  originalAmount       Decimal?            @map("original_amount") @db.Decimal(12, 2)
+  discountAmount       Decimal             @default(0) @map("discount_amount") @db.Decimal(12, 2)
+  amount               Decimal             @db.Decimal(12, 2)
+  appliedDiscountType  PaymentDiscountType @default(none) @map("applied_discount_type")
+  appliedPromoCode     String?             @map("applied_promo_code") @db.VarChar(16)
+  promotionId          BigInt?             @map("promotion_id")
+  referralId           BigInt?             @map("referral_id")
   method               PaymentMethod
   status               PaymentStatus
-  transactionReference String?       @unique @map("transaction_reference") @db.VarChar(100)
-  paidAt               DateTime      @map("paid_at") @db.Timestamp(6)
-  member               Member        @relation(fields: [memberId], references: [memberId])
-  subscription         Subscription  @relation(fields: [subscriptionId], references: [subscriptionId])
+  transactionReference String?             @unique @map("transaction_reference") @db.VarChar(100)
+  paidAt               DateTime            @map("paid_at") @db.Timestamp(6)
+  member               Member              @relation(fields: [memberId], references: [memberId])
+  subscription         Subscription        @relation(fields: [subscriptionId], references: [subscriptionId])
+  promotion            Promotion?          @relation(fields: [promotionId], references: [promotionId])
+  referral             Referral?           @relation(fields: [referralId], references: [referralId])
 
   @@index([memberId, paidAt(sort: Desc)])
   @@index([subscriptionId])
   @@index([status, paidAt(sort: Desc)])
+  @@index([promotionId])
+  @@index([referralId])
   @@map("payments")
 }
 

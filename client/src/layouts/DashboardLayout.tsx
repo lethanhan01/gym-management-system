@@ -1,24 +1,22 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu } from 'lucide-react'
-import Sidebar from '@/components/shared/Sidebar'
-import Topbar from '@/components/shared/Topbar'
-import BottomNav from '@/components/shared/BottomNav'
+import { Sidebar } from '@/components/shared/sidebar/Sidebar'
+import { Topbar } from '@/components/shared/topbar/Topbar'
+import { BottomNav } from '@/components/shared/bottom-nav/BottomNav'
 import { toast } from '@/lib/toast'
-import { PageLoader } from '@/components/shared/Spinner'
-import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
-import { Button } from '@/components/ui/Button'
+import { PageLoader } from '@/components/shared/spinner/Spinner'
+import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
+import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
 import { useAuthStore } from '@/stores/authStore'
-import {
-  classifySubscriptionCheckError,
-  useSubscriptionStore,
-} from '@/stores/subscriptionStore'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
 import { authService } from '@/services/auth.service'
 import { useSubscriptionExpiry } from '@/hooks/useSubscriptionExpiry'
-import { useChatNotifications } from '@/hooks/useChatNotifications'
-import { FloatingChatWidget } from '@/components/chat/FloatingChatWidget'
 
 const MEMBER_SUBSCRIPTION_SETUP_PATH = '/member/subscription/setup'
+const SIDEBAR_STORAGE_KEY = 'rogym-sidebar-expanded'
+const DESKTOP_EXPANDED_MEDIA_QUERY = '(min-width: 1024px)'
 const EXPIRED_MEMBER_ALLOWED_PATHS = new Set([
   MEMBER_SUBSCRIPTION_SETUP_PATH,
   '/member/subscription/buy',
@@ -35,14 +33,29 @@ function canExpiredMemberAccess(pathname: string): boolean {
   return EXPIRED_MEMBER_ALLOWED_PATHS.has(pathname)
 }
 
+function readStoredSidebarPref(): boolean | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(SIDEBAR_STORAGE_KEY)
+    if (raw === 'true') return true
+    if (raw === 'false') return false
+    return null
+  } catch {
+    return null
+  }
+}
+
+function getDefaultSidebarExpanded(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return true
+  }
+  return window.matchMedia(DESKTOP_EXPANDED_MEDIA_QUERY).matches
+}
+
 export default function DashboardLayout() {
   const user = useAuthStore((state) => state.user)
   const setUser = useAuthStore((state) => state.setUser)
-  const hasActiveSub = useSubscriptionStore((state) => state.hasActiveSub)
-  const subscriptionStatus = useSubscriptionStore((state) => state.status)
-  const checkedMemberId = useSubscriptionStore((state) => state.checkedMemberId)
-  const checkSubscription = useSubscriptionStore((state) => state.check)
-  const setSubscriptionError = useSubscriptionStore((state) => state.setError)
+  const { hasActiveSub, isSuccess } = useActiveSubscription()
   const navigate = useNavigate()
   const location = useLocation()
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -52,15 +65,7 @@ export default function DashboardLayout() {
 
   useEffect(() => {
     if (!isMember) return
-
-    const memberId = user?.memberId ? String(user.memberId) : null
-    if (memberId) {
-      if (checkedMemberId === memberId && subscriptionStatus !== 'idle') return
-      void checkSubscription(memberId).catch(() => {
-        // Store owns the terminal error state; the guard renders it with retry controls.
-      })
-      return
-    }
+    if (user?.memberId) return
 
     const userId = user?.userId
     if (!userId || refreshedUserIdRef.current === userId) return
@@ -72,36 +77,22 @@ export default function DashboardLayout() {
       .then((refreshedUser) => {
         if (cancelled) return
         setUser(refreshedUser)
-        if (refreshedUser.roles.includes('member') && !refreshedUser.memberId) {
-          setSubscriptionError('missing_member_profile')
-        }
       })
-      .catch((error: unknown) => {
-        if (cancelled) return
-        const code = classifySubscriptionCheckError(error)
-        setSubscriptionError(code === 'unknown' ? 'missing_member_profile' : code)
+      .catch(() => {
+        // Ignored, user will retry on subsequent action
       })
 
     return () => {
       cancelled = true
     }
-  }, [
-    checkSubscription,
-    checkedMemberId,
-    isMember,
-    setSubscriptionError,
-    setUser,
-    subscriptionStatus,
-    user?.memberId,
-    user?.userId,
-  ])
+  }, [isMember, setUser, user?.memberId, user?.userId])
 
   useEffect(() => {
-    if (!isMember || subscriptionStatus !== 'success' || hasActiveSub !== false) return
+    if (!isMember || !isSuccess || hasActiveSub !== false) return
     if (canExpiredMemberAccess(location.pathname)) return
 
     navigate(MEMBER_SUBSCRIPTION_SETUP_PATH, { replace: true })
-  }, [hasActiveSub, isMember, location.pathname, navigate, subscriptionStatus])
+  }, [hasActiveSub, isMember, isSuccess, location.pathname, navigate])
 
   useSubscriptionExpiry(() => {
     if (!isMember) return
@@ -112,8 +103,6 @@ export default function DashboardLayout() {
     }, 3000)
   })
 
-  useChatNotifications()
-
   useEffect(
     () => () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
@@ -121,10 +110,54 @@ export default function DashboardLayout() {
     []
   )
 
-  const showSidebar = isMember ? hasActiveSub === true : true
+  const [sidebarPref, setSidebarPref] = useState<boolean | null>(readStoredSidebarPref)
+  const [isDesktopWide, setIsDesktopWide] = useState<boolean>(getDefaultSidebarExpanded)
+  const isSidebarExpanded = sidebarPref ?? isDesktopWide
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    const mediaQuery = window.matchMedia(DESKTOP_EXPANDED_MEDIA_QUERY)
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsDesktopWide(event.matches)
+    }
+    setIsDesktopWide(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  const handleToggleSidebar = () => {
+    const next = !isSidebarExpanded
+    setSidebarPref(next)
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next))
+    } catch {
+      // Ignore storage quota or private mode restrictions
+    }
+  }
 
   // Trạng thái drawer mobile — chỉ có hiệu lực khi viewport < 768px
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const contentRef = useRef<HTMLElement>(null)
+  const [hasNestedMain, setHasNestedMain] = useState(false)
+
+  useLayoutEffect(() => {
+    const node = contentRef.current
+    if (!node) return
+
+    const syncNestedMain = () => {
+      setHasNestedMain(Boolean(node.querySelector('main, [role="main"]')))
+    }
+
+    syncNestedMain()
+    const observer = new MutationObserver(syncNestedMain)
+    observer.observe(node, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['role'],
+    })
+    return () => observer.disconnect()
+  }, [location.pathname])
 
   const getDashboardHome = () => {
     const role = user?.roles[0]
@@ -135,45 +168,70 @@ export default function DashboardLayout() {
     return '/'
   }
 
+  const isChatRoute = location.pathname === '/member/chat' || location.pathname === '/trainer/chat'
+
   return (
-    <div
-      className={`rogym-dashboard-layout min-h-screen bg-[#080e0b] ${showSidebar ? 'has-sidebar' : ''}`}
+    <Box
+      className={`rogym-dashboard-layout has-sidebar min-h-screen bg-background ${
+        isSidebarExpanded ? 'is-sidebar-expanded' : ''
+      }`}
     >
-      {showSidebar && (
-        <>
-          {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
-          {isSidebarOpen && (
-            <button
-              className="rogym-sidebar-backdrop md:hidden"
-              aria-label="Đóng menu điều hướng"
-              onClick={() => setIsSidebarOpen(false)}
-            />
-          )}
-          <Sidebar isMobileOpen={isSidebarOpen} onCloseMobile={() => setIsSidebarOpen(false)} />
-        </>
+      {/* Backdrop — chỉ hiện trên mobile khi drawer mở */}
+      {isSidebarOpen && (
+        <Button
+          variant="plain"
+          className="rogym-sidebar-backdrop md:hidden"
+          aria-label="Đóng menu điều hướng"
+          onClick={() => setIsSidebarOpen(false)}
+        />
       )}
-      <div className="flex flex-col min-h-screen">
-        {/* Mobile Header Bar */}
-        <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-[#080e0b]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between pointer-events-none">
-          {showSidebar ? (
+      <Sidebar
+        isExpanded={isSidebarExpanded}
+        onToggleExpand={handleToggleSidebar}
+        isMobileOpen={isSidebarOpen}
+        onCloseMobile={() => setIsSidebarOpen(false)}
+      />
+      <Flex direction="column" className={`rogym-dashboard-main min-w-0 ${isChatRoute ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}>
+        {isChatRoute ? (
+          <Flex align="center" justify="between" className="shrink-0 h-16 z-40 px-3 sm:px-5 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle gap-2">
             <Button
               variant="icon"
               onClick={() => setIsSidebarOpen(true)}
-              className="pointer-events-auto flex items-center justify-center w-10 h-10 border border-white/10 text-white rounded-xl"
-              style={{ background: 'var(--rogym-bg-card)' }}
+              className="md:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
               aria-label="Mở menu điều hướng"
             >
               <Menu size={20} />
             </Button>
-          ) : (
-            <div className="w-10" />
-          )}
-        </header>
+            <Topbar className="static top-auto right-auto z-auto ml-auto flex items-center gap-2.5 md:gap-3" />
+          </Flex>
+        ) : (
+          <>
+            {/* Mobile Header Bar */}
+            <header className="md:hidden fixed top-0 left-0 right-0 h-16 z-40 px-4 bg-surface-base/90 backdrop-blur-md border-b border-line-subtle flex items-center justify-between pointer-events-none">
+              <Button
+                variant="icon"
+                onClick={() => setIsSidebarOpen(true)}
+                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl border border-line-subtle bg-surface-card text-fg-primary"
+                aria-label="Mở menu điều hướng"
+              >
+                <Menu size={20} />
+              </Button>
+            </header>
 
-        {/* Unified Topbar - single instance mounted for both mobile and desktop */}
-        <Topbar className="fixed top-3 right-4 z-50 flex items-center gap-2.5 md:top-4 md:right-5 md:gap-3" />
+            {/* Unified Topbar - single instance mounted for both mobile and desktop */}
+            <Topbar className="fixed top-3 right-4 z-50 flex items-center gap-2.5 md:top-4 md:right-5 md:gap-3" />
+          </>
+        )}
 
-        <main className="flex-1 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6">
+        <Box
+          ref={contentRef}
+          role={hasNestedMain ? undefined : 'main'}
+          className={
+            isChatRoute
+              ? 'flex-1 min-h-0 min-w-0 overflow-hidden p-0'
+              : 'flex-1 min-w-0 overflow-auto px-4 sm:px-6 pt-20 pb-24 md:px-6 md:pt-20 md:pb-6'
+          }
+        >
           <Suspense fallback={<PageLoader />}>
             <ErrorBoundary
               resetKeys={[location.pathname]}
@@ -182,10 +240,9 @@ export default function DashboardLayout() {
               <Outlet />
             </ErrorBoundary>
           </Suspense>
-        </main>
-      </div>
-      <BottomNav />
-      <FloatingChatWidget />
-    </div>
+        </Box>
+      </Flex>
+      {!isChatRoute && <BottomNav />}
+    </Box>
   )
 }

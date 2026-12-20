@@ -31,4 +31,13 @@ module.exports = {
       },
     ],
   },
+  overrides: [
+    {
+      files: ['scripts/**/*.{js,mjs}', '*.cjs'],
+      env: {
+        node: true,
+        es2020: true,
+      },
+    },
+  ],
 }

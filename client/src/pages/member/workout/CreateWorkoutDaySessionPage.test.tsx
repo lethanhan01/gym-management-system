@@ -3,8 +3,10 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import workoutService, { type WorkoutAssignmentSummary, type WorkoutPlan } from '@/services/workout.service'
-import { trainingSessionService, type TrainingSessionDetail } from '@/services/training-session.service'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan } from '@/types/workout'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSessionDetail } from '@/types/training-session'
 import { getSessionDraftStorageKey, saveSessionDraft, saveSessionRuntime } from './create-session/sessionDraft'
 import CreateWorkoutDaySessionPage from './CreateWorkoutDaySessionPage'
 
@@ -130,7 +132,7 @@ describe('CreateWorkoutDaySessionPage', () => {
     }, { timeout: 3000 })
 
     expect(await screen.findByText('Buổi tập hoàn tất!')).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Về kế hoạch' })).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Xem lịch sử' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Về kế hoạch' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Xem lịch sử' })).toBeVisible()
   })
 })

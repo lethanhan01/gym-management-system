@@ -53,6 +53,7 @@ describe('LineMockController', () => {
       { type: 'subscription-expiring' },
       { type: 'payment-success', locale: 'ja' },
       { type: 'feedback-responded' },
+      { type: 'news-published', locale: 'vi' },
       { type: 'welcome', locale: 'ja' },
       { type: 'help' },
     ]
@@ -75,8 +76,9 @@ describe('LineMockController', () => {
     expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(11, 'subscription-expiring', 'vi')
     expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(12, 'payment-success', 'ja')
     expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(13, 'feedback-responded', 'vi')
-    expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(14, 'welcome', 'ja')
-    expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(15, 'help', 'vi')
+    expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(14, 'news-published', 'vi')
+    expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(15, 'welcome', 'ja')
+    expect(lineMessaging.createMockSample).toHaveBeenNthCalledWith(16, 'help', 'vi')
 
     expect(() => controller.sample({ type: 'text' })).toThrow(NotFoundException)
   })

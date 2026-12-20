@@ -1,0 +1,47 @@
+enum NewsCategory {
+  promotion
+  gym_announcement
+  fitness_news
+  training_nutrition
+  event
+
+  @@map("news_category")
+}
+
+enum NewsStatus {
+  draft
+  published
+  archived
+
+  @@map("news_status")
+}
+
+model NewsArticle {
+  newsId          BigInt       @id @default(autoincrement()) @map("news_id")
+  slug            String       @unique @db.VarChar(180)
+  title           String       @db.VarChar(180)
+  summary         String       @db.VarChar(400)
+  content         String       @db.Text
+  category        NewsCategory
+  status          NewsStatus   @default(draft)
+  isPinned        Boolean      @default(false) @map("is_pinned")
+  coverImageUrl   String?      @map("cover_image_url") @db.VarChar(1000)
+  coverFileId     BigInt?      @map("cover_file_id")
+  publishedAt     DateTime?    @map("published_at") @db.Timestamp(6)
+  lineNotifiedAt  DateTime?    @map("line_notified_at") @db.Timestamp(6)
+  createdByUserId BigInt?      @map("created_by_user_id")
+  updatedByUserId BigInt?      @map("updated_by_user_id")
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt       DateTime?    @map("deleted_at") @db.Timestamp(6)
+
+  coverFile       File?        @relation("NewsCoverFile", fields: [coverFileId], references: [fileId], onDelete: SetNull)
+  createdBy       User?        @relation("UserCreatedNews", fields: [createdByUserId], references: [userId], onDelete: SetNull)
+  updatedBy       User?        @relation("UserUpdatedNews", fields: [updatedByUserId], references: [userId], onDelete: SetNull)
+
+  @@index([deletedAt, status, isPinned(sort: Desc), publishedAt(sort: Desc)])
+  @@index([deletedAt, status, category, publishedAt(sort: Desc)])
+  @@index([createdByUserId])
+  @@index([coverFileId])
+  @@map("news_articles")
+}

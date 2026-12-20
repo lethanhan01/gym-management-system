@@ -32,6 +32,10 @@ describe('ChatInput Component', () => {
     expect(screen.getByLabelText(/đính kèm hình ảnh/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/biểu tượng cảm xúc/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/gửi/i)).toBeInTheDocument()
+
+    const textarea = screen.getByPlaceholderText(/nhập tin nhắn/i)
+    expect(textarea).toHaveClass('w-full', 'text-base', 'sm:text-sm', 'focus-visible:ring-0')
+    expect(textarea.parentElement?.parentElement).toHaveClass('flex-1', 'min-w-0')
   })
 
   it('TC-CI-02: handles typing and triggers onTyping callback with debounce', async () => {

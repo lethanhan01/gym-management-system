@@ -7,6 +7,7 @@ const mockPrisma = {
     count: jest.fn(),
     updateMany: jest.fn(),
     create: jest.fn(),
+    createMany: jest.fn(),
   },
   user: {
     findMany: jest.fn(),
@@ -133,5 +134,78 @@ describe('NotificationsService', () => {
         }),
       })
     )
+  })
+
+  it('notifyManyUsersBulk chunks recipients into 500-row createMany batches with skipDuplicates', async () => {
+    const userIds: bigint[] = []
+    for (let i = 1; i <= 1100; i++) {
+      userIds.push(BigInt(i))
+    }
+    // Thêm 1 phần tử trùng và actor cần loại trừ
+    userIds.push(2n)
+    mockPrisma.notification.createMany
+      .mockResolvedValueOnce({ count: 500 })
+      .mockResolvedValueOnce({ count: 500 })
+      .mockResolvedValueOnce({ count: 99 })
+
+    const created = await service.notifyManyUsersBulk(
+      userIds,
+      {
+        type: 'news.published',
+        title: 'Tin mới',
+        message: 'Tóm tắt tin',
+        resourceType: 'news_article',
+        resourceId: '7',
+        dedupeKey: 'news.published:7',
+      },
+      { excludeActorUserId: 1n }
+    )
+
+    expect(created).toBe(1099)
+    expect(mockPrisma.notification.createMany).toHaveBeenCalledTimes(3)
+    const firstCall = mockPrisma.notification.createMany.mock.calls[0][0]
+    const secondCall = mockPrisma.notification.createMany.mock.calls[1][0]
+    const thirdCall = mockPrisma.notification.createMany.mock.calls[2][0]
+    expect(firstCall.skipDuplicates).toBe(true)
+    expect(firstCall.data).toHaveLength(500)
+    expect(secondCall.data).toHaveLength(500)
+    expect(thirdCall.data).toHaveLength(99)
+    expect(firstCall.data[0]).toMatchObject({
+      recipientUserId: 2n,
+      type: 'news.published',
+      dedupeKey: 'news.published:7:user:2',
+    })
+  })
+
+  it('safeNotifyActiveGroupMembersBulk queries active members and swallows DB errors', async () => {
+    mockPrisma.user.findMany.mockResolvedValue([{ userId: 10n }, { userId: 11n }])
+    mockPrisma.notification.createMany.mockResolvedValue({ count: 2 })
+
+    const count = await service.safeNotifyActiveGroupMembersBulk(['member'], {
+      type: 'news.published',
+      title: 'Tin mới',
+      message: 'Nội dung',
+      dedupeKey: 'news.published:9',
+    })
+
+    expect(count).toBe(2)
+    expect(mockPrisma.user.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          status: 'active',
+          deletedAt: null,
+        }),
+        select: { userId: true },
+      })
+    )
+
+    mockPrisma.user.findMany.mockRejectedValueOnce(new Error('DB connection lost'))
+    await expect(
+      service.safeNotifyActiveGroupMembersBulk(['member'], {
+        type: 'news.published',
+        title: 'Tin mới',
+        message: 'Nội dung',
+      })
+    ).resolves.toBe(0)
   })
 })

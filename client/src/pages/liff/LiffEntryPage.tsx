@@ -4,16 +4,54 @@ import { useTranslation } from 'react-i18next'
 import { initLiff } from '@/lib/liff'
 import { authService } from '@/services/auth.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { getApiError } from '@/lib/api-error'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Box } from '@/components/ui/layout'
+import { LanguageSwitcher } from '@/components/ui/typography'
+import { Spinner } from '@/components/shared/spinner/Spinner'
+
 import { extractLiffRedirectPath, getCleanLiffRedirectUri, storeLiffRedirectPath, consumeLiffRedirectPath } from './liff-redirect'
+
+type LiffInstance = Awaited<ReturnType<typeof initLiff>>
+
+async function syncLineLanguage(liffInstance: LiffInstance, i18nInstance: { language: string; changeLanguage: (l: string) => Promise<unknown> }) {
+  const savedLocale = localStorage.getItem('gym-locale')
+  if (!savedLocale && typeof liffInstance.getLanguage === 'function') {
+    const liffLang = liffInstance.getLanguage() || ''
+    const detectedLang = liffLang.toLowerCase().startsWith('ja') ? 'ja' : 'vi'
+    if (i18nInstance.language !== detectedLang) {
+      await i18nInstance.changeLanguage(detectedLang)
+    }
+    document.documentElement.lang = detectedLang
+    localStorage.setItem('gym-locale', detectedLang)
+  }
+}
+
+function handleLiffOAuthRedirect(
+  liffInstance: LiffInstance,
+  cleanRedirectUri: string,
+  pathToStore: string,
+  shouldLogout = false
+) {
+  storeLiffRedirectPath(pathToStore)
+  if (shouldLogout) {
+    liffInstance.logout()
+  }
+  liffInstance.login({ redirectUri: cleanRedirectUri })
+}
+
+function isTokenExpired(decoded: { exp?: number } | null): boolean {
+  if (decoded && typeof decoded.exp === 'number') {
+    const expMs = decoded.exp * 1000
+    return expMs - 30_000 <= Date.now()
+  }
+  return false
+}
 
 export default function LiffEntryPage() {
   const { t, i18n } = useTranslation(['auth', 'common'])
   const navigate = useNavigate()
   const setAuth = useAuthStore((s) => s.setAuth)
-  const clearSubscription = useSubscriptionStore((s) => s.clear)
   const [error, setError] = useState<string | null>(null)
   const [attemptCount, setAttemptCount] = useState(0)
   const attemptCountRef = useRef(0)
@@ -29,7 +67,6 @@ export default function LiffEntryPage() {
       if (attemptCountRef.current >= MAX_ATTEMPTS) {
         const timeSinceLastAttempt = Date.now() - lastAttemptTimeRef.current
         if (timeSinceLastAttempt < CIRCUIT_BREAKER_DELAY) {
-          setError(t('liff.circuitBreakerError'))
           return
         }
       }
@@ -45,56 +82,32 @@ export default function LiffEntryPage() {
           window.history.replaceState(null, '', cleanUrl)
         }
 
-        // Luu redirect path vao sessionStorage truoc khi goi liff.login()
-        // Chi dung khi phai redirect duoi nhu quen hoac da het session
         const redirectFromStorage = consumeLiffRedirectPath()
-
-        // Sync LINE user's language if the user hasn't explicitly set their locale
-        const savedLocale = localStorage.getItem('gym-locale')
-        if (!savedLocale && typeof liff.getLanguage === 'function') {
-          const liffLang = liff.getLanguage() || ''
-          const detectedLang = liffLang.toLowerCase().startsWith('ja') ? 'ja' : 'vi'
-          if (i18n.language !== detectedLang) {
-            await i18n.changeLanguage(detectedLang)
-          }
-          document.documentElement.lang = detectedLang
-          localStorage.setItem('gym-locale', detectedLang)
-        }
+        await syncLineLanguage(liff, i18n)
 
         const cleanRedirectUri = getCleanLiffRedirectUri()
+        const targetPathToStore = redirectFromStorage || redirectPath
 
         if (!liff.isLoggedIn()) {
           if (attemptCountRef.current >= MAX_ATTEMPTS) {
             setError(t('liff.maxAttemptsError'))
             return
           }
-          // Luu redirect path vao sessionStorage truoc khi di chuyen sang OAuth flow
-          const pathToStore = redirectFromStorage || redirectPath
-          storeLiffRedirectPath(pathToStore)
-          liff.login({ redirectUri: cleanRedirectUri })
+          handleLiffOAuthRedirect(liff, cleanRedirectUri, targetPathToStore)
           attemptCountRef.current += 1
           setAttemptCount(attemptCountRef.current)
           return
         }
 
-        // Only logout & re-login if decoded ID token exists AND is actually expired
-        const decoded = liff.getDecodedIDToken()
-        if (decoded && typeof decoded.exp === 'number') {
-          const expMs = decoded.exp * 1000
-          if (expMs - 30_000 <= Date.now()) {
-            if (attemptCountRef.current >= MAX_ATTEMPTS) {
-              setError(t('liff.sessionExpired'))
-              return
-            }
-            // Luu redirect path vao sessionStorage truoc khi di chuyen sang OAuth flow
-            const pathToStore = redirectFromStorage || redirectPath
-            storeLiffRedirectPath(pathToStore)
-            liff.logout()
-            liff.login({ redirectUri: cleanRedirectUri })
-            attemptCountRef.current += 1
-            setAttemptCount(attemptCountRef.current)
+        if (isTokenExpired(liff.getDecodedIDToken())) {
+          if (attemptCountRef.current >= MAX_ATTEMPTS) {
+            setError(t('liff.sessionExpired'))
             return
           }
+          handleLiffOAuthRedirect(liff, cleanRedirectUri, targetPathToStore, true)
+          attemptCountRef.current += 1
+          setAttemptCount(attemptCountRef.current)
+          return
         }
 
         const idToken = liff.getIDToken()
@@ -104,7 +117,6 @@ export default function LiffEntryPage() {
         if (cancelled) return
 
         setAuth(user, token, 'line')
-        clearSubscription()
 
         // Di chuyen toi redirect path tu sessionStorage (neu co), neu khong thi redirectPath tu URL
         const finalRedirectPath = redirectFromStorage || redirectPath
@@ -115,43 +127,48 @@ export default function LiffEntryPage() {
       }
     }
 
-    run()
+    void run()
     return () => {
       cancelled = true
     }
-  }, [clearSubscription, i18n, navigate, setAuth, t])
+  }, [i18n, navigate, setAuth, t])
+
+  const circuitBreakerError =
+    attemptCount >= MAX_ATTEMPTS ? t('liff.circuitBreakerError') : null
+  const displayError = error ?? circuitBreakerError
 
   return (
     <>
-      <div className="fixed top-4 right-5 z-50">
+      <Box className="fixed top-4 right-5 z-50">
         <LanguageSwitcher />
-      </div>
-      <div className="flex min-h-screen items-center justify-center bg-[#080e0b]">
-        {error ? (
-          <div className="text-center">
-            <p className="text-error mb-4">{error}</p>
-            <div className="space-x-2">
-              <button
+      </Box>
+      <main className="flex min-h-screen items-center justify-center bg-background">
+        {displayError ? (
+          <section className="text-center">
+            <p className="text-error mb-4">{displayError}</p>
+            <Box className="space-x-2">
+              <Button
+                type="button"
+                variant="primary"
                 onClick={() => window.location.reload()}
-                className="btn-primary"
               >
                 {t('liff.retry')}
-              </button>
-              <a href="/login" className="btn-secondary">
+              </Button>
+              <ButtonLink to="/login" variant="secondary">
                 {t('liff.backToLogin')}
-              </a>
-            </div>
-          </div>
+              </ButtonLink>
+            </Box>
+          </section>
         ) : (
-          <div className="text-center">
-            <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto" />
+          <section className="text-center">
+            <Spinner size={40} className="mb-4 text-action-primary mx-auto block" />
             <p className="text-on-surface-variant text-sm">{t('liff.loggingIn')}</p>
             <p className="text-on-surface-variant text-xs mt-2 opacity-70">
               Loading {attemptCount}/{MAX_ATTEMPTS}
             </p>
-          </div>
+          </section>
         )}
-      </div>
+      </main>
     </>
   )
 }

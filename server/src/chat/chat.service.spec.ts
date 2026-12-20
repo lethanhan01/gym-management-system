@@ -29,6 +29,7 @@ describe('ChatService', () => {
     }
     member: {
       findUnique: jest.Mock
+      findFirst: jest.Mock
       findMany: jest.Mock
     }
     subscription: {
@@ -65,6 +66,7 @@ describe('ChatService', () => {
       },
       member: {
         findUnique: jest.fn(),
+        findFirst: jest.fn(),
         findMany: jest.fn(),
       },
       subscription: {
@@ -1094,6 +1096,122 @@ describe('ChatService', () => {
       expect(res.messageId).toBe('888')
       expect(res.messageType).toBe(MessageType.image)
       expect(res.attachmentUrl).toBe('/uploads/chat/img.png')
+    })
+  })
+
+  describe('Flex Messages (createFlexMessageForPrimaryPair & immutability)', () => {
+    const sampleFlex = {
+      type: 'flex' as const,
+      altText: '[RoGym] Xác nhận đặt lịch tập PT',
+      contents: { type: 'bubble' as const },
+    }
+
+    it('nen chan thu hoi tin nhan dang flex voi ma FLEX_MESSAGE_IMMUTABLE', async () => {
+      prisma.chatMessage.findUnique.mockResolvedValue({
+        messageId: BigInt(500),
+        conversationId: BigInt(1),
+        senderUserId: BigInt(200),
+        messageType: MessageType.flex,
+        attachmentFileId: null,
+      })
+
+      await expect(service.deleteMessage(BigInt(500), BigInt(200))).rejects.toThrow(
+        BadRequestException
+      )
+      expect(prisma.chatMessage.delete).not.toHaveBeenCalled()
+    })
+
+    it('nen bo qua ghi Chat (tra ve null) khi trainerStaffId khong khop primaryTrainerId', async () => {
+      prisma.member.findFirst = jest.fn().mockResolvedValue({
+        memberId: BigInt(1),
+        userId: BigInt(100),
+        primaryTrainerId: BigInt(20),
+      })
+
+      const res = await service.createFlexMessageForPrimaryPair({
+        memberId: BigInt(1),
+        trainerStaffId: BigInt(99),
+        senderUserId: BigInt(299),
+        flexMessage: sampleFlex,
+      })
+
+      expect(res).toBeNull()
+      expect(prisma.chatConversation.create).not.toHaveBeenCalled()
+    })
+
+    it('nen bo qua ghi Chat (hoac throw khi throwOnIneligible=true) neu member khong co goi PT active (Q1)', async () => {
+      prisma.member.findFirst = jest.fn().mockResolvedValue({
+        memberId: BigInt(1),
+        userId: BigInt(100),
+        primaryTrainerId: BigInt(20),
+      })
+      prisma.subscription.findFirst.mockResolvedValue({
+        subscriptionId: BigInt(10),
+        status: 'active',
+        package: { includesPt: false },
+      })
+
+      const skipped = await service.createFlexMessageForPrimaryPair({
+        memberId: BigInt(1),
+        trainerStaffId: BigInt(20),
+        senderUserId: BigInt(200),
+        flexMessage: sampleFlex,
+      })
+      expect(skipped).toBeNull()
+
+      await expect(
+        service.createFlexMessageForPrimaryPair({
+          memberId: BigInt(1),
+          trainerStaffId: BigInt(20),
+          senderUserId: BigInt(200),
+          flexMessage: sampleFlex,
+          throwOnIneligible: true,
+        })
+      ).rejects.toThrow(BadRequestException)
+    })
+
+    it('nen ghi ChatMessage dang flex khi dung primaryTrainer va co goi PT active', async () => {
+      prisma.member.findFirst = jest.fn().mockResolvedValue({
+        memberId: BigInt(1),
+        userId: BigInt(100),
+        primaryTrainerId: BigInt(20),
+      })
+      prisma.subscription.findFirst.mockResolvedValue({
+        subscriptionId: BigInt(10),
+        status: 'active',
+        package: { includesPt: true },
+      })
+      prisma.chatConversation.findUnique.mockResolvedValue({
+        conversationId: BigInt(1),
+        memberId: BigInt(1),
+        trainerStaffId: BigInt(20),
+        status: ConversationStatus.active,
+      })
+      const createdAt = new Date('2026-11-28T10:00:00Z')
+      prisma.$transaction.mockResolvedValue([
+        {
+          messageId: BigInt(777),
+          conversationId: BigInt(1),
+          senderUserId: BigInt(200),
+          messageType: MessageType.flex,
+          content: sampleFlex.altText,
+          flexPayload: sampleFlex,
+          createdAt,
+          senderUser: { userId: BigInt(200), fullName: 'Coach B', avatarFileId: null },
+        },
+        {},
+      ])
+
+      const res = await service.createFlexMessageForPrimaryPair({
+        memberId: BigInt(1),
+        trainerStaffId: BigInt(20),
+        senderUserId: BigInt(200),
+        flexMessage: sampleFlex,
+      })
+
+      expect(res).not.toBeNull()
+      expect(res?.messageType).toBe(MessageType.flex)
+      expect(res?.flexPayload).toEqual(sampleFlex)
     })
   })
 })

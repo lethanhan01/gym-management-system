@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export function ProfileInfoRow({
   label,
@@ -22,12 +24,21 @@ export function ProfileInfoRow({
         value === 'Not assigned'))
 
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/5 py-3 text-sm">
-      <span className="shrink-0 min-w-[90px] sm:min-w-[130px] rogym-text-dim">{label}</span>
-      <div className={`min-w-0 flex-1 text-right font-medium break-words ${isMuted ? 'text-white/40 italic' : 'text-white'}`}>
+    <Flex
+      align="center"
+      justify="between"
+      gap={4}
+      className="border-b border-line-divider py-3 text-sm"
+    >
+      <Text as="span" size="sm" className="shrink-0 min-w-24 sm:min-w-32 text-fg-subtle">
+        {label}
+      </Text>
+      <Box
+        className={`min-w-0 flex-1 text-right font-medium break-words ${isMuted ? 'text-fg-disabled italic' : 'text-fg-primary'}`}
+      >
         {value}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   )
 }
 

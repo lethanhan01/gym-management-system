@@ -1,33 +1,29 @@
 import { useEffect, useState } from 'react'
 import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { rbacService, type Permission } from '@/services/rbac.service'
-import {
-  OwnerEmptyState,
-  OwnerErrorState,
-  OwnerPage,
-  OwnerPageHeader,
-  OwnerSkeleton,
-  OwnerSelect,
-  OwnerSearchToolbar,
-} from '@/components/OwnerUI'
+import { Badge, type BadgeTone } from '@/components/ui/data-display'
+import { SearchToolbar, Select } from '@/components/ui/forms'
+import { Box, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
+import { rbacService } from '@/services/rbac.service'
+import type { Permission } from '@/types/rbac'
 
-const ACTION_COLOR: Record<string, string> = {
-  read: '#3b82f6',
-  create: '#22c55e',
-  update: '#f59e0b',
-  delete: '#ef4444',
-  manage: '#8b5cf6',
-  view: '#3b82f6',
-  handle: '#f97316',
-  checkin: '#06bbfb',
-  report: '#ec4899',
-  resolve: '#06c384',
+const ACTION_TONE: Record<string, BadgeTone> = {
+  read: 'info',
+  create: 'success',
+  update: 'warning',
+  delete: 'danger',
+  manage: 'accent',
+  view: 'info',
+  handle: 'warning',
+  checkin: 'success',
+  report: 'accent',
+  resolve: 'success',
 }
 
-function getActionColor(code: string): string {
+function getActionTone(code: string): BadgeTone {
   const parts = code.split('.')
-  return ACTION_COLOR[parts[1]] ?? '#6b7280'
+  return ACTION_TONE[parts[1]] ?? 'neutral'
 }
 
 export default function PermissionsPage() {
@@ -45,6 +41,9 @@ export default function PermissionsPage() {
     { value: 'equipment', label: t('rbac.permissions.resources.equipment') },
     { value: 'maintenance', label: t('rbac.permissions.resources.maintenance') },
     { value: 'session', label: t('rbac.permissions.resources.session') },
+    { value: 'exercise', label: t('rbac.permissions.resources.exercise') },
+    { value: 'workout_plan', label: t('rbac.permissions.resources.workout_plan') },
+    { value: 'workout_log', label: t('rbac.permissions.resources.workout_log') },
     { value: 'attendance', label: t('rbac.permissions.resources.attendance') },
     { value: 'progress', label: t('rbac.permissions.resources.progress') },
     { value: 'feedback', label: t('rbac.permissions.resources.feedback') },
@@ -103,89 +102,81 @@ export default function PermissionsPage() {
   }, {})
 
   return (
-    <OwnerPage>
-      <OwnerPageHeader
+    <Page>
+      <PageHeader
         eyebrow={t('rbac.permissions.eyebrow')}
         title={t('rbac.permissions.catalogTitle')}
         description={t('rbac.permissions.totalCount', { count: permissions.length })}
       />
 
       {/* Filters */}
-      <OwnerSearchToolbar
+      <SearchToolbar
         value={search}
         onChange={setSearch}
         placeholder={t('rbac.permissions.searchPlaceholder')}
         filters={
-          <OwnerSelect
+          <Select
+            id="permissions-resource-filter"
+            ariaLabel={t('rbac.permissions.resources.all')}
             value={resource}
             onValueChange={setResource}
             className="w-full sm:w-[160px]"
-          >
-            {RESOURCES.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
-              </option>
-            ))}
-          </OwnerSelect>
+            options={RESOURCES}
+          />
         }
       />
 
       {loading ? (
-        <OwnerSkeleton rows={8} />
+        <PageSkeleton rows={8} />
       ) : error ? (
-        <OwnerErrorState message={error} onRetry={() => window.location.reload()} />
+        <PageErrorState message={error} onRetry={() => window.location.reload()} />
       ) : (
-        <div className="space-y-4 md:space-y-8">
+        <Box className="space-y-4 md:space-y-8">
           {Object.entries(grouped).map(([res, perms]) => (
-            <div key={res}>
-              <div className="mb-3 flex items-center gap-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider rogym-text-accent">
-                  {RESOURCES.find((r) => r.value === res)?.label ?? res}
+            <section key={res}>
+              <header className="mb-3 flex items-center gap-3">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-action-accent">
+                  {RESOURCES.find((r) => r.value === res.toLowerCase())?.label ?? res}
                 </h2>
-                <div className="h-px flex-1 border-t border-white/5" />
-                <span className="text-xs rogym-text-dim">{t('rbac.permissions.sectionCount', { count: perms.length })}</span>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <hr aria-hidden="true" className="h-px flex-1 border-0 border-t border-line-subtle" />
+                <Text className="text-xs text-fg-dim">
+                  {t('rbac.permissions.sectionCount', { count: perms.length })}
+                </Text>
+              </header>
+              <Grid cols={1} smCols={2} lgCols={3} gap={2}>
                 {perms.map((p) => (
-                  <div
+                  <article
                     key={p.permissionId}
-                    className="rounded-xl border border-white/5 bg-white/[0.025] p-4"
+                    className="rounded-xl border border-line-subtle bg-surface-sunken p-4"
                   >
-                    <div className="mb-2 flex items-start justify-between gap-2">
-                      <code className="text-xs font-mono rogym-text-accent">{p.code}</code>
-                      <span
-                        className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                        style={{
-                          background: `${getActionColor(p.code)}22`,
-                          color: getActionColor(p.code),
-                          border: `1px solid ${getActionColor(p.code)}44`,
-                        }}
-                      >
+                    <header className="mb-2 flex items-start justify-between gap-2">
+                      <code className="text-xs font-mono text-action-accent">{p.code}</code>
+                      <Badge size="xs" tone={getActionTone(p.code)} className="uppercase">
                         {getAction(p.code)}
-                      </span>
-                    </div>
-                    <p className="text-sm font-medium text-white">{p.name}</p>
+                      </Badge>
+                    </header>
+                    <p className="text-sm font-medium text-fg-primary">{p.name}</p>
                     {p.description && (
-                      <p className="mt-1 text-xs rogym-text-dim">{p.description}</p>
+                      <p className="mt-1 text-xs text-fg-dim">{p.description}</p>
                     )}
-                  </div>
+                  </article>
                 ))}
-              </div>
-            </div>
+              </Grid>
+            </section>
           ))}
           {Object.keys(grouped).length === 0 && (
-            <OwnerEmptyState
+            <PageEmptyState
               title={t('rbac.permissions.notFound')}
               description={t('rbac.permissions.notFoundDesc')}
             />
           )}
-        </div>
+        </Box>
       )}
 
-      <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.025] p-4 text-xs rogym-text-dim">
+      <aside className="flex items-center gap-2 rounded-xl border border-line-subtle bg-surface-sunken p-4 text-xs text-fg-dim">
         <Lock size={14} />
         {t('rbac.permissions.readonlyNote')}
-      </div>
-    </OwnerPage>
+      </aside>
+    </Page>
   )
 }

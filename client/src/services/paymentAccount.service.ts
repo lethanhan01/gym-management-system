@@ -1,29 +1,17 @@
 import api from './api'
-import { type PaymentMethod } from './payment.service'
-
-export interface PaymentAccount {
-  accountId: number
-  memberId: string
-  type: PaymentMethod
-  provider: string | null
-  accountRef: string | null
-  label: string | null
-  isDefault: boolean
-  createdAt: string
-}
-
-export interface CreatePaymentAccountPayload {
-  type: PaymentMethod
-  provider?: string
-  accountRef?: string
-  label?: string
-  isDefault?: boolean
-}
+import type { PaymentAccount, CreatePaymentAccountPayload } from '@/types/payment-account'
 
 const paymentAccountService = {
-  list: async (memberId: string | number): Promise<PaymentAccount[]> => {
+  list: async ({
+    memberId,
+    signal,
+  }: {
+    memberId: string | number
+    signal?: AbortSignal
+  }): Promise<PaymentAccount[]> => {
     const res = await api.get<{ accounts: PaymentAccount[] }>(
       `/members/${memberId}/payment-accounts`,
+      { signal },
     )
     return res.data.accounts
   },

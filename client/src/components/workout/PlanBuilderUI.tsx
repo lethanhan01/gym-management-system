@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/cn'
+import { FormField, Input, NumberInput } from '@/components/ui/forms'
+import { Box } from '@/components/ui/layout'
 
 export type ExerciseTargetValues = {
   sets: number
@@ -31,17 +33,14 @@ export function NumberField({
   className?: string
 }>) {
   return (
-    <label className={cn('block space-y-2', className)}>
-      <span className="rogym-field-label">{label}</span>
-      <input
-        className="rogym-input"
-        type="number"
+    <FormField label={label} className={className} fullWidth>
+      <NumberInput
         min={min}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={onChange}
         required
       />
-    </label>
+    </FormField>
   )
 }
 
@@ -79,8 +78,8 @@ export function ExerciseTargetFields({
   )
 
   return (
-    <div className={cn(restOutsideGrid && 'space-y-3')}>
-      <div className={gridClassName}>
+    <Box className={cn(restOutsideGrid && 'space-y-3')}>
+      <Box className={gridClassName}>
         <NumberField
           label={t('workout.planBuilder.fieldSets')}
           min={1}
@@ -106,10 +105,9 @@ export function ExerciseTargetFields({
             className={fieldClassName}
           />
         )}
-        <label className={cn('block space-y-2', fieldClassName)}>
-          <span className="rogym-field-label">{t('workout.planBuilder.fieldWeight')}</span>
-          <input
-            className="rogym-input"
+        <FormField label={t('workout.planBuilder.fieldWeight')} className={fieldClassName} fullWidth>
+          <Input
+            aria-label={t('workout.planBuilder.fieldWeight')}
             type="number"
             min={0}
             step={0.25}
@@ -117,10 +115,10 @@ export function ExerciseTargetFields({
             onChange={(event) => onChange.weight(event.target.value)}
             placeholder={weightPlaceholder}
           />
-        </label>
+        </FormField>
         {!restOutsideGrid && restField}
-      </div>
+      </Box>
       {restOutsideGrid && restField}
-    </div>
+    </Box>
   )
 }

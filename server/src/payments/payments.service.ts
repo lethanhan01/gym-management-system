@@ -5,12 +5,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common'
-import { PaymentStatus, Prisma, SubscriptionStatus } from '@prisma/client'
+import { PaymentDiscountType, PaymentStatus, Prisma, SubscriptionStatus } from '@prisma/client'
 import { AuthenticatedUser } from '../auth/types/jwt-payload.interface'
 import { AuditService } from '../common/audit/audit.service'
 import { PrismaService } from '../prisma/prisma.service'
 import { NotificationsService } from '../notifications/notifications.service'
 import { LineMessagingService } from '../line-messaging/line-messaging.service'
+import { PromotionsPricingService } from '../promotions/promotions-pricing.service'
+import { ReferralRewardService } from '../promotions/referral-reward.service'
 import { CreatePaymentDto } from './dto/create-payment.dto'
 import { ListPaymentsDto } from './dto/list-payments.dto'
 import { CreatePaymentAccountDto } from './dto/create-payment-account.dto'
@@ -24,13 +26,28 @@ function isOwnerOrStaff(user: Pick<AuthenticatedUser, 'roles'>): boolean {
   return user.roles.some((r) => r === 'owner' || r === 'staff')
 }
 
+function decimalToNumber(value: unknown): number {
+  if (typeof value === 'number') return value
+  if (value && typeof value === 'object') {
+    if ('toNumber' in value && typeof (value as { toNumber: unknown }).toNumber === 'function') {
+      return (value as { toNumber: () => number }).toNumber()
+    }
+    if ('toFixed' in value && typeof (value as { toFixed: unknown }).toFixed === 'function') {
+      return Number((value as { toFixed: (n: number) => string }).toFixed(2))
+    }
+  }
+  return Number(value)
+}
+
 @Injectable()
 export class PaymentsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
-    private readonly lineMessaging: LineMessagingService
+    private readonly lineMessaging: LineMessagingService,
+    private readonly promotionsPricing: PromotionsPricingService,
+    private readonly referralReward: ReferralRewardService
   ) {}
 
   async createPayment(dto: CreatePaymentDto, caller: AuthenticatedUser) {
@@ -82,12 +99,40 @@ export class PaymentsService {
     const shouldActivate =
       paymentStatus === PaymentStatus.success && sub.startDate <= today && !activeOther
 
+    const packagePrice = decimalToNumber(sub.package?.price ?? dto.amount ?? 0)
+
     const result = await this.prisma.$transaction(async (tx) => {
+      const discount =
+        paymentStatus === PaymentStatus.success
+          ? await this.promotionsPricing.resolveAndLockDiscount(tx, {
+              packageId: sub.packageId,
+              packagePrice,
+              context: 'buy',
+              memberId: sub.memberId,
+              promoCode: dto.promoCode,
+            })
+          : {
+              originalAmount: Math.round(packagePrice),
+              discountAmount: 0,
+              finalAmount: Math.round(packagePrice),
+              appliedDiscountType: PaymentDiscountType.none,
+              promotionId: null,
+              promotionName: null,
+              appliedPromoCode: null,
+              referralId: null,
+            }
+
       const payment = await tx.payment.create({
         data: {
           memberId: sub.memberId,
           subscriptionId: sub.subscriptionId,
-          amount: new Prisma.Decimal(dto.amount),
+          originalAmount: new Prisma.Decimal(discount.originalAmount),
+          discountAmount: new Prisma.Decimal(discount.discountAmount),
+          amount: new Prisma.Decimal(discount.finalAmount),
+          appliedDiscountType: discount.appliedDiscountType,
+          appliedPromoCode: discount.appliedPromoCode,
+          promotionId: discount.promotionId,
+          referralId: discount.referralId,
           method: dto.method,
           status: paymentStatus,
           transactionReference: dto.transactionReference?.trim() || null,
@@ -103,8 +148,21 @@ export class PaymentsService {
           })
         : sub
 
-      return { payment, subscription }
+      const rewardIssued =
+        paymentStatus === PaymentStatus.success
+          ? await this.referralReward.completeReferralAndIssueReward(tx, {
+              referredMemberId: sub.memberId,
+              referredFullName: sub.member.user.fullName,
+              paymentId: payment.paymentId,
+            })
+          : null
+
+      return { payment, subscription, discount, rewardIssued }
     })
+
+    if (result.rewardIssued) {
+      await this.referralReward.notifyReferralReward(result.rewardIssued)
+    }
 
     this.audit.log({
       actorUserId: caller.userId,
@@ -113,7 +171,11 @@ export class PaymentsService {
       resourceId: result.payment.paymentId.toString(),
       afterData: {
         subscriptionId: dto.subscriptionId,
-        amount: dto.amount,
+        originalAmount: result.discount.originalAmount,
+        discountAmount: result.discount.discountAmount,
+        amount: result.discount.finalAmount,
+        appliedDiscountType: result.discount.appliedDiscountType,
+        appliedPromoCode: result.discount.appliedPromoCode,
         method: dto.method,
         status: paymentStatus,
         activated: shouldActivate,
@@ -146,7 +208,12 @@ export class PaymentsService {
         paymentId: result.payment.paymentId.toString(),
         subscriptionId: sub.subscriptionId.toString(),
         memberId: sub.memberId.toString(),
+        originalAmount: result.discount.originalAmount.toFixed(2),
+        discountAmount: result.discount.discountAmount.toFixed(2),
         amount: result.payment.amount.toFixed(2),
+        appliedDiscountType: result.discount.appliedDiscountType,
+        appliedPromoCode: result.discount.appliedPromoCode,
+        promotionName: result.discount.promotionName,
         method: result.payment.method,
         status: result.payment.status,
         transactionReference: result.payment.transactionReference,
@@ -204,6 +271,9 @@ export class PaymentsService {
             trainer: { include: { user: true } },
           },
         },
+        promotion: {
+          select: { promotionId: true, name: true, code: true },
+        },
       },
       skip: (page - 1) * pageSize,
       take: pageSize,
@@ -221,7 +291,12 @@ export class PaymentsService {
           memberId: p.memberId.toString(),
           subscriptionId: p.subscriptionId.toString(),
           packageName,
+          originalAmount: (p.originalAmount ?? p.amount).toFixed(2),
+          discountAmount: p.discountAmount ? p.discountAmount.toFixed(2) : '0.00',
           amount: p.amount.toFixed(2),
+          appliedDiscountType: p.appliedDiscountType ?? PaymentDiscountType.none,
+          appliedPromoCode: p.appliedPromoCode ?? null,
+          promotionName: p.promotion?.name ?? null,
           method: p.method,
           status: p.status,
           transactionReference: p.transactionReference,

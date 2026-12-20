@@ -1,5 +1,5 @@
 import { Banknote } from 'lucide-react'
-import type { PaymentMethod } from '@/services/payment.service'
+import type { PaymentMethod } from '@/types/payment'
 import { METHOD_ICON } from './payment-method-data'
 
 export function PaymentMethodIcon({

@@ -1,36 +1,9 @@
 import api from './api'
-import { parseSubscriptionListResponse } from '@/lib/subscriptionResponse'
+import { parseSubscriptionListResponse } from '@/utils/subscriptionResponse'
 
-export { InvalidSubscriptionResponseError } from '@/lib/subscriptionResponse'
+export { InvalidSubscriptionResponseError } from '@/utils/subscriptionResponse'
 
-export interface SubscriptionRequestOptions {
-  timeout?: number
-  accessToken?: string
-  suppressAuthRedirect?: boolean
-}
-
-export interface Subscription {
-  subscriptionId: string
-  memberId: string
-  packageId: string
-  packageName: string | null
-  package: {
-    packageId: string
-    packageCode: string | null
-    name: string
-    durationDays: number
-    price: string
-    status: 'active' | 'inactive' | null
-  } | null
-  trainerId: string | null
-  trainerName: string | null
-  startDate: string
-  endDate: string
-  status: 'pending' | 'active' | 'expired' | 'cancelled'
-  daysLeft: number | null
-  cancelledAt: string | null
-  createdAt: string
-}
+import type { SubscriptionRequestOptions, Subscription } from '@/types/subscription'
 
 const subscriptionService = {
   getByMember: async (
@@ -45,6 +18,7 @@ const subscriptionService = {
       ...(options.accessToken
         ? { headers: { Authorization: `Bearer ${options.accessToken}` } }
         : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
     }
 
     const res = await api.get<{ success: boolean; data: Subscription[] }>(
@@ -79,7 +53,7 @@ const subscriptionService = {
 
   renew: async (
     subscriptionId: string,
-    payment: { method: string; transactionReference?: string }
+    payment: { method: string; transactionReference?: string; promoCode?: string }
   ): Promise<Subscription> => {
     const res = await api.post<{ success: boolean; data: Subscription }>(
       `/subscriptions/${subscriptionId}/renew`,
@@ -88,9 +62,16 @@ const subscriptionService = {
     return res.data.data
   },
 
-  get: async (subscriptionId: string): Promise<Subscription> => {
+  get: async ({
+    subscriptionId,
+    signal,
+  }: {
+    subscriptionId: string
+    signal?: AbortSignal
+  }): Promise<Subscription> => {
     const res = await api.get<{ success: boolean; data: Subscription }>(
-      `/subscriptions/${subscriptionId}`
+      `/subscriptions/${subscriptionId}`,
+      { signal }
     )
     return res.data.data
   },

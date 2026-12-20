@@ -7,6 +7,8 @@
     "members": "Danh sách hội viên",
     "registerMember": "Đăng ký hội viên",
     "renewal": "Gói tập & Gia hạn",
+    "promotions": "Khuyến mãi",
+    "news": "Tin tức",
     "checkIn": "Check-in hội viên",
     "facility": "Phòng tập",
     "equipment": "Thiết bị",
@@ -66,7 +68,13 @@
     "save": "Lưu",
     "cancel": "Hủy",
     "logout": "Đăng xuất",
-    "saveSuccess": "Cập nhật thành công"
+    "saveSuccess": "Cập nhật thành công",
+    "positions": {
+      "staff": "Nhân viên",
+      "trainer": "Huấn luyện viên",
+      "pt": "Personal Trainer",
+      "owner": "Quản lý"
+    }
   },
   "schedule": {
     "title": "Lịch làm việc",
@@ -93,7 +101,9 @@
     "noLogsThisMonth": "Chưa có lần chấm công nào trong tháng",
     "durationMinutes": "{{minutes}} phút",
     "durationHours": "{{hours}} giờ",
-    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút"
+    "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau"
   },
   "checkIn": {
     "title": "Check-in hội viên",
@@ -203,7 +213,15 @@
     "descriptionPlaceholder": "Mô tả ngắn về phòng tập...",
     "saveFailed": "Không thể lưu phòng tập.",
     "updateSuccess": "Cập nhật phòng tập thành công",
-    "createSuccess": "Thêm phòng tập thành công"
+    "createSuccess": "Thêm phòng tập thành công",
+    "roomTypes": {
+      "cardio": "Cardio",
+      "weights": "Tạ & Thể hình",
+      "multipurpose": "Đa năng",
+      "group_class": "Lớp nhóm",
+      "rehabilitation": "Phục hồi chức năng",
+      "vip_pt": "VIP PT"
+    }
   },
   "feedback": {
     "title": "Phản hồi hội viên",
@@ -243,10 +261,27 @@
     "actionReject": "Từ chối",
     "actionResolved": "Đánh dấu đã giải quyết",
     "typeAll": "Mọi loại",
+    "severityUrgent": "Khẩn cấp",
     "severityHigh": "Cao",
     "severityMedium": "Trung bình",
     "severityLow": "Thấp",
-    "updateSuccess": "Cập nhật thành công"
+    "updateSuccess": "Cập nhật thành công",
+    "ratingAll": "Tất cả mức sao",
+    "ratingOption": "{{stars}} {{count}} sao",
+    "ratingOutOfFive": "{{rating}}/5 sao",
+    "filterByRating": "Lọc theo mức sao",
+    "actionSendResponse": "Gửi phản hồi / Lời cảm ơn",
+    "anonymous": "Ẩn danh",
+    "anonymousToTrainer": "Ẩn danh với HLV",
+    "memberFallback": "Hội viên",
+    "trainerPrefix": "HLV: {{name}}",
+    "imageCount": "{{count}} ảnh",
+    "senderLabel": "Người gửi:",
+    "relatedTrainerLabel": "HLV liên quan:",
+    "roomLabel": "Phòng tập:",
+    "equipmentLabel": "Thiết bị:",
+    "evidenceImages": "Hình ảnh minh chứng ({{count}})",
+    "previewImageTitle": "Xem ảnh đính kèm"
   },
   "members": {
     "list": {
@@ -318,6 +353,7 @@
       "step2Label": "Chọn gói tập",
       "step3Label": "Thanh toán",
       "fullName": "Họ và tên *",
+      "fullNamePlaceholder": "Nguyễn Văn A",
       "email": "Email *",
       "phone": "Số điện thoại",
       "dateOfBirth": "Ngày sinh *",
@@ -329,6 +365,8 @@
       "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
       "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
       "passwordMismatch": "Xác nhận mật khẩu không khớp.",
+      "invalidPhone": "Số điện thoại không hợp lệ.",
+      "invalidAge": "Ngày sinh phải tương ứng tuổi từ 14 đến 120.",
       "next": "Tiếp theo",
       "back": "Quay lại",
       "duration": "Thời hạn",
@@ -405,7 +443,7 @@
     "renewFee": "Phí gia hạn",
     "renewExtend": "Gia hạn thêm",
     "renewExtendDays": "{{days}} ngày",
-    "packageInactiveWarning": "Gói {{name}} đã ngừng bán — không thể gia hạn. Hội viên vẫn sử dụng đến hết hạn. Nếu muốn, hãy đăng ký gói mới.",
+    "packageInactiveWarning": "Gói <strong>{{name}}</strong> đã ngừng bán — không thể gia hạn. Hội viên vẫn sử dụng đến hết hạn. Nếu muốn, hãy đăng ký gói mới.",
     "proceedRenew": "Tiến hành gia hạn",
     "subscribeNewPackage": "Đăng ký gói mới",
     "back": "Quay lại",

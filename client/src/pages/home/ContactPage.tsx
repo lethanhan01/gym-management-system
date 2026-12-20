@@ -2,15 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Send, MapPin, Phone, Mail, Clock } from 'lucide-react'
 import HomeNavbar from '@/components/home/HomeNavbar'
-import {
-  Card,
-  FormField,
-  Input,
-  Textarea,
-  Button,
-  ButtonLink,
-  Badge,
-} from '@/components/ui'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Badge, Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Box, Container, Flex, Grid } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
 
 export default function ContactPage() {
   const { t } = useTranslation('home')
@@ -33,25 +29,25 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="rogym-page">
+    <Box className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
       <HomeNavbar />
-      <div className="max-w-[1280px] mx-auto px-10 py-28">
-        <div className="mb-10">
-          <h1 className="uppercase rogym-sx-37943c0d text-3xl md:text-4xl font-bold">
+      <Container as="main" padding="none" className="max-w-7xl px-10 py-28">
+        <header className="mb-10">
+          <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('contact.pageTitle')}
           </h1>
-          <p className="mt-4 max-w-2xl text-white/70">
+          <p className="mt-4 max-w-2xl text-fg-secondary">
             {t('contact.pageSubtitle')}
           </p>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Grid cols={1} mdCols={2} gap={6}>
           <Card
-            variant="glass"
+            variant="compact"
             padding="lg"
-            className="rounded-[40px] border border-white/10 bg-white/5"
+            className="rounded-4xl border border-line-subtle bg-surface-card shadow-sm"
           >
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <Form onSubmit={handleSubmit} noValidate className="space-y-5">
               <FormField label={t('contact.name')} htmlFor="contact-name" required>
                 <Input
                   id="contact-name"
@@ -96,89 +92,93 @@ export default function ContactPage() {
               </Button>
 
               {submitted && (
-                <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-[var(--rogym-teal)]/15 border border-[var(--rogym-teal)]/30 text-[var(--rogym-teal)] text-sm font-medium animate-in fade-in duration-200">
+                <Flex
+                  align="center"
+                  gap={2}
+                  role="status"
+                  className="p-3.5 rounded-2xl bg-action-accent-soft border border-line-accent-subtle text-action-accent text-sm font-medium animate-in fade-in duration-200"
+                >
                   <CheckCircle2 size={18} className="shrink-0" />
-                  <span>
+                  <Text>
                     {t('contact.successMsg', {
                       defaultValue: 'Cảm ơn bạn! Yêu cầu liên hệ đã được gửi thành công.',
                     })}
-                  </span>
-                </div>
+                  </Text>
+                </Flex>
               )}
 
-              <div className="text-xs text-white/50">
+              <p className="text-xs text-fg-muted">
                 {t('contact.demoNote')}
-              </div>
-            </form>
+              </p>
+            </Form>
           </Card>
 
           <Card
-            variant="glass"
+            variant="compact"
             padding="lg"
-            className="rounded-[40px] border border-white/10 bg-white/5 flex flex-col justify-between"
+            className="rounded-4xl border border-line-subtle bg-surface-card shadow-sm flex flex-col justify-between"
           >
-            <div>
+            <Box>
               <Badge tone="accent" size="sm" className="mb-4 tracking-widest uppercase font-bold">
                 {t('contact.sectionTitle')}
               </Badge>
 
-              <div className="space-y-5 text-white/70">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+              <address className="not-italic space-y-5 text-fg-secondary">
+                <Flex align="start" className="gap-3.5">
+                  <Flex align="center" justify="center" aria-hidden="true" className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle shrink-0 mt-0.5 text-action-accent">
                     <MapPin size={17} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{t('contact.address')}</div>
-                    <div className="text-sm mt-0.5">{t('contact.addressValue')}</div>
-                  </div>
-                </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{t('contact.address')}</p>
+                    <p className="text-sm mt-0.5">{t('contact.addressValue')}</p>
+                  </Box>
+                </Flex>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                <Flex align="start" className="gap-3.5">
+                  <Flex align="center" justify="center" aria-hidden="true" className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle shrink-0 mt-0.5 text-action-accent">
                     <Phone size={17} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{t('contact.hotline')}</div>
-                    <div className="text-sm mt-0.5">(+84) 865 797 312</div>
-                  </div>
-                </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{t('contact.hotline')}</p>
+                    <p className="text-sm mt-0.5">(+84) 865 797 312</p>
+                  </Box>
+                </Flex>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                <Flex align="start" className="gap-3.5">
+                  <Flex align="center" justify="center" aria-hidden="true" className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle shrink-0 mt-0.5 text-action-accent">
                     <Mail size={17} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{t('contact.email')}</div>
-                    <div className="text-sm mt-0.5">An.LT235631@sis.hust.edu.vn</div>
-                  </div>
-                </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{t('contact.email')}</p>
+                    <p className="text-sm mt-0.5">An.LT235631@sis.hust.edu.vn</p>
+                  </Box>
+                </Flex>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-[var(--rogym-teal)]">
+                <Flex align="start" className="gap-3.5">
+                  <Flex align="center" justify="center" aria-hidden="true" className="w-9 h-9 rounded-xl bg-surface-card-inset border border-line-subtle shrink-0 mt-0.5 text-action-accent">
                     <Clock size={17} />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{t('contact.hours')}</div>
-                    <div className="text-sm mt-0.5">{t('contact.hoursValue')}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  </Flex>
+                  <Box>
+                    <p className="font-semibold text-fg-primary">{t('contact.hours')}</p>
+                    <p className="text-sm mt-0.5">{t('contact.hoursValue')}</p>
+                  </Box>
+                </Flex>
+              </address>
+            </Box>
 
-            <div className="mt-8">
+            <Box className="mt-8">
               <ButtonLink
                 to="/member/register"
-                variant="outline-white"
+                variant="outline"
                 size="wide"
                 fullWidth
               >
                 {t('contact.registerBtn')}
               </ButtonLink>
-            </div>
+            </Box>
           </Card>
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Container>
+    </Box>
   )
 }
-

@@ -87,6 +87,9 @@ const mockNotifications = {
   safeNotifyUser: jest.fn(),
   safeNotifyGroups: jest.fn(),
 }
+const mockPromotionsPricing = {
+  resolveAndLockDiscount: jest.fn(),
+}
 
 describe('SubscriptionsService', () => {
   let service: SubscriptionsService
@@ -95,9 +98,20 @@ describe('SubscriptionsService', () => {
     service = new SubscriptionsService(
       mockPrisma as any,
       mockAudit as any,
-      mockNotifications as any
+      mockNotifications as any,
+      mockPromotionsPricing as any
     )
     jest.clearAllMocks()
+    mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
+      originalAmount: 500000,
+      discountAmount: 0,
+      finalAmount: 500000,
+      appliedDiscountType: 'none',
+      promotionId: null,
+      promotionName: null,
+      appliedPromoCode: null,
+      referralId: null,
+    })
     mockPrisma.$transaction.mockImplementation(async (fn: (tx: any) => Promise<any>) =>
       fn(mockPrisma)
     )
@@ -351,6 +365,56 @@ describe('SubscriptionsService', () => {
           metadata: { packageName: 'Basic Plan' },
         })
       )
+    })
+
+    it('applies promoCode 100% with renew context and records 0đ payment snapshot', async () => {
+      const sub = makeSub({ endDate: new Date('2024-01-31') })
+      mockPrisma.subscription.findFirst.mockResolvedValue(sub)
+      mockPrisma.subscription.update.mockResolvedValue(makeSub({ endDate: new Date('2024-03-01') }))
+      mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
+        originalAmount: 500000,
+        discountAmount: 500000,
+        finalAmount: 0,
+        appliedDiscountType: 'promo_code',
+        promotionId: 301n,
+        promotionName: 'Thưởng giới thiệu',
+        appliedPromoCode: 'K9M2P4',
+        referralId: null,
+      })
+
+      const caller = makeCaller({ roles: ['member'], memberId: 10n })
+      const result = await service.renewSubscription(
+        1n,
+        { method: PaymentMethod.cash, promoCode: 'K9M2P4' },
+        caller
+      )
+
+      expect(mockPromotionsPricing.resolveAndLockDiscount).toHaveBeenCalledWith(
+        mockPrisma,
+        expect.objectContaining({
+          packageId: 1n,
+          packagePrice: 500000,
+          context: 'renew',
+          memberId: 10n,
+          promoCode: 'K9M2P4',
+        })
+      )
+      expect(mockPrisma.payment.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            appliedDiscountType: 'promo_code',
+            appliedPromoCode: 'K9M2P4',
+            promotionId: 301n,
+          }),
+        })
+      )
+      expect(result.data.payment).toEqual({
+        originalAmount: 500000,
+        discountAmount: 500000,
+        finalAmount: 0,
+        appliedDiscountType: 'promo_code',
+        appliedPromoCode: 'K9M2P4',
+      })
     })
   })
 

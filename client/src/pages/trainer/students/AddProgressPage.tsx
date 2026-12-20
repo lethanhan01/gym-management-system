@@ -1,19 +1,15 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, SubmitButton } from '@/components/ui/actions'
+import { DatePickerInput, Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Box, Flex, Grid, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { ArrowLeft, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { DatePickerInput } from '@/components/ui'
+
 import { getApiError } from '@/lib/api-error'
-import { todayInput } from '@/lib/date'
-import { memberService, type TrainerStudentDetail } from '@/services/member.service'
-import {
-  SubmitButton,
-  TrainerErrorState,
-  TrainerPage,
-  TrainerPageHeader,
-  TrainerSkeleton,
-} from '@/components/TrainerUI'
+import { todayInput } from '@/utils/date'
+import { memberService } from '@/services/member.service'
+import type { TrainerStudentDetail } from '@/types/member'
 import { toast } from '@/lib/toast'
 
 export default function AddProgressPage() {
@@ -32,7 +28,7 @@ export default function AddProgressPage() {
 
   useEffect(() => {
     memberService
-      .getById(id)
+      .getById({ memberId: id })
       .then(setStudent)
       .catch((err) => setError(getApiError(err, t('students.addProgress.error.loadFailed'))))
       .finally(() => setLoading(false))
@@ -82,8 +78,8 @@ export default function AddProgressPage() {
   }
 
   return (
-    <TrainerPage className="max-w-3xl">
-      <TrainerPageHeader
+    <Page className="max-w-3xl">
+      <PageHeader
         eyebrow={t('students.addProgress.eyebrow')}
         title={
           student
@@ -100,24 +96,22 @@ export default function AddProgressPage() {
         }
       />
       {loading ? (
-        <TrainerSkeleton rows={3} />
+        <PageSkeleton rows={3} />
       ) : error && !student ? (
-        <TrainerErrorState message={error} />
+        <PageErrorState message={error} />
       ) : (
-        <form className="rogym-card rogym-card--compact space-y-5 p-6" onSubmit={handleSubmit}>
-          <div className="grid gap-5 md:grid-cols-2">
-            <label className="space-y-2">
-              <span className="rogym-field-label">{t('students.addProgress.fieldDate')}</span>
+        <Form className="rounded-2xl border border-border-default bg-surface-card space-y-5 p-6" noValidate onSubmit={handleSubmit}>
+          <Grid mdCols={2} gap={5}>
+            <FormField label={t('students.addProgress.fieldDate')} fullWidth>
               <DatePickerInput
                 value={recordedAt}
                 onChange={(value) => setRecordedAt(value)}
                 max={todayInput()}
               />
-            </label>
-            <label className="space-y-2">
-              <span className="rogym-field-label">{t('students.addProgress.fieldWeight')}</span>
-              <input
-                className="rogym-input"
+            </FormField>
+            <FormField label={t('students.addProgress.fieldWeight')} htmlFor="progress-weight" fullWidth required>
+              <Input
+                id="progress-weight"
                 type="number"
                 min="0.1"
                 max="500"
@@ -126,11 +120,10 @@ export default function AddProgressPage() {
                 onChange={(event) => setWeight(event.target.value)}
                 required
               />
-            </label>
-            <label className="space-y-2">
-              <span className="rogym-field-label">{t('students.addProgress.fieldHeight')}</span>
-              <input
-                className="rogym-input"
+            </FormField>
+            <FormField label={t('students.addProgress.fieldHeight')} htmlFor="progress-height" fullWidth>
+              <Input
+                id="progress-height"
                 type="number"
                 min="80"
                 max="250"
@@ -138,39 +131,38 @@ export default function AddProgressPage() {
                 value={height}
                 onChange={(event) => setHeight(event.target.value)}
               />
-            </label>
-            <div className="rounded-xl border border-[var(--rogym-border-teal-dim)] bg-[rgba(66,224,158,0.06)] p-4">
-              <div className="flex items-center gap-2 text-sm rogym-text-secondary">
-                <Calculator size={16} className="rogym-text-accent" /> {t('students.addProgress.bmiLabel')}
-              </div>
-              <div className="mt-2 text-2xl font-bold text-white">
+            </FormField>
+            <Box as="aside" className="rounded-xl border border-line-accent-subtle bg-action-accent-soft p-4">
+              <Flex align="center" gap={2} className="text-sm text-fg-secondary">
+                <Calculator size={16} className="text-action-accent" /> {t('students.addProgress.bmiLabel')}
+              </Flex>
+              <p className="mt-2 text-2xl font-bold text-fg-primary">
                 {bmi ? bmi.toFixed(2) : '--'}
-              </div>
-              <div className="mt-1 text-xs rogym-text-dim">
+              </p>
+              <p className="mt-1 text-xs text-fg-dim">
                 {t('students.addProgress.bmiNote')}
-              </div>
-            </div>
-          </div>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('students.addProgress.fieldGoal')}</span>
-            <input
-              className="rogym-input"
+              </p>
+            </Box>
+          </Grid>
+          <FormField label={t('students.addProgress.fieldGoal')} htmlFor="progress-goal" fullWidth>
+            <Input
+              id="progress-goal"
               value={goal}
               maxLength={255}
               onChange={(event) => setGoal(event.target.value)}
               placeholder={t('students.addProgress.goalPlaceholder')}
             />
-          </label>
-          <label className="block space-y-2">
-            <span className="rogym-field-label">{t('students.addProgress.fieldNotes')}</span>
-            <textarea
-              className="rogym-input min-h-32 resize-y"
+          </FormField>
+          <FormField label={t('students.addProgress.fieldNotes')} htmlFor="progress-notes" fullWidth>
+            <Textarea
+              id="progress-notes"
+              className="min-h-32 resize-y"
               value={notes}
               maxLength={2000}
               onChange={(event) => setNotes(event.target.value)}
             />
-          </label>
-          <div className="flex justify-end gap-3">
+          </FormField>
+          <Flex justify="end" gap={3}>
             <ButtonLink
               variant="outline-white"
               to={`/trainer/students/${id}?tab=progress`}
@@ -178,9 +170,9 @@ export default function AddProgressPage() {
               {t('students.addProgress.cancel')}
             </ButtonLink>
             <SubmitButton loading={saving}>{t('students.addProgress.submit')}</SubmitButton>
-          </div>
-        </form>
+          </Flex>
+        </Form>
       )}
-    </TrainerPage>
+    </Page>
   )
 }

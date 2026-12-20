@@ -18,8 +18,12 @@ model Member {
   subscriptions       Subscription[]
   trainingSessions    TrainingSession[]
   workoutLogs         WorkoutLog[]
-  createdWorkoutPlans WorkoutPlan[]       @relation("MemberCreatedPlans")
-  chatConversations   ChatConversation[]
+  createdWorkoutPlans  WorkoutPlan[]         @relation("MemberCreatedPlans")
+  nutritionAssignments MemberNutritionPlan[]
+  chatConversations    ChatConversation[]
+  assignedPromotions   Promotion[]         @relation("MemberAssignedPromotions")
+  referralsGiven       Referral[]          @relation("MemberReferralsGiven")
+  referralReceived     Referral?           @relation("MemberReferralReceived")
 
   @@index([createdAt(sort: Desc)])
   @@map("members")

@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { useActivePackagesQuery } from './useActivePackagesQuery'
-import packageService, { type Package } from '@/services/package.service'
+import packageService from '@/services/package.service'
+import type { Package } from '@/types/package'
 import { createQueryWrapper } from '@/test/query-test-utils'
 
 vi.mock('@/services/package.service', () => ({
@@ -46,7 +47,10 @@ describe('useActivePackagesQuery', () => {
     })
 
     expect(result.current.data).toEqual(samplePackages)
-    expect(packageService.list).toHaveBeenCalledWith({ status: 'active' })
+    expect(packageService.list).toHaveBeenCalledWith({
+      status: 'active',
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles query error when packageService fails', async () => {

@@ -50,3 +50,8 @@ export function getApiErrorCode(error: unknown): string | undefined {
 export function isApiConflict(error: unknown): boolean {
   return axios.isAxiosError(error) && error.response?.status === 409
 }
+
+export function isApiUnauthorized(error: unknown): boolean {
+  return axios.isAxiosError(error) && error.response?.status === 401
+}
+

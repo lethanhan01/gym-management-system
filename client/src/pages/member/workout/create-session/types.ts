@@ -1,7 +1,4 @@
-import type {
-  WorkoutAssignmentSummary,
-  WorkoutPlanDay,
-} from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlanDay } from '@/types/workout'
 
 export interface SessionSetConfig {
   id?: string

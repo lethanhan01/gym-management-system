@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { ChatWindow } from './ChatWindow'
-import type { ChatMessage, ConversationSummary } from '@/@types/chat'
+import type { ChatMessage, ConversationSummary } from '@/types/chat'
 
 describe('ChatWindow Component', () => {
   const mockConversation: ConversationSummary = {

@@ -119,6 +119,9 @@ const mockPrisma = {
   staff: {
     findFirst: jest.fn(),
   },
+  user: {
+    findUnique: jest.fn(),
+  },
   exercise: {
     findFirst: jest.fn(),
   },
@@ -126,6 +129,13 @@ const mockPrisma = {
 }
 
 const mockAudit = { log: jest.fn() }
+const mockNotifications = { safeNotifyUser: jest.fn() }
+const mockLineMessaging = {
+  buildWorkoutPlanAssignedFlexMessage: jest.fn(),
+  safePushFlexToUser: jest.fn(),
+}
+const mockChatService = { createFlexMessageForPrimaryPair: jest.fn() }
+const mockChatGateway = { broadcastNewMessage: jest.fn() }
 
 // ---------------------------------------------------------------------------
 // Suite
@@ -136,13 +146,28 @@ describe('WorkoutPlansService', () => {
   let tx: ReturnType<typeof makeTx>
 
   beforeEach(() => {
-    service = new WorkoutPlansService(mockPrisma as any, mockAudit as any)
+    service = new WorkoutPlansService(
+      mockPrisma as any,
+      mockAudit as any,
+      mockNotifications as any,
+      mockLineMessaging as any,
+      mockChatService as any,
+      mockChatGateway as any
+    )
     jest.clearAllMocks()
     tx = makeTx()
     mockPrisma.$transaction.mockImplementation(async (fn: any) =>
       typeof fn === 'function' ? fn(tx) : fn
     )
     mockPrisma.workoutLog.findFirst.mockResolvedValue(null)
+    mockPrisma.user.findUnique.mockResolvedValue({ fullName: 'Coach Alex' })
+    mockLineMessaging.buildWorkoutPlanAssignedFlexMessage.mockReturnValue({
+      type: 'flex',
+      altText: '[RoGym] Giao an moi',
+      contents: { type: 'bubble' },
+    })
+    mockLineMessaging.safePushFlexToUser.mockResolvedValue('sent')
+    mockChatService.createFlexMessageForPrimaryPair.mockResolvedValue(null)
   })
 
   // -------------------------------------------------------------------------
@@ -971,6 +996,78 @@ describe('WorkoutPlansService', () => {
       expect(mockAudit.log).toHaveBeenCalledWith(
         expect.objectContaining({ action: 'workout_plan.update' })
       )
+    })
+  })
+
+  describe('assignPlan Flex notifications', () => {
+    it('dispatches Notification + LINE + Chat Flex when primary trainer assigns workout plan', async () => {
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.workoutPlan.findFirst.mockResolvedValue({
+        planId: 1n,
+        name: 'Push Pull Legs',
+        status: WorkoutPlanStatus.active,
+      })
+      mockPrisma.workoutPlanDay.count.mockResolvedValue(3)
+      mockPrisma.workoutPlanExercise.count.mockResolvedValue(12)
+      mockChatService.createFlexMessageForPrimaryPair.mockResolvedValue({
+        messageId: '801',
+        conversationId: '301',
+        senderUserId: '20',
+        senderName: 'Coach Alex',
+        senderAvatarUrl: null,
+        isSender: true,
+        messageType: 'flex',
+        content: '[RoGym] Giao an moi',
+        attachmentUrl: null,
+        createdAt: new Date().toISOString(),
+      })
+
+      const trainerCaller = { userId: 20n, roles: ['trainer'], staffId: 5n }
+      await service.assignPlan(
+        2n,
+        { planId: '1', startDate: '2026-11-28', notes: 'Co gang' } as any,
+        trainerCaller as any
+      )
+
+      expect(mockNotifications.safeNotifyUser).toHaveBeenCalledWith(
+        10n,
+        expect.objectContaining({ type: 'workout_plan.assigned' })
+      )
+      expect(mockLineMessaging.safePushFlexToUser).toHaveBeenCalled()
+      expect(mockChatService.createFlexMessageForPrimaryPair).toHaveBeenCalledWith(
+        expect.objectContaining({ memberId: 2n, trainerStaffId: 5n, senderUserId: 20n })
+      )
+      expect(mockChatGateway.broadcastNewMessage).toHaveBeenCalledWith('301', expect.any(Object))
+    })
+
+    it('sends Notification + LINE only (no Chat impersonation) when owner assigns workout plan (Q6)', async () => {
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.staff.findFirst.mockResolvedValue(null)
+      mockPrisma.workoutPlan.findFirst.mockResolvedValue({
+        planId: 1n,
+        name: 'Push Pull Legs',
+        status: WorkoutPlanStatus.active,
+      })
+      mockPrisma.workoutPlanDay.count.mockResolvedValue(3)
+      mockPrisma.workoutPlanExercise.count.mockResolvedValue(12)
+
+      await service.assignPlan(
+        2n,
+        { planId: '1', startDate: '2026-11-28' } as any,
+        makeOwner() as any
+      )
+
+      expect(mockNotifications.safeNotifyUser).toHaveBeenCalled()
+      expect(mockLineMessaging.safePushFlexToUser).toHaveBeenCalled()
+      expect(mockChatService.createFlexMessageForPrimaryPair).not.toHaveBeenCalled()
     })
   })
 })

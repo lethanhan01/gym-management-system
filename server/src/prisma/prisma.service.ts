@@ -5,11 +5,11 @@ import { databaseErrorCode } from './database-errors'
 /**
  * Khong goi $connect trong constructor de server van bind duoc port
  * khi PostgreSQL tam thoi khong san sang (health tra ve db: down).
- * Prisma tu dong ket noi khi co query dau tien.
  *
- * onModuleInit chay probe SELECT 1 de phat hien credentials sai som.
+ * onModuleInit chu dong goi $connect() de Query Engine san sang truoc
+ * khi bat dau nhan traffic. Neu that bai (do mang/DB tam thoi chua len),
+ * log warning va tiep tuc de server bind duoc port va health probe tu dong reconnect.
  * P1000 (sai credentials) -> fail fast, exit process.
- * P1001/P1002 (network/timeout) -> log warning, tiep tuc (transient).
  */
 export type DatabaseHealth = {
   status: 'healthy' | 'degraded'
@@ -36,6 +36,14 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   }
 
   async onModuleInit(): Promise<void> {
+    try {
+      await this.$connect()
+    } catch (error) {
+      this.logger.warn(
+        `Initial database connection attempt failed: ${error instanceof Error ? error.message : String(error)}`
+      )
+    }
+
     const isHealthy = await this.probe('startup')
     if (!isHealthy) {
       const err = this.health.lastErrorCode
@@ -61,10 +69,24 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   async probe(source = 'health'): Promise<boolean> {
     const startedAt = Date.now()
     try {
+      if (this.health.status !== 'healthy') {
+        await this.$connect()
+      }
       await this.$queryRaw`SELECT 1`
       this.recordSuccess(source, Date.now() - startedAt)
       return true
     } catch (error) {
+      if (/engine is not yet connected/i.test(String(error))) {
+        try {
+          await this.$connect()
+          await this.$queryRaw`SELECT 1`
+          this.recordSuccess(source, Date.now() - startedAt)
+          return true
+        } catch (retryError) {
+          this.recordFailure(source, retryError, Date.now() - startedAt)
+          return false
+        }
+      }
       this.recordFailure(source, error, Date.now() - startedAt)
       return false
     }
@@ -87,7 +109,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     const startedAt = Date.now()
     this.logEvent('db_reconnect', { phase: 'started' })
     try {
-      await this.$disconnect()
+      await this.$disconnect().catch(() => {})
       await this.$connect()
       const healthy = await this.probe('reconnect')
       this.logEvent('db_reconnect', {

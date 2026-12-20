@@ -1,9 +1,11 @@
 import { Suspense } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { FullScreenLoader } from '@/components/shared/Spinner'
-import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
+import { Flex } from '@/components/ui/layout'
+import { ThemeToggle } from '@/components/ui/navigation'
+import { LanguageSwitcher } from '@/components/ui/typography'
+import { FullScreenLoader } from '@/components/shared/spinner/Spinner'
+import { ErrorBoundary } from '@/components/shared/error-boundary/ErrorBoundary'
 
 const roleRouteMap: Record<string, string> = {
   member: '/member',
@@ -29,9 +31,10 @@ export default function AuthLayout() {
 
   return (
     <>
-      <div className="fixed top-4 right-5 z-50">
+      <Flex align="center" className="fixed top-4 right-5 z-50 gap-2.5">
+        <ThemeToggle />
         <LanguageSwitcher />
-      </div>
+      </Flex>
       <Suspense fallback={<FullScreenLoader />}>
         <ErrorBoundary resetKeys={[location.pathname]}>
           <Outlet />

@@ -1,9 +1,48 @@
 import { createLogger, defineConfig, loadEnv, type Plugin } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 
 const DEFAULT_API_PROXY_TARGET = 'http://127.0.0.1:3000'
 const BACKEND_READY_TIMEOUT_MS = 60_000
+
+async function checkBackendHealth(
+  healthUrl: string,
+  deadline: number,
+  logInfo: (msg: string) => void
+): Promise<void> {
+  const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  async function poll(lastError: string): Promise<void> {
+    if (Date.now() >= deadline) {
+      throw new Error(
+        `[vite] Backend is unavailable at ${healthUrl} after 60 seconds (${lastError}). ` +
+          'Start it with "cd server && npm run dev".'
+      )
+    }
+
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 2_000)
+
+    try {
+      const response = await fetch(healthUrl, { signal: controller.signal })
+      if (response.ok) {
+        logInfo('[vite] Backend is ready.')
+        return
+      }
+      clearTimeout(timeout)
+      await delay(500)
+      return poll(`HTTP ${response.status}`)
+    } catch (error) {
+      clearTimeout(timeout)
+      await delay(500)
+      const message = error instanceof Error ? error.message : String(error)
+      return poll(message)
+    }
+  }
+
+  return poll('backend has not responded')
+}
 
 function waitForBackend(target: string): Plugin {
   return {
@@ -12,34 +51,9 @@ function waitForBackend(target: string): Plugin {
     async configureServer(server) {
       const healthUrl = new URL('/health', target).toString()
       const deadline = Date.now() + BACKEND_READY_TIMEOUT_MS
-      let lastError = 'backend has not responded'
 
       server.config.logger.info(`[vite] Waiting for backend at ${healthUrl}...`)
-
-      while (Date.now() < deadline) {
-        const controller = new AbortController()
-        const timeout = setTimeout(() => controller.abort(), 2_000)
-
-        try {
-          const response = await fetch(healthUrl, { signal: controller.signal })
-          if (response.ok) {
-            server.config.logger.info('[vite] Backend is ready.')
-            return
-          }
-          lastError = `HTTP ${response.status}`
-        } catch (error) {
-          lastError = error instanceof Error ? error.message : String(error)
-        } finally {
-          clearTimeout(timeout)
-        }
-
-        await new Promise((resolve) => setTimeout(resolve, 500))
-      }
-
-      throw new Error(
-        `[vite] Backend is unavailable at ${healthUrl} after 60 seconds (${lastError}). ` +
-          'Start it with "cd server && npm run dev".'
-      )
+      await checkBackendHealth(healthUrl, deadline, (msg) => server.config.logger.info(msg))
     },
   }
 }
@@ -64,6 +78,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     customLogger,
     plugins: [
+      tailwindcss(),
       react(),
       ...(command === 'serve' && usesDevProxy ? [waitForBackend(proxyTarget)] : []),
     ],

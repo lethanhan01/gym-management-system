@@ -62,6 +62,8 @@ export class LineMockController {
       'subscription-expiring',
       'payment-success',
       'feedback-responded',
+      'nutrition-meal-reminder',
+      'news-published',
       'welcome',
       'help',
     ]

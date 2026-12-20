@@ -1,6 +1,8 @@
 import { Download, ExternalLink } from 'lucide-react'
-import { Modal } from '@/components/ui/Modal'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/actions'
+import { Image } from '@/components/ui/data-display'
+import { Flex } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { useTranslation } from 'react-i18next'
 
 export interface ChatImageModalProps {
@@ -10,7 +12,7 @@ export interface ChatImageModalProps {
   onClose: () => void
 }
 
-export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ảnh', onClose }: Readonly<ChatImageModalProps>) {
+export function ChatImageModal({ open, imageUrl, altText, onClose }: Readonly<ChatImageModalProps>) {
   const { t } = useTranslation('chat')
 
   if (!imageUrl) return null
@@ -40,7 +42,7 @@ export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ả
       size="xl"
       onClose={onClose}
       footer={
-        <div className="flex items-center justify-between w-full">
+        <Flex align="center" justify="between" className="w-full">
           <Button
             variant="outline-white"
             size="sm"
@@ -49,29 +51,31 @@ export function ChatImageModal({ open, imageUrl, altText = 'Chi tiết hình ả
           >
             {t('downloadImage', 'Tải ảnh về')}
           </Button>
-          <div className="flex items-center gap-2">
+          <Flex align="center" gap={2}>
             <Button
               variant="text-muted"
               size="sm"
               onClick={() => window.open(imageUrl, '_blank')}
               leftIcon={<ExternalLink size={15} />}
             >
-              Mở tab mới
+              {t('openInNewTab', 'Mở tab mới')}
             </Button>
             <Button variant="primary" size="sm" onClick={onClose}>
               {t('cancel', 'Đóng')}
             </Button>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
       }
     >
-      <div className="flex items-center justify-center min-h-[300px] max-h-[70vh] overflow-hidden rounded-xl bg-black/60 p-2">
-        <img
+      <figure className="flex items-center justify-center min-h-72 max-h-[70vh] overflow-hidden rounded-xl bg-surface-sunken p-2">
+        <Image
           src={imageUrl}
-          alt={altText}
-          className="max-h-[68vh] w-auto max-w-full object-contain rounded-lg shadow-2xl transition-all"
+          alt={altText ?? t('imageDetail')}
+          fit="contain"
+          radius="lg"
+          className="max-h-[68vh] w-auto max-w-full shadow-2xl transition-all"
         />
-      </div>
+      </figure>
     </Modal>
   )
 }

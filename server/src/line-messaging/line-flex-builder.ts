@@ -4,11 +4,13 @@ import {
   FLEX_THEME,
 } from './line-flex-tokens'
 import {
+  FlexNewsCategory,
+  FlexNutritionMealType,
   getFlexLocales,
   LineMessageLocale,
 } from './line-flex-locales'
 
-export { LineMessageLocale }
+export { FlexNewsCategory, FlexNutritionMealType, LineMessageLocale }
 
 export interface LineFlexText {
   type: 'text'
@@ -735,6 +737,345 @@ export function buildHelpAutoReplyFlex(
     ],
     primaryButton: {
       label: t.buttons.openApp,
+      uri: liffUrl,
+    },
+  })
+}
+
+export interface MacroSummaryInput {
+  calories?: number | null
+  proteinG?: number | null
+  carbsG?: number | null
+  fatG?: number | null
+  waterMl?: number | null
+}
+
+/**
+ * Chuẩn hóa chuỗi tóm tắt chỉ tiêu năng lượng & macro cho Flex Card (LINE + Web Chat)
+ */
+export function formatMacroSummary(input: MacroSummaryInput): string | undefined {
+  const parts: string[] = []
+  if (input.calories != null && Number.isFinite(input.calories)) {
+    parts.push(`${input.calories} kcal`)
+  }
+  if (input.proteinG != null && Number.isFinite(input.proteinG)) {
+    parts.push(`P ${input.proteinG}g`)
+  }
+  if (input.carbsG != null && Number.isFinite(input.carbsG)) {
+    parts.push(`C ${input.carbsG}g`)
+  }
+  if (input.fatG != null && Number.isFinite(input.fatG)) {
+    parts.push(`F ${input.fatG}g`)
+  }
+  if (input.waterMl != null && Number.isFinite(input.waterMl)) {
+    parts.push(`${input.waterMl} ml`)
+  }
+  return parts.length > 0 ? parts.join(' · ') : undefined
+}
+
+/**
+ * 13. Gán giáo án tập luyện mới (workout_plan.assigned)
+ */
+export function buildWorkoutPlanAssignedFlex(
+  data: {
+    planName: string
+    trainerName: string
+    startDate: string
+    daysPerWeek?: number
+    notes?: string | null
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.workoutPlanAssigned
+  const planName = data.planName || t.fallbacks.planName
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const startDate = data.startDate || dict.common.defaultEmpty
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.planName, value: planName },
+    { label: t.labels.trainer, value: trainerName },
+    { label: t.labels.startDate, value: startDate },
+  ]
+
+  if (data.daysPerWeek && data.daysPerWeek > 0) {
+    rows.push({ label: t.labels.daysPerWeek, value: t.daysUnit(data.daysPerWeek) })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 200) })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone: 'success',
+    badgeLabel: t.badge,
+    title: t.title,
+    altText: t.altText({ planName, trainerName }),
+    rows,
+    primaryButton: {
+      label: t.buttons.viewPlan,
+      uri: liffUrl,
+    },
+  })
+}
+
+export type FlexNutritionGoalType =
+  | 'fat_loss'
+  | 'muscle_gain'
+  | 'maintenance'
+  | 'athletic'
+  | 'custom'
+
+/**
+ * 14. Gán hoặc chia sẻ giáo án dinh dưỡng (nutrition_plan.assigned / shared)
+ */
+export function buildNutritionPlanAssignedFlex(
+  data: {
+    mode: 'assigned' | 'shared'
+    planName: string
+    goalType: FlexNutritionGoalType
+    trainerName: string
+    startDate?: string
+    mealCount?: number
+    macros?: MacroSummaryInput
+    notes?: string | null
+    ctaKind?: 'nutrition' | 'chat'
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionPlanAssigned
+  const planName = data.planName || t.fallbacks.planName
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const goalLabel = t.goalLabels[data.goalType] ?? t.goalLabels.custom
+  const macroText = data.macros ? formatMacroSummary(data.macros) : undefined
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.planName, value: planName },
+    { label: t.labels.goal, value: goalLabel },
+  ]
+
+  if (macroText) {
+    rows.push({ label: t.labels.dailyTargets, value: macroText })
+  }
+  if (data.mealCount != null && data.mealCount > 0) {
+    rows.push({ label: t.labels.mealCount, value: t.mealsUnit(data.mealCount) })
+  }
+  rows.push({ label: t.labels.trainer, value: trainerName })
+  if (data.startDate) {
+    rows.push({ label: t.labels.startDate, value: data.startDate })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 240) })
+  }
+
+  const isAssigned = data.mode === 'assigned'
+  const ctaKind = data.ctaKind ?? (isAssigned ? 'nutrition' : 'chat')
+
+  return buildFlexBubbleBase({
+    badgeTone: isAssigned ? 'success' : 'info',
+    badgeLabel: t.badge,
+    title: isAssigned ? t.titleAssigned : t.titleShared,
+    altText: isAssigned
+      ? t.altTextAssigned({ planName, trainerName })
+      : t.altTextShared({ planName, trainerName }),
+    rows,
+    primaryButton: {
+      label: ctaKind === 'nutrition' ? t.buttons.viewPlan : t.buttons.openChat,
+      uri: liffUrl,
+    },
+  })
+}
+
+/**
+ * 15. Tư vấn dinh dưỡng trực tiếp từ PT (nutrition.consultation)
+ */
+export function buildNutritionAdviceFlex(
+  data: {
+    topic: string
+    advice: string
+    trainerName: string
+    macros?: MacroSummaryInput
+    hasActiveNutritionPlan?: boolean
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionAdvice
+  const topic = data.topic?.trim() || t.fallbacks.topic
+  const trainerName = data.trainerName || t.fallbacks.trainerName
+  const macroText = data.macros ? formatMacroSummary(data.macros) : undefined
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.topic, value: truncateText(topic, 120) },
+  ]
+
+  if (macroText) {
+    rows.push({ label: t.labels.dailyTargets, value: macroText })
+  }
+  rows.push({ label: t.labels.advice, value: truncateText(data.advice.trim(), 400) })
+  rows.push({ label: t.labels.trainer, value: trainerName })
+
+  return buildFlexBubbleBase({
+    badgeTone: 'info',
+    badgeLabel: t.badge,
+    title: t.title,
+    altText: t.altText({ topic, trainerName }),
+    rows,
+    primaryButton: {
+      label: data.hasActiveNutritionPlan ? t.buttons.openNutrition : t.buttons.openChat,
+      uri: liffUrl,
+    },
+  })
+}
+
+export interface FlexNutritionMealItemInput {
+  foodName: string
+  quantity: number
+  unit: string
+}
+
+const COMPACT_MEAL_UNITS = new Set(['g', 'ml', 'kg', 'l'])
+const MAX_FLEX_MEAL_ITEMS = 8
+const MAIN_MEAL_TYPES = new Set<FlexNutritionMealType>(['breakfast', 'lunch', 'dinner'])
+
+function formatFlexMealItemQtyUnit(quantity: number, unit: string): string {
+  const numStr = Number.isInteger(quantity)
+    ? String(quantity)
+    : Number(quantity.toFixed(2)).toString()
+  const cleanUnit = unit.trim()
+  if (!cleanUnit) return numStr
+  return COMPACT_MEAL_UNITS.has(cleanUnit.toLowerCase())
+    ? `${numStr}${cleanUnit}`
+    : `${numStr} ${cleanUnit}`
+}
+
+function formatFlexMealItemsLines(
+  items: FlexNutritionMealItemInput[] | undefined,
+  portion: string | null | undefined,
+  moreItemsLabel: (count: number) => string
+): string | undefined {
+  const validItems = (items ?? []).filter((item) => item.foodName?.trim())
+  if (validItems.length > 0) {
+    const visible = validItems.slice(0, MAX_FLEX_MEAL_ITEMS)
+    const lines = visible.map(
+      (item, idx) =>
+        `${idx + 1}. ${item.foodName.trim()} — ${formatFlexMealItemQtyUnit(item.quantity, item.unit)}`
+    )
+    const overflow = validItems.length - visible.length
+    if (overflow > 0) {
+      lines.push(moreItemsLabel(overflow))
+    }
+    return truncateText(lines.join('\n'), 500)
+  }
+
+  const trimmedPortion = portion?.trim()
+  return trimmedPortion ? truncateText(trimmedPortion, 200) : undefined
+}
+
+/**
+ * 16. Gửi thực đơn dinh dưỡng từng bữa (nutrition.meal_reminder — Cron & PT gửi thủ công)
+ */
+export function buildNutritionMealReminderFlex(
+  data: {
+    mealType: FlexNutritionMealType
+    mealName: string
+    macros?: MacroSummaryInput
+    items?: FlexNutritionMealItemInput[]
+    portion?: string | null
+    notes?: string | null
+  },
+  locale: LineMessageLocale,
+  liffUrl: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.nutritionMealReminder
+  const mealName = truncateText(data.mealName?.trim() || t.fallbacks.mealName, 120)
+  const mealTypeLabel = t.mealTypeLabels[data.mealType] ?? t.mealTypeLabels.breakfast
+  const badgeLabel = t.mealTypeBadges[data.mealType] ?? t.mealTypeBadges.breakfast
+  const macroText = data.macros
+    ? formatMacroSummary({
+        calories: data.macros.calories,
+        proteinG: data.macros.proteinG,
+        carbsG: data.macros.carbsG,
+        fatG: data.macros.fatG,
+      })
+    : undefined
+  const menuText = formatFlexMealItemsLines(data.items, data.portion, t.moreItems)
+
+  const rows: Array<{ label: string; value: string }> = []
+  if (macroText) {
+    rows.push({ label: t.labels.macros, value: macroText })
+  }
+  if (menuText) {
+    rows.push({ label: t.labels.menu, value: menuText })
+  }
+  if (data.notes?.trim()) {
+    rows.push({ label: t.labels.notes, value: truncateText(data.notes.trim(), 240) })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone: MAIN_MEAL_TYPES.has(data.mealType) ? 'success' : 'info',
+    badgeLabel,
+    title: mealName,
+    altText: t.altText({ mealTypeLabel, mealName }),
+    rows,
+    primaryButton: {
+      label: t.buttons.viewPlan,
+      uri: liffUrl,
+    },
+  })
+}
+
+export interface FlexNewsPublishedInput {
+  title: string
+  summary: string
+  category: FlexNewsCategory
+  publishedAt: string
+}
+
+const NEWS_CATEGORY_BADGE_TONE: Record<FlexNewsCategory, BadgeTone> = {
+  promotion: 'warning',
+  gym_announcement: 'info',
+  fitness_news: 'success',
+  training_nutrition: 'success',
+  event: 'warning',
+}
+
+/**
+ * 17. Thông báo tin tức mới xuất bản (news.published — Multicast tới hội viên)
+ */
+export function buildNewsPublishedFlex(
+  data: FlexNewsPublishedInput,
+  locale: LineMessageLocale,
+  liffUrl: string,
+  heroImageUrl?: string
+): LineFlexMessage {
+  const dict = getFlexLocales(locale)
+  const t = dict.newsPublished
+  const badgeLabel = t.categoryBadges[data.category] ?? t.categoryBadges.gym_announcement
+  const badgeTone = NEWS_CATEGORY_BADGE_TONE[data.category] ?? 'info'
+  const title = truncateText(data.title?.trim() || t.fallbacks.title, 120)
+  const summary = truncateText(data.summary?.trim() || t.fallbacks.summary, 220)
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: t.labels.summary, value: summary },
+  ]
+  if (data.publishedAt?.trim()) {
+    rows.push({ label: t.labels.publishedAt, value: data.publishedAt.trim() })
+  }
+
+  return buildFlexBubbleBase({
+    badgeTone,
+    badgeLabel,
+    title,
+    altText: t.altText({ categoryLabel: badgeLabel, title }),
+    rows,
+    heroImageUrl,
+    primaryButton: {
+      label: t.buttons.readNow,
       uri: liffUrl,
     },
   })

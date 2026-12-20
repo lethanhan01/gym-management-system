@@ -1,158 +1,27 @@
-import { memo, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2, Circle, ArrowLeft, Info } from 'lucide-react'
-import {
-  Alert,
-  Button,
-  Card,
-  Modal,
-  Page,
-  PageErrorState,
-  PageHeader,
-  PageSkeleton,
-} from '@/components/ui'
-import workoutService, {
-  type WorkoutAssignmentSummary,
-  type WorkoutPlan,
-  type WorkoutPlanDay,
-  type WorkoutPlanExercise,
-  type Exercise,
-} from '@/services/workout.service'
+import { ArrowLeft } from 'lucide-react'
+import { ButtonLink } from '@/components/ui/actions'
+import { Alert } from '@/components/ui/feedback'
+import { Box, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import workoutService from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay, Exercise } from '@/types/workout'
 import { useAuthStore } from '@/stores/authStore'
-
-interface SetState {
-  actualReps: string
-  actualWeightKg: string
-  actualDurationSec: string
-  completed: boolean
-}
-
-function makeDefaultSets(ex: WorkoutPlanExercise): SetState[] {
-  return Array.from({ length: ex.targetSets }, () => ({
-    actualReps: ex.targetReps ? String(ex.targetReps) : '',
-    actualWeightKg: ex.targetWeightKg ? String(Number(ex.targetWeightKg)) : '',
-    actualDurationSec: ex.targetDurationSec ? String(ex.targetDurationSec) : '',
-    completed: false,
-  }))
-}
-
-const WorkoutSessionExercise = memo(function WorkoutSessionExercise({
-  ex,
-  exIdx,
-  exerciseSets,
-  updateSet,
-  setInfoModalExercise,
-}: {
-  ex: WorkoutPlanExercise
-  exIdx: number
-  exerciseSets: SetState[]
-  updateSet: (exIdx: number, setIdx: number, field: keyof SetState, value: string | boolean) => void
-  setInfoModalExercise: (ex: Exercise) => void
-}) {
-  const { t } = useTranslation('member')
-  const isCardio = ex.exercise?.bodyPart?.name?.toLowerCase() === 'cardio'
-  return (
-    <Card as="article" variant="compact" className="rogym-sx-46079668">
-      {/* Exercise header */}
-      <header className="flex items-center gap-3 px-4 py-3 rogym-sx-dd0d9e7c">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold rogym-sx-252b3c13">
-          {exIdx + 1}
-        </div>
-        <div className="flex-1">
-          <p className="font-semibold text-white">{ex.exercise?.name ?? t('workout.session.defaultExerciseName')}</p>
-          <p className="text-xs rogym-sx-5e5c39ab">
-            Target: {ex.targetSets} sets ·{' '}
-            {isCardio
-              ? `${ex.targetDurationSec ?? 0} giây`
-              : `${ex.targetReps ?? 0} reps`}
-            {ex.targetWeightKg ? ` · ${Number(ex.targetWeightKg)} kg` : ''}
-          </p>
-        </div>
-        {Boolean(ex.exercise?.instructions?.length) && (
-          <button
-            type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors"
-            onClick={() => setInfoModalExercise(ex.exercise!)}
-            aria-label="View instructions"
-          >
-            <Info size={20} />
-          </button>
-        )}
-      </header>
-
-      {/* Sets */}
-      <div className="p-4">
-        {/* Column headers */}
-        <div className="rogym-workout-set-grid mb-2 grid text-xs font-medium uppercase">
-          <span>Set</span>
-          <span>{isCardio ? 'Giây' : 'Reps'}</span>
-          <span>Kg</span>
-          <span />
-        </div>
-
-        <div className="space-y-2">
-          {exerciseSets.map((s, setIdx) => (
-            <div
-              key={`set-${ex.planExerciseId}-${setIdx + 1}`}
-              className={`rogym-workout-set-grid grid items-center gap-2 ${s.completed ? 'is-completed' : ''}`}
-            >
-              <span className="rogym-workout-set-index text-sm font-medium">
-                {setIdx + 1}
-              </span>
-              <input
-                type="number"
-                className="rogym-input py-1.5 text-sm"
-                min={0}
-                value={isCardio ? s.actualDurationSec : s.actualReps}
-                onChange={(e) =>
-                  updateSet(
-                    exIdx,
-                    setIdx,
-                    isCardio ? 'actualDurationSec' : 'actualReps',
-                    e.target.value
-                  )
-                }
-                placeholder={isCardio ? t('workout.session.unitSeconds') : 'reps'}
-              />
-              <input
-                type="number"
-                className="rogym-input py-1.5 text-sm"
-                min={0}
-                step={0.25}
-                value={s.actualWeightKg}
-                onChange={(e) =>
-                  updateSet(exIdx, setIdx, 'actualWeightKg', e.target.value)
-                }
-                placeholder="kg"
-              />
-              <button
-                type="button"
-                onClick={() =>
-                  updateSet(exIdx, setIdx, 'completed', !s.completed)
-                }
-                className="rogym-workout-set-toggle"
-              >
-                {s.completed ? (
-                  <CheckCircle2 size={22} />
-                ) : (
-                  <Circle size={22} />
-                )}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Card>
-  )
-})
+import { makeDefaultSets, type SetState } from './workout-session-helpers'
+import {
+  ExerciseInfoModal,
+  WorkoutSessionDoneView,
+  WorkoutSessionExercise,
+  WorkoutSessionFinishBar,
+} from './workout-session-subcomponents'
 
 export default function WorkoutSessionPage() {
   const { t } = useTranslation('member')
   const { id: planDayId = '' } = useParams()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
-  const user = useAuthStore(state => state.user)
+  const user = useAuthStore((state) => state.user)
   const memberId = user?.memberId ? String(user.memberId) : undefined
   const requestedAssignmentId = searchParams.get('assignmentId')
 
@@ -174,7 +43,8 @@ export default function WorkoutSessionPage() {
     setLoading(true)
     setError(null)
     try {
-      const assignments = await workoutService.getAssignments(memberId, {
+      const assignments = await workoutService.getAssignments({
+        memberId,
         status: 'active',
         limit: requestedAssignmentId ? 10 : 1,
       })
@@ -190,7 +60,7 @@ export default function WorkoutSessionPage() {
         return
       }
       setAssignment(active)
-      const fullPlan = await workoutService.getPlan(active.planId)
+      const fullPlan = await workoutService.getPlan({ id: active.planId })
       setPlan(fullPlan)
       const found = fullPlan.days?.find((d) => d.planDayId === planDayId) ?? null
       setDay(found)
@@ -213,20 +83,23 @@ export default function WorkoutSessionPage() {
     void load()
   }, [load])
 
-  const updateSet = useCallback((
-    exIdx: number,
-    setIdx: number,
-    field: keyof SetState,
-    value: string | boolean
-  ) => {
-    setSets((prev) => {
-      const next = [...prev]
-      const nextExSets = [...next[exIdx]]
-      nextExSets[setIdx] = { ...nextExSets[setIdx], [field]: value }
-      next[exIdx] = nextExSets
-      return next
-    })
-  }, [])
+  const updateSet = useCallback(
+    (
+      exIdx: number,
+      setIdx: number,
+      field: keyof SetState,
+      value: string | boolean
+    ) => {
+      setSets((prev) => {
+        const next = [...prev]
+        const nextExSets = [...next[exIdx]]
+        nextExSets[setIdx] = { ...nextExSets[setIdx], [field]: value }
+        next[exIdx] = nextExSets
+        return next
+      })
+    },
+    []
+  )
 
   const anyCompleted = sets.some((exSets) => exSets.some((s) => s.completed))
 
@@ -267,27 +140,11 @@ export default function WorkoutSessionPage() {
   if (done) {
     return (
       <Page>
-        <main className="flex min-h-64 flex-col items-center justify-center gap-4 py-12 text-center">
-          <CheckCircle2 size={56} className="rogym-sx-b2fbf853" />
-          <h2 className="text-2xl font-bold text-white">{t('workout.session.completedTitle')}</h2>
-          <p className="text-sm rogym-sx-d88f932f">
-            {t('workout.session.completedDesc')}
-          </p>
-          <footer className="flex gap-3">
-            <Button
-              variant="outline-white"
-              onClick={() => navigate('/member/workout/plan')}
-            >
-              {t('workout.session.buttonGoToPlan')}
-            </Button>
-            <Button
-              variant="primary"
-              onClick={() => navigate('/member/workout/history')}
-            >
-              {t('workout.session.buttonViewHistory')}
-            </Button>
-          </footer>
-        </main>
+        <WorkoutSessionDoneView
+          onGoToPlan={() => navigate('/member/workout/plan')}
+          onViewHistory={() => navigate('/member/workout/history')}
+          t={t}
+        />
       </Page>
     )
   }
@@ -296,6 +153,32 @@ export default function WorkoutSessionPage() {
     ? [...day.exercises].sort((a, b) => a.orderIndex - b.orderIndex)
     : []
 
+  let mainContent: ReactNode
+  if (loading) {
+    mainContent = <PageSkeleton rows={5} />
+  } else if (error) {
+    mainContent = <PageErrorState message={error} onRetry={load} />
+  } else if (!day) {
+    mainContent = <PageErrorState message={t('workout.session.errorNotFound')} />
+  } else {
+    mainContent = (
+      <Box as="main" className="space-y-4 pb-28">
+        {sortedExercises.map((ex, exIdx) => (
+          <WorkoutSessionExercise
+            key={ex.planExerciseId}
+            ex={ex}
+            exIdx={exIdx}
+            exerciseSets={sets[exIdx] ?? []}
+            updateSet={updateSet}
+            setInfoModalExercise={setInfoModalExercise}
+          />
+        ))}
+
+        {submitError && <Alert tone="danger" description={submitError} />}
+      </Box>
+    )
+  }
+
   return (
     <Page>
       <PageHeader
@@ -303,93 +186,44 @@ export default function WorkoutSessionPage() {
         title={day ? `${day.name}` : t('workout.session.defaultDayName')}
         description={
           day
-            ? t('workout.session.descriptionDay', { day: day.dayNumber, count: sortedExercises.length })
+            ? t('workout.session.descriptionDay', {
+                day: day.dayNumber,
+                count: sortedExercises.length,
+              })
             : t('workout.session.descriptionDefault')
         }
         actions={
-          <Button
-            variant="outline-white"
+          <ButtonLink
+            variant="secondary"
             size="sm"
-            onClick={() => navigate('/member/workout/plan')}
+            to="/member/workout/plan"
             leftIcon={<ArrowLeft size={15} />}
           >
             {t('workout.session.buttonGoBack')}
-          </Button>
+          </ButtonLink>
         }
       />
 
-      {loading ? (
-        <PageSkeleton rows={5} />
-      ) : error ? (
-        <PageErrorState message={error} onRetry={load} />
-      ) : !day ? (
-        <PageErrorState message={t('workout.session.errorNotFound')} />
-      ) : (
-        <main className="space-y-4 pb-28">
-          {sortedExercises.map((ex, exIdx) => (
-            <WorkoutSessionExercise
-              key={ex.planExerciseId}
-              ex={ex}
-              exIdx={exIdx}
-              exerciseSets={sets[exIdx] ?? []}
-              updateSet={updateSet}
-              setInfoModalExercise={setInfoModalExercise}
-            />
-          ))}
-
-          {submitError && <Alert tone="error" description={submitError} />}
-        </main>
-      )}
+      {mainContent}
 
       {/* Floating finish bar */}
       {!loading && !error && day && (
-        <aside
-          aria-label="Workout session actions"
-          className="fixed bottom-0 left-0 right-0 flex items-center justify-between gap-4 px-6 py-4 rogym-sx-e122cbce"
-        >
-          <p className="text-sm rogym-sx-d88f932f">
-            {t('workout.session.setsCompleted', {
-              done: sets.flat().filter((s) => s.completed).length,
-              total: sets.flat().length,
-            })}
-          </p>
-          <Button
-            variant="primary"
-            disabled={!anyCompleted || submitting}
-            loading={submitting}
-            onClick={() => void handleFinish()}
-          >
-            {submitting ? t('workout.session.buttonSaving') : t('workout.session.buttonFinish')}
-          </Button>
-        </aside>
+        <WorkoutSessionFinishBar
+          completedCount={sets.flat().filter((s) => s.completed).length}
+          totalCount={sets.flat().length}
+          anyCompleted={anyCompleted}
+          submitting={submitting}
+          onFinish={() => void handleFinish()}
+          t={t}
+        />
       )}
+
       {/* Info Modal */}
-      {infoModalExercise && (
-        <Modal
-          open={!!infoModalExercise}
-          onClose={() => setInfoModalExercise(null)}
-          title={infoModalExercise.name}
-          size="md"
-          footer={
-            <Button
-              variant="primary"
-              onClick={() => setInfoModalExercise(null)}
-            >
-              {t('workout.exercises.buttonClose', 'Close')}
-            </Button>
-          }
-        >
-          <div className="max-h-72 overflow-y-auto pr-2">
-            <ol className="list-decimal space-y-2 pl-5 text-sm leading-6 rogym-text-secondary">
-              {infoModalExercise.instructions?.map((step) => (
-                <li key={`step-${step}`} className="pl-1">{step}</li>
-              ))}
-            </ol>
-          </div>
-        </Modal>
-      )}
+      <ExerciseInfoModal
+        exercise={infoModalExercise}
+        onClose={() => setInfoModalExercise(null)}
+        closeLabel={t('workout.exercises.buttonClose', 'Close')}
+      />
     </Page>
   )
 }
-
-

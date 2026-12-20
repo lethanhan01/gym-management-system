@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
-import { Button, FormField, Input, Modal } from '@/components/ui'
-import type { WorkoutPlanDay } from '@/services/workout.service'
+import { Button } from '@/components/ui/actions'
+import { FormField, Input } from '@/components/ui/forms'
+import { Box, Grid, HStack, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Heading, Text } from '@/components/ui/typography'
+import type { WorkoutPlanDay } from '@/types/workout'
 import { makeSessionDayConfig, makeSessionSetConfig } from './sessionTargets'
 import type { SessionDayConfig, SessionSetConfig } from './types'
 
@@ -78,7 +82,7 @@ export function SessionConfigModal({
       onClose={onClose}
       footer={
         <>
-          <Button variant="outline-white" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             {t('workout.createSession.buttonCancelEdit')}
           </Button>
           <Button variant="primary" onClick={() => onSave(config)}>
@@ -87,25 +91,27 @@ export function SessionConfigModal({
         </>
       }
     >
-      <p className="mb-5 text-sm rogym-sx-d88f932f">{t('workout.createSession.editModalDescription')}</p>
-      <div className="space-y-5">
+      <Text size="sm" tone="muted" className="mb-5">
+        {t('workout.createSession.editModalDescription')}
+      </Text>
+      <VStack gap={5}>
         {exercises.map((exercise) => {
           const currentConfig = config[exercise.planExerciseId]
           const isCardio = exercise.exercise?.bodyPart?.name?.toLowerCase() === 'cardio'
           if (!currentConfig) return null
 
           return (
-            <section key={exercise.planExerciseId} className="rounded-xl border border-white/10 p-4">
-              <h3 className="mb-4 text-sm font-semibold text-white">
+            <Box as="section" key={exercise.planExerciseId} className="rounded-xl border border-line-subtle bg-surface-card-inset p-4">
+              <Heading as="h3" size="xs" className="mb-4 text-sm font-semibold text-fg-primary">
                 {exercise.exercise?.name ?? t('workout.session.defaultExerciseName')}
-              </h3>
-              <div className="space-y-3">
+              </Heading>
+              <VStack gap={3}>
                 {currentConfig.sets.map((set, setIndex) => (
-                  <div key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-white/5 p-3">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-white">
+                  <Box key={`set-${exercise.planExerciseId}-${setIndex}`} className="rounded-lg border border-line-subtle/50 bg-surface-elevated/40 p-3">
+                    <HStack justify="between" gap={3} className="mb-3">
+                      <Text size="sm" weight="medium" tone="default">
                         {t('workout.createSession.setLabel', { number: setIndex + 1 })}
-                      </p>
+                      </Text>
                       <Button
                         variant="icon"
                         size="sm"
@@ -114,8 +120,8 @@ export function SessionConfigModal({
                         aria-label={t('workout.createSession.buttonRemoveSet', { number: setIndex + 1 })}
                         leftIcon={<Minus size={14} />}
                       />
-                    </div>
-                    <div className="grid gap-3 md:grid-cols-2">
+                    </HStack>
+                    <Grid cols={1} mdCols={2} gap={3}>
                       <FormField
                         label={isCardio ? t('workout.createSession.fieldDuration') : t('workout.createSession.fieldReps')}
                         htmlFor={`set-${exercise.planExerciseId}-${setIndex}-reps`}
@@ -150,11 +156,11 @@ export function SessionConfigModal({
                           onChange={(event) => updateSet(exercise.planExerciseId, setIndex, 'actualWeightKg', event.target.value)}
                         />
                       </FormField>
-                    </div>
-                  </div>
+                    </Grid>
+                  </Box>
                 ))}
                 <Button
-                  variant="outline-white"
+                  variant="secondary"
                   size="sm"
                   onClick={() => addSet(exercise.planExerciseId, makeSessionSetConfig(exercise))}
                   leftIcon={<Plus size={14} />}
@@ -175,11 +181,11 @@ export function SessionConfigModal({
                     onChange={(event) => updateRest(exercise.planExerciseId, event.target.value)}
                   />
                 </FormField>
-              </div>
-            </section>
+              </VStack>
+            </Box>
           )
         })}
-      </div>
+      </VStack>
     </Modal>
   )
 }

@@ -1,182 +1,22 @@
 import api from './api'
 
-export interface MemberProfile {
-  memberId: string
-  memberCode: string
-  userId: string
-  fullName: string
-  email: string
-  phone: string
-  dateOfBirth: string | null
-  address: string | null
-  primaryTrainerId: string | null
-  trainerName: string | null
-  avatarFileId?: string | null
-  avatarUrl?: string | null
-  primaryTrainer?: {
-    staffId: string
-    staffCode: string
-    fullName: string
-    phone: string | null
-    email: string
-  } | null
-  createdAt: string
-  subscriptions?: Array<{
-    subscriptionId: string
-    packageId: string
-    packageName: string
-    includesPt: boolean
-    startDate: string
-    endDate: string
-    status: 'pending' | 'active' | 'expired' | 'cancelled'
-    createdAt: string
-  }>
-}
-
-export interface MemberProgress {
-  progressId: string
-  memberId: string
-  weight: string | null
-  bmi: string | null
-  goal: string | null
-  notes: string | null
-  recordedAt: string
-  staffId: string | null
-  deletedAt?: string | null
-}
-
-export interface ActiveSubscriptionSummary {
-  subscriptionId: string
-  packageName: string
-  endDate: string
-  status: 'pending' | 'active' | 'expired' | 'cancelled'
-}
-
-export interface TrainerStudentSummary extends MemberProfile {
-  status: string
-  activeSubscription: ActiveSubscriptionSummary | null
-}
-
-export interface TrainerStudentDetail extends MemberProfile {
-  status: string
-  emailVerifiedAt: string | null
-  avatarFileId: string | null
-  primaryTrainer: {
-    staffId: string
-    staffCode: string
-    fullName: string
-    phone: string | null
-    email: string
-  } | null
-  subscriptions: Array<{
-    subscriptionId: string
-    packageId: string
-    packageName: string
-    includesPt: boolean
-    startDate: string
-    endDate: string
-    status: ActiveSubscriptionSummary['status']
-    cancelledAt: string | null
-    createdAt: string
-  }>
-}
-
-export interface TrainerSummary {
-  staffId: string
-  staffCode: string
-  fullName: string
-  position: string
-  avatarFileId?: string | null
-  avatarUrl?: string | null
-  specialty?: string | null
-  experienceYears?: number | null
-  bio?: string | null
-  ratingAverage?: number | null
-  totalReviews?: number
-  topTags?: string[]
-}
-
-
-export interface TrainerReviewItem {
-  feedbackId: string
-  rating: number
-  content: string
-  tags: string[]
-  isAnonymous: boolean
-  reviewerName: string | null
-  reviewerAvatarFileId: string | null
-  reviewerAvatarUrl?: string | null
-  createdAt: string
-}
-
-export interface TrainerReviewStats {
-  ratingAverage: number | null
-  totalReviews: number
-  ratingCounts: Record<string, number>
-  topTags: string[]
-}
-
-export interface TrainerReviewPagination {
-  page: number
-  pageSize: number
-  totalReviews: number
-  totalPages: number
-  hasMore: boolean
-}
-
-export interface TrainerReviewDetail {
-  trainer: TrainerSummary
-  stats: TrainerReviewStats
-  pagination: TrainerReviewPagination
-  reviews: TrainerReviewItem[]
-}
-
-export interface GetTrainerReviewsParams {
-  page?: number
-  pageSize?: number
-  rating?: number
-  sort?: 'newest' | 'highest' | 'lowest'
-}
-
-export interface ListMembersParams {
-  page?: number
-  pageSize?: number
-  search?: string
-  status?: string
-  subStatus?: 'active' | 'expired'
-  sort?: string
-}
-
-export interface CreateMemberDto {
-  fullName: string
-  email: string
-  password: string
-  phone?: string
-  dateOfBirth: string
-  address?: string
-  packageId: number
-  paymentMethod: 'cash' | 'bank_card' | 'ewallet'
-  transactionReference?: string
-}
-
-export interface CreateMemberResult {
-  memberId: string
-  memberCode: string
-  fullName: string
-  email: string
-}
-
-export interface CreateProgressDto {
-  weight?: number
-  bmi?: number
-  goal?: string
-  notes?: string
-  recordedAt?: string
-}
+import type {
+  MemberProfile,
+  MemberProgress,
+  TrainerStudentSummary,
+  TrainerStudentDetail,
+  TrainerSummary,
+  TrainerReviewDetail,
+  GetTrainerReviewsParams,
+  ListMembersParams,
+  CreateMemberDto,
+  CreateMemberResult,
+  CreateProgressDto,
+} from '@/types/member'
 
 export const memberService = {
   list: async (
-    params: ListMembersParams = {}
+    { signal, ...params }: ListMembersParams & { signal?: AbortSignal } = {}
   ): Promise<{
     data: TrainerStudentSummary[]
     total: number
@@ -187,7 +27,7 @@ export const memberService = {
       success: boolean
       data: TrainerStudentSummary[]
       meta?: { page: number; totalItems: number; totalPages: number }
-    }>('/members', { params })
+    }>('/members', { params, ...(signal ? { signal } : {}) })
     return {
       data: res.data.data,
       total: res.data.meta?.totalItems ?? res.data.data.length,
@@ -196,15 +36,25 @@ export const memberService = {
     }
   },
 
-  getById: async (memberId: string): Promise<TrainerStudentDetail> => {
+  getById: async ({
+    memberId,
+    signal,
+  }: {
+    memberId: string
+    signal?: AbortSignal
+  }): Promise<TrainerStudentDetail> => {
     const res = await api.get<{ success: boolean; data: TrainerStudentDetail }>(
-      `/members/${memberId}`
+      `/members/${memberId}`,
+      { signal }
     )
     return res.data.data
   },
 
-  getProfile: async (_memberId: string): Promise<MemberProfile> => {
-    const res = await api.get<{ success: boolean; data: MemberProfile }>('/members/me')
+  getProfile: async ({
+    memberId: _memberId,
+    signal,
+  }: { memberId?: string; signal?: AbortSignal } = {}): Promise<MemberProfile> => {
+    const res = await api.get<{ success: boolean; data: MemberProfile }>('/members/me', { signal })
     return res.data.data
   },
 
@@ -216,13 +66,20 @@ export const memberService = {
     return res.data.data
   },
 
-  getProgress: async (
-    memberId: string,
-    params?: { from?: string; to?: string; limit?: number }
-  ): Promise<MemberProgress[]> => {
+  getProgress: async ({
+    memberId,
+    signal,
+    ...params
+  }: {
+    memberId: string
+    from?: string
+    to?: string
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<MemberProgress[]> => {
     const res = await api.get<{ success: boolean; data: MemberProgress[] }>(
       `/members/${memberId}/progress`, // training controller: GET /members/:id/progress
-      { params }
+      { params: Object.keys(params).length > 0 ? params : undefined, signal }
     )
     return res.data.data
   },
@@ -239,18 +96,26 @@ export const memberService = {
     await api.delete(`/member-progress/${progressId}`)
   },
 
-  getAvailableTrainers: async (): Promise<TrainerSummary[]> => {
-    const res = await api.get<{ success: boolean; data: TrainerSummary[] }>('/members/me/trainers')
+  getAvailableTrainers: async ({
+    signal,
+  }: { signal?: AbortSignal } = {}): Promise<TrainerSummary[]> => {
+    const res = await api.get<{ success: boolean; data: TrainerSummary[] }>('/members/me/trainers', {
+      signal,
+    })
     return res.data.data
   },
 
-  getTrainerReviews: async (
-    staffId: string,
-    params?: GetTrainerReviewsParams
-  ): Promise<TrainerReviewDetail> => {
+  getTrainerReviews: async ({
+    staffId,
+    signal,
+    ...params
+  }: GetTrainerReviewsParams & {
+    staffId: string
+    signal?: AbortSignal
+  }): Promise<TrainerReviewDetail> => {
     const res = await api.get<{ success: boolean; data: TrainerReviewDetail }>(
       `/members/me/trainers/${staffId}/reviews`,
-      { params }
+      { params: Object.keys(params).length > 0 ? params : undefined, signal }
     )
     return res.data.data
   },

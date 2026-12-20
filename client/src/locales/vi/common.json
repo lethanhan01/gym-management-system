@@ -28,6 +28,8 @@
     "logout": "Đăng xuất",
     "closeMenu": "Đóng menu",
     "openMenu": "Mở menu",
+    "collapseSidebar": "Thu gọn thanh bên",
+    "expandSidebar": "Mở rộng thanh bên",
     "workout": "Luyện tập",
     "subscription": "Gói tập",
     "students": "Học viên",
@@ -245,6 +247,19 @@
           "title": "Phản hồi đã bị từ chối",
           "message": "Phản hồi của bạn đã bị từ chối."
         }
+      },
+      "promotion": {
+        "referralReward": {
+          "title": "Nhận mã khuyến mãi giảm 100%",
+          "messageWithMember": "Hội viên {{referredMemberName}} bạn giới thiệu đã thanh toán gói tập thành công. Mã giảm 100% của bạn: {{promoCode}}",
+          "message": "Bạn nhận được mã khuyến mãi giảm 100%: {{promoCode}}"
+        }
+      },
+      "news": {
+        "published": {
+          "title": "Tin mới: {{category}}",
+          "message": "{{title}}"
+        }
       }
     }
   },
@@ -252,5 +267,223 @@
   "noData": "Không có dữ liệu",
   "ok": "Đồng ý",
   "yes": "Có",
-  "no": "Không"
+  "no": "Không",
+  "theme": {
+    "title": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "switchToLight": "Chuyển sang giao diện sáng",
+    "switchToDark": "Chuyển sang giao diện tối",
+    "appearanceTitle": "Giao diện & Hiển thị",
+    "appearanceDesc": "Tùy chỉnh chế độ sáng hoặc tối cho giao diện ứng dụng."
+  },
+  "promotions": {
+    "title": "Quản lý khuyến mãi",
+    "eyebrow": "Ưu đãi & Khuyến mãi",
+    "description": "Tạo và quản lý chương trình giảm giá theo thời gian và mã khuyến mãi 6 ký tự (giảm 100%).",
+    "createBtn": "Tạo khuyến mãi",
+    "editTitle": "Chỉnh sửa khuyến mãi",
+    "createTitle": "Tạo khuyến mãi mới",
+    "searchPlaceholder": "Tìm theo tên hoặc mã 6 ký tự...",
+    "emptyTitle": "Chưa có chương trình khuyến mãi",
+    "emptyDescription": "Tạo chương trình khuyến mãi theo thời gian hoặc mã 6 ký tự giảm 100% đầu tiên.",
+    "filterAllTypes": "Tất cả loại",
+    "filterAllSources": "Tất cả nguồn",
+    "filterAllStatuses": "Tất cả trạng thái",
+    "typeTimeBased": "Theo thời gian (Tự động)",
+    "typePromoCode": "Mã 6 ký tự (Giảm 100%)",
+    "sourceManual": "Tạo thủ công",
+    "sourceReferral": "Thưởng giới thiệu",
+    "discountPercent": "Phần trăm (%)",
+    "discountFixed": "Số tiền cố định (VNĐ)",
+    "allPackages": "Tất cả gói tập",
+    "selectedPackagesCount": "{{count}} gói đã chọn",
+    "unlimited": "Không giới hạn",
+    "noExpiry": "Không hết hạn",
+    "anyone": "Mọi hội viên",
+    "usedBadge": "Đã dùng",
+    "availableBadge": "Chưa dùng",
+    "copyCode": "Sao chép mã",
+    "copiedCode": "Đã sao chép mã {{code}}",
+    "generateRandom": "Tạo ngẫu nhiên",
+    "confirmDeleteTitle": "Xóa khuyến mãi?",
+    "confirmDeleteDesc": "Khuyến mãi này sẽ ngừng hoạt động và không thể sử dụng tiếp.",
+    "toastCreated": "Đã tạo khuyến mãi thành công",
+    "toastUpdated": "Đã cập nhật khuyến mãi",
+    "toastStatusUpdated": "Đã cập nhật trạng thái khuyến mãi",
+    "toastDeleted": "Đã xóa khuyến mãi",
+    "table": {
+      "nameCode": "Tên / Mã",
+      "type": "Loại",
+      "discount": "Mức giảm",
+      "period": "Thời gian",
+      "usage": "Lượt dùng",
+      "assignee": "Hội viên",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "form": {
+      "name": "Tên khuyến mãi",
+      "namePlaceholder": "VD: Ưu đãi hè 2026 / Voucher VIP",
+      "description": "Mô tả (tùy chọn)",
+      "descriptionPlaceholder": "Ghi chú phạm vi hoặc điều kiện áp dụng...",
+      "type": "Loại khuyến mãi",
+      "code": "Mã khuyến mãi (6 ký tự)",
+      "codePlaceholder": "VD: A7K9M2",
+      "codeFixedDiscountNote": "Mã khuyến mãi 6 ký tự luôn áp dụng giảm 100% giá gói tập.",
+      "discountType": "Hình thức giảm",
+      "discountValue": "Giá trị giảm",
+      "startsAt": "Bắt đầu từ",
+      "endsAt": "Kết thúc lúc",
+      "maxUses": "Số lượt dùng tối đa",
+      "assignedMember": "Gắn cho hội viên (tùy chọn)",
+      "assignedMemberPlaceholder": "Để trống nếu mọi hội viên đều dùng được",
+      "applyToAllPackages": "Áp dụng cho tất cả gói tập",
+      "selectPackages": "Chọn các gói tập áp dụng",
+      "immutableNotice": "Khuyến mãi đã có lượt dùng nên không thể sửa loại, mã hoặc mức giảm."
+    },
+    "checkout": {
+      "title": "Khuyến mãi & Ưu đãi",
+      "promoCodeLabel": "Mã khuyến mãi (6 ký tự)",
+      "promoCodePlaceholder": "Nhập mã 6 ký tự (VD: A7K9M2)",
+      "applyBtn": "Áp dụng",
+      "removeBtn": "Gỡ mã",
+      "originalPrice": "Giá gốc",
+      "discountLabel": "Giảm giá",
+      "finalPrice": "Tổng thanh toán",
+      "freeBadge": "Miễn phí (0đ — đã áp dụng giảm 100%)",
+      "freeNote": "Đơn hàng của bạn được giảm 100% (0đ). Không cần nhập thông tin thanh toán, nhấn xác nhận để kích hoạt ngay.",
+      "referralApplied": "Ưu đãi giới thiệu hội viên mới (-50%)",
+      "timeBasedApplied": "Khuyến mãi tự động: {{name}}",
+      "promoCodeApplied": "Mã khuyến mãi {{code}} (-100%)",
+      "referralCodeLabel": "Mã giới thiệu (không bắt buộc)",
+      "referralCodePlaceholder": "VD: MEM-2026-000001",
+      "referralCodeHint": "Nhập mã thành viên người giới thiệu để giảm 50% gói đầu tiên."
+    },
+    "memberCard": {
+      "title": "Ưu đãi & Giới thiệu bạn bè",
+      "myReferralCode": "Mã giới thiệu của bạn",
+      "referralHint": "Chia sẻ mã này cho bạn mới đăng ký: bạn mới giảm 50% gói đầu, bạn nhận ngay mã giảm 100%.",
+      "referredCount": "Đã giới thiệu thành công: {{count}} hội viên",
+      "pendingReferralBadge": "Bạn đang có ưu đãi giảm 50% cho lần mua gói tập đầu tiên!",
+      "myVouchersTitle": "Mã giảm 100% của bạn",
+      "noVouchers": "Chưa có mã khuyến mãi 6 ký tự nào.",
+      "activeCampaignsTitle": "Khuyến mãi đang diễn ra (Tự động áp dụng)"
+    },
+    "invoice": {
+      "originalAmount": "Giá gốc",
+      "discountAmount": "Giảm giá",
+      "appliedPromo": "Ưu đãi áp dụng",
+      "none": "Không áp dụng"
+    }
+  },
+  "news": {
+    "eyebrow": "Truyền thông & Nội dung",
+    "title": "Quản lý tin tức",
+    "description": "Soạn thảo, xuất bản tin tức khuyến mãi, thông báo phòng tập và gửi thông báo LINE tới hội viên.",
+    "defaultCategory": "Tin tức CLB",
+    "pinnedBadge": "Nổi bật",
+    "readMore": "Đọc bài viết",
+    "viewAll": "Xem tất cả",
+    "createBtn": "Tạo bài viết",
+    "searchPlaceholder": "Tìm theo tiêu đề hoặc tóm tắt...",
+    "filterAllCategories": "Tất cả chủ đề",
+    "filterAllStatuses": "Mọi trạng thái",
+    "emptyTitle": "Chưa có bài viết nào",
+    "emptyDescription": "Thử đổi bộ lọc hoặc tạo bài viết mới để chia sẻ tới hội viên.",
+    "loadFailed": "Không thể tải danh sách tin tức.",
+    "detailNotFoundTitle": "Bài viết không tồn tại hoặc đã bị gỡ",
+    "detailNotFoundDesc": "Tin tức này có thể đã được lưu trữ hoặc xóa bởi Ban quản lý.",
+    "backToNews": "Quay lại danh sách tin tức",
+    "categories": {
+      "promotion": "Khuyến mãi",
+      "gym_announcement": "Thông báo CLB",
+      "fitness_news": "Tin thể hình",
+      "training_nutrition": "Tập luyện & Dinh dưỡng",
+      "event": "Sự kiện"
+    },
+    "statuses": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "archived": "Lưu trữ"
+    },
+    "table": {
+      "article": "Bài viết",
+      "category": "Chủ đề",
+      "status": "Trạng thái",
+      "lineStatus": "Thông báo LINE",
+      "publishedAt": "Ngày đăng",
+      "actions": "Thao tác",
+      "lineSentAt": "Đã gửi {{time}}",
+      "lineNotSent": "Chưa gửi",
+      "notPublished": "—"
+    },
+    "actions": {
+      "pin": "Ghim nổi bật",
+      "unpin": "Bỏ ghim",
+      "publish": "Xuất bản",
+      "archive": "Lưu trữ",
+      "resendLine": "Gửi lại LINE",
+      "edit": "Chỉnh sửa",
+      "delete": "Xóa bài"
+    },
+    "confirm": {
+      "publishTitle": "Xuất bản bài viết & gửi LINE?",
+      "publishDesc": "Bài viết này chưa từng gửi thông báo. Khi xuất bản, hệ thống sẽ tự động gửi LINE Flex Message và thông báo chuông tới toàn bộ hội viên đang hoạt động.",
+      "publishConfirm": "Xuất bản & Gửi LINE",
+      "resendLineTitle": "Gửi lại thông báo LINE?",
+      "resendLineDesc": "Hệ thống sẽ gửi lại LINE Flex Message cho bài viết này tới toàn bộ hội viên đã liên kết LINE.",
+      "resendLineConfirm": "Gửi thông báo LINE",
+      "deleteTitle": "Xóa bài viết này?",
+      "deleteDesc": "Bài viết sẽ bị gỡ khỏi Dashboard và danh sách tin tức của hội viên."
+    },
+    "toast": {
+      "created": "Đã tạo bài viết mới.",
+      "createdAndPublished": "Đã xuất bản bài viết và kích hoạt gửi thông báo LINE.",
+      "updated": "Đã cập nhật bài viết.",
+      "published": "Đã xuất bản bài viết.",
+      "archived": "Đã chuyển bài viết sang lưu trữ.",
+      "pinned": "Đã ghim bài viết nổi bật.",
+      "unpinned": "Đã bỏ ghim bài viết.",
+      "deleted": "Đã xóa bài viết.",
+      "lineResent": "Đã gửi thông báo LINE tới {{count}} hội viên.",
+      "lineResentNoRecipients": "Không có hội viên nào liên kết LINE hoặc tính năng LINE đang tắt.",
+      "coverUploaded": "Đã tải ảnh bìa lên thành công."
+    },
+    "form": {
+      "createTitle": "Tạo bài viết mới",
+      "editTitle": "Chỉnh sửa bài viết",
+      "title": "Tiêu đề bài viết",
+      "titlePlaceholder": "VD: Toàn cảnh Mr. Olympia 2026 / Ưu đãi gói 12 tháng",
+      "category": "Chủ đề",
+      "status": "Trạng thái",
+      "isPinned": "Ghim nổi bật lên đầu Dashboard",
+      "summary": "Tóm tắt ngắn",
+      "summaryPlaceholder": "Mô tả ngắn gọn 1–2 câu hiển thị trên thẻ tin và thông báo LINE...",
+      "content": "Nội dung bài viết",
+      "contentPlaceholder": "Hỗ trợ Markdown nhẹ: ## Tiêu đề phụ, **in đậm**, *in nghiêng*, - gạch đầu dòng...",
+      "contentHint": "Hỗ trợ cú pháp: ## Tiêu đề, ### Tiểu mục, **in đậm**, *in nghiêng*, - danh sách.",
+      "tabWrite": "Soạn thảo",
+      "tabPreview": "Xem trước",
+      "previewEmpty": "Nhập nội dung để xem trước hiển thị.",
+      "coverLabel": "Ảnh bìa bài viết (tùy chọn)",
+      "coverModeUpload": "Tải ảnh từ máy",
+      "coverModeUrl": "Dán URL ảnh HTTPS",
+      "coverUrlPlaceholder": "https://images.unsplash.com/...",
+      "coverUploadBtn": "Chọn ảnh bìa (JPG/PNG/WebP <= 5MB)",
+      "coverUploading": "Đang tải ảnh lên...",
+      "coverRemove": "Xóa ảnh",
+      "coverInvalidType": "Chỉ hỗ trợ định dạng JPG, PNG hoặc WebP.",
+      "coverTooLarge": "Dung lượng ảnh vượt quá 5MB.",
+      "publishLineNotice": "Lưu ở trạng thái Xuất bản sẽ tự động gửi thông báo LINE và chuông ứng dụng tới toàn bộ hội viên đang hoạt động (chỉ gửi 1 lần đầu).",
+      "saveDraft": "Lưu bài viết",
+      "savePublish": "Xuất bản & Gửi LINE"
+    },
+    "member": {
+      "dashboardTitle": "Tin tức & Thông báo mới",
+      "pageEyebrow": "Bảng tin RoGym",
+      "pageTitle": "Tin tức & Sự kiện",
+      "pageDescription": "Cập nhật khuyến mãi, thông báo phòng tập, kiến thức tập luyện và các giải đấu thể hình mới nhất."
+    }
+  }
 }

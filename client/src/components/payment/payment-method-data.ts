@@ -1,5 +1,5 @@
 import { Banknote, CreditCard, Wallet, type LucideIcon } from 'lucide-react'
-import type { PaymentMethod } from '@/services/payment.service'
+import type { PaymentMethod } from '@/types/payment'
 import i18n from '@/lib/i18n'
 
 export interface PaymentMethodOption {

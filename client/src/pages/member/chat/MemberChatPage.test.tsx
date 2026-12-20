@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import MemberChatPage from './MemberChatPage'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 
 const mockedNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {
@@ -36,7 +36,7 @@ vi.mock('@/services/chat.service', () => ({
   default: {
     getConversations: vi.fn().mockResolvedValue([]),
     getActiveConversation: vi.fn().mockResolvedValue({ eligibility: 'READY', conversation: null }),
-    connect: vi.fn(),
+    connect: vi.fn(() => ({ connected: false })),
     disconnect: vi.fn(),
     onNewMessage: vi.fn(() => () => {}),
     onUserTyping: vi.fn(() => () => {}),
@@ -52,7 +52,7 @@ vi.mock('@/services/chat.service', () => ({
   chatService: {
     getConversations: vi.fn().mockResolvedValue([]),
     getActiveConversation: vi.fn().mockResolvedValue({ eligibility: 'READY', conversation: null }),
-    connect: vi.fn(),
+    connect: vi.fn(() => ({ connected: false })),
     disconnect: vi.fn(),
     onNewMessage: vi.fn(() => () => {}),
     onUserTyping: vi.fn(() => () => {}),
@@ -277,5 +277,37 @@ describe('MemberChatPage Component', () => {
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
+  })
+
+  it('connects WebSocket only when READY and disconnects on unmount', async () => {
+    const initSocketSpy = vi.fn()
+    const cleanupSocketSpy = vi.fn()
+    useChatStore.setState({
+      initSocket: initSocketSpy,
+      cleanupSocket: cleanupSocketSpy,
+      memberChatEligibility: 'NO_PT_PACKAGE',
+    })
+
+    const { rerender, unmount } = render(
+      <MemoryRouter>
+        <MemberChatPage />
+      </MemoryRouter>
+    )
+
+    expect(initSocketSpy).not.toHaveBeenCalled()
+
+    useChatStore.setState({ memberChatEligibility: 'READY' })
+    rerender(
+      <MemoryRouter>
+        <MemberChatPage />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(initSocketSpy).toHaveBeenCalledWith('jwt-token')
+    })
+
+    unmount()
+    expect(cleanupSocketSpy).toHaveBeenCalledTimes(1)
   })
 })

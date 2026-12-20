@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Alert, Page, PageHeader } from '@/components/ui'
+import { Alert } from '@/components/ui/feedback'
+import { Page, PageHeader } from '@/components/ui/layout'
 import { SessionConfigModal } from './create-session/SessionConfigModal'
 import { useCreateWorkoutSession } from './create-session/useCreateWorkoutSession'
 import { WorkoutPlanList } from './create-session/WorkoutPlanList'

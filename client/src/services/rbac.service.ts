@@ -1,68 +1,43 @@
 import api from './api'
 
-export interface Permission {
-  permissionId: string
-  code: string
-  name: string
-  description: string | null
-}
-
-export interface Group {
-  groupId: string
-  name: string
-  description: string | null
-  memberCount: number
-  permissionCount: number
-  permissions?: Permission[]
-  createdAt: string
-  deletedAt: string | null
-}
-
-export interface GroupDetail extends Group {
-  permissions: Permission[]
-}
-
-export interface User {
-  userId: string
-  email: string
-  fullName: string
-  phone: string | null
-  status: string
-  roles: string[]
-  createdAt: string
-  deletedAt: string | null
-}
+import type { Permission, Group, GroupDetail, User } from '@/types/rbac'
 
 export const rbacService = {
   // Permissions
-  listPermissions: async (params?: { page?: number; pageSize?: number; resource?: string }): Promise<{ data: Permission[]; total: number }> => {
+  listPermissions: async ({
+    signal,
+    ...params
+  }: { page?: number; pageSize?: number; resource?: string; signal?: AbortSignal } = {}): Promise<{ data: Permission[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: Permission[]
       meta: { total: number }
-    }>('/permissions', { params })
+    }>('/permissions', { params, ...(signal ? { signal } : {}) })
     return { data: res.data.data, total: res.data.meta.total }
   },
 
-  getPermission: async (id: string): Promise<Permission> => {
-    const res = await api.get<{ success: boolean; data: Permission }>(`/permissions/${id}`)
+  getPermission: async ({ id, signal }: { id: string; signal?: AbortSignal }): Promise<Permission> => {
+    const res = await api.get<{ success: boolean; data: Permission }>(`/permissions/${id}`, { signal })
     return res.data.data
   },
 
   // Groups
-  listGroups: async (params?: {
-    page?: number; pageSize?: number; search?: string; includeDeleted?: boolean
-  }): Promise<{ data: Group[]; total: number }> => {
+  listGroups: async ({
+    signal,
+    ...params
+  }: {
+    page?: number; pageSize?: number; search?: string; includeDeleted?: boolean; signal?: AbortSignal
+  } = {}): Promise<{ data: Group[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: Group[]
       meta: { total: number; totalItems?: number }
-    }>('/groups', { params })
+    }>('/groups', { params, ...(signal ? { signal } : {}) })
     return { data: res.data.data, total: res.data.meta.totalItems ?? res.data.meta.total }
   },
 
-  getGroup: async (id: string): Promise<GroupDetail> => {
-    const res = await api.get<{ success: boolean; data: GroupDetail }>(`/groups/${id}`)
+  getGroup: async ({ id, signal }: { id: string; signal?: AbortSignal }): Promise<GroupDetail> => {
+    const res = await api.get<{ success: boolean; data: GroupDetail }>(`/groups/${id}`, { signal })
     return res.data.data
   },
 
@@ -88,19 +63,22 @@ export const rbacService = {
   },
 
   // Users admin
-  listUsers: async (params?: {
-    page?: number; pageSize?: number; search?: string; groupId?: string; role?: string; status?: string
-  }): Promise<{ data: User[]; total: number }> => {
+  listUsers: async ({
+    signal,
+    ...params
+  }: {
+    page?: number; pageSize?: number; search?: string; groupId?: string; role?: string; status?: string; signal?: AbortSignal
+  } = {}): Promise<{ data: User[]; total: number }> => {
     const res = await api.get<{
       success: boolean
       data: User[]
       meta: { total: number; totalItems?: number }
-    }>('/users', { params })
+    }>('/users', { params, ...(signal ? { signal } : {}) })
     return { data: res.data.data, total: res.data.meta.totalItems ?? res.data.meta.total }
   },
 
-  getUser: async (id: string): Promise<User> => {
-    const res = await api.get<{ success: boolean; data: User }>(`/users/${id}`)
+  getUser: async ({ id, signal }: { id: string; signal?: AbortSignal }): Promise<User> => {
+    const res = await api.get<{ success: boolean; data: User }>(`/users/${id}`, { signal })
     return res.data.data
   },
 

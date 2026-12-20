@@ -12,6 +12,10 @@ import {
   buildFeedbackRespondedFlex,
   buildFlexBubbleBase,
   buildHelpAutoReplyFlex,
+  buildNewsPublishedFlex,
+  buildNutritionAdviceFlex,
+  buildNutritionMealReminderFlex,
+  buildNutritionPlanAssignedFlex,
   buildPaymentSuccessFlex,
   buildSubscriptionExpiringFlex,
   buildTrainingBookingCancelledFlex,
@@ -21,10 +25,12 @@ import {
   buildTrainingReminderFlex,
   buildTrainingStartingFlex,
   buildWelcomeFlex,
+  buildWorkoutPlanAssignedFlex,
   createFlexBadge,
   createFlexButton,
   createKeyValueRow,
   formatAmount,
+  formatMacroSummary,
   LineFlexBox,
   LineFlexComponent,
   LineFlexMessage,
@@ -1041,6 +1047,216 @@ describe('LineFlexBuilder, LineFlexTokens & LineFlexLocales (Phase 1)', () => {
       expect(res.altText.length).toBeLessThanOrEqual(400)
       const primaryBtn = res.contents.footer?.contents[0] as { action: { label: string } }
       expect(primaryBtn.action.label.length).toBeLessThanOrEqual(40)
+    })
+  })
+
+  describe('Tầng 5: 3 Builder Mới (WorkoutPlan, NutritionPlan, NutritionAdvice) & formatMacroSummary', () => {
+    it('formatMacroSummary kết hợp đúng các chỉ số không null và trả undefined khi trống', () => {
+      expect(formatMacroSummary({})).toBeUndefined()
+      expect(
+        formatMacroSummary({
+          calories: 2000,
+          proteinG: 150,
+          carbsG: 200,
+          fatG: 60,
+          waterMl: 2500,
+        })
+      ).toBe('2000 kcal · P 150g · C 200g · F 60g · 2500 ml')
+    })
+
+    it('buildWorkoutPlanAssignedFlex hoạt động đúng cho cả vi và ja', () => {
+      const vi = buildWorkoutPlanAssignedFlex(
+        { planName: 'Tăng cơ 4 buổi', trainerName: 'Alex', startDate: '28/11/2026', daysPerWeek: 4 },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fworkout%2Fplan'
+      )
+      expect(vi.type).toBe('flex')
+      expect(vi.altText).toContain('Tăng cơ 4 buổi')
+
+      const ja = buildWorkoutPlanAssignedFlex(
+        { planName: '筋肥大4日', trainerName: 'Alex', startDate: '2026/11/28', daysPerWeek: 4 },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fworkout%2Fplan'
+      )
+      expect(ja.altText).toContain('筋肥大4日')
+    })
+
+    it('buildNutritionPlanAssignedFlex phân biệt rõ assigned và shared (vi & ja)', () => {
+      const assigned = buildNutritionPlanAssignedFlex(
+        {
+          mode: 'assigned',
+          planName: 'Giảm mỡ 1800',
+          goalType: 'fat_loss',
+          trainerName: 'Alex',
+          startDate: '28/11/2026',
+          mealCount: 4,
+          macros: { calories: 1800, proteinG: 140 },
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      expect(assigned.altText).toContain('gán giáo án dinh dưỡng')
+
+      const shared = buildNutritionPlanAssignedFlex(
+        {
+          mode: 'shared',
+          planName: '減量プラン',
+          goalType: 'fat_loss',
+          trainerName: 'Alex',
+          mealCount: 3,
+          ctaKind: 'chat',
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fchat'
+      )
+      expect(shared.altText).toContain('共有しました')
+    })
+
+    it('buildNutritionAdviceFlex đổi label nút CTA theo hasActiveNutritionPlan', () => {
+      const withPlan = buildNutritionAdviceFlex(
+        {
+          topic: 'Bổ sung đạm',
+          advice: 'Uống 1 muỗng whey sau tập',
+          trainerName: 'Alex',
+          macros: { calories: 2100, proteinG: 160 },
+          hasActiveNutritionPlan: true,
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      const btnWithPlan = withPlan.contents.footer?.contents[0] as { action: { label: string } }
+      expect(btnWithPlan.action.label).toBe('Mở giáo án dinh dưỡng')
+
+      const withoutPlan = buildNutritionAdviceFlex(
+        {
+          topic: '水分補給',
+          advice: '1日2.5Lを目安に飲みましょう',
+          trainerName: 'Alex',
+          hasActiveNutritionPlan: false,
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fchat'
+      )
+      const btnWithoutPlan = withoutPlan.contents.footer?.contents[0] as {
+        action: { label: string }
+      }
+      expect(btnWithoutPlan.action.label).toBe('チャットで詳細を見る')
+    })
+
+    it('buildNutritionMealReminderFlex dựng thẻ gọn 2–3 hàng cho cả VI và JA, giới hạn 8 món & fallback portion', () => {
+      const breakfastVi = buildNutritionMealReminderFlex(
+        {
+          mealType: 'breakfast',
+          mealName: 'Yến mạch sữa tươi & trứng ốp la',
+          macros: { calories: 460, proteinG: 28, carbsG: 52, fatG: 15 },
+          items: [
+            { foodName: 'Yến mạch cán dẹt', quantity: 60, unit: 'g' },
+            { foodName: 'Sữa tươi tách béo', quantity: 200, unit: 'ml' },
+            { foodName: 'Whey Protein', quantity: 1.5, unit: 'muỗng' },
+          ],
+          notes: '07:00 – Dùng ít dầu oliu.',
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+
+      const badgeVi = breakfastVi.contents.header?.contents[1] as LineFlexBox
+      expect(badgeVi.backgroundColor).toBe(FLEX_BADGE_TONES.success.backgroundColor)
+      expect((badgeVi.contents[0] as { text: string }).text).toBe('BỮA SÁNG')
+      expect(breakfastVi.altText).toBe('[RoGym] Bữa sáng: Yến mạch sữa tươi & trứng ốp la')
+
+      const rowsVi = (breakfastVi.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(rowsVi).toHaveLength(3)
+      expect((rowsVi[0].contents[1] as { text: string }).text).toBe('460 kcal · P 28g · C 52g · F 15g')
+      expect((rowsVi[1].contents[1] as { text: string }).text).toBe(
+        '1. Yến mạch cán dẹt — 60g\n2. Sữa tươi tách béo — 200ml\n3. Whey Protein — 1.5 muỗng'
+      )
+      expect((rowsVi[2].contents[1] as { text: string }).text).toBe('07:00 – Dùng ít dầu oliu.')
+
+      const overflowJa = buildNutritionMealReminderFlex(
+        {
+          mealType: 'post_workout',
+          mealName: 'トレ後リカバリー',
+          items: Array.from({ length: 10 }, (_, idx) => ({
+            foodName: `食材${idx + 1}`,
+            quantity: 50,
+            unit: 'g',
+          })),
+        },
+        'ja',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+
+      const badgeJa = overflowJa.contents.header?.contents[1] as LineFlexBox
+      expect(badgeJa.backgroundColor).toBe(FLEX_BADGE_TONES.info.backgroundColor)
+      expect((badgeJa.contents[0] as { text: string }).text).toBe('トレ後')
+      const rowsJa = (overflowJa.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(rowsJa).toHaveLength(1)
+      expect((rowsJa[0].contents[1] as { text: string }).text).toContain('...他2品')
+
+      const fallbackPortion = buildNutritionMealReminderFlex(
+        {
+          mealType: 'dinner',
+          mealName: 'Bữa tối đơn giản',
+          items: [],
+          portion: '160g cá hồi + 150g khoai lang',
+          notes: 'x'.repeat(300),
+        },
+        'vi',
+        'https://liff.line.me/test?redirect=%2Fmember%2Fnutrition'
+      )
+      const fallbackRows = (fallbackPortion.contents.body?.contents.slice(2) ?? []) as LineFlexBox[]
+      expect(fallbackRows).toHaveLength(2)
+      expect((fallbackRows[0].contents[1] as { text: string }).text).toBe(
+        '160g cá hồi + 150g khoai lang'
+      )
+      expect((fallbackRows[1].contents[1] as { text: string }).text.length).toBe(240)
+    })
+
+    it('17.1 buildNewsPublishedFlex tạo Flex Bubble hợp lệ cho vi/ja, map tone theo chủ đề và chỉ gắn hero khi có URL', () => {
+      const liffUrl = 'https://liff.line.me/test?redirect=%2Fmember%2Fnews%2F42'
+      const flexVi = buildNewsPublishedFlex(
+        {
+          title: 'Toàn cảnh Mr. Olympia 2026: ' + 'A'.repeat(150),
+          summary: 'Tóm tắt chi tiết giải đấu: ' + 'B'.repeat(250),
+          category: 'fitness_news',
+          publishedAt: '18/12/2026',
+        },
+        'vi',
+        liffUrl,
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48'
+      )
+
+      expect(flexVi.type).toBe('flex')
+      expect(flexVi.contents.hero?.type).toBe('image')
+      expect(flexVi.contents.hero?.url).toBe(
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48'
+      )
+      const badgeVi = flexVi.contents.header?.contents[1] as LineFlexBox
+      expect(badgeVi.backgroundColor).toBe(FLEX_BADGE_TONES.success.backgroundColor)
+      const titleNode = flexVi.contents.body?.contents[0] as { text: string }
+      expect(titleNode.text.length).toBeLessThanOrEqual(120)
+
+      const flexPromoJa = buildNewsPublishedFlex(
+        {
+          title: '年末キャンペーン 25% OFF',
+          summary: '6ヶ月・12ヶ月プラン更新で特別割引。',
+          category: 'promotion',
+          publishedAt: '2026/12/18',
+        },
+        'ja',
+        liffUrl
+      )
+
+      expect(flexPromoJa.contents.hero).toBeUndefined()
+      const badgeJa = flexPromoJa.contents.header?.contents[1] as LineFlexBox
+      expect(badgeJa.backgroundColor).toBe(FLEX_BADGE_TONES.warning.backgroundColor)
+      expect(flexPromoJa.altText).toContain('[RoGym]')
+      const primaryBtn = flexPromoJa.contents.footer?.contents[0] as {
+        action: { label: string; uri: string }
+      }
+      expect(primaryBtn.action.label).toBe('記事を読む')
+      expect(primaryBtn.action.uri).toBe(liffUrl)
     })
   })
 })

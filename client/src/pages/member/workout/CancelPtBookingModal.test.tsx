@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { CancelPtBookingModal } from './CancelPtBookingModal'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 vi.mock('@/services/training-session.service', () => ({
   trainingSessionService: {
@@ -90,5 +91,59 @@ describe('CancelPtBookingModal', () => {
     expect(
       screen.queryByRole('button', { name: /Xác nhận hủy/i })
     ).not.toBeInTheDocument()
+  })
+
+  it('resets reason when modal is closed and reopened or switched to another session', () => {
+    const firstSession = makeScheduledSession(4)
+    const secondSession: TrainingSession = { ...makeScheduledSession(5), sessionId: '56' }
+
+    const { rerender } = render(
+      <CancelPtBookingModal
+        open={true}
+        session={firstSession}
+        onClose={vi.fn()}
+        onSuccess={vi.fn()}
+      />
+    )
+
+    const textarea = screen.getByPlaceholderText(/Ví dụ: Bận việc đột xuất/i)
+    fireEvent.change(textarea, { target: { value: 'Lý do cũ' } })
+    expect(textarea).toHaveValue('Lý do cũ')
+
+    rerender(
+      <CancelPtBookingModal
+        open={false}
+        session={firstSession}
+        onClose={vi.fn()}
+        onSuccess={vi.fn()}
+      />
+    )
+
+    rerender(
+      <CancelPtBookingModal
+        open={true}
+        session={firstSession}
+        onClose={vi.fn()}
+        onSuccess={vi.fn()}
+      />
+    )
+
+    expect(screen.getByPlaceholderText(/Ví dụ: Bận việc đột xuất/i)).toHaveValue('')
+
+    fireEvent.change(screen.getByPlaceholderText(/Ví dụ: Bận việc đột xuất/i), {
+      target: { value: 'Lý do buổi 1' },
+    })
+    expect(screen.getByPlaceholderText(/Ví dụ: Bận việc đột xuất/i)).toHaveValue('Lý do buổi 1')
+
+    rerender(
+      <CancelPtBookingModal
+        open={true}
+        session={secondSession}
+        onClose={vi.fn()}
+        onSuccess={vi.fn()}
+      />
+    )
+
+    expect(screen.getByPlaceholderText(/Ví dụ: Bận việc đột xuất/i)).toHaveValue('')
   })
 })

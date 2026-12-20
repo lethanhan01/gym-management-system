@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AxiosError, type AxiosResponse } from 'axios'
 import LiffEntryPage from './LiffEntryPage'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import i18n from '@/lib/i18n'
 
 const mocks = vi.hoisted(() => ({
@@ -66,7 +65,6 @@ describe('LiffEntryPage', () => {
     await i18n.changeLanguage('vi')
     localStorage.clear()
     useAuthStore.getState().clearAuth()
-    useSubscriptionStore.getState().clear()
     liff.isLoggedIn.mockReturnValue(true)
     liff.getDecodedIDToken.mockReturnValue({ exp: Math.floor(Date.now() / 1000) + 3_600 })
     liff.getIDToken.mockReturnValue('line-id-token')
@@ -221,5 +219,16 @@ describe('LiffEntryPage', () => {
 
     expect(await screen.findByText('LINEでログイン中...')).toBeVisible()
     expect(localStorage.getItem('gym-locale')).toBe('ja')
+  })
+
+  it('renders retry button and back to login link on LIFF initialization failure', async () => {
+    mocks.initLiff.mockRejectedValue(new Error('LIFF initialization failed'))
+
+    renderEntry()
+
+    expect(await screen.findByRole('button', { name: 'Thử lại' })).toBeInTheDocument()
+    const backLink = screen.getByRole('link', { name: 'Quay lại đăng nhập' })
+    expect(backLink).toBeInTheDocument()
+    expect(backLink).toHaveAttribute('href', '/login')
   })
 })

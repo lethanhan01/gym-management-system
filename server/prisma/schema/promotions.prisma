@@ -1,0 +1,109 @@
+enum PromotionType {
+  time_based
+  promo_code
+
+  @@map("promotion_type")
+}
+
+enum PromotionSource {
+  manual
+  referral_reward
+
+  @@map("promotion_source")
+}
+
+enum PromotionDiscountType {
+  percent
+  fixed
+
+  @@map("promotion_discount_type")
+}
+
+enum PromotionStatus {
+  active
+  inactive
+
+  @@map("promotion_status")
+}
+
+enum ReferralStatus {
+  pending
+  rewarded
+
+  @@map("referral_status")
+}
+
+enum PaymentDiscountType {
+  none
+  time_based
+  promo_code
+  referral_50
+
+  @@map("payment_discount_type")
+}
+
+model Promotion {
+  promotionId        BigInt                @id @default(autoincrement()) @map("promotion_id")
+  name               String                @db.VarChar(120)
+  description        String?               @db.VarChar(500)
+  type               PromotionType
+  source             PromotionSource       @default(manual)
+  code               String?               @unique @db.VarChar(16)
+  discountType       PromotionDiscountType @map("discount_type")
+  discountValue      Decimal               @map("discount_value") @db.Decimal(12, 2)
+  startsAt           DateTime?             @map("starts_at") @db.Timestamp(6)
+  endsAt             DateTime?             @map("ends_at") @db.Timestamp(6)
+  maxUses            Int?                  @map("max_uses")
+  usedCount          Int                   @default(0) @map("used_count")
+  assignedMemberId   BigInt?               @map("assigned_member_id")
+  applyToAllPackages Boolean               @default(true) @map("apply_to_all_packages")
+  status             PromotionStatus       @default(active)
+  createdByUserId    BigInt?               @map("created_by_user_id")
+  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt          DateTime?             @map("deleted_at") @db.Timestamp(6)
+
+  assignedMember     Member?               @relation("MemberAssignedPromotions", fields: [assignedMemberId], references: [memberId])
+  createdBy          User?                 @relation("UserCreatedPromotions", fields: [createdByUserId], references: [userId])
+  packages           PromotionPackage[]
+  payments           Payment[]
+  rewardedReferral   Referral?             @relation("ReferralRewardPromotion")
+
+  @@index([type, status, startsAt, endsAt])
+  @@index([assignedMemberId, status])
+  @@index([createdByUserId])
+  @@index([deletedAt, createdAt(sort: Desc)])
+  @@map("promotions")
+}
+
+model PromotionPackage {
+  promotionId BigInt    @map("promotion_id")
+  packageId   BigInt    @map("package_id")
+  promotion   Promotion @relation(fields: [promotionId], references: [promotionId], onDelete: Cascade)
+  package     Package   @relation(fields: [packageId], references: [packageId], onDelete: Cascade)
+
+  @@id([promotionId, packageId])
+  @@index([packageId])
+  @@map("promotion_packages")
+}
+
+model Referral {
+  referralId        BigInt         @id @default(autoincrement()) @map("referral_id")
+  referrerMemberId  BigInt         @map("referrer_member_id")
+  referredMemberId  BigInt         @unique @map("referred_member_id")
+  referralCodeUsed  String         @map("referral_code_used") @db.VarChar(30)
+  status            ReferralStatus @default(pending)
+  rewardedPaymentId BigInt?        @unique @map("rewarded_payment_id")
+  rewardPromotionId BigInt?        @unique @map("reward_promotion_id")
+  rewardedAt        DateTime?      @map("rewarded_at") @db.Timestamp(6)
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamp(6)
+
+  referrerMember    Member         @relation("MemberReferralsGiven", fields: [referrerMemberId], references: [memberId])
+  referredMember    Member         @relation("MemberReferralReceived", fields: [referredMemberId], references: [memberId], onDelete: Cascade)
+  rewardPromotion   Promotion?     @relation("ReferralRewardPromotion", fields: [rewardPromotionId], references: [promotionId])
+  payments          Payment[]
+
+  @@index([referrerMemberId, status])
+  @@index([createdAt(sort: Desc)])
+  @@map("referrals")
+}

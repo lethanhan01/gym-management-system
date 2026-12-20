@@ -2,21 +2,13 @@ import { FormEvent, useCallback, useEffect, useState } from 'react'
 import { Building2, Plus, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '@/lib/api-error'
-import { facilityService, type GymRoom } from '@/services/facility.service'
-import {
-  Page,
-  PageHeader,
-  PageSkeleton,
-  PageEmptyState,
-  PageErrorState,
-  Card,
-  Button,
-  ButtonLink,
-  Modal,
-  FormField,
-  Input,
-  Textarea,
-} from '@/components/ui'
+import { facilityService } from '@/services/facility.service'
+import type { GymRoom } from '@/types/facility'
+import { Button, ButtonLink } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Form, FormField, Input, Textarea } from '@/components/ui/forms'
+import { Box, Flex, Grid, Page, PageEmptyState, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
 import { toast } from '@/lib/toast'
 
 export default function FacilityPage() {
@@ -132,26 +124,34 @@ export default function FacilityPage() {
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Grid smCols={2} lgCols={3} gap={4}>
           {rooms.map((room) => (
-            <Card key={room.roomId} variant="compact">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(66,224,158,0.12)] rogym-text-accent">
+            <Card key={room.roomId} as="article" variant="compact">
+              <Flex align="center" justify="center" className="mb-4 h-10 w-10 rounded-xl bg-primary/10 text-primary">
                 <Building2 size={20} />
-              </div>
-              <div className="font-semibold text-white">{room.name}</div>
+              </Flex>
+              <h2 className="font-semibold text-fg-primary">{room.name}</h2>
               {room.roomCode && (
-                <div className="mt-0.5 text-xs rogym-text-dim">{room.roomCode}</div>
+                <p className="mt-0.5 text-xs text-fg-dim">{room.roomCode}</p>
               )}
-              <div className="mt-3 space-y-1 text-sm rogym-text-secondary">
-                {room.roomType && <div>{t('facility.roomType', { type: room.roomType })}</div>}
-                <div>{t('facility.capacity', { n: room.capacity })}</div>
-                {room.description && (
-                  <div className="text-xs rogym-text-dim line-clamp-2">
-                    {room.description}
-                  </div>
+              <Box className="mt-3 space-y-1 text-sm text-fg-secondary">
+                {room.roomType && (
+                  <p>
+                    {t('facility.roomType', {
+                      type: t(`facility.roomTypes.${room.roomType.toLowerCase()}`, {
+                        defaultValue: room.roomType,
+                      }),
+                    })}
+                  </p>
                 )}
-              </div>
-              <div className="mt-5 flex gap-3">
+                <p>{t('facility.capacity', { n: room.capacity })}</p>
+                {room.description && (
+                  <p className="text-xs text-fg-dim line-clamp-2">
+                    {room.description}
+                  </p>
+                )}
+              </Box>
+              <Flex gap={3} className="mt-5">
                 <Button
                   variant="outline-white"
                   size="compact"
@@ -168,10 +168,10 @@ export default function FacilityPage() {
                 >
                   <Wrench size={14} /> {t('facility.equipment')}
                 </ButtonLink>
-              </div>
+              </Flex>
             </Card>
           ))}
-        </div>
+        </Grid>
       )}
 
       <Modal
@@ -195,9 +195,10 @@ export default function FacilityPage() {
           </>
         }
       >
-        <form id="room-form" className="space-y-4" onSubmit={handleSubmit}>
-          <FormField label={t('facility.roomName')} required>
+        <Form id="room-form" className="space-y-4" noValidate onSubmit={handleSubmit}>
+          <FormField label={t('facility.roomName')} htmlFor="facility-room-name" required>
             <Input
+              id="facility-room-name"
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               required
@@ -205,16 +206,18 @@ export default function FacilityPage() {
             />
           </FormField>
 
-          <FormField label={t('facility.roomTypeLabel')}>
+          <FormField label={t('facility.roomTypeLabel')} htmlFor="facility-room-type">
             <Input
+              id="facility-room-type"
               value={formType}
               onChange={(e) => setFormType(e.target.value)}
               placeholder={t('facility.roomTypePlaceholder')}
             />
           </FormField>
 
-          <FormField label={t('facility.capacityLabel')} required>
+          <FormField label={t('facility.capacityLabel')} htmlFor="facility-room-capacity" required>
             <Input
+              id="facility-room-capacity"
               type="number"
               min={1}
               value={formCapacity}
@@ -223,15 +226,16 @@ export default function FacilityPage() {
             />
           </FormField>
 
-          <FormField label={t('facility.description')}>
+          <FormField label={t('facility.description')} htmlFor="facility-room-description">
             <Textarea
+              id="facility-room-description"
               rows={3}
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
               placeholder={t('facility.descriptionPlaceholder')}
             />
           </FormField>
-        </form>
+        </Form>
       </Modal>
     </Page>
   )

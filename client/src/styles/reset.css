@@ -4,14 +4,15 @@
   *::after {
     box-sizing: border-box;
     border-color: var(--border);
+    --tw-ring-offset-color: var(--color-surface-base);
   }
 
   html {
     min-width: 320px;
     scroll-behavior: smooth;
-    background: var(--rogym-bg-base);
-    color: var(--rogym-text-primary);
-    font-family: var(--rogym-font-body);
+    background: var(--color-surface-base);
+    color: var(--color-fg-primary);
+    font-family: var(--font-body);
   }
 
   body {
@@ -19,9 +20,9 @@
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
-    background: var(--rogym-bg-base);
-    color: var(--rogym-text-primary);
-    font-family: var(--rogym-font-body);
+    background: var(--color-surface-base);
+    color: var(--color-fg-primary);
+    font-family: var(--font-body);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -33,6 +34,83 @@
   select,
   textarea {
     font: inherit;
+  }
+
+  /* Triệt tiêu highlight autofill mặc định (WebKit/Chromium/Safari/LINE LIFF — tách riêng để WebView cũ không hủy rule) */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    --tw-inset-shadow: 0 0 0 1000rem
+      var(--input-autofill-bg, var(--color-surface-card)) inset;
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #00000000),
+      var(--tw-ring-offset-shadow, 0 0 #00000000),
+      var(--tw-ring-shadow, 0 0 #00000000), var(--tw-shadow, 0 0 #00000000);
+    -webkit-text-fill-color: var(--color-fg-primary);
+    caret-color: var(--color-fg-primary);
+    filter: none;
+  }
+
+  /* Triệt tiêu highlight autofill chuẩn W3C (Firefox & trình duyệt hỗ trợ :autofill) */
+  input:autofill,
+  textarea:autofill,
+  select:autofill {
+    --tw-inset-shadow: 0 0 0 1000rem
+      var(--input-autofill-bg, var(--color-surface-card)) inset;
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #00000000),
+      var(--tw-ring-offset-shadow, 0 0 #00000000),
+      var(--tw-ring-shadow, 0 0 #00000000), var(--tw-shadow, 0 0 #00000000);
+    -webkit-text-fill-color: var(--color-fg-primary);
+    caret-color: var(--color-fg-primary);
+    filter: none;
+  }
+
+  /* Giữ màu chữ/con trỏ trạng thái lỗi khi ô bị autofill (tách riêng WebKit & chuẩn) */
+  input[aria-invalid="true"]:-webkit-autofill,
+  textarea[aria-invalid="true"]:-webkit-autofill,
+  select[aria-invalid="true"]:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-status-danger-fg);
+    caret-color: var(--color-status-danger-fg);
+  }
+
+  input[aria-invalid="true"]:autofill,
+  textarea[aria-invalid="true"]:autofill,
+  select[aria-invalid="true"]:autofill {
+    -webkit-text-fill-color: var(--color-status-danger-fg);
+    caret-color: var(--color-status-danger-fg);
+  }
+
+  /* Fallback đồng bộ nền autofill sunken cho control thuần bị disabled (Input.tsx cũng set trực tiếp trên container variant) */
+  input:disabled:not([aria-busy="true"]):-webkit-autofill,
+  textarea:disabled:-webkit-autofill,
+  select:disabled:-webkit-autofill {
+    --input-autofill-bg: var(--color-surface-sunken);
+  }
+
+  input:disabled:not([aria-busy="true"]):autofill,
+  textarea:disabled:autofill,
+  select:disabled:autofill {
+    --input-autofill-bg: var(--color-surface-sunken);
+  }
+
+  /* Ẩn nút hiện mật khẩu / nút xóa mặc định của trình duyệt vì RoGym đã có nút tùy biến chuẩn chạm 44px */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   button,
@@ -55,19 +133,19 @@
   }
 
   ::selection {
-    background: rgba(66, 224, 158, 0.3);
-    color: var(--rogym-text-primary);
+    background: var(--color-action-accent-soft);
+    color: var(--color-fg-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--rogym-teal);
+    outline: 2px solid var(--color-action-accent);
     outline-offset: 3px;
   }
 
   /* Global scrollbar — thin green. Override per-container với .app-scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--rogym-border-teal-hover) var(--rogym-bg-deep);
+    scrollbar-color: var(--color-line-accent-hover) var(--color-surface-sunken);
   }
 
   ::-webkit-scrollbar {
@@ -76,15 +154,15 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--rogym-bg-deep);
+    background: var(--color-surface-sunken);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--rogym-border-teal-hover);
+    background: var(--color-line-accent-hover);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--rogym-teal);
+    background: var(--color-action-accent);
   }
 }

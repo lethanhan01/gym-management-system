@@ -17,8 +17,10 @@ model Staff {
   user                 User                 @relation(fields: [userId], references: [userId])
   schedules            StaffSchedule[]
   trainingSessions     TrainingSession[]
-  createdWorkoutPlans  WorkoutPlan[]
-  managedSubscriptions Subscription[]       @relation("SubscriptionTrainer")
+  createdWorkoutPlans    WorkoutPlan[]
+  createdNutritionPlans  NutritionPlan[]       @relation("StaffCreatedNutritionPlans")
+  assignedNutritionPlans MemberNutritionPlan[] @relation("StaffAssignedNutritionPlans")
+  managedSubscriptions   Subscription[]        @relation("SubscriptionTrainer")
   attendanceLogs       StaffAttendanceLog[]
   chatConversations    ChatConversation[]
 

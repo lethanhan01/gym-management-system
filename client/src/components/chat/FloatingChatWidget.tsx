@@ -5,26 +5,18 @@ import {
   X,
   Maximize2,
   ArrowLeft,
-  Dumbbell,
-  Users,
 } from 'lucide-react'
-import { formatDistanceToNow, parseISO, isValid } from 'date-fns'
-import { vi, ja } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import { Avatar } from '@/components/ui/Avatar'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { ChatWindow } from './ChatWindow'
-import { ChatInput } from './ChatInput'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/actions'
+import { Box, Flex } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
+import { ChatWidgetHeaderInfo } from './ChatWidgetHeaderInfo'
+import { FloatingChatBody } from './FloatingChatBody'
 
 export function FloatingChatWidget() {
-  const { t, i18n } = useTranslation('chat')
-  const isJa = i18n.language.startsWith('ja')
+  const { t } = useTranslation('chat')
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -57,20 +49,15 @@ export function FloatingChatWidget() {
   const isMember = user?.roles.includes('member') ?? false
   const isTrainer = user?.roles.some((r) => r === 'trainer' || (r as string) === 'pt') ?? false
 
-  // Không hiển thị nếu chưa đăng nhập hoặc không phải Member/Trainer
   const isEligible = isAuthenticated && (isMember || isTrainer)
-
-  // Ẩn nút nổi nếu đang ở chính trang chat toàn màn hình (/member/chat hoặc /trainer/chat)
   const isCurrentlyOnChatPage =
     location.pathname === '/member/chat' || location.pathname === '/trainer/chat'
 
-  // Tìm cuộc trò chuyện đang được chọn
   const currentConversation = useMemo(() => {
     if (!activeConversationId) return null
     return conversations.find((c) => c.conversationId === activeConversationId) || null
   }, [conversations, activeConversationId])
 
-  // Khi mở widget lần đầu với vai trò Member: tự động chọn active conversation nếu có
   useEffect(() => {
     if (isFloatingOpen && isMember && conversations.length > 0 && !activeConversationId) {
       const activeOne = conversations.find((c) => c.status === 'active') || conversations[0]
@@ -84,7 +71,6 @@ export function FloatingChatWidget() {
     return null
   }
 
-  // Chuyển hướng sang trang chat chuyên dụng
   const handleExpandToFullPage = () => {
     closeFloating()
     if (isMember) {
@@ -102,342 +88,135 @@ export function FloatingChatWidget() {
     ? typingUsers[activeConversationId] || {}
     : {}
 
+  const unreadCountLabel = unreadTotal > 99 ? '99+' : unreadTotal
+  const unreadSuffix = unreadTotal > 0 ? ` (${unreadCountLabel} ${t('unreadShort', 'tin chưa đọc')})` : ''
+  const openChatAriaLabel = `${t('openChat', 'Mở khung trò chuyện')}${unreadSuffix}`
+
   return (
     <>
-      {/* Nút bong bóng tròn nổi ở góc dưới phải */}
       {!isFloatingOpen && (
-        <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
-          <button
-            type="button"
-            data-no-sweep
-            onClick={toggleFloating}
-            className="group relative flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[var(--rogym-teal)] ring-offset-2 ring-offset-[var(--rogym-bg-base)]"
-            style={{
-              backgroundColor: 'var(--rogym-teal)',
-              color: 'var(--rogym-green-dark)',
-              boxShadow: '0 8px 28px rgba(66, 224, 158, 0.45), 0 0 16px rgba(6, 195, 132, 0.35)',
-            }}
-            aria-label={t('openChat', 'Mở khung trò chuyện')}
-          >
-            <MessageSquare
-              size={26}
-              style={{ color: 'var(--rogym-green-dark)' }}
-              className="transition-transform duration-300 group-hover:scale-110 stroke-[2.4]"
-            />
+        <aside className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
+          <Box className="relative group transition-transform duration-300 hover:scale-110 active:scale-95">
+            <Button
+              type="button"
+              variant="icon"
+              size="lg"
+              data-no-sweep
+              onClick={toggleFloating}
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-action-accent text-surface-base shadow-glass focus:outline-hidden focus:ring-2 focus:ring-action-accent ring-offset-2 ring-offset-surface-base p-0 border-0"
+              aria-label={openChatAriaLabel}
+            >
+              <MessageSquare
+                size={26}
+                className="stroke-[2.4] text-surface-base"
+                aria-hidden="true"
+              />
+            </Button>
 
-            {/* Badge số đỏ đếm unread count */}
             {unreadTotal > 0 && (
-              <span
-                className="absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white shadow-md animate-pulse"
-                style={{
-                  backgroundColor: 'var(--rogym-error)',
-                  border: '2px solid var(--rogym-bg-base)',
-                }}
+              <Text
+                data-testid="chat-widget-unread-badge"
+                className="pointer-events-none absolute -top-1 -right-1 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-status-danger-solid border border-surface-base px-1.5 text-xs font-bold text-fg-on-solid shadow-md animate-in fade-in zoom-in-75 duration-200"
+                aria-hidden="true"
               >
                 {unreadTotal > 99 ? '99+' : unreadTotal}
-              </span>
+              </Text>
             )}
-          </button>
-        </div>
+          </Box>
+        </aside>
       )}
 
-      {/* Popup Khung Chat nổi */}
       {isFloatingOpen && (
-        <div
+        <Flex
+          as="aside"
+          direction="column"
           data-testid="floating-chat-card"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex h-[500px] sm:h-[520px] max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--rogym-border-teal-dim)] bg-[var(--rogym-bg-card)] shadow-[var(--rogym-shadow-glass)] backdrop-blur-2xl animate-in zoom-in-95 duration-200"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 h-120 sm:h-128 max-h-[78vh] sm:max-h-[82vh] w-[calc(100vw-32px)] sm:w-96 overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-glass backdrop-blur-2xl animate-in zoom-in-95 duration-200"
         >
-          {/* Header Popup */}
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-[var(--rogym-bg-card)]/90 backdrop-blur-md">
-            {/* Phía Trainer: Nút quay lại danh sách học viên */}
+          <Flex
+            as="header"
+            align="center"
+            justify="between"
+            className="border-b border-line-subtle px-4 py-3 bg-surface-card/90 backdrop-blur-md"
+          >
             {isTrainer && !isTrainerListView && (
               <Button
                 variant="icon"
                 size="sm"
                 onClick={() => {
                   setIsTrainerListView(true)
-                  setActiveConversation(null)
+                  void setActiveConversation(null)
                 }}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('studentList', 'Danh sách học viên')}
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={16} aria-hidden="true" />
               </Button>
             )}
 
-            {/* Thông tin đối phương hoặc tiêu đề */}
-            <div className="flex items-center gap-2.5 min-w-0 flex-1 pl-1">
-              {isMember && currentConversation ? (
-                <>
-                  <Avatar
-                    src={currentConversation.participant?.avatarUrl}
-                    name={currentConversation.participant?.fullName || t('trainer', 'Huấn luyện viên')}
-                    size="sm"
-                    status="online"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-white truncate">
-                      {currentConversation.participant?.fullName || t('trainer', 'Huấn luyện viên')}
-                    </h3>
-                    <p className="text-[11px] text-[var(--rogym-teal)] truncate">
-                      {t('personalTrainer', 'Huấn luyện viên cá nhân')}
-                    </p>
-                  </div>
-                </>
-              ) : isTrainer && !isTrainerListView && currentConversation ? (
-                <>
-                  <Avatar
-                    src={currentConversation.participant?.avatarUrl}
-                    name={currentConversation.participant?.fullName || t('student', 'Học viên')}
-                    size="sm"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-white truncate">
-                      {currentConversation.participant?.fullName || t('student', 'Học viên')}
-                    </h3>
-                    <p className="text-[11px] text-[var(--rogym-text-dim)] truncate">
-                      {t('student', 'Học viên')}
-                    </p>
-                  </div>
-                </>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rogym-green)]/15 text-[var(--rogym-teal)]">
-                    {isMember ? <Dumbbell size={16} /> : <Users size={16} />}
-                  </div>
-                  <h3 className="text-sm font-semibold text-white">
-                    {isMember ? t('chatWithTrainer', 'Trao đổi với HLV') : t('studentMessages', 'Tin nhắn học viên')}
-                  </h3>
-                  {unreadTotal > 0 && (
-                    <Badge tone="primary" size="sm">
-                      {unreadTotal}
-                    </Badge>
-                  )}
-                </div>
-              )}
-            </div>
+            <Flex align="center" className="gap-2.5 min-w-0 flex-1 pl-1">
+              <ChatWidgetHeaderInfo
+                isMember={isMember}
+                isTrainer={isTrainer}
+                isTrainerListView={isTrainerListView}
+                currentConversation={currentConversation}
+                unreadTotal={unreadTotal}
+              />
+            </Flex>
 
-            {/* Các nút điều khiển: Phóng to & Đóng */}
-            <div className="flex items-center gap-1 shrink-0">
+            <Flex align="center" gap={1} className="shrink-0">
               <Button
                 variant="icon"
                 size="sm"
                 onClick={handleExpandToFullPage}
                 title={t('fullscreen', 'Mở toàn màn hình')}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('fullscreen', 'Mở toàn màn hình')}
               >
-                <Maximize2 size={15} />
+                <Maximize2 size={15} aria-hidden="true" />
               </Button>
               <Button
                 variant="icon"
                 size="sm"
                 onClick={closeFloating}
                 title={t('close', 'Đóng')}
-                className="h-8 w-8 text-[var(--rogym-text-secondary)] hover:text-white"
+                className="h-8 w-8 text-fg-secondary hover:text-fg-primary"
                 aria-label={t('close', 'Đóng')}
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </Button>
-            </div>
-          </div>
+            </Flex>
+          </Flex>
 
-          {/* Body Popup: Xử lý theo từng vai trò */}
-          <div className="flex-1 overflow-hidden flex flex-col">
-            {/* 1. Phía Member: Render ChatWindow trực tiếp với PT chính */}
-            {isMember && (
-              <>
-                {currentConversation ? (
-                  <>
-                    <ChatWindow
-                      conversation={currentConversation}
-                      messages={activeMessages}
-                      currentUserId={String(user?.userId || '')}
-                      isLoading={isLoadingMessages}
-                      hasMore={hasMoreByConversation[currentConversation.conversationId] || false}
-                      typingUsers={activeTypingForRoom}
-                      className="flex-1"
-                      onLoadMore={() => loadMoreMessages(currentConversation.conversationId)}
-                      onDeleteMessage={(msgId) =>
-                        deleteMessage(currentConversation.conversationId, msgId)
-                      }
-                      onRetryMessage={(tempId) =>
-                        retrySendMessage(currentConversation.conversationId, tempId)
-                      }
-                    />
-                    {currentConversation.status === 'active' && (
-                      <div className="p-2 border-t border-white/5 bg-[var(--rogym-bg-card)]">
-                        <ChatInput
-                          conversationId={currentConversation.conversationId}
-                          isUploading={isUploading}
-                          onSendMessage={(content) =>
-                            sendMessage(currentConversation.conversationId, content)
-                          }
-                          onSendImage={(file) =>
-                            sendImage(currentConversation.conversationId, file)
-                          }
-                          onTyping={(isTyping) =>
-                            sendTyping(currentConversation.conversationId, isTyping)
-                          }
-                        />
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <div className="flex h-full items-center justify-center p-4">
-                    <EmptyState
-                      icon={<Dumbbell size={32} />}
-                      title={t('noActiveTrainer', 'Chưa có Huấn luyện viên')}
-                      description={t(
-                        'noActiveTrainerDesc',
-                        'Vui lòng chọn hoặc đăng ký dịch vụ Huấn luyện viên cá nhân để bắt đầu trao đổi.'
-                      )}
-                      actionLabel={t('chooseTrainerNow', 'Chọn Huấn luyện viên ngay')}
-                      onAction={() => {
-                        closeFloating()
-                        navigate('/member/choose-trainer')
-                      }}
-                      size="sm"
-                    />
-                  </div>
-                )}
-              </>
-            )}
-
-            {/* 2. Phía Trainer: Danh sách học viên hoặc khung chat học viên đang chọn */}
-            {isTrainer && (
-              <>
-                {isTrainerListView || !currentConversation ? (
-                  /* Danh sách học viên */
-                  <div className="flex-1 overflow-y-auto p-2 space-y-1">
-                    {isLoadingConversations && conversations.length === 0 ? (
-                      <div className="space-y-2 p-2">
-                        {[1, 2, 3, 4].map((i) => (
-                          <div key={i} className="flex items-center gap-3 p-2">
-                            <Skeleton className="h-10 w-10 rounded-full" />
-                            <div className="space-y-1.5 flex-1">
-                              <Skeleton className="h-3.5 w-28" />
-                              <Skeleton className="h-3 w-40" />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : conversations.length === 0 ? (
-                      <div className="flex h-full items-center justify-center p-4">
-                        <EmptyState
-                          icon={<Users size={32} />}
-                          title={t('noConversations', 'Chưa có cuộc trò chuyện nào')}
-                          description={t(
-                            'noConversationsTrainerDesc',
-                            'Danh sách học viên sẽ xuất hiện khi bạn được phân công phụ trách.'
-                          )}
-                          size="sm"
-                        />
-                      </div>
-                    ) : (
-                      conversations.map((conv) => {
-                        const timeAgo = conv.lastMessageAt
-                          ? (() => {
-                              try {
-                                const d = parseISO(conv.lastMessageAt)
-                                return isValid(d)
-                                  ? formatDistanceToNow(d, { addSuffix: true, locale: isJa ? ja : vi })
-                                  : ''
-                              } catch {
-                                return ''
-                              }
-                            })()
-                          : ''
-
-                        return (
-                          <button
-                            key={conv.conversationId}
-                            type="button"
-                            onClick={() => {
-                              setActiveConversation(conv.conversationId)
-                              setIsTrainerListView(false)
-                            }}
-                            className={cn(
-                              'flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors',
-                              conv.unreadCount > 0
-                                ? 'bg-white/10 hover:bg-white/15'
-                                : 'hover:bg-white/5'
-                            )}
-                          >
-                            <Avatar
-                              src={conv.participant?.avatarUrl}
-                              name={conv.participant?.fullName || t('student', 'Học viên')}
-                              size="md"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between gap-1">
-                                <h4 className="text-xs font-semibold text-white truncate">
-                                  {conv.participant?.fullName || t('student', 'Học viên')}
-                                </h4>
-                                {timeAgo && (
-                                  <span className="text-[10px] text-[var(--rogym-text-dim)] shrink-0">
-                                    {timeAgo}
-                                  </span>
-                                )}
-                              </div>
-                              <div className="flex items-center justify-between gap-1 mt-0.5">
-                                <p className="text-[11px] text-[var(--rogym-text-secondary)] truncate">
-                                  {conv.lastMessageContent || t('noMessagesShort', 'Chưa có tin nhắn')}
-                                </p>
-                                {conv.unreadCount > 0 && (
-                                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shrink-0">
-                                    {conv.unreadCount}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </button>
-                        )
-                      })
-                    )}
-                  </div>
-                ) : (
-                  /* Khung chat chi tiết của học viên */
-                  <>
-                    <ChatWindow
-                      conversation={currentConversation}
-                      messages={activeMessages}
-                      currentUserId={String(user?.userId || '')}
-                      isLoading={isLoadingMessages}
-                      hasMore={hasMoreByConversation[currentConversation.conversationId] || false}
-                      typingUsers={activeTypingForRoom}
-                      className="flex-1"
-                      onLoadMore={() => loadMoreMessages(currentConversation.conversationId)}
-                      onDeleteMessage={(msgId) =>
-                        deleteMessage(currentConversation.conversationId, msgId)
-                      }
-                      onRetryMessage={(tempId) =>
-                        retrySendMessage(currentConversation.conversationId, tempId)
-                      }
-                    />
-                    {currentConversation.status === 'active' && (
-                      <div className="p-2 border-t border-white/5 bg-[var(--rogym-bg-card)]">
-                        <ChatInput
-                          conversationId={currentConversation.conversationId}
-                          isUploading={isUploading}
-                          onSendMessage={(content) =>
-                            sendMessage(currentConversation.conversationId, content)
-                          }
-                          onSendImage={(file) =>
-                            sendImage(currentConversation.conversationId, file)
-                          }
-                          onTyping={(isTyping) =>
-                            sendTyping(currentConversation.conversationId, isTyping)
-                          }
-                        />
-                      </div>
-                    )}
-                  </>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+          <FloatingChatBody
+            isMember={isMember}
+            isTrainer={isTrainer}
+            isTrainerListView={isTrainerListView}
+            currentConversation={currentConversation}
+            activeMessages={activeMessages}
+            userId={String(user?.userId || '')}
+            isLoadingMessages={isLoadingMessages}
+            hasMoreByConversation={hasMoreByConversation}
+            activeTypingForRoom={activeTypingForRoom}
+            isUploading={isUploading}
+            isLoadingConversations={isLoadingConversations}
+            conversations={conversations}
+            onLoadMore={(convId) => loadMoreMessages(convId)}
+            onDeleteMessage={(convId, msgId) => deleteMessage(convId, msgId)}
+            onRetryMessage={(convId, tempId) => retrySendMessage(convId, tempId)}
+            onSendMessage={(convId, content) => sendMessage(convId, content)}
+            onSendImage={(convId, file) => sendImage(convId, file)}
+            onSendTyping={(convId, isTyping) => sendTyping(convId, isTyping)}
+            onSelectConversation={(convId) => {
+              void setActiveConversation(convId)
+              setIsTrainerListView(false)
+            }}
+            onChooseTrainer={() => {
+              closeFloating()
+              navigate('/member/choose-trainer')
+            }}
+          />
+        </Flex>
       )}
     </>
   )

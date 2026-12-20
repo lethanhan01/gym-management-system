@@ -7,6 +7,7 @@ import {
 import { ConversationStatus, MessageType, Prisma } from '@prisma/client'
 import * as fs from 'node:fs'
 import { join } from 'node:path'
+import type { LineFlexMessage } from '../line-messaging/line-flex-builder'
 import { PrismaService } from '../prisma/prisma.service'
 import {
   ChatMessageResponseDto,
@@ -482,6 +483,7 @@ export class ChatService {
           isSender: msg.senderUserId === userId,
           messageType: msg.messageType,
           content: msg.content,
+          flexPayload: (msg.flexPayload as Record<string, unknown> | null) ?? null,
           attachmentUrl,
           createdAt: msg.createdAt.toISOString(),
         }
@@ -596,7 +598,133 @@ export class ChatService {
       isSender: true,
       messageType: message.messageType,
       content: message.content,
+      flexPayload: (message.flexPayload as Record<string, unknown> | null) ?? null,
       attachmentUrl,
+      createdAt: message.createdAt.toISOString(),
+    }
+  }
+
+  /**
+   * Kiểm tra học viên có đang sở hữu gói PT active (includesPt = true và còn hạn) hay không.
+   */
+  async hasActivePtSubscription(memberId: bigint): Promise<boolean> {
+    const activeSubscription = await this.prisma.subscription.findFirst({
+      where: {
+        memberId,
+        status: 'active',
+        deletedAt: null,
+        endDate: { gte: todayVN() },
+      },
+      include: { package: true },
+      orderBy: { endDate: 'desc' },
+    })
+
+    return Boolean(activeSubscription?.package?.includesPt)
+  }
+
+  /**
+   * Ghi tin nhắn Flex vào hội thoại 1-1 của cặp (memberId, primaryTrainerId).
+   * Quy tắc siết chặt (Q1): chỉ ghi khi khớp primaryTrainerId VÀ học viên có gói PT active.
+   * Không bao giờ tạo hội thoại giả hoặc kích hoạt lại hội thoại archived với PT cũ.
+   */
+  async createFlexMessageForPrimaryPair(params: {
+    memberId: bigint
+    trainerStaffId: bigint
+    senderUserId: bigint
+    flexMessage: LineFlexMessage
+    throwOnIneligible?: boolean
+  }): Promise<ChatMessageResponseDto | null> {
+    const { memberId, trainerStaffId, senderUserId, flexMessage, throwOnIneligible = false } =
+      params
+
+    const member = await this.prisma.member.findFirst({
+      where: { memberId, deletedAt: null },
+      select: { memberId: true, userId: true, primaryTrainerId: true },
+    })
+
+    if (!member) {
+      if (throwOnIneligible) {
+        throw new NotFoundException({
+          success: false,
+          code: 'NOT_FOUND',
+          message: 'Hội viên không tồn tại',
+        })
+      }
+      return null
+    }
+
+    if (!member.primaryTrainerId || member.primaryTrainerId !== trainerStaffId) {
+      if (throwOnIneligible) {
+        throw new ForbiddenException({
+          success: false,
+          code: 'TRAINER_NOT_ASSIGNED',
+          message: 'Học viên không thuộc phạm vi PT phụ trách chính của bạn',
+        })
+      }
+      return null
+    }
+
+    const hasActivePt = await this.hasActivePtSubscription(memberId)
+    if (!hasActivePt) {
+      if (throwOnIneligible) {
+        throw new BadRequestException({
+          success: false,
+          code: 'NO_ACTIVE_PT_SUBSCRIPTION',
+          message: 'Học viên hiện không có gói tập kèm PT đang hoạt động',
+        })
+      }
+      return null
+    }
+
+    const conversation = await this.getOrCreateActiveConversation(memberId, trainerStaffId)
+    const isMemberSender = member.userId === senderUserId
+    const now = new Date()
+    const preview = (flexMessage.altText || '[Thẻ thông báo]').slice(0, 500)
+
+    const [message] = await this.prisma.$transaction([
+      this.prisma.chatMessage.create({
+        data: {
+          conversationId: conversation.conversationId,
+          senderUserId,
+          messageType: MessageType.flex,
+          content: preview,
+          flexPayload: flexMessage as unknown as Prisma.InputJsonValue,
+          createdAt: now,
+        },
+        include: {
+          senderUser: {
+            select: {
+              userId: true,
+              fullName: true,
+              avatarFileId: true,
+              avatarUrl: true,
+            },
+          },
+        },
+      }),
+      this.prisma.chatConversation.update({
+        where: { conversationId: conversation.conversationId },
+        data: {
+          lastMessageContent: preview,
+          lastMessageAt: now,
+          ...(isMemberSender ? { memberLastReadAt: now } : { trainerLastReadAt: now }),
+        },
+      }),
+    ])
+
+    return {
+      messageId: message.messageId.toString(),
+      conversationId: message.conversationId.toString(),
+      senderUserId: message.senderUserId.toString(),
+      senderName: message.senderUser.fullName,
+      senderAvatarUrl: message.senderUser.avatarFileId
+        ? `/api/v1/files/${message.senderUser.avatarFileId}`
+        : (message.senderUser.avatarUrl ?? null),
+      isSender: true,
+      messageType: message.messageType,
+      content: message.content,
+      flexPayload: (message.flexPayload as Record<string, unknown> | null) ?? null,
+      attachmentUrl: null,
       createdAt: message.createdAt.toISOString(),
     }
   }
@@ -674,6 +802,14 @@ export class ChatService {
         success: false,
         code: 'FORBIDDEN',
         message: 'Chỉ người gửi mới có quyền thu hồi tin nhắn này',
+      })
+    }
+
+    if (message.messageType === MessageType.flex) {
+      throw new BadRequestException({
+        success: false,
+        code: 'FLEX_MESSAGE_IMMUTABLE',
+        message: 'Không thể thu hồi tin nhắn thẻ thông báo hệ thống hoặc tư vấn',
       })
     }
 

@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { logger } from '@/lib/logger'
+import { crossTabSync } from '@/lib/cross-tab-sync'
 
-export type Role = 'owner' | 'staff' | 'trainer' | 'member'
+export type Role = 'admin' | 'owner' | 'staff' | 'trainer' | 'member'
 
 export interface AuthUser {
   userId: string
@@ -17,7 +19,6 @@ export interface AuthUser {
   avatarUrl?: string | null
 }
 
-
 export type AuthProvider = 'credentials' | 'line'
 
 export type LogoutListener = () => void
@@ -25,7 +26,7 @@ const logoutListeners = new Set<LogoutListener>()
 
 /**
  * Đăng ký callback dọn dẹp khi người dùng đăng xuất (clearAuth).
- * Giúp các store/dịch vụ độc lập (chatStore, subscriptionStore, etc.) tự giải phóng tài nguyên
+ * Giúp các store/dịch vụ độc lập (chatStore, queries, timers) tự giải phóng tài nguyên
  * mà không gây ra circular dependency với authStore.
  */
 export function onLogout(listener: LogoutListener): () => void {
@@ -40,7 +41,7 @@ export function notifyLogout(): void {
     try {
       listener()
     } catch (err) {
-      console.error('[onLogout listener error]:', err)
+      logger.error('Error during logout listener cleanup', err)
     }
   })
 }
@@ -75,6 +76,7 @@ export const useAuthStore = create<AuthState>()(
       clearAuth: () => {
         set({ user: null, token: null, authProvider: null, isAuthenticated: false })
         notifyLogout()
+        crossTabSync.broadcast('AUTH_LOGOUT')
       },
 
       setHasHydrated: (value) => set({ hasHydrated: value }),
@@ -94,3 +96,23 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 )
+
+// Lắng nghe tín hiệu đăng xuất từ các tab khác (Cross-Tab Synchronization)
+if (typeof window !== 'undefined') {
+  crossTabSync.subscribe('AUTH_LOGOUT', () => {
+    const state = useAuthStore.getState()
+    if (state.isAuthenticated || state.user !== null || state.token !== null) {
+      useAuthStore.setState({ user: null, token: null, authProvider: null, isAuthenticated: false })
+      notifyLogout()
+    }
+  })
+}
+
+/**
+ * Atomic Selector Hooks — Tiện ích truy xuất tối ưu tránh re-render thừa
+ */
+export const useCurrentUser = (): AuthUser | null => useAuthStore((s) => s.user)
+export const useIsAuthenticated = (): boolean => useAuthStore((s) => s.isAuthenticated)
+export const useAuthToken = (): string | null => useAuthStore((s) => s.token)
+export const useAuthHydrated = (): boolean => useAuthStore((s) => s.hasHydrated)
+

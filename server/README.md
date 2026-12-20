@@ -154,7 +154,7 @@ Server chỉ **dùng Postgres của Supabase** qua Prisma (JWT vẫn do NestJS c
 
 1. Tạo project tại [Supabase Dashboard](https://supabase.com/dashboard/project/_/settings/database).
 2. Vào **Project Settings → Database → Connection string**:
-   - **`DATABASE_URL`**: chọn **Session pooler** (host `*.pooler.supabase.com`, cổng **5432**) và thêm `?sslmode=require&connection_limit=5&pool_timeout=5&connect_timeout=5&application_name=gym-api`. Đặt `DB_CONNECTION_MODE=supavisor-session`; không thêm `pgbouncer=true`.
+   - **`DATABASE_URL`**: chọn **Session pooler** (host `*.pooler.supabase.com`, cổng **5432**) và thêm `?sslmode=require&connection_limit=5&pool_timeout=15&connect_timeout=15&application_name=gym-api` (`connect_timeout` và `pool_timeout` trong `1..120` là bắt buộc theo `validateConfig()`). Đặt `DB_CONNECTION_MODE=supavisor-session`; không thêm `pgbouncer=true`.
 3. Ghi vào `.env` (đổi mật khẩu, **URL-encode** ký tự đặc biệt trong mật khẩu; host vùng lấy đúng theo dashboard, không cứng region).
 4. Trong `server/`:
 

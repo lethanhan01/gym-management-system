@@ -1,10 +1,22 @@
-import { Injectable } from '@nestjs/common'
-import { NotificationsService } from '../notifications/notifications.service'
+import { Injectable, Logger } from '@nestjs/common'
+import { ChatGateway } from '../chat/chat.gateway'
+import { ChatService } from '../chat/chat.service'
+import { LineFlexMessage } from '../line-messaging/line-flex-builder'
 import { LineMessagingService } from '../line-messaging/line-messaging.service'
+import { NotificationsService } from '../notifications/notifications.service'
 import { SessionRow } from './training.types'
+
 @Injectable()
 export class TrainingSessionNotificationService {
-  constructor(private readonly notifications: NotificationsService, private readonly lineMessaging: LineMessagingService) {}
+  private readonly logger = new Logger(TrainingSessionNotificationService.name)
+
+  constructor(
+    private readonly notifications: NotificationsService,
+    private readonly lineMessaging: LineMessagingService,
+    private readonly chatService: ChatService,
+    private readonly chatGateway: ChatGateway
+  ) {}
+
   async notifyCreated(session: SessionRow, actorUserId: bigint) {
     const sessionTitle = session.planDay?.name ? ` "${session.planDay.name}"` : ''
     const payload = {
@@ -17,7 +29,9 @@ export class TrainingSessionNotificationService {
       dedupeKey: `training:${session.sessionId.toString()}:created`,
     }
     await this.notifications.safeNotifyUser(session.member.userId, payload)
-    await this.lineMessaging.safePushTrainingSessionEvent('created', session.sessionId)
+    const senderUserId =
+      actorUserId === session.member.userId ? session.member.userId : session.trainer.userId
+    await this.dispatchSessionFlex('created', session, senderUserId)
     await this.notifications.safeNotifyManyUsers(
       [session.trainer.userId],
       {
@@ -50,7 +64,9 @@ export class TrainingSessionNotificationService {
     await this.notifications.safeNotifyManyUsers([after.member.userId], memberPayload, {
       excludeActorUserId: actorUserId,
     })
-    await this.lineMessaging.safePushTrainingSessionEvent('updated', after.sessionId)
+    const senderUserId =
+      actorUserId === after.member.userId ? after.member.userId : after.trainer.userId
+    await this.dispatchSessionFlex('updated', after, senderUserId)
     await this.notifications.safeNotifyManyUsers(
       [before.trainer.userId, after.trainer.userId],
       {
@@ -76,7 +92,9 @@ export class TrainingSessionNotificationService {
     await this.notifications.safeNotifyManyUsers([session.member.userId], memberPayload, {
       excludeActorUserId: actorUserId,
     })
-    await this.lineMessaging.safePushTrainingSessionEvent('cancelled', session.sessionId)
+    const senderUserId =
+      actorUserId === session.member.userId ? session.member.userId : session.trainer.userId
+    await this.dispatchSessionFlex('cancelled', session, senderUserId)
     await this.notifications.safeNotifyManyUsers(
       [session.trainer.userId],
       {
@@ -87,6 +105,7 @@ export class TrainingSessionNotificationService {
       { excludeActorUserId: actorUserId }
     )
   }
+
   async notifyCompleted(session: SessionRow) {
     const planDaySuffix = session.planDay?.name ? ` "${session.planDay.name}"` : ''
     await this.notifications.safeNotifyUser(session.member.userId, {
@@ -98,6 +117,50 @@ export class TrainingSessionNotificationService {
       metadata: { trainerName: session.trainer.user.fullName, sessionName: session.planDay?.name },
       dedupeKey: `training:${session.sessionId.toString()}:completed`,
     })
-    await this.lineMessaging.safePushTrainingSessionCompleted(session.sessionId)
+    await this.dispatchSessionFlex('completed', session, session.trainer.userId)
+  }
+
+  /**
+   * Dựng duy nhất 1 LineFlexMessage và phát đồng bộ sang LINE Push + Chat 1-1.
+   * Quy tắc Q2: nếu thiếu LINE_LIFF_URL (khi không bật mock) -> log warn, bỏ qua ghi Chat Flex
+   * và fallback LINE sang cơ chế cũ để không làm gián đoạn nghiệp vụ buổi tập.
+   */
+  private async dispatchSessionFlex(
+    kind: 'created' | 'updated' | 'cancelled' | 'completed',
+    session: SessionRow,
+    senderUserId: bigint
+  ): Promise<void> {
+    let flex: LineFlexMessage
+    try {
+      flex = this.lineMessaging.buildTrainingSessionFlexForEvent(kind, session)
+    } catch (error) {
+      this.logger.warn(
+        `Skip Chat/LINE Flex sync for training.${kind} (sessionId=${session.sessionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+      )
+      if (kind === 'completed') {
+        await this.lineMessaging.safePushTrainingSessionCompleted(session.sessionId)
+      } else {
+        await this.lineMessaging.safePushTrainingSessionEvent(kind, session.sessionId)
+      }
+      return
+    }
+
+    await this.lineMessaging.safePushFlexToUser(session.member.userId, flex, `training.${kind}`)
+
+    try {
+      const chatMessage = await this.chatService.createFlexMessageForPrimaryPair({
+        memberId: session.memberId,
+        trainerStaffId: session.trainerStaffId,
+        senderUserId,
+        flexMessage: flex,
+      })
+      if (chatMessage) {
+        await this.chatGateway.broadcastNewMessage(chatMessage.conversationId, chatMessage)
+      }
+    } catch (error) {
+      this.logger.warn(
+        `Chat Flex dispatch failed for training.${kind} (sessionId=${session.sessionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+      )
+    }
   }
 }

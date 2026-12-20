@@ -1,20 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronUp, Clock, Dumbbell, Pencil, Play } from 'lucide-react'
-import {
-  Badge,
-  Button,
-  Card,
-  CardTitle,
-  PageEmptyState,
-  PageErrorState,
-  PageSkeleton,
-} from '@/components/ui'
-import type {
-  WorkoutAssignmentSummary,
-  WorkoutPlan,
-  WorkoutPlanDay,
-} from '@/services/workout.service'
+import { Button } from '@/components/ui/actions'
+import { Badge, Card, CardTitle } from '@/components/ui/data-display'
+import { Box, HStack, PageEmptyState, PageErrorState, PageSkeleton, VStack } from '@/components/ui/layout'
+import { Text } from '@/components/ui/typography'
+import type { WorkoutAssignmentSummary, WorkoutPlan, WorkoutPlanDay } from '@/types/workout'
 
 type DayAction = (day: WorkoutPlanDay, assignment: WorkoutAssignmentSummary) => void
 
@@ -47,71 +38,83 @@ function WorkoutPlanCard({
   return (
     <Card
       as="article"
-      variant={isPT ? 'accent' : 'default'}
+      variant="default"
+      tone={isPT ? 'accent' : undefined}
       padding="none"
       className="overflow-hidden"
     >
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-col items-start gap-2">
+      <Box className="p-5">
+        <HStack align="start" justify="between" gap={3}>
+          <Box className="min-w-0 flex-1">
+            <VStack align="start" gap={2}>
               <Badge tone={isPT ? 'success' : 'accent'} size="xs">
                 {isPT ? t('workout.createSession.sourceTrainer') : t('workout.createSession.sourcePersonal')}
               </Badge>
               <CardTitle size="md" as="h3" className="break-words">
                 {assignment.plan?.name ?? plan?.name ?? '—'}
               </CardTitle>
-            </div>
-            {plan?.description && <p className="mt-1 text-xs rogym-sx-5e5c39ab">{plan.description}</p>}
-            <div className="mt-2 flex gap-3 text-xs rogym-sx-5e5c39ab">
-              <span>
-                <span className="font-semibold text-white">{totalDays}</span> {t('workout.createSession.unitDays')}
-              </span>
-              {totalExercises > 0 && (
-                <span>
-                  <span className="font-semibold text-white">{totalExercises}</span>{' '}
+            </VStack>
+            {plan?.description ? (
+              <Text size="xs" tone="muted" className="mt-1">
+                {plan.description}
+              </Text>
+            ) : null}
+            <HStack gap={3} className="mt-2 text-xs text-fg-muted">
+              <Text as="span" size="xs" tone="muted">
+                <Text as="span" weight="semibold" tone="default">{totalDays}</Text>{' '}
+                {t('workout.createSession.unitDays')}
+              </Text>
+              {totalExercises > 0 ? (
+                <Text as="span" size="xs" tone="muted">
+                  <Text as="span" weight="semibold" tone="default">{totalExercises}</Text>{' '}
                   {t('workout.createSession.unitExercises')}
-                </span>
-              )}
-              {avgMinPerDay > 0 && (
-                <span className="flex items-center gap-1">
+                </Text>
+              ) : null}
+              {avgMinPerDay > 0 ? (
+                <Text as="span" size="xs" tone="muted" className="inline-flex items-center gap-1">
                   <Clock size={11} />
-                  <span className="font-semibold text-white">{avgMinPerDay}</span>{' '}
+                  <Text as="span" weight="semibold" tone="default">{avgMinPerDay}</Text>{' '}
                   {t('workout.createSession.unitMinPerDay')}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
+                </Text>
+              ) : null}
+            </HStack>
+          </Box>
+        </HStack>
 
-        <button
+        <Button
+          variant="plain"
+          size="compact"
           type="button"
-          className="rogym-text-link rogym-text-link--accent mt-3 flex items-center gap-1 text-xs"
+          className="text-action-accent hover:underline mt-3 flex items-center gap-1 text-xs"
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
           {expanded ? t('workout.createSession.buttonHideDetail') : t('workout.createSession.buttonShowDetail')}
-        </button>
-      </div>
+        </Button>
+      </Box>
 
-      {expanded && plan?.days && (
-        <div className="rogym-sx-8553bf9e">
+      {expanded && plan?.days ? (
+        <Box className="border-t border-line-subtle/50">
           {[...plan.days]
             .sort((a, b) => a.dayNumber - b.dayNumber)
             .map((day) => (
-              <div
+              <HStack
                 key={day.planDayId}
-                className="flex items-center justify-between gap-3 px-5 py-3 rogym-sx-6720cca7"
+                justify="between"
+                gap={3}
+                className="px-5 py-3 border-b border-line-subtle/40 last:border-b-0"
               >
-                <div className="min-w-0 flex-1">
-                  <p className="break-words text-sm font-medium text-white">{day.name}</p>
-                  <p className="text-xs rogym-sx-5e5c39ab">
+                <Box className="min-w-0 flex-1">
+                  <Text size="sm" weight="medium" tone="default" className="break-words">
+                    {day.name}
+                  </Text>
+                  <Text size="xs" tone="muted">
                     {day.exercises?.length ?? 0} {t('workout.createSession.unitExercises')}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
+                  </Text>
+                </Box>
+                <HStack gap={2} className="shrink-0">
                   <Button
-                    variant="outline-white"
+                    variant="secondary"
                     size="sm"
                     onClick={() => onEditDay(day, assignment)}
                     aria-label={t('workout.createSession.buttonEditDay', { name: day.name })}
@@ -126,11 +129,11 @@ function WorkoutPlanCard({
                     title={t('workout.createSession.buttonStartDay', { name: day.name })}
                     leftIcon={<Play size={14} />}
                   />
-                </div>
-              </div>
+                </HStack>
+              </HStack>
             ))}
-        </div>
-      )}
+        </Box>
+      ) : null}
     </Card>
   )
 }

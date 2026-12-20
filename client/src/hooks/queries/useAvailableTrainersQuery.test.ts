@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { useAvailableTrainersQuery } from './useAvailableTrainersQuery'
-import { memberService, type TrainerSummary } from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerSummary } from '@/types/member'
 import { createQueryWrapper } from '@/test/query-test-utils'
 
 vi.mock('@/services/member.service', () => ({
@@ -42,7 +43,9 @@ describe('useAvailableTrainersQuery', () => {
     })
 
     expect(result.current.data).toEqual(sampleTrainers)
-    expect(memberService.getAvailableTrainers).toHaveBeenCalled()
+    expect(memberService.getAvailableTrainers).toHaveBeenCalledWith({
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('handles query error when memberService fails', async () => {

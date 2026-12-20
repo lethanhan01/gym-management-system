@@ -49,4 +49,14 @@ i18n
     },
   })
 
+// Đồng bộ thuộc tính lang trên <html> ngay khi khởi tạo và mỗi lần đổi ngôn ngữ để trình duyệt chọn đúng glyph/ngắt dòng CJK
+const syncDocumentLang = (lang?: string) => {
+  if (typeof document !== 'undefined' && lang) {
+    document.documentElement.lang = lang
+  }
+}
+
+syncDocumentLang(i18n.language)
+i18n.on('languageChanged', syncDocumentLang)
+
 export default i18n

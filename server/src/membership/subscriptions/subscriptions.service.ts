@@ -10,6 +10,7 @@ import { AuthenticatedUser } from '../../auth/types/jwt-payload.interface'
 import { AuditService } from '../../common/audit/audit.service'
 import { PrismaService } from '../../prisma/prisma.service'
 import { NotificationsService } from '../../notifications/notifications.service'
+import { PromotionsPricingService } from '../../promotions/promotions-pricing.service'
 import { CreateSubscriptionDto } from './dto/create-subscription.dto'
 import { ListSubscriptionsDto } from './dto/list-subscriptions.dto'
 import { RenewSubscriptionDto } from './dto/renew-subscription.dto'
@@ -29,12 +30,26 @@ function isOwnerOrStaff(user: Pick<AuthenticatedUser, 'roles'>): boolean {
   return user.roles.some((r) => r === 'owner' || r === 'staff')
 }
 
+function decimalToNumber(value: unknown): number {
+  if (typeof value === 'number') return value
+  if (value && typeof value === 'object') {
+    if ('toNumber' in value && typeof (value as { toNumber: unknown }).toNumber === 'function') {
+      return (value as { toNumber: () => number }).toNumber()
+    }
+    if ('toFixed' in value && typeof (value as { toFixed: unknown }).toFixed === 'function') {
+      return Number((value as { toFixed: (n: number) => string }).toFixed(2))
+    }
+  }
+  return Number(value)
+}
+
 @Injectable()
 export class SubscriptionsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
-    private readonly notifications: NotificationsService
+    private readonly notifications: NotificationsService,
+    private readonly promotionsPricing: PromotionsPricingService
   ) {}
 
   async createSubscription(dto: CreateSubscriptionDto, caller: AuthenticatedUser) {
@@ -197,26 +212,40 @@ export class SubscriptionsService {
     await this.assertCanAccessSubscription(sub.memberId, sub.member.userId, caller)
 
     const newEndDate = addDays(sub.endDate, sub.package!.durationDays)
-    // Gia han = cong them duration + ghi lich su thanh toan, trong cung 1 transaction
-    // de tranh truong hop cong endDate nhung thanh toan that bai (hoac nguoc lai).
-    // Amount lay tu gia goi o server, khong tin client.
-    const updated = await this.prisma.$transaction(async (tx) => {
+    const packagePrice = decimalToNumber(sub.package!.price)
+    // Gia han = tinh giam gia tai server + cong them duration + ghi lich su thanh toan
+    // trong cung 1 transaction de tranh lech du lieu giua thanh toan va han goi.
+    const { updated, discount } = await this.prisma.$transaction(async (tx) => {
+      const resolvedDiscount = await this.promotionsPricing.resolveAndLockDiscount(tx, {
+        packageId: sub.packageId,
+        packagePrice,
+        context: 'renew',
+        memberId: sub.memberId,
+        promoCode: dto.promoCode,
+      })
       await tx.payment.create({
         data: {
           memberId: sub.memberId,
           subscriptionId: sub.subscriptionId,
-          amount: sub.package!.price,
+          originalAmount: new Prisma.Decimal(resolvedDiscount.originalAmount),
+          discountAmount: new Prisma.Decimal(resolvedDiscount.discountAmount),
+          amount: new Prisma.Decimal(resolvedDiscount.finalAmount),
+          appliedDiscountType: resolvedDiscount.appliedDiscountType,
+          appliedPromoCode: resolvedDiscount.appliedPromoCode,
+          promotionId: resolvedDiscount.promotionId,
+          referralId: resolvedDiscount.referralId,
           method: dto.method,
           status: PaymentStatus.success,
           transactionReference: dto.transactionReference?.trim() || null,
           paidAt: new Date(),
         },
       })
-      return tx.subscription.update({
+      const renewedSub = await tx.subscription.update({
         where: { subscriptionId },
         data: { endDate: newEndDate },
         include: { member: true, package: true, trainer: { include: { user: true } } },
       })
+      return { updated: renewedSub, discount: resolvedDiscount }
     })
 
     this.audit.log({
@@ -225,12 +254,29 @@ export class SubscriptionsService {
       resourceType: 'subscription',
       resourceId: subscriptionId.toString(),
       beforeData: { endDate: sub.endDate } as unknown as Record<string, unknown>,
-      afterData: { endDate: newEndDate } as unknown as Record<string, unknown>,
+      afterData: {
+        endDate: newEndDate,
+        originalAmount: discount.originalAmount,
+        discountAmount: discount.discountAmount,
+        finalAmount: discount.finalAmount,
+        appliedDiscountType: discount.appliedDiscountType,
+      } as unknown as Record<string, unknown>,
     })
 
     await this.notifySubscriptionRenewed(updated, caller.userId)
 
-    return { data: this.serializeSubscription(updated) }
+    return {
+      data: {
+        ...this.serializeSubscription(updated),
+        payment: {
+          originalAmount: discount.originalAmount,
+          discountAmount: discount.discountAmount,
+          finalAmount: discount.finalAmount,
+          appliedDiscountType: discount.appliedDiscountType,
+          appliedPromoCode: discount.appliedPromoCode,
+        },
+      },
+    }
   }
 
   private async applySubscriptionRoleScope(

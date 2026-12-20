@@ -1,18 +1,21 @@
 import React from 'react'
 import { toast as sonnerToast, type ExternalToast } from 'sonner'
-import { NotificationToast, type NotificationTone } from '@/components/shared/NotificationUI'
+import { NotificationToast, type NotificationTone } from '@/components/shared/notification/NotificationUI'
+import { Button } from '@/components/ui/actions'
 import { CheckCircle2, AlertCircle, Info, AlertTriangle } from 'lucide-react'
 
 function getIcon(tone: NotificationTone) {
   switch (tone) {
     case 'success':
       return <CheckCircle2 size={16} />
-    case 'error':
+    case 'danger':
       return <AlertCircle size={16} />
     case 'warning':
       return <AlertTriangle size={16} />
     case 'info':
       return <Info size={16} />
+    default:
+      return null
   }
 }
 
@@ -69,23 +72,26 @@ function customToast(message: React.ReactNode, tone: NotificationTone, options?:
         icon={options?.icon || getIcon(tone)}
         action={
           options?.action ? (
-            <button
+            <Button
+              variant="link"
+              tone="accent"
+              size="sm"
               onClick={(e) => {
                 if (options.action?.onClick) {
                   options.action.onClick(e)
                 }
                 sonnerToast.dismiss(t)
               }}
-              className="rogym-text-link rogym-text-link--accent text-sm font-semibold"
+              className="rogym-text-link rogym-text-link--accent text-sm font-semibold h-auto p-0"
             >
               {options.action.label}
-            </button>
+            </Button>
           ) : undefined
         }
         onClose={() => {
           if (options?.onDismiss) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            options.onDismiss(t as any)
+            const onDismissFn = options.onDismiss as unknown as (id: string | number) => void
+            onDismissFn(t)
           }
           sonnerToast.dismiss(t)
         }}
@@ -99,7 +105,8 @@ const toastFn = (message: string | React.ReactNode, options?: ToastOptions) => c
 
 export const toast = Object.assign(toastFn, {
   success: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'success', options),
-  error: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'error', options),
+  error: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'danger', options),
+  danger: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'danger', options),
   warning: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'warning', options),
   info: (message: string | React.ReactNode, options?: ToastOptions) => customToast(message, 'info', options),
   loading: (message: string | React.ReactNode, options?: ToastOptions) => sonnerToast.loading(message, options),

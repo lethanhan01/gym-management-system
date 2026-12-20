@@ -2,11 +2,17 @@ import { useEffect, useRef } from 'react'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
 
+export interface UseChatNotificationsOptions {
+  enabled?: boolean
+  autoFetch?: boolean
+}
+
 /**
- * Hook toàn cục quản lý kết nối socket thời gian thực và nạp dữ liệu chat ban đầu
- * Phục vụ cho Member và Trainer khi đã đăng nhập
+ * Hook quản lý kết nối socket thời gian thực và nạp dữ liệu chat khi cần
+ * Phục vụ cho Member và Trainer trên trang Trò chuyện
  */
-export function useChatNotifications() {
+export function useChatNotifications(options: UseChatNotificationsOptions = {}) {
+  const { enabled = true, autoFetch = true } = options
   const user = useAuthStore((state) => state.user)
   const token = useAuthStore((state) => state.token)
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
@@ -32,7 +38,7 @@ export function useChatNotifications() {
   const isMember = Boolean(user?.roles.includes('member'))
 
   useEffect(() => {
-    if (!isEligible || !token) {
+    if (!enabled || !isEligible || !token) {
       if (initializedTokenRef.current) {
         cleanupSocket()
         initializedTokenRef.current = null
@@ -46,14 +52,18 @@ export function useChatNotifications() {
     // Khởi tạo kết nối Socket
     initSocket(token)
 
-    // Nạp danh sách cuộc trò chuyện
-    void fetchConversations()
+    if (autoFetch) {
+      // Nạp danh sách cuộc trò chuyện
+      void fetchConversations()
 
-    // Nếu là hội viên, nạp cuộc trò chuyện với PT chính
-    if (isMember) {
-      void fetchActiveMemberConversation()
+      // Nếu là hội viên, nạp cuộc trò chuyện với PT chính
+      if (isMember) {
+        void fetchActiveMemberConversation()
+      }
     }
   }, [
+    enabled,
+    autoFetch,
     isEligible,
     token,
     rolesKey,

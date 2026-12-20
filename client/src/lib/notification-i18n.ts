@@ -1,4 +1,4 @@
-import type { NotificationItem } from '@/services/notification.service'
+import type { NotificationItem } from '@/types/notification'
 
 interface NotificationText {
   title: string
@@ -179,6 +179,31 @@ export function translateNotification(item: NotificationItem, t: Translate): Not
       return fixed(t, 'notification.templates.feedback.resolved')
     case 'feedback.rejected':
       return fixed(t, 'notification.templates.feedback.rejected')
+    case 'promotion.referral_reward': {
+      const metadata = metadataOf(item.metadata)
+      const promoCode = stringValue(metadata, 'promoCode')
+      const referredMemberName = stringValue(metadata, 'referredMemberName')
+      if (!promoCode) return fallback(item)
+      return {
+        title: t('notification.templates.promotion.referralReward.title'),
+        message: referredMemberName
+          ? t('notification.templates.promotion.referralReward.messageWithMember', {
+              referredMemberName,
+              promoCode,
+            })
+          : t('notification.templates.promotion.referralReward.message', { promoCode }),
+      }
+    }
+    case 'news.published': {
+      const metadata = metadataOf(item.metadata)
+      const articleTitle = stringValue(metadata, 'title') ?? item.title
+      const category = stringValue(metadata, 'category')
+      const categoryLabel = category ? t(`news.categories.${category}`) : t('news.defaultCategory')
+      return {
+        title: t('notification.templates.news.published.title', { category: categoryLabel }),
+        message: t('notification.templates.news.published.message', { title: articleTitle }),
+      }
+    }
     default:
       return fallback(item)
   }

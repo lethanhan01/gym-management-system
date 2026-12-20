@@ -1,10 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock, Trash2 } from 'lucide-react'
-import { Alert, Button, FormField, Modal, Textarea } from '@/components/ui'
+import { Button } from '@/components/ui/actions'
+import { Alert } from '@/components/ui/feedback'
+import { FormField, Textarea } from '@/components/ui/forms'
+import { Box, HStack, VStack } from '@/components/ui/layout'
+import { Modal } from '@/components/ui/overlay'
+import { Text } from '@/components/ui/typography'
 import { toast } from '@/lib/toast'
 import { getApiError } from '@/lib/api-error'
-import { trainingSessionService, type TrainingSession } from '@/services/training-session.service'
+import { trainingSessionService } from '@/services/training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 export interface CancelPtBookingModalProps {
   open: boolean
@@ -23,12 +29,16 @@ export function CancelPtBookingModal({
   const locale = i18n.language
   const [reason, setReason] = useState('')
   const [loading, setLoading] = useState(false)
+  const [prevOpen, setPrevOpen] = useState(open)
+  const [prevSessionId, setPrevSessionId] = useState(session?.sessionId)
 
-  useEffect(() => {
+  if (open !== prevOpen || session?.sessionId !== prevSessionId) {
+    setPrevOpen(open)
+    setPrevSessionId(session?.sessionId)
     if (open) {
       setReason('')
     }
-  }, [open])
+  }
 
   if (!session) return null
 
@@ -88,19 +98,19 @@ export function CancelPtBookingModal({
         </>
       }
     >
-      <div className="space-y-4 sm:space-y-5">
+      <VStack gap={4} className="sm:gap-5">
         {/* Session Brief */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm">
-          <div className="flex items-center gap-2 font-semibold text-white">
-            <Clock size={16} className="text-[var(--rogym-accent)]" />
-            <span>{formattedTime}</span>
-          </div>
-          {session.trainerName && (
-            <p className="mt-1 text-xs text-white/60">
-              {t('workout.schedule.fieldTrainer')}: <span className="text-white">{session.trainerName}</span>
-            </p>
-          )}
-        </div>
+        <Box className="rounded-xl border border-line-subtle bg-surface-card-inset p-3.5 text-sm">
+          <HStack gap={2} className="font-semibold text-fg-primary">
+            <Clock size={16} className="text-action-accent" />
+            <Text as="span" weight="semibold" tone="default">{formattedTime}</Text>
+          </HStack>
+          {session.trainerName ? (
+            <Text as="p" size="xs" tone="muted" className="mt-1">
+              {t('workout.schedule.fieldTrainer')}: <Text as="span" tone="default">{session.trainerName}</Text>
+            </Text>
+          ) : null}
+        </Box>
 
         {/* < 2h Late Cancellation Warning */}
         {isLessThan2Hours ? (
@@ -109,21 +119,25 @@ export function CancelPtBookingModal({
           /* Reason input */
           <FormField
             label={t('workout.schedule.booking.cancelReasonPrompt')}
+            htmlFor="cancel-pt-booking-reason"
             required
           >
             <Textarea
+              id="cancel-pt-booking-reason"
               rows={3}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder={t('workout.schedule.booking.cancelReasonPlaceholder')}
               maxLength={255}
             />
-            <div className="mt-1 flex justify-end text-[11px] text-white/40">
-              {reason.length}/255
-            </div>
+            <Box className="mt-1 flex justify-end">
+              <Text size="xs" tone="muted" className="text-[11px]">
+                {reason.length}/255
+              </Text>
+            </Box>
           </FormField>
         )}
-      </div>
+      </VStack>
     </Modal>
   )
 }

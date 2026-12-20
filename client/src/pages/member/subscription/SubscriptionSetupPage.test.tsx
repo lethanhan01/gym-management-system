@@ -1,15 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import SubscriptionSetupPage from './SubscriptionSetupPage'
-import packageService, { type Package } from '@/services/package.service'
+import packageService from '@/services/package.service'
+import type { Package } from '@/types/package'
 import subscriptionService from '@/services/subscription.service'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import { makeSubscription } from '@/test/subscriptionFactory'
+import { renderWithQueryClient, createTestQueryClient } from '@/test/query-test-utils'
+import { queryKeys } from '@/lib/query-keys'
 
-
-vi.mock('@/components/PackagePicker', () => ({
+vi.mock('@/components/subscription/PackagePicker', () => ({
   PackagePicker: ({ packages }: { packages: Package[] }) => (
     <div>Packages loaded {packages.length}</div>
   ),
@@ -63,15 +64,16 @@ function setMemberAuth(memberId = '10') {
   )
 }
 
-function renderSetup() {
-  return render(
+function renderSetup(queryClient = createTestQueryClient()) {
+  return renderWithQueryClient(
     <MemoryRouter initialEntries={['/member/subscription/setup']}>
       <Routes>
         <Route path="/member" element={<div>Member dashboard</div>} />
         <Route path="/member/subscription/setup" element={<SubscriptionSetupPage />} />
         <Route path="/member/subscription/buy/payment" element={<div>Payment page</div>} />
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
+    { queryClient }
   )
 }
 
@@ -79,18 +81,21 @@ describe('SubscriptionSetupPage subscription bootstrap', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useAuthStore.getState().clearAuth()
-    useSubscriptionStore.getState().clear()
     mockedListPackages.mockResolvedValue({
       data: [makePackage()],
       meta: { page: 1, pageSize: 10, total: 1 },
     })
   })
 
-  it('does not recheck subscription when the store already has inactive status for the current member', async () => {
+  it('does not recheck subscription when the cache already has inactive status for the current member', async () => {
     setMemberAuth('10')
-    useSubscriptionStore.getState().setResolvedStatus(false, '10')
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(queryKeys.subscription.member('10'), {
+      subscriptions: [],
+      hasActiveSub: false,
+    })
 
-    renderSetup()
+    renderSetup(queryClient)
 
     await screen.findByText('Packages loaded 1')
     expect(mockedGetByMember).not.toHaveBeenCalled()
@@ -99,20 +104,19 @@ describe('SubscriptionSetupPage subscription bootstrap', () => {
 
   it('rechecks when cached inactive status belongs to another member', async () => {
     setMemberAuth('10')
-    useSubscriptionStore.getState().setResolvedStatus(false, '99')
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(queryKeys.subscription.member('99'), {
+      subscriptions: [],
+      hasActiveSub: false,
+    })
     mockedGetByMember.mockResolvedValue([
       makeSubscription({ memberId: '10', status: 'expired', endDate: '2026-06-30' }),
     ])
 
-    renderSetup()
+    renderSetup(queryClient)
 
     await screen.findByText('Packages loaded 1')
-    expect(mockedGetByMember).toHaveBeenCalledWith('10')
-    expect(useSubscriptionStore.getState()).toMatchObject({
-      status: 'success',
-      hasActiveSub: false,
-      checkedMemberId: '10',
-    })
+    expect(mockedGetByMember).toHaveBeenCalledWith('10', expect.anything())
   })
 
   it('redirects to member dashboard when recheck finds an active subscription', async () => {
@@ -124,6 +128,6 @@ describe('SubscriptionSetupPage subscription bootstrap', () => {
     renderSetup()
 
     await screen.findByText('Member dashboard')
-    await waitFor(() => expect(mockedGetByMember).toHaveBeenCalledWith('10'))
+    await waitFor(() => expect(mockedGetByMember).toHaveBeenCalledWith('10', expect.anything()))
   })
 })

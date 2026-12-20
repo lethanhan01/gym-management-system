@@ -7,6 +7,8 @@
     "members": "会員リスト",
     "registerMember": "会員登録",
     "renewal": "プラン＆更新",
+    "promotions": "プロモーション",
+    "news": "ニュース",
     "checkIn": "会員チェックイン",
     "facility": "ジム室",
     "equipment": "設備",
@@ -66,7 +68,13 @@
     "save": "保存",
     "cancel": "キャンセル",
     "logout": "ログアウト",
-    "saveSuccess": "更新に成功しました"
+    "saveSuccess": "更新に成功しました",
+    "positions": {
+      "staff": "スタッフ",
+      "trainer": "トレーナー",
+      "pt": "パーソナルトレーナー",
+      "owner": "マネージャー"
+    }
   },
   "schedule": {
     "title": "勤務スケジュール",
@@ -93,7 +101,9 @@
     "noLogsThisMonth": "今月の勤怠記録はありません",
     "durationMinutes": "{{minutes}}分",
     "durationHours": "{{hours}}時間",
-    "durationHoursMinutes": "{{hours}}時間{{minutes}}分"
+    "durationHoursMinutes": "{{hours}}時間{{minutes}}分",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月"
   },
   "checkIn": {
     "title": "会員チェックイン",
@@ -203,7 +213,15 @@
     "descriptionPlaceholder": "トレーニングルームの簡単な説明...",
     "saveFailed": "ルームを保存できません。",
     "updateSuccess": "施設の更新に成功しました",
-    "createSuccess": "施設の追加に成功しました"
+    "createSuccess": "施設の追加に成功しました",
+    "roomTypes": {
+      "cardio": "カーディオ",
+      "weights": "ウェイトトレーニング",
+      "multipurpose": "多目的",
+      "group_class": "グループクラス",
+      "rehabilitation": "リハビリ",
+      "vip_pt": "VIP PT"
+    }
   },
   "feedback": {
     "title": "会員フィードバック",
@@ -216,6 +234,7 @@
     "noFeedback": "フィードバックはありません",
     "noFeedbackDesc": "フィルターを変更するか、会員からの新しいフィードバックをお待ちください。",
     "staff": "スタッフ",
+    "facility": "施設・設備",
     "equipment": "設備",
     "service": "サービス",
     "staffLabel": "担当：{{name}}",
@@ -242,10 +261,27 @@
     "actionReject": "却下",
     "actionResolved": "解決済みにする",
     "typeAll": "すべての種別",
+    "severityUrgent": "緊急",
     "severityHigh": "高",
     "severityMedium": "中",
     "severityLow": "低",
-    "updateSuccess": "更新に成功しました"
+    "updateSuccess": "更新に成功しました",
+    "ratingAll": "すべての評価",
+    "ratingOption": "{{stars}} 星{{count}}",
+    "ratingOutOfFive": "{{rating}}/5",
+    "filterByRating": "評価で絞り込み",
+    "actionSendResponse": "返答・お礼を送信",
+    "anonymous": "匿名",
+    "anonymousToTrainer": "トレーナーには匿名",
+    "memberFallback": "会員",
+    "trainerPrefix": "トレーナー：{{name}}",
+    "imageCount": "画像{{count}}枚",
+    "senderLabel": "送信者：",
+    "relatedTrainerLabel": "担当トレーナー：",
+    "roomLabel": "ルーム：",
+    "equipmentLabel": "設備：",
+    "evidenceImages": "添付画像（{{count}}枚）",
+    "previewImageTitle": "添付画像を表示"
   },
   "members": {
     "list": {
@@ -317,6 +353,7 @@
       "step2Label": "プランを選択",
       "step3Label": "お支払い",
       "fullName": "氏名 *",
+      "fullNamePlaceholder": "山田 太郎",
       "email": "メール *",
       "phone": "電話番号",
       "dateOfBirth": "生年月日 *",
@@ -328,6 +365,8 @@
       "confirmPasswordPlaceholder": "パスワードを再入力",
       "passwordMinLength": "パスワードは8文字以上にしてください。",
       "passwordMismatch": "確認用パスワードが一致しません。",
+      "invalidPhone": "電話番号が無効です。",
+      "invalidAge": "生年月日は14歳から120歳の範囲である必要があります。",
       "next": "次へ",
       "back": "戻る",
       "duration": "有効期間",
@@ -404,7 +443,7 @@
     "renewFee": "更新料金",
     "renewExtend": "延長期間",
     "renewExtendDays": "{{days}}日間",
-    "packageInactiveWarning": "プラン「{{name}}」は販売終了のため更新できません。期限まで使用可能です。新プランを申し込む場合はこちら。",
+    "packageInactiveWarning": "プラン「<strong>{{name}}</strong>」は販売終了のため更新できません。期限まで使用可能です。新プランを申し込む場合はこちら。",
     "proceedRenew": "更新を進める",
     "subscribeNewPackage": "新プランを申し込む",
     "back": "戻る",

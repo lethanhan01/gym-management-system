@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, Logger, UnauthorizedException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Cron } from '@nestjs/schedule'
-import { TrainingSessionStatus } from '@prisma/client'
+import { NewsCategory, TrainingSessionStatus, UserStatus } from '@prisma/client'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { NotificationsService } from '../notifications/notifications.service'
 import { PrismaService } from '../prisma/prisma.service'
@@ -10,6 +10,10 @@ import {
   buildAttendanceCheckinFlex,
   buildFeedbackRespondedFlex,
   buildHelpAutoReplyFlex,
+  buildNewsPublishedFlex,
+  buildNutritionAdviceFlex,
+  buildNutritionMealReminderFlex,
+  buildNutritionPlanAssignedFlex,
   buildPaymentSuccessFlex,
   buildSubscriptionExpiringFlex,
   buildTrainingBookingCancelledFlex,
@@ -19,12 +23,19 @@ import {
   buildTrainingReminderFlex,
   buildTrainingStartingFlex,
   buildWelcomeFlex,
+  buildWorkoutPlanAssignedFlex,
+  FlexNutritionGoalType,
+  FlexNutritionMealItemInput,
+  FlexNutritionMealType,
   formatAmount,
   LineFlexMessage,
   LineMessageLocale,
+  MacroSummaryInput,
 } from './line-flex-builder'
 
 export { LineMessageLocale }
+
+export type LineDeliveryStatus = 'sent' | 'not_linked' | 'disabled' | 'failed'
 
 type LineWebhookBody = {
   events?: LineWebhookEvent[]
@@ -59,12 +70,30 @@ export type LineMessage =
 
 export type LineMockOutboxMessage = {
   id: string
-  kind: 'reply' | 'push' | 'rich-menu' | 'unsend'
+  kind: 'reply' | 'push' | 'multicast' | 'rich-menu' | 'unsend'
   createdAt: string
   recipient?: string
   payload: Record<string, unknown>
   liffUrl?: string
 }
+
+export interface NewsLineBroadcastInput {
+  newsId: bigint
+  title: string
+  summary: string
+  category: NewsCategory
+  coverImageUrl?: string | null
+  publishedAt: Date
+}
+
+export interface NewsLineDispatchResult {
+  eligibleRecipients: number
+  sentBatches: number
+  failedBatches: number
+  skippedReason?: 'disabled' | 'no_recipients'
+}
+
+const LINE_MULTICAST_MAX_RECIPIENTS = 500
 
 export type LineMockSample =
   | 'flex'
@@ -80,6 +109,11 @@ export type LineMockSample =
   | 'subscription-expiring'
   | 'payment-success'
   | 'feedback-responded'
+  | 'workout-plan-assigned'
+  | 'nutrition-plan-assigned'
+  | 'nutrition-advice'
+  | 'nutrition-meal-reminder'
+  | 'news-published'
   | 'welcome'
   | 'help'
 
@@ -419,6 +453,37 @@ export class LineMessagingService {
       return true
     }
 
+    if (type === 'news-published') {
+      const liffUrl = this.buildLiffUrl('/member/news/1')
+      const flexMsg = buildNewsPublishedFlex(
+        {
+          title:
+            targetLocale === 'ja'
+              ? 'Mr. Olympia 2026 総まとめ：歴史的な大躍進'
+              : 'Toàn cảnh Mr. Olympia 2026: Những màn bứt phá lịch sử',
+          summary:
+            targetLocale === 'ja'
+              ? 'オープン部門・クラシックフィジーク部門の最新ハイライトをお届けします。'
+              : 'Tổng hợp điểm nhấn các hạng mục Open & Classic Physique tại đấu trường thể hình lớn nhất hành tinh.',
+          category: 'fitness_news',
+          publishedAt: targetLocale === 'ja' ? '2026/12/18' : '18/12/2026',
+        },
+        targetLocale,
+        liffUrl,
+        this.resolvePublicHttpsHeroUrl(this.getCoverImageUrl())
+      )
+      this.addMockOutbox({
+        kind: 'multicast',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: [LINE_MOCK_USER_ID],
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
     return false
   }
 
@@ -515,6 +580,158 @@ export class LineMessagingService {
         liffUrl,
         payload: {
           to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
+    if (type === 'workout-plan-assigned') {
+      const liffUrl = this.buildLiffUrl('/member/workout/plan')
+      const flexMsg = buildWorkoutPlanAssignedFlex(
+        {
+          planName: targetLocale === 'ja' ? '上半身・下半身 4日スプリット' : 'Giáo án Tăng cơ 4 buổi/tuần',
+          trainerName: 'Coach Alex',
+          startDate: targetLocale === 'ja' ? '2026/08/20' : '20/08/2026',
+          daysPerWeek: 4,
+        },
+        targetLocale,
+        liffUrl
+      )
+      this.addMockOutbox({
+        kind: 'push',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
+    if (type === 'nutrition-plan-assigned') {
+      const liffUrl = this.buildLiffUrl('/member/nutrition')
+      const flexMsg = buildNutritionPlanAssignedFlex(
+        {
+          mode: 'assigned',
+          planName: targetLocale === 'ja' ? '減量ハイプロテイン食' : 'Thực đơn Giảm mỡ Giàu đạm',
+          goalType: 'fat_loss',
+          trainerName: 'Coach Alex',
+          startDate: targetLocale === 'ja' ? '2026/08/20' : '20/08/2026',
+          mealCount: 4,
+          macros: { calories: 1900, proteinG: 150, carbsG: 170, fatG: 55, waterMl: 2500 },
+        },
+        targetLocale,
+        liffUrl
+      )
+      this.addMockOutbox({
+        kind: 'push',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
+    if (type === 'nutrition-advice') {
+      const liffUrl = this.buildLiffUrl('/member/nutrition')
+      const flexMsg = buildNutritionAdviceFlex(
+        {
+          topic: targetLocale === 'ja' ? 'トレーニング後のタンパク質補給' : 'Bổ sung đạm sau buổi tập',
+          advice:
+            targetLocale === 'ja'
+              ? 'セッション後45分以内にタンパク質30gと消化の良い炭水化物を摂取しましょう。'
+              : 'Trong vòng 45 phút sau tập nên nạp khoảng 30g protein kết hợp tinh bột hấp thu vừa.',
+          trainerName: 'Coach Alex',
+          macros: { calories: 2000, proteinG: 155, carbsG: 190, fatG: 60 },
+          hasActiveNutritionPlan: true,
+        },
+        targetLocale,
+        liffUrl
+      )
+      this.addMockOutbox({
+        kind: 'push',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
+    if (type === 'nutrition-meal-reminder') {
+      const liffUrl = this.buildLiffUrl('/member/nutrition')
+      const flexMsg = buildNutritionMealReminderFlex(
+        {
+          mealType: 'lunch',
+          mealName:
+            targetLocale === 'ja'
+              ? '鶏むね肉グリル・玄米＆ブロッコリー'
+              : 'Ức gà áp chảo, cơm gạo lứt & bông cải',
+          macros: { calories: 580, proteinG: 54, carbsG: 58, fatG: 14 },
+          items:
+            targetLocale === 'ja'
+              ? [
+                  { foodName: '鶏むね肉グリル（皮なし）', quantity: 180, unit: 'g' },
+                  { foodName: '玄米ごはん', quantity: 150, unit: 'g' },
+                  { foodName: '茹でブロッコリー', quantity: 150, unit: 'g' },
+                ]
+              : [
+                  { foodName: 'Ức gà phi lê áp chảo', quantity: 180, unit: 'g' },
+                  { foodName: 'Cơm gạo lứt', quantity: 150, unit: 'g' },
+                  { foodName: 'Bông cải xanh luộc', quantity: 150, unit: 'g' },
+                ],
+          notes:
+            targetLocale === 'ja'
+              ? '12:00 – 塩胡椒・レモン汁で下味をつけ、油を控えてグリル調理。'
+              : '12:00 – Ướp gà với tiêu, tỏi, chanh; luộc bông cải giữ độ giòn.',
+        },
+        targetLocale,
+        liffUrl
+      )
+      this.addMockOutbox({
+        kind: 'push',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: LINE_MOCK_USER_ID,
+          messages: [flexMsg],
+        },
+      })
+      return true
+    }
+
+    if (type === 'news-published') {
+      const liffUrl = this.buildLiffUrl('/member/news/1')
+      const flexMsg = buildNewsPublishedFlex(
+        {
+          title:
+            targetLocale === 'ja'
+              ? 'Mr. Olympia 2026 総まとめ：歴史的な大躍進'
+              : 'Toàn cảnh Mr. Olympia 2026: Những màn bứt phá lịch sử',
+          summary:
+            targetLocale === 'ja'
+              ? 'オープン部門・クラシックフィジーク部門の最新ハイライトをお届けします。'
+              : 'Tổng hợp điểm nhấn các hạng mục Open & Classic Physique tại đấu trường thể hình lớn nhất hành tinh.',
+          category: 'fitness_news',
+          publishedAt: targetLocale === 'ja' ? '2026/12/18' : '18/12/2026',
+        },
+        targetLocale,
+        liffUrl,
+        this.resolvePublicHttpsHeroUrl(this.getCoverImageUrl())
+      )
+      this.addMockOutbox({
+        kind: 'multicast',
+        recipient: LINE_MOCK_USER_ID,
+        liffUrl,
+        payload: {
+          to: [LINE_MOCK_USER_ID],
           messages: [flexMsg],
         },
       })
@@ -664,6 +881,125 @@ export class LineMessagingService {
     }
   }
 
+  async safeMulticastNewsPublished(news: NewsLineBroadcastInput): Promise<NewsLineDispatchResult> {
+    try {
+      return await this.multicastNewsPublished(news)
+    } catch (error) {
+      this.logger.warn(
+        `LINE news multicast failed (newsId=${news.newsId.toString()}): ${this.describeError(error)}`
+      )
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 1,
+      }
+    }
+  }
+
+  private async multicastNewsPublished(news: NewsLineBroadcastInput): Promise<NewsLineDispatchResult> {
+    if (!this.canPushMessages()) {
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 0,
+        skippedReason: 'disabled',
+      }
+    }
+
+    const users = await this.prisma.user.findMany({
+      where: {
+        status: UserStatus.active,
+        deletedAt: null,
+        lineId: { not: null },
+        groups: {
+          some: {
+            group: {
+              name: 'member',
+              deletedAt: null,
+            },
+          },
+        },
+      },
+      select: { lineId: true },
+    })
+
+    const lineIds = Array.from(
+      new Set(
+        users
+          .map((u) => u.lineId?.trim())
+          .filter((id): id is string => Boolean(id))
+      )
+    )
+
+    if (lineIds.length === 0 && this.isMockEnabled()) {
+      lineIds.push(LINE_MOCK_USER_ID)
+    }
+
+    if (lineIds.length === 0) {
+      return {
+        eligibleRecipients: 0,
+        sentBatches: 0,
+        failedBatches: 0,
+        skippedReason: 'no_recipients',
+      }
+    }
+
+    const locale = this.getLocale()
+    const template = LINE_MESSAGE_TEMPLATES[locale]
+    const liffUrl = this.buildLiffUrl(`/member/news/${news.newsId.toString()}`)
+    const heroImageUrl = this.resolvePublicHttpsHeroUrl(news.coverImageUrl)
+
+    let message: LineMessage
+    try {
+      message = buildNewsPublishedFlex(
+        {
+          title: news.title,
+          summary: news.summary,
+          category: news.category,
+          publishedAt: this.formatDate(news.publishedAt, template.dateLocale),
+        },
+        locale,
+        liffUrl,
+        heroImageUrl
+      )
+    } catch (error) {
+      this.logger.warn(
+        `Flex builder failed for news.published (newsId=${news.newsId.toString()}): ${this.describeError(error)}, falling back to text`
+      )
+      message = this.withLiffButton(
+        `[RoGym] ${news.title}\n${news.summary}`,
+        template.detailButton,
+        `/member/news/${news.newsId.toString()}`
+      )
+    }
+
+    let sentBatches = 0
+    let failedBatches = 0
+
+    for (let i = 0; i < lineIds.length; i += LINE_MULTICAST_MAX_RECIPIENTS) {
+      const batch = lineIds.slice(i, i + LINE_MULTICAST_MAX_RECIPIENTS)
+      try {
+        const ok = await this.multicastMessage(batch, [message])
+        if (ok) {
+          sentBatches += 1
+        } else {
+          failedBatches += 1
+        }
+      } catch (error) {
+        failedBatches += 1
+        this.logger.warn(
+          `LINE news multicast batch failed (newsId=${news.newsId.toString()}, batchSize=${batch.length}): ${this.describeError(error)}`
+        )
+      }
+    }
+
+    return {
+      eligibleRecipients: lineIds.length,
+      sentBatches,
+      failedBatches,
+    }
+  }
+
   async safePushFeedbackResponded(feedbackId: bigint): Promise<boolean> {
     try {
       return await this.pushFeedbackResponded(feedbackId)
@@ -672,6 +1008,189 @@ export class LineMessagingService {
         `LINE feedback responded push failed (feedbackId=${feedbackId.toString()}): ${this.describeError(error)}`
       )
       return false
+    }
+  }
+
+  /**
+   * Kiểm tra xem môi trường hiện tại có thể dựng LIFF URL cho Flex Message hay không (Q2).
+   */
+  canBuildFlexLiffUrl(): boolean {
+    return this.isMockEnabled() || Boolean(this.config.get<string>('LINE_LIFF_URL'))
+  }
+
+  /**
+   * Dựng duy nhất 1 LineFlexMessage cho sự kiện buổi tập để tái sử dụng đồng thời ở Chat & LINE.
+   */
+  buildTrainingSessionFlexForEvent(
+    kind: 'created' | 'updated' | 'cancelled' | 'completed',
+    session: {
+      sessionId: bigint
+      startTime: Date
+      trainer: { user: { fullName: string } }
+      room?: { name: string } | null
+      planDay?: { name: string } | null
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    if (kind === 'completed') {
+      return this.buildTrainingCompletedFlexMessage(session, targetLocale)
+    }
+    return this.buildTrainingFlexMessage(
+      kind,
+      {
+        sessionId: session.sessionId,
+        startTime: session.startTime,
+        trainer: session.trainer,
+        room: { name: session.room?.name ?? '' },
+        planDay: session.planDay,
+      },
+      targetLocale
+    )
+  }
+
+  /**
+   * Dựng LineFlexMessage khi PT gán giáo án tập luyện mới cho học viên.
+   */
+  buildWorkoutPlanAssignedFlexMessage(
+    params: {
+      planName: string
+      trainerName: string
+      startDate: Date
+      daysPerWeek?: number
+      notes?: string | null
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    const dateLocale = LINE_MESSAGE_TEMPLATES[targetLocale].dateLocale
+    return buildWorkoutPlanAssignedFlex(
+      {
+        planName: params.planName,
+        trainerName: params.trainerName,
+        startDate: this.formatDate(params.startDate, dateLocale),
+        daysPerWeek: params.daysPerWeek,
+        notes: params.notes,
+      },
+      targetLocale,
+      this.buildLiffUrl('/member/workout/plan')
+    )
+  }
+
+  /**
+   * Dựng LineFlexMessage khi PT gán hoặc chia sẻ giáo án dinh dưỡng cho học viên.
+   */
+  buildNutritionPlanAssignedFlexMessage(
+    params: {
+      mode: 'assigned' | 'shared'
+      planName: string
+      goalType: FlexNutritionGoalType
+      trainerName: string
+      startDate?: Date
+      mealCount?: number
+      macros?: MacroSummaryInput
+      notes?: string | null
+      memberHasActiveNutritionPlan?: boolean
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    const dateLocale = LINE_MESSAGE_TEMPLATES[targetLocale].dateLocale
+    const canOpenNutrition =
+      params.mode === 'assigned' || Boolean(params.memberHasActiveNutritionPlan)
+    const redirectPath = canOpenNutrition ? '/member/nutrition' : '/member/chat'
+
+    return buildNutritionPlanAssignedFlex(
+      {
+        mode: params.mode,
+        planName: params.planName,
+        goalType: params.goalType,
+        trainerName: params.trainerName,
+        startDate: params.startDate ? this.formatDate(params.startDate, dateLocale) : undefined,
+        mealCount: params.mealCount,
+        macros: params.macros,
+        notes: params.notes,
+        ctaKind: canOpenNutrition ? 'nutrition' : 'chat',
+      },
+      targetLocale,
+      this.buildLiffUrl(redirectPath)
+    )
+  }
+
+  /**
+   * Dựng LineFlexMessage khi PT gửi thẻ tư vấn dinh dưỡng trong Chat.
+   */
+  buildNutritionAdviceFlexMessage(
+    params: {
+      topic: string
+      advice: string
+      trainerName: string
+      macros?: MacroSummaryInput
+      hasActiveNutritionPlan?: boolean
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    const redirectPath = params.hasActiveNutritionPlan ? '/member/nutrition' : '/member/chat'
+    return buildNutritionAdviceFlex(
+      {
+        topic: params.topic,
+        advice: params.advice,
+        trainerName: params.trainerName,
+        macros: params.macros,
+        hasActiveNutritionPlan: params.hasActiveNutritionPlan,
+      },
+      targetLocale,
+      this.buildLiffUrl(redirectPath)
+    )
+  }
+
+  /**
+   * Dựng LineFlexMessage cho thực đơn từng bữa ăn (dùng chung Cron tự động & PT gửi thủ công).
+   */
+  buildNutritionMealReminderFlexMessage(
+    params: {
+      mealType: FlexNutritionMealType
+      mealName: string
+      macros?: MacroSummaryInput
+      items?: FlexNutritionMealItemInput[]
+      portion?: string | null
+      notes?: string | null
+    },
+    locale?: LineMessageLocale
+  ): LineFlexMessage {
+    const targetLocale = locale ?? this.getLocale()
+    return buildNutritionMealReminderFlex(
+      params,
+      targetLocale,
+      this.buildLiffUrl('/member/nutrition')
+    )
+  }
+
+  /**
+   * Đẩy Flex Message tới LINE của 1 user và trả về trạng thái gửi cụ thể cho UI/caller.
+   */
+  async safePushFlexToUser(
+    userId: bigint,
+    flexMessage: LineFlexMessage,
+    contextLabel: string
+  ): Promise<LineDeliveryStatus> {
+    try {
+      if (!this.canPushMessages()) return 'disabled'
+
+      const user = await this.prisma.user.findUnique({
+        where: { userId },
+        select: { lineId: true, deletedAt: true },
+      })
+      if (!user || user.deletedAt || !user.lineId) return 'not_linked'
+
+      const ok = await this.pushMessage(user.lineId, [flexMessage])
+      return ok ? 'sent' : 'failed'
+    } catch (error) {
+      this.logger.warn(
+        `LINE flex push failed (${contextLabel}, userId=${userId.toString()}): ${this.describeError(error)}`
+      )
+      return 'failed'
     }
   }
 
@@ -1372,7 +1891,11 @@ export class LineMessagingService {
     return this.postLine('push', { to, messages })
   }
 
-  private async postLine(endpoint: 'reply' | 'push', body: unknown) {
+  private async multicastMessage(to: string[], messages: LineMessage[]) {
+    return this.postLine('multicast', { to, messages })
+  }
+
+  private async postLine(endpoint: 'reply' | 'push' | 'multicast', body: unknown) {
     if (this.isMockEnabled()) {
       const payload = structuredClone(body) as Record<string, unknown>
       this.addMockOutbox({
@@ -1464,6 +1987,38 @@ export class LineMessagingService {
     return undefined
   }
 
+  /**
+   * Giải phân giải URL ảnh bìa đảm bảo là HTTPS công khai hợp lệ cho LINE Flex hero.
+   * Không bao giờ trả về http://localhost hoặc đường dẫn tương đối cho LINE API thật.
+   */
+  private resolvePublicHttpsHeroUrl(coverImageUrl?: string | null): string | undefined {
+    const isPublicHttps = (candidate?: string | null): string | undefined => {
+      if (!candidate) return undefined
+      const trimmed = candidate.trim()
+      if (!trimmed) return undefined
+      try {
+        const parsed = new URL(trimmed)
+        if (parsed.protocol !== 'https:') return undefined
+        if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') return undefined
+        return parsed.toString()
+      } catch {
+        return undefined
+      }
+    }
+
+    const directHttps = isPublicHttps(coverImageUrl)
+    if (directHttps) return directHttps
+
+    if (coverImageUrl?.trim().startsWith('/uploads/')) {
+      const publicApiBase = isPublicHttps(this.config.get<string>('PUBLIC_API_URL'))
+      if (publicApiBase) {
+        return `${publicApiBase.replace(/\/$/, '')}${coverImageUrl.trim()}`
+      }
+    }
+
+    return isPublicHttps(this.config.get<string>('LINE_COVER_IMAGE_URL'))
+  }
+
   getLocale(): LineMessageLocale {
     const locale = this.config.get<string>('LINE_MESSAGE_LOCALE')
     return locale === 'ja' ? 'ja' : 'vi'
@@ -1504,7 +2059,19 @@ export class LineMessagingService {
     }
   }
 
-  private getMockRecipient(endpoint: 'reply' | 'push', payload: Record<string, unknown>) {
+  private getMockRecipient(
+    endpoint: 'reply' | 'push' | 'multicast',
+    payload: Record<string, unknown>
+  ) {
+    if (endpoint === 'multicast') {
+      const recipients = payload.to
+      if (Array.isArray(recipients) && recipients.length > 0) {
+        return recipients.length === 1
+          ? String(recipients[0])
+          : `${String(recipients[0])} (+${recipients.length - 1})`
+      }
+      return 'unknown'
+    }
     const key = endpoint === 'reply' ? 'replyToken' : 'to'
     return typeof payload[key] === 'string' ? payload[key] : 'unknown'
   }

@@ -144,6 +144,46 @@ export const SYSTEM_PERMISSIONS: readonly SystemPermissionDefinition[] = [
     name: 'Cập nhật nhật ký tập',
     description: 'Cập nhật nhật ký buổi tập',
   },
+  {
+    code: 'nutrition_plan.read',
+    name: 'Xem giáo án dinh dưỡng',
+    description: 'Xem danh sách và chi tiết giáo án dinh dưỡng',
+  },
+  {
+    code: 'nutrition_plan.create',
+    name: 'Tạo giáo án dinh dưỡng',
+    description: 'Tạo và nhân bản giáo án dinh dưỡng',
+  },
+  {
+    code: 'nutrition_plan.update',
+    name: 'Cập nhật giáo án dinh dưỡng',
+    description: 'Chỉnh sửa, gán giáo án dinh dưỡng và gửi tư vấn dinh dưỡng',
+  },
+  {
+    code: 'nutrition_plan.delete',
+    name: 'Xóa giáo án dinh dưỡng',
+    description: 'Xóa giáo án dinh dưỡng',
+  },
+  {
+    code: 'promotion.read',
+    name: 'Xem khuyến mãi',
+    description: 'Xem chương trình khuyến mãi, tính thử giá và xem mã ưu đãi cá nhân',
+  },
+  {
+    code: 'promotion.manage',
+    name: 'Quản lý khuyến mãi',
+    description: 'Tạo, chỉnh sửa, bật/tắt và xóa chương trình khuyến mãi hoặc mã giảm giá',
+  },
+  {
+    code: 'news.read',
+    name: 'Xem tin tức',
+    description: 'Xem danh sách và đọc chi tiết tin tức đã xuất bản',
+  },
+  {
+    code: 'news.manage',
+    name: 'Quản lý tin tức',
+    description: 'Tạo, chỉnh sửa, xuất bản, ghim, xóa và gửi thông báo LINE cho tin tức',
+  },
 ] as const
 
 export const SYSTEM_GROUP_DESCRIPTIONS: Record<SystemGroupName, string> = {
@@ -187,6 +227,11 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemGroupName, readonly string[]>
     'feedback.handle',
     'notification.read',
     'schedule.read',
+    'nutrition_plan.read',
+    'promotion.read',
+    'promotion.manage',
+    'news.read',
+    'news.manage',
   ],
   trainer: [
     'member.read',
@@ -211,6 +256,11 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemGroupName, readonly string[]>
     'workout_plan.create',
     'workout_plan.update',
     'workout_plan.delete',
+    'nutrition_plan.read',
+    'nutrition_plan.create',
+    'nutrition_plan.update',
+    'nutrition_plan.delete',
+    'news.read',
   ],
   member: [
     'package.read',
@@ -234,6 +284,9 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemGroupName, readonly string[]>
     'workout_log.read',
     'workout_log.create',
     'workout_log.update',
+    'nutrition_plan.read',
+    'promotion.read',
+    'news.read',
   ],
 }
 

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import api from './api'
-import { trainingSessionService, type TrainingSession } from './training-session.service'
+import { trainingSessionService } from './training-session.service'
+import type { TrainingSession } from '@/types/training-session'
 
 vi.mock('./api', () => ({ default: { get: vi.fn(), post: vi.fn(), patch: vi.fn() } }))
 
@@ -25,12 +26,15 @@ describe('trainingSessionService contract', () => {
     await expect(trainingSessionService.getSessions({})).resolves.toEqual({ data: [session], total: 8 })
   })
 
-  it('gets a session detail', async () => {
+  it('gets a session detail and forwards AbortSignal', async () => {
+    const controller = new AbortController()
     const detail = { ...session, attendanceLogs: [] }
     vi.mocked(api.get).mockResolvedValue({ data: { success: true, data: detail } } as never)
 
-    await expect(trainingSessionService.getSession('1')).resolves.toEqual(detail)
-    expect(api.get).toHaveBeenCalledWith('/training-sessions/1')
+    await expect(
+      trainingSessionService.getSession({ id: '1', signal: controller.signal })
+    ).resolves.toEqual(detail)
+    expect(api.get).toHaveBeenCalledWith('/training-sessions/1', { signal: controller.signal })
   })
 
   it('creates a session', async () => {
@@ -100,10 +104,39 @@ describe('trainingSessionService contract', () => {
     expect(api.post).toHaveBeenCalledWith('/training-sessions/1/cancel-booking', { reason: 'travel' })
   })
 
+  it('forwards AbortSignal in getTrainerAvailabilityForTrainer and getActivePlanDaysForBooking', async () => {
+    const controller = new AbortController()
+    const availability = { date: '2026-08-18', trainer: {}, slots: [] }
+    vi.mocked(api.get).mockResolvedValueOnce({ data: availability } as never)
+
+    await expect(
+      trainingSessionService.getTrainerAvailabilityForTrainer({
+        date: '2026-08-18',
+        trainerStaffId: 'staff-1',
+        memberId: '10',
+        signal: controller.signal,
+      })
+    ).resolves.toEqual(availability)
+    expect(api.get).toHaveBeenCalledWith(
+      '/training-sessions/trainer-availability-for-trainer?date=2026-08-18&trainerStaffId=staff-1&memberId=10',
+      { signal: controller.signal }
+    )
+
+    const planDays = { assignment: null, days: [] }
+    vi.mocked(api.get).mockResolvedValueOnce({ data: { success: true, data: planDays } } as never)
+
+    await expect(
+      trainingSessionService.getActivePlanDaysForBooking({ signal: controller.signal })
+    ).resolves.toEqual(planDays)
+    expect(api.get).toHaveBeenCalledWith('/training-sessions/member-booking/plan-days', {
+      signal: controller.signal,
+    })
+  })
+
   it('propagates API errors unchanged', async () => {
     const error = new Error('network')
     vi.mocked(api.get).mockRejectedValue(error)
 
-    await expect(trainingSessionService.getSession('1')).rejects.toBe(error)
+    await expect(trainingSessionService.getSession({ id: '1' })).rejects.toBe(error)
   })
 })

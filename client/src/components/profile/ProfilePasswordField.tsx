@@ -1,4 +1,4 @@
-import { FormField, Input } from '@/components/ui'
+import { FormField, Input } from '@/components/ui/forms'
 
 export function ProfilePasswordField({
   label,
@@ -12,6 +12,7 @@ export function ProfilePasswordField({
   return (
     <FormField label={label} required>
       <Input
+        aria-label={label}
         type="password"
         value={value}
         onChange={(event) => onChange(event.target.value)}

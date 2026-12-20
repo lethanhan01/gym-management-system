@@ -1,272 +1,71 @@
 import api from './api'
 
-export type WorkoutPlanStatus = 'draft' | 'active' | 'archived'
-export type WorkoutAssignmentStatus = 'active' | 'completed' | 'replaced'
-export type PlanCreatorType = 'staff' | 'member'
-
-export interface ExerciseBodyPart {
-  bodyPartId: number
-  name: string
-}
-
-export interface ExerciseEquipment {
-  equipmentId: number
-  name: string
-}
-
-export interface ExerciseMuscle {
-  muscleId: number
-  name: string
-}
-
-export interface Exercise {
-  exerciseId: string
-  name: string
-  bodyPartId: number | null
-  targetMuscleId: number | null
-  equipmentId: number | null
-  description: string | null
-  instructions: string[] | null
-  gifUrl: string | null
-  imageUrl?: string | null
-  createdByStaffId: string | null
-  createdAt: string
-  deletedAt: string | null
-  source?: 'legacy' | 'manual' | 'exercisedb'
-
-  bodyPart?: ExerciseBodyPart
-  targetMuscle?: ExerciseMuscle
-  equipment?: ExerciseEquipment
-  secondaryMuscles?: { muscle: ExerciseMuscle }[]
-}
-
-export interface ExerciseCatalogPage {
-  data: Exercise[]
-  meta: { page: number; pageSize: number; total: number; totalPages: number }
-}
-
-export interface WorkoutPlanExercise {
-  planExerciseId: string
-  planDayId: string
-  exerciseId: string
-  orderIndex: number
-  targetSets: number
-  targetReps: number | null
-  targetDurationSec: number | null
-  targetWeightKg: string | null
-  restSeconds: number | null
-  notes: string | null
-  exercise?: Exercise
-}
-
-export interface WorkoutPlanDay {
-  planDayId: string
-  planId: string
-  dayNumber: number
-  weekNumber: number
-  dayOfWeek: number
-  name: string
-  notes: string | null
-  exercises?: WorkoutPlanExercise[]
-}
-
-export interface WorkoutPlan {
-  planId: string
-  creatorStaffId: string | null
-  creatorMemberId: string | null
-  creatorType: PlanCreatorType
-  name: string
-  description: string | null
-  status: WorkoutPlanStatus
-  createdAt: string
-  deletedAt: string | null
-  days?: WorkoutPlanDay[]
-  _count?: { assignments: number }
-}
-
-export interface WorkoutAssignmentProgress {
-  completedSets: number
-  totalTargetSets: number
-  percentage: number
-  completedDays: number
-  totalDays: number
-  totalSessionsLogged: number
-}
-
-export interface PlanAssignment {
-  assignmentId: string
-  memberId: string
-  memberName: string
-  planId: string
-  startDate: string
-  status: WorkoutAssignmentStatus
-  endedAt: string | null
-  notes: string | null
-  createdAt: string
-  progress?: WorkoutAssignmentProgress
-}
-
-export interface MemberWorkoutPlan {
-  assignmentId: string
-  memberId: string
-  planId: string
-  assignedByStaffId: string | null
-  startDate: string
-  status: WorkoutAssignmentStatus
-  endedAt: string | null
-  notes: string | null
-  createdAt: string
-  plan?: WorkoutPlan
-  progress?: WorkoutAssignmentProgress
-}
-
-export interface WorkoutAssignmentSummary extends Omit<MemberWorkoutPlan, 'plan'> {
-  plan: {
-    planId: string
-    name: string
-    description: string | null
-    status: WorkoutPlanStatus
-    days: Array<
-      Pick<WorkoutPlanDay, 'planDayId' | 'weekNumber' | 'dayOfWeek' | 'dayNumber' | 'name'>
-    >
-  } | null
-}
-
-export interface WorkoutLogSet {
-  logSetId: string
-  logId: string
-  planExerciseId: string
-  setNumber: number
-  actualReps: number | null
-  actualWeightKg: string | null
-  actualDurationSec: number | null
-  completed: boolean
-  planExercise?: WorkoutPlanExercise
-}
-
-export interface WorkoutLog {
-  logId: string
-  memberId: string
-  assignmentId: string
-  planDayId: string
-  clientCompletionKey?: string | null
-  loggedAt: string
-  durationMin: number | null
-  notes: string | null
-  planDay?: WorkoutPlanDay
-  sets?: WorkoutLogSet[]
-}
-
-export interface CreateExerciseDto {
-  name: string
-  bodyPartId?: number
-  targetMuscleId?: number
-  equipmentId?: number
-  description?: string
-  instructions?: string[]
-  gifUrl?: string
-  imageUrl?: string
-}
-
-export interface UpdateExerciseDto {
-  name?: string
-  bodyPartId?: number
-  targetMuscleId?: number
-  equipmentId?: number
-  description?: string
-  instructions?: string[]
-  gifUrl?: string
-  imageUrl?: string
-}
-
-export interface CreateWorkoutPlanDto {
-  name: string
-  description?: string
-}
-
-export interface UpdateWorkoutPlanDto {
-  name?: string
-  description?: string
-  status?: WorkoutPlanStatus
-}
-
-export interface AddPlanDayDto {
-  weekNumber?: number
-  dayOfWeek?: number
-  dayNumber: number
-  name: string
-  notes?: string
-}
-
-export interface AddPlanExerciseDto {
-  exerciseId: number
-  orderIndex: number
-  targetSets: number
-  targetReps?: number
-  targetDurationSec?: number
-  targetWeightKg?: number
-  restSeconds?: number
-  notes?: string
-}
-
-export type UpdatePlanExerciseDto = Partial<
-  Pick<
-    AddPlanExerciseDto,
-    'targetSets' | 'targetReps' | 'targetDurationSec' | 'targetWeightKg' | 'restSeconds' | 'notes'
-  >
->
-
-export interface AssignPlanDto {
-  planId: number
-  startDate: string
-  notes?: string
-}
-
-export interface LogSetDto {
-  planExerciseId: number
-  setNumber: number
-  actualReps?: number
-  actualWeightKg?: number
-  actualDurationSec?: number
-  completed?: boolean
-}
-
-export interface CreateWorkoutLogDto {
-  assignmentId: number
-  planDayId: number
-  loggedAt: string
-  clientCompletionKey?: string
-  durationMin?: number
-  notes?: string
-  sets: LogSetDto[]
-}
+import type {
+  ExerciseBodyPart,
+  ExerciseEquipment,
+  ExerciseMuscle,
+  Exercise,
+  ExerciseCatalogPage,
+  WorkoutPlanExercise,
+  WorkoutPlanDay,
+  WorkoutPlan,
+  PlanAssignment,
+  MemberWorkoutPlan,
+  WorkoutAssignmentSummary,
+  WorkoutAssignmentStatus,
+  WorkoutLog,
+  CreateExerciseDto,
+  UpdateExerciseDto,
+  CreateWorkoutPlanDto,
+  UpdateWorkoutPlanDto,
+  AddPlanDayDto,
+  AddPlanExerciseDto,
+  UpdatePlanExerciseDto,
+  AssignPlanDto,
+  CreateWorkoutLogDto,
+} from '@/types/workout'
 
 const workoutService = {
   // Exercises
-  async getExercises(params?: {
+  async getExercises({
+    signal,
+    ...params
+  }: {
     bodyPartId?: number
     targetMuscleId?: number
     equipmentId?: number
     q?: string
     page?: number
     pageSize?: number
-  }): Promise<ExerciseCatalogPage> {
-    const res = await api.get<{ success: boolean } & ExerciseCatalogPage>('/exercises', { params })
+    signal?: AbortSignal
+  } = {}): Promise<ExerciseCatalogPage> {
+    const res = await api.get<{ success: boolean } & ExerciseCatalogPage>('/exercises', {
+      params,
+      signal,
+    })
     return { data: res.data.data, meta: res.data.meta }
   },
 
-  async getBodyParts(): Promise<ExerciseBodyPart[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseBodyPart[] }>('/exercises/body-parts')
+  async getBodyParts({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseBodyPart[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseBodyPart[] }>(
+      '/exercises/body-parts',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getEquipments(): Promise<ExerciseEquipment[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseEquipment[] }>('/exercises/equipments')
+  async getEquipments({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseEquipment[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseEquipment[] }>(
+      '/exercises/equipments',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getMuscles(): Promise<ExerciseMuscle[]> {
-    const res = await api.get<{ success: boolean; data: ExerciseMuscle[] }>('/exercises/muscles')
+  async getMuscles({ signal }: { signal?: AbortSignal } = {}): Promise<ExerciseMuscle[]> {
+    const res = await api.get<{ success: boolean; data: ExerciseMuscle[] }>('/exercises/muscles', {
+      signal,
+    })
     return res.data.data
   },
 
@@ -284,9 +83,16 @@ const workoutService = {
     await api.delete(`/exercises/${id}`)
   },
 
-  async getPlanAssignments(planId: string): Promise<PlanAssignment[]> {
+  async getPlanAssignments({
+    planId,
+    signal,
+  }: {
+    planId: string
+    signal?: AbortSignal
+  }): Promise<PlanAssignment[]> {
     const res = await api.get<{ success: boolean; data: PlanAssignment[] }>(
-      `/workout-plans/${planId}/assignments`
+      `/workout-plans/${planId}/assignments`,
+      { signal }
     )
     return res.data.data
   },
@@ -296,18 +102,25 @@ const workoutService = {
   },
 
   // Workout Plans
-  async getPlans(): Promise<WorkoutPlan[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans')
+  async getPlans({ signal }: { signal?: AbortSignal } = {}): Promise<WorkoutPlan[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans', {
+      signal,
+    })
     return res.data.data
   },
 
-  async getSuggestedPlans(): Promise<WorkoutPlan[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>('/workout-plans/suggested')
+  async getSuggestedPlans({ signal }: { signal?: AbortSignal } = {}): Promise<WorkoutPlan[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan[] }>(
+      '/workout-plans/suggested',
+      { signal }
+    )
     return res.data.data
   },
 
-  async getPlan(id: string): Promise<WorkoutPlan> {
-    const res = await api.get<{ success: boolean; data: WorkoutPlan }>(`/workout-plans/${id}`)
+  async getPlan({ id, signal }: { id: string; signal?: AbortSignal }): Promise<WorkoutPlan> {
+    const res = await api.get<{ success: boolean; data: WorkoutPlan }>(`/workout-plans/${id}`, {
+      signal,
+    })
     return res.data.data
   },
 
@@ -389,26 +202,39 @@ const workoutService = {
     return res.data.data
   },
 
-  async getAssignments(
-    memberId: string,
-    params?: { status?: WorkoutAssignmentStatus; limit?: number }
-  ): Promise<WorkoutAssignmentSummary[]> {
+  async getAssignments({
+    memberId,
+    signal,
+    ...params
+  }: {
+    memberId: string
+    status?: WorkoutAssignmentStatus
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<WorkoutAssignmentSummary[]> {
     const res = await api.get<{ success: boolean; data: WorkoutAssignmentSummary[] }>(
       `/workout-plans/members/${memberId}/assignments`,
-      { params }
+      { params: Object.keys(params).length > 0 ? params : undefined, signal }
     )
     return res.data.data
   },
 
   // Workout Logs
-  async getLogs(params?: {
+  async getLogs({
+    signal,
+    ...params
+  }: {
     assignmentId?: string
     planDayId?: string
     limit?: number
     page?: number
     pageSize?: number
-  }): Promise<WorkoutLog[]> {
-    const res = await api.get<{ success: boolean; data: WorkoutLog[] }>('/workout-logs', { params })
+    signal?: AbortSignal
+  } = {}): Promise<WorkoutLog[]> {
+    const res = await api.get<{ success: boolean; data: WorkoutLog[] }>('/workout-logs', {
+      params,
+      signal,
+    })
     return res.data.data
   },
 

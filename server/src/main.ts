@@ -93,11 +93,15 @@ async function bootstrap(): Promise<void> {
   const uploadsDir = join(process.cwd(), 'uploads')
   const chatUploadsDir = join(uploadsDir, 'chat')
   const avatarsUploadsDir = join(uploadsDir, 'avatars')
+  const newsUploadsDir = join(uploadsDir, 'news')
   if (!fs.existsSync(chatUploadsDir)) {
     fs.mkdirSync(chatUploadsDir, { recursive: true })
   }
   if (!fs.existsSync(avatarsUploadsDir)) {
     fs.mkdirSync(avatarsUploadsDir, { recursive: true })
+  }
+  if (!fs.existsSync(newsUploadsDir)) {
+    fs.mkdirSync(newsUploadsDir, { recursive: true })
   }
   app.useStaticAssets(uploadsDir, { prefix: '/uploads/' })
 

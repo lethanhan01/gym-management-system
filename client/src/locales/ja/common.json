@@ -28,6 +28,8 @@
     "logout": "ログアウト",
     "closeMenu": "メニューを閉じる",
     "openMenu": "メニューを開く",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "expandSidebar": "サイドバーを展開",
     "workout": "トレーニング",
     "subscription": "プラン",
     "students": "受講生",
@@ -245,6 +247,19 @@
           "title": "フィードバックが却下されました",
           "message": "あなたのフィードバックは却下されました。"
         }
+      },
+      "promotion": {
+        "referralReward": {
+          "title": "100%割引プロモコードを獲得しました",
+          "messageWithMember": "紹介した会員 {{referredMemberName}} がプラン決済を完了しました。100%割引コード: {{promoCode}}",
+          "message": "100%割引プロモコードを受け取りました: {{promoCode}}"
+        }
+      },
+      "news": {
+        "published": {
+          "title": "新着ニュース：{{category}}",
+          "message": "{{title}}"
+        }
       }
     }
   },
@@ -252,5 +267,223 @@
   "noData": "データなし",
   "ok": "OK",
   "yes": "はい",
-  "no": "いいえ"
+  "no": "いいえ",
+  "theme": {
+    "title": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "switchToLight": "ライトモードに切り替え",
+    "switchToDark": "ダークモードに切り替え",
+    "appearanceTitle": "外観と表示設定",
+    "appearanceDesc": "ライトモードまたはダークモードを選択できます。"
+  },
+  "promotions": {
+    "title": "プロモーション管理",
+    "eyebrow": "キャンペーン＆プロモーション",
+    "description": "期間限定の自動割引キャンペーンと6文字の100%割引コードを作成・管理します。",
+    "createBtn": "プロモーション作成",
+    "editTitle": "プロモーション編集",
+    "createTitle": "新規プロモーション作成",
+    "searchPlaceholder": "名前または6文字コードで検索...",
+    "emptyTitle": "プロモーションがありません",
+    "emptyDescription": "期間限定割引または6文字の100%割引コードを作成してください。",
+    "filterAllTypes": "すべての種類",
+    "filterAllSources": "すべての作成元",
+    "filterAllStatuses": "すべてのステータス",
+    "typeTimeBased": "期間限定（自動適用）",
+    "typePromoCode": "6文字コード（100%割引）",
+    "sourceManual": "手動作成",
+    "sourceReferral": "紹介特典",
+    "discountPercent": "割引率 (%)",
+    "discountFixed": "定額割引 (VND)",
+    "allPackages": "すべてのプラン",
+    "selectedPackagesCount": "{{count}}件のプランを選択",
+    "unlimited": "無制限",
+    "noExpiry": "期限なし",
+    "anyone": "全会員",
+    "usedBadge": "使用済み",
+    "availableBadge": "未使用",
+    "copyCode": "コードをコピー",
+    "copiedCode": "コード {{code}} をコピーしました",
+    "generateRandom": "自動生成",
+    "confirmDeleteTitle": "プロモーションを削除しますか？",
+    "confirmDeleteDesc": "このプロモーションは無効化され、以降使用できなくなります。",
+    "toastCreated": "プロモーションを作成しました",
+    "toastUpdated": "プロモーションを更新しました",
+    "toastStatusUpdated": "ステータスを更新しました",
+    "toastDeleted": "プロモーションを削除しました",
+    "table": {
+      "nameCode": "名称 / コード",
+      "type": "種類",
+      "discount": "割引内容",
+      "period": "有効期間",
+      "usage": "使用回数",
+      "assignee": "対象会員",
+      "status": "ステータス",
+      "actions": "操作"
+    },
+    "form": {
+      "name": "プロモーション名",
+      "namePlaceholder": "例: サマーセール2026 / VIPバウチャー",
+      "description": "説明（任意）",
+      "descriptionPlaceholder": "適用条件やメモを入力...",
+      "type": "プロモーション種別",
+      "code": "プロモコード（6文字）",
+      "codePlaceholder": "例: A7K9M2",
+      "codeFixedDiscountNote": "6文字のプロモコードは常に100%割引が適用されます。",
+      "discountType": "割引形式",
+      "discountValue": "割引値",
+      "startsAt": "開始日時",
+      "endsAt": "終了日時",
+      "maxUses": "最大使用回数",
+      "assignedMember": "対象会員（任意）",
+      "assignedMemberPlaceholder": "空欄の場合は全会員が利用可能",
+      "applyToAllPackages": "すべてのプランに適用",
+      "selectPackages": "適用するプランを選択",
+      "immutableNotice": "既に使用されているため、種類・コード・割引値は変更できません。"
+    },
+    "checkout": {
+      "title": "プロモーション＆割引",
+      "promoCodeLabel": "プロモコード（6文字）",
+      "promoCodePlaceholder": "6文字のコードを入力 (例: A7K9M2)",
+      "applyBtn": "適用",
+      "removeBtn": "解除",
+      "originalPrice": "定価",
+      "discountLabel": "割引額",
+      "finalPrice": "お支払い合計",
+      "freeBadge": "無料 (0đ — 100%割引適用済み)",
+      "freeNote": "100%割引（0đ）が適用されました。決済情報の入力は不要です。確定を押して有効化してください。",
+      "referralApplied": "新規会員紹介特典 (-50%)",
+      "timeBasedApplied": "自動キャンペーン: {{name}}",
+      "promoCodeApplied": "プロモコード {{code}} (-100%)",
+      "referralCodeLabel": "紹介コード（任意）",
+      "referralCodePlaceholder": "例: MEM-2026-000001",
+      "referralCodeHint": "紹介者の会員コードを入力すると初回プランが50%割引になります。"
+    },
+    "memberCard": {
+      "title": "特典＆友達紹介",
+      "myReferralCode": "あなたの紹介コード",
+      "referralHint": "友達にこのコードを共有すると、友達は初回50%割引、あなたは100%割引コードを獲得できます。",
+      "referredCount": "紹介成功数: {{count}}名",
+      "pendingReferralBadge": "初回プラン購入50%割引の特典が利用可能です！",
+      "myVouchersTitle": "あなたの100%割引コード",
+      "noVouchers": "利用可能な6文字プロモコードはありません。",
+      "activeCampaignsTitle": "開催中のキャンペーン（自動適用）"
+    },
+    "invoice": {
+      "originalAmount": "定価",
+      "discountAmount": "割引額",
+      "appliedPromo": "適用プロモーション",
+      "none": "なし"
+    }
+  },
+  "news": {
+    "eyebrow": "コンテンツ管理",
+    "title": "ニュース管理",
+    "description": "キャンペーン、ジムのお知らせ、フィットネスニュースの作成・公開およびLINE通知送信を管理します。",
+    "defaultCategory": "クラブニュース",
+    "pinnedBadge": "注目",
+    "readMore": "記事を読む",
+    "viewAll": "すべて見る",
+    "createBtn": "記事を作成",
+    "searchPlaceholder": "タイトルや概要で検索...",
+    "filterAllCategories": "すべてのカテゴリ",
+    "filterAllStatuses": "すべてのステータス",
+    "emptyTitle": "記事がありません",
+    "emptyDescription": "フィルターを変更するか、新しい記事を作成してください。",
+    "loadFailed": "ニュース一覧を読み込めませんでした。",
+    "detailNotFoundTitle": "記事が見つからないか削除されました",
+    "detailNotFoundDesc": "この記事は非公開または管理者により削除された可能性があります。",
+    "backToNews": "ニュース一覧へ戻る",
+    "categories": {
+      "promotion": "キャンペーン",
+      "gym_announcement": "クラブお知らせ",
+      "fitness_news": "フィットネスニュース",
+      "training_nutrition": "トレーニング＆栄養",
+      "event": "イベント"
+    },
+    "statuses": {
+      "draft": "下書き",
+      "published": "公開中",
+      "archived": "アーカイブ"
+    },
+    "table": {
+      "article": "記事",
+      "category": "カテゴリ",
+      "status": "ステータス",
+      "lineStatus": "LINE通知",
+      "publishedAt": "公開日",
+      "actions": "操作",
+      "lineSentAt": "送信済 {{time}}",
+      "lineNotSent": "未送信",
+      "notPublished": "—"
+    },
+    "actions": {
+      "pin": "固定表示",
+      "unpin": "固定解除",
+      "publish": "公開する",
+      "archive": "アーカイブ",
+      "resendLine": "LINE再送信",
+      "edit": "編集",
+      "delete": "削除"
+    },
+    "confirm": {
+      "publishTitle": "記事を公開してLINE通知を送信しますか？",
+      "publishDesc": "この記事はまだ通知されていません。公開すると、有効な全会員にLINEメッセージとアプリ内通知が自動送信されます。",
+      "publishConfirm": "公開＆LINE送信",
+      "resendLineTitle": "LINE通知を再送信しますか？",
+      "resendLineDesc": "LINE連携済みの全会員にこの記事のLINE Flexメッセージを再送信します。",
+      "resendLineConfirm": "LINE通知を送信",
+      "deleteTitle": "この記事を削除しますか？",
+      "deleteDesc": "会員ダッシュボードおよびニュース一覧から記事が削除されます。"
+    },
+    "toast": {
+      "created": "記事を作成しました。",
+      "createdAndPublished": "記事を公開し、LINE通知を送信しました。",
+      "updated": "記事を更新しました。",
+      "published": "記事を公開しました。",
+      "archived": "記事をアーカイブしました。",
+      "pinned": "記事を固定表示にしました。",
+      "unpinned": "固定表示を解除しました。",
+      "deleted": "記事を削除しました。",
+      "lineResent": "{{count}}名の会員へLINE通知を送信しました。",
+      "lineResentNoRecipients": "LINE連携済みの会員がいないか、LINE機能が無効です。",
+      "coverUploaded": "カバー画像をアップロードしました。"
+    },
+    "form": {
+      "createTitle": "新しい記事を作成",
+      "editTitle": "記事を編集",
+      "title": "記事タイトル",
+      "titlePlaceholder": "例：Mr. Olympia 2026 まとめ / 年末キャンペーン",
+      "category": "カテゴリ",
+      "status": "ステータス",
+      "isPinned": "ダッシュボード上部に固定表示",
+      "summary": "概要",
+      "summaryPlaceholder": "カードおよびLINE通知に表示される1〜2文の要約...",
+      "content": "本文",
+      "contentPlaceholder": "簡易Markdown対応：## 見出し、**太字**、*斜体*、- 箇条書き...",
+      "contentHint": "対応記法：## 見出し、### 小見出し、**太字**、*斜体*、- リスト。",
+      "tabWrite": "編集",
+      "tabPreview": "プレビュー",
+      "previewEmpty": "本文を入力するとプレビューが表示されます。",
+      "coverLabel": "カバー画像（任意）",
+      "coverModeUpload": "画像をアップロード",
+      "coverModeUrl": "HTTPS画像URLを貼付",
+      "coverUrlPlaceholder": "https://images.unsplash.com/...",
+      "coverUploadBtn": "画像を選択（JPG/PNG/WebP・5MB以下）",
+      "coverUploading": "アップロード中...",
+      "coverRemove": "画像を削除",
+      "coverInvalidType": "JPG・PNG・WebP形式のみ対応しています。",
+      "coverTooLarge": "画像サイズは5MB以下にしてください。",
+      "publishLineNotice": "「公開中」で保存すると、初回公開時に全会員へLINE通知およびアプリ内通知が自動送信されます。",
+      "saveDraft": "保存する",
+      "savePublish": "公開＆LINE送信"
+    },
+    "member": {
+      "dashboardTitle": "最新ニュース＆お知らせ",
+      "pageEyebrow": "RoGym ニュース",
+      "pageTitle": "ニュース＆イベント",
+      "pageDescription": "キャンペーン、クラブからのお知らせ、トレーニング知識、世界のボディビル大会ニュースをお届けします。"
+    }
+  }
 }

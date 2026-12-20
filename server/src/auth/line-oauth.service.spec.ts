@@ -36,6 +36,9 @@ const user = {
   lineId: LINE_MOCK_USER_ID,
   avatarUrl: LINE_MOCK_USER_PICTURE,
   avatarFileId: null,
+  memberId: 10n,
+  memberCode: 'MEM-2026-000010',
+  staffId: null,
 }
 
 const prisma = {
@@ -89,9 +92,11 @@ describe('LineOAuthService LIFF Mock & JWKS Verification', () => {
   it('accepts only the fixed mock token and signs in the mock member', async () => {
     await expect(service.lineLogin(LINE_MOCK_ID_TOKEN)).resolves.toMatchObject({
       accessToken: 'app-jwt',
-      user: { userId: '1', roles: ['member'], memberId: '10' },
+      user: { userId: '1', roles: ['member'], memberId: '10', memberCode: 'MEM-2026-000010' },
     })
     expect(users.findByLineIdWithRoles).toHaveBeenCalledWith(LINE_MOCK_USER_ID)
+    expect(prisma.staff.findFirst).not.toHaveBeenCalled()
+    expect(prisma.member.findFirst).not.toHaveBeenCalled()
 
     await expect(service.lineLogin('another-token')).rejects.toBeInstanceOf(UnauthorizedException)
   })

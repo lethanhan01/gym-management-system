@@ -1,8 +1,4 @@
-import type {
-  WorkoutAssignmentSummary,
-  WorkoutPlanDay,
-  WorkoutPlanExercise,
-} from '@/services/workout.service'
+import type { WorkoutAssignmentSummary, WorkoutPlanDay, WorkoutPlanExercise } from '@/types/workout'
 import type { SessionDayConfig, SessionExerciseConfig, SessionSetConfig } from './types'
 
 export function getSessionConfigKey(day: WorkoutPlanDay, assignment: WorkoutAssignmentSummary) {

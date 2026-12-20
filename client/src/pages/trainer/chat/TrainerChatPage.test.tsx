@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import TrainerChatPage from './TrainerChatPage'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chat.store'
-import type { ConversationSummary } from '@/@types/chat'
+import type { ConversationSummary } from '@/types/chat'
 
 const mockedNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {
@@ -98,6 +98,8 @@ describe('TrainerChatPage Component', () => {
       isLoadingMessages: false,
       isUploading: false,
       fetchConversations: vi.fn().mockResolvedValue(undefined),
+      initSocket: vi.fn(),
+      cleanupSocket: vi.fn(),
     })
   })
 
@@ -159,5 +161,21 @@ describe('TrainerChatPage Component', () => {
     fireEvent.click(profileBtn)
 
     expect(mockedNavigate).toHaveBeenCalledWith('/trainer/students/mem-101')
+  })
+
+  it('connects WebSocket on mount and disconnects on unmount', () => {
+    const initSocketSpy = vi.fn()
+    const cleanupSocketSpy = vi.fn()
+    useChatStore.setState({ initSocket: initSocketSpy, cleanupSocket: cleanupSocketSpy })
+
+    const { unmount } = render(
+      <MemoryRouter>
+        <TrainerChatPage />
+      </MemoryRouter>
+    )
+
+    expect(initSocketSpy).toHaveBeenCalledWith('jwt-token')
+    unmount()
+    expect(cleanupSocketSpy).toHaveBeenCalledTimes(1)
   })
 })

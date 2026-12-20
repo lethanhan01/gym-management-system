@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { createTestQueryClient } from '@/test/query-test-utils'
+import { queryKeys } from '@/lib/query-keys'
 import CurrentPackagePage from './CurrentPackagePage'
 import i18n from '@/lib/i18n'
 import { useAuthStore } from '@/stores/authStore'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
 import subscriptionService from '@/services/subscription.service'
 import paymentService from '@/services/payment.service'
 import packageService from '@/services/package.service'
@@ -49,23 +51,29 @@ const toastMock = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }))
 vi.mock('@/lib/toast', () => ({ toast: toastMock }))
 
 function renderCurrentPackageWithActivatedState() {
+  const queryClient = createTestQueryClient()
   return render(
-    <MemoryRouter initialEntries={[{ pathname: '/member/subscription/current', state: { justActivated: true } }]}>
-      <Routes>
-        <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[{ pathname: '/member/subscription/current', state: { justActivated: true } }]}>
+        <Routes>
+          <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>
   )
 }
 
 function renderCurrentPackage() {
+  const queryClient = createTestQueryClient()
   return render(
-    <MemoryRouter initialEntries={['/member/subscription/current']}>
-      <Routes>
-        <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
-        <Route path="/member/subscription/setup" element={<div>Subscription setup</div>} />
-      </Routes>
-    </MemoryRouter>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={['/member/subscription/current']}>
+        <Routes>
+          <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
+          <Route path="/member/subscription/setup" element={<div>Subscription setup</div>} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>
   )
 }
 
@@ -73,7 +81,6 @@ describe('CurrentPackagePage notification toasts', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('vi')
     vi.clearAllMocks()
-    useSubscriptionStore.getState().clear()
     useAuthStore.getState().clearAuth()
     mockedGetByMember.mockResolvedValue([makeSubscription({ endDate: '2099-01-01' })])
     mockedListByMember.mockResolvedValue([])
@@ -125,5 +132,36 @@ describe('CurrentPackagePage notification toasts', () => {
 
     await waitFor(() => expect(mockedCancel).toHaveBeenCalledWith('1'))
     expect(toastMock.success).toHaveBeenCalledWith('Đã hủy gói tập thành công.')
+  })
+
+  it('handles pre-cached SubscriptionCheckResult object without crashing', async () => {
+    useAuthStore.getState().setAuth(
+      {
+        userId: '1',
+        email: 'member@example.com',
+        fullName: 'Member',
+        roles: ['member'],
+        memberId: '10',
+      },
+      'token'
+    )
+
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(queryKeys.subscription.member('10'), {
+      subscriptions: [makeSubscription({ endDate: '2099-01-01', packageName: 'Gói VIP' })],
+      hasActiveSub: true,
+    })
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/member/subscription/current']}>
+          <Routes>
+            <Route path="/member/subscription/current" element={<CurrentPackagePage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>
+    )
+
+    expect(await screen.findByText('Gói VIP')).toBeInTheDocument()
   })
 })

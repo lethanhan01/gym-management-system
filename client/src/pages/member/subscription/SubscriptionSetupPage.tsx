@@ -1,21 +1,22 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import packageService, { type Package } from '@/services/package.service'
-import subscriptionService from '@/services/subscription.service'
-import { hasActiveSubscription } from '@/lib/subscription'
-import { useSubscriptionStore } from '@/stores/subscriptionStore'
-import trainerService, { type Trainer } from '@/services/trainer.service'
-import { useAuthStore } from '@/stores/authStore'
-import { Button, Card, Page, PageHeader } from '@/components/ui'
-import { PackagePicker, PackagePickerSkeleton } from '@/components/PackagePicker'
+import packageService from '@/services/package.service'
+import type { Package } from '@/types/package'
+import { useActiveSubscription } from '@/hooks/queries/useSubscriptionQueries'
+import trainerService from '@/services/trainer.service'
+import type { Trainer } from '@/types/trainer'
+import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
+import { Page } from '@/components/ui/layout'
+import { PackagePicker, PackagePickerSkeleton } from '@/components/subscription/PackagePicker'
+import { TrainerPickerStep } from './TrainerPickerStep'
 
 export default function SubscriptionSetupPage() {
   const { t } = useTranslation('member')
   const [packages, setPackages] = useState<Package[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [checkingSubscription, setCheckingSubscription] = useState(true)
   const [selectedId, setSelectedId] = useState('')
   const [step, setStep] = useState<'pick-package' | 'pick-trainer'>('pick-package')
   const [trainers, setTrainers] = useState<Trainer[]>([])
@@ -23,75 +24,30 @@ export default function SubscriptionSetupPage() {
   const [selectedTrainerId, setSelectedTrainerId] = useState('')
   const [retryCount, setRetryCount] = useState(0)
   const navigate = useNavigate()
-  const user = useAuthStore(state => state.user)
-  const subscriptionStatus = useSubscriptionStore((state) => state.status)
-  const hasActiveSub = useSubscriptionStore((state) => state.hasActiveSub)
-  const checkedMemberId = useSubscriptionStore((state) => state.checkedMemberId)
-  const setResolvedStatus = useSubscriptionStore((state) => state.setResolvedStatus)
+
+  const { hasActiveSub, subscriptions, isLoading: checkingSubscription } = useActiveSubscription()
 
   useEffect(() => {
-    const memberId = user?.memberId ? String(user.memberId) : null
-    if (!memberId) {
-      setCheckingSubscription(false)
+    if (hasActiveSub === true) {
+      navigate('/member', { replace: true })
       return
     }
 
-    setCheckingSubscription(true)
-
-    if (subscriptionStatus === 'success' && checkedMemberId === memberId) {
-      if (hasActiveSub === true) {
-        navigate('/member', { replace: true })
-        return
-      }
-      setCheckingSubscription(false)
-      return
+    const pendingSub = subscriptions.find((s) => s.status === 'pending' && s.package)
+    if (pendingSub?.package) {
+      navigate('/member/subscription/buy/payment', {
+        replace: true,
+        state: {
+          packageId: pendingSub.packageId,
+          packageName: pendingSub.package.name,
+          price: Number(pendingSub.package.price),
+          durationDays: pendingSub.package.durationDays,
+          trainerId: pendingSub.trainerId,
+          subscriptionId: pendingSub.subscriptionId,
+        },
+      })
     }
-
-    let cancelled = false
-    subscriptionService
-      .getByMember(memberId)
-      .then((subscriptions) => {
-        if (cancelled) return
-        const hasCurrentSubscription = hasActiveSubscription(subscriptions)
-        setResolvedStatus(hasCurrentSubscription, memberId)
-        if (hasCurrentSubscription) {
-          navigate('/member', { replace: true })
-          return
-        }
-        const pendingSub = subscriptions.find((item) => item.status === 'pending')
-        if (pendingSub?.package) {
-          navigate('/member/subscription/buy/payment', {
-            replace: true,
-            state: {
-              packageId: pendingSub.packageId,
-              packageName: pendingSub.package.name,
-              price: Number(pendingSub.package.price),
-              durationDays: pendingSub.package.durationDays,
-              trainerId: pendingSub.trainerId,
-              subscriptionId: pendingSub.subscriptionId,
-            },
-          })
-        }
-      })
-      .catch(() => {
-        // Stay on setup and allow package selection/retry UI to render.
-      })
-      .finally(() => {
-        if (!cancelled) setCheckingSubscription(false)
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [
-    checkedMemberId,
-    hasActiveSub,
-    navigate,
-    retryCount,
-    setResolvedStatus,
-    subscriptionStatus,
-    user?.memberId,
-  ])
+  }, [hasActiveSub, navigate, subscriptions])
 
   useEffect(() => {
     let cancelled = false
@@ -127,6 +83,19 @@ export default function SubscriptionSetupPage() {
     ? new Date(startDate.getTime() + (Number(selectedPackage.durationDays) - 1) * 86_400_000)
     : null
 
+  function proceedToPayment(trainerId: string | undefined) {
+    if (!selectedPackage) return
+    navigate('/member/subscription/buy/payment', {
+      state: {
+        packageId: selectedPackage.packageId,
+        packageName: selectedPackage.name,
+        price: Number(selectedPackage.price),
+        durationDays: Number(selectedPackage.durationDays),
+        trainerId: trainerId ?? null,
+      },
+    })
+  }
+
   async function handleContinue() {
     if (!selectedPackage) return
     if (selectedPackage.includesPt) {
@@ -146,77 +115,27 @@ export default function SubscriptionSetupPage() {
     }
   }
 
-  function proceedToPayment(trainerId: string | undefined) {
-    if (!selectedPackage) return
-    navigate('/member/subscription/buy/payment', {
-      state: {
-        packageId: selectedPackage.packageId,
-        packageName: selectedPackage.name,
-        price: Number(selectedPackage.price),
-        durationDays: Number(selectedPackage.durationDays),
-        trainerId: trainerId ?? null,
-      },
-    })
-  }
-
   if (step === 'pick-trainer') {
     return (
-      <Page>
-        <PageHeader
-          eyebrow={t('subscription.setup.trainerEyebrow')}
-          title={t('subscription.setup.trainerTitle')}
-          description={t('subscription.setup.trainerDescription', { name: selectedPackage?.name ?? '' })}
-          actions={
-            <Button
-              onClick={() => setStep('pick-package')}
-              variant="outline-white"
-            >
-              {t('subscription.setup.backToPackages')}
-            </Button>
-          }
-        />
-        {trainersLoading ? (
-          <div className="flex justify-center py-12">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-transparent border-[var(--rogym-teal)]" />
-          </div>
-        ) : (
-          <main className="mx-auto flex max-w-md flex-col gap-3">
-            {trainers.map((tr) => (
-              <button
-                key={tr.staffId}
-                type="button"
-                onClick={() => setSelectedTrainerId((id) => (id === tr.staffId ? '' : tr.staffId))}
-                className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${
-                  selectedTrainerId === tr.staffId
-                    ? 'border-[var(--rogym-teal)] bg-[var(--rogym-teal)]/10'
-                    : 'rogym-card rogym-card--compact border-white/10'
-                }`}
-              >
-                <p className="text-sm font-semibold text-white">{tr.fullName}</p>
-                <p className="mt-0.5 text-xs capitalize rogym-text-secondary">{tr.position}</p>
-              </button>
-            ))}
-            <Button
-              onClick={() => selectedTrainerId && proceedToPayment(selectedTrainerId)}
-              disabled={!selectedTrainerId}
-              variant="primary"
-              className="mt-2 w-full disabled:opacity-40"
-            >
-              {t('subscription.setup.buttonContinue')}
-            </Button>
-          </main>
-        )}
-      </Page>
+      <TrainerPickerStep
+        selectedPackage={selectedPackage}
+        trainers={trainers}
+        trainersLoading={trainersLoading}
+        selectedTrainerId={selectedTrainerId}
+        onSelectTrainerId={setSelectedTrainerId}
+        onBack={() => setStep('pick-package')}
+        onContinue={proceedToPayment}
+      />
     )
   }
 
   return (
     <Page>
       <header className="text-center">
-        <h1 className="font-anton text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-white">
+        <h1 className="font-heading font-extrabold text-[clamp(1.5rem,3vw,2.5rem)] leading-tight tracking-wide text-fg-primary">
           {t('subscription.setup.mainTitle')}
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/50">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-fg-muted">
           {t('subscription.setup.mainSubtitle')}
         </p>
       </header>
@@ -224,16 +143,20 @@ export default function SubscriptionSetupPage() {
         <PackagePickerSkeleton />
       ) : loadError ? (
         <Card variant="compact" className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-          <p className="text-sm text-red-300">{t('subscription.setup.errorNetwork')}</p>
+          <p className="text-sm text-status-danger-fg">{t('subscription.setup.errorNetwork')}</p>
           <Button
             variant="outline-white"
-            onClick={() => { setLoading(true); setLoadError(false); setCheckingSubscription(true); setRetryCount(c => c + 1) }}
+            onClick={() => {
+              setLoading(true)
+              setLoadError(false)
+              setRetryCount((c) => c + 1)
+            }}
           >
             {t('subscription.setup.buttonRetry')}
           </Button>
         </Card>
       ) : packages.length === 0 ? (
-        <Card variant="compact" className="flex items-center justify-center py-16 text-sm rogym-text-secondary">
+        <Card variant="compact" className="flex items-center justify-center py-16 text-sm text-fg-secondary">
           {t('subscription.setup.emptyPackages')}
         </Card>
       ) : (
@@ -250,4 +173,3 @@ export default function SubscriptionSetupPage() {
     </Page>
   )
 }
-

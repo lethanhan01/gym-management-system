@@ -3,6 +3,7 @@
     "students": "生徒",
     "sessions": "授業スケジュール",
     "plans": "プラン",
+    "nutritionPlans": "栄養プラン",
     "exercises": "エクササイズ"
   },
   "dashboard": {
@@ -664,5 +665,205 @@
   },
   "common": {
     "retry": "再試行"
+  },
+  "nutrition": {
+    "goals": {
+      "fat_loss": "減量・脂肪燃焼",
+      "muscle_gain": "筋力アップ",
+      "maintenance": "体型維持",
+      "athletic": "パフォーマンス向上",
+      "custom": "カスタム"
+    },
+    "scheduleModes": {
+      "daily": "毎日（共通メニュー）",
+      "weekly": "曜日別（月〜日）",
+      "dailyShort": "毎日",
+      "weeklyShort": "曜日別（月〜日）"
+    },
+    "mealTypes": {
+      "breakfast": "朝食",
+      "lunch": "昼食",
+      "dinner": "夕食",
+      "snack": "間食",
+      "pre_workout": "トレ前",
+      "post_workout": "トレ後"
+    },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "piece": "個",
+      "scoop": "杯",
+      "slice": "枚",
+      "bowl": "膳",
+      "portion": "切れ",
+      "box": "パック",
+      "item": "個",
+      "cup": "杯"
+    },
+    "days": {
+      "short": { "1": "月", "2": "火", "3": "水", "4": "木", "5": "金", "6": "土", "7": "日" },
+      "full": { "1": "月曜日", "2": "火曜日", "3": "水曜日", "4": "木曜日", "5": "金曜日", "6": "土曜日", "7": "日曜日" }
+    },
+    "status": {
+      "draft": "下書き",
+      "active": "公開中",
+      "archived": "アーカイブ"
+    },
+    "list": {
+      "eyebrow": "栄養管理",
+      "title": "栄養プラン",
+      "description": "毎日または曜日別の食事メニューを作成し、複製や担当受講生への割り当てを行えます。",
+      "searchPlaceholder": "栄養プラン名で検索...",
+      "filterStatus": "ステータス",
+      "allStatuses": "すべてのステータス",
+      "emptyTitle": "栄養プランがありません",
+      "emptyDesc": "最初の栄養プランを作成して目標カロリーやマクロ栄養素、食事メニューを設定しましょう。",
+      "mealsCount": "{{count}}食",
+      "assignedCount": "{{count}}名に割当",
+      "targetSummary": "1日の目標"
+    },
+    "builder": {
+      "backToList": "栄養プラン一覧へ戻る",
+      "metaTitle": "基本情報・1日の目標栄養素",
+      "readOnlyNotice": "公開中またはアーカイブ済みのプランは読み取り専用です。編集するには「複製して編集」を押して新しい下書きを作成してください。",
+      "mealsTitle": "食事メニュー",
+      "actualVsTarget": "合計実績",
+      "weekdayTabs": "曜日を選択",
+      "allDays": "全7日間",
+      "dayEyebrow": "{{n}}日目 / 7",
+      "dailyMenuTitle": "毎日の共通メニュー",
+      "noMealsTitle": "食事がまだ登録されていません",
+      "noMealsDesc": "プランを公開するには1食以上追加してください。",
+      "noMealsForDay": "この日の食事はまだありません。"
+    },
+    "studentTab": {
+      "consultInChat": "チャットで相談・送信",
+      "assignNew": "栄養プランを割り当て",
+      "noActiveTitle": "栄養プランが割り当てられていません",
+      "noActiveDesc": "公開中の栄養プランを割り当てるか、チャットで直接アドバイスを送信できます。",
+      "startedOn": "開始日：{{date}}",
+      "unassign": "割当解除",
+      "unassignTitle": "栄養プランの割当解除",
+      "unassignConfirm": "この受講生の現在の栄養プランを解除してもよろしいですか？",
+      "historyTitle": "過去の栄養プラン履歴",
+      "planDeleted": "削除されたプラン"
+    },
+    "createModal": { "title": "新しい栄養プランを作成" },
+    "assignModal": {
+      "title": "栄養プランを割り当て",
+      "forStudent": "{{name}} に割り当て"
+    },
+    "mealModal": {
+      "addTitle": "食事を追加",
+      "editTitle": "食事を編集"
+    },
+    "copyDayModal": {
+      "title": "{{day}}のメニューをコピー",
+      "description": "同じ食事・食材リストを適用するコピー先の曜日を選択してください。",
+      "hasMeals": "{{count}}食登録済み（上書きされます）",
+      "emptyDay": "食事未登録",
+      "overwriteWarning": "以下の曜日は既存の食事データがすべて上書きされます：{{days}}。",
+      "selectRequired": "コピー先の曜日を1つ以上選択してください",
+      "submit": "メニューをコピー"
+    },
+    "deleteModal": {
+      "title": "栄養プランを削除",
+      "confirm": "栄養プラン「{{name}}」を削除しますか？この操作は取り消せません。"
+    },
+    "fields": {
+      "name": "プラン名",
+      "namePlaceholder": "例：減量1800kcalメニュー",
+      "goalType": "目標",
+      "scheduleMode": "スケジュール形式",
+      "description": "概要メモ",
+      "descriptionPlaceholder": "食事方針の概要を入力...",
+      "waterMl": "水分 (ml)",
+      "selectPlan": "栄養プラン（公開中）",
+      "selectPlanPlaceholder": "プランを選択...",
+      "student": "担当受講生",
+      "studentPlaceholder": "受講生を選択...",
+      "startDate": "開始日",
+      "notes": "受講生へのメモ",
+      "notesPlaceholder": "水分摂取や食事タイミングの注意点...",
+      "mealType": "食事区分",
+      "mealName": "料理・メニュー名",
+      "mealNamePlaceholder": "例：鶏むね肉グリル＋玄米",
+      "mealNameOptional": "食事名（任意）",
+      "mealNameOptionalPlaceholder": "空欄の場合は食材リストから自動生成されます",
+      "foodItems": "食材と分量リスト",
+      "foodName": "食材名",
+      "foodNamePlaceholder": "例：鶏むね肉",
+      "quantity": "分量",
+      "unit": "単位",
+      "foodRowNameAria": "{{n}}行目の食材名",
+      "foodRowQtyAria": "{{n}}行目の分量",
+      "foodRowUnitAria": "{{n}}行目の単位",
+      "portion": "分量",
+      "portionPlaceholder": "例：鶏肉150g＋玄米150g",
+      "mealNotesPlaceholder": "調理法や摂取タイミングなど..."
+    },
+    "actions": {
+      "createNew": "栄養プラン作成",
+      "create": "作成する",
+      "cancel": "キャンセル",
+      "save": "食事を保存",
+      "saveMeta": "基本情報を保存",
+      "editBuilder": "編集",
+      "viewBuilder": "メニューを見る",
+      "duplicate": "複製",
+      "duplicateToEdit": "複製して編集",
+      "assign": "受講生に割当",
+      "activate": "プランを公開",
+      "addMeal": "食事を追加",
+      "addFirstMeal": "最初の食事を追加",
+      "copyDay": "他の曜日にコピー",
+      "addFoodRow": "行を追加",
+      "removeFoodRow": "食材行を削除",
+      "addFoodItem": "食材を追加",
+      "addFoodItemConfirm": "食材を追加",
+      "editFoodItem": "食材行を編集",
+      "deleteFoodItem": "食材行を削除",
+      "edit": "編集",
+      "delete": "削除"
+    },
+    "toast": {
+      "created": "栄養プランを作成しました",
+      "updated": "栄養プランを保存しました",
+      "activated": "栄養プランを公開しました",
+      "duplicated": "新しい下書きとして複製しました",
+      "deleted": "栄養プランを削除しました",
+      "mealAdded": "食事を追加しました",
+      "mealUpdated": "食事を更新しました",
+      "mealDeleted": "食事を削除しました",
+      "foodItemAdded": "食材行を追加しました",
+      "foodItemUpdated": "食材行を更新しました",
+      "foodItemDeleted": "食材行を削除しました",
+      "dayCopied": "{{day}}のメニューを{{count}}日分にコピーしました",
+      "assigned": "受講生に栄養プランを割り当てました",
+      "assignedWithLine": "栄養プランを割り当て、チャットとLINEへ通知しました",
+      "assignedNoLine": "栄養プランを割り当てました（受講生のLINE未連携）"
+    },
+    "errors": {
+      "nameRequired": "プラン名を入力してください",
+      "mealNameRequired": "メニュー名を入力してください",
+      "foodItemsRequired": "食材を1行以上入力してください",
+      "foodRowInvalid": "食材名と0より大きい分量を入力してください",
+      "foodRowInvalidAt": "{{n}}行目の食材名と0より大きい分量を入力してください",
+      "planRequired": "栄養プランを選択してください",
+      "studentRequired": "受講生を選択してください",
+      "loadFailed": "栄養プラン一覧を読み込めませんでした",
+      "loadDetailFailed": "栄養プランを読み込めませんでした",
+      "createFailed": "栄養プランを作成できませんでした",
+      "updateFailed": "栄養プランを更新できませんでした",
+      "activateFailed": "栄養プランを公開できませんでした",
+      "duplicateFailed": "栄養プランを複製できませんでした",
+      "deleteFailed": "栄養プランを削除できませんでした",
+      "assignFailed": "栄養プランを割り当てできませんでした",
+      "mealSaveFailed": "食事を保存できませんでした",
+      "mealDeleteFailed": "食事を削除できませんでした",
+      "foodItemSaveFailed": "食材行を保存できませんでした",
+      "foodItemDeleteFailed": "食材行を削除できませんでした",
+      "copyDayFailed": "メニューのコピーに失敗しました"
+    }
   }
 }

@@ -190,4 +190,44 @@ describe('MyFeedbackPage', () => {
     // Admin response heading in Japanese
     expect(screen.getByText(/運営からの返信:/i)).toBeDefined()
   })
+
+  it('opens and closes image lightbox modal when clicking attachment image', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <MyFeedbackPage />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('Phong Cardio')).toBeDefined()
+    })
+
+    // Find the attachment image preview button
+    const attachmentBtn = screen.getByRole('button', { name: /xem ảnh đính kèm/i })
+    expect(attachmentBtn).toBeInTheDocument()
+
+    // Click to open lightbox modal
+    await user.click(attachmentBtn)
+
+    // Modal dialog should now be visible with image
+    await waitFor(() => {
+      const modal = screen.getByRole('dialog')
+      expect(modal).toBeInTheDocument()
+      const previewImg = within(modal).getByRole('img')
+      expect(previewImg).toHaveAttribute('src', 'https://example.com/img1.jpg')
+    })
+
+    // Close the modal via close button
+    const closeBtn = screen.getByRole('button', { name: /đóng/i })
+    await user.click(closeBtn)
+
+    // Modal should close
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+  })
 })
+
+

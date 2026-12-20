@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { screen, fireEvent, waitFor } from '@testing-library/react'
+import { renderWithQueryClient } from '@/test/query-test-utils'
 import { ExerciseSearchPicker } from './ExerciseSearchPicker'
-import workoutService, { type Exercise } from '@/services/workout.service'
+import workoutService from '@/services/workout.service'
+import type { Exercise } from '@/types/workout'
 
 vi.mock('@/services/workout.service', () => {
   return {
@@ -73,7 +75,7 @@ describe('ExerciseSearchPicker Component', () => {
 
   it('renders search input and fetches exercises on mount', async () => {
     const onSelect = vi.fn()
-    render(<ExerciseSearchPicker onSelectExercise={onSelect} />)
+    renderWithQueryClient(<ExerciseSearchPicker onSelectExercise={onSelect} />)
 
     await waitFor(() => {
       expect(workoutService.getExercises).toHaveBeenCalledWith(
@@ -87,7 +89,7 @@ describe('ExerciseSearchPicker Component', () => {
 
   it('calls onSelectExercise when an exercise option is clicked', async () => {
     const onSelect = vi.fn()
-    render(<ExerciseSearchPicker onSelectExercise={onSelect} />)
+    renderWithQueryClient(<ExerciseSearchPicker onSelectExercise={onSelect} />)
 
     const benchPressBtn = await screen.findByText('Bench Press')
     fireEvent.click(benchPressBtn)
@@ -98,7 +100,7 @@ describe('ExerciseSearchPicker Component', () => {
 
   it('renders selected exercise preview', () => {
     const onSelect = vi.fn()
-    render(
+    renderWithQueryClient(
       <ExerciseSearchPicker
         selectedExercise={mockExercises[0]}
         onSelectExercise={onSelect}

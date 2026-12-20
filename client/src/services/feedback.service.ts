@@ -1,98 +1,16 @@
 import api from './api'
 
-export interface FeedbackMemberInfo {
-  memberId: string
-  memberCode: string
-  fullName: string
-}
-
-export interface Feedback {
-  feedbackId: string
-  memberId: string
-  memberCode?: string
-  member?: FeedbackMemberInfo
-  feedbackType: 'staff' | 'facility' | 'equipment' | 'service'
-  content: string
-  rating: number
-  tags: string[]
-  isAnonymous: boolean
-  imageUrls: string[]
-  severity: 'low' | 'medium' | 'high'
-  status: 'open' | 'in_progress' | 'resolved' | 'rejected'
-  subjectStaffId: string | null
-  subjectStaffName: string | null
-  subjectEquipmentId: string | null
-  subjectEquipmentName: string | null
-  subjectRoomId: string | null
-  subjectRoomName: string | null
-  sessionId: string | null
-  handledByStaffId: string | null
-  handledAt: string | null
-  response: string | null
-  createdAt: string
-}
-
-export interface CreateFeedbackDto {
-  memberId?: string
-  feedbackType: 'staff' | 'facility' | 'equipment' | 'service'
-  content: string
-  rating?: number
-  tags?: string[]
-  isAnonymous?: boolean
-  imageUrls?: string[]
-  severity?: 'low' | 'medium' | 'high'
-  subjectStaffId?: string
-  subjectEquipmentId?: string
-  subjectRoomId?: string
-  sessionId?: string
-}
-
-export interface FeedbackTrainerOption {
-  staffId: string
-  staffCode: string
-  fullName: string
-  phone?: string | null
-}
-
-export interface FeedbackSessionOption {
-  sessionId: string
-  trainerStaffId: string
-  trainerName: string
-  roomName: string
-  startTime: string
-  endTime: string
-}
-
-export interface FeedbackRoomOption {
-  roomId: string
-  roomCode: string
-  name: string
-  roomType?: string | null
-}
-
-export interface FeedbackEquipmentOption {
-  equipmentId: string
-  equipmentCode: string
-  name: string
-  roomId: string
-}
-
-export interface FeedbackOptions {
-  trainers: {
-    assigned: FeedbackTrainerOption[]
-    all: FeedbackTrainerOption[]
-  }
-  recentSessions: FeedbackSessionOption[]
-  rooms: FeedbackRoomOption[]
-  equipment: FeedbackEquipmentOption[]
-  quickTags: {
-    staff: { positive: string[]; negative: string[] }
-    facility: { positive: string[]; negative: string[] }
-  }
-}
+import type {
+  Feedback,
+  CreateFeedbackDto,
+  FeedbackOptions,
+} from '@/types/feedback'
 
 export const feedbackService = {
-  list: async (params: {
+  list: async ({
+    signal,
+    ...params
+  }: {
     memberId?: string
     feedbackType?: string
     rating?: number
@@ -100,10 +18,11 @@ export const feedbackService = {
     sort?: string
     page?: number
     pageSize?: number
-  }): Promise<{ data: Feedback[]; total: number }> => {
+    signal?: AbortSignal
+  } = {}): Promise<{ data: Feedback[]; total: number }> => {
     const res = await api.get<{ success: boolean; data: Feedback[]; meta?: { totalItems: number } }>(
       '/feedback',
-      { params },
+      { params, signal },
     )
     return {
       data: res.data.data,
@@ -111,13 +30,23 @@ export const feedbackService = {
     }
   },
 
-  getOptions: async (): Promise<FeedbackOptions> => {
-    const res = await api.get<{ success: boolean; data: FeedbackOptions }>('/feedback/options')
+  getOptions: async ({ signal }: { signal?: AbortSignal } = {}): Promise<FeedbackOptions> => {
+    const res = await api.get<{ success: boolean; data: FeedbackOptions }>('/feedback/options', {
+      signal,
+    })
     return res.data.data
   },
 
-  getById: async (feedbackId: string): Promise<Feedback> => {
-    const res = await api.get<{ success: boolean; data: Feedback }>(`/feedback/${feedbackId}`)
+  getById: async ({
+    feedbackId,
+    signal,
+  }: {
+    feedbackId: string
+    signal?: AbortSignal
+  }): Promise<Feedback> => {
+    const res = await api.get<{ success: boolean; data: Feedback }>(`/feedback/${feedbackId}`, {
+      signal,
+    })
     return res.data.data
   },
 

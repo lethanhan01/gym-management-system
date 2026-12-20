@@ -5,7 +5,8 @@ import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
 import { createTestQueryClient } from '@/test/query-test-utils'
 import i18n from '@/lib/i18n'
 import ChooseTrainerPage from './ChooseTrainerPage'
-import { memberService, type TrainerSummary } from '@/services/member.service'
+import { memberService } from '@/services/member.service'
+import type { TrainerSummary } from '@/types/member'
 
 const mockNavigate = vi.fn()
 vi.mock('react-router-dom', async () => {
@@ -146,7 +147,7 @@ describe('ChooseTrainerPage', () => {
     fireEvent.click(viewReviewButtons[0])
 
     await waitFor(() => {
-      expect(memberService.getTrainerReviews).toHaveBeenCalledWith('1', expect.anything())
+      expect(memberService.getTrainerReviews).toHaveBeenCalledWith(expect.objectContaining({ staffId: '1' }))
       expect(screen.getByText('Thầy dạy rất có tâm!')).toBeInTheDocument()
       expect(screen.getByText('Học viên A')).toBeInTheDocument()
     })

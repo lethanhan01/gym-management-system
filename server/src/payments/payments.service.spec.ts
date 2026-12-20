@@ -88,6 +88,13 @@ const mockNotifications = {
 const mockLineMessaging = {
   safePushPaymentSuccess: jest.fn().mockResolvedValue(true),
 }
+const mockPromotionsPricing = {
+  resolveAndLockDiscount: jest.fn(),
+}
+const mockReferralReward = {
+  completeReferralAndIssueReward: jest.fn(),
+  notifyReferralReward: jest.fn(),
+}
 
 // ---------------------------------------------------------------------------
 // Suite
@@ -101,9 +108,23 @@ describe('PaymentsService', () => {
       mockPrisma as any,
       mockAudit as any,
       mockNotifications as any,
-      mockLineMessaging as any
+      mockLineMessaging as any,
+      mockPromotionsPricing as any,
+      mockReferralReward as any
     )
     jest.clearAllMocks()
+    mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
+      originalAmount: 500000,
+      discountAmount: 0,
+      finalAmount: 500000,
+      appliedDiscountType: 'none',
+      promotionId: null,
+      promotionName: null,
+      appliedPromoCode: null,
+      referralId: null,
+    })
+    mockReferralReward.completeReferralAndIssueReward.mockResolvedValue(null)
+    mockReferralReward.notifyReferralReward.mockResolvedValue(undefined)
 
     // Default $transaction passthrough
     mockPrisma.$transaction.mockImplementation(async (fn: (tx: any) => Promise<any>) => {
@@ -269,6 +290,110 @@ describe('PaymentsService', () => {
       await expect(
         service.createPayment({ ...dto, transactionReference: 'TXN-001' } as any, caller)
       ).rejects.toMatchObject({ code: 'P2002' })
+    })
+
+    it('computes finalAmount on server (0đ with 100% promoCode) and activates subscription', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(makeSub({ startDate: new Date('2020-01-01') }))
+        .mockResolvedValueOnce(null)
+      mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
+        originalAmount: 500000,
+        discountAmount: 500000,
+        finalAmount: 0,
+        appliedDiscountType: 'promo_code',
+        promotionId: 42n,
+        promotionName: 'Thưởng giới thiệu',
+        appliedPromoCode: 'A7K9M2',
+        referralId: null,
+      })
+
+      let createdPaymentData: any
+      mockPrisma.$transaction.mockImplementationOnce(async (fn: (tx: any) => Promise<any>) => {
+        const txPayment = {
+          create: jest.fn().mockImplementation(async (args: any) => {
+            createdPaymentData = args.data
+            return makePayment({ amount: { toFixed: () => '0.00' } })
+          }),
+        }
+        const txSubscription = {
+          update: jest.fn().mockResolvedValue(makeSub({ status: SubscriptionStatus.active })),
+        }
+        return fn({ payment: txPayment, subscription: txSubscription })
+      })
+
+      const caller = makeCaller()
+      const result = await service.createPayment(
+        { ...dto, amount: 1, promoCode: 'A7K9M2' } as any,
+        caller
+      )
+
+      expect(mockPromotionsPricing.resolveAndLockDiscount).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          packagePrice: 500000,
+          context: 'buy',
+          promoCode: 'A7K9M2',
+        })
+      )
+      expect(Number(createdPaymentData.amount)).toBe(0)
+      expect(result.data.amount).toBe('0.00')
+      expect(result.data.appliedDiscountType).toBe('promo_code')
+      expect(result.data.subscriptionActivated).toBe(true)
+    })
+
+    it('[Review Focus #2] failed payment does not lock promo usage or issue referral reward', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(makeSub({ startDate: new Date('2020-01-01') }))
+        .mockResolvedValueOnce(null)
+      mockPrisma.$transaction.mockImplementationOnce(async (fn: (tx: any) => Promise<any>) => {
+        const txPayment = {
+          create: jest.fn().mockResolvedValue(makePayment({ status: PaymentStatus.failed })),
+        }
+        const txSubscription = { update: jest.fn() }
+        return fn({ payment: txPayment, subscription: txSubscription })
+      })
+
+      const caller = makeCaller()
+      await service.createPayment(
+        { ...dto, promoCode: 'A7K9M2', status: PaymentStatus.failed } as any,
+        caller
+      )
+
+      expect(mockPromotionsPricing.resolveAndLockDiscount).not.toHaveBeenCalled()
+      expect(mockReferralReward.completeReferralAndIssueReward).not.toHaveBeenCalled()
+      expect(mockReferralReward.notifyReferralReward).not.toHaveBeenCalled()
+    })
+
+    it('[Review Focus #4] triggers referral reward notification after commit even when time-based promotion won', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(makeSub({ startDate: new Date('2020-01-01') }))
+        .mockResolvedValueOnce(null)
+      mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
+        originalAmount: 500000,
+        discountAmount: 300000,
+        finalAmount: 200000,
+        appliedDiscountType: 'time_based',
+        promotionId: 9n,
+        promotionName: 'Grand Opening 60%',
+        appliedPromoCode: null,
+        referralId: null,
+      })
+      mockReferralReward.completeReferralAndIssueReward.mockResolvedValue({
+        referralId: 12n,
+        referrerUserId: 50n,
+        referrerMemberId: 5n,
+        referredMemberName: 'Test Member',
+        promotionId: 301n,
+        promoCode: 'K9M2P4',
+      })
+
+      const caller = makeCaller()
+      await service.createPayment(dto as any, caller)
+
+      expect(mockReferralReward.completeReferralAndIssueReward).toHaveBeenCalled()
+      expect(mockReferralReward.notifyReferralReward).toHaveBeenCalledWith(
+        expect.objectContaining({ promoCode: 'K9M2P4', referrerUserId: 50n })
+      )
     })
   })
 

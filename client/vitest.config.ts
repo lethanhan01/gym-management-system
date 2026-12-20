@@ -11,6 +11,9 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    minWorkers: 1,
+    maxWorkers: 2,
+    testTimeout: 15_000,
     setupFiles: ['./src/test/setup.ts'],
     coverage: {
       provider: 'v8',
@@ -20,7 +23,7 @@ export default defineConfig({
         'src/lib/subscription.ts',
         'src/lib/subscriptionResponse.ts',
         'src/stores/subscriptionStore.ts',
-        'src/components/shared/SubscriptionRequired.tsx',
+        'src/components/shared/subscription-required/SubscriptionRequired.tsx',
       ],
       thresholds: {
         statements: 90,
