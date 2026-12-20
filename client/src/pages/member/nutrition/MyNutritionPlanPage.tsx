@@ -159,8 +159,8 @@ export default function MyNutritionPlanPage() {
           }
         />
       ) : (
-        <Box className="space-y-6">
-          <section className="rounded-2xl border border-line-subtle bg-surface-card p-5 space-y-3">
+        <Box className="space-y-4">
+          <section className="rounded-2xl border border-line-subtle bg-surface-card p-4 space-y-2.5">
             <Flex align="start" justify="between" wrap="wrap" gap={3}>
               <Box className="space-y-1.5">
                 <Flex align="center" gap={2} wrap="wrap">
@@ -192,26 +192,31 @@ export default function MyNutritionPlanPage() {
 
           <Grid cols={2} smCols={3} lgCols={5} gap={3}>
             <StatCard
+              className="p-4"
               icon={<Flame size={18} aria-hidden="true" />}
               label="Calories"
               value={plan.targetCalories != null ? `${plan.targetCalories} kcal` : '—'}
             />
             <StatCard
+              className="p-4"
               icon={<Beef size={18} aria-hidden="true" />}
               label="Protein"
               value={plan.targetProteinG != null ? `${plan.targetProteinG} g` : '—'}
             />
             <StatCard
+              className="p-4"
               icon={<Wheat size={18} aria-hidden="true" />}
               label="Carbs"
               value={plan.targetCarbsG != null ? `${plan.targetCarbsG} g` : '—'}
             />
             <StatCard
+              className="p-4"
               icon={<Droplets size={18} aria-hidden="true" />}
               label="Fat"
               value={plan.targetFatG != null ? `${plan.targetFatG} g` : '—'}
             />
             <StatCard
+              className="p-4"
               icon={<GlassWater size={18} aria-hidden="true" />}
               label={t('nutrition.water', 'Nước uống')}
               value={plan.targetWaterMl != null ? `${plan.targetWaterMl} ml` : '—'}
@@ -223,6 +228,7 @@ export default function MyNutritionPlanPage() {
             selectedDay={selectedDay}
             onSelectDay={setSelectedDay}
             meals={visibleMeals}
+            targetCalories={plan.targetCalories}
           />
         </Box>
       )}

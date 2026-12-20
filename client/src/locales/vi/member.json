@@ -1062,6 +1062,7 @@
     "askTrainer": "Hỏi PT",
     "water": "Nước uống",
     "mealsHeading": "Thực đơn bữa ăn",
+    "daySummaryMeals": "{{count}} bữa",
     "weekdayTabs": "Chọn thứ trong tuần",
     "noMealsForDay": "Chưa có bữa ăn nào cho ngày này.",
     "empty": {

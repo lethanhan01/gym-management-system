@@ -1088,6 +1088,7 @@
     "askTrainer": "PTに質問",
     "water": "水分補給",
     "mealsHeading": "食事メニュー",
+    "daySummaryMeals": "{{count}}食",
     "weekdayTabs": "曜日を選択",
     "noMealsForDay": "この曜日の食事メニューはまだ登録されていません。",
     "empty": {
