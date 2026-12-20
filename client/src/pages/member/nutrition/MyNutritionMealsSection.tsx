@@ -2,18 +2,22 @@ import { useTranslation } from 'react-i18next'
 import type { NutritionPlanMeal, NutritionScheduleMode } from '@/types/nutrition'
 import { Badge } from '@/components/ui/data-display'
 import { Flex, Grid } from '@/components/ui/layout'
-import { TabsBar } from '@/components/ui/navigation'
+import {
+  NutritionWeekStrip,
+  type NutritionDaySummary,
+} from '@/components/nutrition/NutritionWeekStrip'
 import {
   formatFoodQuantity,
   NUTRITION_MEAL_TYPE_OPTIONS,
   NUTRITION_MEAL_TYPE_TONES,
-  WEEKDAY_OPTIONS,
 } from '@/pages/trainer/nutrition/nutrition-labels'
 
 export interface MyNutritionMealsSectionProps {
   readonly scheduleMode: NutritionScheduleMode
   readonly selectedDay: number
+  readonly todayDayOfWeek: number
   readonly onSelectDay: (day: number) => void
+  readonly daySummaries: Readonly<Record<number, NutritionDaySummary>>
   readonly meals: NutritionPlanMeal[]
   readonly targetCalories?: number | null
 }
@@ -82,7 +86,9 @@ function MealCard({ meal, mealTypeLabel }: MealCardProps) {
 export function MyNutritionMealsSection({
   scheduleMode,
   selectedDay,
+  todayDayOfWeek,
   onSelectDay,
+  daySummaries,
   meals,
   targetCalories,
 }: MyNutritionMealsSectionProps) {
@@ -110,24 +116,21 @@ export function MyNutritionMealsSection({
 
   return (
     <section className="space-y-3.5 rounded-2xl border border-line-subtle bg-surface-card p-4">
-      <Flex align="center" justify="between" wrap="wrap" gap={3}>
-        <h2 className="text-base font-bold text-fg-primary">
-          {t('nutrition.mealsHeading', 'Thực đơn bữa ăn')}
-        </h2>
-        {scheduleMode === 'weekly' ? (
-          <TabsBar
-            variant="pills"
-            size="sm"
-            value={String(selectedDay)}
-            onChange={(v) => onSelectDay(Number(v))}
-            aria-label={t('nutrition.weekdayTabs', 'Chọn thứ trong tuần')}
-            items={WEEKDAY_OPTIONS.map((d) => ({
-              value: String(d.value),
-              label: t(d.shortKey, d.shortFallback),
-            }))}
-          />
-        ) : null}
-      </Flex>
+      <h2 className="text-base font-bold text-fg-primary">
+        {t('nutrition.mealsHeading', 'Thực đơn bữa ăn')}
+      </h2>
+
+      {scheduleMode === 'weekly' ? (
+        <NutritionWeekStrip
+          namespace="member"
+          showCurrentWeekDates
+          selectedDay={selectedDay}
+          todayDayOfWeek={todayDayOfWeek}
+          onSelectDay={onSelectDay}
+          daySummaries={daySummaries}
+          ariaLabel={t('nutrition.weekdayTabs', 'Chọn thứ trong tuần')}
+        />
+      ) : null}
 
       {meals.length > 0 ? (
         <Flex

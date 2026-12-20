@@ -141,7 +141,15 @@ describe('MyNutritionPlanPage', () => {
     expect(await screen.findByText('Thực đơn Giảm mỡ Tuần')).toBeInTheDocument()
     expect(screen.getByText('1900 kcal')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'T2' }))
+    const monTab = screen.getByRole('tab', { name: /Thứ 2/i })
+    expect(monTab).toHaveTextContent('1 bữa')
+    expect(monTab).toHaveTextContent('450 kcal')
+
+    const wedTab = screen.getByRole('tab', { name: /Thứ 4/i })
+    expect(wedTab).toHaveTextContent('Chưa có bữa')
+
+    await user.click(monTab)
+    expect(monTab).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByText('1 bữa · 450 / 1900 kcal')).toBeInTheDocument()
     expect(screen.getAllByText('P 35g · C 50g · F 10g')).toHaveLength(2)
     expect(screen.getByText('Yến mạch Whey T2')).toBeInTheDocument()
@@ -149,15 +157,21 @@ describe('MyNutritionPlanPage', () => {
     expect(screen.getByText('60g')).toBeInTheDocument()
     expect(screen.getByText('1 muỗng')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'T3' }))
+    await user.click(screen.getByRole('tab', { name: /Thứ 3/i }))
     expect(screen.getByText('1 bữa · 550 / 1900 kcal')).toBeInTheDocument()
     expect(screen.getAllByText('P 50g · C 55g · F 12g')).toHaveLength(2)
     expect(screen.getByText('Ức gà gạo lứt T3')).toBeInTheDocument()
     expect(screen.getByText('200g')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'T4' }))
+    await user.click(wedTab)
     expect(screen.getByText('Chưa có bữa ăn nào cho ngày này.')).toBeInTheDocument()
     expect(screen.queryByText(/0 bữa/)).not.toBeInTheDocument()
+
+    // Bấm nút Hôm nay trên thanh lịch tuần để quay về ngày hôm nay
+    await user.click(screen.getByRole('button', { name: 'Hôm nay' }))
+    const todayTabs = screen.getAllByRole('tab').filter((el) => el.getAttribute('aria-selected') === 'true')
+    expect(todayTabs).toHaveLength(1)
+    expect(todayTabs[0]).toHaveTextContent('Hôm nay')
   })
 
   it('renders daily schedule without weekday tabs, omits target when null, and preserves meal notes tooltip', async () => {

@@ -114,22 +114,39 @@ describe('NutritionPlanBuilderPage', () => {
     mockCopyDay.mockResolvedValue(sampleWeeklyDraftPlan)
   })
 
-  it('renders weekly day cards with numbered food items and supports inline adding food row', async () => {
+  it('renders 5 macro stat cards, toggles meta form on draft, switches weekly day cards, and supports inline adding food row', async () => {
     const user = userEvent.setup()
     renderBuilder()
 
-    expect(await screen.findByText('Thực đơn Siết mỡ Nháp')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Thực đơn Siết mỡ Nháp', level: 1 })).toBeInTheDocument()
+    // 5 StatCards giống /member/nutrition
+    expect(screen.getByText('1900 kcal')).toBeInTheDocument()
+    expect(screen.getByText('155 g')).toBeInTheDocument()
+    expect(screen.getByText('195 g')).toBeInTheDocument()
+    expect(screen.getByText('55 g')).toBeInTheDocument()
+    expect(screen.getByText('2500 ml')).toBeInTheDocument()
+
+    // Form sửa thông tin ẩn mặc định, bấm "Chỉnh sửa thông tin" để bật/tắt
+    expect(screen.queryByLabelText(/Tên giáo án/i)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Chỉnh sửa thông tin/i }))
+    expect(screen.getByLabelText(/Tên giáo án/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Hủy/i }))
+    expect(screen.queryByLabelText(/Tên giáo án/i)).not.toBeInTheDocument()
+
+    // Mặc định chọn Thứ 2 -> chỉ thấy bữa ăn Thứ 2, không thấy Thứ 4
     expect(screen.getByText('Ức gà áp chảo')).toBeInTheDocument()
     expect(screen.getByText('180g')).toBeInTheDocument()
     expect(screen.getByText('Cơm gạo lứt')).toBeInTheDocument()
-    expect(screen.getAllByText('150g')).toHaveLength(2)
-
-    // Lọc riêng Thứ 2
-    await user.click(screen.getByRole('tab', { name: 'T2' }))
-    expect(screen.getByText('Ức gà áp chảo')).toBeInTheDocument()
     expect(screen.queryByText('Ức gà xé')).not.toBeInTheDocument()
+    expect(screen.getByText('1 bữa · 580 / 1900 kcal')).toBeInTheDocument()
 
-    // Thêm nhanh dòng thực phẩm inline trên card bữa ăn
+    // Chuyển sang Thứ 4 trên dải 7 thẻ ngày
+    await user.click(screen.getByRole('tab', { name: /Thứ 4/i }))
+    expect(screen.getByText('Ức gà xé')).toBeInTheDocument()
+    expect(screen.queryByText('Ức gà áp chảo')).not.toBeInTheDocument()
+
+    // Quay lại Thứ 2 và thêm nhanh dòng thực phẩm inline
+    await user.click(screen.getByRole('tab', { name: /Thứ 2/i }))
     await user.click(screen.getByRole('button', { name: /Thêm thực phẩm/i }))
     await user.type(screen.getByLabelText('Tên thực phẩm'), 'Bông cải xanh')
     const qtyInput = screen.getByLabelText('Khối lượng')
@@ -148,8 +165,8 @@ describe('NutritionPlanBuilderPage', () => {
     const user = userEvent.setup()
     renderBuilder()
 
-    expect(await screen.findByText('Thực đơn Siết mỡ Nháp')).toBeInTheDocument()
-    await user.click(screen.getByRole('tab', { name: 'T2' }))
+    expect(await screen.findByRole('heading', { name: 'Thực đơn Siết mỡ Nháp', level: 1 })).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: /Thứ 2/i }))
     await user.click(screen.getByRole('button', { name: /Thêm bữa ăn/i }))
 
     const dialog = await screen.findByRole('dialog')
@@ -183,8 +200,8 @@ describe('NutritionPlanBuilderPage', () => {
     const user = userEvent.setup()
     renderBuilder()
 
-    expect(await screen.findByText('Thực đơn Siết mỡ Nháp')).toBeInTheDocument()
-    await user.click(screen.getByRole('tab', { name: 'T2' }))
+    expect(await screen.findByRole('heading', { name: 'Thực đơn Siết mỡ Nháp', level: 1 })).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: /Thứ 2/i }))
     await user.click(screen.getByRole('button', { name: /Sao chép sang ngày khác/i }))
 
     const dialog = await screen.findByRole('dialog')
@@ -193,5 +210,47 @@ describe('NutritionPlanBuilderPage', () => {
 
     await user.click(within(dialog).getByRole('button', { name: /Sao chép thực đơn/i }))
     expect(mockCopyDay).toHaveBeenCalledWith('77', 1, { targetDays: [3] })
+  })
+
+  it('hides all edit controls in active read-only mode and hides week strip in daily mode', async () => {
+    mockGetPlan.mockResolvedValue({
+      ...sampleWeeklyDraftPlan,
+      status: 'active',
+      scheduleMode: 'daily',
+      meals: [
+        {
+          ...sampleWeeklyDraftPlan.meals[0],
+          dayOfWeek: null,
+        },
+      ],
+    })
+
+    renderBuilder()
+
+    expect(await screen.findByRole('heading', { name: 'Thực đơn Siết mỡ Nháp', level: 1 })).toBeInTheDocument()
+    expect(screen.getByText('1900 kcal')).toBeInTheDocument()
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Chỉnh sửa thông tin/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Thêm bữa ăn/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Sao chép sang ngày khác/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Thêm thực phẩm/i })).not.toBeInTheDocument()
+  })
+
+  it('renders meal card as compact listitem with heading and validates empty inline food form', async () => {
+    const user = userEvent.setup()
+    renderBuilder()
+
+    const mealHeading = await screen.findByRole('heading', {
+      name: 'Ức gà áp chảo & cơm gạo lứt',
+      level: 3,
+    })
+    const mealCard = mealHeading.closest('li')
+    expect(mealCard).not.toBeNull()
+    expect(within(mealCard!).getByText('580 kcal')).toBeInTheDocument()
+
+    await user.click(within(mealCard!).getByRole('button', { name: /Thêm thực phẩm/i }))
+    await user.click(within(mealCard!).getByRole('button', { name: /Thêm thực phẩm/i }))
+    expect(within(mealCard!).getByText('Nhập tên thực phẩm và khối lượng > 0')).toBeInTheDocument()
+    expect(mockAddMealItem).not.toHaveBeenCalled()
   })
 })

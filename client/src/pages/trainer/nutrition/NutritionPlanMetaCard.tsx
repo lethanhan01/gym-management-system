@@ -4,7 +4,7 @@ import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import { useUpdateNutritionPlan } from '@/hooks/queries/useNutritionQueries'
 import type { NutritionGoalType, NutritionPlan } from '@/types/nutrition'
-import { SubmitButton } from '@/components/ui/actions'
+import { Button, SubmitButton } from '@/components/ui/actions'
 import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
 import { Flex, Grid } from '@/components/ui/layout'
 import { NUTRITION_GOAL_OPTIONS } from './nutrition-labels'
@@ -12,6 +12,8 @@ import { NUTRITION_GOAL_OPTIONS } from './nutrition-labels'
 export interface NutritionPlanMetaCardProps {
   plan: NutritionPlan
   isReadOnly: boolean
+  onCancel?: () => void
+  onSaved?: () => void
 }
 
 function parseIntNullable(value: string): number | null {
@@ -24,6 +26,8 @@ function parseIntNullable(value: string): number | null {
 function NutritionPlanMetaForm({
   plan,
   isReadOnly,
+  onCancel,
+  onSaved,
 }: Readonly<NutritionPlanMetaCardProps>) {
   const { t } = useTranslation('trainer')
   const updateMutation = useUpdateNutritionPlan(plan.planId)
@@ -63,6 +67,7 @@ function NutritionPlanMetaForm({
         targetWaterMl: parseIntNullable(targetWaterMl),
       })
       toast.success(t('nutrition.toast.updated', 'Đã lưu thông tin giáo án dinh dưỡng'))
+      onSaved?.()
     } catch (err) {
       toast.error(getApiError(err, t('nutrition.errors.updateFailed', 'Không thể cập nhật giáo án')))
     }
@@ -172,7 +177,12 @@ function NutritionPlanMetaForm({
       </Grid>
 
       {!isReadOnly ? (
-        <Flex justify="end">
+        <Flex justify="end" gap={2}>
+          {onCancel ? (
+            <Button type="button" variant="outline-white" onClick={onCancel}>
+              {t('nutrition.actions.cancel', 'Hủy')}
+            </Button>
+          ) : null}
           <SubmitButton loading={updateMutation.isPending}>
             {t('nutrition.actions.saveMeta', 'Lưu thông tin')}
           </SubmitButton>
@@ -185,6 +195,8 @@ function NutritionPlanMetaForm({
 export function NutritionPlanMetaCard({
   plan,
   isReadOnly,
+  onCancel,
+  onSaved,
 }: Readonly<NutritionPlanMetaCardProps>) {
   const { t } = useTranslation('trainer')
   const formResetKey = [
@@ -200,11 +212,17 @@ export function NutritionPlanMetaCard({
   ].join('|')
 
   return (
-    <section className="rounded-2xl border border-border-default bg-surface-card p-5">
+    <section className="rounded-2xl border border-line-subtle bg-surface-card p-4">
       <h2 className="mb-4 text-base font-bold text-fg-primary">
         {t('nutrition.builder.metaTitle', 'Thông tin & chỉ tiêu dinh dưỡng hằng ngày')}
       </h2>
-      <NutritionPlanMetaForm key={formResetKey} plan={plan} isReadOnly={isReadOnly} />
+      <NutritionPlanMetaForm
+        key={formResetKey}
+        plan={plan}
+        isReadOnly={isReadOnly}
+        onCancel={onCancel}
+        onSaved={onSaved}
+      />
     </section>
   )
 }

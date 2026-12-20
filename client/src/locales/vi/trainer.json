@@ -731,6 +731,9 @@
       "weekdayTabs": "Chọn ngày trong tuần",
       "allDays": "Tất cả 7 ngày",
       "dayEyebrow": "Ngày {{n}} / 7",
+      "dayShort": "Ngày {{n}}",
+      "daySummaryMeals": "{{count}} bữa",
+      "noMealsShort": "Chưa có bữa",
       "dailyMenuTitle": "Thực đơn áp dụng hằng ngày",
       "noMealsTitle": "Chưa có bữa ăn nào",
       "noMealsDesc": "Thêm ít nhất 1 bữa ăn để hoàn thiện và kích hoạt giáo án dinh dưỡng.",
@@ -771,6 +774,7 @@
       "confirm": "Bạn chắc chắn muốn xóa giáo án \"{{name}}\"? Thao tác này không thể hoàn tác."
     },
     "fields": {
+      "water": "Nước uống",
       "name": "Tên giáo án",
       "namePlaceholder": "Ví dụ: Thực đơn giảm mỡ 1800 kcal",
       "goalType": "Mục tiêu",
@@ -808,6 +812,7 @@
       "cancel": "Hủy",
       "save": "Lưu bữa ăn",
       "saveMeta": "Lưu thông tin",
+      "editMeta": "Chỉnh sửa thông tin",
       "editBuilder": "Chỉnh sửa",
       "viewBuilder": "Xem thực đơn",
       "duplicate": "Nhân bản",

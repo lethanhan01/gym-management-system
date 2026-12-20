@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, CheckCircle2, Copy } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Copy, Pencil } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { toast } from '@/lib/toast'
 import {
@@ -12,10 +12,12 @@ import {
 } from '@/hooks/queries/useNutritionQueries'
 import type { NutritionPlanMeal } from '@/types/nutrition'
 import { Button, ButtonLink } from '@/components/ui/actions'
-import { StatusBadge } from '@/components/ui/data-display'
-import { Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { Badge, StatusBadge } from '@/components/ui/data-display'
+import { Box, Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
+import { NutritionMacroStatGrid } from '@/components/nutrition/NutritionMacroStatGrid'
 import { CopyNutritionDayModal } from './CopyNutritionDayModal'
 import { MealFormModal } from './MealFormModal'
+import { NUTRITION_GOAL_OPTIONS, NUTRITION_GOAL_TONES } from './nutrition-labels'
 import { NutritionPlanMealsSection } from './NutritionPlanMealsSection'
 import { NutritionPlanMetaCard } from './NutritionPlanMetaCard'
 
@@ -29,7 +31,8 @@ export default function NutritionPlanBuilderPage() {
   const duplicateMutation = useDuplicateNutritionPlan()
   const deleteMealMutation = useDeleteNutritionMeal(id)
 
-  const [dayFilter, setDayFilter] = useState<string>('all')
+  const [selectedDay, setSelectedDay] = useState<number>(1)
+  const [editingMeta, setEditingMeta] = useState(false)
   const [mealModalOpen, setMealModalOpen] = useState(false)
   const [mealModalDay, setMealModalDay] = useState<number | null>(null)
   const [editingMeal, setEditingMeal] = useState<NutritionPlanMeal | null>(null)
@@ -37,6 +40,11 @@ export default function NutritionPlanBuilderPage() {
 
   const plan = planQuery.data
   const isReadOnly = plan ? plan.status !== 'draft' : true
+
+  const goalMeta = plan
+    ? NUTRITION_GOAL_OPTIONS.find((item) => item.value === plan.goalType)
+    : undefined
+  const goalLabel = goalMeta ? t(goalMeta.labelKey, goalMeta.fallback) : plan?.goalType ?? ''
 
   async function handleActivate() {
     try {
@@ -159,19 +167,71 @@ export default function NutritionPlanBuilderPage() {
         </aside>
       ) : null}
 
-      <NutritionPlanMetaCard plan={plan} isReadOnly={isReadOnly} />
+      <Box className="space-y-4">
+        <section className="space-y-2.5 rounded-2xl border border-line-subtle bg-surface-card p-4">
+          <Flex align="start" justify="between" wrap="wrap" gap={3}>
+            <Box className="space-y-1.5">
+              <Flex align="center" gap={2} wrap="wrap">
+                <h2 className="text-lg font-bold text-fg-primary">{plan.name}</h2>
+                <Badge tone={NUTRITION_GOAL_TONES[plan.goalType]} size="xs">
+                  {goalLabel}
+                </Badge>
+              </Flex>
+              <p className="text-xs text-fg-secondary">
+                {plan.scheduleMode === 'weekly'
+                  ? t('nutrition.scheduleModes.weekly', 'Theo thứ (T2 – CN)')
+                  : t('nutrition.scheduleModes.daily', 'Hằng ngày (mẫu chung)')}
+              </p>
+            </Box>
+            {!isReadOnly ? (
+              <Button
+                type="button"
+                variant="outline-white"
+                size="sm"
+                onClick={() => setEditingMeta((prev) => !prev)}
+              >
+                <Pencil size={14} aria-hidden="true" />
+                {t('nutrition.actions.editMeta', 'Chỉnh sửa thông tin')}
+              </Button>
+            ) : null}
+          </Flex>
+          {plan.description ? (
+            <p className="rounded-xl border border-line-subtle bg-surface-sunken p-3 text-sm text-fg-secondary">
+              {plan.description}
+            </p>
+          ) : null}
+        </section>
 
-      <NutritionPlanMealsSection
-        plan={plan}
-        dayFilter={dayFilter}
-        onChangeDayFilter={setDayFilter}
-        isReadOnly={isReadOnly}
-        isDeletingMeal={deleteMealMutation.isPending}
-        onAddMeal={handleOpenAddMeal}
-        onEditMeal={handleOpenEditMeal}
-        onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
-        onOpenCopyDay={setCopySourceDay}
-      />
+        {editingMeta && !isReadOnly ? (
+          <NutritionPlanMetaCard
+            plan={plan}
+            isReadOnly={false}
+            onCancel={() => setEditingMeta(false)}
+            onSaved={() => setEditingMeta(false)}
+          />
+        ) : null}
+
+        <NutritionMacroStatGrid
+          targetCalories={plan.targetCalories}
+          targetProteinG={plan.targetProteinG}
+          targetCarbsG={plan.targetCarbsG}
+          targetFatG={plan.targetFatG}
+          targetWaterMl={plan.targetWaterMl}
+          waterLabel={t('nutrition.fields.water', 'Nước uống')}
+        />
+
+        <NutritionPlanMealsSection
+          plan={plan}
+          selectedDay={selectedDay}
+          onSelectDay={setSelectedDay}
+          isReadOnly={isReadOnly}
+          isDeletingMeal={deleteMealMutation.isPending}
+          onAddMeal={handleOpenAddMeal}
+          onEditMeal={handleOpenEditMeal}
+          onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
+          onOpenCopyDay={setCopySourceDay}
+        />
+      </Box>
 
       <MealFormModal
         open={mealModalOpen}
