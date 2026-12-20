@@ -91,7 +91,7 @@ export function SessionConfigModal({
         </>
       }
     >
-      <Text size="sm" tone="muted" className="mb-5">
+      <Text as="p" size="sm" tone="muted" className="mb-5">
         {t('workout.createSession.editModalDescription')}
       </Text>
       <VStack gap={5}>

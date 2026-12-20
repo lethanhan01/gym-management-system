@@ -19,9 +19,9 @@ const __dirname = path.dirname(__filename)
 const clientRoot = path.resolve(__dirname, '../../..')
 
 describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () => {
-  it('registers all 72 rules without duplicate IDs and adheres to domain boundaries', () => {
+  it('registers all 73 rules without duplicate IDs and adheres to domain boundaries', () => {
     const ruleKeys = Object.keys(ALL_RULES)
-    expect(ruleKeys.length).toBe(72)
+    expect(ruleKeys.length).toBe(73)
 
     // Check uniqueness of rule IDs
     const uniqueIds = new Set(ruleKeys)
@@ -1214,6 +1214,64 @@ describe('RoGym Conventions Suite — Audit Architecture & Rules Contract', () =
         const { passCount, failCount } = evaluateContrastPairs(data.pairs)
         expect(failCount).toBe(0)
         expect(passCount).toBe(data.pairs.length)
+      })
+    })
+
+    describe('NO_INLINE_TEXT_COLLAPSE (SEM-HTML-009)', () => {
+      const runRule = (code) => {
+        const rule = ALL_RULES.NO_INLINE_TEXT_COLLAPSE
+        const rawLines = code.split('\n')
+        return rule.checkFile(code, 'src/pages/DemoPage.tsx', rawLines, () => false)
+      }
+
+      it('flags adjacent inline <Text> inside block <Box> including flex-1 containers', () => {
+        const code = `export function A() {\n  return <Box className="flex-1 min-w-0"><Text>Label</Text><Text>Value</Text></Box>\n}`
+        expect(runRule(code).length).toBeGreaterThan(0)
+      })
+
+      it('flags block-only utilities (mt-1, truncate, text-center) on inline <Text> inside block container', () => {
+        const code = `export function A() {\n  return <Card><Text className="py-8 text-center">Empty</Text></Card>\n}`
+        expect(runRule(code).length).toBeGreaterThan(0)
+      })
+
+      it('flags block-only utilities on conditionally rendered inline <Text> inside block container', () => {
+        const code = `export function A({ show }: { show: boolean }) {\n  return <Box>{show && <Text className="mt-1">Note</Text>}</Box>\n}`
+        expect(runRule(code).length).toBeGreaterThan(0)
+      })
+
+      it('allows <Text as="p"> siblings inside block container', () => {
+        const code = `export function A() {\n  return <Box><Text as="p">Line 1</Text><Text as="p" className="mt-1">Line 2</Text></Box>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('allows inline <Text> siblings inside Fragment whose ancestor is flex/grid', () => {
+        const code = `export function A() {\n  return <Box className="flex flex-col gap-1"><><Text>A</Text><Text>B</Text></></Box>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('allows mutually exclusive responsive inline <Text> pairs (sm:hidden + hidden sm:inline)', () => {
+        const code = `export function A() {\n  return <Text><Text as="span" className="sm:hidden">S</Text><Text as="span" className="hidden sm:inline">L</Text></Text>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('allows line-clamp-* on inline <Text> with vertical margin', () => {
+        const code = `export function A() {\n  return <Box><Text className="mt-1 line-clamp-1">Desc</Text></Box>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('allows inline <Text> with py-0.5 inside .map() of a flex container (HStack)', () => {
+        const code = `export function A({ tags }: { tags: string[] }) {\n  return <HStack>{tags.map((t) => (<Text key={t} className="py-0.5">{t}</Text>))}</HStack>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('allows absolute/inline-block <Text> with block utilities', () => {
+        const code = `export function A() {\n  return <Card><Text as="span" className="absolute right-5 top-5 py-1">Tag</Text></Card>\n}`
+        expect(runRule(code)).toEqual([])
+      })
+
+      it('respects line-level rogym-convention-exempt comment', () => {
+        const code = `export function A() {\n  return (\n    <Box>\n      {/* rogym-convention-exempt: NO_INLINE_TEXT_COLLAPSE [intentional] */}\n      <Text className="mt-1">Ok</Text>\n    </Box>\n  )\n}`
+        expect(runRule(code)).toEqual([])
       })
     })
   })

@@ -108,7 +108,7 @@ export function PaymentCheckoutPanel({
         {!isFree ? (
           <>
             {/* Payment method */}
-            <Text size="xs" tone="muted" className="mb-3">
+            <Text as="p" size="xs" tone="muted" className="mb-3">
               {t('subscription.payment.paymentMethodLabel')}
             </Text>
             <Grid cols={3} gap={3} className="mb-6">

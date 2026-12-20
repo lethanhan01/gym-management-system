@@ -52,7 +52,7 @@ export function PaymentAccountItem({
             </Badge>
           ) : null}
         </HStack>
-        <Text size="xs" tone="muted" className="mt-0.5">
+        <Text as="p" size="xs" tone="muted" className="mt-0.5">
           {getPaymentMethodLabel(account.type)}
           {account.provider && account.provider !== account.label ? ` · ${account.provider}` : ''}
           {account.accountRef ? ` · ${maskPaymentAccountRef(account.accountRef)}` : ''}

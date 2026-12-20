@@ -22,10 +22,10 @@ export const EquipmentAlert = memo(function EquipmentAlert({
   return (
     <Alert tone="danger">
       <p className="flex-1 text-sm">
-        <strong className="font-semibold">{t('dashboard.equipmentAlert')}: </strong>
+        <strong className="font-semibold">{t('dashboard.equipmentAlert')}:</strong>{' '}
         {equipmentBroken > 0 && (
-          <Text>{t('dashboard.brokenCount', { count: equipmentBroken })} </Text>
-        )}
+          <Text>{t('dashboard.brokenCount', { count: equipmentBroken })}</Text>
+        )}{' '}
         {equipmentRepairing > 0 && (
           <Text>{t('dashboard.repairingCount', { count: equipmentRepairing })}</Text>
         )}

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { DayPicker } from 'react-day-picker'
 import { Popover } from 'radix-ui'
 import { Calendar, Clock3 } from 'lucide-react'
 import { format, parse, isValid } from 'date-fns'
@@ -8,16 +7,14 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
 import { Button } from '../actions/Button'
 import { Input } from './Input'
-import { CalendarDropdown } from './date-picker-utils'
+import { CalendarPanel, type CalendarView } from './CalendarPanel'
 import {
-  dayPickerClassNames,
   inRange,
-  isDayPickerDropdownTarget,
   pad,
   resolveCalendarFromDate,
   resolveCalendarToDate,
+  resolveInitialMonth,
 } from './date-picker-helpers'
-import 'react-day-picker/dist/style.css'
 
 export interface DateTimePickerInputProps {
   value: string // format: 'yyyy-MM-ddTHH:mm'
@@ -84,6 +81,7 @@ export function DateTimePickerInput({
   const effectivePlaceholder = placeholder ?? t('datePicker.placeholder', 'DD/MM/YYYY HH:mm')
   const calendarLocale = i18n.language === 'ja' ? ja : vi
   const [open, setOpen] = useState(false)
+  const [calendarView, setCalendarView] = useState<CalendarView>('day')
 
   const [datePart, timePart] = (value || '').split('T')
   const validDate = parseIsoDate(datePart)
@@ -93,6 +91,13 @@ export function DateTimePickerInput({
   const toDate = parseBoundDate(max)
   const calendarFromDate = resolveCalendarFromDate(fromDate, fromYear)
   const calendarToDate = resolveCalendarToDate(toDate, toYear, fromDate)
+  const initialMonth = resolveInitialMonth(validDate, undefined, toDate)
+
+  function handleOpenChange(nextOpen: boolean) {
+    if (disabled) return
+    setOpen(nextOpen)
+    if (!nextOpen) setCalendarView('day')
+  }
 
   function handleDateSelect(date: Date | undefined) {
     if (!date) return
@@ -117,7 +122,7 @@ export function DateTimePickerInput({
   const displayValue = formatDisplayValue(validDate, selectedHour, selectedMinute)
 
   return (
-    <Popover.Root open={open} onOpenChange={disabled ? undefined : setOpen}>
+    <Popover.Root open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
         <Button
           type="button"
@@ -139,29 +144,26 @@ export function DateTimePickerInput({
         <Popover.Content
           align="start"
           sideOffset={6}
+          collisionPadding={8}
           className="rogym-date-picker__popover"
-          onPointerDownOutside={(e) => {
-            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
+          onEscapeKeyDown={(e) => {
+            if (calendarView !== 'day') {
               e.preventDefault()
-            }
-          }}
-          onInteractOutside={(e) => {
-            if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
-              e.preventDefault()
+              setCalendarView('day')
             }
           }}
         >
-          <DayPicker
-            mode="single"
+          <CalendarPanel
             selected={validDate}
             onSelect={handleDateSelect}
+            onClear={() => onChange('')}
+            showClear={Boolean(validDate)}
+            initialMonth={initialMonth}
             locale={calendarLocale}
             fromDate={calendarFromDate}
             toDate={calendarToDate}
-            captionLayout="dropdown"
-            components={{ Dropdown: CalendarDropdown }}
-            showOutsideDays
-            classNames={dayPickerClassNames}
+            view={calendarView}
+            onViewChange={setCalendarView}
           />
 
           {/* Time picker section with explicit accessible labels */}

@@ -156,7 +156,7 @@ export function WorkoutPlanProgressCard({
                 {plan?.name ?? t('progress.activePlanTitle')}
               </Heading>
             </HStack>
-            <Text size="xs" tone="dim" className="mt-1">
+            <Text as="p" size="xs" tone="dim" className="mt-1">
               {t('progress.planProgressSection')}
             </Text>
           </Box>
@@ -194,10 +194,10 @@ export function WorkoutPlanProgressCard({
 
         <Grid cols={3} gap={2} className="mt-3 text-center text-xs">
           <Box className="rounded-lg bg-surface-sunken p-2">
-            <Text size="xs" tone="dim" className="text-[11px]">
+            <Text as="p" size="xs" tone="dim" className="text-[11px]">
               {t('workout.myPlan.unitExercises')}
             </Text>
-            <Text size="xs" weight="bold" className="mt-0.5">
+            <Text as="p" size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressSets', {
                 completed: progress.completedSets,
                 total: progress.totalTargetSets,
@@ -205,10 +205,10 @@ export function WorkoutPlanProgressCard({
             </Text>
           </Box>
           <Box className="rounded-lg bg-surface-sunken p-2">
-            <Text size="xs" tone="dim" className="text-[11px]">
+            <Text as="p" size="xs" tone="dim" className="text-[11px]">
               {t('workout.myPlan.unitDays')}
             </Text>
-            <Text size="xs" weight="bold" className="mt-0.5">
+            <Text as="p" size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressDays', {
                 completed: progress.completedDays,
                 total: progress.totalDays,
@@ -216,10 +216,10 @@ export function WorkoutPlanProgressCard({
             </Text>
           </Box>
           <Box className="rounded-lg bg-surface-sunken p-2">
-            <Text size="xs" tone="dim" className="text-[11px]">
+            <Text as="p" size="xs" tone="dim" className="text-[11px]">
               Sessions
             </Text>
-            <Text size="xs" weight="bold" className="mt-0.5">
+            <Text as="p" size="xs" weight="bold" className="mt-0.5">
               {t('progress.progressSessions', {
                 count: progress.totalSessionsLogged,
               })}

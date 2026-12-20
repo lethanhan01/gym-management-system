@@ -708,6 +708,28 @@ describe('LineMessagingService', () => {
     const messages = service.getMockMessages()
     expect(messages).toHaveLength(5)
     expect(messages[0].kind).toBe('push') // pt-session-cancelled (reversed order)
+    const richMenuMsg = messages.find((m) => m.kind === 'rich-menu')
+    expect(richMenuMsg?.payload).toMatchObject({
+      size: { width: 2500, height: 1686 },
+      chatBarText: 'RoGymメニュー',
+      areas: [
+        expect.objectContaining({
+          action: expect.objectContaining({ label: 'ログイン', uri: 'http://localhost:5173/liff' }),
+        }),
+        expect.objectContaining({
+          action: expect.objectContaining({
+            label: 'チェックイン',
+            uri: 'http://localhost:5173/liff?redirect=%2Fmember%2Fcheck-in',
+          }),
+        }),
+        expect.objectContaining({
+          action: expect.objectContaining({
+            label: 'スケジュール',
+            uri: 'http://localhost:5173/liff?redirect=%2Fmember%2Fworkout%2Fsessions',
+          }),
+        }),
+      ],
+    })
     expect(messages[0].payload).toMatchObject({
       messages: [
         expect.objectContaining({

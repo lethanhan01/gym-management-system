@@ -2,45 +2,44 @@
 
 - **Tài liệu:** Sổ tay vận hành hệ thống đặt lịch PT qua LINE Official Account (Runbook)
 - **Hệ thống:** Gym Management System (RoGym)
-- **Phiên bản:** 1.0.0
-- **Ngày phát hành:** 19/08/2026
+- **Phiên bản:** 2.0.0
+- **Ngày cập nhật:** 21/12/2026
 
 ---
 
 ## 1. TỔNG QUAN KIẾN TRÚC & CÁC VÙNG CHẠM (TAP ZONES)
 
-Hệ thống cung cấp trải nghiệm đặt lịch và tương tác hội viên thông qua **LINE Rich Menu** cố định ở đáy màn hình chat LINE OA và ứng dụng web **LIFF (LINE Front-end Framework)**.
+Hệ thống cung cấp trải nghiệm truy cập nhanh cho hội viên thông qua **LINE Rich Menu** tiếng Nhật (3 vùng chạm) cố định ở đáy màn hình chat LINE OA và ứng dụng web **LIFF (LINE Front-end Framework)**.
 
-### 1.1. Cấu trúc Rich Menu (2500 x 843 px)
+### 1.1. Cấu trúc Rich Menu (2500 x 1686 px)
 
-```
-┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
-│                 │                 │                 │                 │
-│     LỊCH TẬP    │   ĐẶT LỊCH PT   │     CHECK-IN    │      HỒ SƠ      │
-│                 │                 │                 │                 │
-│    (Calendar)   │   (Calendar+)   │    (Scan QR)    │     (Profile)   │
-│                 │                 │                 │                 │
-│   Zone 1 (0px)  │  Zone 2 (625px) │ Zone 3 (1250px) │ Zone 4 (1875px) │
-└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
- <─── 625 px ────><─── 625 px ────><─── 625 px ────><─── 625 px ────>
- <───────────────────────────── 2500 px ─────────────────────────────>
+```text
++---------------------------------------------------+
+|                                                   |
+|               [ Logo RoGym ]                      |
+|               ( ログイン )                         |
+|           Zone 1 (0, 0, 2500, 843)                |
++-------------------------+-------------------------+
+|       [ QrCode ]        |     [ CalendarDays ]    |
+|      チェックイン        |       スケジュール       |
+|  Zone 2 (0, 843, 1250)  | Zone 3 (1250, 843, 1250)|
++-------------------------+-------------------------+
 ```
 
 ### 1.2. Bảng ánh xạ Canonical URLs
 
-| Vùng (Zone) | Tọa độ (x, y, w, h) | Canonical URI Action | Đích đến & Hành vi trải nghiệm |
-| :--- | :--- | :--- | :--- |
-| **1. Lịch tập** | `0, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/workout/sessions` | Mở trang Lịch tập (`WorkoutSchedulePage`), xem Calendar buổi tập sắp tới. |
-| **2. Đặt lịch** | `625, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=%2Fmember%2Fworkout%2Fsessions%3Fbook%3D1` | Tự động bung modal Đặt lịch (`BookPtSessionModal`) với PT phụ trách. |
-| **3. Check-in** | `1250, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/check-in` | Mở trang QR Check-in (`CheckInPage`) sẵn sàng quét mã camera vào phòng tập. |
-| **4. Hồ sơ** | `1875, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/profile` | Mở trang Thông tin cá nhân, xem chi tiết gói tập & PT. |
+| Vùng (Zone) | Nhãn (JA) | Tọa độ (x, y, w, h) | Canonical URI Action | Đích đến & Hành vi trải nghiệm |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Đăng nhập / Mở hệ thống** | `ログイン` | `0, 0, 2500, 843` | `https://liff.line.me/<LIFF_ID>` | Mở LIFF không kèm `redirect`, tự động đăng nhập LINE rồi điều hướng vào trang chủ hội viên (`/member`). |
+| **2. Check-in** | `チェックイン` | `0, 843, 1250, 843` | `https://liff.line.me/<LIFF_ID>?redirect=%2Fmember%2Fcheck-in` | Mở trang QR Check-in (`CheckInPage`) sẵn sàng quét mã camera vào phòng tập. |
+| **3. Lịch tập** | `スケジュール` | `1250, 843, 1250, 843` | `https://liff.line.me/<LIFF_ID>?redirect=%2Fmember%2Fworkout%2Fsessions` | Mở trang Lịch tập (`WorkoutSchedulePage`), xem Calendar buổi tập và đặt lịch PT. |
 
 ### 1.3. Nguyên lý Duy trì trạng thái Persistent Rich Menu khi gửi Push Message
- Trên LINE Platform thật, việc gửi **Push Message / Flex Message** không làm ẩn hay mất Rich Menu khi menu được thiết lập làm Default Rich Menu (`/user/all/richmenu/{richMenuId}`) với thuộc tính `selected: true`.
+Trên LINE Platform thật, việc gửi **Push Message / Flex Message** không làm ẩn hay mất Rich Menu khi menu được thiết lập làm Default Rich Menu (`/user/all/richmenu/{richMenuId}`) với thuộc tính `selected: true`.
 - **Cơ chế hoạt động:**
   - Tin nhắn Push/Flex mới sẽ xuất hiện trôi ở dòng thời gian phía trên.
-  - Rich Menu 4 vùng vẫn ghim cố định ở chân ứng dụng LINE di động.
-  - Người dùng có thể nhấn nút Chat Bar ở góc dưới ("Mở menu RoGym" / "Thu gọn menu") để mở/xếp gọn Rich Menu để nhường chỗ cho bàn phím nhắn tin.
+  - Rich Menu 3 vùng vẫn ghim cố định ở chân ứng dụng LINE di động.
+  - Người dùng có thể nhấn nút Chat Bar (`RoGymメニュー`) ở góc dưới để mở hoặc thu gọn Rich Menu khi cần nhắn tin.
 
 ---
 
@@ -97,36 +96,39 @@ VITE_LIFF_MOCK="false"
 
 ---
 
-## 4. QUY TRÌNH ĐỒNG BỘ RICH MENU LÊN LINE (AUTOMATION)
+## 4. QUY TRÌNH DỰNG ẢNH & ĐỒNG BỘ RICH MENU LÊN LINE (AUTOMATION)
 
-Hệ thống đã tích hợp sẵn script tự động hóa TypeScript để đồng bộ Rich Menu lên LINE Messaging API.
+Hệ thống tích hợp 2 script TypeScript trong `server/scripts/` để dựng ảnh từ tài nguyên thật và đồng bộ Rich Menu tiếng Nhật lên LINE Messaging API.
 
-### 4.1. Kiểm tra trước khi đồng bộ (Dry Run)
-Chạy lệnh dry-run để kiểm tra cấu hình và định dạng JSON payload mà không gửi request ra ngoài (mặc định ngôn ngữ tiếng Nhật `ja`):
+### 4.1. Dựng ảnh Rich Menu (2500 x 1686 JPEG, < 1 MB)
 
-```powershell
-cd server
-# Mặc định tiếng Nhật (ja)
-npm run line:sync-rich-menu -- --dry-run
-
-# Tùy chọn tiếng Nhật hoặc tiếng Việt
-npm run line:sync-rich-menu -- --dry-run --locale ja
-npm run line:sync-rich-menu -- --dry-run --locale vi
+```bash
+npm --prefix server run line:build-rich-menu-image
 ```
 
-### 4.2. Đồng bộ Menu & Upload ảnh lên LINE thật
-Chạy lệnh đồng bộ chính thức:
+Ảnh đầu ra được lưu tại [`docs/assets/line/rich-menu.jpg`](../assets/line/rich-menu.jpg) (chi tiết nguồn ảnh xem tại [`ATTRIBUTION.md`](../assets/line/ATTRIBUTION.md)).
 
-```powershell
-cd server
-# Đồng bộ Rich Menu tiếng Nhật làm mặc định
-npm run line:sync-rich-menu -- --locale ja
+### 4.2. Kiểm tra trước khi đồng bộ (Dry Run)
+Chạy lệnh dry-run để kiểm tra định dạng ảnh (2500x1686, <= 1 MB) và JSON payload mà không gửi request ra ngoài:
+
+```bash
+npm --prefix server run line:sync-rich-menu -- --dry-run
 ```
 
-Script sẽ tự động thực hiện 3 bước:
-1. `POST https://api.line.me/v2/bot/richmenu` -> Khởi tạo menu 4 zones với nhãn tiếng Nhật (`RoGymメニュー`, `スケジュール`, `PT予約`, `チェックイン`, `マイページ`).
-2. `POST https://api-data.line.me/v2/bot/richmenu/{richMenuId}/content` -> Upload ảnh Rich Menu chuẩn (`docs/assets/line/rich-menu-template-ja.png` hoặc file tùy chọn với cờ `--image <path>`).
-3. `POST https://api.line.me/v2/bot/user/all/richmenu/{richMenuId}` -> Kích hoạt menu làm mặc định cho tất cả follower của Official Account.
+### 4.3. Đồng bộ Menu & Upload ảnh lên LINE thật
+Chạy lệnh đồng bộ chính thức (thao tác này sẽ cập nhật menu mặc định cho toàn bộ follower của OA):
+
+```bash
+npm --prefix server run line:sync-rich-menu
+```
+
+Script tự động thực hiện 3 bước:
+1. `POST https://api.line.me/v2/bot/richmenu` -> Khởi tạo menu 3 vùng tiếng Nhật (`RoGymメニュー`: `ログイン`, `チェックイン`, `スケジュール`).
+2. `POST https://api-data.line.me/v2/bot/richmenu/{richMenuId}/content` -> Upload ảnh [`docs/assets/line/rich-menu.jpg`](../assets/line/rich-menu.jpg) (hoặc ảnh tùy chọn qua cờ `--image <path>`).
+3. `POST https://api.line.me/v2/bot/user/all/richmenu/{richMenuId}` -> Kích hoạt menu làm mặc định cho tất cả follower và in ra `LINE_RICH_MENU_ID=...` để dán vào `server/.env`.
+
+> [!NOTE]
+> Script không tự xóa các Rich Menu cũ trên LINE OA. Sau khi xác minh menu mới hoạt động ổn định, xóa menu cũ thủ công trong LINE Official Account Manager để tránh dư thừa.
 
 ---
 
@@ -150,12 +152,11 @@ Script sẽ tự động thực hiện 3 bước:
 
 Dành cho Đội ngũ QA / Vận hành kiểm thử trên môi trường Staging và thiết bị di động thật:
 
-- [ ] **1. Xác thực Rich Menu hiển thị:** Mở ứng dụng LINE, vào chat của RoGym OA, kiểm tra Rich Menu 4 vùng hiển thị rõ ràng, sắc nét.
-- [ ] **2. Kiểm tra Zone 1 (Lịch tập):** Bấm "LỊCH TẬP" -> Mở LIFF webview tại `/member/workout/sessions`, hiển thị đúng lịch tập và danh sách buổi tập.
-- [ ] **3. Kiểm tra Zone 2 (Đặt lịch):** Bấm "ĐẶT LỊCH PT" -> Mở LIFF kèm tham số `?book=1`, modal đặt lịch tự động mở. Chọn 1 slot trống trong 7 ngày tới -> Bấm Xác nhận. Buổi tập được tạo ngay lập tức (`201 Created`).
-- [ ] **4. Kiểm tra LINE Push Message:** Ngay sau khi đặt lịch, hội viên nhận được tin nhắn LINE Push thông báo chi tiết (thời gian, PT, phòng tập) kèm nút QuickReply "Xem chi tiết". Bấm nút QuickReply -> Mở đúng chi tiết buổi tập đó.
-- [ ] **5. Kiểm tra Zone 3 (Check-in):** Bấm "CHECK-IN" -> Mở trang `/member/attendance` hiển thị mã QR hội viên để quét tại phòng tập.
-- [ ] **6. Kiểm tra Zone 4 (Hồ sơ):** Bấm "HỒ SƠ" -> Mở trang `/member/profile` hiển thị thông tin hội viên, gói tập và PT phụ trách.
-- [ ] **7. Kiểm tra Hủy lịch >= 2 giờ:** Mở chi tiết buổi tập cách thời điểm hiện tại trên 2 tiếng -> Nhấn "Hủy lịch hẹn" -> Nhập lý do -> Xác nhận. Buổi tập chuyển sang trạng thái `cancelled`, nhận tin nhắn LINE báo đã hủy.
-- [ ] **8. Kiểm tra Chặn hủy lịch < 2 giờ:** Mở chi tiết buổi tập diễn ra trong vòng 2 giờ tới -> Nút Hủy bị ẩn, hiển thị thông báo hướng dẫn liên hệ trực tiếp PT.
-- [ ] **9. Kiểm tra Tự động nhắc lịch (Cron Reminders):** Trước giờ tập 30 phút và 0 phút, hệ thống tự động gửi tin nhắn LINE nhắc lịch và bắn In-app Notification.
+- [ ] **1. Xác thực Rich Menu hiển thị:** Mở ứng dụng LINE, vào chat của RoGym OA, kiểm tra Rich Menu 3 vùng tiếng Nhật (`ログイン`, `チェックイン`, `スケジュール`) hiển thị rõ ràng, sắc nét.
+- [ ] **2. Kiểm tra Zone 1 (`ログイン`):** Bấm nút lớn trên cùng -> Mở LIFF tại `/liff`, tự động đăng nhập LINE và điều hướng về trang chủ hội viên (`/member`).
+- [ ] **3. Kiểm tra Zone 2 (`チェックイン`):** Bấm ô trái dưới -> Mở trang `/member/check-in` sẵn sàng quét mã QR vào phòng tập.
+- [ ] **4. Kiểm tra Zone 3 (`スケジュール`):** Bấm ô phải dưới -> Mở LIFF webview tại `/member/workout/sessions`, hiển thị lịch tập và cho phép đặt lịch PT mới.
+- [ ] **5. Kiểm tra LINE Push Message:** Sau khi đặt lịch từ trang Lịch tập, hội viên nhận được tin nhắn LINE Push thông báo chi tiết (thời gian, PT, phòng tập) kèm nút QuickReply "Xem chi tiết".
+- [ ] **6. Kiểm tra Hủy lịch >= 2 giờ:** Mở chi tiết buổi tập cách thời điểm hiện tại trên 2 tiếng -> Nhấn "Hủy lịch hẹn" -> Nhập lý do -> Xác nhận. Buổi tập chuyển sang trạng thái `cancelled`, nhận tin nhắn LINE báo đã hủy.
+- [ ] **7. Kiểm tra Chặn hủy lịch < 2 giờ:** Mở chi tiết buổi tập diễn ra trong vòng 2 giờ tới -> Nút Hủy bị ẩn, hiển thị thông báo hướng dẫn liên hệ trực tiếp PT.
+- [ ] **8. Kiểm tra Tự động nhắc lịch (Cron Reminders):** Trước giờ tập 30 phút và 0 phút, hệ thống tự động gửi tin nhắn LINE nhắc lịch và bắn In-app Notification.

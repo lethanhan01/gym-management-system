@@ -55,7 +55,7 @@ export function TrainerPickerStep({
               type="button"
               aria-pressed={selectedTrainerId === tr.staffId}
               onClick={() => onSelectTrainerId(selectedTrainerId === tr.staffId ? '' : tr.staffId)}
-              className={`w-full rounded-2xl border px-5 py-4 text-left transition-colors ${
+              className={`w-full flex-col items-start gap-0.5 rounded-2xl border px-5 py-4 text-left transition-colors ${
                 selectedTrainerId === tr.staffId
                   ? 'border-action-accent bg-action-primary/10'
                   : 'bg-surface-card border-line-default'
@@ -64,7 +64,7 @@ export function TrainerPickerStep({
               <Text size="sm" weight="semibold" className="text-fg-primary">
                 {tr.fullName}
               </Text>
-              <Text size="xs" tone="muted" className="mt-0.5 capitalize">
+              <Text size="xs" tone="muted" className="capitalize">
                 {tr.position}
               </Text>
             </Button>

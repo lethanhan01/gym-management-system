@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/actions'
+import { Card } from '@/components/ui/data-display'
 import { Flex } from '@/components/ui/layout'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -21,11 +22,12 @@ export function CalendarToolbar({
 }: Readonly<CalendarToolbarProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <Flex as="section" direction="column" gap={2} className="rogym-card rogym-card--compact p-4">
+    <Card as="section" variant="compact" padding="sm" className="flex flex-col gap-2">
       <Flex direction="column" gap={2} className="sm:flex-row sm:items-center sm:justify-between">
         <Flex align="center" gap={2}>
           <Button
             variant="icon"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => moveCalendar(-1)}
             aria-label={t('sessions.calendar.prevPeriod')}
           >
@@ -33,13 +35,14 @@ export function CalendarToolbar({
           </Button>
           <Button
             variant="outline-white"
-            className="px-3 py-1.5 text-sm"
+            className="min-h-11 px-3 py-1.5 text-sm sm:min-h-9"
             onClick={() => setAnchor(new Date())}
           >
             {t('sessions.calendar.today')}
           </Button>
           <Button
             variant="icon"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => moveCalendar(1)}
             aria-label={t('sessions.calendar.nextPeriod')}
           >
@@ -51,7 +54,7 @@ export function CalendarToolbar({
             variant="plain"
             type="button"
             onClick={() => setCalView('day')}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
+            className={`min-h-11 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:min-h-0 sm:px-4 sm:py-1.5 sm:text-sm ${
               calView === 'day'
                 ? 'bg-action-primary text-action-primary-fg font-semibold'
                 : 'text-fg-secondary hover:text-fg-primary'
@@ -63,7 +66,7 @@ export function CalendarToolbar({
             variant="plain"
             type="button"
             onClick={() => setCalView('week')}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:px-4 sm:py-1.5 sm:text-sm ${
+            className={`min-h-11 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 sm:min-h-0 sm:px-4 sm:py-1.5 sm:text-sm ${
               calView === 'week'
                 ? 'bg-action-primary text-action-primary-fg font-semibold'
                 : 'text-fg-secondary hover:text-fg-primary'
@@ -77,6 +80,6 @@ export function CalendarToolbar({
         {formatDate(calRange.from)}
         {calView === 'week' ? ` – ${formatDate(new Date(calRange.to.getTime() - 1))}` : ''}
       </p>
-    </Flex>
+    </Card>
   )
 }

@@ -130,7 +130,7 @@ export function PromotionsTable({
                       </Button>
                     </Flex>
                   ) : (
-                    <Text size="xs" tone="muted" className="mt-1">
+                    <Text as="p" size="xs" tone="muted" className="mt-1">
                       {promo.applyToAllPackages
                         ? t('promotions.allPackages')
                         : t('promotions.selectedPackagesCount', { count: promo.packages.length })}
@@ -144,7 +144,7 @@ export function PromotionsTable({
                       : t('promotions.typeTimeBased')}
                   </Badge>
                   {promo.source === 'referral_reward' ? (
-                    <Text size="xs" tone="muted" className="mt-1">
+                    <Text as="p" size="xs" tone="muted" className="mt-1">
                       {t('promotions.sourceReferral')}
                     </Text>
                   ) : null}

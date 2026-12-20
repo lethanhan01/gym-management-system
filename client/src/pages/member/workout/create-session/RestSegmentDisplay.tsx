@@ -117,7 +117,7 @@ export function RestSegmentDisplay({
       </HStack>
 
       {nextSegment ? (
-        <Text size="xs" className="text-status-warning-fg/80 mt-1">
+        <Text as="p" size="xs" className="text-status-warning-fg/80 mt-1">
           {t('workout.createSession.focusNextSet', {
             exercise: nextExerciseName,
             setNumber: nextSegment.setIndex + 1,

@@ -141,14 +141,131 @@ describe('MyNutritionPlanPage', () => {
     expect(await screen.findByText('Thực đơn Giảm mỡ Tuần')).toBeInTheDocument()
     expect(screen.getByText('1900 kcal')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'T2' }))
+    const monTab = screen.getByRole('tab', { name: /Thứ 2/i })
+    expect(monTab).toHaveTextContent('1 bữa')
+    expect(monTab).toHaveTextContent('450 kcal')
+
+    const wedTab = screen.getByRole('tab', { name: /Thứ 4/i })
+    expect(wedTab).toHaveTextContent('Chưa có bữa')
+
+    await user.click(monTab)
+    expect(monTab).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText('1 bữa · 450 / 1900 kcal')).toBeInTheDocument()
+    expect(screen.getAllByText('P 35g · C 50g · F 10g')).toHaveLength(2)
     expect(screen.getByText('Yến mạch Whey T2')).toBeInTheDocument()
     expect(screen.getByText('Yến mạch cán dẹt')).toBeInTheDocument()
     expect(screen.getByText('60g')).toBeInTheDocument()
     expect(screen.getByText('1 muỗng')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'T3' }))
+    await user.click(screen.getByRole('tab', { name: /Thứ 3/i }))
+    expect(screen.getByText('1 bữa · 550 / 1900 kcal')).toBeInTheDocument()
+    expect(screen.getAllByText('P 50g · C 55g · F 12g')).toHaveLength(2)
     expect(screen.getByText('Ức gà gạo lứt T3')).toBeInTheDocument()
     expect(screen.getByText('200g')).toBeInTheDocument()
+
+    await user.click(wedTab)
+    expect(screen.getByText('Chưa có bữa ăn nào cho ngày này.')).toBeInTheDocument()
+    expect(screen.queryByText(/0 bữa/)).not.toBeInTheDocument()
+
+    // Bấm nút Hôm nay trên thanh lịch tuần để quay về ngày hôm nay
+    await user.click(screen.getByRole('button', { name: 'Hôm nay' }))
+    const todayTabs = screen.getAllByRole('tab').filter((el) => el.getAttribute('aria-selected') === 'true')
+    expect(todayTabs).toHaveLength(1)
+    expect(todayTabs[0]).toHaveTextContent('Hôm nay')
+  })
+
+  it('renders daily schedule without weekday tabs, omits target when null, and preserves meal notes tooltip', async () => {
+    mockGetActiveConversation.mockResolvedValue({ eligibility: 'READY', conversation: null })
+    mockGetMemberAssignments.mockResolvedValue([
+      {
+        assignmentId: '502',
+        memberId: '40',
+        planId: '11',
+        assignedByStaffId: '20',
+        assignedByTrainerName: 'Coach Alex',
+        startDate: '2026-11-28',
+        status: 'active',
+        endedAt: null,
+        notes: null,
+        createdAt: '2026-11-28T00:00:00Z',
+        plan: {
+          planId: '11',
+          creatorStaffId: '20',
+          name: 'Thực đơn Hằng ngày',
+          description: null,
+          goalType: 'maintenance',
+          scheduleMode: 'daily',
+          targetCalories: null,
+          targetProteinG: null,
+          targetCarbsG: null,
+          targetFatG: null,
+          targetWaterMl: 2000,
+          status: 'active',
+          createdAt: '2026-11-28T00:00:00Z',
+          updatedAt: '2026-11-28T00:00:00Z',
+          mealsSummary: {
+            totalMeals: 2,
+            dailyTotals: { calories: 750, proteinG: 65, carbsG: 80, fatG: 18, mealCount: 2 },
+            byDay: {},
+          },
+          meals: [
+            {
+              mealId: '11',
+              planId: '11',
+              dayOfWeek: null,
+              mealType: 'breakfast',
+              orderIndex: 1,
+              name: 'Trứng ốp la bánh mì',
+              portion: null,
+              calories: 450,
+              proteinG: 35,
+              carbsG: 45,
+              fatG: 12,
+              notes: '07:30 - Ghi chú chi tiết của PT cho bữa sáng',
+              items: [
+                {
+                  itemId: '201',
+                  mealId: '11',
+                  orderIndex: 1,
+                  foodName: 'Trứng gà',
+                  quantity: 2,
+                  unit: 'quả',
+                },
+              ],
+            },
+            {
+              mealId: '12',
+              planId: '11',
+              dayOfWeek: null,
+              mealType: 'post_workout',
+              orderIndex: 2,
+              name: 'Whey phục hồi',
+              portion: null,
+              calories: 300,
+              proteinG: 30,
+              carbsG: 35,
+              fatG: 6,
+              notes: null,
+              items: [],
+            },
+          ],
+        },
+      },
+    ])
+
+    renderWithQueryClient(
+      <MemoryRouter>
+        <MyNutritionPlanPage />
+      </MemoryRouter>
+    )
+
+    expect(await screen.findByText('Thực đơn Hằng ngày')).toBeInTheDocument()
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+    expect(screen.getByText('2 bữa · 750 kcal')).toBeInTheDocument()
+    expect(screen.getByText('P 65g · C 80g · F 18g')).toBeInTheDocument()
+
+    const noteEl = screen.getByText('07:30 - Ghi chú chi tiết của PT cho bữa sáng')
+    expect(noteEl).toHaveAttribute('title', '07:30 - Ghi chú chi tiết của PT cho bữa sáng')
+    expect(noteEl).toHaveClass('md:line-clamp-2')
   })
 })

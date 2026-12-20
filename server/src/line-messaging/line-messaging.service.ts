@@ -6,6 +6,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { NotificationsService } from '../notifications/notifications.service'
 import { PrismaService } from '../prisma/prisma.service'
 import { LINE_MOCK_USER_ID, LINE_MOCK_WEBHOOK_SECRET } from '../line-mock/constants'
+import { buildRichMenu } from './rich-menu.definition'
 import {
   buildAttendanceCheckinFlex,
   buildFeedbackRespondedFlex,
@@ -773,34 +774,7 @@ export class LineMessagingService {
     if (type === 'rich-menu') {
       this.addMockOutbox({
         kind: 'rich-menu',
-        payload: {
-          size: { width: 2500, height: 843 },
-          selected: true,
-          name: 'RoGym Member Menu',
-          chatBarText: targetLocale === 'ja' ? 'RoGymメニュー' : 'Mở menu RoGym',
-          areas: [
-            this.richMenuArea(
-              0,
-              targetLocale === 'ja' ? 'スケジュール' : 'Lịch tập',
-              this.buildLiffUrl('/member/workout/sessions')
-            ),
-            this.richMenuArea(
-              625,
-              targetLocale === 'ja' ? 'PT予約' : 'Đặt lịch',
-              this.buildLiffUrl('/member/workout/sessions?book=1')
-            ),
-            this.richMenuArea(
-              1250,
-              targetLocale === 'ja' ? 'チェックイン' : 'Check-in',
-              this.buildLiffUrl('/member/attendance')
-            ),
-            this.richMenuArea(
-              1875,
-              targetLocale === 'ja' ? 'マイページ' : 'Hồ sơ',
-              this.buildLiffUrl('/member/profile')
-            ),
-          ],
-        },
+        payload: buildRichMenu(this.resolveLiffBaseUrl()) as unknown as Record<string, unknown>,
       })
     }
   }
@@ -1869,16 +1843,18 @@ export class LineMessagingService {
     }
   }
 
-  private buildLiffUrl(redirectPath: string) {
+  private resolveLiffBaseUrl() {
     if (this.isMockEnabled()) {
-      const url = new URL('/liff', this.config.get<string>('CLIENT_URL') ?? 'http://localhost:5173')
-      url.searchParams.set('redirect', redirectPath)
-      return url.toString()
+      return new URL('/liff', this.config.get<string>('CLIENT_URL') ?? 'http://localhost:5173').toString()
     }
 
     const base = this.config.get<string>('LINE_LIFF_URL')
     if (!base) throw new Error('LINE_LIFF_URL is required when LINE messaging is enabled')
-    const url = new URL(base)
+    return base
+  }
+
+  private buildLiffUrl(redirectPath: string) {
+    const url = new URL(this.resolveLiffBaseUrl())
     url.searchParams.set('redirect', redirectPath)
     return url.toString()
   }
@@ -2082,13 +2058,6 @@ export class LineMessagingService {
       createdAt: new Date().toISOString(),
       ...entry,
     })
-  }
-
-  private richMenuArea(x: number, label: string, uri: string) {
-    return {
-      bounds: { x, y: 0, width: 625, height: 843 },
-      action: { type: 'uri', label, uri },
-    }
   }
 
   private findLiffUrl(payload: Record<string, unknown>): string | undefined {

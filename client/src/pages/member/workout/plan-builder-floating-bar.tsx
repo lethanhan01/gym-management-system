@@ -107,7 +107,7 @@ export function DayFloatingBar({
         </Box>
       </Box>
       {hasActivePtPlan && !readonly && !activateConfirm && (
-        <Text size="xs" tone="warning" className="mt-2">
+        <Text as="p" size="xs" tone="warning" className="mt-2">
           {t('workout.planBuilder.ptPlanWarning')}
         </Text>
       )}

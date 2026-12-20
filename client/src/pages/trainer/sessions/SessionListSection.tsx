@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/actions'
 import {
   Badge,
+  Card,
   Table,
   TableBody,
   TableCell,
@@ -26,7 +27,7 @@ interface SessionListSectionProps {
 export function SessionListSection({ list, onOpen }: Readonly<SessionListSectionProps>) {
   const { t } = useTranslation('trainer')
   return (
-    <section className="rogym-card rogym-card--compact p-5 space-y-4">
+    <Card as="section" variant="compact" padding="sm" className="space-y-4">
       <h2 className="text-base font-bold text-fg-primary">{t('sessions.calendar.list.title')}</h2>
 
       <Grid gap={3} mdCols={2} className="xl:grid-cols-5">
@@ -135,36 +136,40 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
 
           <Grid gap={4} className="md:hidden">
             {list.listData.map((session) => (
-              <Button
-                variant="plain"
+              <Card
+                as="article"
+                role="button"
                 key={session.sessionId}
-                type="button"
+                variant="interactive"
+                padding="sm"
                 onClick={() => onOpen(session.sessionId)}
-                className="rogym-card rogym-card--compact w-full p-5 text-left"
+                className="min-w-0"
               >
-                <Text as="span" className="flex items-start justify-between gap-3">
-                  <Text as="span" className="block">
-                    <Text as="span" className="block font-semibold text-fg-primary">{session.memberName}</Text>
+                <Flex align="start" justify="between" gap={3} className="min-w-0">
+                  <Text as="span" className="block min-w-0">
+                    <Text as="span" truncate className="block font-semibold text-fg-primary">
+                      {session.memberName}
+                    </Text>
                     <Text as="span" className="mt-1 block text-sm text-fg-secondary">
                       {formatDateTime(session.startTime)}
                     </Text>
                   </Text>
-                  <Badge status={session.status} domain="session" />
+                  <Badge status={session.status} domain="session" size="sm" truncate />
+                </Flex>
+                <Text as="span" truncate className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
+                  <MapPin size={15} className="shrink-0" /> {session.roomName ?? t('sessions.calendar.noRoom')}
                 </Text>
-                <Text as="span" className="mt-4 flex items-center gap-2 text-sm text-fg-dim">
-                  <MapPin size={15} /> {session.roomName ?? t('sessions.calendar.noRoom')}
-                </Text>
-              </Button>
+              </Card>
             ))}
           </Grid>
         </>
       )}
 
-      {list.listTotalPages > 1 && (
+      {list.listTotalPages > 1 ? (
         <Flex as="nav" align="center" justify="center" gap={3}>
           <Button
             variant="outline-white"
-            className="px-2"
+            className="min-h-11 min-w-11 px-2 sm:min-h-9 sm:min-w-9"
             disabled={list.listPage <= 1}
             onClick={() => list.setListPage((p) => p - 1)}
             aria-label={t('sessions.calendar.list.prevPage')}
@@ -179,7 +184,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
           </Text>
           <Button
             variant="outline-white"
-            className="px-2"
+            className="min-h-11 min-w-11 px-2 sm:min-h-9 sm:min-w-9"
             disabled={list.listPage >= list.listTotalPages}
             onClick={() => list.setListPage((p) => p + 1)}
             aria-label={t('sessions.calendar.list.nextPage')}
@@ -187,7 +192,7 @@ export function SessionListSection({ list, onOpen }: Readonly<SessionListSection
             <ChevronRight size={18} />
           </Button>
         </Flex>
-      )}
-    </section>
+      ) : null}
+    </Card>
   )
 }

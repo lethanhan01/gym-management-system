@@ -140,7 +140,7 @@ export function RenewalReviewStep({
           {subscription.package && (
             <Flex align="center" justify="between" className="rounded-xl border border-primary/25 bg-primary/10 px-4 py-3">
               <p>
-                <Text as="span" className="text-fg-secondary text-sm">{t('renewal.renewExtend')} </Text>
+                <Text as="span" className="text-fg-secondary text-sm">{t('renewal.renewExtend')}</Text>{' '}
                 <Text as="span" className="font-semibold text-fg-primary">
                   {t('renewal.renewExtendDays', { days: subscription.package.durationDays })}
                 </Text>

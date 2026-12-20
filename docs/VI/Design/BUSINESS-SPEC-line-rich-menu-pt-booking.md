@@ -45,33 +45,33 @@ Tài liệu này chuẩn hóa toàn bộ trải nghiệm người dùng trên k�
 
 ### 3.1. Cấu trúc Rich Menu
 
-Rich Menu hiển thị cố định ở phần đáy của màn hình chat LINE Official Account (thay thế bàn phím mặc định), kích thước tiêu chuẩn **2500 x 843 px**, chia đều thành **4 vùng chạm (Tap Zones) toàn chiều cao** (`width: 625px, height: 843px`).
+Rich Menu hiển thị cố định ở phần đáy của màn hình chat LINE Official Account (thay thế bàn phím mặc định), kích thước tiêu chuẩn **2500 x 1686 px**, toàn bộ nhãn tiếng Nhật, gồm **3 vùng chạm (Tap Zones)**: 1 vùng lớn phía trên (`2500 x 843`) và 2 ô bằng nhau phía dưới (`1250 x 843`).
 
-```
-┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
-│                 │                 │                 │                 │
-│     LỊCH TẬP    │     ĐẶT LỊCH    │     CHECK-IN    │      HỒ SƠ      │
-│                 │                 │                 │                 │
-│    (Calendar)   │   (Calendar+)   │    (Scan QR)    │     (Profile)   │
-│                 │                 │                 │                 │
-│   Zone 1 (0px)  │  Zone 2 (625px) │ Zone 3 (1250px) │ Zone 4 (1875px) │
-└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
- <─── 625 px ────><─── 625 px ────><─── 625 px ────><─── 625 px ────>
- <───────────────────────────── 2500 px ─────────────────────────────>
+```text
++---------------------------------------------------+
+|                                                   |
+|               [ Logo RoGym ]                      |
+|               ( ログイン )                         |
+|           Zone 1 (0, 0, 2500, 843)                |
++-------------------------+-------------------------+
+|       [ QrCode ]        |     [ CalendarDays ]    |
+|      チェックイン        |       スケジュール       |
+|  Zone 2 (0, 843, 1250)  | Zone 3 (1250, 843, 1250)|
++-------------------------+-------------------------+
 ```
 
 ### 3.2. Bảng cấu hình vùng nhấn (Tap Zones)
 
-| Zone | Tọa độ (x, y, w, h) | Canonical URI Action | Đích đến & Hành vi trải nghiệm |
-| :--- | :--- | :--- | :--- |
-| **1. Lịch tập** | `0, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/workout/sessions` | Mở trang Lịch tập (`WorkoutSchedulePage`), hiển thị lịch dạng Calendar và danh sách buổi tập sắp tới. |
-| **2. Đặt lịch** | `625, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/workout/sessions?book=1` | Mở trang Lịch tập kèm tham số `book=1`, tự động bung modal đặt lịch (`BookPtSessionModal`). |
-| **3. Check-in** | `1250, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/attendance` | Mở trang Điểm danh (`AttendancePage`), hiển thị mã QR hội viên để quét tại quầy lễ tân hoặc quét thiết bị phòng tập. |
-| **4. Hồ sơ** | `1875, 0, 625, 843` | `https://liff.line.me/<LIFF_ID>?redirect=/member/profile` | Mở trang Thông tin cá nhân (`ProfilePage`), xem chi tiết gói tập, thông tin PT phụ trách và cài đặt tài khoản. |
+| Zone | Nhãn (JA) | Tọa độ (x, y, w, h) | Canonical URI Action | Đích đến & Hành vi trải nghiệm |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Đăng nhập / Mở hệ thống** | `ログイン` | `0, 0, 2500, 843` | `https://liff.line.me/<LIFF_ID>` | Mở LIFF không kèm `redirect`, tự động đăng nhập LINE rồi vào trang chủ hội viên (`/member`). |
+| **2. Check-in** | `チェックイン` | `0, 843, 1250, 843` | `https://liff.line.me/<LIFF_ID>?redirect=%2Fmember%2Fcheck-in` | Mở trang Quét QR Check-in (`CheckInPage`) để vào phòng tập. |
+| **3. Lịch tập** | `スケジュール` | `1250, 843, 1250, 843` | `https://liff.line.me/<LIFF_ID>?redirect=%2Fmember%2Fworkout%2Fsessions` | Mở trang Lịch tập (`WorkoutSchedulePage`), xem Calendar buổi tập và mở modal đặt lịch PT khi cần. |
 
 > [!NOTE]
 > - **Canonical URI:** Khuyến nghị dùng định dạng chuẩn `https://liff.line.me/<LIFF_ID>?redirect=...` để đảm bảo tương thích tốt trên cả ứng dụng LINE di động lẫn trình duyệt web ngoài.
-> - Trong môi trường LINE Mock / Test nội bộ, hệ thống hỗ trợ tương đương URL `liff://mock-liff/...` hoặc `http://localhost:5173/liff?redirect=...`.
+> - Trong môi trường LINE Mock / Test nội bộ, hệ thống hỗ trợ tương đương URL `http://localhost:5173/liff?redirect=...`.
+> - Ô đặt lịch PT trực tiếp (`?book=1`) đã được gỡ khỏi Rich Menu để giữ bố cục 3 vùng gọn nhẹ; hội viên vẫn thực hiện luồng đặt lịch PT bên dưới từ trang Lịch tập (`スケジュール`).
 
 ---
 

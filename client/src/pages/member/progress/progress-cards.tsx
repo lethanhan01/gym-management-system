@@ -81,7 +81,7 @@ export function ProgressChartCard({
         </HStack>
       </Flex>
       {chartData.length < 2 ? (
-        <Text size="sm" tone="muted" className="py-8 text-center">
+        <Text as="p" size="sm" tone="muted" className="py-8 text-center">
           {t('progress.chartNeedMoreData')}
         </Text>
       ) : (
@@ -116,33 +116,34 @@ export function ProgressHistoryCard({
             className="py-3"
           >
             <Box className="flex-1 min-w-0">
-              <Text size="xs" weight="medium" tone="muted">
+              <Text as="p" size="xs" weight="medium" tone="muted">
                 {fmtDate(entry.recordedAt)}
               </Text>
               {entry.goal && (
-                <Text size="sm" className="mt-0.5">
+                <Text as="p" size="sm" className="mt-0.5">
                   {entry.goal}
                 </Text>
               )}
               {entry.notes && (
-                <Text size="xs" tone="muted" className="mt-0.5">
+                <Text as="p" size="xs" tone="muted" className="mt-0.5">
                   {entry.notes}
                 </Text>
               )}
             </Box>
             <Box className="ml-4 text-right shrink-0">
               {entry.weight != null && (
-                <Text size="sm" weight="semibold">
+                <Text as="p" size="sm" weight="semibold">
                   {entry.weight} kg
                 </Text>
               )}
               {entry.height != null && (
-                <Text size="xs" tone="muted" className="mt-0.5">
+                <Text as="p" size="xs" tone="muted" className="mt-0.5">
                   {entry.height} cm
                 </Text>
               )}
               {entry.bmi != null && (
                 <Text
+                  as="p"
                   size="xs"
                   weight="medium"
                   className={cn('mt-0.5', BMI_TONE_CLASS[bmiTone(entry.bmi)])}

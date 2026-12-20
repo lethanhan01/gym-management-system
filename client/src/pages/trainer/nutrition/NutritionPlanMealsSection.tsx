@@ -1,27 +1,20 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import type {
-  MacroBucketSummary,
-  NutritionPlan,
-  NutritionPlanMeal,
-} from '@/types/nutrition'
-import { Box, Flex } from '@/components/ui/layout'
-import { TabsBar } from '@/components/ui/navigation'
-import { NutritionDayCard } from './NutritionDayCard'
-import { WEEKDAY_OPTIONS } from './nutrition-labels'
+import { Copy, Plus } from 'lucide-react'
+import type { NutritionPlan, NutritionPlanMeal } from '@/types/nutrition'
+import { Button } from '@/components/ui/actions'
+import { Box, Flex, Grid } from '@/components/ui/layout'
+import {
+  NutritionWeekStrip,
+  type NutritionDaySummary,
+} from '@/components/nutrition/NutritionWeekStrip'
+import { getMealTypeSortWeight, WEEKDAY_OPTIONS } from './nutrition-labels'
+import { NutritionMealCard } from './NutritionMealCard'
 
-const EMPTY_TOTALS: MacroBucketSummary = {
-  calories: 0,
-  proteinG: 0,
-  carbsG: 0,
-  fatG: 0,
-  mealCount: 0,
-}
-
-interface NutritionPlanMealsSectionProps {
+export interface NutritionPlanMealsSectionProps {
   readonly plan: NutritionPlan
-  readonly dayFilter: string
-  readonly onChangeDayFilter: (value: string) => void
+  readonly selectedDay: number
+  readonly onSelectDay: (day: number) => void
   readonly isReadOnly: boolean
   readonly isDeletingMeal: boolean
   readonly onAddMeal: (targetDay: number | null) => void
@@ -32,8 +25,8 @@ interface NutritionPlanMealsSectionProps {
 
 export function NutritionPlanMealsSection({
   plan,
-  dayFilter,
-  onChangeDayFilter,
+  selectedDay,
+  onSelectDay,
   isReadOnly,
   isDeletingMeal,
   onAddMeal,
@@ -42,74 +35,149 @@ export function NutritionPlanMealsSection({
   onOpenCopyDay,
 }: NutritionPlanMealsSectionProps) {
   const { t } = useTranslation('trainer')
+  const isWeekly = plan.scheduleMode === 'weekly'
 
-  const visibleWeekdays = useMemo(() => {
-    if (dayFilter === 'all') return WEEKDAY_OPTIONS
-    const dayNum = Number(dayFilter)
-    return WEEKDAY_OPTIONS.filter((opt) => opt.value === dayNum)
-  }, [dayFilter])
+  const daySummaries = useMemo(() => {
+    const map: Record<number, NutritionDaySummary> = {}
+    for (const day of WEEKDAY_OPTIONS) {
+      const fromSummary = plan.mealsSummary.byDay[String(day.value)]
+      if (fromSummary) {
+        map[day.value] = {
+          mealCount: fromSummary.mealCount,
+          calories: fromSummary.calories,
+        }
+        continue
+      }
+      const dayMeals = plan.meals.filter((meal) => meal.dayOfWeek === day.value)
+      map[day.value] = {
+        mealCount: dayMeals.length,
+        calories: dayMeals.reduce((sum, meal) => sum + (meal.calories ?? 0), 0),
+      }
+    }
+    return map as Readonly<Record<number, NutritionDaySummary>>
+  }, [plan.meals, plan.mealsSummary.byDay])
+
+  const visibleMeals = useMemo(() => {
+    const filtered = isWeekly
+      ? plan.meals.filter((meal) => meal.dayOfWeek === selectedDay)
+      : plan.meals.filter((meal) => meal.dayOfWeek == null)
+    return [...filtered].sort(
+      (a, b) =>
+        getMealTypeSortWeight(a.mealType) - getMealTypeSortWeight(b.mealType) ||
+        a.orderIndex - b.orderIndex
+    )
+  }, [isWeekly, plan.meals, selectedDay])
+
+  const dayTotals = visibleMeals.reduce(
+    (acc, meal) => ({
+      calories: acc.calories + (meal.calories ?? 0),
+      proteinG: acc.proteinG + (meal.proteinG ?? 0),
+      carbsG: acc.carbsG + (meal.carbsG ?? 0),
+      fatG: acc.fatG + (meal.fatG ?? 0),
+    }),
+    { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }
+  )
+
+  const calorieSummary =
+    plan.targetCalories != null
+      ? `${dayTotals.calories} / ${plan.targetCalories} kcal`
+      : `${dayTotals.calories} kcal`
+
+  const targetDayForAdd = isWeekly ? selectedDay : null
 
   return (
-    <Box className="space-y-4">
+    <section className="space-y-3.5 rounded-2xl border border-line-subtle bg-surface-card p-4">
       <Flex align="center" justify="between" wrap="wrap" gap={3}>
-        <h2 className="text-lg font-bold text-fg-primary">
+        <h2 className="text-base font-bold text-fg-primary">
           {t('nutrition.builder.mealsTitle', 'Thực đơn bữa ăn')}
         </h2>
-        {plan.scheduleMode === 'weekly' ? (
-          <TabsBar
-            variant="pills"
-            value={dayFilter}
-            onChange={onChangeDayFilter}
-            aria-label={t('nutrition.builder.weekdayTabs', 'Chọn ngày trong tuần')}
-            items={[
-              { value: 'all', label: t('nutrition.builder.allDays', 'Tất cả 7 ngày') },
-              ...WEEKDAY_OPTIONS.map((d) => ({
-                value: String(d.value),
-                label: t(d.shortKey, d.shortFallback),
-              })),
-            ]}
-          />
+        {!isReadOnly ? (
+          <Flex align="center" wrap="wrap" gap={2}>
+            {isWeekly && visibleMeals.length > 0 ? (
+              <Button
+                type="button"
+                variant="outline-white"
+                size="sm"
+                onClick={() => onOpenCopyDay(selectedDay)}
+              >
+                <Copy size={14} aria-hidden="true" />
+                {t('nutrition.actions.copyDay', 'Sao chép sang ngày khác')}
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={() => onAddMeal(targetDayForAdd)}
+            >
+              <Plus size={15} aria-hidden="true" />
+              {t('nutrition.actions.addMeal', 'Thêm bữa ăn')}
+            </Button>
+          </Flex>
         ) : null}
       </Flex>
 
-      {plan.scheduleMode === 'weekly' ? (
-        <Box className="space-y-5">
-          {visibleWeekdays.map((day) => (
-            <NutritionDayCard
-              key={day.value}
-              planId={plan.planId}
-              dayOfWeek={day.value}
-              eyebrow={t('nutrition.builder.dayEyebrow', 'Ngày {{n}} / 7', { n: day.value })}
-              title={t(day.fullKey, day.fullFallback)}
-              meals={plan.meals.filter((meal) => meal.dayOfWeek === day.value)}
-              totals={plan.mealsSummary.byDay[String(day.value)] ?? EMPTY_TOTALS}
-              targetCalories={plan.targetCalories}
-              isReadOnly={isReadOnly}
-              canCopyDay
-              isDeletingMeal={isDeletingMeal}
-              onAddMeal={onAddMeal}
-              onEditMeal={onEditMeal}
-              onDeleteMeal={onDeleteMeal}
-              onOpenCopyDay={onOpenCopyDay}
-            />
-          ))}
+      {isWeekly ? (
+        <NutritionWeekStrip
+          namespace="trainer"
+          showCurrentWeekDates={false}
+          selectedDay={selectedDay}
+          onSelectDay={onSelectDay}
+          daySummaries={daySummaries}
+          ariaLabel={t('nutrition.builder.weekdayTabs', 'Chọn ngày trong tuần')}
+        />
+      ) : null}
+
+      {visibleMeals.length > 0 ? (
+        <Flex
+          align="center"
+          justify="between"
+          wrap="wrap"
+          gap={2}
+          className="rounded-xl border border-line-subtle bg-surface-sunken px-3.5 py-2 text-xs"
+        >
+          <strong className="font-semibold tabular-nums text-fg-primary">
+            {t('nutrition.builder.daySummaryMeals', '{{count}} bữa', { count: visibleMeals.length })}{' '}
+            · {calorieSummary}
+          </strong>
+          <p className="font-medium tabular-nums text-fg-secondary">
+            P {dayTotals.proteinG}g · C {dayTotals.carbsG}g · F {dayTotals.fatG}g
+          </p>
+        </Flex>
+      ) : null}
+
+      {visibleMeals.length === 0 ? (
+        <Box className="space-y-2 rounded-xl border border-dashed border-line-subtle bg-surface-sunken p-6 text-center">
+          <p className="text-sm text-fg-secondary">
+            {t('nutrition.builder.noMealsForDay', 'Chưa có bữa ăn nào cho ngày này.')}
+          </p>
+          {!isReadOnly ? (
+            <Button
+              type="button"
+              variant="text-accent"
+              size="sm"
+              onClick={() => onAddMeal(targetDayForAdd)}
+            >
+              <Plus size={14} aria-hidden="true" />
+              {t('nutrition.actions.addFirstMeal', 'Thêm bữa ăn đầu tiên')}
+            </Button>
+          ) : null}
         </Box>
       ) : (
-        <NutritionDayCard
-          planId={plan.planId}
-          dayOfWeek={null}
-          title={t('nutrition.builder.dailyMenuTitle', 'Thực đơn áp dụng hằng ngày')}
-          meals={plan.meals.filter((meal) => meal.dayOfWeek == null)}
-          totals={plan.mealsSummary.byDay.daily ?? EMPTY_TOTALS}
-          targetCalories={plan.targetCalories}
-          isReadOnly={isReadOnly}
-          canCopyDay={false}
-          isDeletingMeal={isDeletingMeal}
-          onAddMeal={onAddMeal}
-          onEditMeal={onEditMeal}
-          onDeleteMeal={onDeleteMeal}
-        />
+        <Grid as="ul" cols={1} mdCols={2} xlCols={3} gap={3}>
+          {visibleMeals.map((meal) => (
+            <NutritionMealCard
+              key={meal.mealId}
+              planId={plan.planId}
+              meal={meal}
+              isReadOnly={isReadOnly}
+              isDeletingMeal={isDeletingMeal}
+              onEditMeal={onEditMeal}
+              onDeleteMeal={onDeleteMeal}
+            />
+          ))}
+        </Grid>
       )}
-    </Box>
+    </section>
   )
 }

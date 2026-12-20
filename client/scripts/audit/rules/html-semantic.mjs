@@ -1,8 +1,200 @@
 /**
- * @fileoverview Domain: html-semantic (SEM-HTML-001..003)
+ * @fileoverview Domain: html-semantic (SEM-HTML-001..009)
  */
 
+import { createRequire } from 'node:module'
 import { isTestFile, getTagBlock } from '../lib/files.mjs'
+import { parseExemptions } from '../lib/exemptions.mjs'
+
+const require = createRequire(import.meta.url)
+const ts = require('typescript')
+
+const FLEX_GRID_PRIMITIVES = new Set([
+  'Flex',
+  'HStack',
+  'VStack',
+  'Grid',
+  'Stack',
+  'Center',
+  'Wrap',
+  'FilterBar',
+  'SearchToolbar',
+  'SegmentedControl',
+  'Breadcrumb',
+  'TabsList',
+  'CardHeader',
+  'CardFooter',
+  'Button',
+  'ButtonLink',
+  'ButtonAnchor',
+  'SubmitButton',
+])
+
+const INLINE_ELEMENTS = new Set([
+  'Text',
+  'Badge',
+  'StatusBadge',
+  'Chip',
+  'span',
+  'strong',
+  'em',
+  'small',
+  'code',
+  'time',
+])
+
+const BLOCK_AS_VALUES = new Set(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'blockquote', 'dt', 'dd'])
+const DISPLAY_FLEX_GRID_TOKENS = new Set(['flex', 'inline-flex', 'grid', 'inline-grid'])
+const DISPLAY_BLOCK_TOKENS = new Set([
+  'block',
+  'inline-block',
+  'flex',
+  'inline-flex',
+  'grid',
+  'inline-grid',
+  'table',
+  'list-item',
+  'absolute',
+  'fixed',
+])
+const BLOCK_ONLY_TEXT_UTIL_RE = /^(?:(?:sm|md|lg|xl|2xl):)?(?:mt-|mb-|my-|py-|truncate$|text-center$|text-right$|w-full$)/
+const HORIZONTAL_MARGIN_RE = /^(?:(?:sm|md|lg|xl|2xl):)?(?:ml-|mr-|mx-|ms-|me-)/
+const RESPONSIVE_HIDDEN_RE = /^(?:sm|md|lg|xl|2xl):hidden$/
+
+function getJsxOpening(node) {
+  if (ts.isJsxElement(node)) return node.openingElement
+  if (ts.isJsxSelfClosingElement(node)) return node
+  return null
+}
+
+function getJsxAttr(opening, attrName) {
+  if (!opening?.attributes?.properties) return null
+  for (const prop of opening.attributes.properties) {
+    if (ts.isJsxAttribute(prop) && prop.name.getText() === attrName) {
+      return prop
+    }
+  }
+  return null
+}
+
+function getAttrRawText(attr) {
+  if (!attr?.initializer) return ''
+  if (ts.isStringLiteral(attr.initializer)) return attr.initializer.text
+  if (ts.isJsxExpression(attr.initializer) && attr.initializer.expression) {
+    return attr.initializer.expression.getText()
+  }
+  return ''
+}
+
+function extractClassTokens(opening) {
+  const clsText = getAttrRawText(getJsxAttr(opening, 'className'))
+  if (!clsText) return []
+  return clsText
+    .split(/[\s'"`,(){}?&+]+/)
+    .filter((t) => Boolean(t) && t !== ':')
+}
+
+function hasExactToken(tokens, tokenSet) {
+  return tokens.some((t) => tokenSet.has(t))
+}
+
+function getEnclosingJsxElement(node) {
+  let curr = node
+  while (
+    curr &&
+    (ts.isJsxFragment(curr) ||
+      ts.isJsxExpression(curr) ||
+      ts.isBinaryExpression(curr) ||
+      ts.isConditionalExpression(curr) ||
+      ts.isParenthesizedExpression(curr) ||
+      ts.isArrowFunction(curr) ||
+      ts.isCallExpression(curr) ||
+      ts.isReturnStatement(curr) ||
+      ts.isBlock(curr))
+  ) {
+    // Dừng lại nếu gặp hàm top-level không nằm trong JSX expression
+    if (
+      (ts.isArrowFunction(curr) || ts.isBlock(curr)) &&
+      curr.parent &&
+      !ts.isCallExpression(curr.parent) &&
+      !ts.isArrowFunction(curr.parent)
+    ) {
+      return null
+    }
+    curr = curr.parent
+  }
+  return curr && ts.isJsxElement(curr) ? curr : null
+}
+
+function isFlexOrGridContainer(node) {
+  const jsxParent = getEnclosingJsxElement(node)
+  if (!jsxParent) return false
+  const opening = jsxParent.openingElement
+  const tagName = opening.tagName.getText()
+  if (FLEX_GRID_PRIMITIVES.has(tagName)) return true
+  const tokens = extractClassTokens(opening)
+  return hasExactToken(tokens, DISPLAY_FLEX_GRID_TOKENS)
+}
+
+function isInlineElementNode(node) {
+  const opening = getJsxOpening(node)
+  if (!opening) return false
+  const tagName = opening.tagName.getText()
+  if (!INLINE_ELEMENTS.has(tagName)) return false
+
+  const tokens = extractClassTokens(opening)
+  if (hasExactToken(tokens, DISPLAY_BLOCK_TOKENS)) return false
+
+  if (tagName === 'Text') {
+    const asValue = getAttrRawText(getJsxAttr(opening, 'as')).replace(/^['"]|['"]$/g, '')
+    if (BLOCK_AS_VALUES.has(asValue)) return false
+    if (getJsxAttr(opening, 'clamp')) return false
+    if (tokens.some((t) => t.startsWith('line-clamp-'))) return false
+  }
+  return true
+}
+
+function findBlockOnlyUtilsOnInlineText(node) {
+  const opening = getJsxOpening(node)
+  if (!opening || opening.tagName.getText() !== 'Text') return []
+  if (!isInlineElementNode(node)) return []
+  const tokens = extractClassTokens(opening)
+  return tokens.filter((t) => BLOCK_ONLY_TEXT_UTIL_RE.test(t))
+}
+
+function isMutuallyExclusiveResponsivePair(nodeA, nodeB) {
+  const tokensA = extractClassTokens(getJsxOpening(nodeA))
+  const tokensB = extractClassTokens(getJsxOpening(nodeB))
+  const aHidden = tokensA.includes('hidden')
+  const bHidden = tokensB.includes('hidden')
+  const aRespHidden = tokensA.some((t) => RESPONSIVE_HIDDEN_RE.test(t))
+  const bRespHidden = tokensB.some((t) => RESPONSIVE_HIDDEN_RE.test(t))
+  return (aHidden && bRespHidden) || (bHidden && aRespHidden)
+}
+
+function hasHorizontalMargin(node) {
+  const tokens = extractClassTokens(getJsxOpening(node))
+  return tokens.some((t) => HORIZONTAL_MARGIN_RE.test(t))
+}
+
+function hasSeparatorBetween(children, idxA, idxB) {
+  for (let i = idxA + 1; i < idxB; i++) {
+    const mid = children[i]
+    if (ts.isJsxText(mid)) {
+      const raw = mid.getText()
+      if (raw.trim().length > 0) return true
+      if (!raw.includes('\n') && raw.length > 0) return true
+    } else if (ts.isJsxExpression(mid) && mid.expression) {
+      if (ts.isStringLiteral(mid.expression) || ts.isNoSubstitutionTemplateLiteral(mid.expression)) {
+        if (mid.expression.text.length > 0) return true
+      } else {
+        // Biểu thức động nằm giữa 2 phần tử (không phải comment rỗng)
+        return true
+      }
+    }
+  }
+  return false
+}
 
 export const rules = {
   NO_RAW_INTERACTIVE_ELEMENTS: {
@@ -226,6 +418,118 @@ export const rules = {
       return null
     },
     message: 'Thẻ <div> tự style dạng card thủ công (Box-in-Box) thay vì dùng primitive <Card as="...">',
+  },
+
+  NO_INLINE_TEXT_COLLAPSE: {
+    id: 'NO_INLINE_TEXT_COLLAPSE',
+    domain: 'html-semantic',
+    canonicalId: 'SEM-HTML-009',
+    docRef: 'SEM-HTML-009',
+    severity: 'ERROR',
+    description:
+      'Cấm đặt 2 phần tử inline (<Text>, <Badge>, ...) dính liền nhau trong block container hoặc gắn utility block (mt-*, mb-*, py-*, truncate, text-center) lên <Text> inline.',
+    filter: (rel) =>
+      rel.endsWith('.tsx') &&
+      !rel.startsWith('src/components/ui/') &&
+      !rel.startsWith('src/components/shared/') &&
+      !isTestFile(rel),
+    checkFile: (maskedContent, relPath, rawLines, isExempt) => {
+      if (isExempt('NO_INLINE_TEXT_COLLAPSE')) return []
+      const exemptions = parseExemptions(rawLines)
+      if (exemptions.isAllExempt || exemptions.fileLevelRules?.has('NO_INLINE_TEXT_COLLAPSE')) {
+        return []
+      }
+
+      const isLineExempt = (lineNum) => {
+        const set = exemptions.get(lineNum)
+        return Boolean(set && (set.has('ALL') || set.has('NO_INLINE_TEXT_COLLAPSE')))
+      }
+
+      const sourceFile = ts.createSourceFile(
+        relPath,
+        maskedContent,
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      )
+      const violations = []
+
+      const getLineNum = (node) =>
+        sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1
+
+      const visit = (node) => {
+        if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+          const enclosingJsx = getEnclosingJsxElement(node.parent)
+          if (enclosingJsx && !isFlexOrGridContainer(enclosingJsx)) {
+            const lineNum = getLineNum(node)
+            const blockUtils = findBlockOnlyUtilsOnInlineText(node)
+            if (blockUtils.length > 0 && !isLineExempt(lineNum)) {
+              violations.push({
+                line: lineNum,
+                text: `<Text> inline dùng utility block (${blockUtils.join(', ')}) bị vô hiệu; thêm as="p" -> "${(rawLines[lineNum - 1] || '').trim().slice(0, 55)}"`,
+              })
+            }
+          }
+        }
+
+        if (ts.isJsxElement(node) || ts.isJsxFragment(node)) {
+          if (!isFlexOrGridContainer(node)) {
+            const children = node.children
+            let prevInlineIdx = -1
+
+            for (let i = 0; i < children.length; i++) {
+              const child = children[i]
+
+              if (ts.isJsxText(child)) {
+                const raw = child.getText()
+                if (raw.trim().length > 0 || (!raw.includes('\n') && raw.length > 0)) {
+                  prevInlineIdx = -1
+                }
+                continue
+              }
+
+              if (ts.isJsxExpression(child)) {
+                if (child.expression) {
+                  prevInlineIdx = -1
+                }
+                continue
+              }
+
+              if (ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child)) {
+                const lineNum = getLineNum(child)
+
+                if (isInlineElementNode(child)) {
+                  if (prevInlineIdx !== -1) {
+                    const prevNode = children[prevInlineIdx]
+                    const separated =
+                      hasSeparatorBetween(children, prevInlineIdx, i) ||
+                      hasHorizontalMargin(prevNode) ||
+                      hasHorizontalMargin(child) ||
+                      isMutuallyExclusiveResponsivePair(prevNode, child)
+
+                    if (!separated && !isLineExempt(lineNum)) {
+                      violations.push({
+                        line: lineNum,
+                        text: `Hai phần tử inline đứng liền nhau trong block container dễ dính chữ; thêm as="p" hoặc {' '} -> "${(rawLines[lineNum - 1] || '').trim().slice(0, 55)}"`,
+                      })
+                    }
+                  }
+                  prevInlineIdx = i
+                } else {
+                  prevInlineIdx = -1
+                }
+              }
+            }
+          }
+        }
+
+        ts.forEachChild(node, visit)
+      }
+
+      visit(sourceFile)
+      return violations
+    },
+    message: 'Phần tử <Text> inline dính chữ hoặc dùng utility block không có hiệu lực trong block container',
   },
 }
 

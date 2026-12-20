@@ -84,7 +84,7 @@ export function SavedPlanCard({
             </Heading>
           </VStack>
           {plan.description ? (
-            <Text size="xs" tone="muted" className="mt-1">
+            <Text as="p" size="xs" tone="muted" className="mt-1">
               {plan.description}
             </Text>
           ) : null}

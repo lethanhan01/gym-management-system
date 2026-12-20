@@ -121,7 +121,7 @@ export function MemberPromotionsCard({ id, compact = false }: MemberPromotionsCa
                         {available ? t('promotions.availableBadge') : t('promotions.usedBadge')}
                       </Badge>
                     </Flex>
-                    <Text size="xs" tone="muted" className="mt-1 truncate">
+                    <Text as="p" size="xs" tone="muted" className="mt-1 truncate">
                       {promo.name} (-100%)
                     </Text>
                   </Box>
@@ -160,11 +160,11 @@ export function MemberPromotionsCard({ id, compact = false }: MemberPromotionsCa
               className="rounded-xl border border-line-accent-subtle bg-action-primary/5 px-3.5 py-2"
             >
               <Box>
-                <Text size="xs" weight="semibold" className="text-fg-primary">
+                <Text as="p" size="xs" weight="semibold" className="text-fg-primary">
                   {campaign.name}
                 </Text>
                 {campaign.endsAt ? (
-                  <Text size="xs" tone="muted">
+                  <Text as="p" size="xs" tone="muted">
                     → {formatDate(campaign.endsAt)}
                   </Text>
                 ) : null}

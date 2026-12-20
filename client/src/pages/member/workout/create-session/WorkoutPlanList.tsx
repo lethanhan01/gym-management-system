@@ -55,7 +55,7 @@ function WorkoutPlanCard({
               </CardTitle>
             </VStack>
             {plan?.description ? (
-              <Text size="xs" tone="muted" className="mt-1">
+              <Text as="p" size="xs" tone="muted" className="mt-1">
                 {plan.description}
               </Text>
             ) : null}
@@ -105,10 +105,10 @@ function WorkoutPlanCard({
                 className="px-5 py-3 border-b border-line-subtle/40 last:border-b-0"
               >
                 <Box className="min-w-0 flex-1">
-                  <Text size="sm" weight="medium" tone="default" className="break-words">
+                  <Text as="p" size="sm" weight="medium" tone="default" className="break-words">
                     {day.name}
                   </Text>
-                  <Text size="xs" tone="muted">
+                  <Text as="p" size="xs" tone="muted">
                     {day.exercises?.length ?? 0} {t('workout.createSession.unitExercises')}
                   </Text>
                 </Box>

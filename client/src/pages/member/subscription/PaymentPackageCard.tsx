@@ -45,7 +45,7 @@ export function PaymentPackageCard({
       <Heading as="h3" size="md" className="text-fg-primary mb-2">
         {pkg.name}
       </Heading>
-      <Text className="font-heading font-bold text-3xl text-action-primary mb-1">
+      <Text as="p" className="font-heading font-bold text-3xl text-action-primary mb-1">
         {formatVnd(pkg.price)}
         <Text as="span" size="sm" tone="muted" className="font-body font-normal">
           {' '}

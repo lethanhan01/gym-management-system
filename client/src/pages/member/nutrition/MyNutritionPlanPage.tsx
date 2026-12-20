@@ -2,14 +2,9 @@ import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
-  Beef,
   CreditCard,
-  Droplets,
-  Flame,
-  GlassWater,
   MessageSquare,
   UserCheck,
-  Wheat,
 } from 'lucide-react'
 import { getApiError } from '@/lib/api-error'
 import { queryKeys } from '@/lib/query-keys'
@@ -18,17 +13,18 @@ import { memberService } from '@/services/member.service'
 import chatService from '@/services/chat.service'
 import { useMemberNutritionAssignments } from '@/hooks/queries/useNutritionQueries'
 import { ButtonLink } from '@/components/ui/actions'
-import { Badge, StatCard } from '@/components/ui/data-display'
+import { Badge } from '@/components/ui/data-display'
 import {
   Box,
   Flex,
-  Grid,
   Page,
   PageEmptyState,
   PageErrorState,
   PageHeader,
   PageSkeleton,
 } from '@/components/ui/layout'
+import { NutritionMacroStatGrid } from '@/components/nutrition/NutritionMacroStatGrid'
+import type { NutritionDaySummary } from '@/components/nutrition/NutritionWeekStrip'
 import {
   getMealTypeSortWeight,
   getTodayIsoWeekdayVN,
@@ -39,7 +35,8 @@ import { MyNutritionMealsSection } from './MyNutritionMealsSection'
 
 export default function MyNutritionPlanPage() {
   const { t } = useTranslation('member')
-  const [selectedDay, setSelectedDay] = useState<number>(() => getTodayIsoWeekdayVN())
+  const todayDayOfWeek = useMemo(() => getTodayIsoWeekdayVN(), [])
+  const [selectedDay, setSelectedDay] = useState<number>(todayDayOfWeek)
 
   const profileQuery = useQuery({
     queryKey: queryKeys.members.profile(),
@@ -59,6 +56,20 @@ export default function MyNutritionPlanPage() {
     [assignmentsQuery.data]
   )
   const plan = activeAssignment?.plan ?? null
+
+  const daySummaries = useMemo(() => {
+    const map: Record<number, { mealCount: number; calories: number }> = {}
+    if (!plan) return map
+    for (const meal of plan.meals) {
+      if (meal.dayOfWeek == null) continue
+      const current = map[meal.dayOfWeek] ?? { mealCount: 0, calories: 0 }
+      map[meal.dayOfWeek] = {
+        mealCount: current.mealCount + 1,
+        calories: current.calories + (meal.calories ?? 0),
+      }
+    }
+    return map as Readonly<Record<number, NutritionDaySummary>>
+  }, [plan])
 
   const visibleMeals = useMemo(() => {
     if (!plan) return []
@@ -159,8 +170,8 @@ export default function MyNutritionPlanPage() {
           }
         />
       ) : (
-        <Box className="space-y-6">
-          <section className="rounded-2xl border border-line-subtle bg-surface-card p-5 space-y-3">
+        <Box className="space-y-4">
+          <section className="rounded-2xl border border-line-subtle bg-surface-card p-4 space-y-2.5">
             <Flex align="start" justify="between" wrap="wrap" gap={3}>
               <Box className="space-y-1.5">
                 <Flex align="center" gap={2} wrap="wrap">
@@ -190,39 +201,23 @@ export default function MyNutritionPlanPage() {
             ) : null}
           </section>
 
-          <Grid cols={2} smCols={3} lgCols={5} gap={3}>
-            <StatCard
-              icon={<Flame size={18} aria-hidden="true" />}
-              label="Calories"
-              value={plan.targetCalories != null ? `${plan.targetCalories} kcal` : '—'}
-            />
-            <StatCard
-              icon={<Beef size={18} aria-hidden="true" />}
-              label="Protein"
-              value={plan.targetProteinG != null ? `${plan.targetProteinG} g` : '—'}
-            />
-            <StatCard
-              icon={<Wheat size={18} aria-hidden="true" />}
-              label="Carbs"
-              value={plan.targetCarbsG != null ? `${plan.targetCarbsG} g` : '—'}
-            />
-            <StatCard
-              icon={<Droplets size={18} aria-hidden="true" />}
-              label="Fat"
-              value={plan.targetFatG != null ? `${plan.targetFatG} g` : '—'}
-            />
-            <StatCard
-              icon={<GlassWater size={18} aria-hidden="true" />}
-              label={t('nutrition.water', 'Nước uống')}
-              value={plan.targetWaterMl != null ? `${plan.targetWaterMl} ml` : '—'}
-            />
-          </Grid>
+          <NutritionMacroStatGrid
+            targetCalories={plan.targetCalories}
+            targetProteinG={plan.targetProteinG}
+            targetCarbsG={plan.targetCarbsG}
+            targetFatG={plan.targetFatG}
+            targetWaterMl={plan.targetWaterMl}
+            waterLabel={t('nutrition.water', 'Nước uống')}
+          />
 
           <MyNutritionMealsSection
             scheduleMode={plan.scheduleMode}
             selectedDay={selectedDay}
+            todayDayOfWeek={todayDayOfWeek}
             onSelectDay={setSelectedDay}
+            daySummaries={daySummaries}
             meals={visibleMeals}
+            targetCalories={plan.targetCalories}
           />
         </Box>
       )}

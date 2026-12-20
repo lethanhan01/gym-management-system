@@ -731,6 +731,9 @@
       "weekdayTabs": "曜日を選択",
       "allDays": "全7日間",
       "dayEyebrow": "{{n}}日目 / 7",
+      "dayShort": "{{n}}日目",
+      "daySummaryMeals": "{{count}}食",
+      "noMealsShort": "食事なし",
       "dailyMenuTitle": "毎日の共通メニュー",
       "noMealsTitle": "食事がまだ登録されていません",
       "noMealsDesc": "プランを公開するには1食以上追加してください。",
@@ -771,6 +774,7 @@
       "confirm": "栄養プラン「{{name}}」を削除しますか？この操作は取り消せません。"
     },
     "fields": {
+      "water": "水分補給",
       "name": "プラン名",
       "namePlaceholder": "例：減量1800kcalメニュー",
       "goalType": "目標",
@@ -808,6 +812,7 @@
       "cancel": "キャンセル",
       "save": "食事を保存",
       "saveMeta": "基本情報を保存",
+      "editMeta": "基本情報を編集",
       "editBuilder": "編集",
       "viewBuilder": "メニューを見る",
       "duplicate": "複製",

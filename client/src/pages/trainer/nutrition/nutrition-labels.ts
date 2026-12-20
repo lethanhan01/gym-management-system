@@ -13,6 +13,15 @@ export const NUTRITION_GOAL_TONES: Record<NutritionGoalType, Tone> = {
   custom: 'neutral',
 }
 
+export const NUTRITION_MEAL_TYPE_TONES: Record<NutritionMealType, Tone> = {
+  breakfast: 'warning',
+  lunch: 'info',
+  dinner: 'accent',
+  snack: 'neutral',
+  pre_workout: 'info',
+  post_workout: 'success',
+}
+
 export const NUTRITION_GOAL_OPTIONS: Array<{
   value: NutritionGoalType
   labelKey: string
