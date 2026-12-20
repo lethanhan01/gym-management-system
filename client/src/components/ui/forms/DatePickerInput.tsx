@@ -161,6 +161,7 @@ export function DatePickerInput({
           align="start"
           sideOffset={6}
           className="rogym-date-picker__popover rogym-date-picker__popover--compact"
+          onOpenAutoFocus={(e) => e.preventDefault()}
           onPointerDownOutside={(e) => {
             if (isDayPickerDropdownTarget(e.target as HTMLElement | null)) {
               e.preventDefault()

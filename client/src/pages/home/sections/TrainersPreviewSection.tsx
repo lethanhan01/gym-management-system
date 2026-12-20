@@ -22,8 +22,8 @@ export const CoachCard = memo(function CoachCard({ img, name, role, bio, width, 
   return (
     <article className="group relative cursor-pointer pb-20 sm:pb-24">
       <figure>
-        <Box className="rounded-[40px] aspect-4/5 border border-line-subtle overflow-hidden relative shadow-glass transition-all duration-300 group-hover:border-action-accent group-hover:shadow-card group-focus-within:border-action-accent group-focus-within:shadow-card">
-          <Box aria-hidden="true" className="absolute inset-0 rounded-[40px] bg-action-primary-soft mix-blend-saturation" />
+        <Box className="rounded-4xl aspect-4/5 border border-line-subtle overflow-hidden relative shadow-glass transition-all duration-300 group-hover:border-action-accent group-hover:shadow-card group-focus-within:border-action-accent group-focus-within:shadow-card">
+          <Box aria-hidden="true" className="absolute inset-0 rounded-4xl bg-action-primary-soft mix-blend-saturation" />
           <Image
             src={img}
             alt={name}
@@ -36,7 +36,7 @@ export const CoachCard = memo(function CoachCard({ img, name, role, bio, width, 
           />
           <Box
             aria-hidden="true"
-            className="absolute inset-0 rounded-[40px] bg-gradient-to-t from-action-primary-soft to-transparent opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+            className="absolute inset-0 rounded-4xl bg-gradient-to-t from-action-primary-soft to-transparent opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
           />
         </Box>
         <figcaption className="text-center mt-5">
@@ -65,7 +65,7 @@ export const CoachSection = memo(function CoachSection() {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,var(--color-action-primary-soft),transparent_70%)]"
       />
-      <Container padding="none" className="max-w-[1280px] px-10 relative">
+      <Container padding="none" className="max-w-7xl px-10 relative">
         <header className="text-center mb-20">
           <h2 className="uppercase mb-5 font-heading font-black text-fg-on-inverse text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[1.15] tracking-[0.035em]">{t('trainers.sectionTitle')}</h2>
           <p className="uppercase font-semibold tracking-[0.15em] opacity-50 font-body text-[15px] text-fg-on-inverse">

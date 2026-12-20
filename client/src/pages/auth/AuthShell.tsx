@@ -54,7 +54,7 @@ export function AuthShell({
       <Box
         className={cn(
           'relative z-10 w-full px-4 sm:px-0 pt-20 sm:pt-0 pb-8 sm:pb-0',
-          maxWidth > 400 ? 'max-w-[480px]' : 'max-w-[400px]'
+          maxWidth > 400 ? 'max-w-lg' : 'max-w-sm'
         )}
       >
         <Flex as="header" align="center" justify="center" className="gap-3.5 mb-8">

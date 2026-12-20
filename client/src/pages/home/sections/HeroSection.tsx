@@ -36,7 +36,7 @@ export const HeroSection = memo(function HeroSection() {
         <Box className="absolute inset-0 bg-gradient-to-t from-surface-base/70 to-transparent" />
       </Box>
       <Container padding="none" className="relative max-w-7xl px-10 w-full pt-24 pb-20">
-        <Box className="max-w-[640px]">
+        <Box className="max-w-2xl">
           <Flex align="center" gap={3} className="mb-6">
             <Box aria-hidden="true" className="h-px w-10 rounded-full bg-action-accent" />
             <Text className="text-action-accent font-body text-xs font-bold tracking-[0.28em] uppercase">

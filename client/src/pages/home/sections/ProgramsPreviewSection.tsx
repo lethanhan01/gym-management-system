@@ -21,7 +21,7 @@ type TrainingCardProps = {
 export const TrainingCard = memo(function TrainingCard({ img, tag, title, desc, width, height }: TrainingCardProps) {
   const { t } = useTranslation('home')
   return (
-    <article className="group relative rounded-[40px] overflow-hidden cursor-pointer h-125 border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
+    <article className="group relative rounded-4xl overflow-hidden cursor-pointer h-125 border border-line-subtle shadow-glass transition-all duration-300 hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card">
       <Image
         src={img}
         alt={title}
@@ -85,7 +85,7 @@ export const TrainingSection = memo(function TrainingSection() {
 
   return (
     <section className="w-full py-32 relative bg-surface-base border-y border-line-subtle">
-      <Container padding="none" className="max-w-[1280px] px-10">
+      <Container padding="none" className="max-w-7xl px-10">
         <Flex as="header" align="end" justify="between" wrap="wrap" gap={6} className="mb-16">
           <Box>
             <p className="text-xs font-bold uppercase tracking-[0.3em] mb-4 text-action-accent font-body">

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, CheckCircle2, Copy } from 'lucide-react'
@@ -10,24 +10,14 @@ import {
   useNutritionPlanDetail,
   useUpdateNutritionPlan,
 } from '@/hooks/queries/useNutritionQueries'
-import type { MacroBucketSummary, NutritionPlanMeal } from '@/types/nutrition'
+import type { NutritionPlanMeal } from '@/types/nutrition'
 import { Button, ButtonLink } from '@/components/ui/actions'
 import { StatusBadge } from '@/components/ui/data-display'
-import { Box, Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
-import { TabsBar } from '@/components/ui/navigation'
+import { Flex, Page, PageErrorState, PageHeader, PageSkeleton } from '@/components/ui/layout'
 import { CopyNutritionDayModal } from './CopyNutritionDayModal'
 import { MealFormModal } from './MealFormModal'
-import { NutritionDayCard } from './NutritionDayCard'
+import { NutritionPlanMealsSection } from './NutritionPlanMealsSection'
 import { NutritionPlanMetaCard } from './NutritionPlanMetaCard'
-import { WEEKDAY_OPTIONS } from './nutrition-labels'
-
-const EMPTY_TOTALS: MacroBucketSummary = {
-  calories: 0,
-  proteinG: 0,
-  carbsG: 0,
-  fatG: 0,
-  mealCount: 0,
-}
 
 export default function NutritionPlanBuilderPage() {
   const { id = '' } = useParams()
@@ -47,12 +37,6 @@ export default function NutritionPlanBuilderPage() {
 
   const plan = planQuery.data
   const isReadOnly = plan ? plan.status !== 'draft' : true
-
-  const visibleWeekdays = useMemo(() => {
-    if (dayFilter === 'all') return WEEKDAY_OPTIONS
-    const dayNum = Number(dayFilter)
-    return WEEKDAY_OPTIONS.filter((opt) => opt.value === dayNum)
-  }, [dayFilter])
 
   async function handleActivate() {
     try {
@@ -177,67 +161,17 @@ export default function NutritionPlanBuilderPage() {
 
       <NutritionPlanMetaCard plan={plan} isReadOnly={isReadOnly} />
 
-      <Box className="space-y-4">
-        <Flex align="center" justify="between" wrap="wrap" gap={3}>
-          <h2 className="text-lg font-bold text-fg-primary">
-            {t('nutrition.builder.mealsTitle', 'Thực đơn bữa ăn')}
-          </h2>
-          {plan.scheduleMode === 'weekly' ? (
-            <TabsBar
-              variant="pills"
-              value={dayFilter}
-              onChange={setDayFilter}
-              aria-label={t('nutrition.builder.weekdayTabs', 'Chọn ngày trong tuần')}
-              items={[
-                { value: 'all', label: t('nutrition.builder.allDays', 'Tất cả 7 ngày') },
-                ...WEEKDAY_OPTIONS.map((d) => ({
-                  value: String(d.value),
-                  label: t(d.shortKey, d.shortFallback),
-                })),
-              ]}
-            />
-          ) : null}
-        </Flex>
-
-        {plan.scheduleMode === 'weekly' ? (
-          <Box className="space-y-5">
-            {visibleWeekdays.map((day) => (
-              <NutritionDayCard
-                key={day.value}
-                planId={plan.planId}
-                dayOfWeek={day.value}
-                eyebrow={t('nutrition.builder.dayEyebrow', 'Ngày {{n}} / 7', { n: day.value })}
-                title={t(day.fullKey, day.fullFallback)}
-                meals={plan.meals.filter((meal) => meal.dayOfWeek === day.value)}
-                totals={plan.mealsSummary.byDay[String(day.value)] ?? EMPTY_TOTALS}
-                targetCalories={plan.targetCalories}
-                isReadOnly={isReadOnly}
-                canCopyDay
-                isDeletingMeal={deleteMealMutation.isPending}
-                onAddMeal={handleOpenAddMeal}
-                onEditMeal={handleOpenEditMeal}
-                onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
-                onOpenCopyDay={setCopySourceDay}
-              />
-            ))}
-          </Box>
-        ) : (
-          <NutritionDayCard
-            planId={plan.planId}
-            dayOfWeek={null}
-            title={t('nutrition.builder.dailyMenuTitle', 'Thực đơn áp dụng hằng ngày')}
-            meals={plan.meals.filter((meal) => meal.dayOfWeek == null)}
-            totals={plan.mealsSummary.byDay.daily ?? EMPTY_TOTALS}
-            targetCalories={plan.targetCalories}
-            isReadOnly={isReadOnly}
-            canCopyDay={false}
-            isDeletingMeal={deleteMealMutation.isPending}
-            onAddMeal={handleOpenAddMeal}
-            onEditMeal={handleOpenEditMeal}
-            onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
-          />
-        )}
-      </Box>
+      <NutritionPlanMealsSection
+        plan={plan}
+        dayFilter={dayFilter}
+        onChangeDayFilter={setDayFilter}
+        isReadOnly={isReadOnly}
+        isDeletingMeal={deleteMealMutation.isPending}
+        onAddMeal={handleOpenAddMeal}
+        onEditMeal={handleOpenEditMeal}
+        onDeleteMeal={(mealId) => void handleDeleteMeal(mealId)}
+        onOpenCopyDay={setCopySourceDay}
+      />
 
       <MealFormModal
         open={mealModalOpen}

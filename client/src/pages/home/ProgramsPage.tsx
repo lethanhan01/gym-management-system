@@ -25,7 +25,7 @@ export default function ProgramsPage() {
   return (
     <Box className="min-h-screen overflow-x-hidden bg-surface-base text-fg-primary font-body">
       <HomeNavbar />
-      <Container as="main" padding="none" className="max-w-[1280px] px-10 py-28">
+      <Container as="main" padding="none" className="max-w-7xl px-10 py-28">
         <header className="mb-10">
           <h1 className="uppercase font-heading font-black text-fg-primary text-3xl md:text-4xl tracking-wider">
             {t('programs.pageTitle')}
@@ -42,7 +42,7 @@ export default function ProgramsPage() {
               as="article"
               variant="compact"
               padding="lg"
-              className="rounded-[40px] border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
+              className="rounded-4xl border border-line-subtle bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-line-accent-hover shadow-sm hover:shadow-tone-sm flex flex-col justify-start"
             >
               <Box className="mb-3">
                 <Badge tone="accent" size="sm" className="font-bold tracking-widest uppercase">

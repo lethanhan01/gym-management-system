@@ -87,7 +87,7 @@ export function GroupFormModal({ group, onClose, onUpdated }: Readonly<GroupForm
             id="edit-group-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="min-h-[80px] resize-none"
+            className="min-h-20 resize-none"
             placeholder={t('rbac.groups.editModal.descPlaceholder')}
             required
           />

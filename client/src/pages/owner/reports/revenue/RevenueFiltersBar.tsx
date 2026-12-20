@@ -167,7 +167,7 @@ export function RevenueFiltersBar({
             <FormField
               htmlFor="revenue-custom-from"
               label={t('reports.revenue.filter.from')}
-              className="min-w-[140px]"
+              className="min-w-36"
             >
               <Input
                 id="revenue-custom-from"
@@ -180,7 +180,7 @@ export function RevenueFiltersBar({
             <FormField
               htmlFor="revenue-custom-to"
               label={t('reports.revenue.filter.to')}
-              className="min-w-[140px]"
+              className="min-w-36"
             >
               <Input
                 id="revenue-custom-to"

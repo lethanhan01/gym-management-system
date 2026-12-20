@@ -48,7 +48,7 @@ export function FilterBar({
     <div className={cn('flex flex-col gap-3 w-full', className)}>
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
         {onSearchChange !== undefined && (
-          <div className="min-w-[200px] flex-1">
+          <div className="min-w-50 flex-1">
             <SearchInput
               value={search ?? ''}
               onChange={onSearchChange}

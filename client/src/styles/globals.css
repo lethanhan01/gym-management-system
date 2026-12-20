@@ -187,7 +187,7 @@ body,
   .rogym-input {
     display: block;
     width: 100%;
-    min-height: 44px; /* WCAG 2.1 AA touch target */
+    min-height: calc(var(--spacing) * 11); /* WCAG 2.1 AA touch target */
     border: 1px solid var(--color-line-default);
     border-radius: 0.75rem;
     padding: 0.75rem 0.875rem;
@@ -207,7 +207,7 @@ body,
 
   .rogym-input:focus,
   .rogym-input:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     border-color: var(--color-line-accent-hover);
     background: var(--color-action-accent-soft);
     box-shadow:
@@ -566,7 +566,7 @@ body,
       z-index: 40;
       justify-content: space-around;
       align-items: center;
-      height: 64px;
+      height: calc(var(--spacing) * 16);
       background: var(--color-surface-card);
       border-top: 1px solid var(--color-line-accent-subtle);
       padding-bottom: env(safe-area-inset-bottom, 0);
@@ -576,15 +576,15 @@ body,
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: calc(var(--spacing) * 0.75);
       flex: 1 1 0px;
       min-width: 0;
       width: 0;
-      padding: 8px 2px;
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 0.5);
       color: var(--color-fg-muted);
       text-decoration: none;
       transition: color 150ms ease;
-      min-height: 44px;
+      min-height: calc(var(--spacing) * 11);
       justify-content: center;
       box-sizing: border-box;
     }
@@ -596,18 +596,18 @@ body,
 
     .rogym-bottom-nav--member .rogym-bottom-nav__item--center::before {
       content: '';
-      width: 22px;
-      height: 22px;
-      flex: 0 0 22px;
+      width: 1.375rem;
+      height: 1.375rem;
+      flex: 0 0 1.375rem;
     }
 
     .rogym-bottom-nav--member .rogym-bottom-nav__item--center svg {
       position: absolute;
-      top: -32px;
+      top: calc(var(--spacing) * -8);
       left: 50%;
-      width: 60px;
-      height: 60px;
-      padding: 16px;
+      width: calc(var(--spacing) * 15);
+      height: calc(var(--spacing) * 15);
+      padding: calc(var(--spacing) * 4);
       transform: translateX(-50%);
       border-radius: 50%;
       border: 1px solid var(--color-line-accent-hover);

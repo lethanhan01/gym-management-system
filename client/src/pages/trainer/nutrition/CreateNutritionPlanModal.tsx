@@ -99,10 +99,12 @@ export function CreateNutritionPlanModal({
       <Form onSubmit={handleSubmit} noValidate className="space-y-4">
         <FormField
           label={t('nutrition.fields.name', 'Tên giáo án')}
+          htmlFor="create-nutrition-name"
           required
           error={nameError}
         >
           <Input
+            id="create-nutrition-name"
             value={name}
             onChange={(e) => {
               setName(e.target.value)
@@ -115,6 +117,7 @@ export function CreateNutritionPlanModal({
         <Grid cols={1} smCols={2} gap={3}>
           <FormField label={t('nutrition.fields.goalType', 'Mục tiêu')}>
             <Select
+              aria-label={t('nutrition.fields.goalType', 'Mục tiêu')}
               value={goalType}
               onValueChange={(v) => setGoalType(v as NutritionGoalType)}
               options={NUTRITION_GOAL_OPTIONS.map((opt) => ({
@@ -125,6 +128,7 @@ export function CreateNutritionPlanModal({
           </FormField>
           <FormField label={t('nutrition.fields.scheduleMode', 'Chế độ lịch')}>
             <Select
+              aria-label={t('nutrition.fields.scheduleMode', 'Chế độ lịch')}
               value={scheduleMode}
               onValueChange={(v) => setScheduleMode(v as NutritionScheduleMode)}
               options={NUTRITION_SCHEDULE_OPTIONS.map((opt) => ({
@@ -135,8 +139,12 @@ export function CreateNutritionPlanModal({
           </FormField>
         </Grid>
 
-        <FormField label={t('nutrition.fields.description', 'Mô tả ngắn')}>
+        <FormField
+          label={t('nutrition.fields.description', 'Mô tả ngắn')}
+          htmlFor="create-nutrition-description"
+        >
           <Textarea
+            id="create-nutrition-description"
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -145,8 +153,9 @@ export function CreateNutritionPlanModal({
         </FormField>
 
         <Grid cols={2} smCols={5} gap={2}>
-          <FormField label="Kcal">
+          <FormField label="Kcal" htmlFor="create-nutrition-kcal">
             <Input
+              id="create-nutrition-kcal"
               type="number"
               min={0}
               max={10000}
@@ -155,8 +164,9 @@ export function CreateNutritionPlanModal({
               placeholder="2000"
             />
           </FormField>
-          <FormField label="Protein (g)">
+          <FormField label="Protein (g)" htmlFor="create-nutrition-protein">
             <Input
+              id="create-nutrition-protein"
               type="number"
               min={0}
               max={1000}
@@ -165,8 +175,9 @@ export function CreateNutritionPlanModal({
               placeholder="150"
             />
           </FormField>
-          <FormField label="Carbs (g)">
+          <FormField label="Carbs (g)" htmlFor="create-nutrition-carbs">
             <Input
+              id="create-nutrition-carbs"
               type="number"
               min={0}
               max={2000}
@@ -175,8 +186,9 @@ export function CreateNutritionPlanModal({
               placeholder="200"
             />
           </FormField>
-          <FormField label="Fat (g)">
+          <FormField label="Fat (g)" htmlFor="create-nutrition-fat">
             <Input
+              id="create-nutrition-fat"
               type="number"
               min={0}
               max={500}
@@ -185,8 +197,12 @@ export function CreateNutritionPlanModal({
               placeholder="60"
             />
           </FormField>
-          <FormField label={t('nutrition.fields.waterMl', 'Nước (ml)')}>
+          <FormField
+            label={t('nutrition.fields.waterMl', 'Nước (ml)')}
+            htmlFor="create-nutrition-water"
+          >
             <Input
+              id="create-nutrition-water"
               type="number"
               min={0}
               max={10000}

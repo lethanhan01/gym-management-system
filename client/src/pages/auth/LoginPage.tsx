@@ -194,7 +194,7 @@ export default function LoginPage() {
 
         {error && <ErrorMsg message={error} />}
 
-        <BtnPrimary type="submit" disabled={loading} className="h-[52px]">
+        <BtnPrimary type="submit" disabled={loading} className="h-12">
           {loading ? t('login.submitting') : t('login.submit')}
         </BtnPrimary>
 
@@ -208,7 +208,7 @@ export default function LoginPage() {
           type="button" 
           onClick={handleLineLogin} 
           disabled={lineLoading || loading}
-          className="h-[52px] bg-[var(--brand-line-green)] text-[var(--brand-line-contrast)] hover:bg-[var(--brand-line-green-hover)]"
+          className="h-12 bg-[var(--brand-line-green)] text-[var(--brand-line-contrast)] hover:bg-[var(--brand-line-green-hover)]"
         >
           {lineLoading ? (
             <Spinner size={16} />

@@ -57,7 +57,7 @@ export const FooterSection = memo(function FooterSection() {
 
   return (
     <footer className="w-full py-20 border-t bg-surface-sunken border-line-subtle">
-      <Container padding="none" className="max-w-[1280px] px-10">
+      <Container padding="none" className="max-w-7xl px-10">
         <Grid cols={1} mdCols={4} gap={12} className="mb-16">
           <Box>
             <Flex align="center" className="gap-2.5 mb-5">

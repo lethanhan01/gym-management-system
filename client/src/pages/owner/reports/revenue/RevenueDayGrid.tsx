@@ -217,7 +217,7 @@ export function RevenueDayGrid({
           <Box
             key={swatchClass}
             aria-hidden="true"
-            className={cn('w-3 h-3 rounded-[3px]', swatchClass)}
+            className={cn('w-3 h-3 rounded-xs', swatchClass)}
           />
         ))}
         <Text className="text-[10px] text-fg-dim">{t('reports.revenue.legend.more')}</Text>

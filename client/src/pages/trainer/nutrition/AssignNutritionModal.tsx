@@ -113,8 +113,13 @@ export function AssignNutritionModal({
     >
       <Form onSubmit={handleSubmit} noValidate className="space-y-4">
         {!plan ? (
-          <FormField label={t('nutrition.fields.selectPlan', 'Giáo án dinh dưỡng (active)')} required>
+          <FormField
+            label={t('nutrition.fields.selectPlan', 'Giáo án dinh dưỡng (active)')}
+            htmlFor="assign-nutrition-plan"
+            required
+          >
             <Select
+              aria-label={t('nutrition.fields.selectPlan', 'Giáo án dinh dưỡng (active)')}
               value={selectedPlanId}
               onValueChange={(v) => {
                 setSelectedPlanId(v)
@@ -130,8 +135,13 @@ export function AssignNutritionModal({
         ) : null}
 
         {!fixedMemberId ? (
-          <FormField label={t('nutrition.fields.student', 'Học viên phụ trách')} required>
+          <FormField
+            label={t('nutrition.fields.student', 'Học viên phụ trách')}
+            htmlFor="assign-nutrition-student"
+            required
+          >
             <Select
+              aria-label={t('nutrition.fields.student', 'Học viên phụ trách')}
               value={selectedMemberId}
               onValueChange={(v) => {
                 setSelectedMemberId(v)
@@ -146,16 +156,25 @@ export function AssignNutritionModal({
           </FormField>
         ) : null}
 
-        <FormField label={t('nutrition.fields.startDate', 'Ngày bắt đầu')} required>
+        <FormField
+          label={t('nutrition.fields.startDate', 'Ngày bắt đầu')}
+          htmlFor="assign-nutrition-start-date"
+          required
+        >
           <Input
+            id="assign-nutrition-start-date"
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
           />
         </FormField>
 
-        <FormField label={t('nutrition.fields.notes', 'Ghi chú cho học viên')}>
+        <FormField
+          label={t('nutrition.fields.notes', 'Ghi chú cho học viên')}
+          htmlFor="assign-nutrition-notes"
+        >
           <Textarea
+            id="assign-nutrition-notes"
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}

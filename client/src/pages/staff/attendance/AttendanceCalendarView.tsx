@@ -175,7 +175,7 @@ export function AttendanceCalendarView({
                   return (
                     <Box
                       key={cell.key ? `cell-${cell.key}` : `empty-${ri}-${ci}`}
-                      className={`relative min-h-18 rounded-[10px] border p-1 transition-all ${
+                      className={`relative min-h-18 rounded-xl border p-1 transition-all ${
                         isToday
                           ? 'border-line-accent-subtle bg-action-accent-soft'
                           : 'border-line-subtle bg-surface-sunken'

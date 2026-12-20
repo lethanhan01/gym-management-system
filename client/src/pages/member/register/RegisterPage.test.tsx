@@ -1,4 +1,5 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import RegisterPage from './RegisterPage'
@@ -51,39 +52,37 @@ describe('RegisterPage Component', () => {
   })
 
   it('TC-REG-03: validates password mismatch on form submission', async () => {
+    const user = userEvent.setup()
     render(
       <MemoryRouter>
         <RegisterPage />
       </MemoryRouter>
     )
 
-    const nameInput = screen.getByPlaceholderText(/Nguyễn Văn A/i)
-    const emailInput = screen.getByPlaceholderText(/ten@email.com/i)
-    const submitBtn = screen.getByRole('button', { name: /Tạo tài khoản/i })
-
-    fireEvent.change(nameInput, { target: { value: 'Test User' } })
-    fireEvent.change(emailInput, { target: { value: 'test@example.com' } })
-    fireEvent.click(submitBtn)
+    await user.type(screen.getByPlaceholderText(/Nguyễn Văn A/i), 'Test User')
+    await user.type(screen.getByPlaceholderText(/ten@email.com/i), 'test@example.com')
+    await user.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
 
     await waitFor(() => {
       expect(authService.register).not.toHaveBeenCalled()
     })
   })
 
-  it('TC-REG-04: allows clicking login button to navigate to /login', () => {
+  it('TC-REG-04: allows clicking login button to navigate to /login', async () => {
+    const user = userEvent.setup()
     render(
       <MemoryRouter>
         <RegisterPage />
       </MemoryRouter>
     )
 
-    const loginBtn = screen.getByRole('button', { name: /Đăng nhập/i })
-    fireEvent.click(loginBtn)
+    await user.click(screen.getByRole('button', { name: /Đăng nhập/i }))
 
     expect(mockNavigate).toHaveBeenCalledWith('/login')
   })
 
   it('TC-REG-05: accepts date of birth input and triggers registration successfully', async () => {
+    const user = userEvent.setup()
     vi.mocked(authService.register).mockResolvedValueOnce({
       success: true,
       message: 'OK',
@@ -95,23 +94,14 @@ describe('RegisterPage Component', () => {
       </MemoryRouter>
     )
 
-    const nameInput = screen.getByPlaceholderText(/Nguyễn Văn A/i)
-    const emailInput = screen.getByPlaceholderText(/ten@email.com/i)
-    const phoneInput = screen.getByPlaceholderText(/0912 345 678/i)
-    const dobInput = screen.getByLabelText(/Ngày sinh/i)
-    const passInput = screen.getByLabelText(/^Mật khẩu$/i)
-    const confirmInput = screen.getByLabelText(/^Xác nhận mật khẩu$/i)
-    const submitBtn = screen.getByRole('button', { name: /Tạo tài khoản/i })
-
-    fireEvent.change(nameInput, { target: { value: 'Nguyễn Văn A' } })
-    fireEvent.change(emailInput, { target: { value: 'member@test.com' } })
-    fireEvent.change(phoneInput, { target: { value: '0912345678' } })
-    fireEvent.change(dobInput, { target: { value: '15/05/2000' } })
-    fireEvent.blur(dobInput)
-    fireEvent.change(passInput, { target: { value: 'StrongPass123' } })
-    fireEvent.change(confirmInput, { target: { value: 'StrongPass123' } })
-
-    fireEvent.click(submitBtn)
+    await user.type(screen.getByPlaceholderText(/Nguyễn Văn A/i), 'Nguyễn Văn A')
+    await user.type(screen.getByPlaceholderText(/ten@email.com/i), 'member@test.com')
+    await user.type(screen.getByPlaceholderText(/0912 345 678/i), '0912345678')
+    await user.type(screen.getByLabelText(/Ngày sinh/i), '15/05/2000')
+    await user.keyboard('{Escape}')
+    await user.type(screen.getByLabelText(/^Mật khẩu$/i), 'StrongPass123')
+    await user.type(screen.getByLabelText(/^Xác nhận mật khẩu$/i), 'StrongPass123')
+    await user.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
 
     await waitFor(() => {
       expect(authService.register).toHaveBeenCalledWith(
@@ -126,6 +116,7 @@ describe('RegisterPage Component', () => {
   })
 
   it('TC-REG-06: accepts ISO date format (YYYY-MM-DD) for date of birth and normalizes value', async () => {
+    const user = userEvent.setup()
     vi.mocked(authService.register).mockResolvedValueOnce({
       success: true,
       message: 'OK',
@@ -137,23 +128,14 @@ describe('RegisterPage Component', () => {
       </MemoryRouter>
     )
 
-    const nameInput = screen.getByPlaceholderText(/Nguyễn Văn A/i)
-    const emailInput = screen.getByPlaceholderText(/ten@email.com/i)
-    const phoneInput = screen.getByPlaceholderText(/0912 345 678/i)
-    const dobInput = screen.getByLabelText(/Ngày sinh/i)
-    const passInput = screen.getByLabelText(/^Mật khẩu$/i)
-    const confirmInput = screen.getByLabelText(/^Xác nhận mật khẩu$/i)
-    const submitBtn = screen.getByRole('button', { name: /Tạo tài khoản/i })
-
-    fireEvent.change(nameInput, { target: { value: 'Nguyễn Văn B' } })
-    fireEvent.change(emailInput, { target: { value: 'memberb@test.com' } })
-    fireEvent.change(phoneInput, { target: { value: '0987654321' } })
-    fireEvent.change(dobInput, { target: { value: '1995-10-20' } })
-    fireEvent.blur(dobInput)
-    fireEvent.change(passInput, { target: { value: 'StrongPass123' } })
-    fireEvent.change(confirmInput, { target: { value: 'StrongPass123' } })
-
-    fireEvent.click(submitBtn)
+    await user.type(screen.getByPlaceholderText(/Nguyễn Văn A/i), 'Nguyễn Văn B')
+    await user.type(screen.getByPlaceholderText(/ten@email.com/i), 'memberb@test.com')
+    await user.type(screen.getByPlaceholderText(/0912 345 678/i), '0987654321')
+    await user.type(screen.getByLabelText(/Ngày sinh/i), '1995-10-20')
+    await user.keyboard('{Escape}')
+    await user.type(screen.getByLabelText(/^Mật khẩu$/i), 'StrongPass123')
+    await user.type(screen.getByLabelText(/^Xác nhận mật khẩu$/i), 'StrongPass123')
+    await user.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
 
     await waitFor(() => {
       expect(authService.register).toHaveBeenCalledWith(
@@ -168,6 +150,7 @@ describe('RegisterPage Component', () => {
   })
 
   it('TC-REG-07: normalizes and submits optional referralCode when entered', async () => {
+    const user = userEvent.setup()
     vi.mocked(authService.register).mockResolvedValueOnce({
       userId: '10',
       email: 'referred@test.com',
@@ -180,26 +163,15 @@ describe('RegisterPage Component', () => {
       </MemoryRouter>
     )
 
-    fireEvent.change(screen.getByPlaceholderText(/Nguyễn Văn A/i), {
-      target: { value: 'Nguyễn Văn C' },
-    })
-    fireEvent.change(screen.getByPlaceholderText(/ten@email.com/i), {
-      target: { value: 'referred@test.com' },
-    })
-    fireEvent.change(screen.getByPlaceholderText(/0912 345 678/i), {
-      target: { value: '0911222333' },
-    })
-    const dobInput = screen.getByLabelText(/Ngày sinh/i)
-    fireEvent.change(dobInput, { target: { value: '1998-03-10' } })
-    fireEvent.blur(dobInput)
-    fireEvent.change(screen.getByPlaceholderText(/MEM-2026-000001/i), {
-      target: { value: 'mem-2026-000001' },
-    })
-    fireEvent.change(screen.getByLabelText(/^Mật khẩu$/i), { target: { value: 'StrongPass123' } })
-    fireEvent.change(screen.getByLabelText(/^Xác nhận mật khẩu$/i), {
-      target: { value: 'StrongPass123' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
+    await user.type(screen.getByPlaceholderText(/Nguyễn Văn A/i), 'Nguyễn Văn C')
+    await user.type(screen.getByPlaceholderText(/ten@email.com/i), 'referred@test.com')
+    await user.type(screen.getByPlaceholderText(/0912 345 678/i), '0911222333')
+    await user.type(screen.getByLabelText(/Ngày sinh/i), '1998-03-10')
+    await user.keyboard('{Escape}')
+    await user.type(screen.getByPlaceholderText(/MEM-2026-000001/i), 'mem-2026-000001')
+    await user.type(screen.getByLabelText(/^Mật khẩu$/i), 'StrongPass123')
+    await user.type(screen.getByLabelText(/^Xác nhận mật khẩu$/i), 'StrongPass123')
+    await user.click(screen.getByRole('button', { name: /Tạo tài khoản/i }))
 
     await waitFor(() => {
       expect(authService.register).toHaveBeenCalledWith(

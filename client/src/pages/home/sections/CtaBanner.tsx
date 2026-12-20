@@ -14,7 +14,7 @@ export const CtaBanner = memo(function CtaBanner() {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_55%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]"
       />
-      <Container padding="none" className="max-w-[1280px] px-10 text-center relative">
+      <Container padding="none" className="max-w-7xl px-10 text-center relative">
         <p className="uppercase font-bold tracking-[0.28em] mb-4 font-body text-xs text-action-accent">
           {t('cta.eyebrow')}
         </p>

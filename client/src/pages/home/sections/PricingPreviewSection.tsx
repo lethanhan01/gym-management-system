@@ -19,7 +19,7 @@ export const PricingCard = memo(function PricingCard({ plan }: { plan: Plan }) {
       as="article"
       padding="none"
       className={cn(
-        'relative rounded-[40px] p-5 sm:p-8 flex flex-col cursor-pointer h-full transition-all duration-300',
+        'relative rounded-4xl p-5 sm:p-8 flex flex-col cursor-pointer h-full transition-all duration-300',
         hot
           ? 'border border-action-primary bg-action-primary text-action-primary-fg shadow-card'
           : 'border border-line-default bg-surface-card hover:border-action-accent hover:shadow-card focus-within:border-action-accent focus-within:shadow-card'
@@ -129,7 +129,7 @@ export const PricingSection = memo(function PricingSection() {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_30%_at_50%_50%,var(--color-action-primary-soft),transparent_70%)]"
       />
-      <Container padding="none" className="max-w-[1280px] px-10 relative">
+      <Container padding="none" className="max-w-7xl px-10 relative">
         <header className="text-center mb-20">
           <h2 className="uppercase mb-5 font-heading font-black text-fg-primary text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.1]">
             {t('packages.sectionTitle')}
