@@ -37,6 +37,12 @@ vi.mock('@/services/subscription.service', () => ({
   },
 }))
 
+vi.mock('@/services/promotion.service', () => ({
+  default: {
+    preview: vi.fn().mockResolvedValue(null),
+  },
+}))
+
 const samplePackages: Package[] = [
   {
     packageId: '101',

@@ -99,10 +99,10 @@ const TAILWIND_NON_COLOR_SUFFIXES = new Set([
 ])
 
 const COLOR_UTILITY_RE =
-  /(?:^|[\s'"`])(?:(?:[a-z0-9-]+|\[[^\]]+\]):)*((?:bg|text|border|ring-offset|ring|divide|outline|from|to|via)-([a-z][a-z0-9-]+))(?:\/[\d.\[\]]+)?(?=[\s'"`]|$)/g
+  /(?:^|[\s'"`])(?:(?:[a-z0-9-]+|\[[^\]]+\]):)*((?:bg|text|border|ring-offset|ring|divide|outline|from|to|via)-([a-z][a-z0-9-]+))(?:\/[\d.[\]]+)?(?=[\s'"`]|$)/g
 
 const DARK_ONLY_AND_LEGACY_RE =
-  /(?:^|[\s'"`])(?:(?:[a-z0-9-]+|\[[^\]]+\]):)*(?:text-white|bg-white|border-white|fill-white|stroke-white|text-black|bg-black|border-black)(?:\/[\d.\[\]]+)?(?=[\s'"`]|$)|--rogym-[a-z0-9-]+|\brgba?\(/g
+  /(?:^|[\s'"`])(?:(?:[a-z0-9-]+|\[[^\]]+\]):)*(?:text-white|bg-white|border-white|fill-white|stroke-white|text-black|bg-black|border-black)(?:\/[\d.[\]]+)?(?=[\s'"`]|$)|--rogym-[a-z0-9-]+|\brgba?\(/g
 
 describe('Phase 3 Contract: Member UI Hygiene (Zero Broken Tokens, Unknown Vars, Dark-Only Leaks)', () => {
   const scopeFiles = collectScopeFiles()

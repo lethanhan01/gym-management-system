@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
 
 import { ButtonLink } from '@/components/ui/actions'
-import { Badge, Card } from '@/components/ui/data-display'
+import { Card } from '@/components/ui/data-display'
 import { Box, Container, Flex, Grid } from '@/components/ui/layout'
 import { Text } from '@/components/ui/typography'
 import { cn } from '@/utils/cn'

@@ -8,6 +8,14 @@ vi.mock('@/hooks/queries/useSubscriptionQueries', () => ({
   useActiveSubscription: vi.fn(() => ({ hasActiveSub: true, isLoading: false })),
 }))
 
+vi.mock('@/components/shared/notification/notification-api', () => ({
+  fetchInitialNotifications: vi.fn().mockResolvedValue([]),
+  fetchUnreadCount: vi.fn().mockResolvedValue(0),
+  pollNewNotifications: vi.fn().mockResolvedValue([]),
+  markNotificationAsRead: vi.fn().mockResolvedValue(undefined),
+  markAllNotificationsAsRead: vi.fn().mockResolvedValue(undefined),
+}))
+
 function renderTopbar() {
   return render(
     <MemoryRouter>

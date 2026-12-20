@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SessionDetailModal } from './SessionDetailModal'
 import { trainingSessionService } from '@/services/training-session.service'
@@ -62,9 +62,16 @@ describe('SessionDetailModal Component', () => {
   const onUpdate = vi.fn()
 
   beforeEach(() => {
+    // Khóa mốc thời gian hệ thống trước mockSession.startTime để đảm bảo tính tất định
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    vi.setSystemTime(new Date('2026-11-20T08:00:00.000Z'))
     vi.clearAllMocks()
     vi.mocked(trainingSessionService.getSession).mockResolvedValue({ ...mockSession })
     vi.mocked(facilityService.listRooms).mockResolvedValue(mockRooms)
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('renders loading initially and displays session detail on success', async () => {
