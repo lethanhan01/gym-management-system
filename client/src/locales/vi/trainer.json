@@ -856,6 +856,7 @@
       "foodRowInvalidAt": "Dòng thực phẩm số {{n}} cần có tên thực phẩm và khối lượng lớn hơn 0",
       "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
       "studentRequired": "Vui lòng chọn học viên",
+      "startDateRequired": "Vui lòng chọn ngày bắt đầu",
       "loadFailed": "Không thể tải danh sách giáo án dinh dưỡng",
       "loadDetailFailed": "Không thể tải giáo án dinh dưỡng",
       "createFailed": "Không thể tạo giáo án dinh dưỡng",

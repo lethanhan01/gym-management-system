@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { NutritionPlan } from '@/types/nutrition'
-import { Checkbox, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { Checkbox, DatePickerInput, FormField, Select, Textarea } from '@/components/ui/forms'
 import { Box } from '@/components/ui/layout'
 
 interface NutritionConsultPlanTabProps {
@@ -9,6 +9,7 @@ interface NutritionConsultPlanTabProps {
   readonly planError?: string
   readonly assignPlanToMember: boolean
   readonly startDate: string
+  readonly startDateError?: string
   readonly notes: string
   readonly onChangePlanId: (value: string) => void
   readonly onChangeAssignPlan: (checked: boolean) => void
@@ -22,6 +23,7 @@ export function NutritionConsultPlanTab({
   planError,
   assignPlanToMember,
   startDate,
+  startDateError,
   notes,
   onChangePlanId,
   onChangeAssignPlan,
@@ -68,13 +70,15 @@ export function NutritionConsultPlanTab({
       {assignPlanToMember ? (
         <FormField
           label={t('nutritionConsult.startDateLabel', 'Ngày bắt đầu áp dụng')}
-          htmlFor="nutrition-consult-start-date"
+          required
+          error={startDateError}
         >
-          <Input
-            id="nutrition-consult-start-date"
-            type="date"
+          <DatePickerInput
+            aria-label={t('nutritionConsult.startDateLabel', 'Ngày bắt đầu áp dụng')}
             value={startDate}
-            onChange={(e) => onChangeStartDate(e.target.value)}
+            onChange={onChangeStartDate}
+            required
+            error={startDateError}
           />
         </FormField>
       ) : null}

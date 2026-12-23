@@ -246,4 +246,23 @@ describe('NutritionConsultModal', () => {
     expect(mockToastSuccess).toHaveBeenCalled()
     expect(onClose).toHaveBeenCalled()
   })
+
+  it('uses system DatePickerInput and validates required startDate when assigning plan', async () => {
+    const user = userEvent.setup()
+    renderWithQueryClient(
+      <NutritionConsultModal open memberId="40" memberName="Nguyen Van A" onClose={() => {}} />
+    )
+
+    await user.click(screen.getByRole('tab', { name: /Chia sẻ \/ Gán giáo án/i }))
+    await user.click(screen.getByRole('checkbox', { name: /Đồng thời gán giáo án/i }))
+
+    const dateInput = screen.getByRole('textbox', { name: /Ngày bắt đầu áp dụng/i })
+    expect(dateInput).toHaveAttribute('type', 'text')
+
+    await user.clear(dateInput)
+    await user.click(screen.getByRole('button', { name: /Gửi thẻ tư vấn/i }))
+
+    expect(await screen.findByText(/Vui lòng chọn ngày bắt đầu áp dụng/i)).toBeInTheDocument()
+    expect(mockSendConsultation).not.toHaveBeenCalled()
+  })
 })

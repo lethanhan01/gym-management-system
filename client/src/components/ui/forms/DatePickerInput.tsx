@@ -111,6 +111,7 @@ export function DatePickerInput({
   }
 
   function handleFocus() {
+    setInputText(formattedSelected)
     setFocused(true)
     setOpen(true)
   }

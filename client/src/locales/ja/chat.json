@@ -136,6 +136,7 @@
       "topicRequired": "テーマを入力してください",
       "adviceRequired": "アドバイス内容を入力してください",
       "planRequired": "栄養プランを選択してください",
+      "startDateRequired": "開始日を選択してください",
       "mealRequired": "送信する食事を選択してください",
       "submitFailed": "栄養アドバイスの送信に失敗しました"
     }
