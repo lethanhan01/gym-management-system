@@ -8,9 +8,11 @@ import { AuditService } from '../common/audit/audit.service'
 import { NotificationsModule } from '../notifications/notifications.module'
 import { LineMessagingModule } from '../line-messaging/line-messaging.module'
 import { PromotionsModule } from '../promotions/promotions.module'
+import { ChatModule } from '../chat/chat.module'
+import { WorkoutModule } from '../workout/workout.module'
 
 @Module({
-  imports: [NotificationsModule, LineMessagingModule, PromotionsModule],
+  imports: [NotificationsModule, LineMessagingModule, PromotionsModule, ChatModule, WorkoutModule],
   controllers: [PackagesController, SubscriptionsController],
   providers: [PackagesService, SubscriptionsService, SubscriptionScheduleService, AuditService],
   exports: [PackagesService, SubscriptionsService],

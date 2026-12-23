@@ -1070,4 +1070,186 @@ describe('WorkoutPlansService', () => {
       expect(mockChatService.createFlexMessageForPrimaryPair).not.toHaveBeenCalled()
     })
   })
+
+  describe('autoAssignDefaultPlanIfUnassigned', () => {
+    it('returns null without querying plans if member already has an active assignment', async () => {
+      mockPrisma.memberWorkoutPlan.findFirst.mockResolvedValue({ assignmentId: 50n })
+
+      const res = await service.autoAssignDefaultPlanIfUnassigned(2n, 5n)
+
+      expect(res).toBeNull()
+      expect(mockPrisma.workoutPlan.findFirst).not.toHaveBeenCalled()
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled()
+    })
+
+    it('prioritizes latest active complete staff plan created by the assigned trainer and dispatches notifications', async () => {
+      mockPrisma.memberWorkoutPlan.findFirst.mockResolvedValue(null)
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.staff.findFirst.mockResolvedValue({
+        staffId: 5n,
+        userId: 20n,
+      })
+      mockPrisma.workoutPlan.findFirst.mockResolvedValueOnce({
+        planId: 7n,
+        name: 'Beginner Full Body',
+        _count: { days: 3 },
+      })
+      mockPrisma.user.findUnique.mockResolvedValue({ fullName: 'Coach Sato' })
+      mockLineMessaging.buildWorkoutPlanAssignedFlexMessage.mockReturnValue({
+        type: 'flex',
+        altText: '[RoGym] Giao an moi',
+        contents: {},
+      })
+      mockChatService.createFlexMessageForPrimaryPair.mockResolvedValue({
+        messageId: '901',
+        conversationId: '301',
+        senderUserId: '20',
+        senderName: 'Coach Sato',
+        senderAvatarUrl: null,
+        isSender: true,
+        messageType: 'flex',
+        content: '[RoGym] Giao an moi',
+        attachmentUrl: null,
+        createdAt: new Date().toISOString(),
+      })
+
+      const createdAssignment = {
+        assignmentId: 101n,
+        memberId: 2n,
+        planId: 7n,
+        assignedByStaffId: 5n,
+        startDate: new Date('2026-12-24'),
+        status: WorkoutAssignmentStatus.active,
+        endedAt: null,
+        notes: null,
+        createdAt: new Date(),
+      }
+      tx.memberWorkoutPlan.create.mockResolvedValue(createdAssignment)
+
+      const res = await service.autoAssignDefaultPlanIfUnassigned(2n, 5n)
+
+      expect(res).toEqual(createdAssignment)
+      expect(mockPrisma.workoutPlan.findFirst).toHaveBeenCalledTimes(1)
+      expect(mockPrisma.workoutPlan.findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            creatorType: PlanCreatorType.staff,
+            creatorStaffId: 5n,
+            status: WorkoutPlanStatus.active,
+            deletedAt: null,
+          }),
+          orderBy: { createdAt: 'desc' },
+        })
+      )
+      expect(tx.memberWorkoutPlan.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          memberId: 2n,
+          planId: 7n,
+          assignedByStaffId: 5n,
+          status: WorkoutAssignmentStatus.active,
+          notes: null,
+        }),
+      })
+      expect(mockAudit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          actorUserId: 20n,
+          action: 'workout_plan.assign',
+          resourceId: '101',
+        })
+      )
+      expect(mockNotifications.safeNotifyUser).toHaveBeenCalledWith(
+        10n,
+        expect.objectContaining({ type: 'workout_plan.assigned' })
+      )
+      expect(mockChatService.createFlexMessageForPrimaryPair).toHaveBeenCalledWith(
+        expect.objectContaining({ memberId: 2n, trainerStaffId: 5n, senderUserId: 20n })
+      )
+      expect(mockChatGateway.broadcastNewMessage).toHaveBeenCalledWith('301', expect.any(Object))
+    })
+
+    it('falls back to latest active complete staff plan when trainer has no active plan', async () => {
+      mockPrisma.memberWorkoutPlan.findFirst.mockResolvedValue(null)
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.staff.findFirst.mockResolvedValue({
+        staffId: 5n,
+        userId: 20n,
+      })
+      mockPrisma.workoutPlan.findFirst
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({
+          planId: 8n,
+          name: 'General Starter',
+          _count: { days: 4 },
+        })
+      mockPrisma.user.findUnique.mockResolvedValue({ fullName: 'Coach Sato' })
+      mockLineMessaging.buildWorkoutPlanAssignedFlexMessage.mockReturnValue({
+        type: 'flex',
+        altText: '[RoGym] Giao an moi',
+        contents: {},
+      })
+
+      await service.autoAssignDefaultPlanIfUnassigned(2n, 5n)
+
+      expect(mockPrisma.workoutPlan.findFirst).toHaveBeenCalledTimes(2)
+      expect(tx.memberWorkoutPlan.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          memberId: 2n,
+          planId: 8n,
+          assignedByStaffId: 5n,
+        }),
+      })
+    })
+
+    it('returns null when no active complete staff plan exists in database', async () => {
+      mockPrisma.memberWorkoutPlan.findFirst.mockResolvedValue(null)
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.staff.findFirst.mockResolvedValue({
+        staffId: 5n,
+        userId: 20n,
+      })
+      mockPrisma.workoutPlan.findFirst.mockResolvedValue(null)
+
+      const res = await service.autoAssignDefaultPlanIfUnassigned(2n, 5n)
+
+      expect(res).toBeNull()
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled()
+    })
+
+    it('returns null inside FOR UPDATE transaction if an active assignment appeared concurrently', async () => {
+      mockPrisma.memberWorkoutPlan.findFirst.mockResolvedValue(null)
+      mockPrisma.member.findFirst.mockResolvedValue({
+        memberId: 2n,
+        userId: 10n,
+        primaryTrainerId: 5n,
+      })
+      mockPrisma.staff.findFirst.mockResolvedValue({
+        staffId: 5n,
+        userId: 20n,
+      })
+      mockPrisma.workoutPlan.findFirst.mockResolvedValueOnce({
+        planId: 7n,
+        name: 'Beginner Full Body',
+        _count: { days: 3 },
+      })
+      tx.$queryRaw.mockResolvedValue([{ assignment_id: 999n }])
+
+      const res = await service.autoAssignDefaultPlanIfUnassigned(2n, 5n)
+
+      expect(res).toBeNull()
+      expect(tx.memberWorkoutPlan.create).not.toHaveBeenCalled()
+      expect(mockNotifications.safeNotifyUser).not.toHaveBeenCalled()
+    })
+  })
 })

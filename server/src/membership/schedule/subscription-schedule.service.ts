@@ -1,8 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
+import { ChatGateway } from '../../chat/chat.gateway'
+import { ChatService } from '../../chat/chat.service'
 import { PrismaService } from '../../prisma/prisma.service'
 import { NotificationsService } from '../../notifications/notifications.service'
 import { LineMessagingService } from '../../line-messaging/line-messaging.service'
+import { WorkoutPlansService } from '../../workout/workout-plans/workout-plans.service'
 
 function todayVN(): Date {
   const s = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })
@@ -22,7 +25,10 @@ export class SubscriptionScheduleService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
-    private readonly lineMessaging: LineMessagingService
+    private readonly lineMessaging: LineMessagingService,
+    private readonly chatService: ChatService,
+    private readonly chatGateway: ChatGateway,
+    private readonly workoutPlans: WorkoutPlansService
   ) {}
 
   /** 08:00 VN (01:00 UTC) — Gửi thông báo nhắc gia hạn cho các gói hết hạn vào ngày mai (today_vn + 1) */
@@ -120,11 +126,15 @@ export class SubscriptionScheduleService {
       where: { status: 'pending', startDate: { lte: today }, deletedAt: null },
       select: {
         subscriptionId: true,
+        memberId: true,
+        trainerId: true,
+        package: { select: { includesPt: true } },
         payments: { where: { status: 'success' }, select: { paymentId: true }, take: 1 },
       },
     })
 
-    const toActivate = pendingSubs.filter((s) => s.payments.length > 0).map((s) => s.subscriptionId)
+    const paidSubs = pendingSubs.filter((s) => s.payments.length > 0)
+    const toActivate = paidSubs.map((s) => s.subscriptionId)
 
     if (toActivate.length === 0) return
 
@@ -133,6 +143,44 @@ export class SubscriptionScheduleService {
       data: { status: 'active' },
     })
     this.logger.log(`[subscription:activate-pending] ${count} subscription(s) → active`)
+
+    for (const sub of paidSubs) {
+      if (!sub.package?.includesPt || sub.trainerId == null) continue
+
+      try {
+        // Khôi phục primaryTrainerId nếu cron 00:05 trước đó vừa reset khi gói cũ hết hạn
+        await this.prisma.member.update({
+          where: { memberId: sub.memberId },
+          data: { primaryTrainerId: sub.trainerId },
+        })
+      } catch (error) {
+        this.logger.warn(
+          `[subscription:activate-pending] Failed to sync primaryTrainerId (subscriptionId=${sub.subscriptionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+
+      try {
+        const greeting = await this.chatService.sendFirstTimeTrainerGreeting(
+          sub.memberId,
+          sub.trainerId
+        )
+        if (greeting) {
+          await this.chatGateway.broadcastNewMessage(greeting.conversationId, greeting)
+        }
+      } catch (error) {
+        this.logger.warn(
+          `[subscription:activate-pending] Auto trainer greeting failed (subscriptionId=${sub.subscriptionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+
+      try {
+        await this.workoutPlans.autoAssignDefaultPlanIfUnassigned(sub.memberId, sub.trainerId)
+      } catch (error) {
+        this.logger.warn(
+          `[subscription:activate-pending] Auto workout plan assignment failed (subscriptionId=${sub.subscriptionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+    }
   }
 
   /** 00:15 VN (17:15 UTC) — pending → cancelled sau 24h không có payment success */

@@ -6,7 +6,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common'
-import { PlanCreatorType, Prisma, WorkoutAssignmentStatus, WorkoutPlanStatus } from '@prisma/client'
+import {
+  MemberWorkoutPlan,
+  PlanCreatorType,
+  Prisma,
+  WorkoutAssignmentStatus,
+  WorkoutPlanStatus,
+} from '@prisma/client'
 import { AuthenticatedUser } from '../../auth/types/jwt-payload.interface'
 import { ChatGateway } from '../../chat/chat.gateway'
 import { ChatService } from '../../chat/chat.service'
@@ -21,6 +27,11 @@ import { CreateWorkoutPlanDto } from './dto/create-workout-plan.dto'
 import { UpdatePlanDayDto } from './dto/update-plan-day.dto'
 import { UpdatePlanExerciseDto } from './dto/update-plan-exercise.dto'
 import { UpdateWorkoutPlanDto } from './dto/update-workout-plan.dto'
+
+function todayVN(): Date {
+  const s = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })
+  return new Date(s)
+}
 
 const PLAN_DETAIL_INCLUDE = {
   days: {
@@ -788,6 +799,129 @@ export class WorkoutPlansService {
     }
 
     return result.assignment
+  }
+
+  /**
+   * Tự động gán 1 giáo án active (ưu tiên mẫu của trainer đó, fallback mẫu staff active mới nhất)
+   * nếu hội viên chưa có bất kỳ giáo án nào đang active.
+   */
+  async autoAssignDefaultPlanIfUnassigned(
+    memberId: bigint,
+    trainerStaffId: bigint
+  ): Promise<MemberWorkoutPlan | null> {
+    const existingActive = await this.prisma.memberWorkoutPlan.findFirst({
+      where: { memberId, status: WorkoutAssignmentStatus.active },
+      select: { assignmentId: true },
+    })
+    if (existingActive) {
+      return null
+    }
+
+    const [member, trainer] = await Promise.all([
+      this.prisma.member.findFirst({
+        where: { memberId, deletedAt: null },
+        select: { memberId: true, userId: true, primaryTrainerId: true },
+      }),
+      this.prisma.staff.findFirst({
+        where: { staffId: trainerStaffId, deletedAt: null },
+        select: { staffId: true, userId: true },
+      }),
+    ])
+    if (!member || !trainer) {
+      return null
+    }
+
+    const eligiblePlanWhere: Prisma.WorkoutPlanWhereInput = {
+      deletedAt: null,
+      creatorType: PlanCreatorType.staff,
+      status: WorkoutPlanStatus.active,
+      days: {
+        some: {
+          deletedAt: null,
+          exercises: { some: { deletedAt: null } },
+        },
+      },
+    }
+    const planSelect = {
+      planId: true,
+      name: true,
+      _count: { select: { days: { where: { deletedAt: null } } } },
+    } satisfies Prisma.WorkoutPlanSelect
+
+    const selectedPlan =
+      (await this.prisma.workoutPlan.findFirst({
+        where: { ...eligiblePlanWhere, creatorStaffId: trainerStaffId },
+        orderBy: { createdAt: 'desc' },
+        select: planSelect,
+      })) ??
+      (await this.prisma.workoutPlan.findFirst({
+        where: eligiblePlanWhere,
+        orderBy: { createdAt: 'desc' },
+        select: planSelect,
+      }))
+
+    if (!selectedPlan) {
+      this.logger.warn(
+        `Skip auto workout plan assignment: no active complete staff plan found (memberId=${memberId.toString()}, trainerStaffId=${trainerStaffId.toString()})`
+      )
+      return null
+    }
+
+    const startDate = todayVN()
+    const assignment = await this.prisma.$transaction(async (tx) => {
+      const lockedActive = await tx.$queryRaw<Array<{ assignment_id: bigint }>>`
+        SELECT assignment_id FROM member_workout_plans
+        WHERE member_id = ${memberId} AND status = 'active'
+        FOR UPDATE
+      `
+      if (lockedActive.length > 0) {
+        return null
+      }
+
+      return tx.memberWorkoutPlan.create({
+        data: {
+          memberId,
+          planId: selectedPlan.planId,
+          assignedByStaffId: trainerStaffId,
+          startDate,
+          status: WorkoutAssignmentStatus.active,
+          notes: null,
+        },
+      })
+    })
+
+    if (!assignment) {
+      return null
+    }
+
+    await this.audit.log({
+      actorUserId: trainer.userId,
+      action: 'workout_plan.assign',
+      resourceType: 'workout_plan_assignment',
+      resourceId: assignment.assignmentId.toString(),
+      afterData: {
+        assignmentId: assignment.assignmentId.toString(),
+        memberId: memberId.toString(),
+        planId: selectedPlan.planId.toString(),
+        replacedAssignmentId: null,
+        autoAssigned: true,
+      },
+    })
+
+    await this.dispatchWorkoutPlanAssignedNotifications({
+      memberId,
+      memberUserId: member.userId,
+      primaryTrainerId: member.primaryTrainerId,
+      assignedByStaffId: trainerStaffId,
+      callerUserId: trainer.userId,
+      assignmentId: assignment.assignmentId,
+      planName: selectedPlan.name,
+      startDate,
+      dayCount: selectedPlan._count.days,
+      notes: null,
+    })
+
+    return assignment
   }
 
   private async dispatchWorkoutPlanAssignedNotifications(params: {

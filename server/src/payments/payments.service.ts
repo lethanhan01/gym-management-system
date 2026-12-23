@@ -3,16 +3,20 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common'
 import { PaymentDiscountType, PaymentStatus, Prisma, SubscriptionStatus } from '@prisma/client'
 import { AuthenticatedUser } from '../auth/types/jwt-payload.interface'
+import { ChatGateway } from '../chat/chat.gateway'
+import { ChatService } from '../chat/chat.service'
 import { AuditService } from '../common/audit/audit.service'
 import { PrismaService } from '../prisma/prisma.service'
 import { NotificationsService } from '../notifications/notifications.service'
 import { LineMessagingService } from '../line-messaging/line-messaging.service'
 import { PromotionsPricingService } from '../promotions/promotions-pricing.service'
 import { ReferralRewardService } from '../promotions/referral-reward.service'
+import { WorkoutPlansService } from '../workout/workout-plans/workout-plans.service'
 import { CreatePaymentDto } from './dto/create-payment.dto'
 import { ListPaymentsDto } from './dto/list-payments.dto'
 import { CreatePaymentAccountDto } from './dto/create-payment-account.dto'
@@ -41,13 +45,18 @@ function decimalToNumber(value: unknown): number {
 
 @Injectable()
 export class PaymentsService {
+  private readonly logger = new Logger(PaymentsService.name)
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
     private readonly lineMessaging: LineMessagingService,
     private readonly promotionsPricing: PromotionsPricingService,
-    private readonly referralReward: ReferralRewardService
+    private readonly referralReward: ReferralRewardService,
+    private readonly chatService: ChatService,
+    private readonly chatGateway: ChatGateway,
+    private readonly workoutPlans: WorkoutPlansService
   ) {}
 
   async createPayment(dto: CreatePaymentDto, caller: AuthenticatedUser) {
@@ -202,6 +211,30 @@ export class PaymentsService {
       subscriptionActivated: shouldActivate,
       actorUserId: caller.userId,
     })
+
+    if (shouldActivate && sub.package?.includesPt && sub.trainerId != null) {
+      try {
+        const greeting = await this.chatService.sendFirstTimeTrainerGreeting(
+          sub.memberId,
+          sub.trainerId
+        )
+        if (greeting) {
+          await this.chatGateway.broadcastNewMessage(greeting.conversationId, greeting)
+        }
+      } catch (error) {
+        this.logger.warn(
+          `Auto trainer greeting failed (subscriptionId=${sub.subscriptionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+
+      try {
+        await this.workoutPlans.autoAssignDefaultPlanIfUnassigned(sub.memberId, sub.trainerId)
+      } catch (error) {
+        this.logger.warn(
+          `Auto workout plan assignment failed (subscriptionId=${sub.subscriptionId.toString()}): ${error instanceof Error ? error.message : String(error)}`
+        )
+      }
+    }
 
     return {
       data: {

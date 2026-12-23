@@ -31,5 +31,6 @@ import { ChatModule } from '../chat/chat.module'
     WorkoutLogsService,
     AuditService,
   ],
+  exports: [WorkoutPlansService],
 })
 export class WorkoutModule {}

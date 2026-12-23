@@ -48,6 +48,13 @@ function todayVN(): Date {
   return new Date(s)
 }
 
+function buildJapaneseTrainerGreeting(memberName: string, trainerName: string): string {
+  const trimmedMember = memberName.trim()
+  const memberAddressing = trimmedMember ? `${trimmedMember}様` : 'お客様'
+  const safeTrainer = trainerName.trim() || '担当トレーナー'
+  return `${memberAddressing}、はじめまして！担当トレーナーの${safeTrainer}です。これから目標達成に向けて一緒に頑張っていきましょう！ご質問があればいつでもメッセージしてください。`
+}
+
 @Injectable()
 export class ChatService {
   constructor(private readonly prisma: PrismaService) {}
@@ -105,6 +112,46 @@ export class ChatService {
       })
     }
     return existing ?? null
+  }
+
+  /**
+   * Tự động gửi lời chào tiếng Nhật từ Trainer cho Member lần đầu tiên
+   * khi cuộc trò chuyện giữa cặp này chưa có bất kỳ tin nhắn nào.
+   */
+  async sendFirstTimeTrainerGreeting(
+    memberId: bigint,
+    trainerStaffId: bigint
+  ): Promise<ChatMessageResponseDto | null> {
+    const [member, trainer] = await Promise.all([
+      this.prisma.member.findFirst({
+        where: { memberId, deletedAt: null },
+        select: { memberId: true, user: { select: { fullName: true } } },
+      }),
+      this.prisma.staff.findFirst({
+        where: { staffId: trainerStaffId, deletedAt: null },
+        select: { staffId: true, user: { select: { userId: true, fullName: true } } },
+      }),
+    ])
+
+    if (!member || !trainer) {
+      return null
+    }
+
+    const conversation = await this.getOrCreateActiveConversation(memberId, trainerStaffId)
+    const messageCount = await this.prisma.chatMessage.count({
+      where: { conversationId: conversation.conversationId },
+    })
+
+    if (messageCount > 0) {
+      return null
+    }
+
+    return this.createMessage(
+      conversation.conversationId,
+      trainer.user.userId,
+      buildJapaneseTrainerGreeting(member.user.fullName, trainer.user.fullName),
+      MessageType.text
+    )
   }
 
   /**
