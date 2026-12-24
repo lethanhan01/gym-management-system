@@ -136,6 +136,7 @@
       "topicRequired": "Vui lòng nhập chủ đề tư vấn",
       "adviceRequired": "Vui lòng nhập nội dung lời khuyên",
       "planRequired": "Vui lòng chọn giáo án dinh dưỡng",
+      "startDateRequired": "Vui lòng chọn ngày bắt đầu áp dụng",
       "mealRequired": "Vui lòng chọn bữa ăn cần gửi",
       "submitFailed": "Không thể gửi tư vấn dinh dưỡng"
     }

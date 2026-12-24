@@ -23,6 +23,7 @@ const mockPrisma = {
   },
   member: {
     updateMany: jest.fn(),
+    update: jest.fn(),
   },
 }
 
@@ -32,6 +33,18 @@ const mockNotifications = {
 
 const mockLineMessaging = {
   safePushSubscriptionExpiringReminder: jest.fn(),
+}
+
+const mockChatService = {
+  sendFirstTimeTrainerGreeting: jest.fn(),
+}
+
+const mockChatGateway = {
+  broadcastNewMessage: jest.fn(),
+}
+
+const mockWorkoutPlans = {
+  autoAssignDefaultPlanIfUnassigned: jest.fn(),
 }
 
 // ---------------------------------------------------------------------------
@@ -45,7 +58,10 @@ describe('SubscriptionScheduleService', () => {
     service = new SubscriptionScheduleService(
       mockPrisma as any,
       mockNotifications as any,
-      mockLineMessaging as any
+      mockLineMessaging as any,
+      mockChatService as any,
+      mockChatGateway as any,
+      mockWorkoutPlans as any
     )
     jest.clearAllMocks()
   })
@@ -213,6 +229,98 @@ describe('SubscriptionScheduleService', () => {
       await service.activatePendingSubscriptions()
 
       expect(mockPrisma.subscription.updateMany).not.toHaveBeenCalled()
+    })
+
+    it('syncs primaryTrainerId, sends Japanese greeting + broadcast, and auto-assigns workout plan for activated PT subs only', async () => {
+      const greetingMsg = {
+        messageId: '801',
+        conversationId: '77',
+        senderUserId: '20',
+        content: 'Greeting',
+      }
+      mockPrisma.subscription.findMany.mockResolvedValue([
+        makeSubWithPayment({
+          subscriptionId: 1n,
+          memberId: 10n,
+          trainerId: 5n,
+          package: { includesPt: true },
+        }),
+        makeSubWithPayment({
+          subscriptionId: 2n,
+          memberId: 11n,
+          trainerId: null,
+          package: { includesPt: false },
+        }),
+      ])
+      mockPrisma.subscription.updateMany.mockResolvedValue({ count: 2 })
+      mockPrisma.member.update.mockResolvedValue({})
+      mockChatService.sendFirstTimeTrainerGreeting.mockResolvedValue(greetingMsg)
+      mockChatGateway.broadcastNewMessage.mockResolvedValue(undefined)
+      mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned.mockResolvedValue({ assignmentId: 99n })
+
+      await service.activatePendingSubscriptions()
+
+      expect(mockPrisma.member.update).toHaveBeenCalledTimes(1)
+      expect(mockPrisma.member.update).toHaveBeenCalledWith({
+        where: { memberId: 10n },
+        data: { primaryTrainerId: 5n },
+      })
+      expect(mockChatService.sendFirstTimeTrainerGreeting).toHaveBeenCalledTimes(1)
+      expect(mockChatService.sendFirstTimeTrainerGreeting).toHaveBeenCalledWith(10n, 5n)
+      expect(mockChatGateway.broadcastNewMessage).toHaveBeenCalledWith('77', greetingMsg)
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledTimes(1)
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(10n, 5n)
+    })
+
+    it('continues processing remaining PT subscriptions if one member greeting or auto-assign throws', async () => {
+      mockPrisma.subscription.findMany.mockResolvedValue([
+        makeSubWithPayment({
+          subscriptionId: 1n,
+          memberId: 10n,
+          trainerId: 5n,
+          package: { includesPt: true },
+        }),
+        makeSubWithPayment({
+          subscriptionId: 2n,
+          memberId: 12n,
+          trainerId: 6n,
+          package: { includesPt: true },
+        }),
+      ])
+      mockPrisma.subscription.updateMany.mockResolvedValue({ count: 2 })
+      mockPrisma.member.update.mockResolvedValue({})
+      mockChatService.sendFirstTimeTrainerGreeting
+        .mockRejectedValueOnce(new Error('chat failed'))
+        .mockResolvedValueOnce({ messageId: '802', conversationId: '78' })
+      mockChatGateway.broadcastNewMessage.mockResolvedValue(undefined)
+      mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned.mockResolvedValue(null)
+
+      await expect(service.activatePendingSubscriptions()).resolves.toBeUndefined()
+
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(10n, 5n)
+      expect(mockChatService.sendFirstTimeTrainerGreeting).toHaveBeenCalledWith(12n, 6n)
+      expect(mockChatGateway.broadcastNewMessage).toHaveBeenCalledWith('78', {
+        messageId: '802',
+        conversationId: '78',
+      })
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(12n, 6n)
+    })
+
+    it('does not trigger post-activation hooks for unpaid pending PT subscriptions', async () => {
+      mockPrisma.subscription.findMany.mockResolvedValue([
+        makeSubWithoutPayment({
+          subscriptionId: 3n,
+          memberId: 13n,
+          trainerId: 5n,
+          package: { includesPt: true },
+        }),
+      ])
+
+      await service.activatePendingSubscriptions()
+
+      expect(mockPrisma.member.update).not.toHaveBeenCalled()
+      expect(mockChatService.sendFirstTimeTrainerGreeting).not.toHaveBeenCalled()
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).not.toHaveBeenCalled()
     })
   })
 

@@ -856,6 +856,7 @@
       "foodRowInvalidAt": "{{n}}行目の食材名と0より大きい分量を入力してください",
       "planRequired": "栄養プランを選択してください",
       "studentRequired": "受講生を選択してください",
+      "startDateRequired": "開始日を選択してください",
       "loadFailed": "栄養プラン一覧を読み込めませんでした",
       "loadDetailFailed": "栄養プランを読み込めませんでした",
       "createFailed": "栄養プランを作成できませんでした",

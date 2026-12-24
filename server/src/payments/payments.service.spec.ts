@@ -95,6 +95,15 @@ const mockReferralReward = {
   completeReferralAndIssueReward: jest.fn(),
   notifyReferralReward: jest.fn(),
 }
+const mockChatService = {
+  sendFirstTimeTrainerGreeting: jest.fn(),
+}
+const mockChatGateway = {
+  broadcastNewMessage: jest.fn(),
+}
+const mockWorkoutPlans = {
+  autoAssignDefaultPlanIfUnassigned: jest.fn(),
+}
 
 // ---------------------------------------------------------------------------
 // Suite
@@ -110,7 +119,10 @@ describe('PaymentsService', () => {
       mockNotifications as any,
       mockLineMessaging as any,
       mockPromotionsPricing as any,
-      mockReferralReward as any
+      mockReferralReward as any,
+      mockChatService as any,
+      mockChatGateway as any,
+      mockWorkoutPlans as any
     )
     jest.clearAllMocks()
     mockPromotionsPricing.resolveAndLockDiscount.mockResolvedValue({
@@ -641,6 +653,143 @@ describe('PaymentsService', () => {
       const result = await service.removePaymentAccount(10n, 1)
 
       expect(result).toEqual({ success: true })
+    })
+  })
+
+  describe('createPayment — PT post-activation automation', () => {
+    const dto = {
+      memberId: '10',
+      subscriptionId: '1',
+      amount: 500000,
+      method: PaymentMethod.cash,
+    }
+
+    it('sends Japanese greeting with broadcast BEFORE auto-assigning workout plan when PT subscription activates', async () => {
+      const callOrder: string[] = []
+      const greetingMsg = {
+        messageId: '701',
+        conversationId: '88',
+        senderUserId: '20',
+        content: 'Test Member様、はじめまして！',
+      }
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(
+          makeSub({
+            startDate: new Date('2020-01-01'),
+            trainerId: 5n,
+            package: {
+              name: 'PT 10',
+              includesPt: true,
+              price: { toFixed: (_n: number) => '500000.00' },
+            },
+          })
+        )
+        .mockResolvedValueOnce(null)
+      mockChatService.sendFirstTimeTrainerGreeting.mockImplementation(async () => {
+        callOrder.push('greeting')
+        return greetingMsg
+      })
+      mockChatGateway.broadcastNewMessage.mockImplementation(async () => {
+        callOrder.push('broadcast')
+      })
+      mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned.mockImplementation(async () => {
+        callOrder.push('autoAssign')
+        return { assignmentId: 901n }
+      })
+
+      const result = await service.createPayment(dto as any, makeCaller())
+
+      expect(result.data.subscriptionActivated).toBe(true)
+      expect(mockChatService.sendFirstTimeTrainerGreeting).toHaveBeenCalledWith(10n, 5n)
+      expect(mockChatGateway.broadcastNewMessage).toHaveBeenCalledWith('88', greetingMsg)
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(10n, 5n)
+      expect(callOrder).toEqual(['greeting', 'broadcast', 'autoAssign'])
+    })
+
+    it('does not trigger greeting or auto-assign when subscription is future-dated or non-PT', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(
+          makeSub({
+            startDate: new Date('2099-01-01'),
+            trainerId: 5n,
+            package: {
+              name: 'PT Future',
+              includesPt: true,
+              price: { toFixed: (_n: number) => '500000.00' },
+            },
+          })
+        )
+        .mockResolvedValueOnce(null)
+
+      const futureRes = await service.createPayment(dto as any, makeCaller())
+      expect(futureRes.data.subscriptionActivated).toBe(false)
+
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(
+          makeSub({
+            startDate: new Date('2020-01-01'),
+            trainerId: null,
+            package: {
+              name: 'Basic',
+              includesPt: false,
+              price: { toFixed: (_n: number) => '500000.00' },
+            },
+          })
+        )
+        .mockResolvedValueOnce(null)
+
+      await service.createPayment(dto as any, makeCaller())
+
+      expect(mockChatService.sendFirstTimeTrainerGreeting).not.toHaveBeenCalled()
+      expect(mockChatGateway.broadcastNewMessage).not.toHaveBeenCalled()
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).not.toHaveBeenCalled()
+    })
+
+    it('does not broadcast when greeting returns null, and still runs auto-assign', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(
+          makeSub({
+            startDate: new Date('2020-01-01'),
+            trainerId: 5n,
+            package: {
+              name: 'PT 10',
+              includesPt: true,
+              price: { toFixed: (_n: number) => '500000.00' },
+            },
+          })
+        )
+        .mockResolvedValueOnce(null)
+      mockChatService.sendFirstTimeTrainerGreeting.mockResolvedValue(null)
+
+      await service.createPayment(dto as any, makeCaller())
+
+      expect(mockChatGateway.broadcastNewMessage).not.toHaveBeenCalled()
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(10n, 5n)
+    })
+
+    it('still succeeds payment response if greeting or auto-assign throws', async () => {
+      mockPrisma.subscription.findFirst
+        .mockResolvedValueOnce(
+          makeSub({
+            startDate: new Date('2020-01-01'),
+            trainerId: 5n,
+            package: {
+              name: 'PT 10',
+              includesPt: true,
+              price: { toFixed: (_n: number) => '500000.00' },
+            },
+          })
+        )
+        .mockResolvedValueOnce(null)
+      mockChatService.sendFirstTimeTrainerGreeting.mockRejectedValue(new Error('chat down'))
+      mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned.mockRejectedValue(
+        new Error('workout down')
+      )
+
+      const result = await service.createPayment(dto as any, makeCaller())
+
+      expect(result.data.subscriptionActivated).toBe(true)
+      expect(mockWorkoutPlans.autoAssignDefaultPlanIfUnassigned).toHaveBeenCalledWith(10n, 5n)
     })
   })
 })

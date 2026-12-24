@@ -7,7 +7,7 @@ import { useAssignNutritionPlan } from '@/hooks/queries/useNutritionQueries'
 import type { NutritionPlan } from '@/types/nutrition'
 import type { TrainerStudentSummary } from '@/types/member'
 import { Button, SubmitButton } from '@/components/ui/actions'
-import { Form, FormField, Input, Select, Textarea } from '@/components/ui/forms'
+import { DatePickerInput, Form, FormField, Select, Textarea } from '@/components/ui/forms'
 import { Flex } from '@/components/ui/layout'
 import { Modal } from '@/components/ui/overlay'
 
@@ -60,6 +60,10 @@ export function AssignNutritionModal({
     }
     if (!effectiveMemberId) {
       setError(t('nutrition.errors.studentRequired', 'Vui lòng chọn học viên'))
+      return
+    }
+    if (!startDate) {
+      setError(t('nutrition.errors.startDateRequired', 'Vui lòng chọn ngày bắt đầu'))
       return
     }
 
@@ -158,14 +162,16 @@ export function AssignNutritionModal({
 
         <FormField
           label={t('nutrition.fields.startDate', 'Ngày bắt đầu')}
-          htmlFor="assign-nutrition-start-date"
           required
         >
-          <Input
-            id="assign-nutrition-start-date"
-            type="date"
+          <DatePickerInput
+            aria-label={t('nutrition.fields.startDate', 'Ngày bắt đầu')}
             value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
+            onChange={(v) => {
+              setStartDate(v)
+              setError(undefined)
+            }}
+            required
           />
         </FormField>
 

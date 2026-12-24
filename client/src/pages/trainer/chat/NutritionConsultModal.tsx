@@ -199,10 +199,11 @@ export function NutritionConsultModal({
             planError={errors.planId}
             assignPlanToMember={assignPlanToMember}
             startDate={startDate}
+            startDateError={errors.startDate}
             notes={notes}
             onChangePlanId={(v) => { setPlanId(v); clearError('planId') }}
-            onChangeAssignPlan={setAssignPlanToMember}
-            onChangeStartDate={setStartDate}
+            onChangeAssignPlan={(checked) => { setAssignPlanToMember(checked); if (!checked) clearError('startDate') }}
+            onChangeStartDate={(v) => { setStartDate(v); clearError('startDate') }}
             onChangeNotes={setNotes}
           />
         ) : null}

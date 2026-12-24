@@ -58,13 +58,21 @@ export function validateConsultForm(
   }
 
   if (form.mode === 'plan') {
+    const nextErrors: Record<string, string> = {}
     const parsed = planShareSchema.safeParse({ planId: form.planId })
     if (!parsed.success) {
-      return {
-        planId: t('nutritionConsult.errors.planRequired', 'Vui lòng chọn giáo án dinh dưỡng'),
-      }
+      nextErrors.planId = t(
+        'nutritionConsult.errors.planRequired',
+        'Vui lòng chọn giáo án dinh dưỡng'
+      )
     }
-    return null
+    if (form.assignPlanToMember && !form.startDate) {
+      nextErrors.startDate = t(
+        'nutritionConsult.errors.startDateRequired',
+        'Vui lòng chọn ngày bắt đầu áp dụng'
+      )
+    }
+    return Object.keys(nextErrors).length > 0 ? nextErrors : null
   }
 
   if (!form.effectiveMealId) {

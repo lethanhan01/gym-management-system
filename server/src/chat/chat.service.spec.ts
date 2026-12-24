@@ -37,6 +37,7 @@ describe('ChatService', () => {
     }
     staff: {
       findUnique: jest.Mock
+      findFirst: jest.Mock
     }
     file: {
       create: jest.Mock
@@ -74,6 +75,7 @@ describe('ChatService', () => {
       },
       staff: {
         findUnique: jest.fn(),
+        findFirst: jest.fn(),
       },
       file: {
         create: jest.fn(),
@@ -1212,6 +1214,138 @@ describe('ChatService', () => {
       expect(res).not.toBeNull()
       expect(res?.messageType).toBe(MessageType.flex)
       expect(res?.flexPayload).toEqual(sampleFlex)
+    })
+  })
+
+  describe('sendFirstTimeTrainerGreeting', () => {
+    it('sends Japanese greeting when conversation has 0 messages', async () => {
+      prisma.member.findFirst.mockResolvedValue({
+        memberId: BigInt(10),
+        user: { fullName: 'Yamada Taro' },
+      })
+      prisma.staff.findFirst.mockResolvedValue({
+        staffId: BigInt(5),
+        user: { userId: BigInt(20), fullName: 'Sato Kenji' },
+      })
+      prisma.chatConversation.findUnique.mockResolvedValue({
+        conversationId: BigInt(99),
+        memberId: BigInt(10),
+        trainerStaffId: BigInt(5),
+        status: ConversationStatus.active,
+      })
+      prisma.chatMessage.count.mockResolvedValue(0)
+      const createdMessage = {
+        messageId: '501',
+        conversationId: '99',
+        senderUserId: '20',
+        senderName: 'Sato Kenji',
+        senderAvatarUrl: null,
+        isSender: true,
+        messageType: MessageType.text,
+        content:
+          'Yamada Taro様、はじめまして！担当トレーナーのSato Kenjiです。これから目標達成に向けて一緒に頑張っていきましょう！ご質問があればいつでもメッセージしてください。',
+        flexPayload: null,
+        attachmentUrl: null,
+        createdAt: '2026-12-24T00:00:00.000Z',
+      }
+      const createMessageSpy = jest
+        .spyOn(service, 'createMessage')
+        .mockResolvedValue(createdMessage)
+
+      const res = await service.sendFirstTimeTrainerGreeting(BigInt(10), BigInt(5))
+
+      expect(res).toEqual(createdMessage)
+      expect(prisma.chatMessage.count).toHaveBeenCalledWith({
+        where: { conversationId: BigInt(99) },
+      })
+      expect(createMessageSpy).toHaveBeenCalledWith(
+        BigInt(99),
+        BigInt(20),
+        'Yamada Taro様、はじめまして！担当トレーナーのSato Kenjiです。これから目標達成に向けて一緒に頑張っていきましょう！ご質問があればいつでもメッセージしてください。',
+        MessageType.text
+      )
+    })
+
+    it('skips greeting and returns null when conversation already has at least 1 message', async () => {
+      prisma.member.findFirst.mockResolvedValue({
+        memberId: BigInt(10),
+        user: { fullName: 'Yamada Taro' },
+      })
+      prisma.staff.findFirst.mockResolvedValue({
+        staffId: BigInt(5),
+        user: { userId: BigInt(20), fullName: 'Sato Kenji' },
+      })
+      prisma.chatConversation.findUnique.mockResolvedValue({
+        conversationId: BigInt(99),
+        memberId: BigInt(10),
+        trainerStaffId: BigInt(5),
+        status: ConversationStatus.active,
+      })
+      prisma.chatMessage.count.mockResolvedValue(1)
+      const createMessageSpy = jest.spyOn(service, 'createMessage')
+
+      const res = await service.sendFirstTimeTrainerGreeting(BigInt(10), BigInt(5))
+
+      expect(res).toBeNull()
+      expect(createMessageSpy).not.toHaveBeenCalled()
+    })
+
+    it('uses Japanese fallback names when member or trainer fullName is blank', async () => {
+      prisma.member.findFirst.mockResolvedValue({
+        memberId: BigInt(10),
+        user: { fullName: '   ' },
+      })
+      prisma.staff.findFirst.mockResolvedValue({
+        staffId: BigInt(5),
+        user: { userId: BigInt(20), fullName: '' },
+      })
+      prisma.chatConversation.findUnique.mockResolvedValue({
+        conversationId: BigInt(99),
+        memberId: BigInt(10),
+        trainerStaffId: BigInt(5),
+        status: ConversationStatus.active,
+      })
+      prisma.chatMessage.count.mockResolvedValue(0)
+      const createMessageSpy = jest
+        .spyOn(service, 'createMessage')
+        .mockResolvedValue({
+          messageId: '502',
+          conversationId: '99',
+          senderUserId: '20',
+          senderName: '',
+          senderAvatarUrl: null,
+          isSender: true,
+          messageType: MessageType.text,
+          content:
+            'お客様、はじめまして！担当トレーナーの担当トレーナーです。これから目標達成に向けて一緒に頑張っていきましょう！ご質問があればいつでもメッセージしてください。',
+          flexPayload: null,
+          attachmentUrl: null,
+          createdAt: '2026-12-24T00:00:00.000Z',
+        })
+
+      await service.sendFirstTimeTrainerGreeting(BigInt(10), BigInt(5))
+
+      expect(createMessageSpy).toHaveBeenCalledWith(
+        BigInt(99),
+        BigInt(20),
+        'お客様、はじめまして！担当トレーナーの担当トレーナーです。これから目標達成に向けて一緒に頑張っていきましょう！ご質問があればいつでもメッセージしてください。',
+        MessageType.text
+      )
+    })
+
+    it('returns null when member or trainer is missing', async () => {
+      prisma.member.findFirst.mockResolvedValue({
+        memberId: BigInt(10),
+        user: { fullName: 'Yamada Taro' },
+      })
+      prisma.staff.findFirst.mockResolvedValue(null)
+      const createMessageSpy = jest.spyOn(service, 'createMessage')
+
+      const res = await service.sendFirstTimeTrainerGreeting(BigInt(10), BigInt(5))
+
+      expect(res).toBeNull()
+      expect(prisma.chatMessage.count).not.toHaveBeenCalled()
+      expect(createMessageSpy).not.toHaveBeenCalled()
     })
   })
 })
